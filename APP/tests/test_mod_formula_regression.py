@@ -8,15 +8,6 @@ from types import SimpleNamespace
 import pytest
 
 from combat.typed_executor import Context
-from factory_authoring.typed_mechanics import _formula
-
-
-def test_parser_only_types_key_ability_modifiers():
-    for phrase in ("key ability modifier", "your key ability modifier",
-                   "Metal key ability modifier", "your Metal key ability modifier"):
-        assert _formula(phrase) == "key_ability_modifier"
-    for phrase in ("your modifier", "Strength modifier", "your Strength modifier"):
-        assert _formula(phrase) == "text:" + phrase.lower()
 
 
 @pytest.mark.parametrize("row,count,sides", [

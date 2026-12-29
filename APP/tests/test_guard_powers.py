@@ -31,6 +31,18 @@ def test_paid_reduction(ability, pools, mark, who, damage, least, most):
     assert least <= hurt.maximum_hp - hurt.current_hp <= most
 
 
+def test_ask_me_does_not_spend_a_waning_mark_without_consent():
+    ability = "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+    f = fight(ability, "Waning Mark")
+    f.e.typed_ask_reactors = {ME}
+    for row in f.e.typed_reaction_rows[ME]:
+        if row["feature_id"] == ability:
+            row["ask"] = True
+    f.foe_hits(24, who=ME)
+    hurt = f.e.state.actors[ME]
+    assert hurt.maximum_hp - hurt.current_hp == 24
+
+
 # ability, pools, who is nearly down, their hp, damage, hp after, then a second hit and the hp it takes
 KEPT_UP = [
     (P + "wax.sovereign_tracking_shelter_procession_rites#funeral_candle_shelter", {"cp": 10}, ALLY, 5, 24, 1, None),

@@ -1,0 +1,3716 @@
+{
+ "SWORD_BASE_SWORD_BEYOND_HAND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        40,
+        4,
+        10
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Sword Intent",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "SWORD_BASE_SWORD_IN_HAND": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "Sword reach",
+   "weapon_delivery": {
+    "kind": "melee",
+    "family": "sword",
+    "special_attack": true
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 1,
+       "count_formula": null,
+       "sides": 8
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": null,
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        1,
+        8
+       ],
+       [
+        11,
+        16,
+        2,
+        8
+       ],
+       [
+        17,
+        40,
+        3,
+        8
+       ]
+      ],
+      "once_per_turn": "sword_in_hand"
+     },
+     {
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      },
+      "mark": "Sword Intent",
+      "type": "mark"
+     }
+    ],
+    "on_miss": [],
+    "type": "attack"
+   }
+  ],
+  "weapon_delivery": {
+   "kind": "melee",
+   "family": "sword",
+   "special_attack": true
+  }
+ },
+ "SWORD_BASE_SWORD_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_SWORD_DUAL_PRACTICE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_SWORD_SEVERING_FATE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "feet": null,
+   "kind": "special",
+   "text": "Reach or 120-ft Sword Qi"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Cut a creature with your Sword",
+    "target": {
+     "kind": "enemy",
+     "text": "One creature"
+    },
+    "range": {
+     "weapon_delivery": {
+      "kind": "melee",
+      "family": "sword"
+     }
+    },
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "damage_types": [
+       "slashing",
+       "force"
+      ]
+     },
+     {
+      "type": "break_guard",
+      "applies_to": "target",
+      "shield": true,
+      "next": true
+     },
+     {
+      "type": "target_cover_ignored",
+      "applies_to": "target",
+      "duration": "this_attack"
+     },
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "advantage": true,
+      "ignores_ac_reactions": true,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 19,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing",
+         "force"
+        ]
+       },
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "select": "beneficial",
+          "count": "all",
+          "on_success": "end",
+          "spares_secret": true
+         },
+         {
+          "type": "strip_temp_hp",
+          "applies_to": "target"
+         },
+         {
+          "type": "suppress_regeneration",
+          "name": "Severing Fate",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "ongoing",
+          "applies_to": "target",
+          "condition": "severed_fate",
+          "condition_label": "Severed from expected survival: cannot heal or be aided by its allies",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+           "healing_denied": true,
+           "no_ally_help": true
+          }
+         },
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "DISADVANTAGE",
+          "kinds": [
+           "attack",
+           "check",
+           "save"
+          ],
+          "duration": "until_end_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "select": "beneficial",
+          "count": 1,
+          "choose_instance": true,
+          "on_success": "end",
+          "spares_secret": true
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "applies_to": "target",
+          "duration": {
+           "kind": "rounds",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Cut a creature with 120-foot Sword Qi",
+    "target": {
+     "kind": "enemy",
+     "text": "One creature"
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "damage_types": [
+       "slashing",
+       "force"
+      ]
+     },
+     {
+      "type": "break_guard",
+      "applies_to": "target",
+      "shield": true,
+      "next": true
+     },
+     {
+      "type": "target_cover_ignored",
+      "applies_to": "target",
+      "duration": "this_attack"
+     },
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "advantage": true,
+      "ignores_ac_reactions": true,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 19,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing",
+         "force"
+        ]
+       },
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "select": "beneficial",
+          "count": "all",
+          "on_success": "end",
+          "spares_secret": true
+         },
+         {
+          "type": "strip_temp_hp",
+          "applies_to": "target"
+         },
+         {
+          "type": "suppress_regeneration",
+          "name": "Severing Fate",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "ongoing",
+          "applies_to": "target",
+          "condition": "severed_fate",
+          "condition_label": "Severed from expected survival: cannot heal or be aided by its allies",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+           "healing_denied": true,
+           "no_ally_help": true
+          }
+         },
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "DISADVANTAGE",
+          "kinds": [
+           "attack",
+           "check",
+           "save"
+          ],
+          "duration": "until_end_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "select": "beneficial",
+          "count": 1,
+          "choose_instance": true,
+          "on_success": "end",
+          "spares_secret": true
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "applies_to": "target",
+          "duration": {
+           "kind": "rounds",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Cleave a Barrier or wall",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "object_damage",
+      "breaks": "Cultivation Check"
+     }
+    ]
+   },
+   {
+    "label": "Cleave a Domain or Formation",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 5
+    },
+    "effects": [
+     {
+      "type": "end_areas",
+      "kinds": [
+       "any"
+      ],
+      "one": true,
+      "spares_secret": true,
+      "check": {
+       "name": "Cultivation Check"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Cut a curse link",
+    "target": {
+     "kind": "creature",
+     "text": "One creature"
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "kinds": [
+       "curse"
+      ],
+      "select": "any",
+      "choose_instance": true,
+      "spares_secret": true,
+      "check": {
+       "name": "Cultivation Check"
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sword.core_sword_souls_crescents": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "line",
+   "size_ft": 120,
+   "width_ft": 5,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5549ce3fdea22054c266cfd3a30c28df8dd4a4fcd494abaf0fe850916f3f778d": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        10,
+        16,
+        8,
+        8
+       ],
+       [
+        17,
+        40,
+        10,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Sword Intent",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "remember_failed_save_recipient",
+      "key": "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "type": "choose_failed_save_recipient",
+    "key": "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent",
+    "name": "Heaven-Cutting Crescent",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "defensive_only": true,
+      "choose_instance": true,
+      "spares_secret": true,
+      "on_success": "end",
+      "quiet": true
+     },
+     {
+      "type": "target_resistance_ignored",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing"
+      ],
+      "by_aspect": "tianxia.aspect.sword",
+      "attacker_scope": "chooser",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.sword.core_sword_souls_crescents#sword_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "sword_prison",
+      "applies_to": "target",
+      "rule": {
+       "speed_zero": true,
+       "no_reactions": true
+      },
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing",
+         "force"
+        ]
+       }
+      ],
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "halved": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.core_sword_souls_crescents#sword_soul": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.sword.edge_against_edge_hand_1_round": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "While wielding a Sword, when a creature bearing your Sword Intent makes a melee attack against you",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "melee_only": true,
+    "requires_mark": "Sword Intent"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 1,
+    "applies_to": "self",
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "to": "actor",
+    "answered_with": [
+     "tianxia.talent.sword.edge_against_edge_hand_1_round"
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Edge Against Edge"
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.sword.flowing_water_slash_hand_1_turn_on_sword_hit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "weapon": true,
+    "with": [
+     "sword"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Flowing Water Slash",
+      "count": 1,
+      "options": [
+       {
+        "label": "Shift 5 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "label": "Flowing Water Slash",
+          "no_oa": true
+         }
+        ]
+       },
+       {
+        "label": "Circle behind it",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 20,
+          "way": "behind",
+          "label": "Flowing Water Slash",
+          "no_oa": true
+         }
+        ]
+       },
+       {
+        "label": "+1 AC against it until your next turn",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Flowing Water",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Cut its Speed by 5 feet",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -5,
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "requires_mark": "Sword Intent"
+       }
+      ],
+      "allow_decline": true,
+      "result": "was hit"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "on": "self",
+    "actor": "marked flowing water",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "duration": "triggering_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.sword.heart_of_the_sword_sword_heart_evolution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "actor": "marked Sword Intent",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "label": "Heart of the Sword",
+      "no_oa": true
+     }
+    ],
+    "self": "wielding sword"
+   }
+  ]
+ },
+ "tianxia.talent.sword.returning_sword_flying_sword": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "effects": [
+     {
+      "type": "recover_weapon",
+      "with": [
+       "sword"
+      ],
+      "within_ft": 1000,
+      "applies_to": "self"
+     },
+     {
+      "type": "if_state",
+      "states": [
+       "with 1000 flying_sword"
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Returning Sword",
+        "count": 1,
+        "options": [
+         {
+          "label": "Call your Flying Sword back beside you",
+          "effects": [
+           {
+            "type": "recall_creatures",
+            "of": "flying_sword"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true,
+        "result": "ends its turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.severing_flying_formations_sword_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sword.severing_flying_formations_sword_step#iron_sword_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sword.core_sword_souls_crescents#sword_prison",
+     "tianxia.talent.sword.core_sword_souls_crescents#sword_soul",
+     "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp",
+     "tianxia.talent.sword.severing_flying_formations_sword_step#sword_rain_descent",
+     "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation",
+     "tianxia.talent.sword.sovereign_sword_arts#myriad_sword_procession",
+     "tianxia.talent.sword.sword_qi_infusion_sword_qi_bonus_action_conc_1_min_1_cp"
+    ],
+    "or_pays": "stamina"
+   }
+  ]
+ },
+ "tianxia.talent.sword.severing_flying_formations_sword_step#life_severing_sword": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You deal Sword damage to a creature",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "cost": [
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 2,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "healing_reduction",
+     "applies_to": "target",
+     "formula": "pb",
+     "duration": "until_start_of_your_next_turn",
+     "refresh_scope": "applier"
+    },
+    {
+     "applies_to": "target",
+     "type": "deny_temp_hp"
+    },
+    {
+     "type": "if_marked",
+     "mark": "Sword Intent",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Life-Severing Sword",
+       "count": 1,
+       "result": "bears your Sword Intent",
+       "options": [
+        {
+         "label": "Halve all healing",
+         "effects": [
+          {
+           "type": "healing_reduction",
+           "applies_to": "target",
+           "amount": "half",
+           "duration": "until_start_of_your_next_turn",
+           "refresh_scope": "applier"
+          }
+         ]
+        },
+        {
+         "label": "Disadvantage on Concentration",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "Concentration saving throws",
+           "roll_target": {
+            "kind": "concentration",
+            "next": false
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Halt regeneration",
+         "effects": [
+          {
+           "type": "suppress_regeneration",
+           "applies_to": "target",
+           "name": "Life-Severing Sword",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "extra_cp": 2,
+   "group": "",
+   "limit": "once_per_turn",
+   "optional": true,
+   "precondition": "",
+   "scope": "any_attack",
+   "targets": [],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.sword.severing_flying_formations_sword_step#meridian_cutting_strike": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "You hit a creature bearing your Sword Intent with a Sword weapon attack"
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per short rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "any",
+    "subject": "state.severed_arm|severed_leg|severed_throat",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "state.severed_arm",
+       "state.severed_leg",
+       "state.severed_throat"
+      ],
+      "select": "any",
+      "count": "all",
+      "quiet": true
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "cost": [
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "cp"
+     }
+    ],
+    [
+     {
+      "amount": 3,
+      "amount_formula": null,
+      "resource": "stamina"
+     }
+    ],
+    [
+     {
+      "amount": 1,
+      "resource": "martial_focus"
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "Meridian-Cutting Strike",
+       "count": 1,
+       "result": "failed its saving throw",
+       "options": [
+        {
+         "label": "Arm: Disadvantage on attacks",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "state.severed_arm",
+           "condition_label": "Severed arm channel: Disadvantage on attacks until healed or rested",
+           "applies_to": "target",
+           "duration": "instant",
+           "expires_on": "UNTIL_SHORT_REST",
+           "rule": {
+            "attacks_have": "DISADVANTAGE"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Leg: half Speed",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "state.severed_leg",
+           "condition_label": "Severed leg channel: half Speed until healed or rested",
+           "applies_to": "target",
+           "duration": "instant",
+           "expires_on": "UNTIL_SHORT_REST",
+           "rule": {
+            "speed_halved": true
+           }
+          }
+         ]
+        },
+        {
+         "label": "Throat: Disadvantage on spoken checks and Concentration",
+         "effects": [
+          {
+           "type": "ongoing",
+           "condition": "state.severed_throat",
+           "condition_label": "Severed throat channel: Disadvantage on spoken checks and Concentration until healed or rested",
+           "applies_to": "target",
+           "duration": "instant",
+           "expires_on": "UNTIL_SHORT_REST",
+           "rule": {
+            "concentration_mode": "DISADVANTAGE"
+           }
+          }
+         ]
+        },
+        {
+         "label": "Guard: -2 AC for 1 round",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "target",
+           "flat": -2,
+           "duration": {
+            "kind": "rounds",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "extra_cp": 3,
+   "group": "",
+   "limit": "none",
+   "martial_focus": true,
+   "optional": true,
+   "precondition": "",
+   "scope": "any_attack",
+   "targets": [],
+   "when": "hit",
+   "target_requires_mark": "Sword Intent"
+  }
+ },
+ "tianxia.talent.sword.severing_flying_formations_sword_step#sword_qi_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 30,
+    "duration": "instant",
+    "flat": 0,
+    "formula": "none",
+    "no_oa": true,
+    "on": "",
+    "type": "general_rider_step",
+    "visible_destination": true
+   },
+   {
+    "type": "if_state",
+    "states": [
+     "near 5 sword intent"
+    ],
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "attack",
+      "mode": "ADVANTAGE",
+      "weapon": "sword",
+      "consume": "next",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.severing_flying_formations_sword_step#sword_rain_descent": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cfd8d54ae9a2c6013dc501422d73e230c80b4d3e549642f69b8b074585ce5997": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 4,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        7,
+        10,
+        4,
+        6
+       ],
+       [
+        11,
+        16,
+        6,
+        6
+       ],
+       [
+        17,
+        40,
+        8,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Sword Intent",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon"
+   }
+  ]
+ },
+ "tianxia.talent.sword.sheathe_the_whole_formation": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature bearing your Sword Intent hits you or an ally within 120 feet.",
+   "trigger_reading": [
+    {
+     "kind": "damaged",
+     "where": {
+      "actor": "marked Sword Intent",
+      "self": "with 120 flying_sword",
+      "attack": true
+     }
+    },
+    {
+     "kind": "ally_damaged",
+     "range_ft": 120,
+     "where": {
+      "actor": "marked Sword Intent",
+      "self": "with 120 flying_sword",
+      "attack": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "recall_creatures",
+    "of": "flying_sword"
+   }
+  ],
+  "options": [],
+  "per_arrival": {
+   "dice": {
+    "count": 5,
+    "sides": 10
+   },
+   "recall": {
+    "within_ft": 120,
+    "count": 4,
+    "on_zero": [
+     {
+      "type": "on_summon",
+      "summon": "flying_sword",
+      "all": true,
+      "effects": [
+       {
+        "type": "fly_to_mark",
+        "mark": "Sword Intent",
+        "then": [
+         {
+          "type": "summon_act",
+          "act": "attack0",
+          "at": "first"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "tianxia.talent.sword.sovereign_sword_arts": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 10,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 10,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": null,
+   "kind": "special",
+   "text": "Reach or 90-ft Sword Qi"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "menu",
+    "id": "ten_thousand_cuts",
+    "name": "One Sword, Ten Thousand Cuts",
+    "label": "Choose two (Hit) or one (Miss)",
+    "count": 2,
+    "cast_only": true,
+    "options": [
+     "No Reactions until your next turn",
+     "Speed 0 until your next turn",
+     "No HP recovery until your next turn",
+     "Disadvantage on attacks until your next turn"
+    ],
+    "default": [
+     "No Reactions until your next turn",
+     "Speed 0 until your next turn"
+    ]
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn",
+      "menu": "ten_thousand_cuts",
+      "option": "No Reactions until your next turn"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "becomes": 0,
+      "duration": "until_start_of_next_turn",
+      "menu": "ten_thousand_cuts",
+      "option": "Speed 0 until your next turn"
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "menu": "ten_thousand_cuts",
+      "option": "No HP recovery until your next turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "option": "Disadvantage on attacks until your next turn",
+      "duration": "until_start_of_next_turn",
+      "menu": "ten_thousand_cuts",
+      "condition": "hindered"
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn",
+      "menu": "ten_thousand_cuts",
+      "option": "No Reactions until your next turn",
+      "menu_success": true
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "becomes": 0,
+      "duration": "until_start_of_next_turn",
+      "menu": "ten_thousand_cuts",
+      "option": "Speed 0 until your next turn",
+      "menu_success": true
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "menu": "ten_thousand_cuts",
+      "option": "No HP recovery until your next turn",
+      "menu_success": true
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "option": "Disadvantage on attacks until your next turn",
+      "duration": "until_start_of_next_turn",
+      "menu": "ten_thousand_cuts",
+      "menu_success": true,
+      "condition": "hindered"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sword.sovereign_sword_arts#fatal_strike": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "You hit a Bloodied creature bearing your Sword Intent with a Sword attack",
+   "trigger_reading": [
+    {
+     "kind": "own_hit",
+     "where": {
+      "aspects": [
+       "tianxia.aspect.sword"
+      ],
+      "subject": "bloodied"
+     },
+     "requires_mark": "Sword Intent"
+    },
+    {
+     "kind": "own_hit",
+     "where": {
+      "weapon": true,
+      "subject": "bloodied"
+     },
+     "requires_mark": "Sword Intent"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ],
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 8,
+     "sides": 10
+    },
+    "damage_types": [
+     "slashing",
+     "force"
+    ],
+    "on_hit_bonus": null
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "suppress_regeneration",
+      "name": "Fatal Strike",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "min_cl": 15,
+  "free": true
+ },
+ "tianxia.talent.sword.sovereign_sword_arts#myriad_sword_procession": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "835ff5de8d806d9b25f25d324e326e5e0d737681aa97018c3a2997531592b31c": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "applies_to": "creatures_in_area",
+    "difficult": false,
+    "duration": "concentration",
+    "triggers": [
+     {
+      "effects": [
+       {
+        "ability": "dex",
+        "applies_to": "enemies_in_area",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [
+           "slashing",
+           "force"
+          ],
+          "dice": {
+           "bonus": null,
+           "bonus_formula": null,
+           "count": 6,
+           "count_formula": null,
+           "sides": 8
+          },
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "damage"
+         },
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Sword Intent",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "half_damage"
+         }
+        ],
+        "recipient_text": "Enemies: When one enters for the first time on a turn or starts its turn inside, it makes a Dexterity saving throw.",
+        "type": "save"
+       }
+      ],
+      "on": [
+       "enter",
+       "start"
+      ],
+      "per_round": false,
+      "who": "hostile"
+     }
+    ],
+    "type": "zone",
+    "inside": [
+     {
+      "id": "procession",
+      "who": "ally",
+      "name": "Myriad Sword Procession",
+      "rule": {
+       "cover": 2,
+       "ignore_difficult": true
+      },
+      "reading": "Allies inside have Half Cover and ignore difficult terrain."
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "sword_procession",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Myriad Sword Procession"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "inside": "myriad sword procession",
+    "while": "sword_procession",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Myriad Sword Procession"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "ally",
+    "to": "actor",
+    "actor": "inside myriad sword procession",
+    "while": "sword_procession",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true,
+      "label": "Myriad Sword Procession"
+     }
+    ]
+   },
+   {
+    "type": "rider_damage_state",
+    "name": "Myriad Sword Procession selection",
+    "applies_to": "self",
+    "duration": "concentration",
+    "own_turn_start": [
+     {
+      "type": "rider_zone_targets",
+      "count": 1,
+      "hostile_only": true,
+      "requires_mark": "Sword Intent",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing",
+         "force"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sword.sovereign_sword_arts#one_sword_ten_thousand_cuts": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Within reach",
+    "range": {
+     "kind": "reach",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "force"
+        ],
+        "formula": "key_ability_modifier",
+        "flat": 0,
+        "dice": {
+         "count": 14,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        }
+       },
+       {
+        "type": "rider_menu",
+        "id": "ten_thousand_cuts_hit",
+        "count": 2,
+        "label": "Ten Thousand Cuts: choose two",
+        "options": [
+         {
+          "id": "no_reactions",
+          "label": "No Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "speed_0",
+          "label": "Speed 0",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "becomes": 0,
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "no_healing",
+          "label": "No HP recovery",
+          "effects": [
+           {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "amount": "none",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "disadvantage",
+          "label": "Disadvantage on attacks",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack"
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_miss": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       },
+       {
+        "type": "rider_menu",
+        "id": "ten_thousand_cuts_miss",
+        "count": 1,
+        "label": "Ten Thousand Cuts: choose one",
+        "options": [
+         {
+          "id": "no_reactions",
+          "label": "No Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "speed_0",
+          "label": "Speed 0",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "becomes": 0,
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "no_healing",
+          "label": "No HP recovery",
+          "effects": [
+           {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "amount": "none",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "disadvantage",
+          "label": "Disadvantage on attacks",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack"
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Sword Qi, 90 feet",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing",
+         "force"
+        ],
+        "formula": "key_ability_modifier",
+        "flat": 0,
+        "dice": {
+         "count": 14,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        }
+       },
+       {
+        "type": "rider_menu",
+        "id": "ten_thousand_cuts_hit",
+        "count": 2,
+        "label": "Ten Thousand Cuts: choose two",
+        "options": [
+         {
+          "id": "no_reactions",
+          "label": "No Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "speed_0",
+          "label": "Speed 0",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "becomes": 0,
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "no_healing",
+          "label": "No HP recovery",
+          "effects": [
+           {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "amount": "none",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "disadvantage",
+          "label": "Disadvantage on attacks",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack"
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_miss": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       },
+       {
+        "type": "rider_menu",
+        "id": "ten_thousand_cuts_miss",
+        "count": 1,
+        "label": "Ten Thousand Cuts: choose one",
+        "options": [
+         {
+          "id": "no_reactions",
+          "label": "No Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "speed_0",
+          "label": "Speed 0",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "becomes": 0,
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "no_healing",
+          "label": "No HP recovery",
+          "effects": [
+           {
+            "type": "healing_reduction",
+            "applies_to": "target",
+            "amount": "none",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "id": "disadvantage",
+          "label": "Disadvantage on attacks",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack"
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One Sword-Intent foe",
+   "requires_mark": "Sword Intent"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sword.sword_drawing_stance_hand_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "sword_drawing_stance",
+    "label": "Sword Drawing Stance",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "roll_target": {
+     "next": true,
+     "kind": "attack"
+    },
+    "on": "your next Sword attack",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "weapon": true,
+    "with": [
+     "sword"
+    ],
+    "while": "sword_drawing_stance",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "on_hit_bonus": null,
+      "inherit_damage_type": true
+     },
+     {
+      "type": "mark",
+      "mark": "Sword Intent",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.sword_drawing_stance"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "weapon": true,
+    "with": [
+     "sword"
+    ],
+    "while": "sword_drawing_stance",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.sword_drawing_stance"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.sword_guard_hand_reaction_when_you_adjacent_ally_takes_damage_from_a_foe_in_reach_1_cp_stamina_or_focus": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or one adjacent ally takes damage from a creature within your Sword reach",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 5
+    }
+   ],
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "range_ft": 5,
+    "source_within_reach": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier",
+    "duration": "instant"
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "formula": "pb",
+    "protected_if": {
+     "source": "marked Sword Intent"
+    },
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "84550c54b429b05cf30793b43be2fc17d1405f2c09f7091efcfa7900f46f373e": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against frightened"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "ally",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against Frightened",
+    "duration": "concentration"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Sword Intent",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing",
+           "force"
+          ]
+         },
+         {
+          "type": "rider_menu",
+          "id": "sword_pressure",
+          "count": 1,
+          "label": "Sword Pressure: choose one effect",
+          "options": [
+           {
+            "id": "speed",
+            "label": "Speed reduced by 10 feet until the start of its next turn",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "id": "reactions",
+            "label": "It cannot take Reactions until the start of its next turn",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "recipient_text": "enemies starting turn inside make a Wis save or gain **Sword Intent**, take **`2d8` Slashing/Force**, and suffer `-10 ft` Speed or no Reactions"
+   }
+  ]
+ },
+ "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_intent_manifestation": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c5be7fe7a8b2d766a64d87441a0c67b6b8091386251f82ed19d5f0cfe86a5f70": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "menu",
+    "id": "sword_manifestation",
+    "name": "Sword Intent Manifestation",
+    "count": 1,
+    "label": "Choose one manifestation",
+    "cast_only": true,
+    "options": [
+     "River of Edges",
+     "Still Blade Court"
+    ],
+    "default": [
+     "River of Edges"
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "menu_parts": [
+     {
+      "menu": "sword_manifestation",
+      "option": "River of Edges",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "traverse"
+        ],
+        "who": "hostile",
+        "id": "river_of_edges",
+        "name": "River of Edges",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "slashing",
+             "force"
+            ],
+            "dice": {
+             "count": 3,
+             "sides": 8
+            }
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ],
+          "applies_to": "enemies_in_area"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "menu": "sword_manifestation",
+      "option": "Still Blade Court",
+      "inside": [
+       {
+        "id": "still_blade_court",
+        "who": "ally",
+        "exclude_owner": true,
+        "name": "Still Blade Court",
+        "modifiers": [
+         {
+          "field": "armor_class",
+          "operation": "ADD",
+          "value": 2
+         }
+        ],
+        "reading": "Allies inside have Half Cover: +2 AC."
+       },
+       {
+        "id": "still_blade_edge",
+        "who": "ally",
+        "name": "Still Blade Court",
+        "rule": {
+         "cover_ignored": true
+        }
+       }
+      ]
+     }
+    ],
+    "name": "Sword Intent Manifestation"
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "self",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "damage_types": [
+     "force"
+    ],
+    "deferred": true,
+    "duration": "concentration",
+    "on_hit_bonus": {
+     "attach_to_attack": true,
+     "bound": false,
+     "clause": " with a weapon or unarmed strike",
+     "limit": null,
+     "named": false,
+     "trigger": "hit"
+    },
+    "menu": "sword_manifestation",
+    "option": "Still Blade Court"
+   },
+   {
+    "type": "state",
+    "name": "still_blade_court",
+    "duration": "concentration",
+    "menu": "sword_manifestation",
+    "option": "Still Blade Court"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "ally",
+    "melee": true,
+    "while": "still_blade_court",
+    "subject": "near sword intent manifestation",
+    "to": "actor",
+    "name": "Still Blade Court",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "slashing",
+       "force"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_pressure": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "follows_owner": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3c349356080d41ce0f089d2c3d161c96bab7321ea0ef35c80632f0e1aa9ee0a4": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Sword Intent",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "force"
+          ],
+          "formula": "none",
+          "flat": 0,
+          "dice": {
+           "count": 2,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          }
+         },
+         {
+          "type": "choose_effects",
+          "name": "Sword Pressure",
+          "count": 1,
+          "options": [
+           {
+            "label": "-10 feet Speed",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "duration": "until_start_of_next_turn"
+             }
+            ]
+           },
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_start_of_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "sword_pressure_allies",
+      "name": "Sword Pressure",
+      "who": "ally",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "frightened"
+        ],
+        "abilities": []
+       }
+      },
+      "reading": "You and allies inside have Advantage on saves against Frightened."
+     }
+    ],
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "sword_pressure",
+    "label": "Sword Pressure",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "on": "ally",
+    "within_ft": 30,
+    "actor": "marked Sword Intent",
+    "while": "sword_pressure",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "duration": "triggering_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.sword_qi_infusion_sword_qi_bonus_action_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "effects": [
+     {
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "deferred": true,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        1,
+        6
+       ],
+       [
+        11,
+        16,
+        2,
+        6
+       ],
+       [
+        17,
+        40,
+        3,
+        6
+       ]
+      ],
+      "on_hit_bonus": {
+       "attach_to_attack": true,
+       "bound": false,
+       "clause": " with a weapon",
+       "limit": "once_per_turn",
+       "named": false,
+       "trigger": "hit"
+      },
+      "type": "extra_damage"
+     }
+    ],
+    "type": "chosen_weapon",
+    "weapon_words": [
+     "sword",
+     "jian",
+     "dao"
+    ]
+   },
+   {
+    "type": "limit_concentration_duration"
+   },
+   {
+    "type": "state",
+    "name": "sword_qi_infusion",
+    "label": "Sword-Qi Infusion",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "weapon": true,
+    "with": [
+     "sword"
+    ],
+    "while": "sword_qi_infusion",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Sword Intent",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sword.sword_sovereign_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 12
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "slashing",
+     "force",
+     "psychic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "sword_sovereign_incarnation",
+    "duration": "one_minute",
+    "label": "Sword-Sovereign Incarnation",
+    "rule": {
+     "mark_lasts": {
+      "Sword Intent": "until_end_of_your_next_turn"
+     }
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "self",
+    "roll": "critical",
+    "lowest": 19,
+    "weapon": "sword",
+    "consume": "until_expiry",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "SWORD_BASE_SWORD_IN_HAND"
+    ],
+    "while": "sword_sovereign_incarnation",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "slashing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "scope": "any_attack",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "with": [
+    "sword"
+   ],
+   "effects": [
+    {
+     "type": "ignore_resistance",
+     "applies_to": "target",
+     "damage_types": [
+      "slashing",
+      "force"
+     ],
+     "lands": "before",
+     "while_state": "sword_sovereign_incarnation"
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "SWORD_BASE_SWORD_BEYOND_HAND"
+    ],
+    "while": "sword_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "damage_types": [
+      "force",
+      "slashing"
+     ],
+     "attacks": 2,
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "Sword Intent",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     ],
+     "effects": [],
+     "lowest_critical": 19
+    }
+   }
+  ],
+  "answers": [
+   {
+    "name": "Sovereign Riposte",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When a creature bearing your Sword Intent misses you with an attack",
+     "trigger_reading": {
+      "kind": "missed",
+      "requires_mark": "Sword Intent",
+      "where": {
+       "while": "sword_sovereign_incarnation"
+      }
+     }
+    },
+    "cost": [],
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Sovereign Riposte",
+      "count": 1,
+      "options": [
+       {
+        "label": "Sword attack",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "weapon",
+          "strike_with": "sword",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "weapon_damage": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Sword Qi Wave",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_miss": [],
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 6,
+             "sides": 10
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "force",
+             "slashing"
+            ]
+           },
+           {
+            "type": "mark",
+            "mark": "Sword Intent",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           }
+          ],
+          "lowest_critical": 19
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sword.the_sword_stays_behind": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "summon": {
+    "group": "left_behind",
+    "creature": "flying_sword",
+    "arrives": "action"
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "left_reach",
+    "by": "self",
+    "on": "enemy",
+    "subject": "marked Sword Intent",
+    "limit": "once_per_round",
+    "optional": true,
+    "effects": [
+     {
+      "type": "summon",
+      "applies_to": "self",
+      "group": "left_behind",
+      "within_ft_of_target": 5,
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "granted_weapon_attack",
+      "summon": "left_behind",
+      "at": "target",
+      "on_hit": [
+       {
+        "type": "condition",
+        "condition": "timed_trait",
+        "applies_to": "target",
+        "condition_data": {
+         "label": "Flying Sword",
+         "rule": {
+          "speed_zero": true
+         }
+        },
+        "expires_on": "SOURCE_GONE"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "version.sword.single_sword_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "subject": "marked Sword Intent",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        1,
+        8
+       ],
+       [
+        11,
+        40,
+        2,
+        8
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.sword.severing_flying_formations_sword_step#thousand_sword_formation",
+    "tianxia.talent.sword.sovereign_sword_arts#myriad_sword_procession"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sword.heart_of_the_sword_sword_heart_evolution"
+     ],
+     "from_cl": 5
+    }
+   ]
+  }
+ },
+ "version.sword.ten_thousand_sword_controller": {
+  "activation": {
+   "economy": "no_action",
+   "button": true,
+   "needs": [
+    "uncommanded flying_sword"
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_summon",
+    "summon": "flying_sword",
+    "choose": "Shift a Flying Sword",
+    "required": true,
+    "uncommanded": true,
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 10
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp"
+    ],
+    "plus_range_ft": 30
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.sword.sword_drawing_stance_hand_bonus_action"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

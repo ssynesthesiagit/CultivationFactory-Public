@@ -1,24 +1,4 @@
-"""Classify a reaction's printed trigger text into a canonical kind.
-
-Reviewed reactions carry canonical ``activation.trigger_events`` and
-``activation.trigger_qualifiers`` sealed by the builder against their exact source trigger. Presentation changes never alter those
-mechanics. For unsealed/injected records, ``activation.trigger`` remains a legacy
-free-text fallback: only a fraction are phrased simply enough to run without
-a human reading the card (marks, terrain, stance, and equipment preconditions
-cannot be checked generically).  This module recognizes the small set of clean,
-common phrasings -- data in ``combat/rules/reaction_trigger_phrases.json``,
-owner-editable -- and classifies everything else as ``unsupported`` rather than
-guess.  A record whose printed sentence is not safe to parse (or whose export copy
-rewrites printed prose) may declare the same event in ``activation.trigger_reading``
-(reviewed_final.d; one event, or a list when the trigger names several, as in
-``trigger_readings.jsonl``'s ``events``), which :func:`readings_for` uses before any prose is read.
-Filters that ARE checked at runtime: melee/ranged, "you can see" style
-awareness (recorded but not enforced -- the engine does not track visibility),
-and a "within N feet" range.  Anything else the trigger mentions is not
-verified, matching how every other building block in this combat engine keeps
-its policy simple (combat/typed_reactions.py's module docstring).
-"""
-
+"""Use a reaction's declared events and qualifiers before classifying simple printed triggers."""
 from __future__ import annotations
 
 import re
@@ -29,8 +9,6 @@ from typing import Any
 
 from rule_files import rule_json
 
-from .trigger_overlay import from_model as _overlay_from_model, kind_for_event, own_action as _overlay_own_action
-from .trigger_overlay import lookup as _overlay_lookup, model_row as _overlay_model_row, rows_by_text
 
 RULES_PATH = Path(__file__).resolve().parent / "rules" / "reaction_trigger_phrases.json"
 SUMMONS_PATH = RULES_PATH.parent / "summons.json"
@@ -280,7 +258,7 @@ class TriggerMatch:
     # hooks enforce it (only kinds where the triggering creature is a fixed, single other actor).
     requires_mark: str | None = None
     requires_zone_los: str | None = None  # named, reactor-owned zone intersecting source-to-subject sight line
-    # A reading of the trigger (authority/typed_mechanics/trigger_readings.jsonl): the limits combat checks for it, beyond the ones above.
+    # A trigger reading: the limits combat checks for it, beyond the ones above.
     includes_self: bool | None = None       # "you or an ally"; None: the compiler reads the printed phrase
     any_subject: bool = False               # an ally_* kind that answers any creature ("damages a creature other than you")
     allies_only: bool = False               # only allies of the reactor (a willing creature, an ally's technique)
@@ -367,8 +345,6 @@ def classify_trigger(trigger: str | None) -> TriggerMatch:
     return TriggerMatch(kind="unsupported", **filters)
 
 
-_SELF_OBJECT = re.compile(r"\b(?:hits|misses|attacks|targets|damages|strikes)\s+you\b", re.I)
-_OTHERS_TOO = re.compile(r"\byou or\b|\ballies\b|\ban ally\b|\bwilling creature\b|\bnear to you\b", re.I)
 _YOU_OR_ALLY = re.compile(r"\byou or (?:an? |another |one )?(?:ally|allies)\b", re.I)
 
 
@@ -415,7 +391,6 @@ _CREATURE_KIND_TEXT = {
 _UNCHECKED_STATE = re.compile(r"\b(?:that|who) (?:is|are|you (?:damaged|hit|struck))\b|\binvolved in\b", re.I)
 
 
-READINGS_PATH = Path(__file__).resolve().parents[1] / "authority" / "typed_mechanics" / "trigger_readings.jsonl"
 _READING_FIELDS = {"range_ft", "natural_reach", "melee_reach", "crosses", "melee_only", "ranged_only", "includes_self", "any_subject", "self_only", "mark_on", "opportunity_only",
                    "min_move_ft", "source_within_reach", "requires_hearing_technique", "requires_sight", "outcome",
                    "toward", "needs", "requires_mark", "requires_zone_los", "requires_resource", "action", "source_name", "min_cost", "grappling", "at_step", "where"}
@@ -437,7 +412,7 @@ def _match_from_event(event: dict[str, Any], reading: str) -> TriggerMatch:
 
 
 #: A reviewed record's own trigger classification: ``activation.classification`` in the typed authority
-#: (reviewed_final.d), ``{"kinds": [...], plus any TriggerMatch limit field}``. The reviewed typing is the source
+#: (abilities), ``{"kinds": [...], plus any TriggerMatch limit field}``. The reviewed typing is the source
 #: of truth for what the reaction answers, exactly like the typed ``requires_sight``/``requires_shield`` qualifiers
 #: in combat/factory_compiler.py: a record that types it is not re-classified from its printed sentence, so the
 #: answer cannot change because the sentence was reworded.
@@ -475,51 +450,18 @@ def typed_classifications(mechanic: dict[str, Any]) -> list[TriggerMatch] | None
     return [replace(base, kind=str(kind), **fields) for kind in kinds]
 
 
-def declared_reading(mechanic: dict[str, Any]) -> list[TriggerMatch] | None:
-    """The record's own reviewed declaration of what its printed trigger means, one TriggerMatch per event,
-    or None.
-
-    A typed record may carry ``activation.trigger_reading`` (authority/typed_mechanics/reviewed_final.d):
-    the same event shape as a trigger_readings row (``kind`` plus limits such as ``range_ft``,
-    ``includes_self`` or ``requires_sight``, and optionally the ``reading`` sentence). A trigger that names
-    two events ("targets you with an attack or harmful effect") declares a list, as a trigger_readings row
-    does in its ``events`` -- the engine has a separate hook for each. The compiler then knows the engine
-    events without reading the printed prose, which matters for the public test copy: its export rewrites
-    printed prose into pseudo-words, so a sentence-only trigger classified there would drop the whole
-    reaction (and the ability's tests). It is a declaration, not a guess: the owner's sentence stays in
-    ``activation.trigger`` for display, and the reviewed reading stays here.
-    """
+def readings_for(mechanic: dict[str, Any]) -> list[TriggerMatch] | None:
+    """Explicit readings take priority; an empty event list means no runnable trigger."""
     activation = mechanic.get("activation") or {}
-    row = activation.get("trigger_reading")
-    rows = row if isinstance(row, list) else [row]
+    reading = activation.get("trigger_reading")
+    rows = reading if isinstance(reading, list) else [reading]
     matches = [_match_from_event(event, str(event.get("reading") or ""))
                for event in rows if isinstance(event, dict) and event.get("kind")]
-    return matches or None
-
-
-def readings_for(mechanic: dict[str, Any]) -> list[TriggerMatch] | None:
-    """Return the reviewed events for this mechanic's current printed trigger.
-
-    A declaration in typed data or sealed ``activation.trigger_events`` is
-    authoritative even if display prose is rewritten. Otherwise, the reviewed
-    row is keyed by mechanic id and the exact trigger hash, so edited prose does
-    not inherit stale semantics; absent a row, the phrase classifier decides.
-    """
-    activation = mechanic.get("activation") or {}
-    trigger = str(activation.get("trigger") or "")
-    declared = declared_reading(mechanic)
-    if declared is not None:
-        return declared
-    identity = str(mechanic.get("mechanic_id"))
-    row = rows_by_text(READINGS_PATH).get((identity, (mechanic.get("source") or {}).get("text_sha256") or ""))
-    # Sealed event grammar is mechanics, not display prose. Keep an available
-    # legacy reading's descriptive label while executing the sealed events.
-    # This path serves Yang completion/Overkindled and other reviewed readings.
+    if matches:
+        return matches
     if activation.get("trigger_events") is not None:
-        return [_match_from_event(event, (row or {}).get("reading") or "") for event in activation["trigger_events"]]
-    if row is None:
-        return None
-    return [_match_from_event(event, row.get("reading") or "") for event in row.get("events") or []]
+        return [_match_from_event(event, event.get("reading") or "") for event in activation["trigger_events"]]
+    return None
 
 
 def classify_mechanic_all(mechanic: dict[str, Any]) -> list[TriggerMatch]:
@@ -549,7 +491,7 @@ def classify_mechanic(mechanic: dict[str, Any]) -> TriggerMatch:
         # A reading is deliberate: its first runnable event stands for the reaction.
         return next((match for match in readings if match.runnable), readings[0] if readings else TriggerMatch(kind="unsupported"))
     trigger = (mechanic.get("activation") or {}).get("trigger")
-    result = _both(_classify_mechanic(mechanic, trigger), trigger)
+    result = _both(classify_trigger(trigger), trigger)
     sanity = _CREATURE_KIND_TEXT.get(result.kind)
     if sanity is not None and (not sanity[0].search(trigger or "") or (sanity[1] is not None and sanity[1].search(trigger or ""))
                                or _UNCHECKED_STATE.search(trigger or "")):
@@ -557,30 +499,3 @@ def classify_mechanic(mechanic: dict[str, Any]) -> TriggerMatch:
         # creature's failed save) and name no state combat cannot check ("a creature that is Off-Rhythm from you").
         return replace(result, kind="unsupported")
     return result
-
-
-def _classify_mechanic(mechanic: dict[str, Any], trigger: str | None) -> TriggerMatch:
-    base = classify_trigger(trigger)
-    if base.kind in {"temp_hp_gained", "benefit_gained"}:
-        return base  # explicit gain vocabulary wins over stale normalization
-    # The reactor's own hit or miss
-    # ("After you hit ...") is never an attack on the reactor, whatever the phrase classifier matched.
-    reading = _overlay_model_row(mechanic.get("mechanic_id"), (mechanic.get("source") or {}).get("text_sha256"))
-    if reading is not None and _overlay_own_action(reading) and not base.kind.startswith("own_"):
-        return replace(base, kind="unsupported")
-    # The normalized-trigger overlay (tools/normalize_triggers.py), matched to this
-    # mechanic's *current* trigger text.
-    row = _overlay_lookup(mechanic.get("mechanic_id"), (mechanic.get("source") or {}).get("text_sha256"))
-    if row is None:
-        return base
-    kind = kind_for_event(row["event"], row.get("subject"))
-    # A DeepSeek-normalized trigger can correct the phrase classifier (it read the whole trigger); the
-    # rule-based rows only fill gaps, and neither turns a working kind into "unsupported".
-    if kind == "unsupported" or (base.kind != "unsupported" and not _overlay_from_model(row)):
-        return base
-    # "A creature within reach misses you" is the reactor's own event: the model reading must not widen it to any ally
-    # (Counter Palm answered a miss on a teammate; Iron Forearm Guard had the same reading).
-    if base.kind in ("attacked", "hit", "missed", "damaged") and kind == f"ally_{base.kind}" and _SELF_OBJECT.search(trigger or "") \
-            and not _OTHERS_TOO.search(trigger or ""):
-        return base
-    return replace(base, kind=kind)

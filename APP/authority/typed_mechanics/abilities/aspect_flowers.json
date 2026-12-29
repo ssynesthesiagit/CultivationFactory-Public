@@ -1,0 +1,3493 @@
+{
+ "FLOWERS_BASE_FRAGRANCE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 15
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_FLOWERS_CULTIVATE_BLOSSOM": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "target": {
+   "text": "a willing creature, object, or space"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "On a willing creature",
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "ally",
+      "mark": "Blossom",
+      "duration": {
+       "kind": "one_hour"
+      }
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Blossom"
+      ],
+      "kind": "certain",
+      "name": "Pluck Blossom"
+     }
+    ]
+   },
+   {
+    "label": "On an unwilling foe",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Blossom",
+        "duration": {
+         "kind": "one_hour"
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "mark:Blossom"
+        ],
+        "kind": "certain",
+        "name": "Pluck Blossom"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "On a space",
+    "area": {
+     "shape": "sphere",
+     "size_ft": 5,
+     "centered_on_self": false
+    },
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Blossom",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      },
+      "mark": "Blossom",
+      "counts_as": "blossom",
+      "at_once": "pb",
+      "visual": {
+       "material": "flowers"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_FLOWERS_DELAYED_BLOOM": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_FLOWERS_FRAGRANT_VEIL": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "FLOWERS_BASE_FRAGRANCE",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "TAL_FLOWERS_FRAGRANT_VEIL",
+       "name": "Fragrant Veil",
+       "who": "any",
+       "rule": {
+        "check_mode": {
+         "Perception": "DISADVANTAGE"
+        }
+       },
+       "reading": "Disadvantage on sight/smell Perception checks inside."
+      }
+     ],
+     "obscured": "light"
+    }
+   }
+  ]
+ },
+ "TAL_FLOWERS_IMMEDIATE_BLOOM": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you create a Blossom"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_FLOWERS_LINGERING_FRAGRANCE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "effects": [],
+   "extra_cp": 2,
+   "group": "Fragrance",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Fragrance"
+   ],
+   "when": "use"
+  }
+ },
+ "TAL_FLOWERS_MEDICINAL_BLOSSOM": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When the Blossom blooms"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWERS_DELAYED_BLOOM"
+    ],
+    "options": [
+     {
+      "label": "Medicinal Blossom",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "origin_choice",
+        "mark": "Blossom",
+        "reach_ft": 60,
+        "only": true,
+        "uses_up": true
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Medicinal Blossom used",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "once_per_creature": true
+       },
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       }
+      ],
+      "range": {
+       "kind": "feet",
+       "feet": 5
+      }
+     }
+    ]
+   },
+   {
+    "of": [
+     "TAL_FLOWERS_CULTIVATE_BLOSSOM"
+    ],
+    "options": [
+     {
+      "label": "Medicinal Blossom, blooming at once",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Medicinal Blossom used",
+        "duration": {
+         "kind": "until_removed"
+        },
+        "once_per_creature": true
+       },
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_FLOWERS_PETAL_DART": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "slashing",
+       "poison"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "owner_chooses_type": true,
+      "source_name": "Petal Dart",
+      "source_feature": "petal_dart_damage_type",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Blossom",
+      "duration": {
+       "kind": "one_hour"
+      }
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Blossom"
+      ],
+      "kind": "certain",
+      "name": "Pluck Blossom"
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "TAL_FLOWERS_THOUSAND_PETAL_STORM": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "891182af16945516626cb403013a7a07e3c03c37a0ed45f5e9a7b980dfe438f8": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        8,
+        6
+       ],
+       [
+        15,
+        40,
+        10,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "blinded",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 20,
+    "on": "",
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.flowers.a_thorn_for_the_picking": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy plucks one of your dormant Blossoms.",
+   "trigger_reading": [
+    {
+     "kind": "mark_removed",
+     "by": "self",
+     "on": "enemy",
+     "where": {
+      "conditions": [
+       "blossom"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "attacker",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 22,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Blossom",
+      "duration": {
+       "kind": "one_hour"
+      }
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Blossom"
+      ],
+      "kind": "certain",
+      "name": "Pluck Blossom"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy hits an ally bearing one of your dormant Blossoms within 90 feet.",
+     "trigger_reading": [
+      {
+       "kind": "ally_hit",
+       "range_ft": 90,
+       "where": {
+        "subject": "marked Blossom"
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "ally",
+      "mark": "Blossom",
+      "count": 1
+     },
+     {
+      "type": "same_effects",
+      "of": "tianxia.talent.flowers.a_thorn_for_the_picking"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.blossom_of_the_final_breath_life_and_death_garden_miracle": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "ally",
+      "within_ft_of_first": 40,
+      "exclude_first": true,
+      "range_from_user": false,
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 8
+        }
+       }
+      ]
+     }
+    ],
+    "watcher": "any_creature",
+    "subject": "final_breath_blossom"
+   }
+  ],
+  "options": [
+   {
+    "label": "Wither the Crown",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "poison",
+       "necrotic"
+      ],
+      "immunity_as_resistance": true
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison",
+         "necrotic"
+        ],
+        "dice": {
+         "count": 15,
+         "sides": 10
+        },
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "final_breath_blossom",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "rule": {
+         "healing_halved": true,
+         "speed_halved": true
+        },
+        "turn_start_effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "poison",
+           "necrotic"
+          ],
+          "dice": {
+           "count": 5,
+           "sides": 10
+          },
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "poison",
+         "necrotic"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "duration": "instant"
+       },
+       {
+        "type": "healing_reduction",
+        "amount": "half",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Bloom the Sanctuary",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 60,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "32c8c64b999b8fd7878c8130b3a00a1b38d5b55963186d2dddd02f39176809ac": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": true,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "allies_in_area",
+      "dice": {
+       "count": 10,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "allies_in_area",
+      "condition": "poisoned"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "allies_in_area",
+      "condition": "diseased"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "allies_in_area",
+      "condition": "charmed"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "allies_in_area",
+      "condition": "frightened"
+     },
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "rider_repeat_group",
+        "name": "Fragrant vines",
+        "duration": "one_minute",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "charmed",
+          "duration": "one_minute",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "duration": "one_minute"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "prerequisite": "CL 17+, Garden of Infinite Blossoms, hidden floral scripture",
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.flowers.calming_perfume_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "FLOWERS_BASE_FRAGRANCE",
+     "triggers": [
+      {
+       "id": "calming:repeat",
+       "on": [
+        "start"
+       ],
+       "who": "ally",
+       "effects": [
+        {
+         "type": "repeat_save",
+         "conditions": [
+          "frightened"
+         ],
+         "count": "1"
+        },
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb",
+         "duration": "instant"
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "calming:intimidation",
+       "name": "Calming Perfume",
+       "who": "hostile",
+       "rule": {
+        "check_mode": {
+         "Intimidation": "DISADVANTAGE"
+        }
+       },
+       "reading": "Disadvantage on Charisma (Intimidation) checks while inside."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.flowers.exploding_seed_blossom": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "fc736d681d9bf69991a12869e60c750c771b4180d3775308706185c47af2871b": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "seed_swelling",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seed_ripe",
+      "label": "Exploding Seed: bursts at the end of this turn",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "seed_swelling"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Detonate now",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "piercing",
+         "poison"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ],
+        "dice": {
+         "count": 5,
+         "sides": 6
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "poisoned",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   },
+   {
+    "label": "At the end of your next turn",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "owner_sees": true
+     },
+     {
+      "type": "state",
+      "name": "seed_swelling",
+      "label": "Exploding Seed: swelling",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWERS_DELAYED_BLOOM"
+    ],
+    "options": [
+     {
+      "label": "Exploding Seed",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 3
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "origin_choice",
+        "mark": "Blossom",
+        "reach_ft": 60,
+        "only": true,
+        "uses_up": true
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "piercing",
+           "poison"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            5,
+            6
+           ],
+           [
+            10,
+            14,
+            7,
+            6
+           ],
+           [
+            15,
+            40,
+            9,
+            6
+           ]
+          ],
+          "dice": {
+           "count": 5,
+           "sides": 6
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "poisoned",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "applies_to": "creatures_in_area"
+       }
+      ],
+      "range": {
+       "kind": "self"
+      },
+      "area": {
+       "shape": "sphere",
+       "size_ft": 15,
+       "centered_on_self": true
+      }
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Exploding Seed bursts",
+    "state": "seed_ripe",
+    "economy": "no_action",
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 15,
+     "centered_on_self": true
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.flowers.exploding_seed_blossom",
+      "only": true
+     },
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "piercing",
+         "poison"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ],
+        "dice": {
+         "count": 5,
+         "sides": 6
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "poisoned",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "applies_to": "creatures_in_area"
+     },
+     {
+      "type": "state",
+      "name": "seed_burst",
+      "label": "Exploding Seed: burst",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "seed_ripe"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 30,
+     "reading": "You or a bud-bearing ally within 30 ft drops to 0 HP"
+    },
+    {
+     "kind": "drop_to_zero",
+     "reading": "You or a bud-bearing ally within 30 ft drops to 0 HP"
+    }
+   ],
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "team",
+    "actor": "false_death",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "invisible"
+     },
+     {
+      "type": "state",
+      "name": "false_death_over",
+      "label": "Flower of False Death: you attacked and are seen again",
+      "duration": "turn",
+      "applies_to": "target",
+      "ends": [
+       "false_death"
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Flower of False Death",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      }
+     ]
+    ],
+    "use_limit": "text:once per long rest per creature",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You drop to 0 HP",
+     "trigger_reading": {
+      "kind": "drop_to_zero"
+     }
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "self",
+      "keep": "2*cl"
+     },
+     {
+      "type": "condition",
+      "condition": "invisible",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "false_death",
+      "label": "Flower of False Death: Invisible until you attack",
+      "duration": "one_minute",
+      "applies_to": "self"
+     },
+     {
+      "type": "creature_passage",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "name": "Flower of False Death (ally)",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      }
+     ]
+    ],
+    "use_limit": "text:once per long rest per creature",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally bearing your Blossom within 30 feet drops to 0 HP",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 30,
+      "requires_mark": "Blossom",
+      "mark_on": "subject"
+     }
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": "2*cl"
+     },
+     {
+      "type": "condition",
+      "condition": "invisible",
+      "applies_to": "ally",
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "false_death",
+      "label": "Flower of False Death: Invisible until you attack",
+      "duration": "one_minute",
+      "applies_to": "ally"
+     },
+     {
+      "type": "creature_passage",
+      "applies_to": "ally",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "name": "Corpse-Blooming Flower",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 4
+      }
+     ]
+    ],
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A living creature dies within 60 feet",
+     "trigger_reading": {
+      "kind": "any_drop_to_zero",
+      "range_ft": 60,
+      "any_subject": true
+     }
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "target",
+      "zone_spec": {
+       "name": "Corpse-Blooming Flower",
+       "shape": "sphere",
+       "size_ft": 15,
+       "center": "impact",
+       "placed": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "triggers": [
+        {
+         "on": [
+          "start"
+         ],
+         "who": "ally",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "sides": 8
+           },
+           "formula": "key_ability_modifier"
+          }
+         ],
+         "id": "corpse-blooming flower:0",
+         "name": "Corpse-Blooming Flower"
+        },
+        {
+         "on": [
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 4,
+              "sides": 8
+             },
+             "damage_types": [
+              "necrotic",
+              "poison"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ],
+         "id": "corpse-blooming flower:1",
+         "name": "Corpse-Blooming Flower"
+        }
+       ],
+       "visual": {
+        "material": "flowers"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#fragrant_mirage": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "fragrant_mirage",
+    "label": "Fragrant Mirage",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "roll_target": {
+     "kind": "opportunity_attack",
+     "side": "target"
+    },
+    "type": "disadvantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "opportunity attacks against you",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "aimed",
+    "on": "enemy",
+    "of": [
+     "TAL_FLOWERS_PETAL_DART"
+    ],
+    "limit": "once_per_turn",
+    "self": [
+     "fragrant_mirage",
+     "inside fragrance"
+    ],
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "on": "this attack",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#layered_bouquet": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "zone_pair": {
+   "zone": "FLOWERS_BASE_FRAGRANCE",
+   "any": true
+  }
+ },
+ "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden#traveling_garden": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a Blossom blooms into an area"
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "area_made",
+    "by": "self",
+    "of": [
+     "tianxia.talent.flowers.thorned_bloom_conc_1_min_2_cp",
+     "tianxia.talent.flowers.exploding_seed_blossom",
+     "TAL_FLOWERS_DELAYED_BLOOM"
+    ],
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Traveling Garden: the Blossom moves with a creature (1 CP)",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "any",
+        "range_ft": 60,
+        "choice_name": "Traveling Garden",
+        "effects": [
+         {
+          "type": "if_target_state",
+          "states": [
+           "ally"
+          ],
+          "effects": [
+           {
+            "type": "anchor_area",
+            "area": [
+             "Thorned Bloom",
+             "Exploding Seed",
+             "Delayed Bloom"
+            ],
+            "on_target": true
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "save",
+            "ability": "wis",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "anchor_area",
+              "area": [
+               "Thorned Bloom",
+               "Exploding Seed",
+               "Delayed Bloom"
+              ],
+              "on_target": true
+             },
+             {
+              "type": "ongoing",
+              "condition": "traveling_garden",
+              "condition_label": "Traveling Garden: the Blossom moves with it",
+              "applies_to": "target",
+              "duration": "one_minute",
+              "rule": {},
+              "repeat_save": {
+               "ability": "WIS",
+               "when": "end"
+              }
+             }
+            ],
+            "on_success": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "min_cl": 7
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "on": "enemy",
+    "condition": "traveling_garden",
+    "effects": [
+     {
+      "type": "anchor_area",
+      "release": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.garden_of_infinite_blossoms_immortal_lotus_seed": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c3a782994818af0106d8bf1640beb4fd62941f688847b9469ae0465188d8d36f": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "menu",
+    "id": "garden_laws",
+    "name": "Garden of Infinite Blossoms",
+    "label": "Choose three garden laws",
+    "count": 3,
+    "cast_only": true,
+    "options": [
+     "Thorned Bloom",
+     "Poison Blossom",
+     "Temporary Hit Points",
+     "Drowsy",
+     "Clear a condition"
+    ],
+    "default": [
+     "Thorned Bloom",
+     "Poison Blossom",
+     "Temporary Hit Points"
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 60,
+    "on": "",
+    "duration": "concentration",
+    "menu_parts": [
+     {
+      "menu": "garden_laws",
+      "option": "Temporary Hit Points",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "name": "Garden of Infinite Blossoms: Temporary Hit Points",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "double_pb"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "menu": "garden_laws",
+      "option": "Thorned Bloom",
+      "difficult": "all",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "id": "Thorned Bloom",
+        "name": "Garden of Infinite Blossoms: Thorned Bloom",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "creatures_in_area",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "piercing"
+            ],
+            "dice": {
+             "count": 3,
+             "sides": 6
+            },
+            "dice_by_cl": [
+             [
+              1,
+              4,
+              3,
+              6
+             ],
+             [
+              5,
+              9,
+              5,
+              6
+             ],
+             [
+              10,
+              14,
+              7,
+              6
+             ],
+             [
+              15,
+              40,
+              9,
+              6
+             ]
+            ],
+            "flat": 0,
+            "formula": "none",
+            "duration": "instant"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "menu": "garden_laws",
+      "option": "Poison Blossom",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "id": "Poison Blossom",
+        "name": "Garden of Infinite Blossoms: Poison Blossom",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "count_formula": null,
+             "sides": 6,
+             "bonus": null,
+             "bonus_formula": null
+            },
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [
+             "poison"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant",
+            "dice_by_cl": [
+             [
+              1,
+              9,
+              4,
+              6
+             ],
+             [
+              10,
+              14,
+              6,
+              6
+             ],
+             [
+              15,
+              40,
+              8,
+              6
+             ]
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "poisoned",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "menu": "garden_laws",
+      "option": "Drowsy",
+      "inside": [
+       {
+        "id": "garden_drowsy",
+        "who": "hostile",
+        "name": "Garden of Infinite Blossoms: Drowsy",
+        "reading": "Drowsy: no Reactions, Disadvantage on Perception and Concentration.",
+        "rule": {
+         "no_reactions": true,
+         "check_mode": {
+          "Perception": "DISADVANTAGE"
+         },
+         "concentration_mode": "DISADVANTAGE"
+        }
+       }
+      ]
+     },
+     {
+      "menu": "garden_laws",
+      "option": "Clear a condition",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "id": "Clear a condition",
+        "name": "Garden of Infinite Blossoms: Clear a condition",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "select": "any",
+          "conditions": [
+           "blinded",
+           "charmed",
+           "deafened",
+           "frightened",
+           "grappled",
+           "paralyzed",
+           "petrified",
+           "poisoned",
+           "prone",
+           "restrained",
+           "stunned",
+           "burning",
+           "bleeding",
+           "sickened",
+           "silenced"
+          ],
+          "count": 1,
+          "choose_instance": true,
+          "on_success": "end"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "id": "Blossoms",
+      "name": "Garden of Infinite Blossoms: Blossoms",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "sides": 8
+          },
+          "damage_types": [
+           "piercing",
+           "poison"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "any",
+    "subject": "immortal_lotus_seed",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "formula": "5*cl"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      }
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "all",
+      "conditions": [
+       "poisoned",
+       "bleeding",
+       "diseased"
+      ],
+      "on_success": "end"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.immortal_lotus_seed",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "Immortal Lotus Seed",
+    "economy": "ritual",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 12,
+       "amount_formula": null
+      }
+     ]
+    ],
+    "range": {
+     "kind": "touch",
+     "feet": 5
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One willing creature"
+    },
+    "duration": {
+     "kind": "permanent"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "immortal_lotus_seed",
+      "label": "Immortal Lotus Seed: rises when it would die",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.garden_of_the_hundred_blossoms_flower_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 7,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6cfa20ac70d4c34b3ab97972d444f1855b3e0003242623e0e0c0aac4aa4c5cf5": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "id": "hundred:ally",
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Garden of the Hundred Blossoms",
+        "result": "starts its turn in your garden; choose its benefit",
+        "options": [
+         {
+          "label": "Temporary HP",
+          "effects": [
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "pb"
+           }
+          ],
+          "display_label": "Temporary HP equal to your proficiency bonus"
+         },
+         {
+          "label": "End Poisoned",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "poisoned"
+           }
+          ],
+          "display_label": "End the Poisoned condition"
+         },
+         {
+          "label": "Increase Speed",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": 10,
+            "expires_on": "END_OF_CURRENT_TURN"
+           }
+          ],
+          "display_label": "Increase Speed by 10 feet until the end of this turn"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "hundred:enemy",
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "poison"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         },
+         {
+          "type": "mark",
+          "mark": "Blossom",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "mark:Blossom"
+          ],
+          "kind": "certain",
+          "name": "Pluck Blossom"
+         },
+         {
+          "type": "condition",
+          "condition": "drowsy",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
+          "condition_data": {
+           "speed_delta": -10
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "follows_owner": true
+   }
+  ]
+ },
+ "tianxia.talent.flowers.lotus_garden_sovereign_support_control_apex_grounded": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "condition": "ignore_difficult",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "poisoned",
+     "charmed"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "poison"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "slashing",
+     "psychic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "lotus_garden",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "label": "Lotus-Garden Sovereign",
+    "rule": {
+     "mark_limit": {
+      "marks": [
+       "blossom"
+      ],
+      "double": true
+     }
+    },
+    "free_use": [
+     {
+      "of": [
+       "Delayed Bloom"
+      ],
+      "once": "turn",
+      "less": 2
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWERS_PETAL_DART"
+    ],
+    "while": "lotus_garden",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "slashing",
+      "poison"
+     ],
+     "on_hit": [
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Blossom",
+       "duration": {
+        "kind": "one_hour"
+       },
+       "stacking": "double_pb"
+      },
+      {
+       "type": "escape_option",
+       "guards": [
+        "mark:Blossom"
+       ],
+       "kind": "certain",
+       "name": "Pluck Blossom"
+      },
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "within_ft_of_first": 15,
+       "exclude_first": true,
+       "effects": [
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_FLOWERS_DELAYED_BLOOM"
+    ],
+    "effects": [
+     {
+      "type": "if_state",
+      "names": [
+       "lotus_garden"
+      ],
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.lotus_step_bonus_action_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_end_of_turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "ignore_difficult",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "until_end_of_turn",
+    "mode": "move",
+    "no_opportunity_attacks": true
+   }
+  ]
+ },
+ "tianxia.talent.flowers.petal_ward_reaction_30_ft_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You or an ally within 30 feet takes damage"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage_recipient_effects",
+    "effects": [
+     {
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "against": [
+        "poisoned"
+       ],
+       "abilities": [],
+       "preview": {
+        "kind": "save",
+        "group": "next saving throw against poison"
+       }
+      },
+      "type": "advantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "next saving throw against Poison",
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#beguiling_perfume": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "A creature that enters the Fragrance for the first time on a turn or starts its turn inside"
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "charmed",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN",
+      "condition_data": {
+       "rule": {
+        "attacks_have": "DISADVANTAGE"
+       }
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "its next attack roll",
+      "duration": "until_end_of_turn",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances#poison_blossom": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "An enemy that enters the Fragrance or starts its turn inside"
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "poison"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        6
+       ],
+       [
+        10,
+        14,
+        6,
+        6
+       ],
+       [
+        15,
+        40,
+        8,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "poisoned",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.scented_trace_8_hours_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "when the trace blooms"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 8,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "preparation_time": "8 hours",
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.flowers.soporific_pollen_2_cp": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "A creature that enters the Fragrance for the first time on a turn or starts its turn inside"
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "duration": "instant",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "drowsy",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN",
+      "condition_data": {
+       "speed_delta": -10,
+       "label": "Drowsy: Speed -10 feet, no Reactions, Disadvantage on Wisdom (Perception) checks",
+       "rule": {
+        "concentration_mode": null
+       }
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.flowers.spirit_lotus_blossom": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "summon",
+    "applies_to": "self",
+    "duration": "concentration",
+    "group": "spirit_lotus"
+   }
+  ]
+ },
+ "tianxia.talent.flowers.the_garden_changes_places": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "needs": "by 120 Blossom"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": null,
+    "requires_state": [
+     "inside Fragrant Veil",
+     "inside Fragrance"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Blossom",
+       "shape": "sphere",
+       "size_ft": 5,
+       "center": "departure",
+       "mark": "Blossom",
+       "counts_as": [
+        "blossom"
+       ],
+       "at_once": "pb",
+       "duration": {
+        "kind": "hours",
+        "amount": 1
+       },
+       "triggers": []
+      }
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      }
+     }
+    ],
+    "pair": {
+     "area": "Blossom",
+     "within_ft": 120,
+     "on_arrival": [
+      {
+       "type": "teleport",
+       "applies_to": "target",
+       "distance_ft": "any",
+       "nearest_center": true,
+       "unwilling": false
+      }
+     ]
+    },
+    "sight": false,
+    "prefer": "all"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.flowers.thorned_bloom_conc_1_min_2_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "surface_bound": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e7c59e474e64adc2c7a7c59d852cc7fefa233b7a8d03f59bb11152650df84269": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "difficult": "all",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "per_round": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "creatures_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "piercing"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 6
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            3,
+            6
+           ],
+           [
+            5,
+            9,
+            5,
+            6
+           ],
+           [
+            10,
+            14,
+            7,
+            6
+           ],
+           [
+            15,
+            40,
+            9,
+            6
+           ]
+          ],
+          "flat": 0,
+          "formula": "none",
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FLOWERS_DELAYED_BLOOM"
+    ],
+    "options": [
+     {
+      "label": "Thorned Bloom",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "origin_choice",
+        "mark": "Blossom",
+        "reach_ft": 60,
+        "only": true,
+        "uses_up": true
+       },
+       {
+        "type": "zone",
+        "difficult": "all",
+        "triggers": [
+         {
+          "on": [
+           "enter",
+           "start"
+          ],
+          "who": "hostile",
+          "per_round": false,
+          "effects": [
+           {
+            "type": "save",
+            "ability": "dex",
+            "dc": "technique_save_dc",
+            "applies_to": "creatures_in_area",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "piercing"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 6
+              },
+              "dice_by_cl": [
+               [
+                1,
+                4,
+                3,
+                6
+               ],
+               [
+                5,
+                9,
+                5,
+                6
+               ],
+               [
+                10,
+                14,
+                7,
+                6
+               ],
+               [
+                15,
+                40,
+                9,
+                6
+               ]
+              ],
+              "flat": 0,
+              "formula": "none",
+              "duration": "instant"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "half_damage"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "name": "Thorned Bloom"
+       }
+      ],
+      "range": {
+       "kind": "self"
+      },
+      "area": {
+       "shape": "sphere",
+       "size_ft": 10,
+       "centered_on_self": true,
+       "surface_bound": true
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "version.flowers.rooted_garden": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.flowers.thorned_bloom_conc_1_min_2_cp",
+      "tianxia.talent.flowers.scented_trace_8_hours_1_cp",
+      "tianxia.talent.flowers.soporific_pollen_2_cp",
+      "tianxia.talent.flowers.calming_perfume_1_cp",
+      "tianxia.talent.flowers.exploding_seed_blossom",
+      "tianxia.talent.flowers.poison_blossom_beguiling_perfume_fragrances",
+      "tianxia.talent.flowers.fragrant_mirage_layered_bouquet_traveling_garden",
+      "tianxia.talent.flowers.spirit_lotus_blossom",
+      "tianxia.talent.flowers.flower_of_false_death_corpse_blooming_flower_blossoms"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

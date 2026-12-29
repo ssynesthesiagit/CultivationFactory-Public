@@ -109,7 +109,6 @@ def _dice(text: str) -> tuple[DiceSpec, str]:
     return DiceSpec(count=int(match.group(1)), sides=int(match.group(2)), modifier=0), match.group(3).upper()
 
 
-
 def _treasure_row(treasure: dict[str, Any], key: str, inventory_key: str) -> dict[str, Any]:
     return {"item_id": treasure["chassis"]["item_id"], "name": treasure.get("name") or treasure["chassis"]["name"],
             "damage": treasure["chassis"]["damage"], "properties": treasure["chassis"].get("properties") or "", "weapon_family": treasure["chassis"].get("weapon_family"),
@@ -844,7 +843,7 @@ _GENERIC_POOL_NAMES = {"mark", "marks", "bearing", "essence", "momentum", "patte
 
 def _owner_labels(ids: list[str], mechanics: dict[str, Any], aspect_names: dict[str, str]) -> set[str]:
     """The Aspects, Foundations, Paths, Subpaths and Insights a character's abilities come from, labelled as
-    tools/type_resources.py labels a resource's owners."""
+    resources.json labels a resource's owners."""
     labels = set()
     for key in ids:
         mechanic = mechanics.get(key) or {}
@@ -893,7 +892,7 @@ def _referenced_resource_slugs(ids: list[str], mechanics: dict[str, Any]) -> set
 def _named_pools(ids: list[str], mechanics: dict[str, Any], resources: dict[str, Any], numbers: dict[str, Any],
                  foundation: dict[str, Any] | None, aspect_names: dict[str, str] | None = None) -> list[dict[str, Any]]:
     """Every named pool the character's own abilities gain, spend or cost: Devoured Essence, Charges, Merit Dice...
-    Their printed maximum and starting amount come from the authority's ``resources`` (tools/type_resources.py);
+    Their printed maximum and starting amount come from the authority's ``resources`` (resources.json);
     a combat resource each, so gains land, costs are paid and nothing runs free."""
     texts: list[str] = []
     for key in dict.fromkeys(ids):
@@ -2214,7 +2213,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     ``option_pick`` (owner 2026-09-26, step 14): which option of a split "Choose one" menu the character's
     reaction plan picked; without one, _default_reaction_option's pick for the trigger.
     One row per trigger the reaction answers (owner 2026-09-26, "i want all the reactions usable": a reading in
-    authority/typed_mechanics/trigger_readings.jsonl can name several, e.g. "knocked Prone or moved against your will");
+    activation.trigger_events can name several, e.g. "knocked Prone or moved against your will");
     they share the feature id, so the reaction plan, costs and once-limits treat them as the one reaction."""
     from .reaction_triggers import classify_mechanic_all, trigger_qualifiers
 
@@ -3202,8 +3201,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             action_numbers = {**source_numbers, "potency": potency["bonus_value"]}  # e.g. Qi Technique Potency
         action_numbers = {**action_numbers, **{number: action_numbers[number] + more for number, more in (mechanic.get("more_numbers") or {}).items()}}
         if len(options) >= 2 or options and (options[0].get("only_with") or all(effect.get("type") == "on_event" for effect in mechanic.get("effects") or [])):
-            # A "Choose one" ability (owner 2026-09-26, tools/type_options.py + factory_authoring
-            # .typed_structure.build_options): one action per printed option, sharing the base
+            # One action per printed option, sharing the base
             # ability's economy/cost/range/area/limits; the all-options action is never compiled, so
             # nothing applies every option at once any more (the bug tonight's tournament found).
             keys = []
@@ -4213,7 +4211,7 @@ def _conducted(actions: list[ActionDefinition], weapon_kinds: list[dict[str, Any
 def _deliver_with_weapons(actions: list[ActionDefinition], weapon_kinds: list[dict[str, Any]], mechanics: dict[str, Any],
                           diagnostics: list[str], mods: dict[str, int], paid_ft: int = 0) -> list[ActionDefinition]:
     """A talent whose own delivery is a weapon attack ("Make a melee weapon attack with an axe weapon. On a hit, the
-    attack deals its normal weapon damage", factory_authoring.typed_structure.weapon_delivery) attacks with the
+    attack deals its normal weapon damage") attacks with the
     character's best fitting weapon: that weapon's attack bonus, damage, enchantments, mastery and reach, plus the
     talent's own on-hit effects. A Special Attack ("Parent Action: Attack") is one more way to make that weapon's
     Attack action: every attack of it (Extra Attack) with the talent's rider on the first hit. Without a fitting
@@ -5250,7 +5248,6 @@ def zone_shape_costs(spec: dict[str, Any], talents: list[str]) -> dict[str, int]
     return shape_costs(spec, talents)
 
 
-
 @lru_cache(maxsize=None)
 def _typed_limits(authority: Path) -> dict[str, Any]:
     return {mid: row.get("use_limit") for mid, row in rule_json(authority)["mechanics"].items()}
@@ -5725,7 +5722,7 @@ _CORE_TARGETS = {"unarmed strike": ("natural", "grapple", "shove_push", "shove_p
 
 # Only additive hit riders can move their payment after the roll. Geometry,
 # replacement attacks, augment traits and future unknown fields retain variants.
-_PAID_HIT_FIELDS = {"schema", "source", "targets", "scope", "when", "optional", "limit", "group", "precondition",
+_PAID_HIT_FIELDS = {"targets", "scope", "when", "optional", "limit", "group", "precondition",
                     "extra_cp", "martial_focus", "cost", "effects", "options", "_choice", "_one_of", "_starts_on"}
 
 
@@ -5906,7 +5903,6 @@ def _unarmed_options(opportunity: ActionDefinition, short: str, actor_id: str, p
                     "equipment_hands_model": 1,
                     "expected_damage": 0, "requires_dropped_nearby": True}))
     return out
-
 
 
 def _one_handed_melee(weapon: dict[str, Any]) -> bool:
@@ -7131,11 +7127,21 @@ def _modifier_payments(modifier: dict[str, Any], base_costs: list[tuple[str, int
     return payments
 
 
+def modifier_adds_something(modifier: dict[str, Any] | None) -> bool:
+    if not modifier:
+        return False
+    return bool(modifier.get("effects") or modifier.get("damage_type") or modifier.get("damage_type_among") or modifier.get("add_range_ft") or modifier.get("range_ft")
+                or modifier.get("range_ft_by_cl")
+                or modifier.get("area_size_ft") or modifier.get("add_area_ft") or modifier.get("damage_die_steps")
+                or modifier.get("extra_attacks") or modifier.get("economy") or modifier.get("row_set")
+                or any(modifier.get(word) for word in ("range_times", "area_grows", "duration_times", "wall", "dc_plus", "attack_plus",
+                                                      "amount_plus", "turns_plus", "counter_disadvantage")))
+
+
 def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanics: dict[str, Any],
                     primary: str, pools: Any, automated: set[str] = frozenset(),
                     foundation_resource: dict[str, Any] | None = None,
                     option_index: dict[str, list[str]] | None = None) -> list[dict[str, Any]]:
-    from factory_authoring.typed_structure import modifier_adds_something
 
     for row in built.values():
         row["variants"] = []

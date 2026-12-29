@@ -88,7 +88,7 @@ def test_air_vector_talents_replace_wind_lash_instead_of_stacking_onto_every_vec
     Constitution-save silence was showing up on ALL THREE Wind Lash vector variants (Push 5 ft,
     Pull 5 ft, strip 5 ft of Speed) because its modifier had no cost/precondition, so factory_compiler.py's
     ``_free_and_harmless`` heuristic merged it into the base action instead of making it a distinct
-    choice. reviewed_final.d/elements.json now gives it a real precondition string so it forms its
+    choice. typed_mechanics/abilities now gives it a real precondition string so it forms its
     own "Wind Lash: <Vector> + Breath-Stealing Palm" variant, leaving the plain vectors alone."""
     bundle = _bundle("tianxia.aspect.air", ["AIR_BASE_WIND_LASH", "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting#breath_stealing_palm"])
     names = [row["display_name"] for row in bundle["action_catalog"]]

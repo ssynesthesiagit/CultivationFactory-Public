@@ -6,7 +6,7 @@ for resistances, immunities or type-triggered riders to see. The same rows in "R
 *target* damage UNTYPED even though the Unmaking aspect's own rule is that Ruin damage lands as Force.
 
 The rows are read from the generated authority the table actually ships (built from
-``authority/typed_mechanics/reviewed_final.d``), and are run through the real engine's typed executor and damage
+``typed_mechanics/abilities``), and are run through the real engine's typed executor and damage
 commit, so these tests fail on the base commit and pass with the reviewed rows that carry their type.
 """
 

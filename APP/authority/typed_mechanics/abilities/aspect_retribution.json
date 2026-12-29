@@ -1,0 +1,2574 @@
+{
+ "RETRIBUTION_BASE_COUNTERSTRIKE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "prepare_attack",
+    "name": "Counterstrike",
+    "duration": "until_start_of_next_turn",
+    "waits_for": [
+     {
+      "id": "attack",
+      "name": "begins an attack roll"
+     },
+     {
+      "id": "technique",
+      "name": "casts a spell or activates a technique"
+     },
+     {
+      "id": "leave",
+      "name": "willingly leaves its space"
+     },
+     {
+      "id": "ally",
+      "name": "targets an ally of yours within reach"
+     },
+     {
+      "id": "act",
+      "name": "takes a Bonus Action or uses an item"
+     },
+     {
+      "id": "check",
+      "name": "makes an opposed check"
+     }
+    ],
+    "count_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      10,
+      2
+     ],
+     [
+      11,
+      16,
+      3
+     ],
+     [
+      17,
+      40,
+      4
+     ]
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "riders": "Counter",
+      "name": "Counter talent",
+      "result": "prepares a Counterstrike",
+      "count": 1,
+      "allow_decline": true
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Counterstrike",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When a trigger you chose begins",
+     "trigger_reading": [
+      {
+       "kind": "attacked",
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "attack",
+         "any"
+        ]
+       }
+      },
+      {
+       "kind": "ally_attacked",
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "attack",
+         "ally",
+         "any"
+        ]
+       }
+      },
+      {
+       "kind": "creature_d20",
+       "rolls": [
+        "check"
+       ],
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "check",
+         "any"
+        ]
+       }
+      },
+      {
+       "kind": "leaves_space",
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "leave",
+         "any"
+        ]
+       }
+      },
+      {
+       "kind": "technique_used",
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "technique",
+         "any"
+        ]
+       }
+      },
+      {
+       "kind": "technique_used",
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "ally",
+         "any"
+        ],
+        "on": "ally"
+       }
+      },
+      {
+       "kind": "creature_acts",
+       "economies": [
+        "BONUS_ACTION"
+       ],
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "act",
+         "any"
+        ]
+       }
+      },
+      {
+       "kind": "technique_used",
+       "where": {
+        "prepared": "Counterstrike",
+        "for": [
+         "act",
+         "any"
+        ],
+        "item": true
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "prepared_riders",
+      "name": "Counterstrike",
+      "when": "before"
+     },
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "strike_with": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       },
+       {
+        "type": "response_use",
+        "group": "counterstrike",
+        "name": "Counterstrike",
+        "second_while": "two_answers_within_one_breath"
+       },
+       {
+        "type": "response_use",
+        "group": "counterstrike_turn",
+        "name": "Counterstrike",
+        "per": "turn"
+       },
+       {
+        "type": "regain_reaction"
+       },
+       {
+        "type": "prepared_riders",
+        "name": "Counterstrike",
+        "when": "hit"
+       }
+      ],
+      "on_miss": [
+       {
+        "type": "prepared_riders",
+        "name": "Counterstrike",
+        "when": "miss"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "replaces_attack": 1
+ },
+ "RETRIBUTION_BASE_MARTIAL_FOCUS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "RETRIBUTION_BASE_RETRIBUTION_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "TAL_RETRIBUTION_ANSWER_BEFORE_THE_QUESTION_IS_SPOKEN": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an enemy you perceive within 60 feet begins an Action, Bonus Action or movement",
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "trigger_reading": [
+    {
+     "kind": "creature_acts",
+     "range_ft": 60,
+     "requires_sight": true,
+     "economies": [
+      "ACTION",
+      "BONUS_ACTION",
+      "REACTION"
+     ]
+    },
+    {
+     "kind": "leaves_space",
+     "range_ft": 60,
+     "requires_sight": true
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "this Counterstrike",
+    "roll_target": {
+     "kind": "attack",
+     "next": true
+    },
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "charge",
+    "distance_ft": 60,
+    "turns": true,
+    "flash": true
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "strike_with": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "on_hit_bonus": null,
+      "inherit_damage_type": true
+     },
+     {
+      "type": "choose_effects",
+      "riders": "Counter",
+      "name": "Counter talent",
+      "result": "was hit",
+      "count": 2,
+      "allow_decline": true,
+      "act": "technique"
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "fail_act"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "next_d20_mode",
+      "applies_to": "target",
+      "mode": "DISADVANTAGE",
+      "kinds": [
+       "attack",
+       "check"
+      ],
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "the next attack against it",
+      "roll_target": {
+       "kind": "attack",
+       "vs": true,
+       "next": true
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TAL_RETRIBUTION_SET_UP": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "state.counterstrike",
+    "on": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "range_ft": 5,
+      "who": "hostile",
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "no_damage": true,
+        "on_miss": [],
+        "on_hit": [
+         {
+          "type": "held_at_distance",
+          "applies_to": "target",
+          "mode": "farther",
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "held_at_distance"
+          ],
+          "kind": "check",
+          "abilities": [
+           "STR",
+           "DEX"
+          ],
+          "skills": {
+           "STR": "Athletics",
+           "DEX": "Acrobatics"
+          },
+          "bonus": true,
+          "name": "Set Up"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.collect_the_unspent_blow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "condition": "state.counterstrike",
+    "on": "self",
+    "cause": "system:combat.expiration",
+    "optional": true,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": "reach",
+      "allow_none": true,
+      "choice_name": "Unspent Blow",
+      "effects": [
+       {
+        "type": "prepared_riders",
+        "from": "$event:ended_effect",
+        "when": "before"
+       },
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "strike_with": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true,
+          "applies_to": "target"
+         },
+         {
+          "type": "prepared_riders",
+          "from": "$event:ended_effect",
+          "when": "hit"
+         }
+        ],
+        "on_miss": [
+         {
+          "type": "prepared_riders",
+          "from": "$event:ended_effect",
+          "when": "miss"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.retribution.core_retribution_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.retribution.core_retribution_arts#chasing_assault": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#launching_uppercut"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "if_size_at_most",
+       "larger": 1,
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_melee",
+         "strike_with": "weapon",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "weapon_damage": true
+          },
+          {
+           "type": "launch",
+           "feet": 15,
+           "dice": [
+            4,
+            6
+           ]
+          }
+         ],
+         "on_miss": [
+          {
+           "type": "launch",
+           "feet": 15,
+           "dice": [
+            2,
+            6
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "own_hit",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "inherit_damage_type": true,
+         "on_hit_bonus": null
+        }
+       ],
+       "by": "ally",
+       "actor": "ally_launch",
+       "melee": true,
+       "limit": "once_per_turn"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.retribution.core_retribution_arts#reflexive_preparation": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "same_effects",
+    "of": "RETRIBUTION_BASE_COUNTERSTRIKE"
+   }
+  ]
+ },
+ "tianxia.talent.retribution.core_retribution_arts#thousand_tell_awareness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "Insight checks",
+      "duration": "until_removed",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Insight"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_focus_focus": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "prepare": {
+     "rows": [
+      {
+       "when": "hit",
+       "effects": [
+        {
+         "type": "choose_effects",
+         "name": "Counter Focus",
+         "result": "was hit by your Counterstrike",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Spend your Reaction to regain Martial Focus",
+           "effects": [
+            {
+             "type": "with_reaction",
+             "effects": [
+              {
+               "type": "gain_resource",
+               "resource_id": "resource:core.martial_focus",
+               "flat": 1,
+               "applies_to": "self"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#clinch": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Clinch",
+    "result": "was hit by your Counterstrike",
+    "count": 1,
+    "allow_decline": true,
+    "options": [
+     {
+      "label": "Spend your Reaction to grapple it",
+      "effects": [
+       {
+        "type": "with_reaction",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "STR_OR_DEX",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "grappled",
+            "applies_to": "target",
+            "until_escape": true,
+            "hold_kind": "ordinary_physical"
+           }
+          ],
+          "on_success": [],
+          "target_choice": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#dug_in_blow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance_next",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "from": "target",
+    "duration": "until_start_of_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#haymaker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "speech_damaged",
+      "duration": "until_removed"
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "on": "enemy",
+    "subject": "speech_damaged",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "speech_damaged"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "answers": [
+     {
+      "name": "Haymaker",
+      "free": true,
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When a creature with a damaged voice uses it",
+       "trigger_reading": {
+        "kind": "technique_used",
+        "where": {
+         "by": "enemy",
+         "actor": "speech_damaged",
+         "voice": true
+        }
+       }
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": 10,
+        "on_fail": [
+         {
+          "type": "fail_act",
+          "of": "technique"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "speech_damaged"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "speech_damaged",
+          "duration": "until_end_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#liver_shot": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "becomes": 5,
+    "duration": "until_end_of_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#powerful_counter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "formula": "none",
+    "inherit_damage_type": true,
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      1,
+      8
+     ],
+     [
+      11,
+      40,
+      1,
+      10
+     ]
+    ],
+    "per_forgone_attack": true,
+    "on_hit_bonus": null
+   },
+   {
+    "type": "paid_option",
+    "when": "before",
+    "name": "Powerful Counter: expend Martial Focus for Advantage",
+    "ways": [
+     [
+      {
+       "resource_id": "resource:core.martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "this Counterstrike",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#raging_bull": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "charge",
+    "distance_ft": "half_speed",
+    "when": "before"
+   }
+  ]
+ },
+ "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#terrifying_hook": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "frightened",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.retribution.court_of_the_awaiting_blade_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "99a6a1be42cc51ebee1f98ca248bcde561b6d5d4c54d9482b9d5b4ab3d9324e0": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "one_minute",
+    "follows_owner": true
+   },
+   {
+    "type": "state",
+    "name": "court_of_the_awaiting_blade",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "while": "court_of_the_awaiting_blade",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        2,
+        8
+       ],
+       [
+        15,
+        40,
+        3,
+        8
+       ]
+      ],
+      "inherit_damage_type": true
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "prepare": {
+     "while": "court_of_the_awaiting_blade",
+     "count": 1,
+     "rows": [
+      {
+       "when": "before",
+       "where": {
+        "subject": "hurt_team"
+       },
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "this Counterstrike",
+         "roll_target": {
+          "kind": "attack",
+          "next": true
+         },
+         "duration": "until_end_of_turn"
+        }
+       ]
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "if_state",
+      "names": [
+       "court_of_the_awaiting_blade"
+      ],
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true,
+        "optional": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.cross_counter_reaction_when_a_foe_makes_an_opportunity_attack_against_you_expend_focus": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a foe makes an Opportunity Attack against you",
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "where": {
+     "opportunity": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "strike_with": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "this Opportunity Attack",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.retribution.headfake_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.retribution.intercepting_strike_guard": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "When a melee attack or a physical projectile comes within your reach",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "source_within_reach": false,
+     "where": {
+      "melee": true
+     }
+    },
+    {
+     "kind": "attacked",
+     "source_within_reach": false,
+     "where": {
+      "melee": false,
+      "weapon": true
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "source_within_reach": false,
+     "range_ft": 5,
+     "where": {
+      "melee": true
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "source_within_reach": false,
+     "range_ft": 5,
+     "where": {
+      "melee": false,
+      "weapon": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "negate_attack",
+    "contest": "attack"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "prepare": {
+     "waits_for": [
+      {
+       "id": "intercept",
+       "name": "a melee attack or projectile within reach, to intercept it"
+      }
+     ]
+    },
+    "answers": [
+     {
+      "name": "Intercepting Strike",
+      "activation": {
+       "economy": "reaction",
+       "trigger": "When a melee attack or a physical projectile comes within your reach",
+       "trigger_reading": [
+        {
+         "kind": "attacked",
+         "source_within_reach": false,
+         "where": {
+          "melee": true,
+          "prepared": "Counterstrike",
+          "for": [
+           "intercept"
+          ]
+         }
+        },
+        {
+         "kind": "attacked",
+         "source_within_reach": false,
+         "where": {
+          "melee": false,
+          "weapon": true,
+          "prepared": "Counterstrike",
+          "for": [
+           "intercept"
+          ]
+         }
+        },
+        {
+         "kind": "ally_attacked",
+         "source_within_reach": false,
+         "range_ft": 5,
+         "where": {
+          "melee": true,
+          "prepared": "Counterstrike",
+          "for": [
+           "intercept"
+          ]
+         }
+        },
+        {
+         "kind": "ally_attacked",
+         "source_within_reach": false,
+         "range_ft": 5,
+         "where": {
+          "melee": false,
+          "weapon": true,
+          "prepared": "Counterstrike",
+          "for": [
+           "intercept"
+          ]
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "negate_attack",
+        "contest": "attack"
+       },
+       {
+        "type": "response_use",
+        "group": "counterstrike",
+        "name": "Counterstrike",
+        "second_while": "two_answers_within_one_breath"
+       },
+       {
+        "type": "response_use",
+        "group": "counterstrike_turn",
+        "name": "Counterstrike",
+        "per": "turn"
+       },
+       {
+        "type": "prepared_riders",
+        "name": "Counterstrike",
+        "when": "intercept"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.sovereign_counter_timing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.retribution.sovereign_counter_timing#heaven_reading_stillness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "prepare": {
+     "waits_for": [
+      {
+       "id": "any",
+       "name": "begins ANY hostile action within reach"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.retribution.sovereign_counter_timing#returning_blade_across_empty_ground": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike#raging_bull"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "state",
+       "name": "returning_blade",
+       "duration": "until_end_of_turn",
+       "when": "before"
+      },
+      {
+       "type": "charge",
+       "distance_ft": "speed",
+       "turns": true,
+       "when": "before"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.retribution.sovereign_counter_timing#sovereign_counter_stance": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "sovereign_counter_stance",
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "amount": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "while": "sovereign_counter_stance",
+    "effects": [
+     {
+      "type": "same_effects",
+      "of": "RETRIBUTION_BASE_COUNTERSTRIKE"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "while": "sovereign_counter_stance",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "dice": {
+       "count": 3,
+       "sides": 10
+      },
+      "on_hit_bonus": null,
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "prepare": {
+     "while": "sovereign_counter_stance",
+     "riders": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.retribution.sovereign_counter_timing#two_answers_within_one_breath": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.retribution.court_of_the_awaiting_blade_domain"
+    ],
+    "from_cl": 17,
+    "effects": [
+     {
+      "type": "state",
+      "name": "two_answers_within_one_breath",
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "from_cl": 17,
+    "prepare": {
+     "while": "two_answers_within_one_breath",
+     "rows": [
+      {
+       "when": "hit",
+       "stays": true,
+       "effects": []
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#intense_conditioning": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "conditioned_$act",
+      "label": "Conditioned",
+      "duration": "one_minute"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "answers": [
+     {
+      "name": "Intense Conditioning",
+      "free": true,
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When it tries that action again",
+       "trigger_reading": [
+        {
+         "kind": "attacked",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_attack"
+         }
+        },
+        {
+         "kind": "ally_attacked",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_attack"
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "fail_act"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "name": "Intense Conditioning",
+      "free": true,
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When it tries that action again",
+       "trigger_reading": [
+        {
+         "kind": "creature_d20",
+         "where": {
+          "on": "enemy",
+          "subject": "conditioned_check"
+         },
+         "rolls": [
+          "check"
+         ]
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "fail_act"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "name": "Intense Conditioning",
+      "free": true,
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When it tries that action again",
+       "trigger_reading": [
+        {
+         "kind": "leaves_space",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_leave"
+         }
+        }
+       ]
+      },
+      "use_limit": "once_per_turn",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "fail_act"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "name": "Intense Conditioning",
+      "free": true,
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When it tries that action again",
+       "trigger_reading": [
+        {
+         "kind": "technique_used",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_technique"
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "fail_act"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "name": "Intense Conditioning",
+      "free": true,
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When it tries that action again",
+       "trigger_reading": [
+        {
+         "kind": "creature_acts",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_act"
+         },
+         "economies": [
+          "BONUS_ACTION"
+         ]
+        },
+        {
+         "kind": "technique_used",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_act",
+          "item": true
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "fail_act"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "name": "Intense Conditioning",
+      "free": true,
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When it tries that action again",
+       "trigger_reading": [
+        {
+         "kind": "ally_attacked",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_ally"
+         }
+        },
+        {
+         "kind": "technique_used",
+         "where": {
+          "by": "enemy",
+          "actor": "conditioned_ally",
+          "on": "ally"
+         }
+        }
+       ]
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "fail_act"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#launching_uppercut": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "if_size_at_most",
+    "larger": 1,
+    "effects": [
+     {
+      "type": "launch",
+      "feet": 15,
+      "dice": [
+       2,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "ally",
+    "actor": "ally_launch",
+    "melee": true,
+    "limit": "once_per_turn"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Ally Launch",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "use_limit": "once_per_turn",
+    "target": {
+     "kind": "ally"
+    },
+    "effects": [
+     {
+      "type": "general_flight",
+      "applies_to": "target",
+      "speed_ft": "walk",
+      "duration": "until_end_of_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "ally_launch",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn",
+      "label": "Launched: +1d8 on its next plunging strike"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#patient_breath": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "condition": "state.counterstrike",
+    "on": "self",
+    "of": [
+     "system:combat.expiration"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1,
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#read_the_tell": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "Insight checks against the creature you read",
+      "duration": "until_start_of_next_turn",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Insight"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#spell_breaker": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_acting",
+    "of": "technique",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "damage_dealt",
+      "on_fail": [
+       {
+        "type": "fail_act",
+        "of": "technique"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#unbroken_preparation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "from_cl": 7,
+    "prepare": {
+     "rows": [
+      {
+       "when": "miss",
+       "stays": true,
+       "effects": [
+        {
+         "type": "regain_reaction"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.retribution.stand_in_my_guard": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "needs": [
+    "counterstrike"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "remove_condition",
+    "condition": "state.counterstrike",
+    "applies_to": "self"
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "range_ft": 90,
+    "exclude_self": true,
+    "count": 3,
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "state",
+      "name": "stand_in_my_guard",
+      "applies_to": "target",
+      "label": "Stand in My Guard",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Intercepting Strike",
+    "lent_to": "stand_in_my_guard",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A melee attack or physical projectile comes within 30 feet",
+     "trigger_reading": [
+      {
+       "kind": "attacked",
+       "range_ft": 30,
+       "where": {
+        "self": "stand_in_my_guard",
+        "melee": true
+       }
+      },
+      {
+       "kind": "attacked",
+       "range_ft": 30,
+       "where": {
+        "self": "stand_in_my_guard",
+        "weapon": true
+       }
+      },
+      {
+       "kind": "ally_attacked",
+       "range_ft": 30,
+       "where": {
+        "self": "stand_in_my_guard",
+        "melee": true
+       }
+      },
+      {
+       "kind": "ally_attacked",
+       "range_ft": 30,
+       "where": {
+        "self": "stand_in_my_guard",
+        "weapon": true
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.stand_in_my_guard"
+     },
+     {
+      "type": "negate_attack",
+      "contest": "attack",
+      "on_success": [
+       {
+        "type": "temp_hp",
+        "applies_to": "protected",
+        "formula": "5*pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.sucker_punch_focus": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When your Opportunity Attack hits",
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "opportunity": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "counterstrike",
+    "name": "Counterstrike",
+    "second_while": "two_answers_within_one_breath"
+   },
+   {
+    "type": "response_use",
+    "group": "counterstrike_turn",
+    "name": "Counterstrike",
+    "per": "turn"
+   },
+   {
+    "type": "regain_reaction"
+   },
+   {
+    "type": "choose_effects",
+    "riders": "Counter",
+    "name": "Counter talent",
+    "result": "was hit by your Sucker Punch",
+    "count": 1,
+    "allow_decline": false,
+    "act": "leave"
+   }
+  ],
+  "tags": [
+   "Focus"
+  ],
+  "free": true
+ },
+ "tianxia.talent.retribution.tight_guard_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "dodge",
+    "self": "shieldless",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "min_cl": 11,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "state.counterstrike",
+    "on": "self",
+    "self": "shieldless",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "min_cl": 11,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.retribution.violent_pressure_bonus_action_when_preparing_counterstrike": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null
+  },
+  "cost": [],
+  "use_limit": "text:once per target per long rest",
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "while_active": [
+   {
+    "name": "Violent Pressure",
+    "state": "counterstrike",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "use_limit": "text:once per target per long rest",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "frightened",
+        "duration": "until_end_of_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "version.retribution.pugilist_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "RETRIBUTION_BASE_COUNTERSTRIKE"
+    ],
+    "change": {
+     "match": {
+      "strike_with": "weapon"
+     },
+     "set": {
+      "strike_with": "unarmed",
+      "attack_kind": "unarmed",
+      "unarmed_step_to": 12,
+      "mundane": false
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.retribution.counter_talents_apply_1_to_a_prepared_counterstrike"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

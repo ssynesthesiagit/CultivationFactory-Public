@@ -1,0 +1,2685 @@
+{
+ "QIWEAVING_BASE_HARMONIC_PACKAGE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "QIWEAVING_BASE_MINOR_QI_ARTS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_QIWEAVING_APPLY_MODULATION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_QIWEAVING_QI_BOND": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": {
+   "any_side": true,
+   "text": "One creature, object, or Active Qi Pattern"
+  },
+  "effects": [
+   {
+    "type": "choose_willing",
+    "harmful": true,
+    "applies_to": "target",
+    "target_only": true,
+    "range_ft": 30,
+    "consent_text": "A sensing and transfer thread attaches to you while the caster concentrates (up to 1 minute); it carries the Bond talents.",
+    "unwilling_save": {
+     "ability": "con",
+     "dc": "technique_save_dc"
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "qi_bond",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_QIWEAVING_READ_CURRENT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you apply this Bond talent",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_QIWEAVING_RETURN_THE_TEN_THOUSAND_CURRENTS_TO_ONE_BREATH": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "unweave_patterns",
+    "creatures": true,
+    "hostile": true,
+    "each": true,
+    "check": {
+     "name": "Qiweaving Check",
+     "pattern": true,
+     "advantage": true,
+     "bonus": 5
+    },
+    "feedback": {
+     "dice": {
+      "count": 4,
+      "sides": 10
+     },
+     "most": 3,
+     "ability": "con",
+     "damage_types": [
+      "force"
+     ],
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "no_cp_spend",
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "condition",
+       "condition": "costly_breath",
+       "applies_to": "target",
+       "condition_data": {
+        "label": "Return the Ten Thousand Currents: its techniques cost 2 more CP",
+        "rule": {
+         "cost_plus": {
+          "amount": 2
+         }
+        }
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   },
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 4
+      },
+      "resource_id": "cp"
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "hostile",
+      "kinds": [
+       "any"
+      ],
+      "count": 1,
+      "choose_instance": true,
+      "on_success": "end"
+     }
+    ],
+    "who": "ally",
+    "in_area": true,
+    "range_ft": 120,
+    "choice_name": "Allies who breathe in",
+    "exclude_self": true
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TAL_QIWEAVING_TURBULENT_FIELD": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "centered_on_self": true,
+   "size_ft": 5,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6599c77a3282cfbf9bfade024d9f6c9ca9bef5f6ab89630a5a99eebf69ee7838": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": true
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 5,
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "technique"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "duration": "special",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "turbulent",
+          "applies_to": "target",
+          "expires_on": "CONCENTRATION_END"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            10,
+            2,
+            8
+           ],
+           [
+            11,
+            16,
+            3,
+            8
+           ],
+           [
+            17,
+            40,
+            4,
+            8
+           ]
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 8
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_QIWEAVING_UNWEAVE_PATTERN": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "A pattern on a creature",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "kinds": [
+       "any"
+      ],
+      "spares_secret": true,
+      "count": 1,
+      "choose_instance": true,
+      "check": {
+       "name": "Qiweaving Check",
+       "pattern": true,
+       "boost": {
+        "plus": 2,
+        "max_formula": "pb"
+       }
+      },
+      "on_success": "end"
+     }
+    ]
+   },
+   {
+    "label": "A pattern on the ground",
+    "effects": [
+     {
+      "type": "suppress_area",
+      "check": {
+       "name": "Qiweaving Check",
+       "pattern": true,
+       "boost": {
+        "plus": 2,
+        "max_formula": "pb"
+       }
+      },
+      "section": "all",
+      "end": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.a_spool_of_loose_qi": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "pattern_unwoven",
+    "by": "self",
+    "of": [
+     "TAL_QIWEAVING_UNWEAVE_PATTERN"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "loose_qi",
+      "label": "Spool of loose Qi",
+      "applies_to": "self",
+      "holds": "trigger_damage",
+      "keeps": "best",
+      "most": 8,
+      "ends_with_scene": true,
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "while_active": [
+   {
+    "name": "A Spool of Loose Qi",
+    "state": "loose_qi",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "a_spool_of_loose_qi",
+      "applies_to": "target",
+      "duration": "until_removed",
+      "condition_data": {
+       "label": "A Spool of Loose Qi: its next technique costs less",
+       "ends_with_scene": true,
+       "rule": {
+        "cost_cut": {
+         "aspect": "any",
+         "amount": "held_in_loose_qi",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.loose_qi",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.additional_qiweaving_package_repeatable": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "its next Concentration save",
+    "evidence": "Disadvantage on its next Concentration save",
+    "roll_target": {
+     "kind": "concentration",
+     "next": true,
+     "preview": {
+      "kind": "save",
+      "group": "its next concentration save"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control#circuit_lock": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp"
+    ],
+    "options": [
+     {
+      "label": "Usual",
+      "effects": []
+     },
+     {
+      "label": "with Circuit Lock",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "circuit_lock",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Circuit Lock: no single technique of more Cultivation Points than the weaver's Proficiency Bonus",
+           "rule": {
+            "cp_cap": {
+             "most": "pb"
+            }
+           }
+          },
+          "duration": "until_end_of_your_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control#grand_unweaving": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "unweave_patterns",
+    "creatures": true,
+    "check": {
+     "name": "Qiweaving Check",
+     "pattern": true
+    }
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control#reversible_pattern": {
+  "activation": {
+   "economy": "bonus_action",
+   "reversible": 2
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "each_area",
+    "area": "any",
+    "choose": true,
+    "count": 1,
+    "flip": true,
+    "effects": []
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control#seize_pattern": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_countered",
+    "by": "self",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 2
+     }
+    ],
+    "of": [
+     "tianxia.talent.qiweaving.meridian_grammar_counterweave"
+    ],
+    "effects": [
+     {
+      "type": "counter_technique",
+      "seized": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control#shared_reservoir": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "text:once per long rest per creature",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Give CP",
+    "effects": [
+     {
+      "type": "spend_pool_scaled",
+      "resource_id": "cp",
+      "maximum_formula": "pb",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "ally",
+        "resource_id": "cp",
+        "formula": "pool_spent"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Take CP",
+    "effects": [
+     {
+      "type": "spend_pool_scaled",
+      "resource_id": "cp",
+      "maximum_formula": "pb",
+      "from": "target",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "cp",
+        "formula": "pool_spent"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "any_creature",
+   "requires_mark": "qi_bond",
+   "text": "a willing bonded ally"
+  }
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control#turbulent_backlash": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When a hostile creature fails its saving throw against your Turbulent Field",
+   "requirement": null,
+   "modifies": "Turbulent Field",
+   "trigger_reading": {
+    "kind": "creature_save_failed",
+    "where": {
+     "by": "self",
+     "of": [
+      "TAL_QIWEAVING_TURBULENT_FIELD"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "formula": "pb+key",
+    "damage_types": [
+     "force"
+    ]
+   },
+   {
+    "type": "ongoing",
+    "condition": "turbulent_backlash",
+    "applies_to": "target",
+    "rule": {
+     "concentration_mode": "DISADVANTAGE",
+     "next": true
+    },
+    "turn_start_effects": [],
+    "duration": "instant",
+    "expires_on": "UNTIL_REMOVED"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.qiweaving.core_unweaving_control#twin_aspect_modulation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.qiweaving.gentle_modulation_1_cp",
+     "tianxia.talent.qiweaving.distant_modulation_1_cp",
+     "tianxia.talent.qiweaving.stable_modulation_1_cp",
+     "tianxia.talent.qiweaving.foundation_weave_arts#retune_current"
+    ],
+    "paired_joined": true
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.court_of_ten_thousand_currents_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "court_of_ten_thousand_currents",
+    "applies_to": "creatures_in_area",
+    "follows_owner": true,
+    "duration": "concentration",
+    "triggers": [],
+    "inside": [
+     {
+      "who": "self",
+      "rule": {
+       "check_mode": {
+        "Qiweaving Check": "ADVANTAGE"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_paid",
+    "by": "self",
+    "modified_by": [
+     "tianxia.talent.qiweaving.gentle_modulation_1_cp",
+     "tianxia.talent.qiweaving.distant_modulation_1_cp",
+     "tianxia.talent.qiweaving.stable_modulation_1_cp",
+     "tianxia.talent.qiweaving.foundation_weave_arts#retune_current"
+    ],
+    "inside": "court_of_ten_thousand_currents",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "flat": 1
+     }
+    ],
+    "once_group": "court_currents_refund"
+   },
+   {
+    "type": "on_event",
+    "event": "paid",
+    "by": "self",
+    "inside": "court_of_ten_thousand_currents",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "flat": 1
+     }
+    ],
+    "once_group": "court_currents_refund",
+    "of": [
+     "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.dazing_unweave_1_cp_on_successful_counter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_countered",
+    "by": "self",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "int",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "dazed_weaving",
+        "rule": {
+         "attacks_have": "DISADVANTAGE",
+         "saves_against_it": "ADVANTAGE"
+        },
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.distant_modulation_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you activate a aspect technique with a range of at least 10 feet",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_aspect_technique",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "Modulation",
+   "precondition": "a aspect technique with a range of at least 10 feet",
+   "extra_cp": 1,
+   "add_range_ft": 30,
+   "effects": [],
+   "add_range_ft_by_cl": [
+    [
+     1,
+     10,
+     30
+    ],
+    [
+     11,
+     40,
+     60
+    ]
+   ],
+   "any_aspect": true,
+   "target_requires": {
+    "min_range_ft": 10
+   },
+   "one_a_turn": "apply_modulation"
+  }
+ },
+ "tianxia.talent.qiweaving.draw_current_action_0_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "needs_target": "not marked pb Drained Current"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature",
+   "requires_mark": "qi_bond",
+   "text": "an unwilling bonded foe"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "spend_resource",
+      "applies_to": "target",
+      "resource_id": "cp",
+      "flat": 1,
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        1
+       ],
+       [
+        11,
+        99,
+        2
+       ]
+      ]
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "flat": 1,
+      "resource_expires": "end_of_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Drained Current",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      },
+      "stacking": "PB"
+     },
+     {
+      "type": "mark",
+      "mark": "Drained Current",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      },
+      "stacking": "PB",
+      "min_cl": 11
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.false_completion_1_cp_on_successful_counter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.qiweaving.feed_current_action_or_bonus_action": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature",
+   "requires_mark": "qi_bond",
+   "text": "a willing bonded ally"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Feed",
+    "effects": [
+     {
+      "type": "spend_pool_scaled",
+      "resource_id": "cp",
+      "maximum_formula": "pb",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "ally",
+        "resource_id": "cp",
+        "formula": "pool_spent",
+        "resource_expires": "one_minute"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Feed as a Bonus Action",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "spend_pool_scaled",
+      "resource_id": "cp",
+      "maximum_formula": "pb",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "ally",
+        "resource_id": "cp",
+        "formula": "pool_spent",
+        "resource_expires": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A willing ally within 30 feet activates a technique",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 30,
+    "allies": true
+   },
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "range_ft": 30,
+     "allies": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts#conductive_touch": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You hit a creature with a melee or Unarmed Strike attack",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "melee": true,
+     "subject": "not marked qi_bond"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "qi_bond",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts#open_circuit": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "suppress_area",
+    "others": true,
+    "section": "all",
+    "bond": {
+     "type": "mark",
+     "mark": "qi_bond",
+     "applies_to": "target",
+     "duration": {
+      "kind": "concentration"
+     },
+     "bonus": 2
+    }
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts#regulated_breathing": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": "text:once per short rest per creature",
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "repeat_save",
+    "applies_to": "ally",
+    "conditions": [
+     "turbulent"
+    ],
+    "count": 1,
+    "bonus": "key_ability_modifier"
+   }
+  ],
+  "target": {
+   "text": "One willing creature within 30 feet whose circulation is unstable, turbulent, poisoned by Qi deviation, or suffering from a temporary backlash effect"
+  }
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts#retune_current": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_aspect_technique",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Modulation",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [],
+   "any_aspect": true,
+   "target_requires": {
+    "damage_types_any": [
+     "acid",
+     "cold",
+     "fire",
+     "lightning",
+     "necrotic",
+     "psychic",
+     "radiant",
+     "thunder"
+    ]
+   },
+   "damage_type_among": [
+    "acid",
+    "cold",
+    "fire",
+    "lightning",
+    "necrotic",
+    "psychic",
+    "radiant",
+    "thunder"
+   ],
+   "one_a_turn": "apply_modulation"
+  }
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts#sever_link": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_QIWEAVING_UNWEAVE_PATTERN"
+    ],
+    "options": [
+     {
+      "label": "Sever Link: one mark, thread or tether",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "any",
+        "kinds": [
+         "mark"
+        ],
+        "count": 1,
+        "choose_instance": true,
+        "check": {
+         "name": "Qiweaving Check",
+         "boost": {
+          "plus": 2,
+          "max_formula": "pb"
+         }
+        },
+        "on_success": "end"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.foundation_weave_arts#stabilizing_circuit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.qiweaving.stable_modulation_1_cp"
+    ],
+    "modifier": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "save",
+      "against": [
+       "concentration"
+      ],
+      "amount": "pb",
+      "consume": "next",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.friend_in_the_storm_turbulence": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_QIWEAVING_TURBULENT_FIELD"
+    ],
+    "effects": [
+     {
+      "type": "rider_choose_area_recipients",
+      "spare": "key"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Friend in the Storm: swap an ally",
+    "economy": "bonus_action",
+    "activation": {
+     "needs": "standing turbulent field"
+    },
+    "effects": [
+     {
+      "type": "rider_choose_area_recipients",
+      "spare": "key",
+      "swap": "turbulent field"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.gentle_modulation_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you activate a aspect technique that affects an area"
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_aspect_technique",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Modulation",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "rider_choose_area_recipients",
+     "spare": "key"
+    }
+   ],
+   "any_aspect": true,
+   "target_requires": {
+    "has_area": true
+   },
+   "all_targets": true,
+   "one_a_turn": "apply_modulation"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation"
+    ],
+    "options": [
+     {
+      "label": "Gentle Modulation",
+      "effects": [
+       {
+        "type": "rider_choose_area_recipients",
+        "spare": "key"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.meridian_grammar_counterweave": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A foe within 60 feet activates a technique",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 60
+   },
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    },
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "counter_technique",
+    "check": {
+     "name": "Qiweaving Check",
+     "pattern": true,
+     "boost": {
+      "plus": 2,
+      "max_formula": "pb"
+     }
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_QIWEAVING_UNWEAVE_PATTERN",
+     "TAL_QIWEAVING_QI_BOND"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.paired_resonance_harmonic": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "pair_marks",
+      "name": "Paired Resonance"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.quiet_modulation_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.qiweaving.quiet_the_flaw_turbulence_reaction_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.qiweaving.shared_cost_scripture_harmonic": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "text:PB times per long rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_aspect_technique",
+   "any_aspect": true,
+   "all_targets": true,
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "augment",
+   "precondition": "",
+   "effects": [],
+   "extra_cp": -1,
+   "target_requires": {
+    "joins_aspects": true
+   }
+  }
+ },
+ "tianxia.talent.qiweaving.sovereign_qiweaver_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 3,
+    "evidence": "+3 AC"
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "sovereign_qiweaver",
+    "label": "Sovereign Qiweaver Incarnation",
+    "range_for": {
+     "TAL_QIWEAVING_UNWEAVE_PATTERN": 120,
+     "TAL_QIWEAVING_QI_BOND": 120
+    }
+   },
+   {
+    "type": "ongoing",
+    "condition": "sovereign_weaving",
+    "applies_to": "self",
+    "rule": {
+     "check_mode": {
+      "Qiweaving Check": "ADVANTAGE"
+     },
+     "check_bonus": {
+      "Qiweaving Check": "pb"
+     }
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "pattern_unwoven",
+    "by": "self",
+    "limit": "once_per_turn",
+    "while": "sovereign_qiweaver",
+    "effects": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "flat": 2
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.qiweaving.sovereign_weave_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "Concentration",
+    "evidence": "Advantage on Concentration",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.sovereign_weave_arts#calm_the_wild_meridian": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "conditions": [
+     "turbulent"
+    ],
+    "select": "any",
+    "check": {
+     "name": "Qiweaving Check",
+     "default_dc": 10
+    },
+    "on_success": "suppress",
+    "success_rounds": 10,
+    "on_failure": "none"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.qiweaving.sovereign_weave_arts#heaven_tuned_modulation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_aspect_technique",
+   "any_aspect": true,
+   "all_targets": true,
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "augment",
+   "precondition": "",
+   "effects": [],
+   "needs": [
+    "tianxia.talent.qiweaving.gentle_modulation_1_cp",
+    "tianxia.talent.qiweaving.distant_modulation_1_cp",
+    "tianxia.talent.qiweaving.stable_modulation_1_cp",
+    "tianxia.talent.qiweaving.foundation_weave_arts#retune_current"
+   ],
+   "options": [
+    {
+     "label": "+30 ft range",
+     "effects": [],
+     "modifier": {
+      "add_range_ft": 30,
+      "target_requires": {
+       "min_range_ft": 5
+      }
+     }
+    },
+    {
+     "label": "+5 ft radius",
+     "effects": [],
+     "modifier": {
+      "area_grows": {
+       "line": 0,
+       "wall": 0,
+       "cone": 0,
+       "other": 5
+      },
+      "target_requires": {
+       "has_area": true
+      }
+     }
+    },
+    {
+     "label": "+1 round",
+     "effects": [],
+     "modifier": {
+      "turns_plus": 1
+     }
+    },
+    {
+     "label": "+PB damage or healing",
+     "effects": [],
+     "modifier": {
+      "amount_plus": "pb"
+     }
+    },
+    {
+     "label": "harder to counter",
+     "effects": [],
+     "modifier": {
+      "counter_disadvantage": true
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.qiweaving.sovereign_weave_arts#rewrite_the_returning_breath": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A willing ally within 60 feet spends CP",
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "allies": true
+    }
+   ],
+   "trigger_qualifiers": {
+    "min_cp_cost": 1
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "target",
+    "flat": 1,
+    "resource_id": "cp"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Returning breath",
+    "count": 1,
+    "options": [
+     {
+      "label": "Temp HP",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb+key"
+       }
+      ]
+     },
+     {
+      "label": "10-ft free shift",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true
+       }
+      ]
+     },
+     {
+      "label": "Advantage on Concentration",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "Concentration saving throws",
+        "duration": "until_end_of_turn",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [
+          "concentration"
+         ],
+         "abilities": [],
+         "preview": {
+          "kind": "save",
+          "group": "concentration saving throws"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.qiweaving.sovereign_weave_arts#world_circuit_severance": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "unweave_patterns",
+    "radius_ft": 120,
+    "creatures": true,
+    "hostile": true,
+    "count": "pb",
+    "check": {
+     "name": "Qiweaving Check",
+     "pattern": true,
+     "advantage": true
+    },
+    "on_failure": "suppress"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.qiweaving.stable_modulation_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you activate a aspect technique that requires Concentration",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "concentration",
+     "next": true,
+     "preview": {
+      "kind": "save",
+      "group": "your first Concentration save"
+     }
+    },
+    "type": "advantage",
+    "on": "your first Concentration save for that technique before the start of your next turn"
+   }
+  ],
+  "modifier": {
+   "targets": [],
+   "scope": "any_aspect_technique",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "Modulation",
+   "precondition": "",
+   "extra_cp": 1,
+   "any_aspect": true,
+   "target_requires": {
+    "concentration": true
+   },
+   "all_targets": true,
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "concentration",
+      "next": true,
+      "preview": {
+       "kind": "save",
+       "group": "next concentration saving throw"
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "next Concentration saving throw",
+     "duration": "until_start_of_next_turn",
+     "duration_by_cl": [
+      [
+       1,
+       10,
+       "until_start_of_your_next_turn"
+      ],
+      [
+       11,
+       40,
+       "until_end_of_your_next_turn"
+      ]
+     ]
+    }
+   ],
+   "one_a_turn": "apply_modulation"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.qiweaving.foundation_weave_arts#borrowed_modulation"
+    ],
+    "options": [
+     {
+      "label": "Stable Modulation",
+      "effects": [
+       {
+        "type": "advantage",
+        "on": "Concentration saving throws",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "concentration",
+         "next": true
+        },
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.throttle_current_bonus_action_0_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature",
+   "requires_mark": "qi_bond",
+   "text": "an unwilling bonded foe"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "throttled_current",
+      "applies_to": "target",
+      "condition_data": {
+       "label": "Throttled Current: its next technique costs 1 more CP",
+       "rule": {
+        "cost_plus": {
+         "amount": 1,
+         "only": "next"
+        }
+       }
+      },
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.qiweaving.turbulence_in_a_single_thread": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "count": 1,
+   "requires_state": "marked qi_bond|inside Turbulent Field"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 30,
+       "sides": 10
+      }
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Turbulence",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "to": "first",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "split_attack": "Turbulence",
+      "who": "hostile",
+      "count": 1,
+      "within_ft_of_first": 60,
+      "range_from_user": false,
+      "sight": false
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "pattern_unwoven",
+    "by": "self",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
+    "limit": "once_per_turn",
+    "unless": "sovereign_qiweaver",
+    "effects": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        10,
+        2,
+        10
+       ],
+       [
+        11,
+        16,
+        3,
+        10
+       ],
+       [
+        17,
+        40,
+        4,
+        10
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ]
+ },
+ "version.qiweaving.gentle_circuit_keeper": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.qiweaving.feed_current_action_or_bonus_action"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "ally",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.qiweaving.draw_current_action_0_cp",
+    "tianxia.talent.qiweaving.core_unweaving_control#turbulent_backlash"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.feed_current_action_or_bonus_action"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.qiweaving.martial_meridian_tool": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "without": [
+    "QIWEAVING_BASE_MINOR_QI_ARTS"
+   ],
+   "brings": {
+    "tianxia.talent.qiweaving.foundation_weave_arts#conductive_touch": 1
+   }
+  }
+ },
+ "version.qiweaving.pure_unweaver": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "without": [
+    "TAL_QIWEAVING_TURBULENT_FIELD"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.qiweaving.dazing_unweave_1_cp_on_successful_counter",
+      "tianxia.talent.qiweaving.false_completion_1_cp_on_successful_counter",
+      "tianxia.talent.qiweaving.vicious_unweave_1_cp_on_successful_unweave_counter_1_turn"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "TAL_QIWEAVING_UNWEAVE_PATTERN": 1
+   }
+  }
+ },
+ "version.qiweaving.unstable_meridian_savant": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_paid",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.qiweaving"
+    ],
+    "limit": "fight",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "self",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          10,
+          2,
+          8
+         ],
+         [
+          11,
+          16,
+          3,
+          8
+         ],
+         [
+          17,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "concentration"
+        },
+        "on": "Concentration saving throws",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_QIWEAVING_TURBULENT_FIELD"
+    ],
+    "set": {
+     "area": {
+      "size_ft": 10
+     }
+    },
+    "damage": {
+     "dice": 1
+    },
+    "zone": {
+     "distance_ft": 10
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "TAL_QIWEAVING_TURBULENT_FIELD": 1
+   }
+  }
+ }
+}

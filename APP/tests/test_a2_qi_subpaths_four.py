@@ -30,7 +30,7 @@ def damage(engine, source, actor):
 
 
 # CL scaling is printed (rules_text: 3d6 at CL11, 4d6 at CL17) and typed as
-# dice_by_cl in reviewed_final.d/zz_a2_qi_subpaths_4.json, read by the general
+# dice_by_cl in typed_mechanics/abilities, read by the general
 # effect_dice path (typed_amounts.effect_dice in typed_executor.damage_roll /
 # _half_save_damage). The retired add-on's qi_subpaths_scaling hook rewrote the
 # same counts, but the typed table is the live source.

@@ -1,0 +1,4379 @@
+{
+ "KARMA_BASE_LEDGER_EYE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "conditions"
+    ]
+   }
+  ]
+ },
+ "TAL_KARMA_INVOKE_THE_LEDGER": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "a foe"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Debt",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "harmful": true,
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "amount": "-1d4",
+      "consume": "next",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "kind": "debt",
+      "harmful": true,
+      "max_cl": 9
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "amount": "-1d8",
+      "consume": "next",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "kind": "debt",
+      "harmful": true,
+      "min_cl": 10
+     }
+    ]
+   },
+   {
+    "label": "Grace",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Grace Imprint",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "amount": "1d4",
+      "consume": "next",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "kind": "grace",
+      "harmful": false,
+      "max_cl": 9
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "amount": "1d6",
+      "consume": "next",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "kind": "grace",
+      "harmful": false,
+      "min_cl": 10
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_KARMA_RECORD_THE_DEED": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Witness a meaningful Cause within range",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "range_ft": 60,
+    "reading": "Witness a meaningful Cause within range"
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "record_the_deed",
+    "name": "Record the Deed",
+    "second_while": "karma_court|karma_sovereign_form"
+   },
+   {
+    "type": "mark",
+    "mark": "Debt Imprint",
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "stacking": {
+     "cap": "PB",
+     "shared": "Karmic Imprint"
+    }
+   }
+  ],
+  "answers": [
+   {
+    "name": "Record the Deed",
+    "activation": {
+     "economy": "reaction",
+     "trigger_reading": [
+      {
+       "kind": "healed",
+       "range_ft": 60,
+       "includes_self": true,
+       "where": {
+        "by": "team",
+        "on": "team",
+        "to": "actor"
+       }
+      },
+      {
+       "kind": "temp_hp_gained",
+       "range_ft": 60,
+       "includes_self": true,
+       "where": {
+        "by": "team",
+        "on": "team",
+        "to": "actor"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "record_the_deed",
+      "name": "Record the Deed",
+      "second_while": "karma_court|karma_sovereign_form"
+     },
+     {
+      "type": "mark",
+      "mark": "Grace Imprint",
+      "stance": "helpful",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "stacking": {
+       "cap": "PB",
+       "shared": "Karmic Imprint"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_KARMA_SETTLE_MINOR_ACCOUNT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Debt: spend an Imprint",
+    "target": {
+     "text": "One creature with your Debt Imprint",
+     "requires_mark": "Debt Imprint"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "harmful": true,
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          8
+         ],
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Debt: karmic probe",
+    "cost": [],
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Grace: heal",
+    "target": {
+     "text": "One ally with your Grace Imprint",
+     "requires_mark": "Grace Imprint"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Grace Imprint",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ]
+   },
+   {
+    "label": "Grace: shelter",
+    "target": {
+     "text": "One ally with your Grace Imprint",
+     "requires_mark": "Grace Imprint"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Grace Imprint",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "double_pb",
+      "dice": {
+       "bonus_formula": "key_ability_modifier"
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "frightened"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_KARMA_SEVER_THE_KARMIC_THREAD": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "ally",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 10
+      }
+     }
+    ],
+    "actor": "severed_from_karma"
+   }
+  ],
+  "options": [
+   {
+    "label": "Sever a creature's karma",
+    "target": {
+     "kind": "creature",
+     "text": "One creature"
+    },
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "radiant"
+      ]
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "dice": {
+         "count": 15,
+         "sides": 10
+        }
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "count": "all",
+        "on_success": "end"
+       },
+       {
+        "type": "sever_calls",
+        "applies_to": "target"
+       },
+       {
+        "type": "ongoing",
+        "applies_to": "target",
+        "condition": "severed_from_karma",
+        "condition_label": "Severed from karma",
+        "duration": "one_minute",
+        "rule": {
+         "healing_denied": true,
+         "temp_hp_denied": true,
+         "no_ally_help": true
+        },
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "dice": {
+         "count": 5,
+         "sides": 10
+        }
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Cut one curse, oath or bond",
+    "target": {
+     "kind": "creature",
+     "text": "One creature"
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "choose_instance": true,
+      "spares_secret": false,
+      "on_success": "end",
+      "check": {
+       "name": "Cultivation Check",
+       "ordinary_below_cl": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Cut a summoning tether",
+    "target": {
+     "kind": "creature",
+     "text": "One summoned creature"
+    },
+    "effects": [
+     {
+      "type": "sever_calls",
+      "applies_to": "target",
+      "harmful": true,
+      "of": "target",
+      "check": {
+       "name": "Cultivation Check",
+       "ordinary_below_cl": true
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.karma.a_kindness_passed_along": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "team",
+    "on": "team",
+    "actor": "marked Grace Imprint",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 5
+     }
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Grace Imprint",
+      "applies_to": "attacker"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 90,
+      "exclude_first": true,
+      "exclude_doer": true,
+      "requires_state": [
+       "wounded"
+      ],
+      "sight": false,
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "trigger_damage",
+        "most": {
+         "formula": "4*cl"
+        }
+       },
+       {
+        "type": "if_target_state",
+        "of": "attacker",
+        "marks": [
+         "Red Thread"
+        ],
+        "effects": [
+         {
+          "type": "if_marked",
+          "mark": "Red Thread",
+          "effects": [
+           {
+            "type": "gain_resource",
+            "applies_to": "target",
+            "resource_id": "cp",
+            "flat": 3
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "exclude_self": true
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "creature_save_failed",
+     "allies": true,
+     "range_ft": 60
+    },
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Burden: settled after the fight (a favor owed, or 6d10 Psychic damage)",
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "target"
+     },
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "target",
+      "keep": "3*cl"
+     }
+    ]
+   },
+   {
+    "label": "Burden: 2 Debt Imprints now",
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "target"
+     },
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "target",
+      "keep": "3*cl"
+     },
+     {
+      "type": "mark",
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "count": 2,
+      "stacking": {
+       "cap": "PB",
+       "shared": "Karmic Imprint"
+      },
+      "harmful": false
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#mandate_of_heaven": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "days",
+   "amount": 30,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#no_lie_before_the_ledger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 60,
+    "on": "",
+    "duration": "concentration"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.karma.both_sides_of_the_ledger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": "near 120 Grace Imprint"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": "marked Debt Imprint"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "range_ft": 120,
+    "count": 1,
+    "requires_mark": "Grace Imprint",
+    "sight": false,
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Grace Imprint",
+      "applies_to": "target"
+     },
+     {
+      "type": "state",
+      "name": "ledger_credit",
+      "applies_to": "target",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "exclude_self": true
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Debt Imprint",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "radiant"
+      ]
+     },
+     {
+      "type": "spend_pool_scaled",
+      "from": "target",
+      "resource_id": "cp",
+      "maximum_formula": "8",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "range_ft": 120,
+        "count": 1,
+        "choose": false,
+        "requires_state": [
+         "ledger_credit"
+        ],
+        "effects": [
+         {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "applies_to": "target",
+          "formula": "pool_spent"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "state.ledger_credit"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "spend_pool_scaled",
+      "from": "target",
+      "resource_id": "cp",
+      "maximum_formula": "4",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "range_ft": 120,
+        "count": 1,
+        "choose": false,
+        "requires_state": [
+         "ledger_credit"
+        ],
+        "effects": [
+         {
+          "type": "gain_resource",
+          "resource_id": "cp",
+          "applies_to": "target",
+          "formula": "pool_spent"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "state.ledger_credit"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "harmful": true,
+    "mark": "Debt Imprint",
+    "applies_to": "target",
+    "count": 3
+   },
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Chain of Consequence",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "on_event",
+      "event": "damaged",
+      "on": "any",
+      "to": "actor",
+      "mark": "Chain of Consequence",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Chain of Consequence",
+        "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "trigger_damage_to_cl_x10",
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "creature",
+   "requires_mark": "Debt Imprint",
+   "text": "One creature carrying at least three of your Debt Imprints"
+  }
+ },
+ "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#judgment_writ": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": "Target carries at least one of your Debt Imprints or has broken one of your Oath talents"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Judgment Writ",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     },
+     {
+      "type": "on_event",
+      "event": "damaged",
+      "on": "team",
+      "to": "actor",
+      "mark": "Judgment Writ",
+      "limit": "once_per_turn",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "formula": "pb"
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "kind": "creature",
+   "requires_mark": "Debt Imprint"
+  }
+ },
+ "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#trial_of_the_ledger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "on_trial",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {},
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "ongoing",
+      "condition": "brief_trial",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {}
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "radiant"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "duration": "instant"
+     }
+    ],
+    "on": "team",
+    "actor": "on_trial",
+    "to": "actor",
+    "limit": "once_per_turn"
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "healed",
+     "temp_hp_gained"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "double_pb"
+     }
+    ],
+    "on": "enemy",
+    "actor": "on_trial",
+    "to": "actor",
+    "limit": "once_per_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "brief_trial",
+      "applies_to": "target"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "formula": "pb+key_ability_modifier"
+     }
+    ],
+    "on": "team",
+    "actor": "brief_trial",
+    "to": "actor"
+   }
+  ],
+  "target": {
+   "kind": "creature",
+   "requires_mark": [
+    "Debt Imprint",
+    "Grace Imprint"
+   ],
+   "mark_count": 2
+  }
+ },
+ "tianxia.talent.karma.clean_hands_reaction_delayed_price_reaction_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature acting under another's will harms you or an ally",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 120,
+     "where": {
+      "actor": [
+       "charmed",
+       "commander within 120"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "creature"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "record_the_deed",
+    "name": "Record the Deed",
+    "second_while": "karma_court|karma_sovereign_form"
+   },
+   {
+    "type": "mark",
+    "mark": "Debt Imprint",
+    "applies_to": "commander",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "stacking": {
+     "cap": "PB",
+     "shared": "Karmic Imprint"
+    }
+   }
+  ],
+  "allow_self_source": true,
+  "answers": [
+   {
+    "name": "Delayed Price",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "Your Karma talent is about to damage a foe",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "any_subject": true,
+      "range_ft": 600,
+      "where": {
+       "by": "self",
+       "on": "enemy",
+       "aspects": [
+        "tianxia.aspect.karma"
+       ]
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1,
+       "amount_formula": null
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "defer_damage",
+      "applies_to": "ally"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.karma.court_of_cause_and_effect_karma_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 7,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3656dbf6146b7b51d2deaaa1d4c4d9b27783d39ec9fe011620eaf07a00f1d460": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "follows_owner": true,
+    "holds_marks": [
+     "Debt Imprint",
+     "Grace Imprint"
+    ],
+    "inside": [
+     {
+      "who": "ally",
+      "is": "marked grace imprint",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "value": 1
+       }
+      ],
+      "rule": {
+       "save_bonus": {
+        "bonus": 1
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "karma_court",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Court of Cause and Effect"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "actor": "marked",
+    "on": "ally",
+    "within_ft": 30,
+    "to": "actor",
+    "while": "karma_court",
+    "limit": "once_per_turn_per_target",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Debt Imprint",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_KARMA_RECORD_THE_DEED"
+    ],
+    "while": "karma_court",
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     },
+     "use_limit": null,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Witness a meaningful Cause within range",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "includes_self": true,
+       "range_ft": 120,
+       "reading": "Witness a meaningful Cause within range"
+      }
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "record_the_deed",
+       "name": "Record the Deed",
+       "second_while": "karma_court|karma_sovereign_form"
+      },
+      {
+       "type": "mark",
+       "mark": "Debt Imprint",
+       "applies_to": "attacker",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "stacking": {
+        "cap": "PB",
+        "shared": "Karmic Imprint"
+       }
+      }
+     ],
+     "answers": [
+      {
+       "activation": {
+        "economy": "reaction",
+        "trigger": "An ally heals or shelters another creature within range",
+        "trigger_reading": [
+         {
+          "kind": "healed",
+          "range_ft": 120,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         },
+         {
+          "kind": "temp_hp_gained",
+          "range_ft": 120,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         }
+        ]
+       },
+       "effects": [
+        {
+         "type": "response_use",
+         "group": "record_the_deed",
+         "name": "Record the Deed",
+         "second_while": "karma_court|karma_sovereign_form"
+        },
+        {
+         "type": "mark",
+         "mark": "Grace Imprint",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": {
+          "cap": "PB",
+          "shared": "Karmic Imprint"
+         },
+         "harmful": false
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft#break_the_crooked_oath": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft#debt_follows_the_hand": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature somebody commands harms you or an ally",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 60,
+     "where": {
+      "actor": [
+       "summoned",
+       "commander within 60"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "record_the_deed",
+    "name": "Record the Deed",
+    "second_while": "karma_court|karma_sovereign_form"
+   },
+   {
+    "type": "mark",
+    "mark": "Debt Imprint",
+    "applies_to": "commander",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "stacking": {
+     "cap": "PB",
+     "shared": "Karmic Imprint"
+    }
+   }
+  ],
+  "target": {
+   "kind": "creature"
+  }
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft#debt_follows_the_hand_break_the_crooked_oath": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft#grace_shelters_the_innocent": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An ally you can see within 60 feet fails a saving throw",
+   "requirement": null,
+   "trigger_events": []
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft#karmic_exchange": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within 60 feet rolls an attack roll, ability check, or saving throw",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "creature_d20",
+     "range_ft": 60,
+     "rolls": [
+      "attack",
+      "check",
+      "save"
+     ],
+     "requires_mark": "Debt Imprint"
+    },
+    {
+     "kind": "creature_d20",
+     "range_ft": 60,
+     "rolls": [
+      "attack",
+      "check",
+      "save"
+     ],
+     "includes_self": true,
+     "requires_mark": "Grace Imprint",
+     "allies": true
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": []
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft#merit_becomes_armor": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Grace Imprint",
+    "applies_to": "target"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "target",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against frightened"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "on": "saving throws against Frightened",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "merit_armor",
+    "label": "Merit Becomes Armor",
+    "applies_to": "target",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "support",
+    "by": "team",
+    "actor": "merit_armor",
+    "to_another": true,
+    "to": "actor",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "team",
+    "actor": "merit_armor",
+    "to_another": true,
+    "to": "actor",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "requires_mark": "Grace Imprint"
+  }
+ },
+ "tianxia.talent.karma.grace_exchange_oathcraft#oath_of_mutual_defense": {
+  "activation": {
+   "economy": "ritual",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 8,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "ally",
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "state",
+      "name": "mutual_defense",
+      "label": "Oath of Mutual Defense",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 8
+      }
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Oath of Mutual Defense: take half the damage",
+    "lent_to": "mutual_defense",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "Another bound ally within 60 feet takes damage",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "range_ft": 60,
+      "where": {
+       "subject": "mutual_defense",
+       "self": "mutual_defense"
+      }
+     }
+    },
+    "cost": [],
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "redirect_damage_to_self",
+      "half": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.karma.grace_repaid_reaction_60_ft_1_cp_1_grace": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a Grace-bearing ally takes damage",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "any_subject": true,
+    "range_ft": 60,
+    "mark_on": "subject",
+    "requires_mark": "Grace Imprint",
+    "reading": "A Grace-bearing ally takes damage"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Grace Imprint",
+    "applies_to": "ally",
+    "count": 1
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 60,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#burden_of_deeds": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Target carries at least one of your Debt Imprints",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "ongoing",
+      "condition": "burden_of_deeds",
+      "condition_label": "Burden of Deeds",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {
+       "attack_penalty": -1,
+       "save_penalty": -1,
+       "no_reactions": true,
+       "check_mode": {
+        "ALL": "DISADVANTAGE"
+       }
+      },
+      "speed_delta": -5,
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      },
+      "per_mark": "Debt Imprint"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "options": [],
+  "target": {
+   "requires_mark": "Debt Imprint"
+  }
+ },
+ "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Debt Imprint",
+    "applies_to": "target",
+    "count": 1,
+    "harmful": true
+   },
+   {
+    "type": "mark",
+    "mark": "Debt Written on Bone",
+    "applies_to": "target",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "harmful": true
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "any",
+    "to": "actor",
+    "mark": "Debt Written on Bone",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Debt Written on Bone",
+      "applies_to": "target"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Debt Written on Bone",
+      "count": 1,
+      "harmful": true,
+      "options": [
+       {
+        "label": "2d8 + key modifier Psychic damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "psychic"
+          ],
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier"
+         }
+        ]
+       },
+       {
+        "label": "No Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "No Advantage on its attacks",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "no_advantage",
+          "condition_label": "Debt Written on Bone: no Advantage",
+          "applies_to": "target",
+          "duration": "until_end_of_current_turn",
+          "condition_data": {
+           "rule": {
+            "no_advantage": true
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature with your Debt Imprint",
+   "requires_mark": "Debt Imprint"
+  }
+ },
+ "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#harm_returned": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature with at least two of your Debt Imprints deals damage to you or an ally within 60 feet",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "range_ft": 60,
+    "requires_mark": "Debt Imprint",
+    "reading": "A creature bearing your Debt Imprint deals damage to you or an ally within 60 feet"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Debt Imprint",
+    "applies_to": "target",
+    "count": 2
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "half_trigger_damage",
+    "damage_types": [
+     "psychic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#karmic_mirror": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature with one of your Debt Imprints damages you or an ally",
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "range_ft": 60,
+    "requires_mark": "Debt Imprint",
+    "reading": "A creature bearing your Debt Imprint deals damage to you or an ally within 60 feet"
+   },
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Debt Imprint",
+    "applies_to": "target",
+    "count": 1,
+    "harmful": true
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "formula": "trigger_damage",
+      "inherit_damage_type": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 8
+      }
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature with one of your Debt Imprints puts a condition on you or an ally",
+     "trigger_reading": [
+      {
+       "kind": "condition_gained",
+       "requires_mark": "Debt Imprint"
+      },
+      {
+       "kind": "ally_condition_gained",
+       "range_ft": 60,
+       "requires_mark": "Debt Imprint"
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 4
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 1,
+      "harmful": true
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "$event",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "dice": {
+         "count": 3,
+         "sides": 8
+        }
+       }
+      ]
+     }
+    ],
+    "reaction_target": "causer"
+   }
+  ]
+ },
+ "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#heavenly_retribution": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": "Target carries at least three of your Debt Imprints"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Consume 3 Debt Imprints",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 3,
+      "harmful": true
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "dice": {
+         "count": 12,
+         "sides": 10
+        }
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "until_start_of_its_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Consume 4 Debt Imprints",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 4,
+      "harmful": true
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "dice": {
+         "count": 16,
+         "sides": 10
+        }
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "until_start_of_its_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Consume 5 Debt Imprints",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 5,
+      "harmful": true
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "dice": {
+         "count": 16,
+         "sides": 10
+        }
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "until_start_of_its_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Consume 6 Debt Imprints",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Debt Imprint",
+      "applies_to": "target",
+      "count": 6,
+      "harmful": true
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic",
+         "radiant"
+        ],
+        "dice": {
+         "count": 16,
+         "sides": 10
+        }
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "choose_instance": true,
+        "on_success": "end"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "until_start_of_its_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic",
+       "radiant"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Return to Source",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "on_event",
+      "event": "damaged",
+      "on": "any",
+      "to": "actor",
+      "mark": "Return to Source",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "trigger_damage",
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "on_event",
+      "event": "condition_gained",
+      "on": "team",
+      "to": "actor",
+      "mark": "Return to Source",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "$event",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "creature",
+   "requires_mark": "Debt Imprint"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "charmed",
+     "frightened"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "psychic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "radiant",
+     "necrotic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "gain_sense",
+    "applies_to": "self",
+    "sense": "truesight",
+    "range_ft": 60,
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "karma_sovereign_form",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_KARMA_SETTLE_MINOR_ACCOUNT"
+    ],
+    "while": "karma_sovereign_form",
+    "set": {
+     "options": [
+      {
+       "label": "Debt",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "harmful": true,
+         "mark": "Debt Imprint",
+         "applies_to": "target",
+         "count": 1
+        },
+        {
+         "type": "save",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "cha",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "psychic",
+            "radiant"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant",
+           "dice": {
+            "count": 5,
+            "sides": 10
+           }
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Grace",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Grace Imprint",
+         "applies_to": "target",
+         "count": 1
+        },
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "double_pb",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "special",
+         "dice": {
+          "count": 0,
+          "sides": 0,
+          "bonus_formula": "key_ability_modifier"
+         }
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "frightened"
+        }
+       ]
+      },
+      {
+       "label": "Grace: Hit Points",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Grace Imprint",
+         "applies_to": "target",
+         "count": 1
+        },
+        {
+         "type": "healing",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 10
+         },
+         "formula": "key_ability_modifier"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_KARMA_RECORD_THE_DEED"
+    ],
+    "while": "karma_sovereign_form",
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 300
+     },
+     "use_limit": null,
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Witness a meaningful Cause within range",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "includes_self": true,
+       "range_ft": 300,
+       "reading": "Witness a meaningful Cause within range"
+      }
+     },
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "record_the_deed",
+       "name": "Record the Deed",
+       "second_while": "karma_court|karma_sovereign_form"
+      },
+      {
+       "type": "mark",
+       "mark": "Debt Imprint",
+       "applies_to": "attacker",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "stacking": {
+        "cap": "pb+2",
+        "shared": "Karmic Imprint"
+       }
+      }
+     ],
+     "answers": [
+      {
+       "activation": {
+        "economy": "reaction",
+        "trigger": "An ally heals or shelters another creature within range",
+        "trigger_reading": [
+         {
+          "kind": "healed",
+          "range_ft": 300,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         },
+         {
+          "kind": "temp_hp_gained",
+          "range_ft": 300,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         }
+        ]
+       },
+       "effects": [
+        {
+         "type": "response_use",
+         "group": "record_the_deed",
+         "name": "Record the Deed",
+         "second_while": "karma_court|karma_sovereign_form"
+        },
+        {
+         "type": "mark",
+         "mark": "Grace Imprint",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": {
+          "cap": "pb+2",
+          "shared": "Karmic Imprint"
+         },
+         "harmful": false
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "INT",
+      "WIS"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "identifying oaths, curses, and guilt"
+     },
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "identifying oaths, curses, and guilt",
+    "duration": "concentration"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Ledger Eye"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": []
+  }
+ },
+ "tianxia.talent.karma.ledger_seal_scripture_realm_evolution": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_KARMA_RECORD_THE_DEED"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Debt Imprint",
+       "applies_to": "attacker",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "stacking": {
+        "cap": "pb+1",
+        "shared": "Karmic Imprint"
+       }
+      }
+     ],
+     "answers": [
+      {
+       "activation": {
+        "economy": "reaction",
+        "trigger": "An ally heals or shelters another creature within range",
+        "trigger_reading": [
+         {
+          "kind": "healed",
+          "range_ft": 60,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         },
+         {
+          "kind": "temp_hp_gained",
+          "range_ft": 60,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         }
+        ]
+       },
+       "use_limit": "once_per_round",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Grace Imprint",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": {
+          "cap": "pb+1",
+          "shared": "Karmic Imprint"
+         },
+         "harmful": false
+        }
+       ]
+      },
+      {
+       "activation": {
+        "economy": "no_action",
+        "trigger": "Witness a meaningful Cause within range",
+        "trigger_reading": {
+         "kind": "ally_damaged",
+         "includes_self": true,
+         "range_ft": 60,
+         "reading": "Witness a meaningful Cause within range"
+        }
+       },
+       "use_limit": "once_per_round",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Debt Imprint",
+         "applies_to": "attacker",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": {
+          "cap": "pb+1",
+          "shared": "Karmic Imprint"
+         }
+        }
+       ],
+       "free": true,
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ]
+      },
+      {
+       "activation": {
+        "economy": "no_action",
+        "trigger": "An ally heals or shelters another creature within range",
+        "trigger_reading": [
+         {
+          "kind": "healed",
+          "range_ft": 60,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         },
+         {
+          "kind": "temp_hp_gained",
+          "range_ft": 60,
+          "includes_self": true,
+          "where": {
+           "by": "ally",
+           "on": "team",
+           "to": "actor"
+          }
+         }
+        ]
+       },
+       "use_limit": "once_per_round",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Grace Imprint",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": {
+          "cap": "pb+1",
+          "shared": "Karmic Imprint"
+         },
+         "harmful": false
+        }
+       ],
+       "free": true,
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 1
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.karma.minor_oath_rite_10_min_touch_7_days_2_cp_witness_seal_reaction_60_ft_24_hrs_1_cp": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "days",
+   "amount": 7,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.karma.red_thread_of_fellowship_rite_10_min_touch_8_hrs_2_cp": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "target": {
+   "kind": "self",
+   "text": "You and your willing allies"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Red Thread",
+    "applies_to": "self",
+    "duration": {
+     "kind": "hours",
+     "amount": 8
+    }
+   },
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "ally",
+    "exclude_self": true,
+    "range_ft": 60,
+    "prefer": "allies",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Red Thread",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.karma.return_the_sting_reaction_60_ft_1_cp_1_debt": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature with one of your Debt Imprints deals damage to you or an ally within 60 feet",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "range_ft": 60,
+    "requires_mark": "Debt Imprint",
+    "reading": "A creature bearing your Debt Imprint deals damage to you or an ally within 60 feet"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "harmful": true,
+    "mark": "Debt Imprint",
+    "applies_to": "target",
+    "count": 1
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "pb+key",
+    "damage_types": [
+     "psychic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      0,
+      8
+     ],
+     [
+      5,
+      9,
+      1,
+      8
+     ],
+     [
+      10,
+      14,
+      2,
+      8
+     ],
+     [
+      15,
+      40,
+      3,
+      8
+     ]
+    ],
+    "dice": {
+     "count": 1,
+     "sides": 8
+    }
+   }
+  ]
+ },
+ "tianxia.talent.karma.reversal_of_due_fortune_fate_deferred_great_oath_red_thread_network": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.reversal_of_due_fortune_fate_deferred_great_oath_red_thread_network#fate_deferred": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally within 60 feet takes damage",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "range_ft": 60,
+    "includes_self": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "defer_damage",
+    "applies_to": "ally"
+   }
+  ]
+ },
+ "tianxia.talent.karma.reversal_of_due_fortune_fate_deferred_great_oath_red_thread_network#great_oath": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.karma.reversal_of_due_fortune_fate_deferred_great_oath_red_thread_network#great_oath_red_thread_network": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.reversal_of_due_fortune_fate_deferred_great_oath_red_thread_network#red_thread_network": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Red Thread",
+    "applies_to": "self",
+    "duration": {
+     "kind": "hours",
+     "amount": 24
+    }
+   },
+   {
+    "type": "extra_targets",
+    "count": "double_pb",
+    "who": "ally",
+    "exclude_self": true,
+    "range_ft": 60,
+    "prefer": "allies",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Red Thread",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "self",
+   "text": "You and your willing allies"
+  }
+ },
+ "tianxia.talent.karma.reversal_of_due_fortune_fate_deferred_great_oath_red_thread_network#reversal_of_due_fortune": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within 60 feet rolls a natural 1 or natural 20",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "creature_nat",
+     "natural": [
+      1,
+      20
+     ],
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.karma.shared_merit_bonus_action_60_ft_1_cp_1_grace": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One ally with your Grace Imprint",
+   "requires_mark": "Grace Imprint"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Grace Imprint",
+    "applies_to": "target",
+    "count": 1
+   },
+   {
+    "type": "if_marked",
+    "mark": "Red Thread",
+    "applies_to": "target",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "double_pb",
+      "dice": {
+       "bonus_formula": "key_ability_modifier"
+      }
+     }
+    ]
+   },
+   {
+    "type": "if_not_marked",
+    "mark": "Red Thread",
+    "applies_to": "target",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb",
+      "dice": {
+       "bonus_formula": "key_ability_modifier"
+      }
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "ally",
+    "exclude_first": true,
+    "within_ft_of_first": 30,
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Red Thread",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "double_pb",
+        "dice": {
+         "bonus_formula": "key_ability_modifier"
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Red Thread",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb",
+        "dice": {
+         "bonus_formula": "key_ability_modifier"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.karma.thread_of_pursuit_action_touch_24_hrs_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "version.karma.blood_price_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Debt Imprint",
+    "of": [
+     "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#harm_returned",
+     "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence",
+     "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#heavenly_retribution"
+    ],
+    "effects": [
+     {
+      "type": "hp_cost",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "version": {}
+ },
+ "version.karma.grace_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_KARMA_RECORD_THE_DEED"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Harm to you or a Red Thread ally",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "includes_self": true,
+       "range_ft": 60,
+       "where": {
+        "subject": "self|marked Red Thread"
+       }
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "TAL_KARMA_SETTLE_MINOR_ACCOUNT",
+     "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex"
+    ],
+    "change": {
+     "match": {
+      "type": "healing",
+      "formula": "key_ability_modifier"
+     },
+     "set": {
+      "formula": "key_ability_modifier+pb"
+     }
+    }
+   },
+   {
+    "of": [
+     "TAL_KARMA_SETTLE_MINOR_ACCOUNT",
+     "tianxia.talent.karma.shared_merit_bonus_action_60_ft_1_cp_1_grace",
+     "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#trial_of_the_ledger",
+     "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex"
+    ],
+    "change": {
+     "match": {
+      "type": "temp_hp",
+      "formula": "double_pb"
+     },
+     "set": {
+      "formula": "double_pb+pb"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.karma.shared_merit_bonus_action_60_ft_1_cp_1_grace",
+     "tianxia.talent.karma.grace_exchange_oathcraft#merit_becomes_armor"
+    ],
+    "change": {
+     "match": {
+      "type": "temp_hp",
+      "formula": "pb"
+     },
+     "set": {
+      "formula": "double_pb"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.karma.court_of_cause_and_effect_karma_domain",
+     "tianxia.talent.karma.grace_exchange_oathcraft#debt_follows_the_hand",
+     "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence",
+     "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone",
+     "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow",
+     "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source",
+     "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex",
+     "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#judgment_writ",
+     "tianxia.talent.karma.ledger_seal_scripture_realm_evolution",
+     "tianxia.talent.karma.clean_hands_reaction_delayed_price_reaction_1_cp"
+    ],
+    "change": {
+     "match": {
+      "type": "mark",
+      "mark": "Debt Imprint"
+     },
+     "set": {
+      "target_select": {
+       "needs_target": "hurt_allies marked Red Thread"
+      }
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.karma.grace_repaid_reaction_60_ft_1_cp_1_grace",
+      "tianxia.talent.karma.shared_merit_bonus_action_60_ft_1_cp_1_grace"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.karma.personal_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_KARMA_RECORD_THE_DEED"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "Harm to you or a Red Thread ally",
+      "trigger_reading": {
+       "kind": "ally_damaged",
+       "includes_self": true,
+       "range_ft": 60,
+       "where": {
+        "subject": "self|marked Red Thread"
+       }
+      }
+     },
+     "answers": [
+      {
+       "activation": {
+        "economy": "reaction",
+        "trigger": "A bound ally heals or shelters another",
+        "trigger_reading": [
+         {
+          "kind": "healed",
+          "range_ft": 60,
+          "includes_self": true,
+          "where": {
+           "by": "team",
+           "actor": "self|marked Red Thread",
+           "on": "team",
+           "to": "actor"
+          }
+         },
+         {
+          "kind": "temp_hp_gained",
+          "range_ft": 60,
+          "includes_self": true,
+          "where": {
+           "by": "team",
+           "actor": "self|marked Red Thread",
+           "on": "team",
+           "to": "actor"
+          }
+         }
+        ]
+       },
+       "effects": [
+        {
+         "type": "response_use",
+         "group": "record_the_deed",
+         "name": "Record the Deed",
+         "second_while": "karma_court|karma_sovereign_form"
+        },
+        {
+         "type": "mark",
+         "mark": "Grace Imprint",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "stacking": {
+          "cap": "PB",
+          "shared": "Karmic Imprint"
+         },
+         "harmful": false
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.karma.court_of_cause_and_effect_karma_domain",
+     "tianxia.talent.karma.grace_exchange_oathcraft#debt_follows_the_hand",
+     "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence",
+     "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone",
+     "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow",
+     "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source",
+     "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex",
+     "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#judgment_writ",
+     "tianxia.talent.karma.ledger_seal_scripture_realm_evolution",
+     "tianxia.talent.karma.clean_hands_reaction_delayed_price_reaction_1_cp"
+    ],
+    "change": {
+     "match": {
+      "type": "mark",
+      "mark": "Debt Imprint"
+     },
+     "set": {
+      "target_select": {
+       "needs_target": "hurt_allies marked Red Thread"
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.karma.court_of_cause_and_effect_karma_domain",
+     "tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex",
+     "TAL_KARMA_RECORD_THE_DEED",
+     "tianxia.talent.karma.ledger_seal_scripture_realm_evolution"
+    ],
+    "change": {
+     "match": {
+      "type": "mark",
+      "mark": "Grace Imprint"
+     },
+     "set": {
+      "target_select": {
+       "needs_target": "self|marked Red Thread"
+      }
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.karma.red_thread_of_fellowship_rite_10_min_touch_8_hrs_2_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.karma.retribution_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_KARMA_RECORD_THE_DEED"
+    ],
+    "set": {
+     "answers": []
+    }
+   },
+   {
+    "of": [
+     "TAL_KARMA_SETTLE_MINOR_ACCOUNT"
+    ],
+    "rows": {
+     "damage": {
+      "formula": "key_ability_modifier+pb"
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.karma.return_the_sting_reaction_60_ft_1_cp_1_debt",
+      "tianxia.talent.karma.thread_of_pursuit_action_touch_24_hrs_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.karma.witness_bound_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.karma.karmic_sight_action_60_ft_conc_10_min_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

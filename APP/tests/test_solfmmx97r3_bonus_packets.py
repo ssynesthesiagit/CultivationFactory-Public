@@ -1,15 +1,13 @@
 """Action-level authoring controls for modifier prices and bonus-only attacks."""
 
 from combat.factory_compiler import _attach
-from combat.on_hit_data import seal_on_hit
 from tests.solfmmx97r2_damage_stages_support import damage, dealt, save
 from tests.test_typed_executor import _engine_with, _intent
 
 
 def test_modifier_self_cost_is_paid_once_even_with_multiple_save_recipients():
     cost = damage(10, "self")
-    bonus = {"type": "extra_damage", "formula": "pb", "applies_to": "target"}
-    seal_on_hit({"bonus": bonus})
+    bonus = {"type": "extra_damage", "on_hit_bonus": None, "formula": "pb", "applies_to": "target"}
     tree = _attach([save()], [cost, bonus], "use")
     typed = {"effects": tree, "numbers": {"pb": 6, "save_dc": 15},
              "area": {"shape": "sphere", "size_ft": 500, "centered_on_self": True, "recipients": "enemies"}}

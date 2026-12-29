@@ -1,0 +1,746 @@
+{
+ "SECT_STEWARDSHIP_BASE_ACCEPTING_A_DUTY": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "SECT_STEWARDSHIP_BASE_KEY_ABILITY": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "SECT_STEWARDSHIP_BASE_MERIT_DICE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "SECT_STEWARDSHIP_BASE_PETITIONING_THE_HALL": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "SECT_STEWARDSHIP_BASE_SECT_CHECK": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "SECT_STEWARDSHIP_BASE_TAKING_A_PLACE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "TAL_SECT_STEWARDSHIP_NAME_ON_THE_ANCESTRAL_LEDGER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.a_place_on_the_medicine_roster": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": "pb",
+      "range_ft": null,
+      "sight": false,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Medicine Roster",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_scene"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "ally",
+    "to_bloodied": true,
+    "subject": "marked Medicine Roster",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Medicine Roster",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "formula": "3*cl"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "bleeding",
+       "poisoned"
+      ],
+      "count": "all"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.sect_stewardship.clean_ledger_hand_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.common_scripture_notes_pavilion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.communal_rice_bowl_household": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#courtyard_grant": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#deacon_s_seal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#department_ledger": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#disciple_register": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#emergency_muster": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#hall_of_arbitration": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#inner_archive_index": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#public_merit_roll": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.departmental_authority_logistics#sect_supply_chain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.dormitory_network_household_etiquette": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#ancestral_writ": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#elder_s_mandate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#found_a_branch_hall": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#open_the_grand_archive": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#preserve_the_lineage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#secret_realm_charter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.elder_authority_lineage_preservation#ten_thousand_disciples_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.field_and_kitchen_roster_duty_household": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#contribution_exchange": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#courtyard_allotment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#discipline_mediation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#hall_apprenticeship": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#inner_gate_pass": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#medicine_hall_queue": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#mission_team_organizer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#public_dao_lecture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#steward_s_audit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#stipend_discipline": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.notice_board_reader_mission_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.outer_gate_routine_duty_ledger": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.quiet_apology_method_etiquette": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.sect_token_etiquette_etiquette": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.senior_brother_s_errand_mission": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.sect_stewardship.the_stores_belong_to_the_line": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "spend_pool_scaled",
+      "resource_id": "resource:named.merit_die",
+      "maximum": 3,
+      "effects": [
+       {
+        "type": "gain_resource",
+        "resource_id": "resource:named.sect_stores",
+        "applies_to": "self",
+        "dice": {
+         "count_formula": "pool_spent",
+         "sides": 10
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_paid",
+    "by": "ally",
+    "about": "actor",
+    "range_ft": 120,
+    "effects": [
+     {
+      "type": "spend_pool_scaled",
+      "resource_id": "resource:named.sect_stores",
+      "maximum": 5,
+      "maximum_formula": "trigger_damage",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "resource_id": "cp",
+        "applies_to": "target",
+        "formula": "pool_spent"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.sect_stewardship.worker_s_friend_etiquette_household": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "version.sect_stewardship.clan_steward_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sect_stewardship.clean_ledger_hand_ledger"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.sect_stewardship.guest_official_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sect_stewardship.sect_token_etiquette_etiquette"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.sect_stewardship.inner_gate_scholar_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sect_stewardship.common_scripture_notes_pavilion"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.sect_stewardship.hall_access_audits_arbitration#public_dao_lecture": 5
+   }
+  }
+ },
+ "version.sect_stewardship.mission_hall_runner_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sect_stewardship.notice_board_reader_mission_ledger"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.sect_stewardship.outer_gate_drudge_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sect_stewardship.outer_gate_routine_duty_ledger"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.sect_stewardship.sect_servant_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sect_stewardship.worker_s_friend_etiquette_household"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

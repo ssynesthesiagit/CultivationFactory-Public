@@ -17,7 +17,6 @@ from combat.factory_compiler import TYPED_AUTHORITY, _aimed_area, _target_kind
 from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind, Position
 from combat.typed_executor import _area_targets
-from factory_authoring.typed_structure import infer_area_from_text
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,60 +27,8 @@ def mechanics():
     return json.loads(Path(TYPED_AUTHORITY).read_bytes())["mechanics"]
 
 _SAVE = [{"type": "save", "ability": "dex", "on_fail": [{"type": "damage", "dice": {"count": 1, "sides": 6}}], "on_success": []}]
-_ATTACK = [{"type": "attack", "attack_kind": "cultivation_ranged", "count": 1,
-           "on_hit": [{"type": "damage", "dice": {"count": 1, "sides": 6}}], "on_miss": []}]
 
 
-# ------------------------------------------------------------------ 1. area read from text
-def test_area_from_text_reads_common_shapes():
-    # A cylinder "Area:" header the original parser could not read (radius, then a separate height).
-    cylinder = {"area": {"shape": "special", "size_ft": None, "text": "10-foot-radius, 30-foot-high cylinder"},
-                "range": {"kind": "feet", "feet": 60}, "effects": _SAVE}
-    area = infer_area_from_text(cylinder, "irrelevant body text")
-    assert area["shape"] == "cylinder" and area["size_ft"] == 10 and area["source"] == "text"
-
-    # A line whose length/width are only in the printed "Range:" field (e.g. Incinerating Lance).
-    line = {"area": None, "range": {"kind": "special", "feet": None, "text": "120-foot line, 5 feet wide"}, "effects": _SAVE}
-    area = infer_area_from_text(line, "irrelevant body text")
-    assert area["shape"] == "line" and area["size_ft"] == 120 and area["width_ft"] == 5
-
-    # A cube named only in the body text, no header at all (Gather Current, automatic delivery).
-    cube_text = "You stir a small controlled Air Current in a 10-foot cube you can see within range."
-    cube = {"area": None, "range": {"kind": "feet", "feet": 30}, "effects": []}
-    area = infer_area_from_text(cube, cube_text)
-    assert area == {"shape": "cube", "size_ft": 10, "evidence": "10-foot cube", "source": "text"}
-
-    # A cone named only in body text (Cone of Death: an attack delivery, but "every creature ...
-    # within a 30-foot cone" is the explicit each/all/every exception).
-    cone_text = "Make one ranged weapon attack against every creature of your choice within a 30-foot cone."
-    cone = {"area": None, "range": None, "effects": _ATTACK}
-    area = infer_area_from_text(cone, cone_text)
-    assert area["shape"] == "cone" and area["size_ft"] == 30
-
-    # "Creatures within N feet of that point" (a reaction with no Area:/Range: header at all).
-    point_text = "You descend onto a point below you. Creatures within 15 feet of that point make Dexterity saving throws."
-    point = {"area": None, "range": None, "effects": _SAVE}
-    area = infer_area_from_text(point, point_text)
-    assert area["shape"] == "sphere" and area["size_ft"] == 15 and area["source"] == "text"
-
-
-def test_area_from_text_is_conservative():
-    # A splash line under an attack's hit is not the ability's own area.
-    splash_text = "Make a ranged Cultivation Attack. On a hit, the target and each creature within 5 feet of the target take 1d6 Fire damage."
-    splash = {"area": None, "range": {"kind": "feet", "feet": 60}, "effects": _ATTACK}
-    assert infer_area_from_text(splash, splash_text) is None
-
-    # An object's own size ("no larger than a 10-foot cube") is not an area of effect.
-    container_text = "Create a lattice around a chest, ritual circle, or formation component no larger than a 10-foot cube."
-    container = {"area": None, "range": {"kind": "feet", "feet": 30}, "effects": []}
-    assert infer_area_from_text(container, container_text) is None
-
-    # Already typed: never overwritten.
-    typed = {"area": {"shape": "sphere", "size_ft": 20}, "range": None, "effects": []}
-    assert infer_area_from_text(typed, "irrelevant") == {"shape": "sphere", "size_ft": 20}
-
-
-# ------------------------------------------------------------------ 2. shape-aware _area_targets geometry
 class _Grid:
     square_size_ft = 5
     width = 20

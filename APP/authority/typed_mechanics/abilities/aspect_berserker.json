@@ -1,0 +1,3637 @@
+{
+ "BERSERKER_BASE_ADRENALINE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_BERSERKER_BATTER": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "weapon_delivery": {
+    "kind": "melee",
+    "family": null,
+    "unarmed": true,
+    "special_attack": true
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "mark",
+      "mark": "Battered",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "TAL_BERSERKER_BELL_RINGER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Batter"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "check",
+      "checks": [
+       "INT"
+      ],
+      "inside": {
+       "saves": [
+        "INT"
+       ]
+      }
+     },
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    },
+    {
+     "type": "disadvantage",
+     "applies_to": "target",
+     "roll_target": {
+      "kind": "concentration",
+      "next": false
+     },
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "group": "Exertion",
+   "optional": true,
+   "_choice": true
+  },
+  "tags": [
+   "Exertion"
+  ]
+ },
+ "TAL_BERSERKER_BERSERK": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "button": true,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "adrenaline",
+    "name": "Adrenaline",
+    "second_while": "war_god_incarnation"
+   },
+   {
+    "type": "state",
+    "name": "adrenaline",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": -2,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "damage_reduction",
+    "applies_to": "self",
+    "formula": "pb",
+    "before_resistance": true,
+    "duration": "until_start_of_next_turn",
+    "max_cl": 14
+   },
+   {
+    "type": "damage_reduction",
+    "applies_to": "self",
+    "formula": "double_pb",
+    "before_resistance": true,
+    "duration": "until_start_of_next_turn",
+    "min_cl": 15
+   }
+  ]
+ },
+ "TAL_BERSERKER_BLOODY_COUNTER": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature targets you with a melee attack",
+   "trigger_reading": {
+    "kind": "attacked",
+    "melee_only": true
+   },
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "if_marked",
+    "mark": "Battered",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       },
+       {
+        "type": "choose_effects",
+        "name": "Exertion",
+        "group": "Exertion",
+        "count": 1,
+        "result": "was hit",
+        "options": [],
+        "free": true
+       }
+      ],
+      "on_miss": [],
+      "strike_with": "weapon"
+     }
+    ]
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": -50,
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "if_not_marked",
+    "mark": "Battered",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Blood owed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Bloody Counter: strike back",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "After the attack you let land",
+     "trigger_reading": {
+      "kind": "damaged",
+      "where": {
+       "by": "enemy"
+      },
+      "requires_mark": "Blood owed"
+     },
+     "modifies": null
+    },
+    "cost": [],
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Blood owed",
+      "applies_to": "target"
+     },
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       },
+       {
+        "type": "choose_effects",
+        "name": "Exertion",
+        "group": "Exertion",
+        "count": 1,
+        "result": "was hit",
+        "options": [],
+        "free": true
+       }
+      ],
+      "on_miss": [],
+      "strike_with": "weapon"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_BERSERKER_BONE_BREAKER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Batter"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "roll_modifier",
+     "applies_to": "target",
+     "roll": "attack",
+     "amount": "-1d6",
+     "consume": "until_expiry",
+     "harmful": true,
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ],
+   "group": "Exertion",
+   "optional": true,
+   "_choice": true
+  },
+  "tags": [
+   "Exertion"
+  ]
+ },
+ "TAL_BERSERKER_BRUTAL_STRIKE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Batter"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Batter"
+   ],
+   "scope": "named",
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "when": "use",
+   "optional": true,
+   "effects": [
+    {
+     "type": "attack_modifier",
+     "applies_to": "self",
+     "flat": -5,
+     "duration": "instant",
+     "roll_target": null,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the Batter attack roll"
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "flat": 10,
+     "inherit_damage_type": true,
+     "max_cl": 10,
+     "on_hit_bonus": null
+    },
+    {
+     "type": "extra_damage",
+     "applies_to": "target",
+     "flat": 15,
+     "inherit_damage_type": true,
+     "min_cl": 11,
+     "on_hit_bonus": null
+    }
+   ]
+  }
+ },
+ "TAL_BERSERKER_DEATHLESS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "death_save",
+     "first": false
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "death saving throws",
+    "duration": "special"
+   }
+  ]
+ },
+ "TAL_BERSERKER_DREADNOUGHT": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "button": true,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "adrenaline",
+    "name": "Adrenaline",
+    "second_while": "war_god_incarnation"
+   },
+   {
+    "type": "state",
+    "name": "adrenaline",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": -2,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "abilities": [],
+     "against": [
+      "grappled",
+      "paralyzed",
+      "petrified",
+      "prone",
+      "restrained",
+      "stunned"
+     ]
+    }
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "roll_target": {
+     "kind": "check",
+     "next": false,
+     "abilities": [],
+     "checks": [
+      "ALL"
+     ]
+    },
+    "hazards": [
+     "grappled",
+     "paralyzed",
+     "petrified",
+     "prone",
+     "restrained",
+     "stunned"
+    ],
+    "on": "checks against Grappled, Paralyzed, Petrified, being knocked Prone, Restrained, Stunned"
+   }
+  ],
+  "free": true
+ },
+ "TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "weapon_delivery": {
+    "kind": "melee",
+    "family": null,
+    "unarmed": true,
+    "special_attack": true
+   }
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "if_marked",
+      "mark": "Battered",
+      "at": "hit",
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Battered",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "choose_effects",
+      "name": "Exertion",
+      "group": "Exertion",
+      "count": 3,
+      "result": "was hit",
+      "options": [],
+      "free": true
+     }
+    ],
+    "on_miss": [],
+    "type": "attack"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TAL_BERSERKER_JUGGERNAUT": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "button": true,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "adrenaline",
+    "name": "Adrenaline",
+    "second_while": "war_god_incarnation"
+   },
+   {
+    "type": "state",
+    "name": "adrenaline",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": -2,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "condition",
+    "condition": "body_adrenaline_juggernaut",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   }
+  ]
+ },
+ "TAL_BERSERKER_LEG_SMASHER": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Batter",
+   "requirement": null,
+   "trigger": "When Batter deals damage"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Batter"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Exertion",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "halved": true,
+     "duration": "until_start_of_next_turn"
+    },
+    {
+     "type": "if_marked",
+     "mark": "Battered",
+     "at": "hit",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "_choice": true
+  },
+  "tags": [
+   "Exertion"
+  ]
+ },
+ "TAL_BERSERKER_MARAUDER": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "button": true,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "adrenaline",
+    "name": "Adrenaline",
+    "second_while": "war_god_incarnation"
+   },
+   {
+    "type": "state",
+    "name": "adrenaline",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": -2,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 5,
+    "min_cl": 1,
+    "max_cl": 4,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 10,
+    "min_cl": 5,
+    "max_cl": 9,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 15,
+    "min_cl": 10,
+    "max_cl": 14,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "min_cl": 15,
+    "max_cl": 40,
+    "duration": "until_start_of_next_turn"
+   }
+  ],
+  "free": true
+ },
+ "TAL_BERSERKER_MERIDIAN_RENDING_BLOW": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "critical": true,
+    "melee": true,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Meridian-Rending Blow",
+        "count": 1,
+        "options": [
+         {
+          "label": "Arm: Disadvantage on attacks",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack"
+            },
+            "duration": "until_removed"
+           }
+          ]
+         },
+         {
+          "label": "Leg: Speed halved",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "halved": true,
+            "duration": "until_removed"
+           }
+          ]
+         },
+         {
+          "label": "Wing: cannot fly",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "meridian_rent_wing",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "Wing disabled: cannot fly",
+             "rule": {
+              "flight_disabled": true
+             }
+            }
+           }
+          ]
+         },
+         {
+          "label": "Jaw or throat: cannot speak",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "meridian_rent_jaw",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "Jaw disabled: cannot bite or speak",
+             "rule": {
+              "silenced": true
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Meridian-Rending Blow",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When Batter hits a Battered creature",
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "TAL_BERSERKER_BATTER"
+       ]
+      },
+      "requires_mark": "Battered"
+     },
+     "modifies": null
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      },
+      {
+       "resource": "cp",
+       "amount": 4
+      }
+     ]
+    ],
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Meridian-Rending Blow",
+        "count": 1,
+        "options": [
+         {
+          "label": "Arm: Disadvantage on attacks",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack"
+            },
+            "duration": "until_removed"
+           }
+          ]
+         },
+         {
+          "label": "Leg: Speed halved",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "halved": true,
+            "duration": "until_removed"
+           }
+          ]
+         },
+         {
+          "label": "Wing: cannot fly",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "meridian_rent_wing",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "Wing disabled: cannot fly",
+             "rule": {
+              "flight_disabled": true
+             }
+            }
+           }
+          ]
+         },
+         {
+          "label": "Jaw or throat: cannot speak",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "meridian_rent_jaw",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "condition_data": {
+             "label": "Jaw disabled: cannot bite or speak",
+             "rule": {
+              "silenced": true
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_BERSERKER_WORLD_BREAKING_RAMPAGE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "width_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "016ad159f80b1f613daf91fabe49cb8035c9ce90be5fcf4a18eb19c97897ba1f": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 60,
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   },
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "slashing",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.berserker.blood_runs_hotter_in_company": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "needs": [
+    "adrenaline",
+    "bloodied"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "any",
+    "range_ft": 60,
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "share_active",
+      "name": "Adrenaline",
+      "state": "adrenaline",
+      "duration": "one_minute",
+      "then": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Hot Blood",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     }
+    ],
+    "exclude_self": true
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "actor": "marked Battered",
+    "on": "team",
+    "subject": "marked Hot Blood",
+    "to": "subject",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      }
+     },
+     {
+      "type": "stand_up",
+      "applies_to": "target",
+      "optional": true
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.berserker.court_of_the_unbroken_warpath_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_the_unbroken_warpath",
+    "label": "Court of the Unbroken Warpath",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "rule": {
+     "ignore_difficult": true
+    },
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "roll_target": {
+     "kind": "save",
+     "against": [
+      "forced_movement"
+     ],
+     "abilities": [],
+     "next": false,
+     "preview": {
+      "kind": "save",
+      "group": "saves against forced movement"
+     }
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "TAL_BERSERKER_BATTER"
+    ],
+    "while": "court_of_the_unbroken_warpath",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "self",
+    "while": "court_of_the_unbroken_warpath",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "self",
+    "by": "enemy",
+    "about": "actor",
+    "while": "court_of_the_unbroken_warpath",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "toward",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_BERSERKER_BERSERK"
+    ],
+    "while": "court_of_the_unbroken_warpath",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "formula": "pb",
+       "before_resistance": true,
+       "duration": "until_start_of_next_turn",
+       "max_cl": 14
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "formula": "double_pb",
+       "before_resistance": true,
+       "duration": "until_start_of_next_turn",
+       "min_cl": 15
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_BERSERKER_DREADNOUGHT"
+    ],
+    "while": "court_of_the_unbroken_warpath",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "grappled",
+         "paralyzed",
+         "petrified",
+         "prone",
+         "restrained",
+         "stunned"
+        ]
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "roll_target": {
+        "kind": "check",
+        "next": false,
+        "abilities": [],
+        "checks": [
+         "ALL"
+        ]
+       },
+       "hazards": [
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained",
+        "stunned"
+       ],
+       "on": "checks against Grappled, Paralyzed, Petrified, being knocked Prone, Restrained, Stunned"
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_BERSERKER_JUGGERNAUT"
+    ],
+    "while": "court_of_the_unbroken_warpath",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "body_adrenaline_juggernaut",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_BERSERKER_MARAUDER"
+    ],
+    "while": "court_of_the_unbroken_warpath",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 5,
+       "min_cl": 1,
+       "max_cl": 4,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 10,
+       "min_cl": 5,
+       "max_cl": 9,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 15,
+       "min_cl": 10,
+       "max_cl": 14,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 20,
+       "min_cl": 15,
+       "max_cl": 40,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.berserker.cultivation_sunder_exertion_ruin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": "Batter",
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "structure_damaged",
+    "effects": [
+     {
+      "type": "suppress_area",
+      "by_damage": {
+       "flat": 10,
+       "per_realm": 2,
+       "end_over": 10
+      }
+     }
+    ],
+    "by": "self",
+    "limit": "once_per_turn"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Batter"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "Exertion",
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "select": "beneficial",
+     "choose_instance": true,
+     "until": "actor",
+     "by_damage": {
+      "flat": 10,
+      "per_realm": 2,
+      "end_over": 10
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.berserker.extended_exertion_executioner_beat_down": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.berserker.extended_exertion_executioner_beat_down#advancing_carnage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Scoring a critical hit or dropping an enemy to 0 HP in melee",
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "state",
+      "name": "carnage_ready",
+      "label": "Advancing Carnage: 1 melee attack as a Bonus Action",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "by": "self",
+    "critical": true,
+    "melee": true
+   },
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "effects": [
+     {
+      "type": "state",
+      "name": "carnage_ready",
+      "label": "Advancing Carnage: 1 melee attack as a Bonus Action",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "by": "self",
+    "melee": true
+   }
+  ],
+  "while_active": [
+   {
+    "state": "carnage_ready",
+    "name": "Advancing Carnage",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.berserker.extended_exertion_executioner_beat_down#beat_down": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_BERSERKER_BATTER",
+     "TAL_BERSERKER_BONE_BREAKER",
+     "TAL_BERSERKER_LEG_SMASHER",
+     "TAL_BERSERKER_BELL_RINGER",
+     "TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION",
+     "tianxia.talent.berserker.heavy_swing_exertion",
+     "tianxia.talent.berserker.the_blow_heaven_refused_to_receive"
+    ],
+    "turns": 2
+   }
+  ]
+ },
+ "tianxia.talent.berserker.extended_exertion_executioner_beat_down#executioner": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.berserker.extended_exertion_executioner_beat_down#extended_exertion": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "extended_exertion",
+    "label": "Extended Exertion: your next Batter applies one Exertion more",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "TAL_BERSERKER_BATTER"
+    ],
+    "limit": "once_per_turn",
+    "while": "extended_exertion",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Exertion",
+      "group": "Exertion",
+      "count": 1,
+      "result": "was hit",
+      "options": [],
+      "free": true
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Extended Exertion",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When Batter hits",
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "TAL_BERSERKER_BATTER"
+       ],
+       "unless": "extended_exertion"
+      }
+     },
+     "modifies": null
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Exertion",
+      "group": "Exertion",
+      "count": 1,
+      "result": "was hit",
+      "options": [],
+      "free": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.berserker.fight_on_the_wrong_foot": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "of": [
+     "TAL_BERSERKER_BATTER"
+    ],
+    "limit": "once_per_turn",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Battered",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Wrong Foot",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack",
+       "vs": "source"
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "aimed",
+    "by": "enemy",
+    "on": "self",
+    "actor": "marked Wrong Foot",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wrong Foot",
+      "applies_to": "target"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attack",
+      "amount": "-1d6",
+      "consume": "until_expiry",
+      "harmful": true,
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "INT"
+       ],
+       "inside": {
+        "saves": [
+         "INT"
+        ]
+       }
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "concentration"
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.berserker.great_destroyer_ruin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": null,
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "checks to break objects and Barriers",
+    "duration": "special"
+   }
+  ],
+  "modifier": {
+   "targets": [],
+   "scope": "any_attack",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "While holding Martial Focus",
+   "martial_focus": true,
+   "effects": [
+    {
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "checks to break objects and Barriers",
+     "duration": "special"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.berserker.heaven_shaking_batter_exertion_ruin": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Batter",
+   "requirement": null,
+   "trigger": "When Batter deals damage"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Battered",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Heaven-Shaking Batter",
+       "result": "was hit by Batter",
+       "count": 2,
+       "options": [
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 15,
+           "type": "forced_movement"
+          }
+         ],
+         "label": "Push 15 Feet"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "condition": "prone",
+           "type": "condition"
+          }
+         ],
+         "label": "Knock Prone"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "damage_types": [
+            "force"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "on_hit_bonus": null,
+           "type": "extra_damage"
+          }
+         ],
+         "label": "Additional Force Damage"
+        },
+        {
+         "effects": [
+          {
+           "difficult": "all",
+           "name": "Shaken ground",
+           "radius_ft": 10,
+           "type": "terrain_patch"
+          }
+         ],
+         "label": "Difficult Terrain"
+        },
+        {
+         "label": "The same damage to a Barrier or object beside it",
+         "effects": [
+          {
+           "type": "object_beside",
+           "within_ft": 5,
+           "dealt": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "at": "hit"
+    },
+    {
+     "type": "if_not_marked",
+     "mark": "Battered",
+     "at": "hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Heaven-Shaking Batter",
+       "result": "was hit by Batter",
+       "count": 1,
+       "options": [
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 15,
+           "type": "forced_movement"
+          }
+         ],
+         "label": "Push 15 Feet"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "condition": "prone",
+           "type": "condition"
+          }
+         ],
+         "label": "Knock Prone"
+        },
+        {
+         "effects": [
+          {
+           "applies_to": "target",
+           "damage_types": [
+            "force"
+           ],
+           "dice": {
+            "count": 3,
+            "sides": 8
+           },
+           "on_hit_bonus": null,
+           "type": "extra_damage"
+          }
+         ],
+         "label": "Additional Force Damage"
+        },
+        {
+         "effects": [
+          {
+           "difficult": "all",
+           "name": "Shaken ground",
+           "radius_ft": 10,
+           "type": "terrain_patch"
+          }
+         ],
+         "label": "Difficult Terrain"
+        },
+        {
+         "label": "The same damage to a Barrier or object beside it",
+         "effects": [
+          {
+           "type": "object_beside",
+           "within_ft": 5,
+           "dealt": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "group": "Exertion",
+   "limit": "none",
+   "optional": false,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Batter"
+   ],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.berserker.heavy_swing_exertion": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Batter",
+   "requirement": null,
+   "trigger": "When Batter deals damage"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Batter"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "Exertion",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "con",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "on_fail": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "no_bonus_actions",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "if_marked",
+       "mark": "Battered",
+       "at": "hit",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "stunned",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.berserker.reaper_s_momentum_exertion": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Batter",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "instant",
+    "flat": -5,
+    "formula": "none",
+    "on": "Batter attack roll",
+    "roll_target": null,
+    "type": "attack_modifier"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Batter"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "Exertion",
+   "precondition": "",
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "attack_modifier",
+     "applies_to": "self",
+     "flat": -5,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "the Batter attack roll",
+     "duration": "instant"
+    },
+    {
+     "type": "weapon_hit_chain",
+     "applies_to": "target",
+     "attack_bonus": -5,
+     "label": "Reaper’s Momentum"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#alter_terrain": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.berserker.shatter_earth_ruin"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "name": "Trenches and berms",
+      "duration": "until_removed",
+      "wall": {
+       "ring": "outside",
+       "cover": "half",
+       "height_ft": 5,
+       "see_through": true,
+       "blocks_movement": false,
+       "difficult": true,
+       "material": "stone"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#atavism": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "adrenaline",
+    "name": "Adrenaline",
+    "second_while": "war_god_incarnation"
+   },
+   {
+    "type": "state",
+    "name": "adrenaline",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": -2,
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "state",
+    "name": "atavism",
+    "label": "Atavism: counts as a Beast too",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "rule": {
+     "also_kind": "beast"
+    }
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#ruinous_tread": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "ruinous_tread",
+    "label": "Ruinous Tread: the ground you walk off shatters",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "trail": {
+     "name": "Shattered ground",
+     "terrain": "shattered ground",
+     "difficult": "all",
+     "duration": {
+      "kind": "until_removed"
+     }
+    }
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.berserker.savage_focus_sanguine_invigoration": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.berserker.savage_focus_sanguine_invigoration#sanguine_invigoration": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You drop an enemy to 0 HP",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_kill"
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "formula": "cl",
+    "duration": "until_start_of_next_turn"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.berserker.savage_focus_sanguine_invigoration#savage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "button": false,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "effects": [
+     {
+      "type": "state",
+      "name": "savage_ready",
+      "label": "Savage: regain Martial Focus as a Bonus Action",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "by": "self"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Savage: regain Martial Focus",
+    "state": "savage_ready",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.berserker.savage_focus_sanguine_invigoration#savage_sanguine_invigoration": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "state",
+      "name": "savage_ready",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "by": "self",
+    "on": "enemy"
+   }
+  ]
+ },
+ "tianxia.talent.berserker.shatter_earth_ruin": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "line",
+   "size_ft": 20
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "area": {
+     "shape": "sphere",
+     "size_ft": 5,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "0be86dc5ff69cd096cb96e0c7dc1bcc48222bfbfb60e66fc71ee27532113bc58": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "ability": "STR_OR_DEX",
+      "applies_to": "creatures_in_area",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "applies_to": "creatures_in_area",
+        "condition": "prone",
+        "type": "condition"
+       }
+      ],
+      "on_success": [],
+      "type": "save"
+     },
+     {
+      "difficult": "all",
+      "profile": {
+       "clear_square_action": 1
+      },
+      "type": "zone",
+      "until_cleared": 1
+     }
+    ],
+    "label": "Spaces within 5 feet"
+   },
+   {
+    "area": {
+     "shape": "cone",
+     "size_ft": 15,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "0be86dc5ff69cd096cb96e0c7dc1bcc48222bfbfb60e66fc71ee27532113bc58": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "ability": "STR_OR_DEX",
+      "applies_to": "creatures_in_area",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "applies_to": "creatures_in_area",
+        "condition": "prone",
+        "type": "condition"
+       }
+      ],
+      "on_success": [],
+      "type": "save"
+     },
+     {
+      "difficult": "all",
+      "profile": {
+       "clear_square_action": 1
+      },
+      "type": "zone",
+      "until_cleared": 1
+     }
+    ],
+    "label": "15-foot cone"
+   },
+   {
+    "area": {
+     "shape": "line",
+     "size_ft": 20,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "0be86dc5ff69cd096cb96e0c7dc1bcc48222bfbfb60e66fc71ee27532113bc58": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "ability": "STR_OR_DEX",
+      "applies_to": "creatures_in_area",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "applies_to": "creatures_in_area",
+        "condition": "prone",
+        "type": "condition"
+       }
+      ],
+      "on_success": [],
+      "type": "save"
+     },
+     {
+      "difficult": "all",
+      "profile": {
+       "clear_square_action": 1
+      },
+      "type": "zone",
+      "until_cleared": 1
+     }
+    ],
+    "label": "20-foot line"
+   }
+  ]
+ },
+ "tianxia.talent.berserker.the_blow_heaven_refused_to_receive": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "weapon_delivery": {
+    "kind": "melee",
+    "unarmed": true,
+    "special_attack": true
+   },
+   "feet": null,
+   "kind": null
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "the_blow",
+    "label": "The Blow Heaven Refused to Receive",
+    "applies_to": "self",
+    "duration": "this_attack"
+   },
+   {
+    "type": "deny_reactions_against",
+    "applies_to": "target",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "advantage": true,
+    "on_hit": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "force",
+       "bludgeoning",
+       "piercing",
+       "slashing"
+      ]
+     },
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 19,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "stunned",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Battered",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "choose_effects",
+      "name": "Exertion",
+      "group": "Exertion",
+      "count": 3,
+      "result": "was hit",
+      "free": true
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "half_damage",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 19,
+         "sides": 10
+        }
+       }
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 20,
+      "direction": "away"
+     }
+    ]
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.the_blow"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.berserker.unyielding_advance_rift_strike": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "self",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "next": true,
+       "kind": "check",
+       "checks": [
+        "Athletics"
+       ]
+      },
+      "on": "your next Athletics check",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "while": "unyielding_advance"
+   }
+  ],
+  "options": [
+   {
+    "label": "Adrenaline",
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "adrenaline",
+      "name": "Adrenaline",
+      "second_while": "war_god_incarnation"
+     },
+     {
+      "type": "state",
+      "name": "adrenaline",
+      "applies_to": "self",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": -2,
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "unyielding_advance",
+      "label": "Unyielding Advance",
+      "applies_to": "self",
+      "duration": "until_start_of_next_turn",
+      "rule": {
+       "holds_fast": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "Rift Strike for 8 CP",
+    "name": "Rift Strike for 8 CP",
+    "economy": "action",
+    "range": {
+     "kind": "self"
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 8
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 500,
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "cl/3",
+      "range_ft": 600,
+      "exclude_self": true,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": 600,
+        "no_opportunity_attacks": true,
+        "beside_user": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Rift Strike for 1 Exhaustion",
+    "name": "Rift Strike for 1 Exhaustion",
+    "economy": "action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "exhaustion",
+      "applies_to": "self",
+      "exhaustion_level": 1
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 500,
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "cl/3",
+      "range_ft": 600,
+      "exclude_self": true,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": 600,
+        "no_opportunity_attacks": true,
+        "beside_user": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "answers": [
+   {
+    "name": "Unyielding Advance: step 5 feet toward it",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An enemy enters your reach",
+     "trigger_reading": {
+      "kind": "enters_range",
+      "range_ft": 5,
+      "self_only": true,
+      "at_step": true,
+      "where": {
+       "while": "unyielding_advance"
+      }
+     }
+    },
+    "free": true,
+    "cost": [],
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "toward",
+      "distance_ft": 5
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.berserker.war_god_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "war_god_incarnation",
+    "label": "War-God Incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "rule": {
+     "jump_half_speed": true
+    }
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "acid",
+     "bludgeoning",
+     "cold",
+     "fire",
+     "force",
+     "lightning",
+     "necrotic",
+     "piercing",
+     "poison",
+     "radiant",
+     "slashing",
+     "thunder"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 5,
+    "attacks": "melee",
+    "state": "war_god_incarnation",
+    "label": "War-God Incarnation"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "self",
+    "of": [
+     "TAL_BERSERKER_BATTER"
+    ],
+    "while": "war_god_incarnation",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Battered",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "TAL_BERSERKER_BATTER"
+    ],
+    "while": "war_god_incarnation",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_BERSERKER_BERSERK"
+    ],
+    "while": "war_god_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "formula": "pb",
+       "before_resistance": true,
+       "duration": "until_start_of_next_turn",
+       "max_cl": 14
+      },
+      {
+       "type": "damage_reduction",
+       "applies_to": "self",
+       "formula": "double_pb",
+       "before_resistance": true,
+       "duration": "until_start_of_next_turn",
+       "min_cl": 15
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_BERSERKER_DREADNOUGHT"
+    ],
+    "while": "war_god_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "roll_target": {
+        "kind": "save",
+        "next": false,
+        "abilities": [],
+        "against": [
+         "grappled",
+         "paralyzed",
+         "petrified",
+         "prone",
+         "restrained",
+         "stunned"
+        ]
+       }
+      },
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn",
+       "roll_target": {
+        "kind": "check",
+        "next": false,
+        "abilities": [],
+        "checks": [
+         "ALL"
+        ]
+       },
+       "hazards": [
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained",
+        "stunned"
+       ],
+       "on": "checks against Grappled, Paralyzed, Petrified, being knocked Prone, Restrained, Stunned"
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_BERSERKER_JUGGERNAUT"
+    ],
+    "while": "war_god_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "condition",
+       "condition": "body_adrenaline_juggernaut",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_BERSERKER_MARAUDER"
+    ],
+    "while": "war_god_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "adrenaline",
+       "name": "Adrenaline",
+       "second_while": "war_god_incarnation"
+      },
+      {
+       "type": "state",
+       "name": "adrenaline",
+       "applies_to": "self",
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 5,
+       "min_cl": 1,
+       "max_cl": 4,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 10,
+       "min_cl": 5,
+       "max_cl": 9,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 15,
+       "min_cl": 10,
+       "max_cl": 14,
+       "duration": "until_start_of_next_turn"
+      },
+      {
+       "type": "speed",
+       "applies_to": "self",
+       "flat": 20,
+       "min_cl": 15,
+       "max_cl": 40,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.berserker.calmness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.berserker.unyielding_advance_rift_strike"
+    ],
+    "set": {
+     "options": [
+      {
+       "label": "Rift Strike for 8 CP",
+       "name": "Rift Strike for 8 CP",
+       "economy": "action",
+       "range": {
+        "kind": "self"
+       },
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 8
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "self",
+         "distance_ft": 500,
+         "no_opportunity_attacks": true
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "cl/3",
+         "range_ft": 600,
+         "exclude_self": true,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "teleport",
+           "applies_to": "target",
+           "distance_ft": 600,
+           "no_opportunity_attacks": true,
+           "beside_user": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Rift Strike for 1 Exhaustion",
+       "name": "Rift Strike for 1 Exhaustion",
+       "economy": "action",
+       "range": {
+        "kind": "self"
+       },
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "exhaustion",
+         "applies_to": "self",
+         "exhaustion_level": 1
+        },
+        {
+         "type": "teleport",
+         "applies_to": "self",
+         "distance_ft": 500,
+         "no_opportunity_attacks": true
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "cl/3",
+         "range_ft": 600,
+         "exclude_self": true,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "teleport",
+           "applies_to": "target",
+           "distance_ft": 600,
+           "no_opportunity_attacks": true,
+           "beside_user": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "TAL_BERSERKER_BERSERK",
+    "TAL_BERSERKER_DREADNOUGHT",
+    "TAL_BERSERKER_JUGGERNAUT",
+    "TAL_BERSERKER_MARAUDER",
+    "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#atavism",
+    "tianxia.talent.berserker.extended_exertion_executioner_beat_down#executioner"
+   ],
+   "without": [
+    "BERSERKER_BASE_ADRENALINE"
+   ],
+   "brings": {
+    "tianxia.talent.berserker.extended_exertion_executioner_beat_down#extended_exertion": 1
+   }
+  }
+ },
+ "version.berserker.pain_forged_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "on": "self",
+    "self": "adrenaline",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BERSERKER_BASE_ADRENALINE",
+     "TAL_BERSERKER_BERSERK",
+     "TAL_BERSERKER_DREADNOUGHT",
+     "TAL_BERSERKER_JUGGERNAUT",
+     "TAL_BERSERKER_MARAUDER",
+     "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#atavism"
+    ],
+    "needs": "bled|bloodied"
+   },
+   {
+    "of": [
+     "tianxia.talent.berserker.unyielding_advance_rift_strike"
+    ],
+    "set": {
+     "options": [
+      {
+       "label": "Adrenaline",
+       "effects": [
+        {
+         "type": "response_use",
+         "group": "adrenaline",
+         "name": "Adrenaline",
+         "second_while": "war_god_incarnation"
+        },
+        {
+         "type": "state",
+         "name": "adrenaline",
+         "applies_to": "self",
+         "duration": "until_start_of_next_turn"
+        },
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "flat": -2,
+         "duration": "until_start_of_next_turn"
+        },
+        {
+         "type": "state",
+         "name": "unyielding_advance",
+         "label": "Unyielding Advance",
+         "applies_to": "self",
+         "duration": "until_start_of_next_turn",
+         "rule": {
+          "holds_fast": true
+         }
+        }
+       ],
+       "needs": [
+        "bled|bloodied"
+       ]
+      },
+      {
+       "label": "Rift Strike for 8 CP",
+       "name": "Rift Strike for 8 CP",
+       "economy": "action",
+       "range": {
+        "kind": "self"
+       },
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 8
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "teleport",
+         "applies_to": "self",
+         "distance_ft": 500,
+         "no_opportunity_attacks": true
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "cl/3",
+         "range_ft": 600,
+         "exclude_self": true,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "teleport",
+           "applies_to": "target",
+           "distance_ft": 600,
+           "no_opportunity_attacks": true,
+           "beside_user": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Rift Strike for 1 Exhaustion",
+       "name": "Rift Strike for 1 Exhaustion",
+       "economy": "action",
+       "range": {
+        "kind": "self"
+       },
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "exhaustion",
+         "applies_to": "self",
+         "exhaustion_level": 1
+        },
+        {
+         "type": "teleport",
+         "applies_to": "self",
+         "distance_ft": 500,
+         "no_opportunity_attacks": true
+        },
+        {
+         "type": "extra_targets",
+         "who": "ally",
+         "count": "cl/3",
+         "range_ft": 600,
+         "exclude_self": true,
+         "allow_decline": true,
+         "effects": [
+          {
+           "type": "teleport",
+           "applies_to": "target",
+           "distance_ft": 600,
+           "no_opportunity_attacks": true,
+           "beside_user": true
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_BERSERKER_BERSERK",
+      "TAL_BERSERKER_DREADNOUGHT"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.berserker.unbattered": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "TAL_BERSERKER_BELL_RINGER",
+    "TAL_BERSERKER_BONE_BREAKER",
+    "TAL_BERSERKER_LEG_SMASHER",
+    "tianxia.talent.berserker.shatter_earth_ruin",
+    "tianxia.talent.berserker.heavy_swing_exertion",
+    "tianxia.talent.berserker.reaper_s_momentum_exertion",
+    "tianxia.talent.berserker.cultivation_sunder_exertion_ruin",
+    "tianxia.talent.berserker.heaven_shaking_batter_exertion_ruin",
+    "TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION"
+   ],
+   "without": [
+    "TAL_BERSERKER_BATTER"
+   ],
+   "brings": {
+    "tianxia.talent.berserker.savage_focus_sanguine_invigoration#sanguine_invigoration": 1
+   }
+  }
+ }
+}

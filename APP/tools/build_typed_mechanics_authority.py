@@ -1,266 +1,25 @@
-"""Build typed combat authority from canonical and reviewed mechanic sources.
-
-Reads the canonical catalog's exact printed rules text, types it with
-``factory_authoring.typed_mechanics`` and writes:
-- ``authority/Tianxia_Typed_Mechanics_Authority_R1.json`` (pinned by the
-  combat compiler), one record per mechanic.
-
-Central Cultivation Insights bypass inference: only a complete, exact-text
-reviewed final can replace their default manual rules.
-"""
-
+"""Join complete abilities to catalogue identities and their printed Bible passages."""
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
-from typing import Any
 
 APP = Path(__file__).resolve().parents[1]
-CATALOG = APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
+DATA = APP / "authority/typed_mechanics"
 sys.path.insert(0, str(APP))
 
-from factory_authoring.typed_mechanics import PARSER_VERSION, header_mechanics, part_header, type_mechanic  # noqa: E402
-from factory_authoring.insight_sources import MANUAL_KINDS, TREASURE_KIND
-from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E402
-from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections
-from tools.typed_mechanics_helpers import (
-    _FINAL_FIELDS,
-    heading_tags,
-    load_finals,
-    sources,
-)
+from non_aspect_authority.subpath_excerpts import bible_section, bible_section_at_line, bible_sections
+from tools.typed_mechanics_helpers import CATALOG, heading_tags, sources
 
-# Checked splits of a record that prints several abilities under one heading
-# (Yin's "Marking a Creature" is a bonus action, a reaction and an action).
-SPLITS = APP / "authority/typed_mechanics/splits.json"
-TRIGGER_READINGS = APP / "authority/typed_mechanics/trigger_readings.jsonl"
-# The named resources and marks each Aspect, Foundation, Path and Subpath uses (tools/type_resources.py).
-RESOURCE_DEFINITIONS = APP / "authority/typed_mechanics/resource_definitions.jsonl"
-_TRACKED_POOLS = {"qi", "cp", "stamina", "resonance", "martial focus"}
-
-
-def resource_definitions() -> dict[str, dict]:
-    """lower-case name -> {"name", "kind", "max", "start", "per_creature", "duration", "evidence", "owners"}.
-    The latest row per
-    owner counts; a name two owners define keeps the first with a printed maximum."""
-    latest: dict[str, dict] = {}
-    if RESOURCE_DEFINITIONS.is_file():
-        for line in RESOURCE_DEFINITIONS.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                latest[row["owner"]] = row
-    out: dict[str, dict] = {}
-    for owner, row in sorted(latest.items()):
-        for resource in row.get("resources") or []:
-            key = resource["name"].lower()
-            if key in _TRACKED_POOLS:
-                continue
-            current = out.get(key)
-            if current is None or (current.get("max") in (None, "none") and resource.get("max") not in (None, "none")):
-                out[key] = {**resource, "owners": sorted({*(current or {}).get("owners", []), owner})}
-            else:
-                current["owners"] = sorted({*current["owners"], owner})
-    return dict(sorted(out.items()))
-REVIEWS = APP / "authority/typed_mechanics/reviews.json"
-# Whole typed records checked against their printed text by hand (the fielded characters' abilities are reviewed one by one).
-# Applied last: a record's listed
-# fields (effects, options, modifier, activation, range, area, cost, use_limit, duration) replace whatever the
-# passes above produced, but only while its text_sha256 still matches the printed text.
-# "weapon_delivery": a reviewed entry may null the text-derived delivery (weapon_delivery below) when only one printed option is an
-# attack, so the rest of the ability is not made a weapon attack (Ancestral Ascension's Warrior Authority).
-# "min_cl": a printed "Prerequisite: CL N+" gate. It is character construction, not a fight rule, so it is
-# enforced at admission (combat/technique_interception.py) instead of staying a GM rider.
-# Reviewed metadata that is copied when present and never required, so every existing
-# reviewed_final row stays complete. ``notes`` holds what the reviewer wants recorded
-# about the record rather than a rule the Game Master still has to rule on: a sentence
-# saying the fight already applies the benefit, or why a printed line is out of scope.
-# ``free``: a printed no-action trigger that costs neither an action nor the Reaction (Wax-Tempered Body's Yielding Wax);
-# combat/factory_compiler.py compiles it as a free generic row instead of leaving it a passive rider.
-# ``zone_pair``: an augment that lets one area carry two of its talents at once, by id: {"zone": <the area's mechanic id>,
-# "with": <the talent that must be one of the two>} or {"zone": ..., "any": true} (any two different ones). Read in one
-# place, combat/factory_compiler.py _zone_shapes; the surcharge stays the row's own typed cost.
-# ``compiled_by_plugin``: a reviewed record whose real printed economy stays in ``activation.economy`` for Command 4,
-# while a combat plug-in owns its combat compilation/execution (so factory_compiler skips generic compilation and
-# reaction_triggers.distribution excludes it from generic reaction counts).
-# ``response_step``: Flowing Response's printed landing distance and which attackers the move ignores (missed
-# attackers since the reactor's own Dodge).
-# ``prerequisite``/``preparation_time``/``rarity``: header metadata the general rider overlay sets from the
-# printed header (it freezes values already typed from the passage so the overlay's exact-input
-# fingerprints cannot drop them when the typing text changes). ``requires_hearing``: the printed
-# "that can hear you" requirement the builder otherwise derives from the typing text.
-_FINAL_OPTIONAL_FIELDS = ("charges", "tags", "offered_as", "reaction_target", "state", "range_scale", "subject_relation", "allow_self_source", "notes", "free", "once", "instead_of", "once_group", "one_a_turn", "zone_pair", "pick_of", "compiled_by_plugin", "response_step", "prerequisite", "preparation_time", "rarity", "requires_hearing", "upgrades", "answers", "while_active", "unless_state", "replaces_attack", "act_name", "ignores_half_cover", "ignores_cover", "through_solid", "imprint", "expression", "same_use", "holds", "per_item", "conducts", "weapon_hits", "item_profile", "version", "pools", "expression_needs", "free_follow_up", "per_arrival")
 NATIVE_SECTIONS = APP / "combat/rules/native_path_sections.json"
 OUTPUT = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 # The printed rules text of every mechanic, for hover text at the table; Factory bookkeeping lines are left out.
 RULES_TEXT = APP / "authority/typed_mechanics/rules_text.json"
 _BOOKKEEPING_LINE = re.compile(r"^\s*(?:\*\*)?(?:Factory [A-Za-z ]+|Canonical Action Type|Classification)\s*:", re.I)
-
-
-
-
-def _latest_rows(path: Path) -> dict[tuple[str, str], dict]:
-    rows: dict[tuple[str, str], dict] = {}
-    if path.is_file():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                row = json.loads(line)
-                rows[(row["mechanic_id"], row.get("text_sha256") or "")] = row
-    return rows
-
-
-
-
-def merge(mechanic: dict, review: dict | None, source_text: str | None = None) -> dict:
-    """Parser output, then the checked review typing for the same printed text, if any."""
-    parser_effects = [{**effect, "origin": "parser"} for effect in mechanic["effects"]]
-    if review and review.get("replaces_parser"):
-        # A checked correction that stands on its own (Flowing Response's parser read
-        # "knocked Prone" out of its own trigger wording and knocked the attacker Prone).
-        parser_effects = []
-    mechanic = {**mechanic, "effects": parser_effects}
-    if review:
-        added = [{**effect, "origin": "reviewed"} for effect in review.get("effects", [])]
-        if review.get("activation"):
-            mechanic["activation"] = {**mechanic["activation"], **review["activation"]}
-        for key in ("range", "area", "cost"):  # a review may also correct what the parser read from the header
-            if review.get(key) is not None:
-                mechanic[key] = review[key]
-        status = "checked"
-    else:
-        added = []
-        status = "parser_only"
-    mechanic["effects"] = parser_effects + added
-    if source_text:
-        from factory_authoring.typed_mechanics import apply_cl_scaling
-
-        apply_cl_scaling(mechanic, source_text)
-    mechanic["typing_status"] = status
-    return mechanic
-
-
-_MARK_DURATIONS = {"until_end_of_your_next_turn": "until_end_of_your_next_turn", "until_start_of_your_next_turn": "until_start_of_your_next_turn"}
-
-
-def _mark_durations(mechanics: dict, resources: dict) -> None:
-    """A mark placed without a duration of its own lasts as its definition prints (Yin's and
-    Yang's marks end at the end of the marker's next turn, but defaulted to until removed)."""
-    durations = {row["name"].lower(): _MARK_DURATIONS[row["duration"]] for row in resources.values()
-                 if row.get("kind") == "mark" and row.get("duration") in _MARK_DURATIONS}
-
-    def walk(rows):
-        for row in rows or []:
-            if isinstance(row, dict):
-                if row.get("type") == "mark" and not row.get("duration") and str(row.get("mark") or "").lower() in durations:
-                    row["duration"] = {"kind": durations[str(row["mark"]).lower()]}
-                for branch in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
-                    walk(row.get(branch))
-
-    for mechanic in mechanics.values():
-        walk(mechanic.get("effects"))
-        for option in mechanic.get("options") or []:
-            walk(option.get("effects"))
-        walk((mechanic.get("modifier") or {}).get("effects"))
-
-
-
-
-
-
-
-
-# Deafened (2024): an effect whose targets must hear the user ("one creature that can hear you").
-_NEEDS_HEARING = re.compile(r"\b(?:that|who) can hear (?:you|it|the)\b|\bable to hear (?:you|it)\b|\bmust (?:be able to )?hear\b", re.I)
-
-
-def split_run(parent_text: str, ability: dict, source: str) -> str:
-    """The printed lines one part of a split record owns; apply_splits and rules_text.json both cut them here. ``text_lines`` counts in the
-    parent's own text; ``core_rule`` is how the line starts among the chapter's core rules (a response every practitioner has)."""
-    if "core_rule" in ability:
-        return next(line.strip() for line in (APP / source).read_text(encoding="utf-8").split("\n") if line.strip().startswith(ability["core_rule"]))
-    lines = parent_text.split("\n")
-    return "\n".join(lines[i] for i in ability["text_lines"])
-
-
-def split_part_texts(texts: dict[str, str], mechanics: dict) -> dict[str, str]:
-    """Each split part's own printed lines, keyed "<parent>#<key>", for the parts build_typed_mechanics made (apply_splits skips the rest)."""
-    splits = json.loads(SPLITS.read_text(encoding="utf-8")) if SPLITS.is_file() else {}
-    return {f"{parent}#{ability['key']}": split_run(texts.get(parent) or "", ability, mechanics[parent]["source"]["path"])
-            for parent, split in splits.items() for ability in split.get("abilities") or []
-            if ("text_lines" in ability or "core_rule" in ability) and f"{parent}#{ability['key']}" in mechanics}
-
-
-def apply_splits(mechanics: dict, texts: dict) -> None:
-    """A record printing several abilities under one heading becomes those abilities (authority/typed_mechanics/
-    splits.json, checked against the printed text's hash): each a mechanic of its own ("<parent>#<key>"), and the
-    parent lists them in ``split_into`` (empty: nothing of its own to compile), so the compiler uses them instead."""
-    splits = json.loads(SPLITS.read_text(encoding="utf-8")) if SPLITS.is_file() else {}
-    for parent_id, split in splits.items():
-        parent = mechanics[parent_id]
-        if split["text_sha256"] != parent["source"]["text_sha256"]:
-            raise SystemExit(f"split {parent_id}: the printed text changed since it was checked; read it again and renew its text_sha256")
-        if parent.get("kind") in MANUAL_KINDS and parent.get("kind") != TREASURE_KIND:
-            continue  # Insight modes must be explicit options in their complete reviewed record.
-        children = []
-        lines = (texts.get(parent_id) or "").split("\n")
-        heading = lines[:next((i for i, line in enumerate(lines) if line.lstrip().startswith("- ")), len(lines))]
-        for ability in split.get("abilities") or []:
-            child_id = f"{parent_id}#{ability['key']}"
-            if ability.get("text_sha256"):
-                run = split_run(texts.get(parent_id) or "", ability, parent["source"]["path"])
-                if hashlib.sha256(run.encode("utf-8")).hexdigest() == ability["text_sha256"]:
-                    texts[child_id] = run
-                else:
-                    raise ValueError(f"split {parent_id}: child {ability['key']}: text_lines do not hash to its text_sha256")
-            source = parent["source"]
-            if "core_rule" in ability:
-                line = next(i for i, text in enumerate((APP / source["path"]).read_text(encoding="utf-8").split("\n"), 1) if text.strip() == run)
-                source = {**source, "line": line, "end_line": line}
-            effects = [{**effect, "origin": "reviewed"} for effect in ability.get("effects") or []]
-            own = [lines[i] for i in ability.get("text_lines", []) if i >= len(heading)]
-            header = header_mechanics(part_header(heading, own), "\n".join(own))
-            if "requirement" in ability:
-                header["activation"]["requirement"] = ability["requirement"]
-            mechanics[child_id] = {
-                "mechanic_id": child_id, "name": ability["name"], "kind": parent.get("kind"), "aspect_id": parent.get("aspect_id"),
-                **header, "range": header["range"] or {"kind": "self"},
-                "effects": effects, "description": [], "source": source, "split_of": parent_id,
-                "typing_status": "checked", "structure_source": "reviewed",
-                **{key: copy.deepcopy(ability[key]) for key in ("modifier", "free", "once", "once_group", "requires_self_mark", "after", "zone_pair") if key in ability},
-            }
-            children.append(child_id)
-        parent["split_into"] = children
-
-
-def restructure(mechanic: dict, source_text: str, reviewed: bool) -> dict:
-    """Every ability is delivered properly (attack roll / saving throw) and every talent
-    that changes another ability records what it changes (factory_authoring/typed_structure.py)."""
-    from factory_authoring.typed_structure import (add_marks_from_text, add_spend_mark_from_text, drop_cost_restatement, fix_misread_effects, mark_deferred,
-                                                   gate_extra_damage_on_mark, infer_area_from_text, structure)
-
-    flat = mechanic["effects"]
-    mechanic["effects"] = structure(flat, source_text)
-    mechanic["structure_source"] = "reviewed" if reviewed else "text"
-    modifier = (mechanic.get("modifier") or {}).get("effects")
-    # An area named only in the printed text (factory_authoring/typed_structure.py).
-    mechanic["area"] = infer_area_from_text(mechanic, source_text)
-    # Marks placed/spent/gated by printed text (factory_authoring/typed_structure.py).
-    mechanic["effects"] = add_marks_from_text(mechanic["effects"], source_text)
-    mechanic["effects"] = add_spend_mark_from_text(mechanic["effects"], source_text)
-    mechanic["effects"] = gate_extra_damage_on_mark(mechanic["effects"], source_text)
-    # The header cost is charged once, not again as a typed spend.
-    mechanic["effects"] = drop_cost_restatement(mechanic["effects"], mechanic.get("cost"))
-    if mechanic["activation"].get("economy") in ("action", "bonus_action"):
-        mechanic["effects"] = mark_deferred(mechanic["effects"])  # Later triggers
-    mechanic["effects"] = fix_misread_effects(mechanic["effects"], adds_to_technique=False)
-    if mechanic.get("modifier"):
-        mechanic["modifier"] = {**mechanic["modifier"], "effects": fix_misread_effects(
-            drop_cost_restatement(mechanic["modifier"].get("effects") or [], mechanic.get("cost")), adds_to_technique=False)}
-    return mechanic
 
 
 def _register_section(sections: dict, section, source_id: str) -> dict:
@@ -280,11 +39,6 @@ def register_bible_section(sections: dict, book: str, heading_or_line: str | int
     else:
         section = bible_section(book, heading_or_line)
     return _register_section(sections, section, source_id)
-
-
-def register_bible_span(sections: dict, book: str, line_start: int, line_end: int, source_id: str) -> dict:
-    """Register one PIN-verified line span (not a heading) and return its locator."""
-    return _register_section(sections, bible_line_span(book, line_start, line_end), source_id)
 
 
 def compile_catalog_sections(sections: dict) -> None:
@@ -361,20 +115,9 @@ def native_path_texts(sections: dict) -> dict[str, str]:
     return texts
 
 
-def bible_rules_texts(source_rows: list[dict] | None = None, native_texts: dict[str, str] | None = None) -> dict[str, str]:
-    """One generator for every played record's displayed text.
-
-    Each record's text is its pinned Bible passage (``sources()`` attaches it
-    as ``bible_text`` through the record's Bible provenance, the same mapping
-    ``factory_authoring.insight_sources``-style rows resolve through
-    ``resolve_bible``); a record with no Bible passage keeps its source text
-    and is named in the lane report, never invented. Source-only options and
-    native Path features are already Bible sections and override here. The
-    typing texts are untouched: ``rules_text.json`` is written from this. Display
-    cards are projected from this text at read time
-    (factory_authoring.record_display); no clarified copy is stored.
-    """
-    texts = {row["id"]: row["text"] for row in (sources() if source_rows is None else source_rows)}
+def bible_rules_texts(source_rows: list[dict], native_texts: dict[str, str]) -> dict[str, str]:
+    """Printed text, including option and native Path entries with separate locators."""
+    texts = {row["id"]: row["text"] for row in source_rows}
     # Most locators are keyed by record. A standing choice uses its effect key
     # so the table can resolve the same record from the action's typed effect.
     mappings = json.loads((APP / "combat/rules/option_text_sources.json").read_text(encoding="utf-8"))
@@ -390,344 +133,89 @@ def bible_rules_texts(source_rows: list[dict] | None = None, native_texts: dict[
                 raise ValueError(f"{key}: expected one {label} in {book}:{section.line_start}")
             text = matches[0]
         texts[spec.get("record", key)] = text
-    if native_texts:
-        texts.update(native_texts)
+    texts.update(native_texts)
     return texts
 
 
-
-
-
-
-def seal_built_areas(mechanics_by_key: dict, texts: dict[str, str]) -> None:
-    """Seal each mechanic's harmful area scope from its printed text (combat/area_recipients.py)."""
-    from combat.area_recipients import seal_mechanic_areas
-
-    for key, mechanic in mechanics_by_key.items():
-        seal_mechanic_areas(mechanic, texts.get(key) or texts.get(key.split("#")[0]) or "")
-
-
-def drop_source_pointers(node) -> None:
-    """Leave ``evidence`` in the built file only where it holds words.
-
-    A reviewed row cites its Bible line there ("APP/authority/bible/<file>.md:<line>"). That citation is for whoever
-    reviews the row; the game reads ``evidence`` as wording, so a citation must not reach it.
-    """
-    if isinstance(node, dict):
-        if str(node.get("evidence") or "").startswith("APP/authority/bible/"):
-            del node["evidence"]
-        for child in node.values():
-            drop_source_pointers(child)
-    elif isinstance(node, list):
-        for child in node:
-            drop_source_pointers(child)
-
-
-def build(*, source_rows: list[dict] | None = None) -> dict:
-    """Build current authority.
-
-    The optional final pass binds both exact owner text and the entire preceding
-    mechanic. It cannot replace a later Aspect review or consume its own output.
-    """
+def build(rows: list[dict], texts: dict[str, str]) -> dict:
     catalog = json.loads(CATALOG.read_bytes())
     aspect_names = {row["canonical_aspect_id"]: row["canonical_aspect_name"] for row in catalog["memberships"]}
-    mechanics: dict[str, dict] = {}
-    finals = load_finals()
-    all_sources = sources() if source_rows is None else source_rows
-    for row in all_sources:
-        insight = row.get("kind") in MANUAL_KINDS
-        mechanics[row["id"]] = type_mechanic(row["id"], row["name"], "" if insight else row["text"],
-                                           kind=row["kind"], aspect_id=row["aspect_id"], source=row["source"])
-        if insight:
-            # Printed "audited_executable" source labels describe catalogue
-            # normalization, not combat implementation. Start every Insight
-            # as manual text, with no parser effects or activation.
-            mechanics[row["id"]].update({
-                "activation": {"economy": "passive", "trigger": None, "requirement": None, "source": "manual_review_required"},
-                "effects": [], "description": [row["text"]],
-                "typing_status": "manual_review_required",
-                **({"insight_selectable": row["insight_selectable"]} if "insight_selectable" in row else {}),
-            })
-            # The printed Duration, Concentration and Area headers are read even though the Insight's effects stay
-            # manual (Elemental Dominion printed "Concentration: Required" but was typed as a plain instant, and
-            # printed a 20-foot cylinder Area that the manual row dropped entirely). The Area header value goes
-            # through the same header-text reading every other mechanic's special area uses; prose is not inferred.
-            from factory_authoring.typed_mechanics import _duration, parse_header
-            from factory_authoring.typed_structure import infer_area_from_text
+    records = {}
+    for path in sorted((DATA / "abilities").glob("*.json")):
+        book = json.loads(path.read_bytes())
+        if duplicates := records.keys() & book.keys():
+            raise ValueError(f"Duplicate abilities in {path.name}: {sorted(duplicates)}")
+        records.update(book)
 
-            printed, _body = parse_header(row["text"].splitlines())
-            mechanics[row["id"]]["duration"] = _duration(printed.get("duration"), printed.get("concentration"))
-            if printed.get("area"):
-                area = infer_area_from_text(
-                    {"area": {"shape": "special", "size_ft": None, "text": printed["area"]},
-                     "effects": [], "range": None}, "")
-                if area and area.get("size_ft") is not None:
-                    mechanics[row["id"]]["area"] = area
-        if row.get("bible"):
-            mechanics[row["id"]]["bible"] = True
-        for key in ("path_id", "subpath_id", "foundation_id", "stage", "granted_with"):
-            if row.get(key):
-                mechanics[row["id"]][key] = row[key]
-    texts = {row["id"]: row["text"] for row in all_sources}
-    reviews = json.loads(REVIEWS.read_text(encoding="utf-8")) if REVIEWS.is_file() else {}
-    # a record whose reviewed_final typing still matches its printed text keeps that typing whole: split_branch_menu_record
-    # would give it options its final's effects never mention (the compiler runs an option's tree, not the record's)
-    # Typing text is the Bible passage where one exists (
-    # rekey): reviewed finals in reviewed_final.d are keyed to that passage's hash, and
-    # sources() switches the row text to it, so the typing hash alone admits a final.
-    # Records with no passage keep their typing-text key.
-    def _final_applies(key: str, final: dict, fallback_text: str) -> bool:
-        return final.get("text_sha256") == hashlib.sha256(fallback_text.encode("utf-8")).hexdigest()
+    identities = {}
+    for row in rows:
+        identity = row.copy()
+        key = identity.pop("id")
+        identity.pop("text")
+        identity["name"] = row["name"].rstrip(":")
+        identity["source"] = {k: v for k, v in row["source"].items() if k != "file_sha256"}
+        identities[key] = identity
 
-    for key, mechanic in list(mechanics.items()):
-        if mechanic.get("kind") in MANUAL_KINDS:
-            continue  # Only a complete final below can make an Insight executable.
-        text_sha = mechanic["source"]["text_sha256"]
-        review = reviews.get(key)
-        review = review if review and review.get("text_sha256") == text_sha else None
-        merged = merge(mechanic, review, source_text=texts.get(key))
-        mechanics[key] = restructure(merged, texts.get(key) or "", reviewed=review is not None)
-        if texts.get(key):
-            from factory_authoring.typed_mechanics import apply_cl_scaling
+    # Parts share a heading, except for core rules printed elsewhere in the chapter.
+    for parent, parts in json.loads((DATA / "splits.json").read_bytes()).items():
+        base = identities[parent]
+        lines = texts[parent].split("\n")
+        base["split_into"] = []
+        for suffix, part in parts.items():
+            key = f"{parent}#{suffix}"
+            base["split_into"].append(key)
+            source = base["source"]
+            if "core_rule" in part:
+                chapter = (APP / source["path"]).read_text(encoding="utf-8").split("\n")
+                line, texts[key] = next((n, text.strip()) for n, text in enumerate(chapter, 1)
+                                        if text.strip().startswith(part["core_rule"]))
+                source = {**source, "line": line, "end_line": line}
+            elif "text_lines" in part:
+                texts[key] = "\n".join(lines[n] for n in part["text_lines"])
+            identities[key] = {"name": part["name"], "kind": base["kind"], "aspect_id": base["aspect_id"],
+                               "source": source, "split_of": parent}
 
-            apply_cl_scaling(mechanics[key], texts[key])
-    resources = resource_definitions()
-    marks = [row["name"] for row in resources.values() if row.get("kind") == "mark"]
-    pools = [row["name"] for row in resources.values() if row.get("kind") == "pool"]
-    if marks:
-        from factory_authoring.typed_structure import resources_as_marks
+    # A version's menu and its standalone choices share the same upgrades.
+    for parent, record in records.items():
+        choices = record.get("version", {}).get("choices", {})
+        for key, name in choices.items():
+            base = identities[parent]
+            identities[key] = {"name": name, "kind": "talent", "aspect_id": base["aspect_id"],
+                               "source": base["source"], "choice_of": parent}
+            texts[key] = texts[parent]
+            choices[key] = {"name": name, "upgrades": records[key]["upgrades"]}
 
-        for mechanic in mechanics.values():  # a mark typed as a resource is a mark
-            mechanic["effects"] = resources_as_marks(mechanic["effects"], marks, pools)
-            if mechanic.get("options"):
-                mechanic["options"] = [{**option, "effects": resources_as_marks(option["effects"], marks, pools)} for option in mechanic["options"]]
-            if mechanic.get("modifier"):
-                mechanic["modifier"] = {**mechanic["modifier"], "effects": resources_as_marks(mechanic["modifier"].get("effects") or [], marks, pools),
-                                        **({"options": [{**option, "effects": resources_as_marks(option["effects"], marks, pools)}
-                                                        for option in mechanic["modifier"]["options"]]} if mechanic["modifier"].get("options") else {})}
-    from factory_authoring.typed_structure import removals_as_removals
-
-    for mechanic in mechanics.values():  # a removed condition is not applied
-        mechanic["effects"] = removals_as_removals(mechanic["effects"])
-        if mechanic.get("options"):
-            mechanic["options"] = [{**option, "effects": removals_as_removals(option["effects"], option.get("label") or "")}
-                                   for option in mechanic["options"]]
-    apply_splits(mechanics, texts)
-    for mechanic in mechanics.values():
-        _save_marks_on_the_saver(mechanic)
-        _self_reaction_denials(mechanic)
-    _mark_durations(mechanics, resources)
-    from factory_authoring.typed_structure import mark_repeat_saves
-
-    for key, mechanic in mechanics.items():  # "repeat the saving throw at the end of each of its turns"
-        if mechanic.get("kind") in MANUAL_KINDS:
-            continue  # No text-derived trigger, delivery, or hearing requirement bypasses the final review.
-        text = texts.get(key) or texts.get(key.split("#")[0]) or ""
-        mechanic["effects"] = mark_repeat_saves(mechanic["effects"], text)
-        if _NEEDS_HEARING.search(text):
-            mechanic["requires_hearing"] = True
-        if mechanic["activation"].get("economy") in ("action", "bonus_action"):
-            from factory_authoring.typed_structure import options_ride_the_hit, weapon_delivery
-
-            delivery = weapon_delivery(text)  # an attack with the character's own weapon
-            if delivery:
-                mechanic["weapon_delivery"] = delivery
-            if mechanic.get("options"):  # "Make an attack ... then choose one rider": every rider rides the hit
-                mechanic["options"] = options_ride_the_hit(mechanic["effects"], mechanic["options"], text)
-        if mechanic.get("options"):
-            mechanic["options"] = [{**option, "effects": mark_repeat_saves(option["effects"], text)} for option in mechanic["options"]]
-        if mechanic.get("modifier"):
-            mechanic["modifier"] = {**mechanic["modifier"], "effects": mark_repeat_saves(mechanic["modifier"].get("effects") or [], text)}
-    for key, final in finals.items():
-        # A reviewed split ability shares its parent's exact printed source; the split itself is already hash-checked.
-        # Allow full rider overrides for children without copying or inventing a separate printed rules block.
-        text = texts.get(key) or texts.get((mechanics.get(key) or {}).get("split_of")) or ""
-        if key not in mechanics or not text or not _final_applies(key, final, text):
-            raise SystemExit(f"reviewed_final: {key}: unknown id, or its printed text changed since review")
-        if mechanics[key].get("kind") in MANUAL_KINDS:
-            source_row = next((row for row in all_sources if row["id"] == key), {})
-            if not source_row.get("insight_selectable", True):
-                print(f"reviewed_final: {key} remains manual (nonselectable)", file=sys.stderr)
-                continue
-        # Optional metadata is carried without making it mandatory for existing
-        # complete reviews: ``reaction_target`` (which
-        # reaction the record answers) and ``notes`` (a reviewer's annotation that
-        # is not a rule for the Game Master to rule on -- see _FINAL_OPTIONAL_FIELDS).
-        for field in (*_FINAL_FIELDS, *_FINAL_OPTIONAL_FIELDS):
-            if field in final:
-                if final[field] is None:
-                    mechanics[key].pop(field, None)
-                else:
-                    mechanics[key][field] = copy.deepcopy(final[field])
-        if mechanics[key].get("kind") not in MANUAL_KINDS:
-            _save_marks_on_the_saver(mechanics[key])  # a reviewed entry is read the same way
-        mechanics[key]["typing_status"] = "reviewed_final"
-    for key, mechanic in list(mechanics.items()):
-        for choice_id, spec in ((mechanic.get("version") or {}).get("choices") or {}).items():
-            mechanics[choice_id] = {
-                "mechanic_id": choice_id, "name": spec["name"], "kind": "talent", "aspect_id": mechanic.get("aspect_id"),
-                "activation": {"economy": "passive"}, "effects": copy.deepcopy(spec.get("effects") or []),
-                "description": [], "duration": {"kind": "instant"}, "source": mechanic["source"],
-                "choice_of": key, "typing_status": "reviewed_final", "structure_source": "reviewed",
-                **{field: copy.deepcopy(spec[field]) for field in ("upgrades", "answers") if field in spec},
-            }
-    # A modifier printed "spend 1 CP, 1 Stamina, or expend Martial Focus" is paid one way, not all of them: modifier_from_text reads
-    # the alternatives for the modifiers the parser makes, and this reads them from the printed text for a reviewed modifier that
-    # keeps the two flags.
-    from factory_authoring.typed_structure import modifier_cost_alternatives
-
-    for key, mechanic in mechanics.items():
-        if mechanic.get("kind") in MANUAL_KINDS:
-            continue  # A reviewed empty cost must not borrow another printed clause's cost.
-        modifier = mechanic.get("modifier")
-        if modifier and not modifier.get("cost"):
-            alternatives = modifier_cost_alternatives(texts.get(key) or "", modifier)
-            if alternatives:
-                mechanic["modifier"] = {**modifier, "cost": alternatives}
-    # A parser row that a model or reviewed row of the same delivery surface already states runs twice, and the parser's copy never
-    # ends ("parser duplicate rows"); a reviewed_final mechanic is left exactly as its reviewer wrote it.
-    from factory_authoring.typed_structure import (derive_forced_movement_directions, drop_restated_parser_rows,
-                                                   movement_that_reduces_forced_movement)
-
-    restated = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
-                if (rows := drop_restated_parser_rows(mechanic, texts.get(key) or texts.get(key.split("#")[0]) or ""))}
-    print(f"parser duplicates: dropped {sum(len(rows) for rows in restated.values())} parser rows that a typed row already states, in "
-          f"{len(restated)} mechanics {dict(Counter(row.get('type') for rows in restated.values() for row in rows))}", file=sys.stderr)
-    # Which way each push or pull moves its target, read from the printed words: the models' rows carry no direction and
-    # an undirected row is a push away from the caster, so every "pull" ran as a push.  After the duplicate pass, which compares an
-    # undirected row as "away" (a parser row that reads only "Pushed 10 feet away" would stop matching the model's "away from the
-    # origin"); a reviewed_final mechanic's rows are read like the rest.
-    looked = [(key, row, direction, why) for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
-              for row, direction, why in derive_forced_movement_directions(mechanic, texts.get(key) or texts.get(key.split("#")[0]) or "")]
-    print(f"forced movement: gave {sum(1 for _key, _row, direction, _why in looked if direction)} of {len(looked)} undirected rows the direction "
-          f"their printed words settle {dict(Counter(direction for _key, _row, direction, _why in looked if direction))}; left "
-          f"{dict(Counter(why for _key, _row, direction, why in looked if not direction))}", file=sys.stderr)
-    # "Reduce forced movement affecting you by 10 feet" typed as free movement for the user: the engine reduces a push
-    # only from a forced_moved reaction, so remove the wrong movement row.
-    reductions = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
-                  if (rows := movement_that_reduces_forced_movement(mechanic))}
-    print(f"forced movement reductions: {sum(len(rows) for rows in reductions.values())} movement rows that only reduce forced movement "
-          f"taken out of {len(reductions)} mechanics", file=sys.stderr)
-    untyped_talents = sorted(row["canonical_talent_id"] for row in catalog["talents"] if not texts.get(row["canonical_talent_id"]))
-    # Harmful area recipients: the printed permission is read here, once, from the final rows, and sealed on each area
-    # record. Compile and execution read only the seal, so the printed wording cannot change who a harmful area
-    # affects (combat/area_recipients.py seal_mechanic_areas). It runs after every rewrite above (CL dice, option splits).
-    def seal_areas(mechanics_by_key: dict) -> None:
-        from factory_authoring.roll_targets import seal_roll_targets
-
-        # Recipient classification needs roll direction before it builds area policy.
-        seal_roll_targets(mechanics_by_key)
-        seal_built_areas(mechanics_by_key, texts)
-
-    for row in mechanics.values():
-        row["source"].pop("file_sha256", None)
-    drop_source_pointers(mechanics)
-    seal_areas(mechanics)
-    result = {
-        "schema": "TianxiaFoundry.TypedMechanicsAuthority.v1",
+    if records.keys() != identities.keys():
+        raise ValueError(f"Missing records: {sorted(identities.keys() - records.keys())}; "
+                         f"unknown records: {sorted(records.keys() - identities.keys())}")
+    mechanics = {}
+    for key, identity in sorted(identities.items()):
+        mechanic = {"mechanic_id": key, **identity, **records[key]}
+        printed = heading_tags(texts.get(key, ""), texts.get(identity.get("split_of"), ""))
+        if printed:
+            mechanic["tags"] = list(dict.fromkeys([*printed, *mechanic.get("tags", [])]))
+        mechanics[key] = mechanic
+    return {
         "release": "R1",
-        "parser": PARSER_VERSION,
-        "owner_rulings": {
-            "typing": "2026-09-24: deterministic parser first, then the local model for what it leaves.",
-        },
         "aspect_names": dict(sorted(aspect_names.items())),
-        "resources": resources,
-        "talents_without_source_text": untyped_talents,
-        "mechanics": dict(sorted(mechanics.items())),
+        "resources": json.loads((DATA / "resources.json").read_bytes()),
+        "talents_without_source_text": sorted(row["canonical_talent_id"] for row in catalog["talents"]
+                                              if not texts.get(row["canonical_talent_id"])),
+        "mechanics": mechanics,
     }
-    seal_trigger_events(result["mechanics"], _latest_rows(TRIGGER_READINGS))
-    from combat.on_hit_data import seal_on_hit
-
-    seal_on_hit(result["mechanics"])
-    seal_on_hit(result["mechanics"])
-    seal_areas(result["mechanics"])
-    for key, mechanic in result["mechanics"].items():
-        # The families its heading names, then those a review adds: a line under "### Manhandle Talents" prints no tag of its own.
-        if tags := list(dict.fromkeys([*heading_tags(texts.get(key) or "", texts.get(mechanic.get("split_of")) or ""), *(mechanic.get("tags") or [])])):
-            mechanic["tags"] = tags
-    for mechanic in result["mechanics"].values():
-        if isinstance(mechanic.get("description"), list):
-            mechanic["description"] = [row for row in mechanic["description"] if not isinstance(row, str)]
-        mechanic.pop("notes", None)
-    return result
-
-
-_GAINS_A_MARK = re.compile(r"^\s*(?:it |the (?:creature|target) )?gains? (?:one|a|an|1) ((?:[A-Z][\w’'-]* )+Mark)s?\.?\s*$", re.I)
-
-
-def _save_marks_on_the_saver(node: Any) -> None:
-    """"Failed Save: ... Gain one Depth Mark." is a mark on the creature that failed, not a resource for the user
-    (Abyssal Maw, Gate of the Inner Sea and Poison Domain logged "Gain resource not identified")."""
-    if isinstance(node, list):
-        for item in node:
-            _save_marks_on_the_saver(item)
-        return
-    if not isinstance(node, dict):
-        return
-    if node.get("type") == "save":
-        for branch in ("on_fail", "on_success"):
-            for index, effect in enumerate(node.get(branch) or []):
-                found = _GAINS_A_MARK.match(str(effect.get("evidence") or "")) if isinstance(effect, dict) else None
-                if found and effect.get("type") == "gain_resource" and not effect.get("resource_id"):
-                    node[branch][index] = {"type": "mark", "mark": found.group(1).strip(), "applies_to": "target",
-                                           "duration": {"kind": "until_removed"}, "evidence": effect["evidence"],
-                                           "origin": "save-mark (build)"}
-    for value in node.values():
-        if isinstance(value, (dict, list)):
-            _save_marks_on_the_saver(value)
-
-
-_CANNOT_REACT = re.compile(r"\bcannot take (?:actions or )?reactions\b", re.I)
-_NO_OA = re.compile(r"\bopportunity attacks?\b", re.I)
-_MOVE_FEET = re.compile(r"\bmoves? (?:up to )?(\d+) (?:feet|ft)\b", re.I)
-
-
-def _self_reaction_denials(node: Any) -> None:
-    """"reaction_denied" on the user is kept only for "you cannot take Reactions" (Cauldron
-    Guard's "you may use your Reaction", Heart of the Forge's "move 10 feet without provoking Opportunity Attacks" and ~30
-    other lines took the user's own Reactions away). "... without provoking Opportunity Attacks" makes the ability's own
-    move free of them when it has one, else it stays a GM line; anything else is dropped."""
-    if isinstance(node, dict):
-        for value in node.values():
-            _self_reaction_denials(value)
-        return
-    if not isinstance(node, list):
-        return
-    for item in node:
-        _self_reaction_denials(item)
-    moves = [e for e in node if isinstance(e, dict) and e.get("type") in ("movement", "teleport") and e.get("applies_to") in (None, "self")]
-    kept = []
-    for effect in node:
-        denial = isinstance(effect, dict) and effect.get("applies_to") == "self" and (
-            effect.get("type") == "reaction_denied" or (effect.get("type") == "condition" and effect.get("condition") == "reaction_denied"))
-        text = str(effect.get("evidence") or "") if isinstance(effect, dict) else ""
-        if not denial or _CANNOT_REACT.search(text):
-            kept.append(effect)
-        elif _NO_OA.search(text) and moves:
-            for move in moves:
-                move["no_opportunity_attacks"] = True
-        elif _NO_OA.search(text) and _MOVE_FEET.search(text):  # "Move 10 feet without provoking" is the move itself
-            kept.append({"type": "movement", "applies_to": "self", "distance_ft": int(_MOVE_FEET.search(text).group(1)),
-                         "no_opportunity_attacks": True, "evidence": text, "origin": "self-denial (build)"})
-        elif _NO_OA.search(text):
-            kept.append({"type": "rider", "evidence": f"{text} (the GM's)", "origin": "self-denial (build)"})
-    node[:] = kept
 
 
 def main() -> int:
-    # Share the resolved, owner-edited printed rows across all three outputs.
-    source_rows = sources()
-    data = build(source_rows=source_rows)
-    payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=False) + "\n").encode("utf-8")
-    OUTPUT.write_bytes(payload)
     sections = {}
     native_texts = native_path_texts(sections)
     compile_catalog_sections(sections)
+    rows = sources()
+    texts = bible_rules_texts(rows, native_texts)
+    data = build(rows, texts)
+    payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    OUTPUT.write_bytes(payload)
     (APP / "combat/rules/bible_sections.json").write_text(
         json.dumps(sections, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    texts = bible_rules_texts(source_rows, native_texts)
-    texts.update(split_part_texts(texts, data["mechanics"]))  # parts cut the unfiltered parent text, as apply_splits does
-    texts.update({cid: texts[m["choice_of"]] for cid, m in data["mechanics"].items() if m.get("choice_of") in texts})
     rules_text = {key: "\n".join(line for line in text.splitlines() if not _BOOKKEEPING_LINE.match(line)).strip()
                   for key, text in sorted(texts.items())}
     RULES_TEXT.write_text(json.dumps(rules_text, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")

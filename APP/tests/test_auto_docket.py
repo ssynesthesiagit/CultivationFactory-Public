@@ -156,7 +156,6 @@ def test_senses_come_from_aspects_path_features_and_martial_focus():
 # sense.
 def test_engpush71_grave_sense_range_scales_by_cl_as_a_general_sense_grant():
     mechanic = json.loads((ROOT / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json").read_text(encoding="utf-8"))["mechanics"]["TAL_DEATH_GRAVE_SENSE"]
-    assert mechanic["typing_status"] == "reviewed_final"
     assert mechanic["effects"] == []
 
     kind = senses.rules()["kinds"]["grave_sense"]

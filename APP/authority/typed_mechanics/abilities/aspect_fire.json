@@ -1,0 +1,4282 @@
+{
+ "FIRE_BASE_CONFLAGRATION": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "terrain": [
+    "fire terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "9c17ded1a5a0284aa569dc3a732c7a26c54dc463a81bf78f2f824d6897a3ea60": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "When the area appears, creatures inside make Dexterity saving throws.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 2,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        6
+       ],
+       [
+        5,
+        9,
+        4,
+        6
+       ],
+       [
+        10,
+        14,
+        6,
+        6
+       ],
+       [
+        15,
+        40,
+        8,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "burning",
+      "distance_ft": 0,
+      "on": "",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "condition",
+      "condition": "kindled",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 15,
+    "on": "",
+    "duration": "concentration",
+    "source_tags": [
+     "Fire"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Lingering Conflagration",
+    "activation": {
+     "economy": "no_action"
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "linger_area",
+      "record": "FIRE_BASE_CONFLAGRATION"
+     }
+    ]
+   }
+  ]
+ },
+ "FIRE_BASE_IGNITE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        19,
+        4,
+        10
+       ],
+       [
+        20,
+        40,
+        5,
+        10
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "burning",
+      "applies_to": "target"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "options": [
+   {
+    "label": "Push Target",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          19,
+          4,
+          10
+         ],
+         [
+          20,
+          40,
+          5,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "instant",
+        "direction": "away"
+       },
+       {
+        "type": "condition",
+        "condition": "burning",
+        "applies_to": "target"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Fire Terrain Square",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          19,
+          4,
+          10
+         ],
+         [
+          20,
+          40,
+          5,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "terrain_patch",
+        "applies_to": "target",
+        "name": "Fire Terrain Square",
+        "terrain": "fire terrain",
+        "within_ft": 5,
+        "square": true,
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "burning",
+        "applies_to": "target"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Increase Burn Damage",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          19,
+          4,
+          10
+         ],
+         [
+          20,
+          40,
+          5,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "rolled_burn",
+        "name": "Ignite: next Burn",
+        "applies_to": "target",
+        "formula": "key_ability_modifier",
+        "damage_type": "fire",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       },
+       {
+        "type": "condition",
+        "condition": "burning",
+        "applies_to": "target"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Bonus vs Kindled",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          19,
+          4,
+          10
+         ],
+         [
+          20,
+          40,
+          5,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "if_target_state",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "damage_types": [
+           "fire"
+          ],
+          "on_hit_bonus": null
+         }
+        ],
+        "states": [
+         "kindled"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "burning",
+        "applies_to": "target"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Ignite"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "extra_cp": 1,
+   "name": "Overheat",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 1,
+      "sides": 10
+     },
+     "damage_types": [
+      "fire"
+     ]
+    },
+    {
+     "type": "hp_cost",
+     "formula": "pb",
+     "overheat": true,
+     "lands": "use"
+    }
+   ]
+  }
+ },
+ "FIRE_TAL_BURNING_WEAPON": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "stance",
+    "name": "Burning Weapon",
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "unarmed",
+       "weapon"
+      ],
+      "once_per_turn": true,
+      "label": "its flame",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          40,
+          4,
+          6
+         ]
+        ],
+        "on_hit_bonus": null
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "burning"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "FIRE_TAL_BURN_THROUGH": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "applies_to": "target",
+    "on_hit": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "construct"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          6,
+          10
+         ],
+         [
+          10,
+          14,
+          8,
+          10
+         ],
+         [
+          15,
+          40,
+          10,
+          10
+         ]
+        ],
+        "damage_types": [
+         "fire"
+        ]
+       },
+       {
+        "type": "if_dropped_by_attack",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "count": "any",
+          "within_ft_of_first": 5,
+          "exclude_first": true,
+          "sight": false,
+          "choose": false,
+          "effects": [
+           {
+            "type": "save",
+            "ability": "dex",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 2,
+               "sides": 6
+              },
+              "damage_types": [
+               "fire"
+              ]
+             },
+             {
+              "type": "condition",
+              "condition": "burning",
+              "applies_to": "target"
+             }
+            ],
+            "on_success": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        6,
+        10
+       ],
+       [
+        10,
+        14,
+        8,
+        10
+       ],
+       [
+        15,
+        40,
+        10,
+        10
+       ]
+      ],
+      "damage_types": [
+       "fire"
+      ],
+      "ignore_threshold": true,
+      "on_destroy": {
+       "radius_ft": 5,
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "fire"
+           ],
+           "duration": "instant",
+           "dice": {
+            "count": 2,
+            "sides": 6
+           }
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "burning",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "special"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "FIRE_TAL_CROWN_OF_INFERNO": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5b3bbfa2b46b88009787b635e12834d05aebb50f8ec14ae6a92d54094db3890f": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "who": "any",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "creatures_in_area",
+          "dice": {
+           "count": 5,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "burning",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "special"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "rider_damage_state",
+    "name": "Crown of the Inferno selection",
+    "applies_to": "self",
+    "duration": "concentration",
+    "own_turn_start": [
+     {
+      "type": "rider_zone_targets",
+      "count": 1,
+      "minimum": 1,
+      "condition": "burning",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "It makes a Constitution saving throw.",
+        "applies_to": "creatures_in_area",
+        "ability": "con",
+        "on_fail": [
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "FIRE_TAL_FIREBALL_ART": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "59372a2841edc3cc61b366d5b9a5494a0dde934c28cf721cb082c92bf813b493": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 6,
+       "sides": 6
+      },
+      "damage_types": [
+       "fire"
+      ],
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        6,
+        6
+       ],
+       [
+        10,
+        14,
+        8,
+        6
+       ],
+       [
+        15,
+        40,
+        10,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "creatures_in_area",
+      "condition": "burning",
+      "duration": "special"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Fireball Art"
+   ],
+   "scope": "named",
+   "when": "failed_save",
+   "optional": true,
+   "limit": "none",
+   "extra_cp": 2,
+   "name": "Overheat",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 6
+     },
+     "damage_types": [
+      "fire"
+     ]
+    },
+    {
+     "type": "hp_cost",
+     "formula": "double_pb",
+     "overheat": true,
+     "lands": "use"
+    }
+   ]
+  }
+ },
+ "FIRE_TAL_FLAME_LASH": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_condition",
+    "condition": "burning",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "this attack",
+      "duration": "until_end_of_turn",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Flame Lash",
+      "result": "was hit",
+      "count": 1,
+      "options": [
+       {
+        "label": "Push 10 ft",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 10
+         }
+        ]
+       },
+       {
+        "label": "Pull 10 ft",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward",
+          "distance_ft": 10
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "FIRE_TAL_INCINERATING_LANCE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": null,
+   "kind": "special",
+   "text": "120-foot line, 5 feet wide"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 120,
+   "width_ft": 5,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "13f0bddf7b940ded1967b57f30a40558318c8342211fa374fb47ebd013b35bf8": "hostile",
+     "ddd2bbc89f65fcc4131058079f31f9668ef1e54d0e73a1b897a0a175a4d68606": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "rider_targets",
+    "area_only": true,
+    "count": 1,
+    "minimum": 0,
+    "hostile_only": true,
+    "harmful": true,
+    "applies_to": "target",
+    "prompt": "Incinerating Lance: whose Fire Resistance does it ignore?",
+    "effects": [
+     {
+      "type": "target_resistance_ignored",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "attacker_scope": "chooser",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        10,
+        14,
+        8,
+        8
+       ],
+       [
+        15,
+        40,
+        10,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "burning",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Incinerating Lance"
+   ],
+   "scope": "named",
+   "when": "failed_save",
+   "optional": true,
+   "limit": "none",
+   "extra_cp": 2,
+   "name": "Overheat",
+   "effects": [
+    {
+     "type": "damage",
+     "applies_to": "target",
+     "dice": {
+      "count": 2,
+      "sides": 8
+     },
+     "damage_types": [
+      "fire"
+     ]
+    },
+    {
+     "type": "hp_cost",
+     "formula": "double_pb",
+     "overheat": true,
+     "lands": "use"
+    }
+   ],
+   "area_width_ft": 10
+  }
+ },
+ "FIRE_TAL_SCORCHING_RAY_ART": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 3,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire"
+      ],
+      "modifier_once": "scorching_ray_art",
+      "modifier_once_period": "turn",
+      "on_hit_bonus": null
+     }
+    ],
+    "on_miss": [],
+    "count_by_cl": [
+     [
+      5,
+      9,
+      3
+     ],
+     [
+      10,
+      14,
+      4
+     ],
+     [
+      15,
+      40,
+      5
+     ]
+    ],
+    "after_hits": 2,
+    "after_hits_effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "burning",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "modifier": {
+   "targets": [
+    "Scorching Ray Art"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 1,
+   "name": "Overheat",
+   "extra_attacks": 1,
+   "effects": [
+    {
+     "type": "hp_cost",
+     "formula": "pb",
+     "overheat": true,
+     "lands": "use"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.fire.banked_ember": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1
+  },
+  "target": {
+   "kind": "ally",
+   "text": "a willing creature"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Plant in a creature or its weapon",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Banked Ember",
+      "applies_to": "ally",
+      "stacking": "PB",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ],
+    "range": {
+     "kind": "touch",
+     "feet": 5
+    },
+    "target": {
+     "kind": "ally",
+     "text": "a willing creature"
+    }
+   },
+   {
+    "label": "Plant in an object beside you",
+    "range": {
+     "kind": "self"
+    },
+    "target": null,
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "self",
+      "name": "Banked Ember",
+      "within_ft": 5,
+      "at_once": "pb",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      },
+      "difficult": null
+     }
+    ]
+   },
+   {
+    "label": "Flare: Fire damage on the bearer's next attack",
+    "economy": "bonus_action",
+    "cost": [],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "the ember bearer"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Banked Ember",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "ally",
+      "deferred": true,
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ],
+      "on_hit_bonus": {
+       "attach_to_attack": true,
+       "bound": false,
+       "clause": "",
+       "limit": "next",
+       "named": false,
+       "trigger": "hit"
+      },
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "label": "Flare: light from the bearer",
+    "economy": "bonus_action",
+    "cost": [],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "the ember bearer"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Banked Ember",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "light",
+      "applies_to": "target",
+      "light": "tianxia.talent.fire.banked_ember",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Flare: light from the object",
+    "economy": "bonus_action",
+    "cost": [],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "banked ember"
+    },
+    "target": null,
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "banked ember",
+      "to": "flaring ember",
+      "name": "Flaring Ember",
+      "light": "tianxia.talent.fire.banked_ember",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "Flare: Burn one creature beside the object",
+    "economy": "bonus_action",
+    "cost": [],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "any",
+     "text": "One creature touching the object",
+     "requires_state": [
+      "near banked ember"
+     ]
+    },
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "burning",
+      "applies_to": "target"
+     },
+     {
+      "type": "change_ground",
+      "from": "banked ember",
+      "near_ft": 5
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fire.blazing_armor": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": {
+   "shape": "special",
+   "size_ft": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "fire"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "rider_damage_state",
+    "name": "Blazing Armor",
+    "applies_to": "target",
+    "duration": "concentration",
+    "received_hostile_only": true,
+    "received_melee_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        40,
+        2,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "kindled",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "advantage",
+    "applies_to": "target",
+    "on": "saving throws against extreme cold",
+    "duration": "concentration",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "damage:cold"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "saves against cold"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.fire.combustive_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "until_end_of_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "applies_to": "self",
+    "distance_ft": "half_speed",
+    "no_opportunity_attacks": true,
+    "type": "movement"
+   },
+   {
+    "ability": "none",
+    "applies_to": "target",
+    "condition": "none",
+    "damage_types": [
+     "fire"
+    ],
+    "deferred": true,
+    "distance_ft": 0,
+    "duration": "until_end_of_turn",
+    "flat": 0,
+    "formula": "pb",
+    "on": "",
+    "on_hit_bonus": {
+     "attach_to_attack": true,
+     "bound": false,
+     "clause": " with Ignite or a melee attack before the end of your turn",
+     "limit": "next",
+     "named": false,
+     "trigger": "hit"
+    },
+    "type": "extra_damage"
+   }
+  ]
+ },
+ "tianxia.talent.fire.court_of_the_living_flame_fire_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 7,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "30a5eb552ee7c62c195fb9b9740f1871f1be869c318d43e23b4d5cd44f74d4d3": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "terrain": [],
+    "inside": [
+     {
+      "id": "allied_fire_shelter",
+      "who": "ally",
+      "name": "Court of the Living Flame",
+      "reading": "Fire Resistance, +10 feet Speed, your Fire Terrain is easy ground, and your Proficiency Bonus on the first Fire damage roll each turn.",
+      "rule": {
+       "terrain_immunity": {
+        "names": [
+         "fire terrain"
+        ],
+        "owner": "source",
+        "parts": [
+         "difficult",
+         "move_through",
+         "damage"
+        ]
+       },
+       "damage_resistances": [
+        "fire"
+       ],
+       "rolls": [
+        {
+         "roll": "damage",
+         "amount": "pb",
+         "damage_types": [
+          "fire"
+         ],
+         "once_per_turn": true
+        }
+       ]
+      },
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 10
+       }
+      ]
+     },
+     {
+      "id": "court_burning",
+      "who": "hostile",
+      "is": [
+       "burning"
+      ],
+      "name": "Court of the Living Flame: seen while Burning",
+      "rule": {
+       "no_benefit_from": [
+        "invisible"
+       ]
+      }
+     },
+     {
+      "id": "court_ground",
+      "who": "hostile",
+      "name": "Court of the Living Flame: Fire Terrain is difficult ground",
+      "rule": {
+       "hampered_by": [
+        "fire terrain"
+       ]
+      }
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "When an enemy starts its turn inside, it makes a Dexterity saving throw.",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          }
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "burning"
+         },
+         {
+          "type": "choose_effects",
+          "name": "Court of the Living Flame",
+          "result": "failed its Dexterity saving throw",
+          "count": 1,
+          "options": [
+           {
+            "label": "No Reactions",
+            "effects": [
+             {
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "type": "reaction_denied",
+              "applies_to": "target",
+              "duration": "until_start_of_its_next_turn",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "label": "Push 10 feet",
+            "effects": [
+             {
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 10,
+              "on": "",
+              "type": "forced_movement",
+              "applies_to": "target",
+              "duration": "instant",
+              "direction": "away"
+             }
+            ]
+           },
+           {
+            "label": "Loses Fire Resistance",
+            "effects": [
+             {
+              "flat": 0,
+              "formula": "none",
+              "damage_types": [
+               "fire"
+              ],
+              "ability": "none",
+              "condition": "none",
+              "distance_ft": 0,
+              "on": "",
+              "type": "suppress_resistance",
+              "applies_to": "target",
+              "duration": "until_start_of_its_next_turn",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "kindled"
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     },
+     {
+      "on": [
+       "fire_damage"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ]
+     }
+    ],
+    "recipient_text": "- **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage",
+    "profile": {
+     "fire_damage_tick": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.fire.draw_the_wildfire_home": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": 5,
+    "who": "hostile",
+    "range_ft": 120,
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "conditions": [
+       "burning"
+      ],
+      "maker": "self",
+      "count": "all"
+     },
+     {
+      "type": "extra_targets",
+      "from": [
+       "self"
+      ],
+      "to": [
+       "targets"
+      ],
+      "area": {
+       "shape": "line",
+       "size_ft": 120,
+       "width_ft": 10
+      },
+      "count": "any",
+      "choose": false,
+      "who": "hostile",
+      "range_ft": 0,
+      "sight": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "applies_to": "target",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 34,
+           "sides": 10
+          },
+          "damage_types": [
+           "fire"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "each": true,
+      "overlap": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        }
+       },
+       {
+        "part_of": "tianxia.talent.fire.draw_the_wildfire_home",
+        "part": [
+         "effects",
+         0,
+         "effects",
+         1,
+         "effects",
+         0
+        ]
+       }
+      ],
+      "along": {
+       "terrain": "fire",
+       "name": "Fire Terrain",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     }
+    ],
+    "prefer": "all",
+    "requires_state": "your effect burning"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.fire.explosive_combustion_ignite_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When Ignite hits",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+3 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        3,
+        6
+       ],
+       [
+        10,
+        14,
+        5,
+        6
+       ],
+       [
+        15,
+        40,
+        7,
+        6
+       ]
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 6
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "creatures_in_area"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Ignite"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 3,
+   "effects": [
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "who": "any",
+     "within_ft_of_first": 10,
+     "exclude_first": true,
+     "range_from_user": false,
+     "sight": false,
+     "choose": false,
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "dex",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "count_formula": null,
+          "sides": 6,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [
+          "fire"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           5,
+           9,
+           3,
+           6
+          ],
+          [
+           10,
+           14,
+           5,
+           6
+          ],
+          [
+           15,
+           40,
+           7,
+           6
+          ]
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.fire.fire_sovereign_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "fire_sovereign_flight",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "condition_data": {
+     "fly_speed_ft": 80,
+     "flight_hover": 1,
+     "label": "Fire-Sovereign Incarnation: Fly Speed 80 feet and Hover for 1 minute"
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "fire"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "fire_sovereign_form",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "rule": {
+     "burn": {
+      "dice": {
+       "count": 2,
+       "sides": 6
+      }
+     },
+     "overheat": "none",
+     "suppress_hide": true
+    }
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 80,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FIRE_BASE_IGNITE"
+    ],
+    "while": "fire_sovereign_form",
+    "strike": {
+     "dice": [
+      6,
+      12
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "Once per turn when you drop a creature to 0 HP with Fire damage",
+     "trigger_reading": {
+      "kind": "own_kill",
+      "where": {
+       "while": "fire_sovereign_form",
+       "types": [
+        "fire"
+       ]
+      }
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 12
+        },
+        "damage_types": [
+         "fire"
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "condition",
+        "condition": "burning",
+        "applies_to": "target"
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fire.fire_ward": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally within 30 feet takes damage",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "duration": "instant"
+   },
+   {
+    "type": "if_near_protected",
+    "distance_ft": 10,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "attacker",
+      "condition": "kindled",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fire.firebird_avatar": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon",
+    "applies_to": "self",
+    "duration": "minutes",
+    "group": "firebird_avatar"
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "any",
+      "within_ft_of_first": 10,
+      "exclude_first": true,
+      "range_from_user": false,
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 6
+          },
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "watcher": "any_creature",
+    "own_summon": "firebird_avatar"
+   }
+  ]
+ },
+ "tianxia.talent.fire.first_spark_that_burned_the_sky": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "first_spark_set",
+    "effects": [
+     {
+      "type": "state",
+      "name": "first_spark_ready",
+      "label": "First Spark: erupts now",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "first_spark_set"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Creature",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 19,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "burning"
+       },
+       {
+        "type": "suppress_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "kindled"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Object, Barrier or structure",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 20,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire"
+      ],
+      "ignore_threshold": true,
+      "multiplier": 2,
+      "multiplier_for": [
+       [
+        "wood"
+       ],
+       [
+        "cloth"
+       ],
+       [
+        "paper"
+       ],
+       [
+        "wax"
+       ],
+       [
+        "ice"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Area",
+    "area": {
+     "shape": "sphere",
+     "size_ft": 30,
+     "terrain": [
+      "fire terrain"
+     ]
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "state",
+      "name": "first_spark_set",
+      "label": "First Spark: erupts at the start of your next turn",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "First Spark erupts",
+    "state": "first_spark_ready",
+    "economy": "no_action",
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 30,
+     "centered_on_self": true
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.fire.first_spark_that_burned_the_sky",
+      "only": true
+     },
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 10,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "first_spark_spent",
+      "label": "First Spark: spent",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "first_spark_ready"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fire.furnace_heart_overheat_talent": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "formula": "key_ability_modifier",
+    "damage_types": [
+     "fire"
+    ],
+    "duration": "one_minute",
+    "deferred": true,
+    "on_hit_bonus": {
+     "attach_to_attack": false,
+     "bound": false,
+     "clause": " with fire damage",
+     "limit": "once_per_turn",
+     "named": false,
+     "trigger": "damage"
+    }
+   },
+   {
+    "type": "state",
+    "name": "furnace_heart",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "ends_if_incapacitated": true,
+    "rule": {
+     "burn": {
+      "pb": 1
+     },
+     "overheat": "half"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "types": [
+     "fire"
+    ],
+    "while": "furnace_heart",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fire.heat_haze_conflagration_talent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you cast Conflagration",
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Conflagration"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "zone",
+     "shots": {
+      "mode": "DISADVANTAGE",
+      "by_sight": true
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.fire.heaven_piercing_flame_lance": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "300-foot line, 10 feet wide"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 300,
+   "width_ft": 10,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c3080a1d29f14057a22a011a25b1de5a265fab60a16b90b8d1419fe57bacc933": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_after_failed_save",
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "Creatures inside make Dexterity saving throws.",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 16,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ],
+    "after": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "suppress_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "healing_reduction",
+      "applies_to": "target",
+      "amount": "none",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.fire.hungry_flame_ignite_augment": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Ignite",
+   "requirement": null,
+   "trigger": "When Ignite hits a Kindled target"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "effects": [
+    {
+     "type": "if_target_state",
+     "states": [
+      "kindled"
+     ],
+     "effects": [
+      {
+       "damage": {
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          40,
+          4,
+          6
+         ]
+        ],
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       },
+       "if_dropped": [
+        {
+         "duration": {
+          "kind": "until_start_of_next_turn"
+         },
+         "terrain": "fire terrain",
+         "type": "terrain_patch"
+        }
+       ],
+       "type": "damage_then"
+      }
+     ]
+    }
+   ],
+   "extra_cp": 1,
+   "group": "Ignite Augment",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Ignite"
+   ],
+   "when": "hit"
+  }
+ },
+ "tianxia.talent.fire.pass_the_coal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "modified_by": [
+     "Overheat"
+    ],
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 4
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": 1,
+      "range_ft": 90,
+      "effects": [
+       {
+        "type": "state",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        },
+        "name": "passed_coal",
+        "label": "Banked Ember"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Flare the Coal",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "The bearer of the Banked Ember is hit.",
+     "trigger_reading": [
+      {
+       "kind": "hit",
+       "self": "passed_coal"
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      }
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.passed_coal",
+      "applies_to": "self"
+     },
+     {
+      "type": "condition",
+      "condition": "kindled",
+      "applies_to": "attacker",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "lent_to": "passed_coal",
+    "free": true
+   }
+  ]
+ },
+ "tianxia.talent.fire.phoenix_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": "any",
+    "range_ft": 5,
+    "exclude_self": true,
+    "sight": false,
+    "choose": false,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 6
+        },
+        "damage_types": [
+         "fire"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "burning",
+        "applies_to": "target"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 60,
+    "duration": "instant",
+    "no_opportunity_attacks": true,
+    "where": "within_5:fire terrain,banked ember,burning"
+   }
+  ]
+ },
+ "tianxia.talent.fire.searing_brand_ignite_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When Ignite hits",
+   "requirement": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "enemy",
+    "on": "enemy",
+    "condition": "burning",
+    "mark": "Searing Brand",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Ignite"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "burning",
+     "applies_to": "target",
+     "burn_dice": {
+      "count": 1,
+      "sides": 6
+     },
+     "max_cl": 9
+    },
+    {
+     "type": "condition",
+     "condition": "burning",
+     "applies_to": "target",
+     "burn_dice": {
+      "count": 2,
+      "sides": 6
+     },
+     "min_cl": 10
+    },
+    {
+     "type": "exposed",
+     "applies_to": "target",
+     "benefits": "invisible",
+     "against": "you",
+     "duration": "until_start_of_your_next_turn"
+    },
+    {
+     "type": "mark",
+     "mark": "Searing Brand",
+     "applies_to": "target",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.fire.sun_devouring_firestorm": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 150
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "terrain": [
+    "fire terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cde8dfe473c559db94b838c33df4aeb52ddd57c7a5eaaa94fe509efb3b3273ad": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "burning"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "devouring_storm",
+    "label": "Sun-Devouring Firestorm",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "devouring_storm",
+    "effects": [
+     {
+      "type": "state",
+      "name": "fire_pillars_1",
+      "label": "Three fire pillars to call",
+      "applies_to": "self",
+      "duration": "turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "First Fire Pillar",
+    "state": "fire_pillars_1",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 50
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 10
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.fire.sun_devouring_firestorm",
+      "only": true
+     },
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "fire_pillars_2",
+      "label": "2 fire pillars to call",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "fire_pillars_1"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Second Fire Pillar",
+    "state": "fire_pillars_2",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 50
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 10
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.fire.sun_devouring_firestorm",
+      "only": true
+     },
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "fire_pillars_3",
+      "label": "1 fire pillars to call",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "fire_pillars_2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Third Fire Pillar",
+    "state": "fire_pillars_3",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 50
+    },
+    "area": {
+     "shape": "sphere",
+     "size_ft": 10
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "area_source": "tianxia.talent.fire.sun_devouring_firestorm",
+      "only": true
+     },
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "fire_pillars_4",
+      "label": "0 fire pillars to call",
+      "applies_to": "self",
+      "duration": "turn",
+      "ends": [
+       "fire_pillars_3"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fire.white_hot_focus_overheat_talent": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_end_of_turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.fire"
+    ],
+    "while": "white_hot_focus",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "formula": "pb",
+      "overheat": true
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.white_hot_focus"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Advantage on one attack",
+    "effects": [
+     {
+      "type": "state",
+      "name": "white_hot_focus",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "One target has Disadvantage on its save",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "target": {
+     "kind": "any_creature"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "white_hot_focus",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "duration": "until_end_of_turn",
+      "expires_on": "END_OF_CURRENT_TURN",
+      "roll_target": {
+       "kind": "save",
+       "next": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "More damage on one Fire damage roll",
+    "effects": [
+     {
+      "type": "state",
+      "name": "white_hot_focus",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "2*key",
+      "damage_types": [
+       "fire"
+      ],
+      "duration": "until_end_of_turn",
+      "deferred": true,
+      "on_hit_bonus": {
+       "clause": " with fire damage",
+       "limit": "next",
+       "trigger": "damage",
+       "bound": false,
+       "named": false,
+       "attach_to_attack": false
+      }
+     }
+    ]
+   },
+   {
+    "label": "Ignore one target's Fire Resistance",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "target": {
+     "kind": "any_creature"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "white_hot_focus",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "target_resistance_ignored",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "attacker_scope": "chooser",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fire.wildfire_trail_conflagration_talent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you cast Conflagration",
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Conflagration"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 3,
+   "effects": [
+    {
+     "type": "ground_trail",
+     "applies_to": "self",
+     "from": "fire terrain",
+     "terrain": "fire terrain",
+     "name": "Wildfire Trail",
+     "squares": 6,
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    },
+    {
+     "type": "state",
+     "name": "wildfire_trail",
+     "applies_to": "self",
+     "duration": "concentration"
+    }
+   ]
+  },
+  "while_active": [
+   {
+    "name": "Extend the Wildfire Trail",
+    "state": "wildfire_trail",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "ground_trail",
+      "applies_to": "self",
+      "from": "fire terrain",
+      "terrain": "fire terrain",
+      "name": "Wildfire Trail",
+      "squares": 4,
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "version.fire.hearth_flame": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "FIRE_BASE_IGNITE",
+     "FIRE_TAL_FLAME_LASH",
+     "FIRE_TAL_SCORCHING_RAY_ART",
+     "FIRE_TAL_BURN_THROUGH",
+     "FIRE_TAL_FIREBALL_ART",
+     "FIRE_TAL_INCINERATING_LANCE",
+     "FIRE_TAL_CROWN_OF_INFERNO",
+     "tianxia.talent.fire.fire_sovereign_incarnation",
+     "tianxia.talent.fire.heaven_piercing_flame_lance",
+     "tianxia.talent.fire.sun_devouring_firestorm",
+     "tianxia.talent.fire.first_spark_that_burned_the_sky",
+     "tianxia.talent.fire.draw_the_wildfire_home"
+    ],
+    "damage": {
+     "step": -1,
+     "dice": 0
+    }
+   },
+   {
+    "of": [
+     "FIRE_BASE_CONFLAGRATION"
+    ],
+    "rows": {
+     "save": {
+      "applies_to": "enemies_in_area"
+     },
+     "damage": {
+      "applies_to": "enemies_in_area"
+     }
+    },
+    "zone": {
+     "inside": [
+      {
+       "id": "hearth_flame",
+       "who": "ally",
+       "name": "Hearth Flame",
+       "reading": "Advantage on saves against cold and fear.",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "damage:cold",
+          "frightened"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "name": "Hearth Flame",
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "where": {
+       "by": "self",
+       "types": [
+        "fire"
+       ]
+      }
+     }
+    },
+    "allow_self_source": true,
+    "free": true,
+    "once": "scene",
+    "optional": true,
+    "effects": [
+     {
+      "type": "immunity",
+      "applies_to": "ally",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.fire.fire_ward",
+      "FIRE_TAL_BURNING_WEAPON",
+      "tianxia.talent.fire.banked_ember",
+      "tianxia.talent.fire.blazing_armor"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.fire.wildfire_heart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "FIRE_BASE_CONFLAGRATION"
+    ],
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "target",
+      "terrain": "fire terrain",
+      "name": "Fire Terrain",
+      "within_ft": 5,
+      "square": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "move_zone",
+      "zone_name": "Conflagration",
+      "max_ft": 10,
+      "drift": true
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "FIRE_BASE_CONFLAGRATION"
+    ],
+    "set": {
+     "options": []
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.fire.heat_haze_conflagration_talent",
+      "tianxia.talent.fire.white_hot_focus_overheat_talent",
+      "tianxia.talent.fire.wildfire_trail_conflagration_talent",
+      "tianxia.talent.fire.furnace_heart_overheat_talent"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

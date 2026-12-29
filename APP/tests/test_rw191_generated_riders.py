@@ -21,13 +21,13 @@ ROOT = Path(__file__).parents[1]
 # Uses the Thrum of the Grave fight fixture (tests/thrum_grave_support.py) and, for the 1B rows, the persisted
 # table fixture (tests/auto_worker1_support.py); no browser, no live server. Every observe also takes the
 # row's own tmp_path directory, which only the persisted-table rows use.
-# The rows read compiled rider rows from the private typed authority (reviewed_final.d/riders_c8.json) and
+# The rows read compiled rider rows from the private typed authority and
 # assert the printed Bible wording, which the public mirror scrambles. They live in
 # tests/test_rw191_generated_riders.py, the private file for printed rules text.
 GENTLE_KNIFE = "tianxia.tradition.spirit.mercy_flayer.feature.gentle_knife"
 EARTH_BEATS_ONCE = "tianxia.tradition.spirit.thrum_of_the_grave.feature.the_earth_beats_once"
 EDICT_OF_PERFECT_WITNESS = "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.edict_of_perfect_witness"
-PRIVATE_AUTHORITY = ROOT / "authority/typed_mechanics/reviewed_final.d"
+PRIVATE_AUTHORITY = ROOT / "authority/typed_mechanics/abilities"
 
 
 def _take_the_edge(ability, action, tmp_path=None):
@@ -202,7 +202,7 @@ RETYPED_RIDERS = [
 ]
 
 
-@pytest.mark.skipif(not PRIVATE_AUTHORITY.exists(), reason="the public mirror ships no reviewed_final.d")
+@pytest.mark.skipif(not PRIVATE_AUTHORITY.exists(), reason="the public mirror ships no abilities")
 def test_retyped_rider_blocks_do_what_the_bible_prints(tmp_path):
     for index, (rider, ability, action, observe, expected) in enumerate(RETYPED_RIDERS):
         case = tmp_path / f"row-{index}"

@@ -2456,11 +2456,8 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             # Nothing of its own: the engine's built-in action, or a plug-in's "Feature: option" toggle.
             description = untyped_button_text(row, bundle)
         if typed.get("option_label"):
-            # Hover text leads with the chosen option and its own printed words: the shared
-            # rules text alone would not say which of the ability's printed choices this button is.
-            own = dict.fromkeys(" ".join(str(effect.get("evidence") or "").split()) for effect in _all_effects(effects)
-                                if effect.get("origin") == "model_options" and effect.get("evidence"))
-            head = f"Option: {typed['option_label']}" + (f" ({'; '.join(own)})" if own else "")
+            # The shared rules text alone would not say which of the ability's printed choices this button is.
+            head = f"Option: {typed['option_label']}"
             description = f"{head}\n\n{description}" if description else head
         buttons.append({
             "id": f"act:{row['source_definition_id']}", "label": row["display_name"], "group": group, "kind": "combat",

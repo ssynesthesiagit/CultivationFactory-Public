@@ -1,0 +1,3320 @@
+{
+ "TAL_YIN_MOON_DRAWN_STEP": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Waning Mark",
+    "cause": "TAL_YIN_SPENDING_A_WANING_MARK#diminish_step",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Moon-Drawn Step",
+      "count": 1,
+      "options": [
+       {
+        "label": "Glide 10 feet away",
+        "effects": [
+         {
+          "type": "reaction_move",
+          "applies_to": "self",
+          "direction": "away",
+          "distance_ft": 10,
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Glide 10 feet closer",
+        "effects": [
+         {
+          "type": "reaction_move",
+          "applies_to": "self",
+          "direction": "toward",
+          "distance_ft": 10,
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Stay",
+        "effects": []
+       }
+      ]
+     },
+     {
+      "type": "hide"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_YIN_SPENDING_A_WANING_MARK": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_YIN_SPENDING_A_WANING_MARK#diminish_aim": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "requires_mark": "Waning Mark",
+    "range_ft": 120
+   },
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      5,
+      10,
+      2,
+      6
+     ],
+     [
+      11,
+      16,
+      3,
+      6
+     ],
+     [
+      17,
+      40,
+      4,
+      6
+     ]
+    ],
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "attacker"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+  "answers": [
+   {
+    "name": "Diminish Force on whoever bears your protective mark",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "includes_self": true,
+      "range_ft": 120,
+      "where": {
+       "subject": "marked Waning Mark"
+      }
+     }
+    },
+    "use_limit": "once_per_round",
+    "free": true,
+    "once": "round",
+    "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        10,
+        2,
+        6
+       ],
+       [
+        11,
+        16,
+        3,
+        6
+       ],
+       [
+        17,
+        40,
+        4,
+        6
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Waning Mark",
+      "applies_to": "ally"
+     }
+    ]
+   }
+  ],
+  "optional": true
+ },
+ "TAL_YIN_SPENDING_A_WANING_MARK#diminish_power": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": [
+    {
+     "includes_self": false,
+     "kind": "temp_hp_gained",
+     "requires_mark": "Waning Mark",
+     "range_ft": 120
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing_reduction",
+    "applies_to": "target",
+    "formula": "pb+key",
+    "pending_gain": true,
+    "includes_temp_hp": true,
+    "duration": "instant"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+  "answers": [
+   {
+    "name": "Diminish Power: it lasts one round",
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "technique_used",
+      "range_ft": 120,
+      "requires_mark": "Waning Mark",
+      "where": {
+       "on": "enemy",
+       "lasting": true
+      }
+     }
+    },
+    "use_limit": "once_per_round",
+    "free": true,
+    "once": "round",
+    "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "lessen_technique",
+      "applies_to": "target",
+      "one_round": true
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Waning Mark",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "optional": true
+ },
+ "TAL_YIN_SPENDING_A_WANING_MARK#diminish_readiness": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "reaction_used",
+    "range_ft": 120,
+    "requires_mark": "Waning Mark"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "reaction_denied",
+    "applies_to": "target",
+    "duration": "until_start_of_its_next_turn"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+  "optional": true
+ },
+ "TAL_YIN_SPENDING_A_WANING_MARK#diminish_recovery": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": [
+    {
+     "includes_self": false,
+     "kind": "healed",
+     "requires_mark": "Waning Mark",
+     "range_ft": 120
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      5,
+      10,
+      2,
+      6
+     ],
+     [
+      11,
+      16,
+      3,
+      6
+     ],
+     [
+      17,
+      40,
+      4,
+      6
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "pending_gain": true,
+    "duration": "instant"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
+  "optional": true
+ },
+ "TAL_YIN_SPENDING_A_WANING_MARK#diminish_step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "creature_turn_start",
+    "range_ft": 120,
+    "requires_mark": "Waning Mark"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "remaining_movement",
+    "applies_to": "target",
+    "flat": -10,
+    "max_cl": 10
+   },
+   {
+    "type": "remaining_movement",
+    "applies_to": "target",
+    "flat": -15,
+    "min_cl": 11
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "target"
+   }
+  ],
+  "free": true,
+  "once": "round",
+  "once_group": "TAL_YIN_SPENDING_A_WANING_MARK"
+ },
+ "TAL_YIN_STILL_THE_BRIGHT_STRIKE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Waning Mark",
+    "of": [
+     "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force",
+     "TAL_YIN_SPENDING_A_WANING_MARK#diminish_aim"
+    ],
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "duration": "until_start_of_its_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_YIN_WOUND_THAT_REFUSES_DAWN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Waning Mark",
+    "cause": "TAL_YIN_SPENDING_A_WANING_MARK#diminish_recovery",
+    "effects": [
+     {
+      "type": "intercept_healing",
+      "applies_to": "target",
+      "reduce": "pb",
+      "kinds": [
+       "hp",
+       "temp_hp"
+      ],
+      "each_from_cl": 11,
+      "duration": "until_start_of_your_next_turn",
+      "name": "Wound That Refuses Dawn"
+     }
+    ]
+   }
+  ]
+ },
+ "YIN_BASE_MARK_THE_WANING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "YIN_BASE_MARK_THE_WANING#mark_the_waning": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Waning Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ],
+  "target": {
+   "any_side": true,
+   "text": "One creature you can perceive: a foe that overreaches, or a willing ally to shield"
+  }
+ },
+ "YIN_BASE_RECEIVE_OVEREXTENSION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "YIN_BASE_RECEIVE_OVEREXTENSION#receive_overextension": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature within 60 ft hits with an attack, forces a save, heals, spends CP/slots, teleports, or moves 10+ ft",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "range_ft": 60
+    },
+    {
+     "kind": "ally_hit",
+     "range_ft": 60
+    },
+    {
+     "kind": "healed",
+     "range_ft": 60
+    },
+    {
+     "kind": "moved",
+     "range_ft": 60,
+     "min_move_ft": 10
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "cost_least": 1
+    },
+    {
+     "kind": "save_forced",
+     "range_ft": 60,
+     "where": {
+      "to": "actor"
+     }
+    },
+    {
+     "kind": "teleported",
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Waning Mark",
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ]
+ },
+ "YIN_BASE_WITHDRAWING_THREAD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "YIN_BASE_WITHDRAWING_THREAD#withdrawing_thread": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "damage_types": [
+       "cold",
+       "necrotic",
+       "psychic"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "mark",
+      "mark": "Waning Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.yin.core_receptive_suppression": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Mark",
+    "applies_to": "target",
+    "evidence": "Spend Mark"
+   }
+  ]
+ },
+ "tianxia.talent.yin.core_receptive_suppression#black_moon_reads_the_flame": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.yin.core_receptive_suppression#incomplete_departure": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "within 90 ft when Marked foe teleports or phases",
+   "trigger_events": [
+    {
+     "kind": "teleported",
+     "range_ft": 90,
+     "requires_mark": "Waning Mark"
+    },
+    {
+     "kind": "emerged",
+     "range_ft": 90,
+     "requires_mark": "Waning Mark"
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "cut_short",
+      "applies_to": "target"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.yin.core_receptive_suppression#moon_ending_meridian_seal": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Moon-Ending Meridian Seal",
+      "count": 1,
+      "options_from": {
+       "traits": true,
+       "effects": [
+        {
+         "type": "ongoing",
+         "condition": "trait_sealed",
+         "condition_label": "Moon-Ending Meridian Seal: $name suppressed",
+         "applies_to": "target",
+         "rule": "$trait",
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "WIS",
+          "when": "end"
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "on_success": [],
+    "applies_to": "target"
+   }
+  ],
+  "target": {
+   "requires_mark": "Waning Mark"
+  }
+ },
+ "tianxia.talent.yin.core_receptive_suppression#preserve_the_unfinished_state": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.yin.core_receptive_suppression#return_the_overextension": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "of": [
+     "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+    ],
+    "to": "attacker",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Return the Overextension: spend 2 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "cold",
+         "necrotic",
+         "psychic"
+        ],
+        "formula": "trigger_damage_to_cl_x3"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp": {
+  "activation": {
+   "economy": "ritual",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": 24,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "preparation_time": "10 minutes",
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.yin.one_breath_short_of_winter": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "target": {
+   "kind": "any_creature",
+   "any_side": true,
+   "count": 1,
+   "requires_mark": "Waning Mark"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Waning Mark",
+    "of": [
+     "tianxia.talent.yin.one_breath_short_of_winter"
+    ],
+    "answers_own": true,
+    "to": "subject",
+    "effects": [
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Still Air",
+       "center": "target",
+       "shape": "sphere",
+       "size_ft": 15,
+       "duration": {
+        "kind": "until_start_of_your_next_turn"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": 4,
+    "range_ft": 120,
+    "sight": false,
+    "bearing_mark": "Waning Mark",
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Waning Mark",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "range_ft": 0,
+    "sight": false,
+    "choose": false,
+    "requires_state": "inside still air",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "cold"
+        ],
+        "dice": {
+         "count": 30,
+         "sides": 10
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "pp_dazed",
+        "condition_data": {
+         "lasts_inside": "Still Air"
+        },
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.yin.patient_moon_method_1_round": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": null,
+   "button": true
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "any_side": true,
+   "requires_mark": "Waning Mark",
+   "text": "One creature that bears your Waning Mark"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Patient Moon Method",
+    "count": 1,
+    "options": [
+     {
+      "label": "The mark stays a round longer",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Waning Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "label": "The mark passes to a creature within 30 feet",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "hostile",
+        "within_ft_of_first": 30,
+        "range_from_user": false,
+        "exclude_first": true,
+        "allow_decline": true,
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Waning Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          },
+          "move_from": "first"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.preserving_yin_reaction_when_willing_ally_within_30_ft_drops_to_0_hp_2_cp_1_sr_per_ally": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A willing creature within 30 feet would be reduced to 0 Hit Points but not killed outright",
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 30
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per short rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "target",
+    "keep": 1
+   },
+   {
+    "type": "damage_reduction",
+    "applies_to": "target",
+    "formula": "pb",
+    "damage_types": [],
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "mark",
+    "mark": "Waning Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.yin.quiet_reception_reaction_when_foe_within_60_ft_misses_you_ally_0_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "ally_missed",
+    "includes_self": true,
+    "range_ft": 60,
+    "where": {
+     "hindered": false
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Waning Mark",
+    "applies_to": "attacker",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ],
+  "answers": [
+   {
+    "name": "Quiet Reception: the hindered miss",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "ally_missed",
+      "includes_self": true,
+      "range_ft": 60,
+      "where": {
+       "hindered": true
+      }
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Waning Mark",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#borrowed_consequence": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "of": [
+     "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "half_trigger_damage"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "types": [
+     "fire",
+     "radiant",
+     "thunder"
+    ],
+    "by": "self",
+    "of": [
+     "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "parts": [
+       {
+        "formula": "half_trigger_damage"
+       },
+       {
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "of": [
+     "TAL_YIN_SPENDING_A_WANING_MARK#diminish_force"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "parts": [
+       {
+        "formula": "half_trigger_damage"
+       },
+       {
+        "formula": "pb"
+       }
+      ]
+     }
+    ],
+    "dealt_aspects": [
+     "tianxia.aspect.yang"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#grave_quiet_archivist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#no_dawn_in_the_wound": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "healing_reduction",
+      "amount": "half",
+      "includes_temp_hp": true,
+      "applies_to": "target",
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     },
+     {
+      "type": "ongoing",
+      "condition": "no_dawn",
+      "condition_label": "No Dawn in the Wound: half its CP recovery",
+      "applies_to": "target",
+      "rule": {
+       "cp_regain": {
+        "half": true
+       }
+      },
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "healing_reduction",
+      "includes_temp_hp": true,
+      "applies_to": "target",
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END",
+      "formula": "pb"
+     },
+     {
+      "type": "ongoing",
+      "condition": "no_dawn",
+      "condition_label": "No Dawn in the Wound: less CP recovered",
+      "applies_to": "target",
+      "rule": {
+       "cp_regain": {
+        "less": "pb"
+       }
+      },
+      "duration": "concentration",
+      "expires_on": "CONCENTRATION_END"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature bearing your Waning Mark",
+   "requires_mark": "Waning Mark"
+  }
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#seal_the_repetition": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": "You spend a Waning Mark on a foe that used a named spell, talent, or technique"
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "mark": "Waning Mark",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Seal the Repetition: spend 3 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 3
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 3
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 3
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "ability_lockout",
+          "applies_to": "target",
+          "pick": "last_used",
+          "mode": "barred",
+          "duration": "until_end_of_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#silence_receives_the_name": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "quieted",
+    "by": "self",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Silence Receives the Name: spend 2 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "silenced",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "condition_data": {
+           "label": "No spoken word leaves it"
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You spend a Waning Mark",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Stillness Has Teeth: spend 1 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "rider_menu",
+        "id": "stillness_chill",
+        "count": 1,
+        "label": "Stillness Has Teeth",
+        "options": [
+         {
+          "id": "cold",
+          "label": "Cold chill-snap",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "cold"
+            ],
+            "formula": "pb+key"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "cold"
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            },
+            "min_cl": 11
+           }
+          ]
+         },
+         {
+          "id": "necrotic",
+          "label": "Necrotic chill-snap",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "necrotic"
+            ],
+            "formula": "pb+key"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "necrotic"
+            ],
+            "dice": {
+             "count": 1,
+             "sides": 8
+            },
+            "min_cl": 11
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "mark": "Waning Mark",
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#twofold_waning": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Waning Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "hostile",
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Waning Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "exclude_first": true
+   },
+   {
+    "type": "condition",
+    "condition": "twofold_waning",
+    "applies_to": "self",
+    "expires_on": "END_OF_SOURCE_NEXT_TURN",
+    "condition_data": {
+     "label": "Twofold Waning: spending one mark moves the other"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Waning Mark",
+    "self": "twofold_waning",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "twofold_waning",
+      "applies_to": "self"
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "bearing_mark": "Waning Mark",
+      "range_ft": 120,
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "hostile",
+        "within_ft_of_first": 30,
+        "range_from_user": false,
+        "exclude_first": true,
+        "allow_decline": true,
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Waning Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          },
+          "move_from": "first"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#yin_sinking_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "requires_mark": "Waning Mark",
+    "no_oa": "all",
+    "duration": "until_end_of_turn",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "condition",
+    "condition": "yin_sinking_step",
+    "applies_to": "self",
+    "expires_on": "END_OF_CURRENT_TURN",
+    "condition_data": {
+     "label": "Yin Sinking Step: a spent mark carries you through a wall"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Waning Mark",
+    "self": "yin_sinking_step",
+    "own_turn": true,
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Yin Sinking Step: glide through the wall",
+      "ways": [
+       []
+      ],
+      "effects": [
+       {
+        "type": "teleport",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.sovereign_stillness_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.yin.sovereign_stillness_arts#no_dawn_repeats_itself": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "range_ft": 120,
+     "requires_mark": "Waning Mark",
+     "where": {
+      "repeats": true
+     }
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 30,
+     "where": {
+      "repeats": true,
+      "while": "waning_return"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "fail_act",
+      "of": "technique",
+      "refund": true
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "trigger": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 90,
+    "requires_mark": "Waning Mark"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Waning Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "The Action Arrives Incomplete",
+      "count": 1,
+      "options": [
+       {
+        "label": "Halve its damage and healing",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "arrives_incomplete",
+          "applies_to": "target",
+          "expires_on": "END_OF_CURRENT_TURN",
+          "condition_data": {
+           "label": "Arrives Incomplete: its damage and healing are halved"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Cancel the hindrance it brings",
+        "effects": [
+         {
+          "type": "lessen_technique",
+          "applies_to": "target",
+          "no_conditions": true
+         }
+        ]
+       },
+       {
+        "label": "It lasts one round at most",
+        "effects": [
+         {
+          "type": "lessen_technique",
+          "applies_to": "target",
+          "one_round": true
+         }
+        ]
+       },
+       {
+        "label": "Take half its movement back",
+        "effects": [
+         {
+          "type": "remaining_movement",
+          "applies_to": "target",
+          "half": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "once": "scene",
+  "once_group": "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete",
+  "answers": [
+   {
+    "name": "The Action Arrives Incomplete: halve the blow",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "ally_hit",
+      "includes_self": true,
+      "range_ft": 90,
+      "requires_mark": "Waning Mark"
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 9
+      }
+     ]
+    ],
+    "once": "scene",
+    "once_group": "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Waning Mark",
+      "applies_to": "attacker"
+     },
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "attacker",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "arrives_incomplete",
+        "applies_to": "attacker",
+        "expires_on": "END_OF_CURRENT_TURN",
+        "condition_data": {
+         "label": "Arrives Incomplete: its damage and healing are halved"
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "name": "The Action Arrives Incomplete: take half its movement back",
+    "activation": {
+     "economy": "reaction",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_reading": {
+      "kind": "creature_acted",
+      "range_ft": 90,
+      "requires_mark": "Waning Mark"
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 9
+      }
+     ]
+    ],
+    "once": "scene",
+    "once_group": "tianxia.talent.yin.sovereign_stillness_arts#the_action_arrives_incomplete",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Waning Mark",
+      "applies_to": "target"
+     },
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "remaining_movement",
+        "applies_to": "target",
+        "half": true
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.sovereign_stillness_arts#the_still_corpse_remembers": {
+  "activation": {
+   "economy": "ritual",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.yin.sovereign_stillness_arts#the_world_receives_the_blow": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "within 120 ft when a foe damages 2+ creatures with one effect",
+   "trigger_events": [
+    {
+     "kind": "ally_damaged",
+     "range_ft": 120,
+     "where": {
+      "alone": false
+     }
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 11,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 4,
+     "sides": 10
+    },
+    "formula": "cl",
+    "duration": "instant"
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "key_ability_modifier",
+    "after_protected": true,
+    "exclude_self": true,
+    "requires_state": "caught",
+    "optional": true,
+    "effects": [
+     {
+      "type": "damage_reduction",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "formula": "cl",
+      "next": true,
+      "duration": "until_end_of_current_turn",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Waning Mark",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   },
+   {
+    "type": "if_answering",
+    "types": [
+     "fire",
+     "radiant"
+    ],
+    "aspects": [
+     "tianxia.aspect.yang"
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.yin.sovereign_yin_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "formula": "none",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "cold",
+     "necrotic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "fire",
+     "radiant"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "sovereign_yin_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Mark the Waning"
+      ],
+      "once": "turn"
+     }
+    ],
+    "rule": {
+     "mark_limit": {
+      "marks": [
+       "waning mark"
+      ],
+      "double": true
+     },
+     "used_twice": [
+      "TAL_YIN_SPENDING_A_WANING_MARK"
+     ]
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "YIN_BASE_WITHDRAWING_THREAD#withdrawing_thread"
+    ],
+    "while": "sovereign_yin_incarnation",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "effects": [
+      {
+       "type": "ignore_resistance",
+       "applies_to": "target",
+       "damage_types": [
+        "cold",
+        "necrotic",
+        "psychic"
+       ]
+      },
+      {
+       "type": "roll_modifier",
+       "applies_to": "target",
+       "roll": "damage",
+       "amount": "-2d8",
+       "consume": "next",
+       "duration": "one_minute"
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.yin.the_moon_keeps_what_it_takes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "heal_prevented",
+    "by": "self",
+    "of": [
+     "TAL_YIN_SPENDING_A_WANING_MARK#diminish_recovery"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "moon_kept",
+      "label": "Healing the moon keeps",
+      "applies_to": "self",
+      "holds": "trigger_damage",
+      "most": "3*cl",
+      "ends_with_scene": true,
+      "duration": "until_removed"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "ally",
+    "mark": "Waning Mark",
+    "self": [
+     "moon_kept"
+    ],
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "The Moon Keeps What It Takes: release the stored healing",
+      "ways": [
+       []
+      ],
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "held_in_moon_kept"
+       },
+       {
+        "type": "remove_condition",
+        "condition": "state.moon_kept",
+        "applies_to": "self"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.yin.the_quiet_after_speech_1_cp_on_spending_mark_from_a_speaking_casting_shouting_foe": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Waning Mark",
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "The Quiet After Speech: spend 1 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "CHA"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "vocal Charisma checks"
+         }
+        },
+        "type": "disadvantage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "quieted",
+        "applies_to": "target",
+        "expires_on": "START_OF_TARGET_NEXT_TURN",
+        "condition_data": {
+         "label": "Its voice does not carry past 30 feet"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.the_unfinished_action_beneath_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "classification": {
+    "kinds": [
+     "technique_used"
+    ]
+   },
+   "trigger": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 120
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "ability_lockout",
+      "applies_to": "target",
+      "pick": "triggering",
+      "mode": "barred",
+      "duration": "one_minute"
+     },
+     {
+      "type": "fail_act",
+      "of": "technique"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "cold",
+       "necrotic",
+       "psychic"
+      ],
+      "dice": {
+       "count": 14,
+       "sides": 10
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "arrives_incomplete",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN",
+      "condition_data": {
+       "label": "Arrives Incomplete: its damage and healing are halved"
+      }
+     },
+     {
+      "type": "lessen_technique",
+      "applies_to": "target",
+      "save_mode": "ADVANTAGE"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "cold",
+       "necrotic",
+       "psychic"
+      ],
+      "dice": {
+       "count": 7,
+       "sides": 10
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Waning Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.yin.veil_of_waning_breath_action_60_ft_15_ft_radius_conc_1_min_2_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "587f59278446041600eb1890f2a22b09f50de8fd8179a58fd9dcdda62dc92fd3": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "obscured": "light",
+    "name": "Veil of Waning Breath"
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "on": "enemy",
+    "mark": "Waning Mark",
+    "subject": "inside veil of waning breath",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "blinded",
+      "applies_to": "target",
+      "condition_data": {
+       "lasts_inside": "veil of waning breath",
+       "label": "The veil closes around it: Heavily Obscured"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.yin.yin_domain_court_of_waning_return_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 7,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "d3a1e0472931c032da53c7591cc9431472762e7db5ffd65973088ae785fca062": "hostile",
+     "785e1fa7b6c1004af396b9539763bb8b4d1641d6fb1abb7d6af5bcf42ccaa24d": "hostile",
+     "382f7a0274a7636219a570134a3523b60fa6fbd40305ea843e160e51f18de5e9": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "waning_return",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Mark Limit + key modifier; a second Waning Mark each round",
+    "rule": {
+     "mark_limit": {
+      "marks": [
+       "waning mark"
+      ],
+      "plus": "key_ability_modifier"
+     },
+     "used_twice": [
+      "TAL_YIN_SPENDING_A_WANING_MARK"
+     ]
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_marked",
+        "mark": "Waning Mark",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "necrotic"
+          ],
+          "dice": {
+           "count": 2,
+           "sides": 8
+          }
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "follows_owner": true
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "by_within_ft": 30,
+    "to": "actor",
+    "while": "waning_return",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Waning Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "once_group": "waning_return.mark"
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "enemy",
+    "by_within_ft": 30,
+    "to": "actor",
+    "while": "waning_return",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Waning Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "once_group": "waning_return.mark"
+   }
+  ]
+ },
+ "version.yin.moonless_auditor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#grave_quiet_archivist": 1
+   }
+  }
+ },
+ "version.yin.preserving_yin_tradition": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "optional": true,
+    "effects": [
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     }
+    ],
+    "of": [
+     "YIN_BASE_WITHDRAWING_THREAD#withdrawing_thread"
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp"
+    ],
+    "set": {
+     "duration": {
+      "kind": "days",
+      "amount": 7
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp"
+    ],
+    "from_cl": 10,
+    "set": {
+     "duration": {
+      "kind": "days",
+      "amount": 30
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp"
+    ],
+    "from_cl": 15,
+    "set": {
+     "duration": {
+      "kind": "years",
+      "amount": 1
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.yin.one_breath_short_of_winter",
+     "tianxia.talent.yin.seal_the_repetition_borrowed_consequence_yin_step#stillness_has_teeth",
+     "tianxia.talent.yin.yin_domain_court_of_waning_return_domain",
+     "tianxia.talent.yin.the_unfinished_action_beneath_heaven",
+     "tianxia.talent.yin.sovereign_stillness_arts#the_world_receives_the_blow",
+     "tianxia.talent.yin.core_receptive_suppression#return_the_overextension",
+     "YIN_BASE_WITHDRAWING_THREAD#withdrawing_thread"
+    ],
+    "rows": {
+     "damage": {
+      "for_kind": {
+       "half": true,
+       "subject": "not enemy",
+       "kinds": [
+        "living"
+       ]
+      }
+     },
+     "extra_damage": {
+      "for_kind": {
+       "half": true,
+       "subject": "not enemy",
+       "kinds": [
+        "living"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.yin.moonlit_preservation_10_min_ritual_touch_2_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.yin.waning_assassin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "unseen": true,
+    "or_unheard": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Waning Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "min_cl": 5,
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ],
+      "owner_chooses_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "version": {}
+ }
+}

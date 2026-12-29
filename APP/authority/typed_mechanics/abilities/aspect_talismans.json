@@ -1,0 +1,3452 @@
+{
+ "TALISMANS_BASE_EMERGENCY_STROKE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": "onto paper, sleeve, skin, blade, or air"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "resource_id": "resource:named.sketched_talisman",
+    "flat": 1,
+    "applies_to": "self"
+   }
+  ]
+ },
+ "TALISMANS_BASE_READ_THE_SCRIPT": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "one visible talisman, seal, inscription, ward tag, formula page, or written Qi mark"
+  },
+  "effects": [
+   {
+    "type": "inspect_object",
+    "kind": "inscription",
+    "reader": "talismans",
+    "ability": "INT",
+    "skill": "Calligrapher's Tools"
+   }
+  ]
+ },
+ "TALISMANS_BASE_TALISMAN_SCRIBE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "prepare_technique",
+      "name": "Paper Talisman",
+      "who": "ally",
+      "resource_id": "resource:named.prepared_talisman",
+      "price": 1,
+      "any": true,
+      "economies": [
+       "ACTION",
+       "BONUS_ACTION"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant burn if they strike it)",
+    "evidence": "Disadvantage on attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant burn if they strike it)",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#advanced_talisman_crafting": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#battle_stroke_scripture": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "battle_stroke",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TALISMANS_BASE_EMERGENCY_STROKE"
+    ],
+    "while": "battle_stroke",
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "one creature"
+  }
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#formula_copyist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "rider_damage_state",
+    "name": "Ghost-Warding Talisman",
+    "applies_to": "ally",
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    },
+    "rule": {
+     "attacked_by_kinds": {
+      "kinds": [
+       "undead",
+       "ghost",
+       "possessing spirit"
+      ],
+      "mode": "DISADVANTAGE"
+     },
+     "save_against": {
+      "against": [
+       "possessed",
+       "possession"
+      ],
+      "by_kinds": [
+       "undead",
+       "ghost",
+       "possessing spirit"
+      ],
+      "mode": "ADVANTAGE"
+     }
+    },
+    "received_hit": [
+     {
+      "type": "if_creature_kind",
+      "applies_to": "target",
+      "kinds": [
+       "undead",
+       "ghost",
+       "possessing spirit"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant"
+        ],
+        "ability": "none",
+        "formula": "none"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "formula": "pb",
+    "flat": 0,
+    "resource_id": "cp"
+   }
+  ]
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#remote_activation": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+     "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#featherfall_talisman"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "activation": {
+      "economy": "reaction",
+      "modifies": null,
+      "trigger": "When the bearer or a creature within 30 feet begins falling",
+      "trigger_reading": {
+       "kind": "starts_falling",
+       "includes_self": true,
+       "range_ft": 60
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#reusable_talisman": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#talisman_array": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "1 minute",
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 3
+     }
+    ],
+    "name": "Talisman Array built in the minute before (3 CP)",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Talisman Array: the Array you built here",
+      "count": 1,
+      "options": [
+       {
+        "label": "Reinforced Effect: spend its tags to strengthen a talisman",
+        "effects": [
+         {
+          "type": "state",
+          "name": "talisman_array",
+          "label": "Talisman Array (Reinforced Effect)",
+          "applies_to": "self",
+          "duration": "until_removed"
+         },
+         {
+          "type": "mark",
+          "mark": "Array Tag",
+          "applies_to": "self",
+          "count": "PB",
+          "stacking": 20,
+          "duration": {
+           "kind": "until_removed"
+          }
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Array Tag",
+          "applies_to": "self",
+          "count": 1
+         },
+         {
+          "type": "mark",
+          "mark": "Array Tag",
+          "applies_to": "self",
+          "count": "PB",
+          "stacking": 20,
+          "duration": {
+           "kind": "until_removed"
+          },
+          "only_with": "tianxia.talent.talismans.talisman_god_body_heavenly_seals#ten_thousand_tags_obey"
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          },
+          "zone_spec": {
+           "name": "Talisman Array",
+           "shape": "sphere",
+           "size_ft": 15,
+           "ask_place": 60,
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           },
+           "visual": {
+            "material": "script"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "label": "Layered Array: up to three different talismans at one trigger",
+        "effects": [
+         {
+          "type": "state",
+          "name": "layered_ready",
+          "label": "Talisman Array (Layered Array)",
+          "applies_to": "self",
+          "duration": "until_removed"
+         },
+         {
+          "type": "zone",
+          "applies_to": "creatures_in_area",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          },
+          "zone_spec": {
+           "name": "Talisman Array",
+           "shape": "sphere",
+           "size_ft": 15,
+           "ask_place": 60,
+           "duration": {
+            "kind": "hours",
+            "amount": 24
+           },
+           "visual": {
+            "material": "script"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+     "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag",
+     "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb"
+    ],
+    "self": "talisman_array",
+    "effects": [
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.talisman_array"
+       },
+       {
+        "type": "spend_mark",
+        "mark": "Array Tag",
+        "applies_to": "self",
+        "all": true
+       },
+       {
+        "type": "end_areas",
+        "own": "Talisman Array"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+     "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+    ],
+    "self": "layered_ready",
+    "effects": [
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.layered_ready"
+       },
+       {
+        "type": "state",
+        "name": "layered_array",
+        "label": "Layered Array: two more different talismans",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "free_use": [
+         {
+          "of": [
+           "Ember Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Healing Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Purifying Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Revealing Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Warding Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Binding Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Ghost-Warding Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Qi Storage Talisman"
+          ],
+          "once": "turn"
+         },
+         {
+          "of": [
+           "Demon-Subduing Tag"
+          ],
+          "once": "turn"
+         }
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Layered Talisman",
+        "applies_to": "self",
+        "count": 2,
+        "stacking": 2,
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "end_areas",
+        "own": "Talisman Array"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+     "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+    ],
+    "self": "layered_array",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Layered Talisman",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "if_state",
+      "states": [
+       "not marked layered talisman"
+      ],
+      "effects": [
+       {
+        "type": "after_technique",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.layered_array"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "state": "talisman_array",
+    "name": "Talisman Array: one more damage die (d10, Ember Talisman)",
+    "economy": "no_action",
+    "cost": [
+     [
+      {
+       "resource": "prepared_talisman",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Array Tag",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "damage",
+      "amount": "1d10",
+      "consume": "next",
+      "duration": "until_end_of_turn",
+      "scope": {
+       "source": [
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman"
+       ]
+      }
+     }
+    ],
+    "any_times": true
+   },
+   {
+    "state": "talisman_array",
+    "name": "Talisman Array: one more damage die (d8)",
+    "economy": "no_action",
+    "cost": [
+     [
+      {
+       "resource": "prepared_talisman",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Array Tag",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "damage",
+      "amount": "1d8",
+      "consume": "next",
+      "duration": "until_end_of_turn",
+      "scope": {
+       "source": [
+        "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb",
+        "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+       ]
+      }
+     }
+    ],
+    "any_times": true
+   },
+   {
+    "state": "talisman_array",
+    "name": "Talisman Array: one more healing die",
+    "economy": "no_action",
+    "cost": [
+     [
+      {
+       "resource": "prepared_talisman",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Array Tag",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "healing",
+      "amount": "1d8",
+      "consume": "next",
+      "duration": "until_end_of_turn",
+      "scope": {
+       "source": [
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+        "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb"
+       ]
+      }
+     }
+    ],
+    "any_times": true
+   },
+   {
+    "state": "talisman_array",
+    "name": "Talisman Array: 5 feet more radius",
+    "economy": "no_action",
+    "cost": [
+     [
+      {
+       "resource": "prepared_talisman",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Array Tag",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "state",
+      "name": "array_wide",
+      "label": "Its area is 5 feet wider",
+      "applies_to": "self",
+      "duration": "turn",
+      "area_for": {
+       "of": [
+        "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb"
+       ],
+       "add": {
+        "any": 5
+       }
+      }
+     }
+    ],
+    "use_limit": "once_per_turn"
+   },
+   {
+    "state": "talisman_array",
+    "name": "Talisman Array: 30 feet more range",
+    "economy": "no_action",
+    "cost": [
+     [
+      {
+       "resource": "prepared_talisman",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Array Tag",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "state",
+      "name": "array_far",
+      "label": "Your talismans reach 30 feet farther",
+      "applies_to": "self",
+      "duration": "turn",
+      "range_for": {
+       "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman": 90,
+       "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman": 35,
+       "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman": 35,
+       "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman": 60,
+       "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag": 60,
+       "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb": 90
+      }
+     }
+    ],
+    "use_limit": "once_per_turn"
+   },
+   {
+    "state": "talisman_array",
+    "name": "Talisman Array: +1 to its save DC",
+    "economy": "no_action",
+    "cost": [
+     [
+      {
+       "resource": "prepared_talisman",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Array Tag",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "self",
+      "roll": "save_dc",
+      "amount": 1,
+      "consume": "next",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "use_limit": {
+     "count": 2,
+     "per": "turn"
+    },
+    "any_times": true
+   },
+   {
+    "state": "talisman_array",
+    "name": "Talisman Array: Disadvantage on one target's first save",
+    "economy": "no_action",
+    "cost": [
+     [
+      {
+       "resource": "prepared_talisman",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Array Tag",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "target": {
+     "kind": "enemy",
+     "text": "One creature the talisman will strike"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#talisman_recall": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 3,
+    "evidence": "+3 AC"
+   },
+   {
+    "type": "advantage",
+    "on": "next Poison/Disease save)",
+    "evidence": "Advantage on next Poison/Disease save)",
+    "roll_target": {
+     "kind": "save",
+     "next": true,
+     "against": [
+      "poisoned"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "next poison/disease save)"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        10,
+        2,
+        10
+       ],
+       [
+        11,
+        16,
+        3,
+        10
+       ],
+       [
+        17,
+        99,
+        4,
+        10
+       ]
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "target": {
+   "text": "one creature or object"
+  }
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#featherfall_talisman": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When the bearer or a creature within 30 feet begins falling",
+   "trigger_events": [],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "trigger_reading": {
+    "kind": "starts_falling",
+    "includes_self": true,
+    "range_ft": 30
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "soft_fall",
+    "duration": {
+     "kind": "until_end_of_turn"
+    }
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "int",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      10,
+      2,
+      8
+     ],
+     [
+      11,
+      16,
+      3,
+      8
+     ],
+     [
+      17,
+      99,
+      4,
+      8
+     ]
+    ]
+   }
+  ],
+  "target": {
+   "text": "one creature"
+  }
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#message_talisman": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "1 mile"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "remove_object_affliction",
+    "kinds": [
+     "poison",
+     "food",
+     "water",
+     "miasma",
+     "corpse_odor",
+     "contamination"
+    ],
+    "grade": "minor",
+    "cost_label": "Uses one talisman and your Action."
+   },
+   {
+    "type": "remove_condition",
+    "condition": "poisoned",
+    "applies_to": "target"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": true,
+     "against": [
+      "poisoned",
+      "disease"
+     ]
+    },
+    "type": "advantage",
+    "applies_to": "target",
+    "min_cl": 5,
+    "on": "next saving throw against Poison or disease",
+    "duration": "special",
+    "expires_on": "UNTIL_REMOVED"
+   }
+  ],
+  "target": {
+   "kind": "any_creature",
+   "text": "one creature or object"
+  }
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Perception"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "wisdom (perception) checks to spot hidden talismans, seals, secret ink, and ward tags"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "spotting hidden talismans, seals, secret ink, and ward tags within 30 feet",
+    "duration": "special"
+   }
+  ]
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#shield_talisman": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Reaction when hit",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "triggering_attack",
+    "flat_by_cl": [
+     [
+      1,
+      10,
+      3
+     ],
+     [
+      11,
+      40,
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Strength",
+    "effects": [
+     {
+      "type": "save_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "hours",
+      "abilities": [
+       "STR"
+      ],
+      "family": "warding_talisman",
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        1
+       ],
+       [
+        11,
+        40,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Dexterity",
+    "effects": [
+     {
+      "type": "save_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "hours",
+      "abilities": [
+       "DEX"
+      ],
+      "family": "warding_talisman",
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        1
+       ],
+       [
+        11,
+        40,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Constitution",
+    "effects": [
+     {
+      "type": "save_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "hours",
+      "abilities": [
+       "CON"
+      ],
+      "family": "warding_talisman",
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        1
+       ],
+       [
+        11,
+        40,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Intelligence",
+    "effects": [
+     {
+      "type": "save_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "hours",
+      "abilities": [
+       "INT"
+      ],
+      "family": "warding_talisman",
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        1
+       ],
+       [
+        11,
+        40,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Wisdom",
+    "effects": [
+     {
+      "type": "save_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "hours",
+      "abilities": [
+       "WIS"
+      ],
+      "family": "warding_talisman",
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        1
+       ],
+       [
+        11,
+        40,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Charisma",
+    "effects": [
+     {
+      "type": "save_bonus",
+      "applies_to": "target",
+      "flat": 1,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "hours",
+      "abilities": [
+       "CHA"
+      ],
+      "family": "warding_talisman",
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        1
+       ],
+       [
+        11,
+        40,
+        2
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.talismans.elemental_talisman_repeatable": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier+pb",
+         "damage_types": [
+          "$pick"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           10,
+           2,
+           10
+          ],
+          [
+           11,
+           16,
+           3,
+           10
+          ],
+          [
+           17,
+           99,
+           4,
+           10
+          ]
+         ]
+        }
+       ],
+       "on_miss": []
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.hidden_sleeve_preparation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.rapid_talisman": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.seal_breaker_s_eye": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "special",
+    "flat": 0,
+    "formula": "none",
+    "on": "Read the Script checks against Common and Uncommon talismans",
+    "roll_target": null,
+    "type": "advantage"
+   }
+  ],
+  "modifier": {
+   "effects": [
+    {
+     "ability": "none",
+     "applies_to": "self",
+     "condition": "none",
+     "damage_types": [],
+     "distance_ft": 0,
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on": "Read the Script checks against Common and Uncommon talismans",
+     "roll_target": null,
+     "type": "advantage"
+    }
+   ],
+   "group": "",
+   "limit": "none",
+   "optional": false,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Read the Script"
+   ],
+   "when": "use"
+  }
+ },
+ "tianxia.talent.talismans.secret_formula_cl_17": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "one creature"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "cha",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 10,
+         "sides": 10
+        },
+        "damage_types": [
+         "force",
+         "radiant"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "rider_menu",
+        "id": "dao_seal",
+        "count": 1,
+        "label": "Dao-Sealing: choose the Path to seal",
+        "options": [
+         {
+          "id": "stamina",
+          "label": "Body Refining: it cannot spend Stamina",
+          "effects": [
+           {
+            "type": "ongoing",
+            "condition": "dao_seal",
+            "condition_label": "Dao-Sealed",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "rule": {
+             "no_cp_spend": [
+              "resource:core.stamina"
+             ]
+            },
+            "repeat_save": {
+             "ability": "CHA",
+             "when": "end"
+            }
+           },
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "beneficial",
+            "count": "all",
+            "fed_by": "resource:core.stamina",
+            "spares_secret": true,
+            "on_success": "suppress",
+            "success_rounds": 10,
+            "until": "holder",
+            "quiet": true
+           }
+          ]
+         },
+         {
+          "id": "qi",
+          "label": "Qi Cultivation: it cannot spend Qi",
+          "effects": [
+           {
+            "type": "ongoing",
+            "condition": "dao_seal",
+            "condition_label": "Dao-Sealed",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "rule": {
+             "no_cp_spend": [
+              "resource:core.qi"
+             ]
+            },
+            "repeat_save": {
+             "ability": "CHA",
+             "when": "end"
+            }
+           },
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "beneficial",
+            "count": "all",
+            "fed_by": "resource:core.qi",
+            "spares_secret": true,
+            "on_success": "suppress",
+            "success_rounds": 10,
+            "until": "holder",
+            "quiet": true
+           }
+          ]
+         },
+         {
+          "id": "resonance",
+          "label": "Spirit Awakening: it cannot spend Resonance",
+          "effects": [
+           {
+            "type": "ongoing",
+            "condition": "dao_seal",
+            "condition_label": "Dao-Sealed",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "rule": {
+             "no_cp_spend": [
+              "resource:core.resonance"
+             ]
+            },
+            "repeat_save": {
+             "ability": "CHA",
+             "when": "end"
+            }
+           },
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "beneficial",
+            "count": "all",
+            "fed_by": "resource:core.resonance",
+            "spares_secret": true,
+            "on_success": "suppress",
+            "success_rounds": 10,
+            "until": "holder",
+            "quiet": true
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       },
+       {
+        "type": "rider_menu",
+        "id": "dao_seal",
+        "count": 1,
+        "label": "Dao-Sealing: choose the Path to seal",
+        "options": [
+         {
+          "id": "stamina",
+          "label": "Body Refining: it cannot spend Stamina",
+          "effects": [
+           {
+            "type": "ongoing",
+            "condition": "dao_seal",
+            "condition_label": "Dao-Sealed",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+             "no_cp_spend": [
+              "resource:core.stamina"
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "id": "qi",
+          "label": "Qi Cultivation: it cannot spend Qi",
+          "effects": [
+           {
+            "type": "ongoing",
+            "condition": "dao_seal",
+            "condition_label": "Dao-Sealed",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+             "no_cp_spend": [
+              "resource:core.qi"
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "id": "resonance",
+          "label": "Spirit Awakening: it cannot spend Resonance",
+          "effects": [
+           {
+            "type": "ongoing",
+            "condition": "dao_seal",
+            "condition_label": "Dao-Sealed",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn",
+            "rule": {
+             "no_cp_spend": [
+              "resource:core.resonance"
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "dc": "technique_save_dc"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "preparation_time": "30 days"
+ },
+ "tianxia.talent.talismans.talisman_affinity_repeatable": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman"
+    ],
+    "pick": "healing",
+    "plus": "pb"
+   },
+   {
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman"
+    ],
+    "pick": "ember",
+    "numbers": {
+     "attack_bonus": 1
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman"
+    ],
+    "pick": "binding",
+    "numbers": {
+     "save_dc": 1
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+    ],
+    "pick": "demon_subduing",
+    "numbers": {
+     "save_dc": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.talisman_god_body_heavenly_seals": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "all Talisman Crafting Checks, Immunity to backlash from Common–Rare tags, automatic identification of Common–Rare tags, zero brush/ink needed for *Emergency Stroke* (write in mid-air with pure Qi), and `PB`/Long Rest flash-draw an Uncommon or Rare talisman via *Emergency Stroke*",
+    "evidence": "Advantage on all Talisman Crafting Checks, Immunity to backlash from Common–Rare tags, automatic identification of Common–Rare tags, zero brush/ink needed for *Emergency Stroke* (write in mid-air with pure Qi), and `PB`/Long Rest flash-draw an Uncommon or Rare talisman via *Emergency Stroke*",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.talismans.talisman_god_body_heavenly_seals#heavenly_seal": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.talisman_god_body_heavenly_seals#legendary_talisman_crafting": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit"
+    ],
+    "set": {
+     "duration": {
+      "kind": "minutes",
+      "amount": 10,
+      "concentration": false
+     }
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "state": [
+     "with 5000 talisman_spirit",
+     "marked carried talisman"
+    ],
+    "name": "Living Scripture Servitor: trigger one of its talismans",
+    "economy": "bonus_action",
+    "cost": [],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Carried Talisman",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "state",
+      "name": "servitor_carries",
+      "label": "Your Servitor triggers a talisman",
+      "applies_to": "self",
+      "duration": "turn",
+      "lends_origin": {
+       "type": "origin_choice",
+       "summon": "talisman_spirit",
+       "of": [
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+        "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+       ]
+      },
+      "free_use": [
+       {
+        "of": [
+         "Ember Talisman",
+         "Healing Talisman",
+         "Purifying Talisman",
+         "Revealing Talisman",
+         "Warding Talisman",
+         "Binding Talisman",
+         "Ghost-Warding Talisman",
+         "Qi Storage Talisman",
+         "Demon-Subduing Tag"
+        ],
+        "once": "turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.talismans.talisman_god_body_heavenly_seals#talisman_god_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TALISMANS_BASE_EMERGENCY_STROKE"
+    ],
+    "options": [
+     {
+      "label": "a Common talisman",
+      "effects": [
+       {
+        "type": "gain_resource",
+        "resource_id": "resource:named.sketched_talisman",
+        "flat": 1,
+        "applies_to": "self"
+       }
+      ]
+     },
+     {
+      "label": "draw an Uncommon or Rare talisman",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        },
+        {
+         "resource": "flash_drawn_talisman",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "resource_id": "resource:named.prepared_talisman",
+        "flat": 1,
+        "applies_to": "self"
+       }
+      ]
+     }
+    ],
+    "set": {
+     "effects": []
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.talisman_god_body_heavenly_seals#talisman_reflection": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You are targeted by a single-target spell or technique",
+   "requirement": null,
+   "trigger_events": [],
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "technique_targets",
+    "includes_self": true,
+    "where": {
+     "alone": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    },
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    },
+    {
+     "resource": "sketched_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "counter_technique",
+    "turned_back": true,
+    "answers_hostile": true
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.talismans.talisman_god_body_heavenly_seals#ten_thousand_tags_obey": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "resource_id": "resource:named.prepared_talisman",
+    "flat": 1,
+    "applies_to": "self"
+   }
+  ]
+ },
+ "tianxia.talent.talismans.talisman_master_s_ink": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "restrained",
+    "evidence": "is Restrained"
+   }
+  ]
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "if_creature_kind",
+    "applies_to": "target",
+    "kinds": [
+     "fiend",
+     "undead",
+     "demon",
+     "possessing entity"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "radiant",
+         "force"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "duration": "instant"
+       },
+       {
+        "type": "rider_repeat_group",
+        "name": "Demon-Subduing Tag",
+        "duration": "until_removed",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "restrained",
+          "applies_to": "target",
+          "duration": "until_removed",
+          "repeat_save": {
+           "ability": "CHA",
+           "when": "end"
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "cannot_teleport",
+          "applies_to": "target",
+          "duration": "until_removed"
+         },
+         {
+          "type": "deny_invisible",
+          "applies_to": "target",
+          "duration": "until_removed"
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#formula_library": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#grand_sealing_array": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#permanent_talisman": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "30 days",
+  "effects": []
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_bomb": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "112fef4f8801bebe3390bf040a4451b333fdb88b175f420dc935ae4c48fa4965": "hostile",
+     "7f5658a31a28459335640db43015bbbd0a76c21294d4b04a195a802b84bf797c": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "preparation_time": "10 minutes",
+  "effects": [],
+  "options": [
+   {
+    "label": "Focused: Ember, one more die per extra tag",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      },
+      {
+       "resource": "prepared_talisman",
+       "amount": 1,
+       "amount_max_formula": "pb",
+       "per_unit": {
+        "count": 1,
+        "sides": 10
+       }
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          10,
+          2,
+          10
+         ],
+         [
+          11,
+          16,
+          3,
+          10
+         ],
+         [
+          17,
+          99,
+          4,
+          10
+         ]
+        ]
+       }
+      ],
+      "on_miss": [],
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   },
+   {
+    "label": "Focused: Healing, one more die per extra tag",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      },
+      {
+       "resource": "prepared_talisman",
+       "amount": 1,
+       "amount_max_formula": "pb",
+       "per_unit": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "allies_in_area",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [],
+      "ability": "int",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        10,
+        2,
+        8
+       ],
+       [
+        11,
+        16,
+        3,
+        8
+       ],
+       [
+        17,
+        99,
+        4,
+        8
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Focused: Demon-Subduing, one more die per extra tag",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      },
+      {
+       "resource": "prepared_talisman",
+       "amount": 1,
+       "amount_max_formula": "pb",
+       "per_unit": {
+        "count": 1,
+        "sides": 8
+       }
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "if_creature_kind",
+      "applies_to": "creatures_in_area",
+      "kinds": [
+       "fiend",
+       "undead",
+       "demon",
+       "possessing entity"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant",
+           "force"
+          ],
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "duration": "instant"
+         },
+         {
+          "type": "rider_repeat_group",
+          "name": "Demon-Subduing Tag",
+          "duration": "until_removed",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "restrained",
+            "applies_to": "target",
+            "duration": "until_removed",
+            "repeat_save": {
+             "ability": "CHA",
+             "when": "end"
+            }
+           },
+           {
+            "type": "condition",
+            "condition": "cannot_teleport",
+            "applies_to": "target",
+            "duration": "until_removed"
+           },
+           {
+            "type": "deny_invisible",
+            "applies_to": "target",
+            "duration": "until_removed"
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Layered: up to three formulae",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 6
+      },
+      {
+       "resource": "prepared_talisman",
+       "amount": 3
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Layered Bomb",
+      "owned": [
+       "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+       "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+       "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+       "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+       "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+       "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+      ],
+      "count": 3,
+      "same_for_all": true,
+      "result": "is caught by the bomb",
+      "applies_to": "creatures_in_area"
+     }
+    ]
+   }
+  ],
+  "target": {}
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_spirit": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "summon",
+    "group": "talisman_spirit"
+   },
+   {
+    "type": "mark",
+    "mark": "Carried Talisman",
+    "applies_to": "self",
+    "count": 1,
+    "stacking": 3,
+    "duration": {
+     "kind": "minutes",
+     "amount": 10
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Carried Talisman",
+    "applies_to": "self",
+    "count": 2,
+    "stacking": 3,
+    "duration": {
+     "kind": "minutes",
+     "amount": 10
+    },
+    "only_with": "tianxia.talent.talismans.talisman_god_body_heavenly_seals#living_scripture_servitor"
+   }
+  ],
+  "target": {
+   "text": "a prepared talisman"
+  },
+  "while_active": [
+   {
+    "state": [
+     "with 5000 talisman_spirit",
+     "marked carried talisman"
+    ],
+    "name": "Talisman Spirit: trigger the talisman it carries",
+    "economy": "no_action",
+    "cost": [],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Carried Talisman",
+      "applies_to": "self",
+      "count": 1
+     },
+     {
+      "type": "state",
+      "name": "spirit_carries",
+      "label": "Your next talisman starts from your Talisman Spirit",
+      "applies_to": "self",
+      "duration": "turn",
+      "lends_origin": {
+       "type": "origin_choice",
+       "summon": "talisman_spirit",
+       "of": [
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+        "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#binding_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#ghost_warding_talisman",
+        "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#qi_storage_talisman",
+        "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#talisman_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    },
+    {
+     "resource": "prepared_talisman",
+     "amount": 1,
+     "amount_max": 14
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_resource",
+    "applies_to": "self",
+    "resource_id": "cp",
+    "formula": "pool_spent-1"
+   },
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "duration": "one_minute",
+    "wall": {
+     "length_ft": 30,
+     "height_ft": 10,
+     "thick_ft": 1,
+     "material": "script",
+     "blocks_movement": true,
+     "see_through": false,
+     "object": {
+      "ac": 15,
+      "hp": "10*pool_spent",
+      "scope": "wall"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.talismans.the_last_stroke_is_a_door": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    },
+    {
+     "resource": "prepared_talisman",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "name": "Talisman Wall",
+    "duration": "one_minute",
+    "wall": {
+     "length_ft": 40,
+     "height_ft": 20,
+     "thick_ft": 1,
+     "material": "script",
+     "blocks_movement": false,
+     "object": {
+      "ac": 15,
+      "hp": "10*cl",
+      "scope": "wall"
+     },
+     "release_prepared": "Paper Talisman"
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "ally",
+      "once_per_creature": true,
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        }
+       }
+      ]
+     }
+    ],
+    "difficult": "hostile"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.talismans.the_other_side_of_the_paper": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An ally within 90 feet activates one of your prepared paper talismans.",
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "allies": true,
+     "range_ft": 90,
+     "prepared_by_me": "Paper Talisman"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "cast_technique",
+    "name": "Emergency Stroke",
+    "of": [
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#ember_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#healing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#warding_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#purifying_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#revealing_talisman",
+     "tianxia.talent.talismans.common_formulae_each_talent_teaches_1_formula#message_talisman"
+    ],
+    "resource_id": "resource:named.prepared_talisman",
+    "by": "target",
+    "paid": true
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.talismans.triggered_talisman": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "version.talismans.blood_ink_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.talismans.hidden_sleeve_preparation"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.talismans.brushbound_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.talismans.talisman_master_s_ink"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.talismans.one_family_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.talismans.talisman_affinity_repeatable"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.talismans.paper_only_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.talismans.rapid_talisman"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.talismans.slow_orthodoxy_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "without": [
+    "TALISMANS_BASE_EMERGENCY_STROKE"
+   ],
+   "brings": {
+    "tianxia.talent.talismans.advanced_crafting_battle_stroke_uncommon_formulae#reusable_talisman": 5
+   }
+  }
+ },
+ "version.talismans.trigger_only_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.talismans.triggered_talisman"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

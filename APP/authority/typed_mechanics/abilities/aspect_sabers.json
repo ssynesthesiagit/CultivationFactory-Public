@@ -1,0 +1,3645 @@
+{
+ "SABERS_BASE_BATTLEFIELD_DAO_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "walked_ft": 10,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "formula": "pb",
+      "on_hit_bonus": null
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.edge_momentum"
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ]
+   }
+  ]
+ },
+ "SABERS_BASE_CAVALRY_CRESCENT_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "walked_ft": 20,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Cavalry Crescent",
+      "count": 1,
+      "options": [
+       {
+        "label": "Strength save or pushed 5 feet",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "away"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       },
+       {
+        "label": "Ride 5 feet past",
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": 5,
+          "no_oa": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ]
+   }
+  ]
+ },
+ "SABERS_BASE_CRUEL_EDGE_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Saber Wound",
+      "applies_to": "target",
+      "stacking": "2",
+      "duration": {
+       "kind": "until_end_of_scene"
+      }
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "state",
+       "name": "hard_draw_cut",
+       "label": "Hard Draw Cut",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "on_event",
+       "event": "own_hit",
+       "by": "self",
+       "weapon": true,
+       "limit": "once_per_turn",
+       "while": "hard_draw_cut",
+       "effects": [
+        {
+         "type": "extra_damage",
+         "applies_to": "target",
+         "inherit_damage_type": true,
+         "formula": "pb",
+         "on_hit_bonus": null
+        },
+        {
+         "type": "mark",
+         "mark": "Saber Wound",
+         "applies_to": "target",
+         "stacking": "2",
+         "duration": {
+          "kind": "until_end_of_scene"
+         }
+        }
+       ],
+       "aspects": [
+        "tianxia.aspect.sabers"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "SABERS_BASE_DUAN_DAO_CLOSE_CUT_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "within_ft": 5,
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa_from_target": true,
+      "label": "Step around it"
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ]
+   }
+  ]
+ },
+ "SABERS_BASE_EXECUTION_SABER_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "conditions": [
+       "prone",
+       "restrained",
+       "stunned",
+       "incapacitated"
+      ],
+      "bloodied": true,
+      "marks": [
+       "Guard Pressured"
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "inherit_damage_type": true,
+        "formula": "pb",
+        "formula_by_cl": [
+         [
+          1,
+          9,
+          "pb"
+         ],
+         [
+          10,
+          40,
+          "2*pb"
+         ]
+        ],
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ]
+   }
+  ]
+ },
+ "SABERS_BASE_FIVE_SABER_METHODS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "effects": []
+ },
+ "SABERS_BASE_SABER_LINE_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "SABERS_BASE_SABER_LINE_PRESSURE": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Saber-Line Pressure",
+      "count": 1,
+      "options": [
+       {
+        "label": "Gain 1 Edge Momentum",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.edge_momentum",
+          "flat": 1
+         }
+        ]
+       },
+       {
+        "label": "Guard Pressured",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Guard Pressured",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "1 Saber Wound",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Saber Wound",
+          "applies_to": "target",
+          "stacking": "2",
+          "duration": {
+           "kind": "until_end_of_scene"
+          },
+          "only_with": "SABERS_BASE_CRUEL_EDGE_METHOD"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "weapon": true,
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "saber_line",
+    "walked_ft": 5
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Saber-Line Pressure",
+      "count": 1,
+      "options": [
+       {
+        "label": "Gain 1 Edge Momentum",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.edge_momentum",
+          "flat": 1
+         }
+        ]
+       },
+       {
+        "label": "Guard Pressured",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Guard Pressured",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "1 Saber Wound",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Saber Wound",
+          "applies_to": "target",
+          "stacking": "2",
+          "duration": {
+           "kind": "until_end_of_scene"
+          },
+          "only_with": "SABERS_BASE_CRUEL_EDGE_METHOD"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "weapon": true,
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "saber_line",
+    "subject": "shielded"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Saber-Line Pressure",
+      "count": 1,
+      "options": [
+       {
+        "label": "Gain 1 Edge Momentum",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "resource_id": "resource:named.edge_momentum",
+          "flat": 1
+         }
+        ]
+       },
+       {
+        "label": "Guard Pressured",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Guard Pressured",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "1 Saber Wound",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Saber Wound",
+          "applies_to": "target",
+          "stacking": "2",
+          "duration": {
+           "kind": "until_end_of_scene"
+          },
+          "only_with": "SABERS_BASE_CRUEL_EDGE_METHOD"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "weapon": true,
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ],
+    "limit": "once_per_turn",
+    "once_group": "saber_line",
+    "spent_this_round": {
+     "resource_id": "resource:named.edge_momentum",
+     "least": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.sabers.battleline_arcs_execution_presence": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "0023fe80f5723d0cf3de26e834114ec14d0f4a5e0e9a203a0ff04bcf9973db03": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "creatures_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "cone_passage"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.battleline_arcs_execution_presence#beheading_feint": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "next": true,
+       "kind": "attack",
+       "vs": true
+      },
+      "on": "your next saber attack against it",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "ignore_oa_from_target",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.battleline_arcs_execution_presence#crescent_through_the_shield_wall": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "whenever you damage 2+ foes in a turn",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "until_start_of_your_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "hits": {
+     "foes": 2
+    },
+    "limit": "once_per_turn",
+    "weapon": true,
+    "with": [
+     "saber"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "select": "beneficial",
+          "defensive_only": true,
+          "choose_instance": true,
+          "count": 1,
+          "on_success": "suppress",
+          "until": "actor_start",
+          "spares_secret": true
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "who": "hostile",
+      "requires_state": "hit this turn",
+      "range_from_user": true,
+      "range_ft": 120,
+      "sight": false,
+      "harmful": true,
+      "include_first": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.battleline_arcs_execution_presence#execution_platform_presence": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "stance",
+    "name": "Execution Platform Presence",
+    "rounds": 10,
+    "kill_ends_frightened_ft": 30,
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "weapon"
+      ],
+      "or_aspect": "tianxia.aspect.sabers",
+      "once_per_turn": true,
+      "if_target": {
+       "conditions": [
+        "prone",
+        "restrained",
+        "stunned"
+       ],
+       "bloodied": true,
+       "marks_any_source": [
+        "Guard Pressured"
+       ]
+      },
+      "label": "+2d8 slashing damage",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing"
+        ],
+        "on_hit_bonus": null
+       }
+      ],
+      "turn_clock": "current",
+      "weapon_name_words": [
+       "saber",
+       "dao"
+      ],
+      "target_at_hit": true
+     }
+    ],
+    "kill_ally_consent": true
+   }
+  ]
+ },
+ "tianxia.talent.sabers.battleline_arcs_execution_presence#horse_cutting_arc": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2c534bf2fbca0f1e558aa20ea40379d81ce09c19279807175c8223828d3f041f": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Creatures in the line make a Dexterity saving throw.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "disadvantage_if_marked": "Saber Wound",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Horse-Cutting Arc",
+      "count": 1,
+      "result": "failed its Dexterity save",
+      "options": [
+       {
+        "label": "Knocked Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ]
+       },
+       {
+        "label": "Pushed 10 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "away"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.battleline_arcs_execution_presence#ten_step_pursuit_doctrine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "of": [
+      "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "flat": -15,
+    "duration": "until_end_of_next_turn"
+   }
+  ],
+  "free": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A creature you hit with a saber attack moves away from you",
+      "trigger_events": null,
+      "trigger_reading": [
+       {
+        "kind": "leaves_reach",
+        "where": {
+         "subject": "hit in two rounds"
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#banner_cleaving_advance": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "ignore_difficult",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "state",
+    "name": "banner_cleaving",
+    "label": "Banner-Cleaving Advance: a saber hit gives 1 Edge Momentum",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.edge_momentum",
+      "flat": 1
+     }
+    ],
+    "by": "self",
+    "while": "banner_cleaving",
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#battleline_shove_cut": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "on hit after moving 10+ ft",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "weapon": true,
+     "walked_ft": 10
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "battleline_outcome",
+      "count": 1,
+      "label": "Battleline Shove-Cut",
+      "options": [
+       {
+        "id": "push",
+        "label": "Push the creature 10 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 10
+         }
+        ]
+       },
+       {
+        "id": "prone",
+        "label": "Knock the creature Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "away",
+      "distance_ft": 5
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#bloodless_butcher_s_lesson": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Saber Wound"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "options": [
+    {
+     "label": "Reduce Speed",
+     "effects": [
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "flat": -5,
+       "duration": "until_start_of_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Disadvantage on its next Athletics or Acrobatics check",
+     "effects": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "check",
+        "next": true,
+        "checks": [
+         "Athletics",
+         "Acrobatics"
+        ]
+       },
+       "on": "its next Athletics or Acrobatics check",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    },
+    {
+     "label": "Reduce Healing",
+     "effects": [
+      {
+       "type": "healing_reduction",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "pb",
+       "duration": "until_removed",
+       "next": true
+      }
+     ]
+    }
+   ],
+   "effects": []
+  }
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#circle_cleaving_saber": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "reach"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "hostile",
+    "sight": false,
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       }
+      ],
+      "on_miss": []
+     }
+    ],
+    "harmful": true,
+    "exclude_self": true,
+    "legal_recipient": true,
+    "action_reach": true
+   },
+   {
+    "type": "choose_hit_target",
+    "prompt": "choose one creature you hit: it becomes Guard Pressured",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "creature",
+   "text": "up to PB enemies within reach"
+  },
+  "weapon_delivery": {
+   "kind": "melee",
+   "family": "saber",
+   "special_attack": false
+  }
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#counter_slope_dao": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a creature misses you with a melee attack"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "no_oa": true,
+    "label": "Counter-Slope Dao"
+   },
+   {
+    "type": "if_adjacent",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#cruel_draw_cut": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You hit with a saber attack",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "economy": "bonus_action",
+   "targets": [],
+   "scope": "attack_or_aspect_technique",
+   "scope_filter": {
+    "weapon_groups": [
+     "saber"
+    ],
+    "attacks_only": true
+   },
+   "when": "hit",
+   "optional": true,
+   "limit": "once_per_turn",
+   "group": "Cruel",
+   "precondition": "",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ],
+    [
+     {
+      "resource": "stamina",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "if_target_state",
+     "states": [
+      "marked 2 Saber Wound"
+     ],
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 6
+       },
+       "damage_types": [
+        "slashing"
+       ],
+       "on_hit_bonus": null
+      }
+     ],
+     "otherwise": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "weapon": true
+       },
+       "damage_types": [
+        "slashing"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "mark",
+       "mark": "Saber Wound",
+       "applies_to": "target",
+       "stacking": "2",
+       "duration": {
+        "kind": "until_end_of_scene"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#hewing_entry": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ],
+      "on_hit_bonus": null,
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        1,
+        8
+       ],
+       [
+        11,
+        40,
+        2,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "weapon_delivery": {
+   "kind": "melee",
+   "family": "saber",
+   "special_attack": false
+  }
+ },
+ "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#rider_s_passing_cut": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "free": true,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "weapon": true,
+     "walked_ft": 20,
+     "aspects": [
+      "tianxia.aspect.sabers"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "distance_ft": 10,
+    "no_oa_from_target": true
+   }
+  ]
+ },
+ "tianxia.talent.sabers.domain_of_the_unanswered_cut_domain_sovereign_stance": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 8
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "9b7837c0408c60393055612ff642d09b80165d7f5cf6956c65cac211bb5cf77f": "hostile",
+     "9afbfffb75fc1c7c7c33e51da0c1dcc98f65c2df3a798fef2ce399e15c73b87a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "domain_of_the_unanswered_cut",
+    "label": "Domain of the Unanswered Cut",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.edge_momentum",
+    "refill": true
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "domain_of_the_unanswered_cut",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.edge_momentum",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "saber"
+    ],
+    "while": "domain_of_the_unanswered_cut",
+    "effects": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing"
+      ],
+      "lands": "before"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "name": "Domain of the Unanswered Cut",
+    "follows_owner": true,
+    "duration": "one_minute",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "marks": [
+         "Guard Pressured",
+         "Saber Wound"
+        ],
+        "bloodied": true,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "wis",
+          "applies_to": "target",
+          "dc": "technique_save_dc",
+          "on_success": [],
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "reaction_denied",
+            "applies_to": "target",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 10
+            },
+            "damage_types": [
+             "slashing"
+            ]
+           },
+           {
+            "type": "advantage",
+            "applies_to": "self",
+            "duration": "until_start_of_its_next_turn",
+            "roll_target": {
+             "kind": "attack",
+             "vs": true,
+             "next": true
+            },
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sabers.forward_cut_entry_action_0_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "reach"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "if_approached",
+      "min_ft": 10,
+      "add_pb_to_weapon_damage": true,
+      "effects": []
+     },
+     {
+      "type": "if_marked",
+      "mark": "Guard Pressured",
+      "effects": [
+       {
+        "type": "rider_step",
+        "distance_ft": 5,
+        "no_oa_from_target": true,
+        "label": "Forward Cut: your 5 free feet"
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "weapon_delivery": {
+   "kind": "melee",
+   "family": "saber",
+   "special_attack": false
+  }
+ },
+ "tianxia.talent.sabers.guard_cutting_parry_parry_reaction_when_hit_in_melee_0_cp": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature hits you with a melee weapon attack"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Guard-Cutting Parry: Guard Pressured",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Guard Pressured",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "about": "attacker",
+    "cause": "guard_cutting_parry",
+    "answers_own": true,
+    "min_cl": 5
+   },
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Wrap the Head, Return the Edge",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:named.edge_momentum",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "weapon_damage": true
+         },
+         {
+          "type": "mark",
+          "mark": "Guard Pressured",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ],
+        "on_miss": [],
+        "strike_with": "weapon"
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "about": "attacker",
+    "cause": "guard_cutting_parry",
+    "answers_own": true,
+    "only_with": "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum"
+   }
+  ],
+  "answers": [
+   {
+    "name": "Guard-Cutting Parry: step off the miss",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A melee attack misses you",
+     "trigger_reading": {
+      "kind": "missed",
+      "melee_only": true
+     }
+    },
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Guard-Cutting Parry"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "hard_draw_cut",
+    "label": "Hard Draw Cut",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "limit": "once_per_turn",
+    "while": "hard_draw_cut",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "formula": "pb",
+      "on_hit_bonus": null
+     }
+    ],
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature you hit with a saber attack moves away from you",
+   "trigger_events": null,
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "trigger_reading": [
+    {
+     "kind": "leaves_reach",
+     "where": {
+      "subject": "hit this round"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "move_then_attack",
+    "distance_ft": "speed",
+    "speed_denominator": 2,
+    "no_oa_from_target": "marked Saber Wound",
+    "weapon_words": [
+     "saber",
+     "dao"
+    ]
+   },
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     }
+    ],
+    "on_miss": [],
+    "strike_with": "weapon"
+   }
+  ],
+  "weapon_delivery": {
+   "kind": "melee",
+   "family": "saber",
+   "special_attack": false
+  }
+ },
+ "tianxia.talent.sabers.saber_scare_execution": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "own_kill"
+    },
+    {
+     "kind": "own_hit",
+     "where": {
+      "critical": true
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "range_ft": 30,
+    "prefer": "hostile_or_decline",
+    "choice_name": "Saber Scare",
+    "who": "hostile",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.sabers.secret_saber_manuals_gm_approval": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "conditions": [
+       "prone",
+       "restrained",
+       "stunned"
+      ],
+      "bloodied": true,
+      "marks": [
+       "Guard Pressured"
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Execution Platform Sutra",
+        "count": 1,
+        "options": [
+         {
+          "label": "+3d8 Slashing",
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "slashing"
+            ],
+            "on_hit_bonus": null
+           }
+          ]
+         },
+         {
+          "label": "Suppress a parry or defensive stance",
+          "effects": [
+           {
+            "type": "end_effect",
+            "applies_to": "target",
+            "select": "beneficial",
+            "defensive_only": true,
+            "choose_instance": true,
+            "count": 1,
+            "on_success": "suppress",
+            "until": "actor_start",
+            "spares_secret": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "weapon": true,
+    "limit": "once_per_turn",
+    "while": "execution_platform"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "slashing"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "direction": "away"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "by": "self",
+    "weapon": true,
+    "aspects": [
+     "tianxia.aspect.sabers"
+    ],
+    "walked_ft": 20,
+    "limit": "once_per_turn",
+    "while": "black_banner"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Tiger-Butcher Short Saber Manual",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ],
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            3,
+            8
+           ],
+           [
+            10,
+            14,
+            5,
+            8
+           ],
+           [
+            15,
+            40,
+            8,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Saber Wound",
+          "applies_to": "target",
+          "stacking": "2",
+          "duration": {
+           "kind": "until_end_of_scene"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ],
+        "disadvantage_if_state": "larger 1|marked Guard Pressured|bloodied"
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "melee": true,
+    "within_ft": 5,
+    "with": [
+     "saber"
+    ],
+    "without": [
+     "heavy",
+     "two-handed"
+    ],
+    "limit": "once_per_turn"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Red Gate Charge",
+    "economy": "action",
+    "min_cl": 5,
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "shape": "line",
+     "size_ft": 60,
+     "width_ft": 5,
+     "centered_on_self": true,
+     "to_aim": true
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 3
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 3
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "move_to_aim",
+      "straight": true,
+      "distance_ft": "speed"
+     },
+     {
+      "type": "extra_targets",
+      "count": 3,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ],
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            4,
+            8
+           ],
+           [
+            10,
+            14,
+            6,
+            8
+           ],
+           [
+            15,
+            40,
+            9,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         },
+         {
+          "type": "mark",
+          "mark": "Guard Pressured",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ],
+      "who": "hostile",
+      "range_ft": 0,
+      "beside_the_way": true,
+      "range_from_user": false,
+      "sight": false,
+      "prefer": "all_hostile"
+     }
+    ]
+   },
+   {
+    "name": "Execution Platform Sutra",
+    "economy": "bonus_action",
+    "min_cl": 10,
+    "range": {
+     "kind": "self"
+    },
+    "target": {
+     "kind": "self"
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 5
+      }
+     ]
+    ],
+    "use_limit": "once_per_long_rest",
+    "effects": [
+     {
+      "type": "state",
+      "name": "execution_platform",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "label": "Execution Platform Sutra"
+     }
+    ]
+   },
+   {
+    "name": "Black Banner Cavalry Dao",
+    "economy": "bonus_action",
+    "min_cl": 10,
+    "range": {
+     "kind": "self"
+    },
+    "target": {
+     "kind": "self"
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 5
+      }
+     ]
+    ],
+    "use_limit": "once_per_long_rest",
+    "effects": [
+     {
+      "type": "state",
+      "name": "black_banner",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "label": "Black Banner Cavalry Dao"
+     },
+     {
+      "type": "state",
+      "name": "banner_pursuit",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "label": "Black Banner: one pursuit left"
+     }
+    ]
+   },
+   {
+    "name": "Black Banner: pursue",
+    "state": "banner_pursuit",
+    "economy": "reaction",
+    "activation": {
+     "trigger": "A foe near you flees",
+     "trigger_reading": {
+      "kind": "leaves_reach"
+     }
+    },
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "toward": "target",
+      "label": "Black Banner Cavalry Dao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.banner_pursuit"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.sabers.shield_hacking_rhythm_entry_1_momentum_on_hit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "1 Momentum on hit",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_attack",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "cost": [
+    [
+     {
+      "resource": "edge_momentum",
+      "amount": 1,
+      "amount_formula": null
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "choose_effects",
+       "name": "Shield-Hacking Rhythm",
+       "count": 1,
+       "options": [
+        {
+         "label": "Its Shield AC bonus",
+         "effects": [
+          {
+           "type": "break_guard",
+           "applies_to": "target",
+           "shield": true
+          }
+         ]
+        },
+        {
+         "label": "A Parry or temporary guard",
+         "effects": [
+          {
+           "type": "end_effect",
+           "applies_to": "target",
+           "select": "beneficial",
+           "on_success": "suppress",
+           "until": "actor_start",
+           "choose_instance": true,
+           "defensive_only": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.sabers.short_saber_infighting_entry": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you hit a creature within 5 feet with a duan dao, butterfly saber, short saber, or similar close saber"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "attack_or_aspect_technique",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "if_adjacent",
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "STR_OR_DEX",
+       "max_size_larger": 1,
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Shove",
+         "count": 1,
+         "options": [
+          {
+           "label": "Push 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          },
+          {
+           "label": "Knock Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "mark",
+         "mark": "Guard Pressured",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "scope_filter": {
+    "weapon_groups": [
+     "saber+light"
+    ]
+   }
+  }
+ },
+ "tianxia.talent.sabers.sovereign_saber_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.sabers.sovereign_saber_arts#battlefield_beheading_line": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "if_target_state",
+      "bloodied": true,
+      "marks": [
+       "Guard Pressured"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "on_success": "suppress",
+      "until": "holder",
+      "choose_instance": true,
+      "defensive_only": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sabers.sovereign_saber_arts#kingfisher_beheads_the_retreat": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "trigger": null,
+   "trigger_reading": {
+    "kind": "moved",
+    "at_step": true,
+    "min_move_ft": 5,
+    "range_ft": 120,
+    "where": {
+     "by": "enemy",
+     "subject": "hit this fight"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 7,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -20,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 20,
+      "on": "",
+      "duration": "until_end_of_turn",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "answers": [
+   {
+    "name": "Kingfisher: sever the teleport",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A foe you damaged teleports",
+     "trigger_reading": {
+      "kind": "technique_used",
+      "range_ft": 120,
+      "where": {
+       "by": "enemy",
+       "actor": "hit this fight",
+       "carries": [
+        "teleport",
+        "swap_places"
+       ]
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 4
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 4
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 7,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "slashing"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ],
+      "on_miss": []
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "fail_act",
+        "of": "technique"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 8
+    }
+   ]
+  ],
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "width_ft": 10,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "0fdeab5b5991442c7363b9bc30d11eb5097138b810ec37c399dcaa03ec88b8ae": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "slashing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "name": "Thousand-Saber Road",
+    "applies_to": "creatures_in_area",
+    "duration": "until_end_of_your_next_turn",
+    "inside": [
+     {
+      "id": "saber_road",
+      "who": "ally",
+      "name": "Thousand-Saber Road",
+      "reading": "+15 feet of Speed and no Opportunity Attacks in the carved lane.",
+      "speeds": {
+       "speed_delta": 15
+      },
+      "rule": {
+       "unprovoking": true
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.sabers.the_crescent_comes_home": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "area": {
+   "shape": "cone",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "25f99ed3fe8b460885fb80fe02c4ed439818b0d64b979c6ad327cf9ac5bc9e2d": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing"
+      ],
+      "dice": {
+       "count": 34,
+       "sides": 10
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "area_only": true,
+    "sight": false,
+    "requires_mark": "Saber Wound",
+    "choose": false,
+    "count": "any",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Saber Wound"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "mark": "Saber Wound",
+    "by": "self",
+    "answers_own": true,
+    "of": [
+     "tianxia.talent.sabers.the_crescent_comes_home"
+    ],
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.edge_momentum",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "area_only": true,
+    "count": 1,
+    "allow_none": true,
+    "choice_name": "Return Stroke",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Return Stroke",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Ranged Saber Attack",
+        "costs": [
+         [
+          "resource:named.edge_momentum",
+          3
+         ]
+        ],
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "weapon_ranged",
+          "strike_with": "saber",
+          "range_ft": 60,
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "weapon_damage": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.sabers.wrap_the_head_return_the_edge_parry_reaction_when_melee_attack_misses_you_or_is_reduced_by_guard_cutting_parry_1_momentum": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "melee_only": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "resource:named.edge_momentum",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "weapon_damage": true
+     },
+     {
+      "type": "mark",
+      "mark": "Guard Pressured",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": [],
+    "strike_with": "weapon"
+   }
+  ],
+  "weapon_delivery": {
+   "kind": "melee",
+   "family": "saber",
+   "special_attack": false
+  }
+ },
+ "tianxia.talent.sabers.wrap_the_whole_line": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A melee attack hits an ally within 30 feet",
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "range_ft": 30,
+     "melee_only": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    },
+    {
+     "resource": "edge_momentum",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_recipient_effects",
+    "effects": [
+     {
+      "type": "reaction_move",
+      "direction": "toward",
+      "distance_ft": 30
+     }
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "protected",
+    "dice": {
+     "count": 3,
+     "sides": 8
+    },
+    "formula": "pb"
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "protected",
+    "dice": {
+     "count": 5,
+     "sides": 10
+    }
+   },
+   {
+    "type": "if_marked",
+    "mark": "Guard Pressured",
+    "effects": [
+     {
+      "type": "damage_recipient_effects",
+      "effects": [
+       {
+        "type": "swap_places",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.edge_momentum"
+     }
+    ]
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "no_oa": true,
+    "only_if_zero": true,
+    "label": "Guard-Cutting Parry"
+   },
+   {
+    "type": "choose_effects",
+    "count": 1,
+    "allow_decline": true,
+    "name": "Guard-Cutting Parry",
+    "options": [
+     {
+      "label": "Guard Pressured",
+      "costs": [
+       [
+        "cp",
+        1
+       ]
+      ],
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Guard Pressured",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "version.sabers.bloodless_soldier_doctrine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "limit": "once_per_short_rest",
+    "optional": true,
+    "effects": [
+     {
+      "type": "healing",
+      "flat": 1,
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "incapacitated",
+      "applies_to": "target",
+      "duration": "until_removed"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.edge_momentum",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#cruel_draw_cut",
+    "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#bloodless_butcher_s_lesson"
+   ],
+   "without": [
+    "SABERS_BASE_CRUEL_EDGE_METHOD"
+   ]
+  }
+ },
+ "version.sabers.short_saber_alley_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.sabers.battleline_arcs_execution_presence#horse_cutting_arc"
+    ],
+    "set": {
+     "area": {
+      "size_ft": 15
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field"
+    ],
+    "set": {
+     "area": {
+      "size_ft": 10
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road"
+    ],
+    "set": {
+     "area": {
+      "size_ft": 30
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.sabers.short_saber_infighting_entry"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.sabers.single_cut_execution_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "alone": true,
+    "subject": "marked Guard Pressured|bloodied",
+    "limit": "once_per_short_rest",
+    "optional": true,
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        6,
+        8
+       ]
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#circle_cleaving_saber",
+    "tianxia.talent.sabers.battleline_arcs_execution_presence#army_line_chopping_field",
+    "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road"
+   ]
+  }
+ }
+}

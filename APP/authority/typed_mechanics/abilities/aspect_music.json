@@ -1,0 +1,4230 @@
+{
+ "MUSIC_BASE_KEEP_THE_MEASURE": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "size_ft_by_cl": [
+    [
+     1,
+     9,
+     30
+    ],
+    [
+     10,
+     14,
+     60
+    ],
+    [
+     15,
+     40,
+     120
+    ]
+   ],
+   "centered_on_self": true,
+   "follows_owner": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "March",
+    "effects": [
+     {
+      "type": "state",
+      "name": "keep_the_measure",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends_if_incapacitated": true
+     },
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "follows_owner": true,
+      "duration": "one_minute",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "name": "March",
+        "effects": [
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "roll": "attack",
+          "amount": 1,
+          "consume": "next",
+          "duration": "until_end_of_current_turn"
+         }
+        ]
+       }
+      ],
+      "inside": [
+       {
+        "id": "march",
+        "who": "ally",
+        "name": "Keep the Measure: March",
+        "reading": "Allies gain +5 ft Speed and +1 to hit on their first attack each turn.",
+        "modifiers": [
+         {
+          "field": "speed_ft",
+          "operation": "ADD",
+          "value": 5
+         }
+        ]
+       }
+      ],
+      "size_while": [
+       [
+        "measure_extended",
+        "+10"
+       ]
+      ],
+      "name": "Measure"
+     }
+    ]
+   },
+   {
+    "label": "Calm",
+    "effects": [
+     {
+      "type": "state",
+      "name": "keep_the_measure",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends_if_incapacitated": true
+     },
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "follows_owner": true,
+      "duration": "one_minute",
+      "triggers": [],
+      "inside": [
+       {
+        "id": "calm",
+        "who": "ally",
+        "name": "Keep the Measure: Calm",
+        "reading": "Allies gain +1 to saving throws against Frightened and Charmed, and to keep Concentration.",
+        "rule": {
+         "save_bonus": {
+          "bonus": 1,
+          "abilities": [],
+          "against": [
+           "frightened",
+           "charmed",
+           "concentration"
+          ]
+         }
+        }
+       }
+      ],
+      "size_while": [
+       [
+        "measure_extended",
+        "+10"
+       ]
+      ],
+      "name": "Measure"
+     }
+    ]
+   }
+  ]
+ },
+ "MUSIC_BASE_OPENING_PHRASE": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One ally within 30 feet"
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "formula": "pb+key",
+    "flat": 0
+   },
+   {
+    "type": "choose_effects",
+    "name": "Opening Phrase",
+    "count": 1,
+    "options": [
+     {
+      "label": "Advantage on the next attack roll",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "ally",
+        "on": "its next attack roll",
+        "roll_target": {
+         "kind": "attack",
+         "next": true
+        },
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Advantage on the next saving throw",
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "ally",
+        "on": "its next saving throw",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "MUSIC_BASE_RESONANT_NOTE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "one creature"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "damage_types": [
+       "thunder",
+       "psychic"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "if_state",
+      "names": [
+       "keep_the_measure"
+      ],
+      "applies_to": "self",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Tempo",
+        "count": 1,
+        "options": [
+         {
+          "label": "−1d4 on its next Concentration save",
+          "effects": [
+           {
+            "type": "roll_modifier",
+            "applies_to": "target",
+            "roll": "save",
+            "against": [
+             "concentration"
+            ],
+            "amount": "-1d4",
+            "consume": "next"
+           }
+          ]
+         },
+         {
+          "label": "Your Measure reaches 10 feet farther",
+          "effects": [
+           {
+            "type": "state",
+            "name": "measure_extended",
+            "applies_to": "self",
+            "duration": "until_start_of_your_next_turn",
+            "label": "Keep the Measure reaches 10 feet farther"
+           }
+          ]
+         }
+        ],
+        "applies_to": "self"
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "keep_the_measure",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "choose": false,
+      "in_my_zone": true,
+      "sight": false,
+      "range_ft": 120,
+      "exclude_self": false,
+      "include_first": true,
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "deferred": true,
+        "duration": "until_start_of_your_next_turn",
+        "on_hit_bonus": {
+         "attach_to_attack": true,
+         "bound": false,
+         "clause": "",
+         "limit": "next",
+         "named": false,
+         "trigger": "hit"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_KEEP_THE_MEASURE"
+    ],
+    "zone": {
+     "inside": [
+      {
+       "id": "battle_cadence",
+       "who": "ally",
+       "name": "Battle Cadence",
+       "modifiers": [
+        {
+         "field": "speed_ft",
+         "operation": "ADD",
+         "value": 10
+        }
+       ]
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "choose": false,
+      "in_my_zone": true,
+      "sight": false,
+      "range_ft": 120,
+      "exclude_self": false,
+      "include_first": true,
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "deferred": true,
+        "duration": "until_start_of_your_next_turn",
+        "on_hit_bonus": {
+         "attach_to_attack": true,
+         "bound": false,
+         "clause": "",
+         "limit": "next",
+         "named": false,
+         "trigger": "hit"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.bell_of_warning": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_events": [
+    {
+     "kind": "initiative",
+     "reading": "Initiative is rolled"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   },
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "requires_hearing": false
+ },
+ "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "concentration",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Charm",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "pb",
+      "who": "hostile",
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "charmed",
+          "applies_to": "target",
+          "duration": "concentration",
+          "condition_data": {
+           "bar": {
+            "attack": "source",
+            "fragile": "any"
+           }
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Distract",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "pb",
+      "who": "hostile",
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "ongoing",
+          "condition": "music_distracted",
+          "applies_to": "target",
+          "duration": "concentration",
+          "bar": {
+           "fragile": "any"
+          },
+          "rule": {
+           "check_mode": {
+            "Perception": "DISADVANTAGE"
+           }
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "An enemy within 60 feet uses a technique",
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 60
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "CON_OR_WIS",
+    "target_choice": true,
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic",
+       "thunder"
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Disruptive Harmony",
+      "count": 1,
+      "result": "is thrown off",
+      "options": [
+       {
+        "label": "Disadvantage on its attack or Concentration roll",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack",
+           "next": true
+          },
+          "on": "its next attack",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "concentration",
+           "next": true
+          },
+          "on": "its next concentration",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Your side has Advantage on saves against that technique",
+        "effects": [
+         {
+          "type": "lessen_technique",
+          "save_mode": "ADVANTAGE"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_RESONANT_NOTE",
+     "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+     "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus"
+    ],
+    "effects": [
+     {
+      "type": "origin_choice",
+      "summon": "echo_performer"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Seat the Measure",
+    "economy": "no_action",
+    "options": [
+     {
+      "label": "on an Echo",
+      "effects": [
+       {
+        "type": "on_summon",
+        "summon": "echo_performer",
+        "effects": [
+         {
+          "type": "anchor_area",
+          "area": "measure",
+          "on_target": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "on yourself",
+      "effects": [
+       {
+        "type": "anchor_area",
+        "area": "measure"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": 30,
+    "exclude_self": false,
+    "sight": false,
+    "automatic_recipients": "allies",
+    "choice_name": "Healing Hymn",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Healing Hymn",
+      "result": "is freed",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Frightened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         }
+        ]
+       },
+       {
+        "label": "Charmed",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "charmed"
+         }
+        ]
+       },
+       {
+        "label": "Deafened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "deafened"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "66a1261136207f03a90c07b2299866440005c42eb9030cf56d9628c74d6e0a84": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "attack rolls",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#shared_measure": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "swap_places",
+    "applies_to": "ally",
+    "with": "ally",
+    "within_ft": 30
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#shared_measure_lullaby_of_settled_breath": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "30-foot cone",
+    "area": {
+     "shape": "cone",
+     "size_ft": 30,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "73a31589d761f42d74af8e9e5f3bd451b98075e268c22be8caccdb819bc28782": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": true,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "Creatures in the area make Constitution saving throws.",
+      "applies_to": "creatures_in_area",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "creatures_in_area",
+        "dice": {
+         "count": 5,
+         "count_formula": null,
+         "sides": 6,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "thunder"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "creatures_in_area",
+        "condition": "prone"
+       },
+       {
+        "type": "condition",
+        "applies_to": "creatures_in_area",
+        "condition": "deafened",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "creatures_in_area",
+        "dice": {
+         "count": 5,
+         "count_formula": null,
+         "sides": 6,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "thunder"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "20-foot radius",
+    "area": {
+     "shape": "sphere",
+     "size_ft": 20,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "73a31589d761f42d74af8e9e5f3bd451b98075e268c22be8caccdb819bc28782": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": true,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "Creatures in the area make Constitution saving throws.",
+      "applies_to": "creatures_in_area",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "creatures_in_area",
+        "dice": {
+         "count": 5,
+         "count_formula": null,
+         "sides": 6,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "thunder"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "creatures_in_area",
+        "condition": "prone"
+       },
+       {
+        "type": "condition",
+        "applies_to": "creatures_in_area",
+        "condition": "deafened",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "creatures_in_area",
+        "dice": {
+         "count": 5,
+         "count_formula": null,
+         "sides": 6,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "thunder"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "end_areas",
+    "kinds": [
+     "silence"
+    ],
+    "area": {
+     "shape": "emanation",
+     "size_ft": 30,
+     "centered_on_self": true
+    },
+    "check": {
+     "name": "Music Check"
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "any",
+    "count": "any",
+    "range_ft": 30,
+    "sight": false,
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "conditions": [
+       "silenced",
+       "deafened",
+       "speech_knot"
+      ],
+      "select": "any",
+      "count": "all",
+      "check": {
+       "name": "Music Check",
+       "default_dc": 15,
+       "double_pb_from_cl": 15
+      },
+      "on_success": "end"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Silence-Breaking Note",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "Silence falls on you or an ally within 30 feet",
+     "trigger_reading": [
+      {
+       "kind": "ally_condition_gained",
+       "includes_self": true,
+       "conditions": [
+        "silenced",
+        "deafened"
+       ],
+       "range_ft": 30
+      },
+      {
+       "kind": "area_made",
+       "range_ft": 30,
+       "where": {
+        "by": "enemy",
+        "area_kind": "silence"
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "end_areas",
+      "kinds": [
+       "silence"
+      ],
+      "area": {
+       "shape": "emanation",
+       "size_ft": 30,
+       "centered_on_self": true
+      },
+      "check": {
+       "name": "Music Check"
+      }
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "range_ft": 30,
+      "sight": false,
+      "prefer": "all",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "conditions": [
+         "silenced",
+         "deafened",
+         "speech_knot"
+        ],
+        "select": "any",
+        "count": "all",
+        "check": {
+         "name": "Music Check",
+         "default_dc": 15,
+         "double_pb_from_cl": 15
+        },
+        "on_success": "end"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "range_ft": 60,
+    "sight": false,
+    "include_first": true,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "WIS",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "hidden"
+       },
+       {
+        "type": "deny_invisible",
+        "applies_to": "target",
+        "condition": "invisible",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       },
+       {
+        "type": "vulnerability",
+        "applies_to": "target",
+        "damage_types": [
+         "thunder",
+         "psychic"
+        ],
+        "next_only": true,
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.choruses_echoes_counter_harmonies#unbroken_rhythm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace#bell_that_reveals_false_notes": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "eda69e200a01edd902869b2a28557a2526108f743c7d2e7c8065e212bd00c527": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "end_areas",
+    "kinds": [
+     "illusion"
+    ],
+    "check": {
+     "name": "Cultivation Check"
+    },
+    "spares_secret": true
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "creatures_in_area",
+    "conditions": [],
+    "select": "any",
+    "count": "all",
+    "spares_secret": true,
+    "kinds": [
+     "illusion"
+    ],
+    "check": {
+     "name": "Cultivation Check"
+    },
+    "on_success": "end"
+   },
+   {
+    "type": "contest_against",
+    "applies_to": "enemies_in_area",
+    "harmful": true,
+    "actor_check": {
+     "kind": "cultivation",
+     "label": "Cultivation Check"
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "save_dc"
+    },
+    "on_success": [
+     {
+      "type": "exposed",
+      "applies_to": "target",
+      "benefits": "hidden_or_invisible",
+      "against": "anyone",
+      "duration": "one_minute"
+     }
+    ],
+    "on_fail": []
+   }
+  ]
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace#choir_of_the_split_spirit": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "choir",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    },
+    "label": "Choir of the Split Spirit: two Music buffs or two Resonant Notes each turn",
+    "free_use": [
+     {
+      "of": [
+       "MUSIC_BASE_KEEP_THE_MEASURE"
+      ],
+      "once": "turn"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_RESONANT_NOTE"
+    ],
+    "effects": [
+     {
+      "type": "origin_choice",
+      "summon": "echo_performer"
+     }
+    ]
+   },
+   {
+    "of": [
+     "MUSIC_BASE_RESONANT_NOTE"
+    ],
+    "while": "choir",
+    "strike": {
+     "targets": 2
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Seat the Measure",
+    "economy": "no_action",
+    "options": [
+     {
+      "label": "on an Echo",
+      "effects": [
+       {
+        "type": "on_summon",
+        "summon": "echo_performer",
+        "effects": [
+         {
+          "type": "anchor_area",
+          "area": "measure",
+          "on_target": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "on yourself",
+      "effects": [
+       {
+        "type": "anchor_area",
+        "area": "measure"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5920081c54be7bccbc0c7dd16d81209d332f5708bcfa5a50ae17af0bf1c92866": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "applies_to": "creatures_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "thunder",
+       "psychic"
+      ],
+      "dice": {
+       "count": 8,
+       "sides": 8
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "incapacitated",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "thunder",
+       "psychic"
+      ],
+      "dice": {
+       "count": 8,
+       "sides": 8
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "reaction_denied",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace#festival_of_ten_thousand_listeners": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5280
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "any",
+    "range_ft": 5280,
+    "exclude_self": false,
+    "choose": false,
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "festival_of_listeners",
+      "condition_label": "Festival: +2 to ability checks",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 8
+      },
+      "rule": {
+       "check_bonus": {
+        "ALL": 2
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "self",
+   "text": "Everyone on your side who hears it"
+  }
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "follows_owner": false,
+    "inside": [
+     {
+      "who": "ally",
+      "rule": {
+       "damage_resistances": [
+        "PSYCHIC",
+        "THUNDER"
+       ],
+       "condition_immunities": [
+        "charmed",
+        "frightened"
+       ]
+      }
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "allies_in_area",
+    "flat": 20,
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "immortal_march",
+    "label": "March of the Immortal Host",
+    "rule": {
+     "ignore_difficult": true
+    },
+    "applies_to": "allies_in_area",
+    "duration": "concentration"
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "allies_in_area",
+    "flat": 20
+   }
+  ]
+ },
+ "tianxia.talent.music.core_concertos_heart_sound_palace#soul_stirring_refrain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": 60,
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Attack with Advantage",
+        "when": "weapon_target",
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "mode": "ADVANTAGE",
+          "kinds": [
+           "attack"
+          ],
+          "applies_to": "self",
+          "duration": "until_end_of_current_turn"
+         },
+         {
+          "type": "granted_weapon_attack"
+         }
+        ]
+       },
+       {
+        "label": "Aspect attack with Advantage",
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "mode": "ADVANTAGE",
+          "kinds": [
+           "attack"
+          ],
+          "applies_to": "self",
+          "duration": "until_end_of_current_turn"
+         },
+         {
+          "type": "cast_technique",
+          "name": "Soul-Stirring Refrain",
+          "attack": true,
+          "max_cp": 99,
+          "economies": [
+           "ACTION",
+           "BONUS_ACTION"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Move half Speed",
+        "when": "can_move",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": "half_speed"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.court_of_resonant_measure_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 40,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b3d10eec717943412c7ee5c3c31f9450321cae0ebe0922d1de27365ec9708bd0": "hostile",
+     "efec066c11fd1f66ad2935cb828b4ee0b206df991b308665f04ad627d80c71fd": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 40,
+    "duration": "concentration",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "resonant_measure",
+      "who": "hostile",
+      "name": "Court of Resonant Measure",
+      "rule": {
+       "concentration_mode": "DISADVANTAGE"
+      },
+      "reading": "Enemies inside have Disadvantage on Concentration saves."
+     },
+     {
+      "id": "resonant_measure_allies",
+      "who": "ally",
+      "name": "March and Calm Measures",
+      "rule": {
+       "attack_penalty": 2,
+       "save_penalty": 2
+      },
+      "reading": "Allies inside have +15 feet of Speed and +2 on attack rolls and saving throws.",
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 15
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "resonant_measure",
+    "applies_to": "self",
+    "duration": "concentration",
+    "free_use": [
+     {
+      "of": [
+       "Resonant Note"
+      ],
+      "once": "turn",
+      "costless": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "any",
+    "on": "enemy",
+    "within_ft": 40,
+    "while": "resonant_measure",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "thunder",
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.dissonant_note_action_60_ft_1_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        10,
+        4,
+        8
+       ],
+       [
+        11,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        6,
+        8
+       ]
+      ],
+      "damage_types": [
+       "psychic",
+       "thunder"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      }
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "direction": "away"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.echoing_step_bonus_action_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the end of the current turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 20,
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 1,
+    "range_ft": 15,
+    "exclude_self": true,
+    "sight": false,
+    "automatic_recipients": "allies",
+    "choice_name": "Echoing Step",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.harmonic_meridian_opening_war_song": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.music.harmonic_meridian_opening_war_song#harmonic_meridian_opening": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_KEEP_THE_MEASURE"
+    ],
+    "set": {
+     "area": {
+      "size_ft": 45,
+      "size_ft_by_cl": [
+       [
+        1,
+        9,
+        45
+       ],
+       [
+        10,
+        14,
+        60
+       ],
+       [
+        15,
+        40,
+        120
+       ]
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 45,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ade2dbd388128e855a340a42b522bb83e2d91a696f14026c3c4ed021c411927c": "allies"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "war_song",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "war_song_allies",
+      "who": "ally",
+      "name": "War Song",
+      "rule": {
+       "condition_immunities": [
+        "frightened"
+       ],
+       "attack_penalty": 2
+      },
+      "reading": "Allies inside have +2 on attack rolls and are immune to Frightened."
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "team",
+    "by_within_ft": 45,
+    "on": "enemy",
+    "while": "war_song",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "damage_types": [
+       "thunder",
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.harmonizing_breath_action_or_short_rest": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "stabilize",
+    "applies_to": "ally"
+   }
+  ]
+ },
+ "tianxia.talent.music.mocking_rhythm_reaction_when_enemy_within_60_ft_misses_or_fails_a_check_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy within 60 feet misses an attack or fails a check",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "creature_d20",
+     "rolls": [
+      "attack",
+      "check"
+     ],
+     "outcome": "fail",
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [
+     "psychic"
+    ],
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "formula": "key_ability_modifier"
+   },
+   {
+    "roll_target": {
+     "kind": "attack",
+     "next": true,
+     "preview": {
+      "kind": "attack",
+      "group": "its next attack roll"
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "target",
+    "on": "its next attack roll",
+    "expires_on": "END_OF_HOLDER_NEXT_TURN"
+   }
+  ]
+ },
+ "tianxia.talent.music.pass_the_opening_phrase": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "by": "team",
+    "actor": [
+     "opening_listener",
+     "inside Measure"
+    ],
+    "to": "actor",
+    "limit": "once_per_round",
+    "once_group": "pass_phrase",
+    "uses": 2,
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.opening_listener"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_first": true,
+      "exclude_self": true,
+      "requires_state": "inside Measure",
+      "count": 1,
+      "allow_none": true,
+      "choice_name": "Pass the Phrase",
+      "effects": [
+       {
+        "type": "same_effects",
+        "of": "MUSIC_BASE_OPENING_PHRASE"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "on": "team",
+    "subject": [
+     "opening_listener",
+     "inside Measure"
+    ],
+    "to": "subject",
+    "limit": "once_per_round",
+    "once_group": "pass_phrase",
+    "uses": 2,
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.opening_listener"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_first": true,
+      "exclude_self": true,
+      "requires_state": "inside Measure",
+      "count": 1,
+      "allow_none": true,
+      "choice_name": "Pass the Phrase",
+      "effects": [
+       {
+        "type": "same_effects",
+        "of": "MUSIC_BASE_OPENING_PHRASE"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_OPENING_PHRASE"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "opening_listener",
+      "label": "Opening Phrase",
+      "applies_to": "ally",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "creature",
+   "text": "Up to PB allies within 30 feet"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Rallying Song",
+    "count": 1,
+    "options": [
+     {
+      "label": "End Frightened",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "frightened",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "label": "Temporary HP and stand from Prone",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "remove_condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.rhythmic_guard_reaction_when_ally_within_30_ft_is_hit_1_cp_or_expend_focus": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An ally within 30 feet is hit by an attack",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "+AC against the attack",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "ally",
+      "flat": 3,
+      "flat_by_cl": [
+       [
+        1,
+        9,
+        3
+       ],
+       [
+        10,
+        40,
+        4
+       ]
+      ],
+      "duration": "triggering_attack"
+     }
+    ]
+   },
+   {
+    "label": "Reduce the damage",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "dice": {
+       "count": 3,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.song_of_the_forgotten_name_grand_harmonic_severance_rally": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "thunder"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "thunder"
+      ],
+      "dice": {
+       "count": 15,
+       "sides": 10
+      }
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "count": "all",
+      "on_success": "end"
+     },
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "name_severed",
+      "condition_label": "Name Severed",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      },
+      "rule": {
+       "attacks_have": "DISADVANTAGE",
+       "save_mode": {
+        "STR": "DISADVANTAGE",
+        "DEX": "DISADVANTAGE",
+        "CON": "DISADVANTAGE",
+        "INT": "DISADVANTAGE",
+        "WIS": "DISADVANTAGE",
+        "CHA": "DISADVANTAGE"
+       },
+       "no_ally_help": true,
+       "no_commands": true
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "thunder"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 10
+      }
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "count": "all",
+      "on_success": "end"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "any",
+    "range_ft": 60,
+    "sight": false,
+    "exclude_self": true,
+    "automatic_recipients": "allies",
+    "choice_name": "Crescendo of Allies",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "charmed"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "frightened"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "stunned"
+     },
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Attack",
+        "when": "weapon_target",
+        "effects": [
+         {
+          "type": "granted_weapon_attack"
+         }
+        ]
+       },
+       {
+        "label": "Cast a technique of 3 CP or less",
+        "effects": [
+         {
+          "type": "cast_technique",
+          "name": "Crescendo of Allies",
+          "max_cp": 3,
+          "economies": [
+           "ACTION",
+           "BONUS_ACTION",
+           "NONE"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.music.sovereign_compositions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "hostile",
+    "include_first": true,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       },
+       {
+        "type": "ongoing",
+        "applies_to": "target",
+        "condition": "heartstring_severed",
+        "condition_label": "Heartstring severed: its allies cannot aid it",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        },
+        "rule": {
+         "no_ally_help": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5c71ddeb93d5812a1643f7c58cf666dec4f41e72e10b94b7ce8ef3e334b179c4": "hostile",
+     "e321eed3a7679e28b64e4224509057ba9dc0fc3472b1b43b14c515cf29265cec": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "funeral_bell",
+    "applies_to": "enemies_in_area",
+    "duration": {
+     "kind": "hours",
+     "amount": 24
+    },
+    "condition_data": {
+     "label": "Immortal Funeral Bell: once it falls nothing brings it back",
+     "rule": {
+      "soul_held": true
+     }
+    }
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "undead",
+       "corrupted spirit",
+       "daemonic corruption"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 10
+        },
+        "damage_types": [
+         "thunder",
+         "necrotic",
+         "psychic"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder",
+       "necrotic",
+       "psychic"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ],
+    "disadvantage_if_kind": [
+     "undead",
+     "corrupted spirit",
+     "daemonic corruption"
+    ]
+   },
+   {
+    "type": "if_target_state",
+    "applies_to": "enemies_in_area",
+    "states": [
+     "not down"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "funeral_bell"
+     }
+    ],
+    "otherwise": [
+     {
+      "type": "condition",
+      "condition": "funeral_silence",
+      "applies_to": "target",
+      "condition_data": {
+       "label": "Immortal Funeral Bell: it cannot be revived",
+       "rule": {
+        "healing_denied": true
+       }
+      },
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.music.sovereign_compositions#song_carried_across_mountains": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 52800
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "1 minute",
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 12,
+    "range_ft": 52800,
+    "exclude_self": false,
+    "sight": false,
+    "choose": false,
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "self",
+   "text": "Up to 12 attuned allies within 10 miles"
+  }
+ },
+ "tianxia.talent.music.sovereign_compositions#soul_sundering_note": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic",
+       "thunder"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic",
+       "thunder"
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 90,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6d926d9d87d2bc24021c8683c3ea3c00432ea2b9fde195f97f88e39e728a8b88": "allies",
+     "b19427d29c6e5877fdb79f4990267312ab7a7079db4b79468a91060f4e35d280": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "thunder",
+     "psychic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "condition": "living_celestial_instrument",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "rule": {
+     "condition_immunities": [
+      "deafened",
+      "charmed"
+     ]
+    }
+   },
+   {
+    "type": "zone",
+    "distance_ft": 90,
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "symphony_allies",
+      "who": "ally",
+      "exclude_owner": true,
+      "name": "Symphony of Heaven and Earth",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       },
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 20
+       },
+       {
+        "field": "attack_roll",
+        "operation": "ADD",
+        "value": 2
+       }
+      ],
+      "rule": {
+       "condition_immunities": [
+        "silenced"
+       ],
+       "unshaken_by": [
+        "thunder",
+        "psychic"
+       ]
+      },
+      "reading": "Allies inside have +2 AC, +2 to attack rolls and +20 feet of Speed, cannot be Silenced, and Thunder or Psychic damage never breaks their Concentration."
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "name": "Movement of Ruin",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "thunder",
+           "psychic"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     }
+    ],
+    "name": "symphony"
+   },
+   {
+    "type": "state",
+    "name": "symphony_of_heaven_and_earth",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "deafened",
+     "charmed"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "thunder",
+       "psychic"
+      ],
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "ally",
+    "actor": "inside symphony",
+    "limit": "once_per_turn"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_RESONANT_NOTE"
+    ],
+    "while": "symphony_of_heaven_and_earth",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "targets": 2,
+     "effects": [
+      {
+       "type": "choose_willing",
+       "applies_to": "ally",
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "pb"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "name": "Symphony: silence the enemy's words",
+    "while_state": "symphony_of_heaven_and_earth",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy uses a spoken or sonic technique",
+     "trigger_reading": [
+      {
+       "kind": "technique_used",
+       "range_ft": 90,
+       "requires_hearing_technique": true,
+       "where": {
+        "by": "enemy",
+        "self": "symphony_of_heaven_and_earth"
+       }
+      }
+     ]
+    },
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "fail_act",
+      "of": "technique"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.music.the_last_beat_is_yours": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "keep_the_measure"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "requires_state": "inside Measure",
+    "count": 5,
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "dice": {
+         "count": 30,
+         "sides": 10
+        }
+       },
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "musical_rest",
+        "label": "Rest",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "actor": "musical_rest",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.musical_rest"
+     },
+     {
+      "type": "negate_attack",
+      "on_success": [
+       {
+        "type": "choose_effects",
+        "name": "The Last Beat",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Resonant Note",
+          "effects": [
+           {
+            "type": "use_now",
+            "of": "MUSIC_BASE_RESONANT_NOTE",
+            "free": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Thunder",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "pb",
+      "range_ft": 30,
+      "exclude_self": false,
+      "include_first": true,
+      "sight": false,
+      "automatic_recipients": "allies",
+      "choice_name": "Weapon Hymn",
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "thunder"
+        ],
+        "deferred": true,
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          10,
+          1,
+          8
+         ],
+         [
+          11,
+          40,
+          2,
+          6
+         ]
+        ],
+        "on_hit_bonus": {
+         "attach_to_attack": true,
+         "bound": false,
+         "clause": " with a weapon, unarmed strike, or natural weapon",
+         "limit": null,
+         "named": false,
+         "trigger": "hit"
+        },
+        "type": "extra_damage",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Psychic",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "pb",
+      "range_ft": 30,
+      "exclude_self": false,
+      "include_first": true,
+      "sight": false,
+      "automatic_recipients": "allies",
+      "choice_name": "Weapon Hymn",
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "deferred": true,
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          10,
+          1,
+          8
+         ],
+         [
+          11,
+          40,
+          2,
+          6
+         ]
+        ],
+        "on_hit_bonus": {
+         "attach_to_attack": true,
+         "bound": false,
+         "clause": " with a weapon, unarmed strike, or natural weapon",
+         "limit": null,
+         "named": false,
+         "trigger": "hit"
+        },
+        "type": "extra_damage",
+        "duration": "one_minute"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.music.funeral_bell": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.music"
+    ],
+    "subject": "kind undead|kind spirit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 8
+      }
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus",
+    "tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host"
+   ],
+   "brings": {
+    "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune": 5
+   }
+  }
+ },
+ "version.music.qin_heart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony",
+     "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune",
+     "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath",
+     "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+     "tianxia.talent.music.sovereign_compositions#heartstring_severing_prelude",
+     "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell",
+     "tianxia.talent.music.sovereign_compositions#soul_sundering_note",
+     "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex"
+    ],
+    "numbers": {
+     "save_dc": 1
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.music.harmonizing_breath_action_or_short_rest"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.music.core_concertos_heart_sound_palace#heart_sound_palace": 10
+   }
+  }
+ },
+ "version.music.soloist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_OPENING_PHRASE",
+     "tianxia.talent.music.choruses_echoes_counter_harmonies#healing_hymn",
+     "tianxia.talent.music.core_concertos_heart_sound_palace#march_of_the_immortal_host",
+     "tianxia.talent.music.echoing_step_bonus_action_1_cp",
+     "tianxia.talent.music.harmonizing_breath_action_or_short_rest",
+     "tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus",
+     "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp"
+    ],
+    "set": {
+     "range": {
+      "kind": "self",
+      "feet": null
+     },
+     "target": {
+      "kind": "self",
+      "text": "Self"
+     }
+    }
+   },
+   {
+    "of": [
+     "MUSIC_BASE_KEEP_THE_MEASURE"
+    ],
+    "drop": [
+     "zone"
+    ],
+    "set": {
+     "area": null
+    },
+    "by_label": {
+     "March": {
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 10,
+        "duration": "one_minute"
+       }
+      ]
+     },
+     "Calm": {
+      "effects": [
+       {
+        "type": "state",
+        "name": "solo_calm",
+        "label": "Calm",
+        "applies_to": "self",
+        "duration": "one_minute",
+        "rule": {
+         "save_bonus": {
+          "bonus": 2,
+          "against": [
+           "frightened",
+           "charmed",
+           "concentration"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song"
+    ],
+    "drop": [
+     "zone"
+    ],
+    "set": {
+     "area": null
+    },
+    "rows": {
+     "on_event": {
+      "by": "self"
+     },
+     "state": {
+      "rule": {
+       "attack_penalty": 4,
+       "condition_immunities": [
+        "frightened"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 1
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.music.voice_sealed": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.music.choruses_echoes_counter_harmonies#silence_breaking_note": 5
+   }
+  }
+ },
+ "version.music.war_drum": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "MUSIC_BASE_KEEP_THE_MEASURE"
+    ],
+    "set": {
+     "area": {
+      "size_ft": 45,
+      "size_ft_by_cl": [
+       [
+        1,
+        9,
+        45
+       ],
+       [
+        10,
+        14,
+        75
+       ],
+       [
+        15,
+        40,
+        135
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.music.core_concertos_heart_sound_palace#concerto_of_broken_breath",
+     "tianxia.talent.music.court_of_resonant_measure_domain",
+     "tianxia.talent.music.choruses_echoes_counter_harmonies#disruptive_harmony",
+     "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+     "MUSIC_BASE_RESONANT_NOTE",
+     "tianxia.talent.music.choruses_echoes_counter_harmonies#spirit_calling_tune",
+     "tianxia.talent.music.symphony_of_heaven_and_earth_court_maestro_apex",
+     "tianxia.talent.music.song_of_the_forgotten_name_grand_harmonic_severance_rally",
+     "tianxia.talent.music.sovereign_compositions#soul_sundering_note",
+     "tianxia.talent.music.sovereign_compositions#immortal_funeral_bell",
+     "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song"
+    ],
+    "change": {
+     "match": {
+      "type": "damage"
+     },
+     "set": {
+      "turn_bonus": {
+       "group": "war_drum",
+       "kind": "thunder",
+       "amount": "pb"
+      },
+      "damage_bonus_packet": true
+     }
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.music.bell_of_warning"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

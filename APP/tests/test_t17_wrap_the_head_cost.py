@@ -3,7 +3,7 @@
 Printed: a Reaction when a melee attack misses you, costing 1 Edge Momentum, for one saber attack
 against the triggering creature; on a hit, normal damage and Guard Pressured until your next turn.
 
-The reviewed row (authority/typed_mechanics/reviewed_final.d/wenxue.json) now states that printed cost itself,
+The reviewed row (authority/typed_mechanics/abilities/aspect_sabers.json) now states that printed cost itself,
 in the authority's own cost shape (a list of alternatives), so the reaction compiles payable-or-blocked on the
 character's named Edge Momentum pool instead of idling as "cost not automated": at 0 it is unaffordable and
 cannot commit, at 1 it commits and the pool goes 1 -> 0, and the attack, the Guard Pressured mark and its
@@ -41,8 +41,8 @@ def _counterattack_roll(rolls):
 
 def test_wrap_the_head_return_the_edge_charges_its_printed_edge_momentum():
     # The printed cost is the reviewed row's own data, and it survives into the built authority.
-    reviewed = json.loads((ROOT / "authority/typed_mechanics/reviewed_final.d/wenxue.json").read_text())
-    assert reviewed["mechanics"][TALENT]["cost"] == PRINTED_COST
+    reviewed = json.loads((ROOT / "authority/typed_mechanics/abilities/aspect_sabers.json").read_text())
+    assert reviewed[TALENT]["cost"] == PRINTED_COST
     authority = json.loads((ROOT / "authority/Tianxia_Typed_Mechanics_Authority_R1.json").read_text())
     assert authority["mechanics"][TALENT]["cost"] == PRINTED_COST
     assert authority["mechanics"][TALENT]["activation"]["economy"] == "reaction"

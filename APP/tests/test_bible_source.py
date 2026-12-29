@@ -345,7 +345,6 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         assert dice_for_cl(table, 15) == {"count": 10, "sides": 8}
 
 
-
 def test_olddata_landed_fate_glass_clauses():
     """OLDDATAODRC2 (Bible 24_fate.md / 30_glass.md, PIN-verified): the structured
     fields behind the clauses that landed in riders_lane9. Gameplay readers for
@@ -701,17 +700,12 @@ REKEYED_ROWS = [
 
 @pytest.mark.parametrize("mechanic_id,passage_id", REKEYED_ROWS,
                          ids=[row[0] for row in REKEYED_ROWS])
-def test_reviewed_final_is_keyed_to_its_bible_passage(mechanic_id, passage_id):
+def test_record_cites_its_bible_passage(mechanic_id, passage_id):
     entry = helper.bible_text(passage_id)
     assert entry is not None, f"{passage_id}: no Bible passage"
     _text, provenance = entry
     record = _typed_mechanics()[mechanic_id]
-    assert record["typing_status"] == "reviewed_final", mechanic_id
     if "#" in mechanic_id:
-        # Split children share their parent's typed source (builder
-        # apply_splits copies it verbatim); the parent passage hash from
-        # resolve_bible only matches when the parent row itself switched
-        # to the Bible text, which a parser_only split parent never did.
         parent = _typed_mechanics()[mechanic_id.split("#")[0]]
         assert record["source"]["text_sha256"] == parent["source"]["text_sha256"], mechanic_id
     else:

@@ -54,7 +54,7 @@ def build_data():
     display_names = {key: row.get("name") for key, row in authority["mechanics"].items()}
     # A counter is explained by what makes or spends it, not by the Path bonuses, versions and Methods that mention it.
     rules = {key: text for key, text in rules.items() if (authority["mechanics"].get(key) or {}).get("kind") not in ("path_synergy", "aspect_version", "method_feature")}
-    names = {"Qi", "Stamina", "Resonance", "Martial Focus", "Meld"}
+    names = {"CP", "Qi", "Stamina", "Resonance", "Martial Focus", "Meld"}
     foundation_source = "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md"
     foundation_rel = "04_methods_and_foundations/02_foundations_rules_and_catalog.md"
     foundation_rules = {}
@@ -71,8 +71,7 @@ def build_data():
                 "name": name, "text": plain(body)})
     # Counter names only (typed ids): which printed passages to gather. No
     # prose from this file is written; every text below is Bible-sourced.
-    for line in (APP / "authority/typed_mechanics/resource_definitions.jsonl").read_text().splitlines():
-        names.update(row["name"] for row in json.loads(line).get("resources", []))
+    names.update(row["name"] for row in authority["resources"].values())
     result = {}
     for name in sorted(names):
         pattern = re.compile(r"(?<!\w)" + re.escape(name).replace("'", "['’]") + r"(?!\w)", re.I)

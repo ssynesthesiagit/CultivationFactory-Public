@@ -1,0 +1,2889 @@
+{
+ "SPACE_BASE_ACTIVE_INSPECTION": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_SPACE_FOLD_STEP": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 20
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 20,
+    "on": "",
+    "duration": "instant"
+   }
+  ]
+ },
+ "TAL_SPACE_SPATIAL_AWARENESS": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "find_traps",
+    "range_ft": 60
+   }
+  ]
+ },
+ "TAL_SPACE_SPATIAL_EDGE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any"
+   }
+  ]
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#anchor_seal": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#blink_guard": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "hit"
+    },
+    {
+     "kind": "technique_targets",
+     "where": {
+      "area": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "reaction_teleport",
+    "applies_to": "self",
+    "distance_ft": 15
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger_reading": [
+      {
+       "kind": "hit",
+       "where": {
+        "self": "safe_return_mark"
+       }
+      },
+      {
+       "kind": "technique_targets",
+       "where": {
+        "area": true,
+        "self": "safe_return_mark"
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "reaction_teleport",
+      "applies_to": "self",
+      "distance_ft": 120,
+      "where": "safe return mark",
+      "name": "Blink Guard to the Safe Return Mark"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.safe_return_mark"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#close_gate": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "name": "Close Gate",
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "any",
+      "roster": "any",
+      "name": "through the opening",
+      "effects": [
+       {
+        "type": "through_portal",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "open_far_end",
+    "range_ft": 120
+   }
+  ]
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#folded_path": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#folded_weapon_line": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.space.folded_reach_bonus_action_1_cp"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "path_passive",
+       "kind": "reach_bonus",
+       "feet_by_cl": [
+        [
+         1,
+         9,
+         10
+        ],
+        [
+         10,
+         14,
+         15
+        ],
+        [
+         15,
+         40,
+         20
+        ]
+       ],
+       "attacks": "melee",
+       "state": "Folded Reach"
+      },
+      {
+       "type": "on_event",
+       "event": "own_hit",
+       "by": "self",
+       "melee": true,
+       "while": "folded_reach",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.folded_reach"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "missed",
+       "by": "self",
+       "melee": true,
+       "while": "folded_reach",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.folded_reach"
+        }
+       ]
+      },
+      {
+       "type": "path_passive",
+       "kind": "reach_bonus",
+       "feet_by_cl": [
+        [
+         1,
+         9,
+         20
+        ],
+        [
+         10,
+         14,
+         25
+        ],
+        [
+         15,
+         40,
+         30
+        ]
+       ],
+       "attacks": "melee",
+       "state": "Folded Weapon Line"
+      },
+      {
+       "type": "on_event",
+       "event": "own_hit",
+       "by": "self",
+       "melee": true,
+       "while": "folded_weapon_line",
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.folded_weapon_line"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "missed",
+       "by": "self",
+       "melee": true,
+       "while": "folded_weapon_line",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "self",
+         "condition": "state.folded_weapon_line"
+        }
+       ]
+      }
+     ],
+     "options": [
+      {
+       "label": "Folded Reach",
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "duration": "end_of_turn",
+         "name": "folded_reach",
+         "label": "Folded Reach"
+        }
+       ]
+      },
+      {
+       "label": "Folded Weapon Line",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "applies_to": "self",
+         "duration": "end_of_turn",
+         "name": "folded_weapon_line",
+         "label": "Folded Weapon Line"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#sleeve_of_a_hundred_steps": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an adjacent ally would be pushed or pulled",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "forced_moved"
+    },
+    {
+     "kind": "ally_forced_moved",
+     "range_ft": 5
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "forced_movement",
+    "distance_ft": 20
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": null,
+    "formula": "trigger_damage",
+    "most": 20,
+    "duration": "until_end_of_your_next_turn"
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger_reading": [
+      {
+       "kind": "starts_falling",
+       "range_ft": 5,
+       "includes_self": true
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "sleeve_catch",
+      "label": "Caught by the Sleeve",
+      "applies_to": "target",
+      "rule": {
+       "fall_ignored_ft": 20
+      },
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "speed",
+      "applies_to": "self",
+      "flat": null,
+      "formula": "trigger_damage",
+      "most": 20,
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#space_between_blades": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature misses you with a melee attack."
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "duration": "instant"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Space Between Blades",
+    "result": "after a creature missed you with a melee attack",
+    "count": 1,
+    "options": [
+     {
+      "label": "Move 5 more feet, and it cannot make an Opportunity Attack against you for it",
+      "effects": [
+       {
+        "type": "rider_step",
+        "distance_ft": 5,
+        "no_oa_from_target": true,
+        "label": "Space Between Blades: your 5 extra feet"
+       }
+      ]
+     },
+     {
+      "label": "It cannot make an Opportunity Attack against you until the start of your next turn",
+      "effects": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_next_turn"
+        },
+        "on": "Opportunity Attacks"
+       }
+      ]
+     },
+     {
+      "label": "Your next melee attack on it deals extra Force damage equal to your Proficiency Bonus",
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "self",
+        "roll": "damage",
+        "amount": "pb",
+        "consume": "next",
+        "duration": {
+         "kind": "until_end_of_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_barrier": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 20,
+   "width_ft": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "name": "Spatial Barrier",
+    "wall": {
+     "see_through": true,
+     "hinders_attacks": true,
+     "height_ft": 10,
+     "length_ft": 20,
+     "thick_ft": 5,
+     "material": "glass"
+    },
+    "inside": [
+     {
+      "id": "spatial_barrier",
+      "who": "any",
+      "name": "Spatial Barrier",
+      "reading": "Crossing takes a Charisma save.",
+      "rule": {
+       "save_to_cross": {
+        "ability": "cha",
+        "way": "in"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.blink_guard_close_gate_spatial_displacement#spatial_displacement": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "destination_must_be_safe": true,
+      "unsafe_on_failure_margin": 5,
+      "unsafe_destination_requires_gm": true,
+      "distance_ft": 20,
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true,
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.core_dimensional_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.space.core_dimensional_arts#expand_the_room": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.space.core_dimensional_arts#fold_prison": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "recipient_text": "Choose one creature you can see within 60 feet.",
+    "on_fail": [
+     {
+      "type": "spatial_absence",
+      "applies_to": "target",
+      "incapacitated": true,
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      },
+      "end_concentration_on_return": true,
+      "duration": "minutes",
+      "amount": 1
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.space.core_dimensional_arts#line_of_sight_gate": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 10
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "until_end_of_your_next_turn",
+    "name": "Line-of-Sight Gate",
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "any",
+      "roster": "any",
+      "name": "through the opening",
+      "effects": [
+       {
+        "type": "through_portal",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "open_far_end",
+    "range_ft": 120
+   }
+  ]
+ },
+ "tianxia.talent.space.core_dimensional_arts#phase_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the end of your current turn."
+  },
+  "effects": [
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "no_oa": "all",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "grappled",
+     "restrained"
+    ],
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "state",
+    "name": "phase_step",
+    "label": "Phase Step",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "phases": true
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "ejected",
+    "by": "self",
+    "while": "phase_step",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.core_dimensional_arts#pocket_sanctuary": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.space.core_dimensional_arts#spatial_severance": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        16,
+        6,
+        8
+       ],
+       [
+        17,
+        40,
+        8,
+        8
+       ]
+      ],
+      "damage_types": [
+       "force"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "cannot_teleport",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "condition",
+      "condition": "cannot_teleport",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.dimensional_seal_action_60_ft_conc_1_min_2_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "A creature",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "cannot_teleport",
+        "applies_to": "target",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "A 10-foot cube",
+    "area": {
+     "shape": "cube",
+     "size_ft": 10
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "concentration",
+      "inside": [
+       {
+        "id": "dimensional_seal",
+        "who": "any",
+        "name": "Dimensional Seal",
+        "rule": {
+         "no_teleport": true
+        },
+        "reading": "Creatures inside cannot teleport."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.door_that_is_not_there_action_touch_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 10
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute",
+    "name": "Door That Is Not There",
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "ally",
+      "roster": "ally",
+      "name": "through the opening",
+      "effects": [
+       {
+        "type": "through_portal",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "open_far_end",
+    "range_ft": 10,
+    "behind_wall": true
+   }
+  ]
+ },
+ "tianxia.talent.space.extended_fold_repeatable_twice": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Fold Step",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Fold Step"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "add_range_ft": 15,
+   "effects": []
+  },
+  "upgrades": [
+   {
+    "of": [
+     "insight.folded-reflexes"
+    ],
+    "plus_ft": 15
+   }
+  ]
+ },
+ "tianxia.talent.space.fold_the_blade_in_half": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A line or cone technique would hit you or an ally within 120 feet.",
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "where": {
+      "by": "enemy",
+      "area": [
+       "line",
+       "cone"
+      ],
+      "on": "team",
+      "within_ft": 120
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 2,
+    "range_ft": null,
+    "burst": {
+     "name": "Fold the Blade",
+     "within_ft": 120,
+     "radius_ft": 30,
+     "shorten": true
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": "any",
+        "in_pending": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.space.folded_reach_bonus_action_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "special",
+   "text": "Until the end of your current turn."
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "Folded Reach",
+    "applies_to": "self",
+    "duration": "end_of_turn"
+   },
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet_by_cl": [
+     [
+      1,
+      9,
+      10
+     ],
+     [
+      10,
+      14,
+      15
+     ],
+     [
+      15,
+      40,
+      20
+     ]
+    ],
+    "attacks": "melee",
+    "state": "Folded Reach"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "while": "folded_reach",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.folded_reach"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "melee": true,
+    "while": "folded_reach",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.folded_reach"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.hidden_pocket_prereq_spatial_storage": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Spatial Storage",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "special",
+    "flat": 0,
+    "formula": "none",
+    "on": "checks made to conceal the storage opening",
+    "roll_target": {
+     "inside": {
+      "exclude": true
+     },
+     "kind": null
+    },
+    "type": "advantage"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Spatial Storage"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": null,
+      "inside": {
+       "exclude": true
+      }
+     },
+     "type": "advantage",
+     "applies_to": "self",
+     "on": "checks made to conceal the storage opening",
+     "duration": "special"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.space.immortal_technique_true_teleport_post_20_immortal_realm_only": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.space.leave_the_door_ajar": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SPACE_FOLD_STEP"
+    ],
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Leave the Door Ajar",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 4
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 4
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 4
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "duration": "until_start_of_your_next_turn",
+        "zone_spec": {
+         "name": "Close Gate",
+         "center": "departure",
+         "shape": "cube",
+         "size_ft": 5,
+         "triggers": [
+          {
+           "on": [
+            "enter"
+           ],
+           "who": "any",
+           "roster": "any",
+           "effects": [
+            {
+             "type": "through_portal",
+             "applies_to": "target"
+            },
+            {
+             "type": "if_target_state",
+             "states": [
+              "enemy"
+             ],
+             "effects": [
+              {
+               "type": "paid_option",
+               "name": "Strike at the exit",
+               "limit": "once_per_round",
+               "ways": [
+                []
+               ],
+               "effects": [
+                {
+                 "type": "cast_technique",
+                 "name": "Spatial Edge",
+                 "of": [
+                  "TAL_SPACE_SPATIAL_EDGE"
+                 ],
+                 "from": "target",
+                 "at": "target",
+                 "paid": true,
+                 "again": true
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "type": "open_far_end",
+        "range_ft": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.safe_return_mark_bonus_action_1_min_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": true
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Safe Return Mark",
+    "at_once": 1,
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "safe_return_mark",
+    "label": "Safe Return Mark",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "teleported",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.space"
+    ],
+    "while": "safe_return_mark",
+    "optional": true,
+    "name": "Safe Return Mark",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 120,
+      "where": "safe return mark"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.safe_return_mark"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "swap_places",
+    "applies_to": "ally"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10"
+    ],
+    "from_cl": 10,
+    "set": {
+     "options": [
+      {
+       "label": "Swap",
+       "effects": [
+        {
+         "type": "swap_places",
+         "applies_to": "ally"
+        }
+       ]
+      },
+      {
+       "label": "Swap as a Bonus Action",
+       "economy": "bonus_action",
+       "cost": [
+        [
+         {
+          "resource": "cp",
+          "amount": 2
+         }
+        ]
+       ],
+       "effects": [
+        {
+         "type": "swap_places",
+         "applies_to": "ally"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.space.sovereign_dimensional_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.space.sovereign_dimensional_arts#anchor_gate": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.space.sovereign_dimensional_arts#cut_the_road_behind_you": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.space.sovereign_dimensional_arts#exile_beyond_the_horizon": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "recipient_text": "Choose one creature you can see within 60 feet.",
+    "on_fail": [
+     {
+      "type": "spatial_absence",
+      "applies_to": "target",
+      "duration": "minutes",
+      "amount": 1,
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      },
+      "end_concentration_on_return": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "cannot_teleport",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.space.sovereign_dimensional_arts#return_from_elsewhere": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An ally within 60 feet makes a saving throw against forced teleportation or banishment",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "state": "departure_anchor",
+    "name": "Return From Elsewhere: Pull Them Back",
+    "economy": "no_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "go_back",
+      "marked": "Departure Point",
+      "what": [
+       "place"
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "departure_anchor"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.sovereign_dimensional_arts#sect_gate_network": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "8 hours",
+  "effects": []
+ },
+ "tianxia.talent.space.sovereign_dimensional_arts#spatial_maze": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "difficult": "hostile",
+    "move_through": {
+     "min_ft": 10,
+     "who": "hostile",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "loop_back",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.space.spatial_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 7,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "4ae55b27bbe4b6b31ec4a2389725a3bdfbe6eda7aa16367f5719178b95eee3cf": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "name": "Spatial Domain",
+    "follows_owner": true,
+    "difficult": "marked:Distorted Stride",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "roster": "hostile",
+      "name": "Distorted Stride",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Distorted Stride",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": []
+   },
+   {
+    "type": "state",
+    "name": "spatial_domain",
+    "label": "Spatial Domain",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "state": "spatial_domain",
+    "name": "Free Blink",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 15
+    },
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "where": "spatial domain"
+     },
+     {
+      "type": "response_use",
+      "group": "free_blink",
+      "per": "turn"
+     }
+    ]
+   },
+   {
+    "name": "Spatial Domain: Swap Places",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "state": "feet 5",
+    "target": {
+     "kind": "ally",
+     "count": 1,
+     "from_inside": "spatial domain",
+     "inside": "spatial domain",
+     "lent": true
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "distorted_stride",
+      "name": "Distorted Stride",
+      "per": "round"
+     },
+     {
+      "type": "free_feet",
+      "spend": 5
+     },
+     {
+      "type": "swap_places",
+      "applies_to": "ally"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.spatial_domain.nascent_soul": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 10,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "be6562e293d61ed2bef673d41fba968892806df86ad37f3a61c389d921c8ade0": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 60,
+    "duration": "concentration",
+    "name": "Spatial Domain",
+    "follows_owner": true,
+    "difficult": "marked:Distorted Stride",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "roster": "hostile",
+      "name": "Distorted Stride",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Distorted Stride",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "thousand_doors",
+      "who": "hostile",
+      "name": "Spatial Domain",
+      "reading": "Teleporting in or out takes a Charisma save.",
+      "rule": {
+       "teleport_save": {
+        "ability": "CHA",
+        "out": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "spatial_domain",
+    "label": "Spatial Domain",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": {
+      "kind": "ally_hit",
+      "range_ft": 60,
+      "where": {
+       "self": "spatial_domain"
+      }
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_round",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "reaction_teleport",
+      "applies_to": "ally",
+      "distance_ft": 10,
+      "where": "spatial domain"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "attacker",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "on": "its next attack",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "state": "spatial_domain",
+    "name": "Free Blink",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 30,
+      "where": "spatial domain"
+     },
+     {
+      "type": "response_use",
+      "group": "free_blink",
+      "per": "turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.spatial_storage_10_min_ritual_2_cp": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.space.step_behind_the_sleeve": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "aimed",
+    "by": "self",
+    "on": "enemy",
+    "melee": true,
+    "subject": "marked Behind the Sleeve",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "on": "this attack",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Behind the Sleeve",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SPACE_FOLD_STEP"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Behind the Sleeve",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "requires_state": "unsighted",
+      "sight": false
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.space.void_between_worlds": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [],
+    "on_success": [],
+    "evidence": "make a Charisma saving throw"
+   }
+  ]
+ },
+ "tianxia.talent.space.void_between_worlds#cast_beyond_the_threshold": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 15,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "spatial_absence",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "on_return": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "condition": "cannot_teleport",
+        "applies_to": "target",
+        "duration": "minutes",
+        "amount": 1
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "cannot_teleport",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "same_use": "tianxia.talent.space.void_between_worlds"
+ },
+ "tianxia.talent.space.void_between_worlds#open_the_void_between_worlds": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a3efa2bb23af8cefdd9bdbc0b74b5096769ce3b768a343bee7ec5a520f60625a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "optional_distance_ft": true
+     },
+     {
+      "type": "deny_teleport",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "unmoored",
+      "duration": "until_end_of_your_next_turn",
+      "condition_data": {
+       "label": "No movement techniques",
+       "rule": {
+        "bars_techniques": [
+         "movement",
+         "teleport",
+         "swap_places",
+         "general_flight",
+         "reaction_move"
+        ]
+       }
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "same_use": "tianxia.talent.space.void_between_worlds"
+ },
+ "tianxia.talent.space.void_between_worlds#vanish_between_worlds": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Targeted by any attack, area, Domain, or Secret Inheritance",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked"
+    },
+    {
+     "kind": "technique_targets"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "negate_attack",
+    "applies_to": "self"
+   },
+   {
+    "type": "spatial_absence",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn",
+    "on_return": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 120
+     }
+    ]
+   }
+  ],
+  "same_use": "tianxia.talent.space.void_between_worlds"
+ },
+ "version.space.exile_seal_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "tianxia.talent.space.dimensional_seal_action_60_ft_conc_1_min_2_cp",
+     "tianxia.talent.space.sovereign_dimensional_arts#exile_beyond_the_horizon",
+     "tianxia.talent.space.void_between_worlds#cast_beyond_the_threshold"
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "cannot_teleport",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "concentration_failed",
+    "by": "self",
+    "of": [
+     "tianxia.talent.space.dimensional_seal_action_60_ft_conc_1_min_2_cp"
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.space.dimensional_seal_action_60_ft_conc_1_min_2_cp",
+     "tianxia.talent.space.sovereign_dimensional_arts#exile_beyond_the_horizon",
+     "tianxia.talent.space.void_between_worlds#cast_beyond_the_threshold"
+    ],
+    "numbers": {
+     "save_dc": 1
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.space.threshold_duelist_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "self": "fold_duelist",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": false,
+      "on_hit_bonus": null,
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SPACE_FOLD_STEP"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "fold_duelist",
+      "label": "Threshold Duelist",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.space.sovereign_dimensional_arts#anchor_gate",
+    "tianxia.talent.space.sovereign_dimensional_arts#sect_gate_network"
+   ]
+  }
+ }
+}

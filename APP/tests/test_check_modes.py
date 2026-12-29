@@ -1,15 +1,8 @@
 """Advantage and Disadvantage on ability checks: a typed
 "on ... checks" effect is a condition carrying the check mode, and the table's checks read it."""
 
-from factory_authoring.roll_targets import _check_keys
 from combat.typed_executor import check_mode
 from combat.gate2_runtime_models import ActorState, ConditionInstance, Position
-
-
-def test_check_keys_read_abilities_and_skills():
-    assert _check_keys("wisdom (perception) checks until the end of your next turn") == ["Perception"]
-    assert _check_keys("strength, dexterity, and constitution ability checks") == ["STR", "DEX", "CON"]
-    assert _check_keys("the next attack roll") == []
 
 
 def test_a_check_mode_condition_sets_the_mode_for_that_skill_only():
@@ -25,7 +18,5 @@ def test_a_check_mode_condition_sets_the_mode_for_that_skill_only():
 def test_disadvantage_on_ability_checks_covers_every_check(monkeypatch):
     import combat.typed_executor as te
 
-    assert _check_keys("ability checks") == ["ALL"]
-    assert _check_keys("checks made to hold a door") == []
     monkeypatch.setattr(te, "condition_rules", lambda actor, *, engine=None: [{"check_mode": {"ALL": "DISADVANTAGE"}}])
     assert te.check_mode(object(), "DEX", "Stealth") == "DISADVANTAGE"

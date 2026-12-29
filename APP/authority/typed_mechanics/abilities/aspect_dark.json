@@ -1,0 +1,3547 @@
+{
+ "DARK_BASE_DARKNESS": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 15
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "mundane": false,
+    "applies_to": "creatures_in_area",
+    "spreads": true,
+    "obscured": "heavy"
+   }
+  ]
+ },
+ "DARK_BASE_MELD_TAGS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "DARK_BASE_SHADOW_BOLT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "if_state",
+      "names": [],
+      "states": [
+       "obscured"
+      ],
+      "target_states": [
+       "obscured"
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "inherit_damage_type": true,
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "TAL_DARK_BLACK_LUNG": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DARK_BASE_DARKNESS",
+     "triggers": [
+      {
+       "id": "black_lung",
+       "name": "Black Lung",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "poisoned",
+           "applies_to": "target",
+           "expires_on": "UNTIL_REMOVED",
+           "condition_data": {
+            "lasts_inside": "darkness"
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "black_lung",
+           "applies_to": "target",
+           "expires_on": "UNTIL_REMOVED",
+           "condition_data": {
+            "lasts_inside": "darkness",
+            "label": "Black Lung: a Constitution save to use an ability that needs its voice"
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "name": "Black Lung",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When a creature poisoned by Black Lung speaks an incantation",
+     "trigger_reading": {
+      "kind": "technique_used",
+      "where": {
+       "by": "enemy",
+       "actor": "black_lung",
+       "voice": true
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "fail_act",
+        "of": "technique"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_CLEARSIGHT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Clearsight",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "clearsight",
+        "applies_to": "ally",
+        "condition_data": {
+         "label": "Clearsight: the caster's Darkness neither harms nor hinders it"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_CONTESTING_LIGHT": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "area_made",
+    "by": "enemy",
+    "aspects": [
+     "tianxia.aspect.light",
+     "tianxia.aspect.radiance"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "end_areas",
+      "kinds": [
+       "darkness"
+      ],
+      "check": {
+       "name": "Cultivation Check"
+      },
+      "roller": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_DARKVISION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Darkvision",
+      "effects": [
+       {
+        "type": "gain_sense",
+        "sense": "darkvision",
+        "range_ft": 60,
+        "or_add_ft": 30,
+        "applies_to": "ally"
+       }
+      ]
+     },
+     {
+      "label": "Darkvision, 120 feet (2 CP)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "gain_sense",
+        "sense": "darkvision",
+        "range_ft": 120,
+        "or_add_ft": 60,
+        "applies_to": "ally"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_DARK_SLAUGHTER": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "advantage": true,
+    "by": "team",
+    "on": "enemy",
+    "actor": [
+     "dark_slaughter",
+     "inside darkness"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        1,
+        10
+       ],
+       [
+        15,
+        40,
+        1,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "unseen": true,
+    "advantage": false,
+    "by": "team",
+    "on": "enemy",
+    "actor": [
+     "dark_slaughter",
+     "inside darkness"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        1,
+        10
+       ],
+       [
+        15,
+        40,
+        1,
+        12
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Dark Slaughter",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "dark_slaughter",
+        "applies_to": "ally",
+        "condition_data": {
+         "label": "Dark Slaughter: more damage from inside the caster's Darkness"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_FEARFUL_DARKNESS": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DARK_BASE_DARKNESS",
+     "triggers": [
+      {
+       "id": "fearful_darkness",
+       "name": "Fearful Darkness",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "cha",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "frightened",
+           "applies_to": "target",
+           "expires_on": "UNTIL_REMOVED"
+          },
+          {
+           "type": "condition",
+           "condition": "fearful_darkness",
+           "applies_to": "target",
+           "expires_on": "UNTIL_REMOVED",
+           "condition_data": {
+            "label": "Fearful Darkness: Frightened until it ends a turn outside the Darkness"
+           }
+          }
+         ],
+         "on_success": [],
+         "save_categories": [
+          "frightened"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "enemy",
+    "actor": [
+     "fearful_darkness",
+     "not inside darkness"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "frightened"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "fearful_darkness"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_HIDE_IN_DARKNESS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Hide in Darkness",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "hide_in_darkness",
+        "applies_to": "ally",
+        "condition_data": {
+         "label": "Hide in Darkness: it may Hide inside the caster's Darkness even while seen"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_HUNGRY_DARKNESS": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DARK_BASE_DARKNESS",
+     "triggers": [
+      {
+       "id": "TAL_DARK_HUNGRY_DARKNESS",
+       "name": "Hungry Darkness",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "con",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "necrotic"
+           ],
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             8
+            ],
+            [
+             5,
+             9,
+             2,
+             8
+            ],
+            [
+             10,
+             14,
+             3,
+             8
+            ],
+            [
+             15,
+             40,
+             4,
+             8
+            ]
+           ],
+           "at_least": "cl",
+           "duration": "instant"
+          }
+         ],
+         "on_success": []
+        }
+       ],
+       "per_round": true,
+       "damage_once": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_DARK_LOOMING_DARKNESS": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "creatures_in_area",
+    "on": "INT, WIS, and CHA checks and saves",
+    "duration": "special",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "INT",
+      "WIS",
+      "CHA"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "intelligence, wisdom, and charisma ability checks and saving throws"
+     },
+     "inside": {
+      "saves": [
+       "INT",
+       "WIS",
+       "CHA"
+      ],
+      "checks": [
+       "INT",
+       "WIS",
+       "CHA"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "TAL_DARK_MELD": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5,
+   "feet_by_cl": [
+    [
+     1,
+     4,
+     5
+    ],
+    [
+     5,
+     40,
+     30
+    ]
+   ]
+  },
+  "area": null,
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": []
+ },
+ "TAL_DARK_NIGHT_THAT_SWALLOWS_THE_LANTERN": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero",
+     "where": {
+      "self": "obscured"
+     }
+    },
+    {
+     "kind": "own_d20_fail",
+     "rolls": [
+      "save"
+     ],
+     "self_only": true,
+     "where": {
+      "self": "obscured"
+     }
+    },
+    {
+     "kind": "condition_gained",
+     "conditions": [
+      "incapacitated",
+      "stunned",
+      "paralyzed",
+      "petrified",
+      "unconscious"
+     ],
+     "where": {
+      "self": "obscured"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Refuse Death",
+    "answers": [
+     "drop_to_zero"
+    ],
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "keep": "cl_x5"
+     },
+     {
+      "type": "put_out_lights",
+      "within_ft": 120,
+      "magical": true
+     },
+     {
+      "type": "condition",
+      "condition": "invisible",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "creature_passage",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn",
+      "solid": true
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 120,
+      "where": "darkness",
+      "sight": false
+     }
+    ]
+   },
+   {
+    "label": "Swallow the Threat: turn the failed save",
+    "answers": [
+     "own_d20_fail"
+    ],
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "self"
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "within_ft": 60,
+      "who": "hostile",
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "necrotic"
+          ],
+          "dice": {
+           "count": 14,
+           "sides": 10
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "duration": "one_minute"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Swallow the Threat: refuse the incapacitation",
+    "answers": [
+     "condition_gained"
+    ],
+    "effects": [
+     {
+      "type": "prevent_condition"
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "within_ft": 60,
+      "who": "hostile",
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "necrotic"
+          ],
+          "dice": {
+           "count": 14,
+           "sides": 10
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "duration": "one_minute"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TAL_DARK_NUMBING_DARKNESS": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "creatures_in_area",
+    "ability": "none",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "special",
+    "flat": 0,
+    "formula": "none",
+    "on": "Strength, Dexterity, and Constitution checks and saves",
+    "roll_target": {
+     "abilities": [
+      "STR",
+      "DEX",
+      "CON"
+     ],
+     "against": [],
+     "inside": {
+      "checks": [
+       "STR",
+       "DEX",
+       "CON"
+      ],
+      "saves": [
+       "STR",
+       "DEX",
+       "CON"
+      ]
+     },
+     "kind": "save",
+     "preview": {
+      "group": "strength, dexterity, and constitution checks and saves",
+      "kind": "save"
+     }
+    }
+   }
+  ]
+ },
+ "TAL_DARK_ONE_WITH_THE_NIGHT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "target": {
+   "text": "Self"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "one_with_the_night",
+    "label": "One With The Night: Fly Speed 40 feet, Hover and Resistance to all damage except Radiant and Force while concentrating",
+    "duration": "concentration",
+    "effect_kind": "transformation"
+   },
+   {
+    "type": "condition",
+    "condition": "one_with_the_night_flight",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "fly_speed_ft": 40,
+     "flight_hover": 1,
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "except_damage_types": [
+         "FORCE",
+         "RADIANT"
+        ]
+       }
+      ]
+     },
+     "label": "One With The Night: Fly Speed 40 feet and Hover, and Resistance to all damage except Radiant and Force, while concentrating"
+    }
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "duration": "concentration",
+    "no_oa": false,
+    "solid": true
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 10
+      }
+     }
+    ],
+    "by": "self",
+    "self": "in_solid",
+    "while": "one_with_the_night"
+   },
+   {
+    "type": "on_event",
+    "event": "passed_through",
+    "effects": [
+     {
+      "type": "area_talents",
+      "of": "DARK_BASE_DARKNESS",
+      "name": "One With The Night"
+     }
+    ],
+    "on": "enemy",
+    "by": "self",
+    "limit": "once_per_turn_per_target",
+    "while": "one_with_the_night"
+   }
+  ]
+ },
+ "TAL_DARK_PERSISTENT_DARKNESS": {
+  "activation": {
+   "economy": "no_action",
+   "button": true,
+   "needs": "concentrating"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "persist_without_concentration",
+    "name": "Persistent Darkness",
+    "technique": "DARK_BASE_DARKNESS",
+    "cp": 2
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": []
+  }
+ },
+ "TAL_DARK_PERSISTENT_MELD": {
+  "activation": {
+   "economy": "no_action",
+   "button": true,
+   "needs": "concentrating"
+  },
+  "cost": [],
+  "use_limit": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": [
+   {
+    "type": "persist_without_concentration",
+    "name": "Persistent Meld",
+    "technique": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "cp": 2
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Meld",
+    "Rapid Meld"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [],
+   "duration": {
+    "concentration": false
+   }
+  }
+ },
+ "TAL_DARK_SHADOWED_MIEN": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Shadowed Mien",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "shadowed_mien",
+        "applies_to": "ally",
+        "condition_data": {
+         "label": "Shadowed Mien: Advantage on Deception and Intimidation; others have Disadvantage on Insight against it"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DARK_SHADOW_SLICK": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "A creature that attempts to move more than half its Speed through the area"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "move_through",
+    "min_ft": "half_speed",
+    "who": "any",
+    "effects": [
+     {
+      "type": "skill_check",
+      "skill": "Acrobatics",
+      "ability": "DEX",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DARK_BASE_DARKNESS",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "shadow_slick",
+       "name": "Shadow Slick",
+       "who": "any",
+       "rule": {
+        "check_against": {
+         "abilities": [
+          "STR",
+          "DEX"
+         ],
+         "skills": [
+          "Athletics",
+          "Acrobatics"
+         ],
+         "against": [
+          "grappled"
+         ],
+         "mode": "ADVANTAGE"
+        }
+       },
+       "reading": "Advantage on checks to escape a Grapple."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_DARK_SNAGGING_DARKNESS": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DARK_BASE_DARKNESS",
+     "triggers": [
+      {
+       "id": "TAL_DARK_SNAGGING_DARKNESS",
+       "name": "Snagging Darkness",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "restrained",
+           "applies_to": "target",
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          },
+          {
+           "type": "escape_option",
+           "guards": [
+            "restrained"
+           ],
+           "kind": "check",
+           "abilities": [
+            "STR",
+            "DEX"
+           ],
+           "skills": {
+            "STR": "Athletics",
+            "DEX": "Acrobatics"
+           },
+           "name": "Snagging Darkness",
+           "bonus": true
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_DARK_THICK_DARKNESS": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "zone",
+     "difficult": "all"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.dark.blindfold_conc_1_min_wisdom_save": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Blindfold",
+      "target": {
+       "kind": "creature",
+       "relation": "enemy",
+       "text": "One creature"
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": true
+      },
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "duration": "concentration",
+          "repeat_save": {
+           "ability": "WIS",
+           "when": "end"
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dark.court_of_endless_night_darkness_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c8644d1e415ebc923dd448d7f295ea6343ecd0ef7d5e0051e89e1a2f8595ea4d": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "disadvantage",
+    "on": "attacks against targets more than 10 feet away (half damage on success)",
+    "evidence": "Disadvantage on attacks against targets more than 10 feet away (half damage on success)",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.dark.court_of_endless_night_darkness_domain#domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e29a75f138e811ac7e621eb8aada634b03d5f34833e51ec28b3cd4d0ebf97921": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Darkness",
+    "talents": [
+     "Pure Darkness"
+    ],
+    "obscured": "heavy",
+    "visual": {
+     "darkness": true,
+     "material": "darkness",
+     "obscured": "heavy"
+    },
+    "follows_owner": true,
+    "team_sees": true,
+    "inside": [
+     {
+      "id": "darkness:pure",
+      "name": "Pure Darkness",
+      "who": "any",
+      "rule": {},
+      "muffles": true,
+      "reading": "Wisdom (Perception) checks relying on hearing have Disadvantage."
+     },
+     {
+      "id": "court_of_endless_night",
+      "name": "Clearsight",
+      "who": "ally",
+      "rule": {
+       "unharmed_by": [
+        "darkness"
+       ]
+      },
+      "reading": "The caster's Darkness neither harms nor hinders it."
+     }
+    ],
+    "triggers": [
+     {
+      "id": "court_of_endless_night",
+      "name": "Court of Endless Night",
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "cold",
+           "necrotic"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "endless_night",
+          "applies_to": "target",
+          "expires_on": "END_OF_CURRENT_TURN",
+          "condition_data": {
+           "rule": {
+            "attacks_beyond": {
+             "feet": 10,
+             "mode": "DISADVANTAGE"
+            }
+           },
+           "label": "Endless Night: Disadvantage on attacks at anyone more than 10 feet away"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "court_of_endless_night",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "ally",
+    "actor": [
+     "inside darkness"
+    ],
+    "to": "actor",
+    "while": "court_of_endless_night",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": 15,
+      "where": "darkness"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dark.court_of_endless_night_darkness_domain#shadow_step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "requires_state": "court_of_endless_night"
+  },
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "where": "darkness"
+   }
+  ]
+ },
+ "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Darkness",
+   "requirement": null,
+   "trigger": "Foes entering or starting turn inside; First movement in/through the zone"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#creeping_lethargy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DARK_BASE_DARKNESS",
+     "triggers": [
+      {
+       "id": "creeping_lethargy",
+       "name": "Creeping Lethargy",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "if_state",
+           "names": [],
+           "target_states": [
+            "nodding_off"
+           ],
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "dream_sleep",
+             "applies_to": "target",
+             "expires_on": "UNTIL_REMOVED",
+             "condition_data": {
+              "rule": {
+               "no_actions": true,
+               "no_reactions": true,
+               "speed_zero": true,
+               "attacked_with": "ADVANTAGE",
+               "save_mode": {
+                "STR": "AUTO_FAIL",
+                "DEX": "AUTO_FAIL"
+               }
+              },
+              "label": "Asleep: Unconscious until damaged or shaken awake"
+             }
+            },
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ]
+          },
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "creeping_lethargy"
+          },
+          {
+           "type": "condition",
+           "condition": "creeping_lethargy",
+           "applies_to": "target",
+           "expires_on": "UNTIL_REMOVED",
+           "condition_data": {
+            "lasts_inside": "darkness",
+            "label": "Creeping Lethargy: an Action or a Bonus Action, not both"
+           }
+          },
+          {
+           "type": "condition",
+           "condition": "nodding_off",
+           "applies_to": "target",
+           "expires_on": "END_OF_HOLDER_NEXT_TURN",
+           "condition_data": {
+            "label": "Nodding off: failing the next save too puts it to sleep"
+           }
+          }
+         ],
+         "on_success": [
+          {
+           "type": "remove_condition",
+           "applies_to": "target",
+           "condition": "nodding_off"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#disorienting_darkness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DARK_BASE_DARKNESS",
+     "triggers": [
+      {
+       "id": "disorienting_darkness",
+       "name": "Disorienting Darkness",
+       "on": [
+        "enter",
+        "traverse"
+       ],
+       "who": "any",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "int",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": "rest_of_move",
+           "direction": "random",
+           "max_cl": 9
+          },
+          {
+           "type": "choose_effects",
+           "name": "Disorienting Darkness",
+           "count": 1,
+           "options": [
+            {
+             "label": "Roll 1d8 for its direction",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": "rest_of_move",
+               "direction": "random"
+              }
+             ]
+            },
+            {
+             "label": "Reaction: you pick its direction",
+             "effects": [
+              {
+               "type": "with_reaction",
+               "effects": [
+                {
+                 "type": "directed_forced_movement",
+                 "applies_to": "target",
+                 "distance_ft": "rest_of_move"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "label": "Its next attack goes at a random target",
+             "effects": [
+              {
+               "type": "forced_movement",
+               "applies_to": "target",
+               "distance_ft": "rest_of_move",
+               "direction": "random"
+              },
+              {
+               "type": "condition",
+               "condition": "disorienting_darkness",
+               "applies_to": "target",
+               "duration": "until_end_of_turn",
+               "condition_data": {
+                "bar": {
+                 "declare_save": {
+                  "vs": "anyone",
+                  "remedy": "new_target",
+                  "pick": "random"
+                 }
+                },
+                "label": "Disorienting Darkness: its next attack this turn goes at a random target"
+               }
+              }
+             ],
+             "cost": [
+              [
+               {
+                "resource": "cp",
+                "amount": 1
+               }
+              ]
+             ]
+            }
+           ],
+           "min_cl": 10
+          },
+          {
+           "type": "stop_movement",
+           "applies_to": "target"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.dark.darkness_augments_utility": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dark.darkness_augments_utility#clinging_darkness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "precondition": "the Darkness is centered on one creature or object",
+   "extra_cp": 0,
+   "target_kind": "ANY_CREATURE",
+   "object_recipient": true,
+   "excludes": [
+    "tianxia.talent.dark.eternal_darkness_shadow_walker#eternal_darkness"
+   ],
+   "exclude_reason": "Eternal Darkness is stationary: it can't be centered on a creature.",
+   "effects": [
+    {
+     "type": "zone",
+     "anchor_id": "target"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.dark.darkness_augments_utility#directional_darkness": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "zone",
+     "visual": {
+      "sees": "inward"
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.dark.darkness_augments_utility#extinguish": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "precondition": "",
+   "extra_cp": 0,
+   "effects": [
+    {
+     "type": "put_out_lights",
+     "check": "Cultivation Check"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.dark.darkness_augments_utility#greater_darkness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "special"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Darkness",
+    "Wall of Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "precondition": "",
+   "extra_cp": 1,
+   "area_size_ft": 30,
+   "area_shape": "sphere",
+   "effects": []
+  }
+ },
+ "tianxia.talent.dark.darkness_augments_utility#obfuscation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": []
+  }
+ },
+ "tianxia.talent.dark.darkness_augments_utility#obscure_passage": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Obscure Passage",
+    "within_ft": 30,
+    "of_wall": 5,
+    "through": true,
+    "duration": "concentration",
+    "min_cl": 1,
+    "max_cl": 4
+   },
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Obscure Passage",
+    "within_ft": 30,
+    "of_wall": 10,
+    "through": true,
+    "duration": "concentration",
+    "min_cl": 5,
+    "max_cl": 9
+   },
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Obscure Passage",
+    "within_ft": 30,
+    "of_wall": 15,
+    "through": true,
+    "duration": "concentration",
+    "min_cl": 10,
+    "max_cl": 14
+   },
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "name": "Obscure Passage",
+    "within_ft": 30,
+    "of_wall": 20,
+    "through": true,
+    "duration": "concentration",
+    "min_cl": 15
+   }
+  ],
+  "target": {
+   "kind": "self"
+  }
+ },
+ "tianxia.talent.dark.darkness_augments_utility#rolling_blackout": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Darkness",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Rolling Blackout"
+   ],
+   "scope": "named",
+   "when": "use",
+   "movement_economies": [
+    "BONUS_ACTION",
+    "ACTION"
+   ],
+   "choose_zone": true
+  }
+ },
+ "tianxia.talent.dark.darkness_augments_utility#shadow_stash": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dark.darkness_augments_utility#wall_of_darkness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "area_size_ft": 10,
+   "area_shape": "cube",
+   "effects": []
+  }
+ },
+ "tianxia.talent.dark.eclipse_of_the_black_sun_midnight": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "augment",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [],
+   "add_area_ft": 10545
+  }
+ },
+ "tianxia.talent.dark.eclipse_of_the_black_sun_midnight#eclipse_of_the_black_sun": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c6ee9f5598fb90cc98c668ba236d6d39310d89e5d2bb35611b6cde5888b3d713": "hostile",
+     "c680ef07d0a7f2ea33fa7cd1c2c09ad3fb1c5bc8829d8a271d99b04e757d9df6": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Darkness",
+    "talents": [
+     "Pure Darkness"
+    ],
+    "obscured": "heavy",
+    "visual": {
+     "darkness": true,
+     "material": "darkness",
+     "obscured": "heavy"
+    },
+    "inside": [
+     {
+      "id": "darkness:pure",
+      "name": "Pure Darkness",
+      "who": "any",
+      "rule": {},
+      "muffles": true,
+      "reading": "Wisdom (Perception) checks relying on hearing have Disadvantage."
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ],
+      "dice": {
+       "count": 12,
+       "sides": 10
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "blinded",
+      "applies_to": "target",
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "expires_on": "END_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ],
+    "cast_only": true
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.dark.eclipse_of_the_black_sun_midnight#midnight": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "zone",
+     "area": {
+      "shape": "sphere",
+      "size_ft": 10560
+     },
+     "bars_shapes": [
+      "TAL_DARK_HUNGRY_DARKNESS"
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.dark.eternal_darkness_shadow_walker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dark.eternal_darkness_shadow_walker#eternal_darkness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": "CL 10+",
+   "modifies": "Darkness"
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Augment",
+   "precondition": "",
+   "extra_cp": 2,
+   "effects": [],
+   "duration": {
+    "kind": "scene",
+    "amount": null,
+    "concentration": false
+   }
+  }
+ },
+ "tianxia.talent.dark.eternal_darkness_shadow_walker#shadow_walker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": "CL 12+"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dark.feed_on_darkness_conc_10_min": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "team",
+    "actor": [
+     "feed_on_darkness",
+     "inside darkness"
+    ],
+    "to": "actor",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb+key"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Feed on Darkness",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "feed_on_darkness",
+        "applies_to": "ally",
+        "condition_data": {
+         "label": "Feed on Darkness: Temporary HP when its turn starts inside the caster's Darkness"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dark.fold_the_night_shut": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "standing darkness"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "each_area",
+    "area": "darkness",
+    "choose": true,
+    "count": 1,
+    "within_ft": 120,
+    "point_inside": true,
+    "uses_up": true,
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "range_ft": 120,
+      "sight": false,
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 30,
+           "sides": 10
+          },
+          "damage_types": [
+           "cold"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "toward_area",
+          "area": "here",
+          "distance_ft": 90
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "in_my_zone": "here",
+      "range_from_user": true
+     },
+     {
+      "type": "cast_technique",
+      "name": "Fold the Night Shut",
+      "of": [
+       "DARK_BASE_DARKNESS"
+      ],
+      "paid": true,
+      "at": "here",
+      "free_shapes": 3
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.dark.lightless_penumbra_meld_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "options": [
+     {
+      "label": "Shadowed Mien with Lightless Penumbra (1 CP)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "shadowed_mien",
+        "applies_to": "ally",
+        "condition_data": {
+         "label": "Shadowed Mien: Advantage on Deception and Intimidation; others have Disadvantage on Insight against it"
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "lightless_penumbra",
+        "applies_to": "ally",
+        "condition_data": {
+         "label": "Lightless Penumbra: Advantage against Light, Radiance, gaze and sight-based effects"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dark.night_sovereign_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "cold",
+     "necrotic"
+    ],
+    "conditions": [
+     "blinded"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "night_sovereign_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Step Through Darkness: half Speed"
+      ],
+      "once": "turn",
+      "costless": true
+     }
+    ],
+    "range_for": {
+     "tianxia.talent.dark.step_through_darkness_bonus_action": 60
+    }
+   },
+   {
+    "type": "gain_sense",
+    "sense": "truesight",
+    "range_ft": 60
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "area": {
+     "shape": "emanation",
+     "size_ft": 30,
+     "centered_on_self": true
+    },
+    "name": "Darkness",
+    "talents": [
+     "Pure Darkness"
+    ],
+    "obscured": "heavy",
+    "visual": {
+     "darkness": true,
+     "material": "darkness",
+     "obscured": "heavy"
+    },
+    "follows_owner": true,
+    "team_sees": true,
+    "inside": [
+     {
+      "id": "darkness:pure",
+      "name": "Pure Darkness",
+      "who": "any",
+      "rule": {},
+      "muffles": true,
+      "reading": "Wisdom (Perception) checks relying on hearing have Disadvantage."
+     },
+     {
+      "id": "night_sovereign",
+      "name": "Night-Sovereign",
+      "who": "ally",
+      "rule": {
+       "unharmed_by": [
+        "darkness"
+       ]
+      },
+      "reading": "The caster's Darkness neither harms nor hinders it."
+     }
+    ]
+   }
+  ],
+  "zone_pair": {
+   "zone": "DARK_BASE_DARKNESS",
+   "any": true,
+   "while": "night_sovereign_incarnation"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "DARK_BASE_SHADOW_BOLT"
+    ],
+    "while": "night_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "on_hit": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "blinded",
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       }
+      }
+     ],
+     "effects": [
+      {
+       "type": "advantage",
+       "applies_to": "self",
+       "roll_target": {
+        "kind": "attack"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.dark.night_worn_in_layers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "two_at_once": {
+     "label": "Two Melds (5 CP)",
+     "cost": [
+      [
+       {
+        "resource": "cp",
+        "amount": 5
+       }
+      ]
+     ],
+     "exchangeable": "meld",
+     "minutes_by_label": {
+      "*": 60,
+      "Feed on Darkness": 10
+     }
+    }
+   },
+   {
+    "of": [
+     "DARK_BASE_DARKNESS"
+    ],
+    "zone": {
+     "triggers": [
+      {
+       "on": [
+        "enter"
+       ],
+       "who": "ally",
+       "exchange": "meld",
+       "effects": []
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.dark.pure_darkness_pitch_black": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": "Foundation Realm, CL 5+"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Perception"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "wisdom (perception) checks relying on hearing"
+     },
+     "inside": {
+      "muffles": true
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Wisdom (Perception) checks relying on hearing",
+    "duration": "special"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Pure Darkness"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "augment",
+   "precondition": "Prerequisite: Pure Darkness, Foundation Realm, CL 5+",
+   "extra_cp": 1,
+   "effects": []
+  }
+ },
+ "tianxia.talent.dark.pure_darkness_pitch_black#pitch_black": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": "Foundation Realm, CL 5+",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "zone_pair": {
+   "zone": "DARK_BASE_DARKNESS",
+   "with": "tianxia.talent.dark.pure_darkness_pitch_black#pure_darkness"
+  }
+ },
+ "tianxia.talent.dark.pure_darkness_pitch_black#pure_darkness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": "Foundation Realm, CL 5+"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Perception"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "wisdom (perception) checks relying on hearing"
+     },
+     "inside": {
+      "muffles": true
+     }
+    },
+    "type": "disadvantage",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Wisdom (Perception) checks relying on hearing",
+    "duration": "special"
+   }
+  ]
+ },
+ "tianxia.talent.dark.rapid_meld_cl_5": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "touch",
+   "feet": 5,
+   "feet_by_cl": [
+    [
+     1,
+     4,
+     5
+    ],
+    [
+     5,
+     40,
+     30
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": []
+ },
+ "tianxia.talent.dark.shadow_tag_darkness_or_meld": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dark.step_through_darkness_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "half Speed",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "where": "darkness"
+     }
+    ]
+   },
+   {
+    "label": "full Speed",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "where": "darkness"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dark.tenebrous_legerdemain_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "creature",
+   "relation": "enemy",
+   "requires_condition": "inside darkness"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Ranged Cultivation Attack",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target",
+        "lands_inside": "darkness"
+       }
+      ],
+      "on_miss": [],
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "label": "Dexterity (Sleight of Hand) contest",
+    "effects": [
+     {
+      "type": "contest_against",
+      "actor_check": {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Sleight of Hand",
+       "label": "Dexterity (Sleight of Hand)"
+      },
+      "target_check": {
+       "options": [
+        {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        {
+         "kind": "check",
+         "ability": "DEX",
+         "skill": "Acrobatics",
+         "label": "Dexterity (Acrobatics)"
+        }
+       ]
+      },
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target",
+        "lands_inside": "darkness"
+       }
+      ],
+      "on_fail": [],
+      "applies_to": "target",
+      "harmful": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dark.umbral_rupture": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e70d0c3dbc3b81ed0debb14093c55c558c28fd5ac070f7fee0ea328f304ecaab": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "cold",
+       "necrotic"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 6
+      },
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        6,
+        6
+       ],
+       [
+        10,
+        14,
+        8,
+        6
+       ],
+       [
+        15,
+        40,
+        10,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "blinded",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "version.dark.meld_into_dark": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.dark.night_sovereign_incarnation_sovereign_form"
+    ],
+    "drop": [
+     "zone"
+    ]
+   },
+   {
+    "of": [
+     "TAL_DARK_MELD",
+     "tianxia.talent.dark.rapid_meld_cl_5"
+    ],
+    "needs": "low_light|magical_darkness|inside darkness"
+   }
+  ],
+  "version": {
+   "without": [
+    "DARK_BASE_DARKNESS",
+    "tianxia.talent.dark.darkness_augments_utility#greater_darkness",
+    "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#creeping_lethargy",
+    "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#disorienting_darkness",
+    "tianxia.talent.dark.eclipse_of_the_black_sun_midnight#eclipse_of_the_black_sun",
+    "tianxia.talent.dark.court_of_endless_night_darkness_domain#domain"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.dark.blindfold_conc_1_min_wisdom_save",
+      "TAL_DARK_CLEARSIGHT",
+      "TAL_DARK_DARK_SLAUGHTER",
+      "tianxia.talent.dark.feed_on_darkness_conc_10_min",
+      "TAL_DARK_HIDE_IN_DARKNESS",
+      "TAL_DARK_SHADOWED_MIEN",
+      "tianxia.talent.dark.step_through_darkness_bonus_action",
+      "tianxia.talent.dark.shadow_tag_darkness_or_meld"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.dark.shadow_dependence": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {}
+ }
+}

@@ -1,0 +1,3714 @@
+{
+ "BLOOD_BASE_BLOODSENSE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "while_active": [
+   {
+    "name": "Crimson Sacrifice",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "until_end_of_turn"
+    },
+    "options": [
+     {
+      "label": "1 CP",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crimson_sacrifice",
+        "label": "Crimson Sacrifice: 1 CP of the next Blood talent",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.blood",
+          "amount": 1,
+          "minimum": 0,
+          "hp_each": 4,
+          "once": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "label": "2 CP",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crimson_sacrifice",
+        "label": "Crimson Sacrifice: 2 CP of the next Blood talent",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.blood",
+          "amount": 2,
+          "minimum": 0,
+          "hp_each": 4,
+          "once": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "label": "3 CP",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crimson_sacrifice",
+        "label": "Crimson Sacrifice: 3 CP of the next Blood talent",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.blood",
+          "amount": 3,
+          "minimum": 0,
+          "hp_each": 4,
+          "once": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "label": "4 CP",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crimson_sacrifice",
+        "label": "Crimson Sacrifice: 4 CP of the next Blood talent",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.blood",
+          "amount": 4,
+          "minimum": 0,
+          "hp_each": 4,
+          "once": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "label": "6 CP",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crimson_sacrifice",
+        "label": "Crimson Sacrifice: 6 CP of the next Blood talent",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.blood",
+          "amount": 6,
+          "minimum": 0,
+          "hp_each": 4,
+          "once": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "label": "8 CP",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crimson_sacrifice",
+        "label": "Crimson Sacrifice: 8 CP of the next Blood talent",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.blood",
+          "amount": 8,
+          "minimum": 0,
+          "hp_each": 4,
+          "once": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "label": "Any number of CP",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crimson_sacrifice",
+        "label": "Crimson Sacrifice: the next Blood talent",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "cost_cut": {
+          "aspect": "tianxia.aspect.blood",
+          "amount": 99,
+          "minimum": 0,
+          "hp_each": 4,
+          "once": true
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "BLOOD_BASE_BLOOD_THREAD": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "piercing",
+       "necrotic"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 1,
+       "count_formula": null,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "on": "",
+      "type": "damage"
+     },
+     {
+      "applies_to": "target",
+      "before_damage": true,
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [
+         "piercing",
+         "necrotic"
+        ],
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "on_hit_bonus": null,
+        "type": "extra_damage",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        }
+       }
+      ],
+      "type": "if_bloodied"
+     },
+     {
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      },
+      "mark": "Blood Thread",
+      "type": "mark"
+     }
+    ],
+    "on_miss": [],
+    "type": "attack"
+   }
+  ],
+  "options": [
+   {
+    "label": "Blood Thread"
+   },
+   {
+    "label": "Willing Creature",
+    "target": {
+     "kind": "ally"
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Blood Thread",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "BLOOD_BASE_COAGULATE": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One willing creature bearing your Blood Thread",
+   "requires_mark": "Blood Thread"
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "target",
+    "parts": [
+     {
+      "formula": "pb"
+     },
+     {
+      "formula": "key_ability_modifier"
+     },
+     {
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        0,
+        8
+       ],
+       [
+        5,
+        9,
+        1,
+        8
+       ],
+       [
+        10,
+        14,
+        2,
+        8
+       ],
+       [
+        15,
+        40,
+        3,
+        8
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Temporary HP",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "parts": [
+       {
+        "formula": "pb"
+       },
+       {
+        "formula": "key_ability_modifier"
+       },
+       {
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          0,
+          8
+         ],
+         [
+          5,
+          9,
+          1,
+          8
+         ],
+         [
+          10,
+          14,
+          2,
+          8
+         ],
+         [
+          15,
+          40,
+          3,
+          8
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Stabilize",
+    "effects": [
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "label": "End Bleeding",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "bleeding",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.blood_armament": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    },
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "hp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "As a straight sword",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "amount": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_dao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_duan_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_qiang"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_guandao_yanyuedao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jie_bian"
+     },
+     {
+      "type": "state",
+      "name": "blood_armament_jian",
+      "label": "Blood Armament: a straight sword",
+      "applies_to": "self",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "As a sabre",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "amount": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_duan_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_qiang"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_guandao_yanyuedao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jie_bian"
+     },
+     {
+      "type": "state",
+      "name": "blood_armament_dao",
+      "label": "Blood Armament: a sabre",
+      "applies_to": "self",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "As a dagger",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "amount": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_dao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_qiang"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_guandao_yanyuedao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jie_bian"
+     },
+     {
+      "type": "state",
+      "name": "blood_armament_duan_jian",
+      "label": "Blood Armament: a dagger",
+      "applies_to": "self",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "As a spear",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "amount": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_dao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_duan_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_guandao_yanyuedao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jie_bian"
+     },
+     {
+      "type": "state",
+      "name": "blood_armament_qiang",
+      "label": "Blood Armament: a spear",
+      "applies_to": "self",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "As a great blade",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "amount": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_dao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_duan_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_qiang"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jie_bian"
+     },
+     {
+      "type": "state",
+      "name": "blood_armament_guandao_yanyuedao",
+      "label": "Blood Armament: a great blade",
+      "applies_to": "self",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "As a chain whip",
+    "effects": [
+     {
+      "type": "hp_cost",
+      "amount": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_dao"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_duan_jian"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_qiang"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.blood_armament_guandao_yanyuedao"
+     },
+     {
+      "type": "state",
+      "name": "blood_armament_jie_bian",
+      "label": "Blood Armament: a chain whip",
+      "applies_to": "self",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.blood_armor": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    },
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "hp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "slashing",
+     "necrotic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "against": [
+      "bleeding"
+     ]
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against bleeding effects",
+    "duration": "one_minute"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "forced_movement"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against forced movement"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against forced movement",
+    "duration": "one_minute"
+   },
+   {
+    "type": "hp_cost",
+    "amount": 4
+   }
+  ]
+ },
+ "tianxia.talent.blood.blood_emperor_incarnation_vital_tide_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 11,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "de3b888a33a223c3339a10dc96d2822e8962b543df53a53d87e3e99b072f4793": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "necrotic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 20,
+    "on": "",
+    "duration": "one_minute",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_bloodied",
+        "applies_to": "target",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Blood Thread",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         },
+         {
+          "type": "save",
+          "applies_to": "enemies_in_area",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "count_formula": null,
+             "sides": 8,
+             "bonus": null,
+             "bonus_formula": null
+            },
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [
+             "necrotic"
+            ],
+            "ability": "none",
+            "condition": "none",
+            "distance_ft": 0,
+            "on": "",
+            "duration": "instant"
+           },
+           {
+            "type": "regain_half_dealt"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "bleeding",
+     "poisoned"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "stance",
+    "name": "Blood Emperor Incarnation",
+    "rounds": 10
+   },
+   {
+    "type": "gain_sense",
+    "applies_to": "self",
+    "sense": "bloodsense",
+    "range_ft": 120
+   },
+   {
+    "type": "state",
+    "name": "blood_emperor_incarnation",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "while": "blood_emperor_incarnation",
+    "limit": "once_per_turn",
+    "subject": [
+     "bloodied"
+    ],
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BLOOD_BASE_BLOOD_THREAD"
+    ],
+    "while": "blood_emperor_incarnation",
+    "set": {
+     "effects": [
+      {
+       "attack_kind": "cultivation_ranged",
+       "count": 1,
+       "on_hit": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [
+          "necrotic",
+          "piercing"
+         ],
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "distance_ft": 0,
+         "duration": "instant",
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "on": "",
+         "type": "damage"
+        },
+        {
+         "applies_to": "target",
+         "before_damage": true,
+         "effects": [
+          {
+           "ability": "none",
+           "applies_to": "target",
+           "condition": "none",
+           "damage_types": [
+            "piercing",
+            "necrotic"
+           ],
+           "distance_ft": 0,
+           "duration": "instant",
+           "flat": 0,
+           "formula": "none",
+           "on": "",
+           "on_hit_bonus": null,
+           "type": "extra_damage",
+           "dice": {
+            "count": 2,
+            "sides": 12
+           }
+          }
+         ],
+         "type": "if_bloodied"
+        },
+        {
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "mark": "Blood Thread",
+         "type": "mark"
+        }
+       ],
+       "on_miss": [],
+       "type": "attack"
+      }
+     ]
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Blood-Pool Step",
+    "state": "blood_emperor_incarnation",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 60,
+      "where": "next_to:bloodied"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.blood_mending": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "dice": {
+     "count": 4,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      5,
+      9,
+      4,
+      8
+     ],
+     [
+      10,
+      14,
+      6,
+      8
+     ],
+     [
+      15,
+      40,
+      8,
+      8
+     ]
+    ]
+   },
+   {
+    "type": "remove_condition",
+    "condition": "bleeding",
+    "applies_to": "target"
+   }
+  ]
+ },
+ "tianxia.talent.blood.blood_puppet_forbidden_thread": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "requires_mark": "Blood Thread"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_repeat_group",
+      "name": "Blood Puppet",
+      "duration": "concentration",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "blood_puppet",
+        "applies_to": "target",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        },
+        "condition_data": {
+         "label": "Blood Puppet: at the start of each of its turns its puppeteer chooses one command"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Blood Puppet",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1,
+         "concentration": true
+        }
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "mark": "Blood Puppet",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Blood Puppet",
+      "chooser": "self",
+      "result": "starts its turn as your puppet",
+      "count": 1,
+      "options": [
+       {
+        "label": "No Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Drop a held item",
+        "effects": [
+         {
+          "type": "drop_item",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Move it half its Speed",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": "half_speed"
+         }
+        ]
+       },
+       {
+        "label": "One melee weapon attack against a creature you choose",
+        "effects": [
+         {
+          "type": "granted_weapon_attack",
+          "by": "target",
+          "melee": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.blood_ward": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You or an ally within 30 feet takes damage"
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "formula": "pb",
+    "protected_if": {
+     "bloodied": true
+    }
+   }
+  ]
+ },
+ "tianxia.talent.blood.bloodletting_strike_thread_augment": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You hit with a melee attack or Blood Thread",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "own_hit",
+     "where": {
+      "melee": true
+     }
+    },
+    {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "BLOOD_BASE_BLOOD_THREAD"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "damage_types": [
+     "necrotic"
+    ],
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      1,
+      8
+     ],
+     [
+      10,
+      40,
+      2,
+      8
+     ]
+    ],
+    "on_hit_bonus": null
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "rolled_burn",
+      "applies_to": "target",
+      "damage_type": "necrotic",
+      "formula": "pb",
+      "name": "Bloodletting",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.blood.bloodline_usurpation_forbidden": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One foe bearing your Blood Thread",
+   "requires_mark": "Blood Thread"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice": {
+       "count": 16,
+       "sides": 10
+      },
+      "duration": "instant",
+      "ignore_resistance": true
+     },
+     {
+      "type": "if_bloodied",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "duration": "instant",
+        "ignore_resistance": true
+       }
+      ]
+     },
+     {
+      "type": "regain_half_dealt"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Steal its bloodline",
+      "count": 2,
+      "options": [
+       {
+        "label": "Its Damage Resistances",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "resistances",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       },
+       {
+        "label": "Its special Speeds",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "speeds",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       },
+       {
+        "label": "Its Senses",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "senses",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       },
+       {
+        "label": "Its Regeneration",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "regeneration",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Steal its bloodline",
+      "count": 1,
+      "options": [
+       {
+        "label": "Its Damage Resistances",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "resistances",
+          "duration": {
+           "kind": "rounds",
+           "amount": 1
+          }
+         }
+        ]
+       },
+       {
+        "label": "Its special Speeds",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "speeds",
+          "duration": {
+           "kind": "rounds",
+           "amount": 1
+          }
+         }
+        ]
+       },
+       {
+        "label": "Its Senses",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "senses",
+          "duration": {
+           "kind": "rounds",
+           "amount": 1
+          }
+         }
+        ]
+       },
+       {
+        "label": "Its Regeneration",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "regeneration",
+          "duration": {
+           "kind": "rounds",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.blood.crimson_court_blood_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 7,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "d45bed343b4f6a1098f7af9236c6df310f4a3be728034732be2e39178dc600c4": "hostile",
+     "203fb6be2402022bda3c3005407558112c3d01aed36b6173648dac62efcd758d": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Blood Thread",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Blood Thread",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "if_target_state",
+          "applies_to": "target",
+          "bloodied": true,
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 1,
+             "count_formula": null,
+             "sides": 8,
+             "bonus": null,
+             "bonus_formula": null
+            },
+            "flat": 0,
+            "formula": "none",
+            "damage_types": [
+             "necrotic"
+            ],
+            "duration": "instant"
+           }
+          ]
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "necrotic"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "healing_reduction",
+          "applies_to": "target",
+          "amount": "none",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "crimson_court_allies",
+      "name": "Crimson Court protection",
+      "who": "ally",
+      "rule": {
+       "damage_resistances": [
+        "NECROTIC"
+       ],
+       "death_save_mode": {
+        "mode": "ADVANTAGE"
+       }
+      }
+     }
+    ],
+    "recipient_text": "enemies starting their turn inside make a Constitution save or take **`3d8` Necrotic damage** (`4d8` if Bloodied) and **cannot regain HP** until their next turn (half damage on success)",
+    "follows_owner": true,
+    "holds_marks": [
+     "Blood Thread"
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Blood Thread",
+    "applies_to": "enemies_in_area",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "state",
+    "name": "crimson_court",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Crimson Court"
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "on": "team",
+    "within_ft": 30,
+    "while": "crimson_court",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.crimson_feast_thread": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You damage a Bloodied creature bearing your Blood Thread",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "requires_mark": "Blood Thread",
+    "where": {
+     "subject": "bloodied"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "damage_types": [
+     "necrotic"
+    ],
+    "dice": {
+     "count": 3,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      5,
+      9,
+      3,
+      6
+     ],
+     [
+      10,
+      14,
+      4,
+      6
+     ],
+     [
+      15,
+      40,
+      5,
+      6
+     ]
+    ],
+    "on_hit_bonus": null
+   },
+   {
+    "type": "regain_half_dealt",
+    "applies_to": "self",
+    "own": true
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#blood_hound": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you apply Blood Thread",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Blood Thread"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "group": "Thread Augment",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "mark",
+     "mark": "Blood Thread",
+     "applies_to": "target",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
+    },
+    {
+     "type": "deny_invisible",
+     "applies_to": "target",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#physician_s_pulse": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "wounds",
+     "conditions"
+    ]
+   }
+  ],
+  "target": {
+   "kind": "any_creature"
+  }
+ },
+ "tianxia.talent.blood.crimson_wave": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "cone",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a6191d3720be87f4283e6754d6548e0474d863175dc5c3d64615881678955df8": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "necrotic",
+       "piercing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        6,
+        6
+       ],
+       [
+        10,
+        14,
+        8,
+        6
+       ],
+       [
+        15,
+        40,
+        10,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Blood Thread",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "necrotic",
+       "piercing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.heart_seizing_grip_forbidden_thread": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "requires_mark": "Blood Thread"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "applies_to": "target",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "necrotic"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "rider_repeat_group",
+      "name": "Heart-Seizing Grip",
+      "duration": "concentration",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "CON",
+         "when": "end"
+        }
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "concentration"
+       },
+       {
+        "type": "rolled_burn",
+        "name": "Heart-Seizing Grip",
+        "applies_to": "target",
+        "duration": "concentration",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_type": "necrotic"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension#bloodline_ascension": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Bloodline Ascension",
+      "count": 1,
+      "options": [
+       {
+        "label": "Darkvision",
+        "effects": [
+         {
+          "type": "gain_sense",
+          "applies_to": "self",
+          "sense": "darkvision",
+          "range_ft": 120,
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Climb Speed",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "bloodline_speed",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Bloodline: Climb Speed 30 feet",
+           "climb_speed_ft": 30
+          }
+         }
+        ]
+       },
+       {
+        "label": "Swim Speed",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "bloodline_speed",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Bloodline: Swim Speed 30 feet",
+           "swim_speed_ft": 30
+          }
+         }
+        ]
+       },
+       {
+        "label": "Fly Speed",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "bloodline_speed",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Bloodline: Fly Speed 30 feet",
+           "fly_speed_ft": 30
+          }
+         }
+        ]
+       },
+       {
+        "label": "Natural weapon (slashing)",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "bloodline_natural_weapon",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Bloodline: natural weapon 1d10 slashing",
+           "unarmed_die": {
+            "count": 1,
+            "sides": 10
+           },
+           "unarmed_types": [
+            "slashing"
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "label": "Natural weapon (piercing)",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "bloodline_natural_weapon",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Bloodline: natural weapon 1d10 piercing",
+           "unarmed_die": {
+            "count": 1,
+            "sides": 10
+           },
+           "unarmed_types": [
+            "piercing"
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "label": "Natural weapon (bludgeoning)",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "bloodline_natural_weapon",
+          "applies_to": "self",
+          "duration": "until_removed",
+          "condition_data": {
+           "label": "Bloodline: natural weapon 1d10 bludgeoning",
+           "unarmed_die": {
+            "count": 1,
+            "sides": 10
+           },
+           "unarmed_types": [
+            "bludgeoning"
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "label": "Resistance to Acid",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "acid"
+          ],
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Resistance to Cold",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "cold"
+          ],
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Resistance to Fire",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "fire"
+          ],
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Resistance to Lightning",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "lightning"
+          ],
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Resistance to Poison",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "poison"
+          ],
+          "duration": "until_removed"
+         }
+        ]
+       },
+       {
+        "label": "Resistance to Thunder",
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "self",
+          "damage_types": [
+           "thunder"
+          ],
+          "duration": "until_removed"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension#heartblood_rebirth": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You would die",
+   "trigger_events": [
+    {
+     "kind": "drop_to_zero"
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 10,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": 1
+   },
+   {
+    "type": "condition",
+    "condition": "incapacitated",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "acid",
+     "bludgeoning",
+     "cold",
+     "fire",
+     "force",
+     "lightning",
+     "necrotic",
+     "piercing",
+     "poison",
+     "slashing",
+     "thunder"
+    ],
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "state",
+    "name": "blood_cocoon",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "label": "Blood Cocoon",
+    "on_expire": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "formula": "5*cl"
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "cp",
+      "applies_to": "self",
+      "formula": "double_pb"
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "range_ft": 5,
+      "exclude_self": true,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic"
+        ],
+        "dice": {
+         "count": 6,
+         "sides": 8
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.blood.one_heart_beats_for_all": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "range_ft": 120,
+    "count": "pb",
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Blood Thread",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ],
+    "exclude_self": true
+   },
+   {
+    "type": "intercept_healing",
+    "applies_to": "self",
+    "duration": "concentration",
+    "divide": {
+     "mark": "Blood Thread",
+     "range_ft": 120,
+     "minimum": 20,
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Coagulate",
+       "count": 1,
+       "options": [
+        {
+         "label": "Temporary HP",
+         "effects": [
+          {
+           "type": "same_effects",
+           "of": "BLOOD_BASE_COAGULATE",
+           "option": "Temporary HP"
+          }
+         ]
+        },
+        {
+         "label": "End Bleeding",
+         "effects": [
+          {
+           "type": "same_effects",
+           "of": "BLOOD_BASE_COAGULATE",
+           "option": "End Bleeding"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.blood.open_the_veins_bloodline_awakening": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blood.open_the_veins_bloodline_awakening#bloodline_awakening": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": [],
+  "options": [
+   {
+    "label": "Darkvision",
+    "effects": [
+     {
+      "type": "gain_sense",
+      "applies_to": "target",
+      "sense": "darkvision",
+      "range_ft": 60,
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   },
+   {
+    "label": "Climb and Swim Speed",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "bloodline_speed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      },
+      "condition_data": {
+       "label": "Bloodline: Climb and Swim Speed 30 feet",
+       "climb_speed_ft": 30,
+       "swim_speed_ft": 30
+      }
+     }
+    ]
+   },
+   {
+    "label": "Natural weapon (slashing)",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "bloodline_natural_weapon",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      },
+      "condition_data": {
+       "label": "Bloodline: natural weapon 1d8 slashing",
+       "unarmed_die": {
+        "count": 1,
+        "sides": 8
+       },
+       "unarmed_types": [
+        "slashing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Natural weapon (piercing)",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "bloodline_natural_weapon",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      },
+      "condition_data": {
+       "label": "Bloodline: natural weapon 1d8 piercing",
+       "unarmed_die": {
+        "count": 1,
+        "sides": 8
+       },
+       "unarmed_types": [
+        "piercing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Natural weapon (bludgeoning)",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "bloodline_natural_weapon",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      },
+      "condition_data": {
+       "label": "Bloodline: natural weapon 1d8 bludgeoning",
+       "unarmed_die": {
+        "count": 1,
+        "sides": 8
+       },
+       "unarmed_types": [
+        "bludgeoning"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Resistance to Acid",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "acid"
+      ],
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   },
+   {
+    "label": "Resistance to Cold",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "cold"
+      ],
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   },
+   {
+    "label": "Resistance to Fire",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   },
+   {
+    "label": "Resistance to Lightning",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   },
+   {
+    "label": "Resistance to Poison",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "poison"
+      ],
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   },
+   {
+    "label": "Resistance to Thunder",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "thunder"
+      ],
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally_or_self"
+  }
+ },
+ "tianxia.talent.blood.open_the_veins_bloodline_awakening#open_the_veins": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "until_end_of_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "open_the_veins_price",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "condition_data": {
+     "label": "Open the Veins: Blood techniques are paid at 3 HP for each CP",
+     "rule": {
+      "cost_cut": {
+       "aspect": "tianxia.aspect.blood",
+       "amount": "double_pb",
+       "minimum": 0,
+       "hp_each": 3
+      }
+     }
+    }
+   },
+   {
+    "type": "state",
+    "name": "open_the_veins",
+    "label": "Open the Veins: a Constitution save at the end of the turn",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "on_expire": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "self",
+      "on_fail": [
+       {
+        "type": "exhaustion",
+        "applies_to": "self",
+        "amount": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.rivers_run_red": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ebdd1d90696f2d78f3f174ac8a13fb72178c3a66aa1c3165da39631ff2b37146": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 10,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "necrotic",
+           "piercing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "poisoned",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Blood Thread",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.blood.scarlet_mist_form_blood_river_passage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#blood_river_passage": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 60,
+    "where": "next_to:marked blood thread,marked shared veins"
+   }
+  ],
+  "min_cl": 12
+ },
+ "tianxia.talent.blood.scarlet_mist_form_blood_river_passage#scarlet_mist_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "scarlet_mist_flight",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "fly_speed_ft": 40,
+     "flight_hover": 1,
+     "label": "Scarlet Mist Form: Fly Speed 40 feet and Hover while Concentrating, up to 1 minute"
+    }
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "roll_target": {
+     "kind": null,
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "checks made to escape Grappled or Restrained",
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "scarlet_mist_form",
+    "duration": "concentration",
+    "effect_kind": "transformation"
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "duration": "concentration",
+    "no_oa": false
+   }
+  ]
+ },
+ "tianxia.talent.blood.shared_veins_bloodline_reading_rites": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.blood.shared_veins_bloodline_reading_rites#bloodline_reading": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.blood.shared_veins_bloodline_reading_rites#shared_veins": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "state",
+    "name": "shared_veins",
+    "applies_to": "self",
+    "duration": {
+     "kind": "hours",
+     "amount": 8
+    },
+    "label": "Shared Veins"
+   },
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "ally",
+    "range_ft": 60,
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Shared Veins",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 8
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "on": "ally",
+    "subject": "marked shared veins",
+    "limit": "once_per_round",
+    "while": "shared_veins",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "exclude_first": true,
+      "exclude_self": true,
+      "bearing_mark": "Shared Veins",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.blood.the_price_in_red": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hp_paid",
+    "by": "self",
+    "of": [
+     "BLOOD_BASE_BLOODSENSE"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "The Price in Red",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Choose a Threaded enemy within 60 feet",
+        "costs": [
+         [
+          "cp",
+          4
+         ]
+        ],
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "range_ft": 60,
+          "requires_mark": "Blood Thread",
+          "effects": [
+           {
+            "type": "state",
+            "name": "price_in_red",
+            "label": "The Price in Red: counts as Bloodied",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn",
+            "rule": {
+             "counts_bloodied": true
+            }
+           },
+           {
+            "type": "state",
+            "name": "price_due",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "self": [
+     "partner 60 Blood Thread"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "subject": "price_due",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.price_due"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Blood Thread",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.blood.vital_transfusion": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "a touched living ally",
+   "kind": "ally"
+  },
+  "effects": [
+   {
+    "type": "hp_cost",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ],
+    "formula": "key_ability_modifier",
+    "restore_times": 2
+   }
+  ]
+ },
+ "version.blood.physician_s_lineage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#physician_s_pulse"
+    ],
+    "set": {
+     "cost": []
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.blood.blood_puppet_forbidden_thread",
+    "tianxia.talent.blood.heart_seizing_grip_forbidden_thread",
+    "tianxia.talent.blood.bloodline_usurpation_forbidden"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse",
+      "tianxia.talent.blood.shared_veins_bloodline_reading_rites",
+      "tianxia.talent.blood.open_the_veins_bloodline_awakening",
+      "tianxia.talent.blood.heartblood_rebirth_bloodline_ascension"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.blood.predator_s_communion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "subject": [
+     "bloodied",
+     "marked blood thread"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BLOOD_BASE_COAGULATE",
+     "tianxia.talent.blood.blood_mending",
+     "tianxia.talent.blood.vital_transfusion"
+    ],
+    "aim": {
+     "requires_state": "self|marked shared veins"
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.blood.bloodletting_strike_thread_augment",
+      "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse",
+      "tianxia.talent.blood.crimson_feast_thread",
+      "tianxia.talent.blood.blood_puppet_forbidden_thread",
+      "tianxia.talent.blood.heart_seizing_grip_forbidden_thread",
+      "tianxia.talent.blood.open_the_veins_bloodline_awakening"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

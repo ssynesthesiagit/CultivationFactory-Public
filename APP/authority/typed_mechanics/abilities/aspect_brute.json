@@ -1,0 +1,4592 @@
+{
+ "BRUTE_BASE_BRUTAL_SHOVE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs_target": "not larger 2"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature no more than one size larger than you"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "rider_menu",
+      "id": "brutal_shove_choice",
+      "count": 1,
+      "label": "Brutal Shove: choose one",
+      "options": [
+       {
+        "id": "push",
+        "label": "Push the target 5 feet away",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away",
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "id": "prone",
+        "label": "Knock the target Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "self_mod_str",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      }
+     }
+    ],
+    "on_fail": []
+   }
+  ],
+  "tags": [
+   "Shove"
+  ]
+ },
+ "BRUTE_BASE_BRUTE_MANEUVERS": {
+  "activation": {
+   "economy": "special",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Brutal Shove"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "BRUTE_BASE_DISARM": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature no more than one size larger than you"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "weapon_attack",
+     "label": "Weapon attack roll"
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "disarmed",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "on_fail": []
+   }
+  ]
+ },
+ "BRUTE_BASE_IMPACT_COLLISION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "BRUTE_BASE_OVERRUN": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Overrun",
+    "economy": "action",
+    "effects": [
+     {
+      "type": "size_gate",
+      "larger_by": 0,
+      "if_larger": [
+       {
+        "type": "disadvantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ],
+      "otherwise": []
+     },
+     {
+      "type": "size_gate",
+      "larger_by": -1,
+      "if_larger": [],
+      "otherwise": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     },
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "target_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Overrun",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "creature_passage",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "no_oa": "none",
+        "requires_mark": "Overrun"
+       }
+      ],
+      "on_fail": []
+     }
+    ]
+   },
+   {
+    "label": "Overrun (Bonus Action)",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "size_gate",
+      "larger_by": 0,
+      "if_larger": [
+       {
+        "type": "disadvantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ],
+      "otherwise": []
+     },
+     {
+      "type": "size_gate",
+      "larger_by": -1,
+      "if_larger": [],
+      "otherwise": [
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "roll_target": {
+         "kind": "check",
+         "next": true,
+         "checks": [
+          "Athletics"
+         ]
+        },
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ]
+     },
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "target_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Overrun",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "creature_passage",
+        "applies_to": "self",
+        "duration": "until_end_of_turn",
+        "no_oa": "none",
+        "requires_mark": "Overrun"
+       }
+      ],
+      "on_fail": []
+     }
+    ]
+   }
+  ]
+ },
+ "BRUTE_BASE_SHOVE_ASIDE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature no more than one size larger than you"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)",
+     "mode": "DISADVANTAGE"
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "direction_axis": "sideways",
+      "duration": "instant"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      }
+     }
+    ],
+    "on_fail": []
+   }
+  ],
+  "tags": [
+   "Shove"
+  ]
+ },
+ "TAL_BRUTE_BREAK_DEFENSES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "incoming_attack"
+      },
+      "shared_next_attack": true,
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "incoming_attack"
+      },
+      "shared_next_attack": true,
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_BRUTE_DIZZY_SPIN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "attack"
+       },
+       "duration": "target_next_turn"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "check",
+        "checks": [
+         "STR",
+         "DEX",
+         "CON",
+         "INT",
+         "WIS",
+         "CHA"
+        ]
+       },
+       "duration": "target_next_turn"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "group": "Manhandle",
+   "optional": true
+  },
+  "tags": [
+   "Manhandle"
+  ]
+ },
+ "TAL_BRUTE_DOMINOES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "collided",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "about": "struck",
+    "limit": "none",
+    "effects": [
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      "target_check": {
+       "options": [
+        {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        {
+         "kind": "check",
+         "ability": "DEX",
+         "skill": "Acrobatics",
+         "label": "Dexterity (Acrobatics)"
+        }
+       ]
+      },
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ],
+      "on_fail": []
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_BRUTE_DROPKICK": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "check",
+       "next": true,
+       "checks": [
+        "Athletics"
+       ]
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ],
+    "by": "self",
+    "gait": [
+     "jump"
+    ],
+    "self": "moved 10"
+   }
+  ]
+ },
+ "TAL_BRUTE_EARTHQUAKE_STOMP": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "size_ft_by_cl": [
+    [
+     1,
+     9,
+     10
+    ],
+    [
+     10,
+     14,
+     15
+    ],
+    [
+     15,
+     40,
+     20
+    ]
+   ],
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": true,
+    "chosen": false,
+    "payload_scopes": {
+     "bb8547730ec6a4541fa91aabb800c645735e8958e6d490fcb553bdfa27e09cee": "other_creatures"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "recipient_text": "Creatures other than you inside the area make Dexterity saving throws.",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "exclude_self": true
+     },
+     {
+      "type": "condition",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "exclude_self": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "creatures_in_area",
+      "exclude_self": true
+     }
+    ],
+    "exclude_self": true
+   }
+  ]
+ },
+ "TAL_BRUTE_FOLLOW_THROUGH": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "effects": [
+     {
+      "type": "state",
+      "name": "follow_through",
+      "label": "Follow-Through: Brutal Shove as a Bonus Action",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Shove"
+  ],
+  "while_active": [
+   {
+    "name": "Brutal Shove",
+    "state": "follow_through",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "reach",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "same_effects",
+      "of": "BRUTE_BASE_BRUTAL_SHOVE"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_BRUTE_FORTRESS_LINE_BREAKER": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": "speed",
+   "width_ft": 5,
+   "recipients": "enemies",
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "09371989a858b582c74d7eebc68f153b5166d4be5327c437b9654e675803469f": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "creatures_in_area",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "choose_effects",
+      "name": "Brutal Shove",
+      "count": 1,
+      "options": [
+       {
+        "label": "Push 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "label": "Knock Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "mark",
+      "mark": "Overrun",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "applies_to": "self",
+    "area_only": true,
+    "bearing_mark": "Overrun",
+    "who": "hostile",
+    "count": 1,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Manhandle",
+      "group": "Manhandle",
+      "count": 1,
+      "allow_decline": true
+     }
+    ]
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "requires_mark": "Overrun",
+    "no_oa": "none",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "ignore_difficult_terrain": true
+   }
+  ]
+ },
+ "TAL_BRUTE_GET_OVER_HERE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you control one end of a tether attached to a creature",
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "precondition": "The target is held by your tether, or within reach of your chain, whip, rope or hook",
+   "target_requires_state": "tethered",
+   "range_ft_by_cl": [
+    [
+     1,
+     40,
+     30
+    ]
+   ],
+   "row_set": [
+    {
+     "type": "forced_movement",
+     "set": {
+      "direction": "toward"
+     }
+    }
+   ]
+  }
+ },
+ "TAL_BRUTE_GREATER_BRUTE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "general_skill_expertise",
+    "skill": "Athletics",
+    "ability": "STR"
+   }
+  ]
+ },
+ "TAL_BRUTE_HEAVEN_CRASHING_THROW": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 60,
+      "optional_distance_ft": true
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 15,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "exclude_first": true,
+      "range_ft": 80,
+      "within_ft_of_first": 15,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 15,
+           "sides": 10
+          },
+          "damage_types": [
+           "bludgeoning",
+           "force"
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_fail": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "prerequisite": "Mountain-Swing Throw, CL 15+"
+ },
+ "TAL_BRUTE_HUMILIATE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "Manhandle",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "dex",
+     "applies_to": "target",
+     "on_success": [],
+     "on_fail": [
+      {
+       "type": "speed",
+       "becomes": 0,
+       "applies_to": "target",
+       "duration": "target_next_turn"
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "Manhandle"
+  ]
+ },
+ "TAL_BRUTE_LIVING_BATTERING_RAM": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature no more than one size larger than you"
+  },
+  "effects": [
+   {
+    "type": "move_then_attack",
+    "distance_ft": "speed",
+    "speed_denominator": 2,
+    "no_oa_from_target": true
+   },
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "target_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "on_fail": [],
+    "on_success": [
+     {
+      "type": "rider_menu",
+      "id": "brutal_shove_choice",
+      "count": 1,
+      "label": "Brutal Shove: choose one",
+      "options": [
+       {
+        "id": "push",
+        "label": "Push the target 5 feet away",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away",
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "id": "prone",
+        "label": "Knock the target Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Overrun",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "creature_passage",
+      "applies_to": "self",
+      "requires_mark": "Overrun",
+      "no_oa": "none",
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Manhandle",
+      "group": "Manhandle",
+      "count": 1,
+      "allow_decline": true,
+      "options": []
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Shove"
+  ]
+ },
+ "TAL_BRUTE_MOUNTAIN_MOVING_PALM": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "cone",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f1c4f58dd0503bd53f6110b14c7e74f80011154ffea2a4965e81c18702e2e62e": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Enemies, unattended objects, and temporary Barriers in the cone make Strength saving throws.",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 30,
+      "on": "",
+      "duration": "instant",
+      "direction": "away"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TAL_BRUTE_PERPETUAL_MOTION": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Brutal Shove",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "same_effects",
+     "of": "BRUTE_BASE_BRUTAL_SHOVE"
+    }
+   ],
+   "group": "Manhandle",
+   "optional": true
+  },
+  "tags": [
+   "Manhandle"
+  ]
+ },
+ "TAL_BRUTE_ROBBERY": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "group": "Manhandle",
+   "optional": true,
+   "options": [
+    {
+     "label": "Disarm",
+     "effects": [
+      {
+       "type": "same_effects",
+       "of": "BRUTE_BASE_DISARM"
+      }
+     ]
+    },
+    {
+     "label": "Steal",
+     "effects": [
+      {
+       "type": "same_effects",
+       "of": "TAL_SCOUNDREL_STEAL"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Scoundrel Trick",
+       "group": "Trick",
+       "aspect": "tianxia.aspect.scoundrel",
+       "count": 1,
+       "allow_decline": true
+      }
+     ]
+    }
+   ]
+  },
+  "tags": [
+   "Manhandle"
+  ]
+ },
+ "TAL_BRUTE_TAKEDOWN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "After the shove succeeds",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "ability": "STR_OR_DEX",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "grappled",
+       "applies_to": "target",
+       "until_escape": true
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "group": "Manhandle",
+   "optional": true
+  },
+  "tags": [
+   "Manhandle"
+  ]
+ },
+ "TAL_BRUTE_THE_HAND_THAT_REPOSITIONED_HEAVEN": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "feet": 5,
+   "kind": "reach"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "A creature within reach",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "How it resists",
+      "count": 1,
+      "options": [
+       {
+        "label": "Strength save",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "force",
+             "bludgeoning"
+            ],
+            "dice": {
+             "count": 19,
+             "sides": 10
+            }
+           },
+           {
+            "type": "directed_forced_movement",
+            "applies_to": "target",
+            "distance_ft": 100,
+            "optional_distance_ft": true,
+            "smashes": true,
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "force",
+               "bludgeoning"
+              ],
+              "dice": {
+               "count": 6,
+               "sides": 10
+              }
+             }
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "stunned",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "direction": "away"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Strength (Athletics) against yours",
+        "effects": [
+         {
+          "type": "contest_against",
+          "applies_to": "target",
+          "harmful": true,
+          "actor_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "target_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "on_success": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "force",
+             "bludgeoning"
+            ],
+            "dice": {
+             "count": 19,
+             "sides": 10
+            }
+           },
+           {
+            "type": "directed_forced_movement",
+            "applies_to": "target",
+            "distance_ft": 100,
+            "optional_distance_ft": true,
+            "smashes": true,
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "force",
+               "bludgeoning"
+              ],
+              "dice": {
+               "count": 6,
+               "sides": 10
+              }
+             }
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "stunned",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "on_fail": [
+           {
+            "type": "half_damage"
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "direction": "away"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "chooser": "target",
+      "result": "is seized"
+     }
+    ],
+    "target": {
+     "kind": "creature"
+    }
+   },
+   {
+    "label": "A creature on your tether (30 ft)",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "How it resists",
+      "count": 1,
+      "options": [
+       {
+        "label": "Strength save",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "force",
+             "bludgeoning"
+            ],
+            "dice": {
+             "count": 19,
+             "sides": 10
+            }
+           },
+           {
+            "type": "directed_forced_movement",
+            "applies_to": "target",
+            "distance_ft": 100,
+            "optional_distance_ft": true,
+            "smashes": true,
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "force",
+               "bludgeoning"
+              ],
+              "dice": {
+               "count": 6,
+               "sides": 10
+              }
+             }
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "stunned",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "direction": "away"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Strength (Athletics) against yours",
+        "effects": [
+         {
+          "type": "contest_against",
+          "applies_to": "target",
+          "harmful": true,
+          "actor_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "target_check": {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          "on_success": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "force",
+             "bludgeoning"
+            ],
+            "dice": {
+             "count": 19,
+             "sides": 10
+            }
+           },
+           {
+            "type": "directed_forced_movement",
+            "applies_to": "target",
+            "distance_ft": 100,
+            "optional_distance_ft": true,
+            "smashes": true,
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "force",
+               "bludgeoning"
+              ],
+              "dice": {
+               "count": 6,
+               "sides": 10
+              }
+             }
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "stunned",
+            "applies_to": "target",
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "on_fail": [
+           {
+            "type": "half_damage"
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 30,
+            "direction": "away"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "chooser": "target",
+      "result": "is seized"
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "target": {
+     "kind": "creature",
+     "requires_state": "tethered"
+    }
+   },
+   {
+    "label": "Terrain or structure (40-foot cube)",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "area": {
+     "shape": "cube",
+     "size_ft": 40
+    },
+    "target": {
+     "kind": "point"
+    },
+    "effects": [
+     {
+      "type": "shatter_barriers"
+     },
+     {
+      "type": "zone",
+      "name": "Toppled Ground",
+      "difficult": "all",
+      "profile": {
+       "opens_walls": true
+      },
+      "until_cleared": 1
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "prerequisite": "CL 17+, Court of the Moving Mountain, mountain-moving scripture"
+ },
+ "TAL_BRUTE_THUNDEROUS_CLAP": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c7154b777e21d0f440edf8ed57c112164c9910534e847ceaf440beff907d63d5": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Enemies in the sphere make a Constitution save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "thunder"
+      ],
+      "ability": "str",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ],
+      "damage_ability": "STR"
+     },
+     {
+      "type": "condition",
+      "condition": "deafened",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CON",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.brute.alternative_maneuvers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Shove Aside, Overrun"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BRUTE_BASE_OVERRUN"
+    ],
+    "set": {
+     "options": [
+      {
+       "label": "Overrun",
+       "economy": "action",
+       "effects": [
+        {
+         "type": "size_gate",
+         "larger_by": 0,
+         "if_larger": [
+          {
+           "type": "disadvantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Athletics"
+            ]
+           },
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "size_gate",
+         "larger_by": -1,
+         "if_larger": [],
+         "otherwise": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Athletics"
+            ]
+           },
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        },
+        {
+         "type": "contest_against",
+         "applies_to": "target",
+         "harmful": true,
+         "actor_check": {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         "target_check": {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Overrun",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_turn"
+           }
+          },
+          {
+           "type": "creature_passage",
+           "applies_to": "self",
+           "duration": "until_end_of_turn",
+           "no_oa": "none",
+           "requires_mark": "Overrun"
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "bludgeoning"
+           ],
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             6
+            ],
+            [
+             5,
+             9,
+             2,
+             6
+            ],
+            [
+             10,
+             14,
+             3,
+             6
+            ],
+            [
+             15,
+             40,
+             4,
+             6
+            ]
+           ],
+           "duration": "instant"
+          },
+          {
+           "type": "choose_effects",
+           "name": "Manhandle",
+           "group": "Manhandle",
+           "count": 1,
+           "allow_decline": true,
+           "options": []
+          }
+         ],
+         "on_fail": []
+        }
+       ]
+      },
+      {
+       "label": "Overrun (Bonus Action)",
+       "economy": "bonus_action",
+       "effects": [
+        {
+         "type": "size_gate",
+         "larger_by": 0,
+         "if_larger": [
+          {
+           "type": "disadvantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Athletics"
+            ]
+           },
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "size_gate",
+         "larger_by": -1,
+         "if_larger": [],
+         "otherwise": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "check",
+            "next": true,
+            "checks": [
+             "Athletics"
+            ]
+           },
+           "expires_on": "END_OF_CURRENT_TURN"
+          }
+         ]
+        },
+        {
+         "type": "contest_against",
+         "applies_to": "target",
+         "harmful": true,
+         "actor_check": {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         "target_check": {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         "on_success": [
+          {
+           "type": "mark",
+           "mark": "Overrun",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_turn"
+           }
+          },
+          {
+           "type": "creature_passage",
+           "applies_to": "self",
+           "duration": "until_end_of_turn",
+           "no_oa": "none",
+           "requires_mark": "Overrun"
+          },
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "bludgeoning"
+           ],
+           "dice_by_cl": [
+            [
+             1,
+             4,
+             1,
+             6
+            ],
+            [
+             5,
+             9,
+             2,
+             6
+            ],
+            [
+             10,
+             14,
+             3,
+             6
+            ],
+            [
+             15,
+             40,
+             4,
+             6
+            ]
+           ],
+           "duration": "instant"
+          },
+          {
+           "type": "choose_effects",
+           "name": "Manhandle",
+           "group": "Manhandle",
+           "count": 1,
+           "allow_decline": true,
+           "options": []
+          }
+         ],
+         "on_fail": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "BRUTE_BASE_SHOVE_ASIDE"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       "target_check": {
+        "options": [
+         {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         {
+          "kind": "check",
+          "ability": "DEX",
+          "skill": "Acrobatics",
+          "label": "Dexterity (Acrobatics)"
+         }
+        ]
+       },
+       "on_success": [
+        {
+         "type": "directed_forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction_axis": "sideways",
+         "duration": "instant"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           6
+          ],
+          [
+           5,
+           9,
+           2,
+           6
+          ],
+          [
+           10,
+           14,
+           3,
+           6
+          ],
+          [
+           15,
+           40,
+           4,
+           6
+          ]
+         ],
+         "dice": {
+          "count": 1,
+          "sides": 6
+         }
+        }
+       ],
+       "on_fail": []
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.brute.brutal_manhandle_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Manhandle",
+     "group": "Manhandle",
+     "count": 2,
+     "allow_decline": true,
+     "options": []
+    }
+   ],
+   "optional": true,
+   "martial_focus": true
+  }
+ },
+ "tianxia.talent.brute.catch_the_falling_mountain": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A falling or forcibly moved ally comes within your reach",
+   "trigger_reading": [
+    {
+     "kind": "ally_forced_moved",
+     "range_ft": 5
+    },
+    {
+     "kind": "starts_falling",
+     "range_ft": 5,
+     "where": {
+      "on": "ally"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Stop the push",
+    "answers": [
+     "ally_forced_moved"
+    ],
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": "any",
+      "intercept_path": true
+     },
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": "any",
+      "no_opportunity_attacks": true,
+      "unwilling": false,
+      "within_user_ft": 60
+     },
+     {
+      "type": "stand_up",
+      "applies_to": "target"
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target",
+      "melee": true,
+      "unarmed": "too",
+      "on_granted_hit": [
+       {
+        "type": "choose_effects",
+        "name": "Manhandle",
+        "group": "Manhandle",
+        "count": 1,
+        "allow_decline": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Catch the fall",
+    "answers": [
+     "starts_falling"
+    ],
+    "effects": [
+     {
+      "type": "soft_fall",
+      "applies_to": "target",
+      "feet_per_round": 60,
+      "intercept_path": true
+     },
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": "any",
+      "no_opportunity_attacks": true,
+      "unwilling": false,
+      "within_user_ft": 60
+     },
+     {
+      "type": "stand_up",
+      "applies_to": "target"
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target",
+      "melee": true,
+      "unarmed": "too",
+      "on_granted_hit": [
+       {
+        "type": "choose_effects",
+        "name": "Manhandle",
+        "group": "Manhandle",
+        "count": 1,
+        "allow_decline": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.brute.court_of_the_moving_mountain_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Athletics"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "strength (athletics) checks"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Strength (Athletics) checks",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "court_of_the_moving_mountain",
+    "label": "Court of the Moving Mountain",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "condition": "court_of_the_moving_mountain_body",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "condition_data": {
+     "label": "Court of the Moving Mountain: one size larger, moved 10 feet less, ignores difficult terrain",
+     "rule": {
+      "ignore_difficult": true
+     },
+     "passive_traits": [
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 10
+      },
+      {
+       "kind": "effective_size",
+       "steps": 1,
+       "roles": [
+        "act",
+        "resist"
+       ],
+       "purposes": [
+        "shove",
+        "brutal_shove",
+        "grapple",
+        "overrun"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "by": "self",
+    "of": [
+     "BRUTE_BASE_BRUTAL_SHOVE"
+    ],
+    "while": "court_of_the_moving_mountain",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.brute.hammer_collision"
+    ],
+    "effects": [
+     {
+      "type": "on_event",
+      "event": "collided",
+      "by": "self",
+      "of": [
+       "shove"
+      ],
+      "self": "focused",
+      "while": "court_of_the_moving_mountain",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "both",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Court of the Moving Mountain: free Brutal Shove",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An enemy moves within 10 feet of you",
+     "trigger_reading": {
+      "kind": "enters_range",
+      "where": {
+       "range_ft": 10,
+       "while": "court_of_the_moving_mountain"
+      }
+     }
+    },
+    "free": true,
+    "cost": [],
+    "use_limit": "once_per_round",
+    "range": {
+     "kind": "feet",
+     "feet": 10
+    },
+    "effects": [
+     {
+      "type": "same_effects",
+      "of": "BRUTE_BASE_BRUTAL_SHOVE"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#battlefield_bowling": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_BRUTE_DOMINOES"
+    ],
+    "from_cl": 7,
+    "set": {
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "collided",
+       "effects": [
+        {
+         "type": "contest_against",
+         "applies_to": "target",
+         "harmful": true,
+         "actor_check": {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         "target_check": {
+          "options": [
+           {
+            "kind": "check",
+            "ability": "STR",
+            "skill": "Athletics",
+            "label": "Strength (Athletics)"
+           },
+           {
+            "kind": "check",
+            "ability": "DEX",
+            "skill": "Acrobatics",
+            "label": "Dexterity (Acrobatics)"
+           }
+          ]
+         },
+         "on_success": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          },
+          {
+           "type": "extra_targets",
+           "applies_to": "target",
+           "chain": true,
+           "stops_unless": "prone",
+           "who": "hostile",
+           "count": 20,
+           "range_from_user": false,
+           "sight": false,
+           "within_ft_of_first": 5,
+           "choose": false,
+           "effects": [
+            {
+             "type": "contest_against",
+             "applies_to": "target",
+             "harmful": true,
+             "actor_check": {
+              "kind": "check",
+              "ability": "STR",
+              "skill": "Athletics",
+              "label": "Strength (Athletics)"
+             },
+             "target_check": {
+              "options": [
+               {
+                "kind": "check",
+                "ability": "STR",
+                "skill": "Athletics",
+                "label": "Strength (Athletics)"
+               },
+               {
+                "kind": "check",
+                "ability": "DEX",
+                "skill": "Acrobatics",
+                "label": "Dexterity (Acrobatics)"
+               }
+              ]
+             },
+             "on_success": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "by": "self",
+       "of": [
+        "shove"
+       ],
+       "about": "struck",
+       "limit": "none"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#crushing_collision": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "collided",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "self": "focused",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Crushing Collision",
+      "count": 1,
+      "options": [
+       {
+        "label": "The shoved creature is Dazed (Constitution save)",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "brute_dazed",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       },
+       {
+        "label": "The struck creature falls Prone (Strength save)",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "collided_creature",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       },
+       {
+        "label": "+PB damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "both",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#mighty_hurl": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When using Throw",
+   "requirement": null,
+   "modifies": "Throw"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.brute.throw_focus"
+    ],
+    "from_cl": 7,
+    "set": {
+     "modifier": {
+      "targets": [
+       "Brutal Shove"
+      ],
+      "scope": "named",
+      "when": "success",
+      "limit": "none",
+      "group": "Manhandle",
+      "optional": true,
+      "martial_focus": true,
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Direction of the throw",
+        "count": 1,
+        "options": [
+         {
+          "label": "Along the ground, up to 20 feet",
+          "effects": [
+           {
+            "type": "directed_forced_movement",
+            "applies_to": "target",
+            "distance_ft": 20,
+            "optional_distance_ft": true,
+            "max_size_larger": 1
+           }
+          ]
+         },
+         {
+          "label": "Straight up 20 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 20,
+            "direction": "up",
+            "max_size_larger": 1
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.brute.crushing_collision_mighty_hurl_battlefield_bowling_rooted_stance#rooted_stance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.brute.focused_might_focus": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "focused_might",
+      "applies_to": "self",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "if_state",
+    "names": [
+     "focused_might"
+    ],
+    "applies_to": "self",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.brute.hammer_collision": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "collided",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "self": "focused",
+    "unless": "sovereign_weight_incarnation",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "both",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "both",
+      "dice": {
+       "count": 1,
+       "count_formula": "squares_left",
+       "sides": 6
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "max_cl": 9
+     },
+     {
+      "type": "damage",
+      "applies_to": "both",
+      "dice": {
+       "count": 1,
+       "count_formula": "squares_left",
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "min_cl": 10
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.brute.mountain_swing_throw_meridian_lever_reversal_terrain_trasher": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "a 10-ft section of stone wall, floor, door or mundane Barrier"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Meridian-Lever Reversal",
+      "count": 1,
+      "options": [
+       {
+        "label": "Step 5 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_oa": true,
+          "label": "Meridian-Lever Reversal"
+         }
+        ]
+       },
+       {
+        "label": "Move it into an adjacent square",
+        "effects": [
+         {
+          "type": "directed_forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "optional_distance_ft": true
+         }
+        ]
+       },
+       {
+        "label": "One Manhandle talent",
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Manhandle",
+          "group": "Manhandle",
+          "count": 1,
+          "allow_decline": true
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "by": "self",
+    "of": [
+     "tianxia.talent.brute.shift_weight_focus_reaction"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Stone wall, floor or door",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "self",
+      "name": "Rubble",
+      "within_ft": 5,
+      "of_wall": 10,
+      "radius_ft": 5,
+      "difficult": "all"
+     }
+    ]
+   },
+   {
+    "label": "Floor under your feet",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "self",
+      "name": "Rubble",
+      "radius_ft": 10,
+      "difficult": "all"
+     }
+    ]
+   },
+   {
+    "label": "Barrier or object (8d10)",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ],
+    "target": {
+     "text": "a 10-ft section of stone wall, floor, door or mundane Barrier"
+    }
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "group": "Manhandle",
+   "optional": true,
+   "martial_focus": true,
+   "standing": true,
+   "name": "Mountain-Swing Throw",
+   "options": [
+    {
+     "label": "20 feet farther",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Direction of the throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "Along the ground, up to 40 feet",
+         "effects": [
+          {
+           "type": "directed_forced_movement",
+           "applies_to": "target",
+           "distance_ft": 40,
+           "optional_distance_ft": true,
+           "max_size_larger": 1
+          }
+         ]
+        },
+        {
+         "label": "Straight up 40 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 40,
+           "direction": "up",
+           "max_size_larger": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Up to two sizes larger",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Direction of the throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "Along the ground, up to 20 feet",
+         "effects": [
+          {
+           "type": "directed_forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "optional_distance_ft": true,
+           "max_size_larger": 2
+          }
+         ]
+        },
+        {
+         "label": "Straight up 20 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "direction": "up",
+           "max_size_larger": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Everyone in its 10-foot-wide path saves or falls Prone",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Direction of the throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "Along the ground, up to 20 feet",
+         "effects": [
+          {
+           "type": "directed_forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "optional_distance_ft": true,
+           "max_size_larger": 1,
+           "along": [
+            {
+             "type": "save",
+             "ability": "dex",
+             "dc": "technique_save_dc",
+             "applies_to": "target",
+             "on_fail": [
+              {
+               "type": "condition",
+               "condition": "prone",
+               "applies_to": "target"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Straight up 20 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "direction": "up",
+           "max_size_larger": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "3d8 more collision damage",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Direction of the throw",
+       "count": 1,
+       "options": [
+        {
+         "label": "Along the ground, up to 20 feet",
+         "effects": [
+          {
+           "type": "directed_forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "optional_distance_ft": true,
+           "max_size_larger": 1,
+           "on_collision": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "bludgeoning"
+             ],
+             "dice": {
+              "count": 3,
+              "sides": 8
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Straight up 20 feet",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 20,
+           "direction": "up",
+           "max_size_larger": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "prerequisite": "CL 10+",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.brute.shift_weight_focus_reaction"
+    ],
+    "answers": [
+     {
+      "name": "Shift Weight before the attack lands",
+      "activation": {
+       "economy": "reaction",
+       "trigger": "When a creature attacks you in melee",
+       "trigger_reading": [
+        {
+         "kind": "attacked",
+         "melee_only": true
+        }
+       ]
+      },
+      "cost": [
+       [
+        {
+         "resource": "martial_focus",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "contest_against",
+        "applies_to": "target",
+        "harmful": true,
+        "actor_check": {
+         "kind": "check",
+         "ability": "STR",
+         "skill": "Athletics",
+         "label": "Strength (Athletics)"
+        },
+        "target_check": {
+         "options": [
+          {
+           "kind": "check",
+           "ability": "STR",
+           "skill": "Athletics",
+           "label": "Strength (Athletics)"
+          },
+          {
+           "kind": "check",
+           "ability": "DEX",
+           "skill": "Acrobatics",
+           "label": "Dexterity (Acrobatics)"
+          }
+         ]
+        },
+        "on_success": [
+         {
+          "type": "choose_effects",
+          "name": "Brutal Shove",
+          "count": 1,
+          "options": [
+           {
+            "label": "Push 5 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "direction": "away"
+             }
+            ]
+           },
+           {
+            "label": "Knock Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 6
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            6
+           ],
+           [
+            5,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            40,
+            4,
+            6
+           ]
+          ],
+          "formula": "key_ability_modifier"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.brute.muscular_surge_bonus_action_1_min_not_exhausted": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": "You are not Exhausted."
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "Self"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "muscular_surge",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Muscular Surge (1 minute): you count as one size larger for the creatures you may Shove (Brutal Shove)"
+   },
+   {
+    "type": "condition",
+    "condition": "brute_muscular_surge_grapple_size",
+    "applies_to": "self",
+    "condition_data": {
+     "brute_grapple_steps": 1,
+     "brute_surge_gate": 1,
+     "label": "Muscular Surge: counts 1 size larger for Grapple while this ability lasts"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.brute.shift_weight_focus_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "A creature fails an attack roll or contested Strength check against you",
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "melee_only": true
+    },
+    {
+     "kind": "strength_contest_failed"
+    },
+    {
+     "kind": "grapple_failed"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "STR",
+     "skill": "Athletics",
+     "label": "Strength (Athletics)"
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "choose_effects",
+      "name": "Brutal Shove",
+      "count": 1,
+      "options": [
+       {
+        "label": "Push 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "label": "Knock Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Shove"
+  ]
+ },
+ "tianxia.talent.brute.soul_sunder_manhandle": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "if_not_marked",
+     "mark": "Soul Sundered",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Soul Sundered",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      },
+      {
+       "type": "save",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "spatial_absence",
+         "applies_to": "target",
+         "duration": "rounds",
+         "amount": "pb",
+         "repeat_save": {
+          "ability": "CHA",
+          "when": "end"
+         }
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "group": "Manhandle",
+   "optional": true
+  },
+  "prerequisite": "CL 15+"
+ },
+ "tianxia.talent.brute.sovereign_weight_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "STR"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "strength checks and strength saving throws"
+     },
+     "inside": {
+      "saves": [
+       "STR"
+      ]
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "str",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Strength checks and Strength saving throws",
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "amount": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "sovereign_weight_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "leap_ft": 40
+   },
+   {
+    "type": "size_change",
+    "steps": 0,
+    "functional_steps": 2,
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "collided",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "while": "sovereign_weight_incarnation",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "both",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "both",
+      "dice": {
+       "count": 1,
+       "count_formula": "squares_left",
+       "sides": 6
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "max_cl": 9
+     },
+     {
+      "type": "damage",
+      "applies_to": "both",
+      "dice": {
+       "count": 1,
+       "count_formula": "squares_left",
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "min_cl": 10
+     },
+     {
+      "type": "damage",
+      "applies_to": "both",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BRUTE_BASE_BRUTAL_SHOVE"
+    ],
+    "while": "sovereign_weight_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "check",
+        "ability": "STR",
+        "skill": "Athletics",
+        "label": "Strength (Athletics)"
+       },
+       "target_check": {
+        "options": [
+         {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         {
+          "kind": "check",
+          "ability": "DEX",
+          "skill": "Acrobatics",
+          "label": "Dexterity (Acrobatics)"
+         }
+        ]
+       },
+       "on_success": [
+        {
+         "type": "rider_menu",
+         "id": "brutal_shove_choice",
+         "count": 1,
+         "label": "Brutal Shove: choose one",
+         "options": [
+          {
+           "id": "push",
+           "label": "Push the target 20 feet away",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 20,
+             "direction": "away",
+             "duration": "instant"
+            }
+           ]
+          },
+          {
+           "id": "prone",
+           "label": "Knock the target Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target",
+             "duration": "instant"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force",
+          "bludgeoning"
+         ],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "dice": {
+          "count": 6,
+          "sides": 10
+         }
+        }
+       ],
+       "on_fail": []
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.brute.the_wall_hits_back": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "collided",
+    "by": "self",
+    "on": "enemy",
+    "to": "subject",
+    "limit": "once_per_turn",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 9
+     }
+    ],
+    "effects": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 60,
+      "on_collision": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "both",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 34,
+           "sides": 10
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "into": "surface"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.brute.throw_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Brutal Shove"
+   ],
+   "scope": "named",
+   "when": "success",
+   "limit": "none",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "directed_forced_movement",
+     "applies_to": "target",
+     "distance_ft": 10,
+     "optional_distance_ft": true
+    },
+    {
+     "type": "save",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      }
+     ],
+     "on_success": []
+    }
+   ],
+   "group": "Manhandle",
+   "optional": true,
+   "martial_focus": true
+  },
+  "tags": [
+   "Manhandle"
+  ]
+ },
+ "version.brute.living_battering_ram": {
+  "activation": {
+   "economy": "action",
+   "needs_target": "charge half_speed"
+  },
+  "cost": [],
+  "range": {
+   "kind": "sight"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy"
+  },
+  "effects": [
+   {
+    "type": "charge",
+    "distance_ft": "half_speed",
+    "ignore_target": true
+   }
+  ],
+  "tags": [
+   "shove"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "version.brute.living_battering_ram"
+    ],
+    "contest_from": "BRUTE_BASE_OVERRUN",
+    "win_from": "BRUTE_BASE_BRUTAL_SHOVE",
+    "choose_modifier": "Manhandle",
+    "after_win": [
+     {
+      "type": "charge",
+      "pass_target": true
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "TAL_BRUTE_ROBBERY"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.brute.hammer_collision"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.brute.tether_tyrant": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "by": "self",
+    "subject": "tethered",
+    "least": 5,
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "toward": "target",
+      "label": "Tether Tyrant",
+      "closer": true
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_BRUTE_GET_OVER_HERE"
+    ],
+    "plus_range_ft": 10
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_BRUTE_GET_OVER_HERE"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

@@ -39,7 +39,7 @@ def _insight_typed_authority() -> dict:
     row = _mechanic(INSIGHT_ID, INSIGHT_NAME, "action", [
             {"type": "damage", "dice": {"count": 1, "sides": 8}, "damage_types": ["force"]},
         ])
-    row.update(kind=INSIGHT_KIND, typing_status="reviewed_final", insight_selectable=True)
+    row.update(kind=INSIGHT_KIND, insight_selectable=True)
     return {"mechanics": {INSIGHT_ID: row}}
 
 

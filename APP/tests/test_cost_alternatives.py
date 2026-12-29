@@ -18,7 +18,6 @@ import combat.factory_compiler as factory_compiler
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent, Position
 from combat.gate4_engine import Gate4ControllerEngine
-from factory_authoring.typed_structure import modifier_cost_alternatives
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,21 +39,6 @@ BITE_ROWS = {  # display name -> costs, for a character with Qi and Stamina: the
 }
 
 
-def _part(resource, amount):
-    return {"resource": resource, "amount": amount} if resource == "martial_focus" else {"resource": resource, "amount": amount, "amount_formula": None}
-
-
-def _three_ways(amount):
-    return [[_part("cp", amount)], [_part("stamina", amount)], [_part("martial_focus", 1)]]
-
-
-def _either(*ways):
-    """One single-part alternative per (resource, amount): "N CP or N Stamina"."""
-    return [[_part(resource, amount)] for resource, amount in ways]
-
-
-HOOK_WAYS = [[_part("cp", 2)], [_part("stamina", 2)], [_part("martial_focus", 1), _part("cp", 1)], [_part("martial_focus", 1), _part("stamina", 1)]]
-EITHER = [[_part("cp", 1)], [_part("martial_focus", 1)]]
 
 # ------------------------------------------------------------------------------------------------------- harness
 
@@ -143,55 +127,6 @@ def _pay(engine, name):
 
 
 # ------------------------------------------------------------------------------------ reading the printed alternatives
-
-
-def test_the_printed_or_is_read_as_alternatives():
-    """"pay 2 CP, 2 Stamina or expend Martial Focus and 1 CP/Stamina": four ways to pay, one of which is paid.
-    Inputs are short synthetic shapes in the printed grammar, not quoted rows."""
-    hook = {"extra_cp": 2, "martial_focus": True}
-    assert modifier_cost_alternatives("pay 2 CP, 2 Stamina or expend Martial Focus and 1 CP/Stamina.", hook) == HOOK_WAYS
-    assert modifier_cost_alternatives("spend 1 CP or expend Martial Focus.",
-                                      {"extra_cp": 1, "martial_focus": True}) == EITHER
-    assert modifier_cost_alternatives("Cost: 3 CP, 3 Stamina, or expend Martial Focus", {"extra_cp": 3, "martial_focus": True}) == _three_ways(3)
-
-
-def test_a_printed_and_stays_both_and_a_disagreeing_amount_is_left_alone():
-    """Phasic Shot ("expend Martial Focus and spend 2 CP") really costs both.  A text whose CP amount is not the modifier's, or a
-    modifier with neither flag, or one whose flag does not fit the text's "or", is not rewritten.  (A Martial-Focus-only modifier
-    whose text prints a CP way is read now: test_a_martial_focus_only_or_and_an_extra_cp_only_or_are_read.)"""
-    both = {"extra_cp": 2, "martial_focus": True}
-    assert modifier_cost_alternatives("Expend Martial Focus and spend 2 CP.", both) is None
-    assert modifier_cost_alternatives("Cost: 1 CP and expend Martial Focus", {"extra_cp": 1, "martial_focus": True}) is None
-    assert modifier_cost_alternatives("you may spend 3 CP or expend Martial Focus", both) is None  # 3 is not this modifier's 2
-    assert modifier_cost_alternatives("you may spend 2 CP or expend Martial Focus", {"extra_cp": 2}) is None  # no Martial Focus flag to pay it with
-    assert modifier_cost_alternatives("you may spend 2 CP or expend Martial Focus", None) is None
-    assert modifier_cost_alternatives("", both) is None
-
-
-def test_a_martial_focus_only_or_and_an_extra_cp_only_or_are_read():
-    """The two shapes the flags alone could not say.  A Martial-Focus-only modifier printed "Cost: 2 Spear Resource or expend Martial
-    Focus" (Army-Breaking Thrust, Pinning Strike) is paid with the Spear resource -- a CP, as the reviewed authority types it -- or with
-    Martial Focus.  An extra-CP-only modifier printed "spend 1 Stamina or 1 CP" (Body Resonance Strike, Nullifying Strike, ...) is paid
-    with either pool.  The first printed way stays first; a text this reader cannot place is left as it was."""
-    focus = {"martial_focus": True}
-    assert modifier_cost_alternatives("Cost: 2 Spear Resource or expend Martial Focus", focus) == _either(("cp", 2), ("martial_focus", 1))
-    assert modifier_cost_alternatives("Cost: 1 Spear Resource or expend Martial Focus", focus) == _either(("cp", 1), ("martial_focus", 1))
-    assert modifier_cost_alternatives("you may spend 2 CP or expend Martial Focus", focus) == _either(("cp", 2), ("martial_focus", 1))
-    assert modifier_cost_alternatives("Cost: 2 CP or 2 Stamina", {"extra_cp": 2}) == _either(("cp", 2), ("stamina", 2))
-    assert modifier_cost_alternatives("spend 1 Stamina or 1 CP.", {"extra_cp": 1}) == _either(("stamina", 1), ("cp", 1))
-    assert modifier_cost_alternatives("Cost: +1 Stamina or +1 CP.", {"extra_cp": 1}) == _either(("stamina", 1), ("cp", 1))
-    assert modifier_cost_alternatives("spend 1 CP or Stamina.", {"extra_cp": 1}) == _either(("cp", 1), ("stamina", 1))
-    assert modifier_cost_alternatives("spend 5 CP or Stamina at turn start.", {"extra_cp": 5}) == _either(("cp", 5), ("stamina", 5))
-    # left alone: no "or", an "and", an amount that is not the modifier's, a further way naming a pool it does not know, no flag
-    assert modifier_cost_alternatives("Cost: 2 Spear Resource", focus) is None
-    assert modifier_cost_alternatives("you may spend 2 CP and 2 Stamina", {"extra_cp": 2}) is None
-    assert modifier_cost_alternatives("you may spend 2 CP", {"extra_cp": 2}) is None
-    assert modifier_cost_alternatives("Cost: 2 CP or 2 Stamina", {"extra_cp": 1}) is None
-    assert modifier_cost_alternatives("Cost: 1 CP, 1 Stamina, or 1 Mystery Pool", {"extra_cp": 1}) is None
-    assert modifier_cost_alternatives("you may spend 2 CP or 2 Stamina", {}) is None
-
-
-# ------------------------------------------------------------------------------------------- what the compiler builds
 
 
 def test_a_modifier_is_one_row_per_printed_way_to_pay():

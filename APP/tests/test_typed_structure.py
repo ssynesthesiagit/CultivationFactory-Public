@@ -11,50 +11,14 @@ from combat.factory_compiler import apply_modifiers, compile_character
 from combat.gate2_engine import Gate2Engine
 from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
-from combat.on_hit_data import seal_on_hit
-from factory_authoring.typed_mechanics import cl_dice_table
-from factory_authoring.typed_structure import nest_saves, structure
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def test_an_ability_that_makes_an_attack_rolls_to_hit():
-    text = "Make a ranged Cultivation Attack. Hit: the target takes 2d6 Fire damage and cannot take Reactions."
-    flat = [{"type": "damage", "dice": "2d6", "damage_types": ["fire"]}, {"type": "condition", "condition": "reaction_denied"},
-            {"type": "temp_hp", "applies_to": "self", "formula": "pb"}]
-    tree = structure(flat, text)
-    assert tree[0]["type"] == "attack" and tree[0]["attack_kind"] == "cultivation_ranged"
-    assert [row["type"] for row in tree[0]["on_hit"]] == ["damage", "condition"]
-    assert tree[0]["on_hit"][0]["dice"]["count"] == 2  # dice text became the parser's dice object
-    assert tree[1]["type"] == "temp_hp"  # a self effect is not gated by the hit
-    for named in ("Make a ranged Music Attack.", "Make one Batter attack.", "Make a Talisman Attack. On a hit, ..."):
-        assert structure([{"type": "damage", "dice": "1d6"}], named)[0]["type"] == "attack"
-
-
-def test_a_saving_throw_gates_the_effects_after_it():
-    text = "Each creature makes a Dexterity saving throw. Failed Save: 2d6 Fire damage and knocked Prone. Success: half damage."
-    flat = [{"type": "save", "ability": "dex"}, {"type": "damage", "dice": "2d6"}, {"type": "condition", "condition": "prone"}]
-    tree = nest_saves(flat, text)
-    assert len(tree) == 1 and [row["type"] for row in tree[0]["on_fail"]] == ["damage", "condition"]
-    assert tree[0]["on_success"][0]["type"] == "half_damage"
-    # Damage printed before the save is not gated by it.
-    before = nest_saves([{"type": "damage", "dice": "1d6"}, {"type": "save", "ability": "con"}, {"type": "condition", "condition": "poisoned"}])
-    assert before[0]["type"] == "damage" and before[1]["on_fail"][0]["condition"] == "poisoned"
-
-
-def test_cl_and_realm_damage_tables_are_read():
-    cl = "| Cultivation Level | Damage |\n| --- | ---: |\n| CL 1-4 | 1d8 Psychic |\n| CL 5-10 | 2d8 Psychic |\n| CL 11-16 | 3d8 |"
-    assert cl_dice_table(cl) == [[1, 4, 1, 8], [5, 10, 2, 8], [11, 16, 3, 8]]
-    realm = ("| Realm | Safe |\n|---|---:|\n| Mortal | 1d10 + mod |\n| Foundation | 2d10 + mod |\n| Core Formation | 3d10 |\n"
-             "| Realm | Unbound |\n| Mortal | 2d10 |\n| Foundation | 4d10 |")
-    assert cl_dice_table(realm) == [[1, 4, 1, 10], [5, 9, 2, 10], [10, 14, 3, 10]]  # the first (safe) table
 
 
 def _mechanic(key, name, economy, effects, modifier=None, cost=None):
     mechanic = {"mechanic_id": key, "name": name, "aspect_id": "tianxia.aspect.water", "kind": "talent",
                 "activation": {"economy": economy}, "effects": effects, "riders": [], "range": {"kind": "feet", "feet": 30},
                 "area": None, "duration": {"kind": "instant"}, "cost": cost or [], **({"modifier": modifier} if modifier else {})}
-    seal_on_hit({"mechanic": mechanic})
     return mechanic
 
 
@@ -67,7 +31,7 @@ AUTHORITY = {"mechanics": {
         "effects": [{"type": "save", "ability": "str", "on_fail": [{"type": "condition", "condition": "grappled"}], "on_success": []}]}),
     "EDGE": _mechanic("EDGE", "Cutting Current", "passive", [], {
         "targets": ["Water Lash"], "scope": "named", "when": "hit", "optional": False, "limit": "none", "damage_type": "slashing",
-        "effects": [{"type": "extra_damage", "formula": "pb", "damage_types": ["slashing"]}]}),
+        "effects": [{"type": "extra_damage", "on_hit_bonus": None, "formula": "pb", "damage_types": ["slashing"]}]}),
     "STREAM": _mechanic("STREAM", "Flowing Response", "reaction", []),
     "WRIST": _mechanic("WRIST", "Hand on the Wrist", "passive", [], {
         "targets": ["Flowing Response"], "scope": "named", "when": "success", "optional": False, "limit": "none",
@@ -116,13 +80,12 @@ def test_variants_are_capped_per_ability():
     for index in range(16):
         mechanics[f"M{index}"] = _mechanic(f"M{index}", f"Mod {index}", "passive", [], {
             "targets": ["Water Lash"], "scope": "named", "when": "hit", "optional": True, "limit": "none", "extra_cp": 1,
-            "effects": [{"type": "extra_damage", "flat": index + 1}]})
+            "effects": [{"type": "extra_damage", "on_hit_bonus": None, "flat": index + 1}]})
     apply_modifiers(built, list(mechanics), mechanics, "qi", {"qi": 10})
     assert len(built["LASH"]["variants"]) == 12
 
 
 def _engine_with(typed: dict, seed: str) -> tuple[Gate2Engine, str]:
-    seal_on_hit({"typed": typed})
     engine = factory_engine(seed)
     actor = engine.state.actors[engine.state.current_actor_id]
     action = ActionDefinition(source_definition_id="action:typed.test", display_name="Typed test", owner_id=actor.entity_id,
@@ -180,10 +143,10 @@ def test_free_options_are_always_used_and_printed_costs_count():
         "LASH": AUTHORITY["mechanics"]["LASH"],
         "FREE": _mechanic("FREE", "Sharp Current", "passive", [], {
             "targets": ["Water Lash"], "scope": "named", "when": "hit", "optional": True, "limit": "none",
-            "effects": [{"type": "extra_damage", "flat": 2}]}),
+            "effects": [{"type": "extra_damage", "on_hit_bonus": None, "flat": 2}]}),
         "CUT": _mechanic("CUT", "Reflection Cut", "passive", [], {
             "targets": [], "scope": "any_aspect_technique", "when": "hit", "optional": True, "limit": "none",
-            "precondition": "Requires 1 Mirror Trace", "effects": [{"type": "extra_damage", "formula": "pb"}]}),
+            "precondition": "Requires 1 Mirror Trace", "effects": [{"type": "extra_damage", "on_hit_bonus": None, "formula": "pb"}]}),
     }
     built = {"LASH": {"action_id": "a:lash", "name": "Water Lash", "economy": "action", "target_kind": "HOSTILE_ENTITY", "range_ft": 30,
                       "costs": [], "typed": {"effects": LASH, "riders": [], "numbers": {"pb": 4}}, "mechanic": mechanics["LASH"], "modifiers": []}}
@@ -194,19 +157,6 @@ def test_free_options_are_always_used_and_printed_costs_count():
     assert len(variants) == 1 and ("foundation.resource.mirror", 1) in variants[0]["costs"]
 
 
-def test_one_effect_stated_twice_runs_once():
-    """Owner 2026-09-26 tournament check: Wind Lash's typing carried its push five times."""
-    from factory_authoring.typed_structure import dedupe
-
-    push = {"type": "forced_movement", "applies_to": "target", "distance_ft": 10}
-    tree = dedupe([{"type": "attack", "on_hit": [push, dict(push), {"type": "condition", "condition": "reaction_denied"},
-                                                 {"type": "reaction_denied"}, {**push, "distance_ft": 5}]}])
-    assert [row.get("distance_ft") for row in tree[0]["on_hit"] if row["type"] == "forced_movement"] == [10, 5]
-    assert sum(1 for row in tree[0]["on_hit"] if "reaction_denied" in (row.get("type"), row.get("condition"))) == 1
-    # A distance written as "speed" (move up to your speed) is a value like any other.
-    assert len(dedupe([{"type": "movement", "distance_ft": "speed"}, {"type": "movement", "distance_ft": "speed"}])) == 1
-
-
 def test_a_aspects_broad_modifier_stays_in_its_aspect():
     """Owner 2026-09-26 tournament check: a Barrage talent rode a Qi Path feature."""
     mechanics = {
@@ -214,7 +164,7 @@ def test_a_aspects_broad_modifier_stays_in_its_aspect():
         "ARM": {**_mechanic("ARM", "Domain Armament", "bonus_action", LASH), "aspect_id": None, "path_id": "tianxia.path.qi_cultivation"},
         "SCAV": {**_mechanic("SCAV", "Battlefield Scavenger", "passive", [], {
             "targets": [], "scope": "any_attack", "when": "hit", "optional": True, "limit": "none", "extra_cp": 1,
-            "effects": [{"type": "extra_damage", "flat": 2}]}), "aspect_id": "tianxia.aspect.barrage"},
+            "effects": [{"type": "extra_damage", "on_hit_bonus": None, "flat": 2}]}), "aspect_id": "tianxia.aspect.barrage"},
     }
     built = {key: {"action_id": f"a:{key}", "name": mechanics[key]["name"], "economy": "action", "target_kind": "HOSTILE_ENTITY",
                    "range_ft": 30, "costs": [], "typed": {"effects": LASH, "riders": [], "numbers": {"pb": 4}}, "mechanic": mechanics[key],
@@ -225,7 +175,6 @@ def test_a_aspects_broad_modifier_stays_in_its_aspect():
 
 def test_reusing_an_ability_refreshes_its_bonus_instead_of_stacking():
     """Owner 2026-09-26 tournament: Domain Armament's +2 AC stacked every turn (AC 18 -> 42, fights hit the round limit)."""
-    from factory_authoring.typed_structure import dedupe
 
     armor = {"effects": [{"type": "ac_bonus", "applies_to": "self", "amount": 2}], "numbers": {"pb": 4}, "duration": {"kind": "minutes", "amount": 1}}
     engine, actor_id = _engine_with(armor, "TYPED-REFRESH")
@@ -238,61 +187,6 @@ def test_reusing_an_ability_refreshes_its_bonus_instead_of_stacking():
         ctx = Context(engine, actor, engine.action_catalog["action:typed.test"], None, armor, [], None)
         typed_executor.run_effects(ctx, armor["effects"])
     assert engine._ac_modifier(actor) == 2
-    # The parser's "amount" and a model's "flat" are the same bonus.
-    assert len(dedupe([{"type": "ac_bonus", "amount": 2}, {"type": "ac_bonus", "applies_to": "self", "flat": 2}])) == 1
-
-
-def test_a_header_after_an_intro_sentence_is_still_read():
-    """Owner 2026-09-26 tournament: Coagulate's "Cost: 1 CP" came after an intro line and was lost (it ran free)."""
-    from factory_authoring.typed_mechanics import parse_header
-
-    text = ("#### Coagulate - Thread Talent\nWhen you learn the Blood aspect, you learn Coagulate automatically.\n"
-            "Action Type: Bonus Action\nFactory Combat Bucket: bonus_action\nRange: 30 feet\nCost: 1 CP\nChoose one:\n"
-            "grant Temporary HP equal to Proficiency Bonus.")
-    header, body = parse_header(text.splitlines())
-    assert header["cost"] == "1 CP" and header["action_type"] == "Bonus Action" and header["range"] == "30 feet"
-    assert not any(line.startswith("Cost:") for line in body)
-
-
-def test_a_part_of_a_split_ability_reads_its_own_printed_header():
-    """Reason: every split part takes its cost, range and duration from here; read wrong, hundreds of abilities run free."""
-    from factory_authoring.typed_mechanics import header_mechanics, part_header
-
-    def part(line, heading="### Seals *(Action, 60 ft, Conc 1 min)*"):
-        header = header_mechanics(part_header([heading], [line]), line)
-        return (header["activation"]["economy"], header["cost"], (header["range"] or {}).get("feet"),
-                header["duration"]["kind"], header["duration"]["concentration"], header.get("preparation_time"))
-
-    qi = lambda amount: [[{"resource": "cp", "amount": amount, "amount_formula": None}]]
-    assert part("- **Own Header *(Reaction, 30 ft, 10 min, no Conc, 3 CP)*:** Text.") == ("reaction", qi(3), 30, "minutes", False, None)
-    assert part("- **Only A Price *(2 CP)*:** Text.") == ("action", qi(2), 60, "minutes", True, None)
-    assert part("- **Slow Work *(Rite, 10 min, Touch, 7 days, 2 CP)*:** Text.", "### Rites")[3:] == ("days", False, "10 minutes")
-
-
-def test_a_parser_bonus_restated_with_its_qualifier_runs_once():
-    """Owner 2026-09-26 tournament: Domain Armament's "+2 AC" ran as an always-on self bonus beside the model's
-    "+2 AC against ranged attack rolls" for the protected creature."""
-    from factory_authoring.typed_structure import dedupe
-
-    parser = {"type": "ac_bonus", "amount": 2, "evidence": "+2 AC", "origin": "parser"}
-    model = {"type": "ac_bonus", "applies_to": "ally", "flat": 2, "on": "ranged attack rolls", "origin": "model",
-             "evidence": "The creature gains: `+2 AC against ranged attack rolls`"}
-    assert dedupe([parser, model]) == [model]
-    # A different number, or a phrase the model does not quote, is a different effect.
-    assert len(dedupe([{**parser, "amount": 3, "evidence": "+3 AC"}, model])) == 2
-    assert len(dedupe([parser, {**model, "evidence": "gains a bonus to AC against ranged attack rolls"}])) == 2
-
-
-def test_the_header_cost_is_not_charged_again_as_a_typed_spend():
-    """Owner 2026-09-26 tournament: Talisman Recall's typing restated "Cost: 1 CP" as a spend, so it paid 2 CP."""
-    from factory_authoring.typed_structure import drop_cost_restatement
-
-    spend = {"type": "spend_resource", "flat": 1, "evidence": "Cost: 1 CP"}
-    other = {"type": "spend_resource", "flat": 1, "evidence": "you may spend 1 Mirror Trace"}
-    cost = [[{"resource": "cp", "amount": 1}]]
-    assert drop_cost_restatement([spend, other], cost) == [other]
-    assert drop_cost_restatement([{"type": "save", "on_fail": [spend], "on_success": []}], cost)[0]["on_fail"] == []
-    assert drop_cost_restatement([spend], []) == [spend]  # the header was not read: this is the only charge
 
 
 def test_an_ac_bonus_against_ranged_attacks_does_not_stop_a_sword():
@@ -322,13 +216,14 @@ def test_a_later_trigger_is_not_an_effect_of_using_the_ability():
     from combat import typed_executor
     from combat.gate2_runtime_models import ActionDefinition, EconomyKind
     from combat.typed_executor import Context
-    from factory_authoring.typed_structure import mark_deferred
 
-    essence = {"type": "gain_resource", "applies_to": "self", "flat": 1, "evidence": "when it drops to 0 HP, gain 1 Devoured Essence"}
-    oni = {"type": "extra_damage", "dice": {"count": 2, "sides": 6}, "damage_types": ["necrotic"],
+    essence = {"deferred": True, "type": "gain_resource", "applies_to": "self", "flat": 1, "evidence": "when it drops to 0 HP, gain 1 Devoured Essence"}
+    oni = {"type": "extra_damage", "deferred": True,
+           "on_hit_bonus": {"trigger": "hit", "limit": "once_per_turn", "bound": False, "named": False,
+                            "clause": " with an unarmed strike", "attach_to_attack": True}, "dice": {"count": 2, "sides": 6}, "damage_types": ["necrotic"],
            "evidence": "Once per turn when you hit with an unarmed strike, deal an additional `2d6` Necrotic damage instead"}
     now = {"type": "temp_hp", "flat": 5, "evidence": "gain 5 temporary HP"}
-    effects = mark_deferred([essence, oni, now])
+    effects = [essence, oni, now]
     assert [bool(row.get("deferred")) for row in effects] == [True, True, False]
 
     form = {"effects": effects, "numbers": {"pb": 4}, "duration": {"kind": "minutes", "amount": 1}}

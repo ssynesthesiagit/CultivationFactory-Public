@@ -1,0 +1,3923 @@
+{
+ "TAL_FORCE_COUNTERPRESSURE": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": [
+    {
+     "includes_self": true,
+     "kind": "ally_damaged",
+     "range_ft": 5
+    },
+    {
+     "includes_self": true,
+     "kind": "ally_forced_moved",
+     "range_ft": 5
+    },
+    {
+     "conditions": [
+      "prone"
+     ],
+     "includes_self": true,
+     "kind": "ally_condition_gained",
+     "range_ft": 5
+    }
+   ],
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "where": {
+      "within_ft": 5,
+      "or_mark": "Pressure Anchor"
+     }
+    },
+    {
+     "kind": "ally_forced_moved",
+     "includes_self": true,
+     "where": {
+      "within_ft": 5,
+      "or_mark": "Pressure Anchor"
+     }
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Cushion the Blow",
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        40,
+        4,
+        10
+       ]
+      ]
+     }
+    ],
+    "answers": [
+     "ally_damaged"
+    ]
+   },
+   {
+    "label": "Refuse the Movement",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "distance_ft_by_cl": [
+       [
+        1,
+        4,
+        10
+       ],
+       [
+        5,
+        9,
+        15
+       ],
+       [
+        10,
+        14,
+        20
+       ],
+       [
+        15,
+        40,
+        30
+       ]
+      ]
+     }
+    ],
+    "answers": [
+     "ally_forced_moved"
+    ]
+   }
+  ]
+ },
+ "TAL_FORCE_CUSHION_THE_BLOW": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Counterpressure"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   }
+  ]
+ },
+ "TAL_FORCE_DISMISS_ANCHOR": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_FORCE_DISMISS_ANCHOR#force_barriers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_FORCE_DISMISS_ANCHOR#force_limit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_FORCE_DISMISS_ANCHOR#pressure_anchor": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "target": {
+   "kind": "self"
+  },
+  "while_active": [
+   {
+    "name": "Dismiss Anchor",
+    "economy": "no_action",
+    "any_times": true,
+    "range": {
+     "kind": "self"
+    },
+    "target": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Pressure Anchor",
+      "only": true,
+      "uses_up": true,
+      "reach_ft": 1000
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_FORCE_IMPACT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Ranged",
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Pressure Anchor",
+      "reach_ft": 60
+     },
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          40,
+          4,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 5,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "instant",
+        "direction": "away_center",
+        "force_limit": true,
+        "optional_distance_ft": true
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Melee",
+    "range": {
+     "kind": "touch",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Pressure Anchor",
+      "reach_ft": 60
+     },
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          40,
+          4,
+          10
+         ]
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 5,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 5,
+        "on": "",
+        "duration": "instant",
+        "direction": "away_center",
+        "force_limit": true,
+        "optional_distance_ft": true
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_FORCE_REFUSE_THE_MOVEMENT": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "forced_movement",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "instant",
+    "distance_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      9,
+      15
+     ],
+     [
+      10,
+      14,
+      20
+     ],
+     [
+      15,
+      40,
+      30
+     ]
+    ]
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "prone"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "one saving throw or contested check made to resist that prone condition"
+     },
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "one saving throw or contested check made to resist that Prone condition",
+    "duration": "special"
+   }
+  ]
+ },
+ "TAL_FORCE_SET_ANCHOR": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "a willing creature, unattended object, or 5-ft surface"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Willing creature",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Pressure Anchor",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      },
+      "limit": "pb"
+     }
+    ],
+    "target": {
+     "kind": "ally",
+     "requires_state": "not self"
+    }
+   },
+   {
+    "label": "Object or 5-foot surface",
+    "area": {
+     "shape": "square",
+     "size_ft": 5
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Pressure Anchor",
+      "mark": "Pressure Anchor",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      },
+      "mark_limit": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.barriers_counters_movement": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.force.barriers_counters_movement#momentary_rampart": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "where": {
+      "on": "self"
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "where": {
+      "within_ft": 5,
+      "or_mark": "Pressure Anchor"
+     }
+    },
+    {
+     "kind": "technique_used",
+     "where": {
+      "on": "team",
+      "area": [
+       "line"
+      ],
+      "within_ft": 5,
+      "or_mark": "Pressure Anchor"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "interpose",
+    "wall": {
+     "length_ft": 5,
+     "height_ft": 5,
+     "material": "glass",
+     "see_through": true,
+     "blocks_movement": true,
+     "object": {
+      "ac": "14+pb",
+      "hp": "3*cl",
+      "scope": "wall",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     },
+     "stops_incorporeal": true
+    }
+   }
+  ]
+ },
+ "tianxia.talent.force.barriers_counters_movement#pressure_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 5,
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   }
+  ]
+ },
+ "tianxia.talent.force.barriers_counters_movement#recoil_ward": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "direction": "away",
+        "force_limit": true
+       }
+      ]
+     }
+    ],
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "about": "attacker",
+    "within_ft": 30,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.barriers_counters_movement#single_breath_foothold": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "starts_falling",
+     "where": {
+      "on": "ally",
+      "within_ft": 5,
+      "or_mark": "Pressure Anchor"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "force_foothold",
+    "label": "Standing on a Force platform",
+    "applies_to": "target",
+    "rule": {
+     "flight_suspended": 1
+    },
+    "duration": "until_start_of_your_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.force.body_conducted_impact_1_turn_on_melee_hit_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You hit with one melee weapon attack, unarmed strike, or natural weapon attack",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "effects": [],
+   "extra_cp": 1,
+   "group": "Impact Talent",
+   "limit": "once_per_turn",
+   "optional": true,
+   "options": [
+    {
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [],
+       "direction": "away",
+       "distance_ft": 5,
+       "duration": "instant",
+       "flat": 0,
+       "force_limit": true,
+       "formula": "none",
+       "on": "",
+       "type": "forced_movement"
+      }
+     ],
+     "label": "Push 5 ft"
+    },
+    {
+     "effects": [
+      {
+       "ability": "none",
+       "applies_to": "target",
+       "condition": "none",
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ],
+       "distance_ft": 0,
+       "duration": "instant",
+       "flat": 0,
+       "formula": "pb",
+       "on": "",
+       "on_hit_bonus": null,
+       "type": "extra_damage"
+      }
+     ],
+     "label": "Add +PB Force or Bludgeoning"
+    }
+   ],
+   "precondition": "",
+   "scope": "attack_or_aspect_technique",
+   "targets": [],
+   "when": "hit",
+   "scope_filter": {
+    "attack_flags": [
+     "weapon",
+     "unarmed",
+     "melee",
+     "cultivation_melee"
+    ]
+   }
+  }
+ },
+ "tianxia.talent.force.brace_from_both_ends": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "movement_prevented",
+    "by": "self",
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "about": "actor",
+    "effects": [
+     {
+      "type": "state",
+      "name": "kinetic_reservoir",
+      "label": "Kinetic Reservoir",
+      "applies_to": "self",
+      "holds": "trigger_damage",
+      "most": "5*cl",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "options": [
+     {
+      "label": "Brace from Both Ends",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 5
+        }
+       ]
+      ],
+      "answers": [
+       "ally_damaged",
+       "ally_forced_moved"
+      ],
+      "effects": [
+       {
+        "type": "same_effects",
+        "of": "TAL_FORCE_COUNTERPRESSURE",
+        "option": "Cushion the Blow"
+       },
+       {
+        "type": "same_effects",
+        "of": "TAL_FORCE_COUNTERPRESSURE",
+        "option": "Refuse the Movement"
+       }
+      ]
+     }
+    ],
+    "set": {
+     "share_defense": {
+      "area": "Pressure Anchor",
+      "within_ft": 90,
+      "radius_ft": 10,
+      "name": "Brace From Both Ends",
+      "price": 5
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.force.clinging_anchor_anchor_augment_1_cp_conc_1_min": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Impact"
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Impact"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   },
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "mark",
+       "mark": "Pressure Anchor",
+       "applies_to": "target",
+       "duration": {
+        "kind": "concentration"
+       },
+       "repeat_save": {
+        "ability": "str",
+        "when": "end"
+       }
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.force.compression_field_pressure_pin_force_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.force.compression_field_pressure_pin_force_wall#compression_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5236fd62b2ca0e7c51fe9d0e3dfc949a60f29543c5e1220e9b0d5591f2360925": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 60
+   },
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "distance_ft": 15,
+    "duration": "concentration",
+    "difficult": "hostile",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "damage_types": [],
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.compression_field_pressure_pin_force_wall#force_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 15
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 60
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "name": "Force Wall",
+    "wall": {
+     "length_ft": 30,
+     "height_ft": 10,
+     "material": "glass",
+     "see_through": true,
+     "blocks_movement": true,
+     "object": {
+      "ac": "15+pb",
+      "hp": "6*cl",
+      "scope": "section",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     },
+     "stops_incorporeal": true
+    }
+   }
+  ]
+ },
+ "tianxia.talent.force.compression_field_pressure_pin_force_wall#pressure_pin": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 10
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 60
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "damage_types": [],
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.court_of_the_answering_world_force_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2f41288771bb9f33cd540baa57802ef10dabbcbb4dd8a05725a8652e89ddfe42": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "menu",
+    "id": "force_court_fail",
+    "count": 1,
+    "name": "Court of the Answering World",
+    "label": "Failed Save: choose one",
+    "options": [
+     "Push 10 feet",
+     "Knock Prone",
+     "Speed 0"
+    ],
+    "default": [
+     "Knock Prone"
+    ],
+    "cast_only": true
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "force",
+           "bludgeoning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "flat": 10,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 10,
+          "on": "",
+          "duration": "instant",
+          "menu": "force_court_fail",
+          "option": "Push 10 feet",
+          "force_limit": true
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "prone",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "menu": "force_court_fail",
+          "option": "Knock Prone"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "becomes": 0,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN",
+          "menu": "force_court_fail",
+          "option": "Speed 0"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "is": [
+       "grounded"
+      ]
+     }
+    ],
+    "follows_owner": true,
+    "difficult": {
+     "who": "hostile",
+     "is": [
+      "grounded"
+     ]
+    },
+    "recipient_text": "- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`3d8` Force or Bludgeoning** plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success)",
+    "inside": [
+     {
+      "id": "answering_world_allies",
+      "who": "ally",
+      "name": "Court of the Answering World",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "forced_movement",
+         "prone"
+        ]
+       },
+       "step_after_enemy_miss_ft": 5,
+       "fall_damage_less": "pb",
+       "slam_damage_less": "pb"
+      }
+     },
+     {
+      "id": "answering_world_walls",
+      "who": "hostile",
+      "name": "Court of the Answering World: Disadvantage against its Barriers",
+      "rule": {
+       "attacks_your_walls": "DISADVANTAGE"
+      }
+     }
+    ],
+    "profile": {
+     "counts_as": [
+      "Pressure Anchor"
+     ]
+    }
+   },
+   {
+    "type": "state",
+    "name": "answering_world",
+    "label": "Court of the Answering World",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Pressure Step in the Court",
+    "state": "answering_world",
+    "economy": "bonus_action",
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "general_flight",
+      "applies_to": "self",
+      "speed_ft": 5,
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "no_opportunity_attacks": true,
+      "ignore_difficult_terrain": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.force_mantle_anchored_passage_rising_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 2,
+    "evidence": "+2 AC"
+   }
+  ]
+ },
+ "tianxia.talent.force.force_mantle_anchored_passage_rising_step#anchored_passage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Set Anchor"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FORCE_SET_ANCHOR"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "ally",
+      "range_ft": 60,
+      "allow_decline": true,
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Pressure Anchor",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        },
+        "limit": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.force_mantle_anchored_passage_rising_step#force_mantle": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws and contested checks made to resist forced movement or being knocked prone"
+     },
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws and contested checks made to resist forced movement or being knocked Prone",
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "force_mantle",
+    "label": "Force Mantle",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "force_mantle",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.force_mantle_anchored_passage_rising_step#rising_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.force.barriers_counters_movement#pressure_step"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": 1,
+       "who": "ally",
+       "exclude_self": true,
+       "range_ft": 5,
+       "allow_decline": true,
+       "choice_prompt": "{action}: {actor} brings willing allies along",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": 30,
+         "no_opportunity_attacks": true
+        }
+       ]
+      },
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": 5,
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "movement",
+       "applies_to": "self",
+       "distance_ft": 30,
+       "no_opportunity_attacks": true,
+       "ignore_difficult_terrain": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.force.ground_answering_palm_cascading_collision_impact": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "fall Prone"
+   }
+  ]
+ },
+ "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#cascading_collision": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "collided",
+    "into": "creature",
+    "by": "self",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "both",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "of": [
+     "TAL_FORCE_IMPACT"
+    ],
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 2
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#ground_answering_palm": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "line",
+   "size_ft": 30,
+   "width_ft": 5,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "4b61eb9956daea82f312439a561184057b58c5b881eb4e83010d7d86303aa7c3": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 60
+   },
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        7,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ],
+    "all_creatures": true
+   }
+  ]
+ },
+ "tianxia.talent.force.hammerfall_impact_augment_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Impact"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "flat": 5,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 5,
+     "on": "",
+     "duration": "instant",
+     "force_limit": true,
+     "on_collision": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "formula": "pb",
+       "damage_types": [
+        "bludgeoning"
+       ],
+       "collision": "surface"
+      }
+     ]
+    },
+    {
+     "type": "save",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "str",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "prone",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant"
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "knocked Prone"
+   }
+  ]
+ },
+ "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#heaven_crushing_palm": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "173805783e486977e0cb2854aedf7046923dbae32d826f8d0d61c1026ae8a023": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 25,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 25,
+      "on": "",
+      "duration": "instant",
+      "direction": "away_center",
+      "force_limit": true
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#ten_thousand_rebounds": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "ten_thousand_rebounds",
+      "label": "Ten Thousand Rebounds",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "about": "actor",
+    "limit": "fight",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 6
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "on": "team",
+    "within_ft": 30,
+    "types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "to": "actor",
+    "while": "ten_thousand_rebounds",
+    "effects": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "state.rebounded"
+      ],
+      "effects": [],
+      "otherwise": [
+       {
+        "type": "state",
+        "name": "rebounded",
+        "label": "Struck by the Ten Thousand Rebounds",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "direction": "away",
+          "force_limit": true
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#unanswerable_rampart": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "where": {
+      "on": "self"
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "where": {
+      "within_ft": 120
+     }
+    },
+    {
+     "kind": "technique_used",
+     "where": {
+      "on": "team",
+      "area": [
+       "line",
+       "cone"
+      ],
+      "within_ft": 120
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "interpose",
+    "wall": {
+     "length_ft": 60,
+     "height_ft": 30,
+     "material": "glass",
+     "see_through": true,
+     "blocks_movement": true,
+     "object": {
+      "ac": "18+pb",
+      "hp": "12*cl",
+      "scope": "wall",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     },
+     "stops_incorporeal": true
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.force.immovable_anchor_pressure_sense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.force.immovable_anchor_pressure_sense#immovable_anchor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.force.immovable_anchor_pressure_sense#pressure_sense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "fall Prone"
+   },
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#invisible_mountain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8d40b18cfd682f947aa5c48bebc99cc5ea4b13cbd4753c4dc22d73fee0c4d4e9": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 90
+   },
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 20,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "enemies entering or starting turn inside save (Strength)",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            16,
+            5,
+            8
+           ],
+           [
+            17,
+            40,
+            6,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "duration": "instant"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "fly",
+          "flat": -999,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "difficult": "hostile"
+   }
+  ]
+ },
+ "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#meridian_of_impact": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 10,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8e83e3202a1004607b033514dc3a39360eb8d8d5f0b0e66c9d1272dc09fcbdbb": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 60
+   },
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "all_creatures": true
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 8,
+     "sides": 8
+    },
+    "damage_types": [
+     "force",
+     "bludgeoning"
+    ],
+    "multiplier": 2
+   }
+  ]
+ },
+ "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#rampart_of_still_air": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 90
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "wall": {
+     "ring": true,
+     "blocks_movement": true,
+     "see_through": true,
+     "height_ft": 15,
+     "material": "glass",
+     "object": {
+      "ac": "16+pb",
+      "hp": "8*cl",
+      "scope": "wall",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ],
+      "resist": [
+       "ACID",
+       "BLUDGEONING",
+       "COLD",
+       "FIRE",
+       "LIGHTNING",
+       "NECROTIC",
+       "PIERCING",
+       "RADIANT",
+       "SLASHING",
+       "THUNDER"
+      ]
+     },
+     "stops_incorporeal": true
+    }
+   }
+  ]
+ },
+ "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#kinetic_reservoir": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "kinetic_reservoir",
+      "label": "Kinetic Reservoir",
+      "applies_to": "self",
+      "holds": "trigger_damage",
+      "most": "5*cl",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "about": "actor"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "held_in_kinetic_reservoir",
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.kinetic_reservoir"
+       }
+      ]
+     }
+    ],
+    "of": [
+     "TAL_FORCE_IMPACT",
+     "tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp",
+     "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#ground_answering_palm",
+     "tianxia.talent.force.returning_impact_counter_augment"
+    ],
+    "while": "kinetic_reservoir"
+   }
+  ]
+ },
+ "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#rebounding_passage": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "ally",
+    "exclude_self": true,
+    "range_ft": 10,
+    "allow_decline": true,
+    "choice_prompt": "{action}: {actor} brings willing allies along",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 60,
+      "no_opportunity_attacks": true
+     }
+    ]
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 5,
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 60,
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   }
+  ]
+ },
+ "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#unbroken_brace": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.force.one_finger_holds_back_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": [
+    {
+     "includes_self": true,
+     "kind": "ally_attacked",
+     "range_ft": 120
+    }
+   ],
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "where": {
+      "within_ft": 120
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "where": {
+      "within_ft": 120
+     }
+    },
+    {
+     "kind": "technique_used",
+     "where": {
+      "on": "team",
+      "area": [
+       "line",
+       "cone",
+       "sphere",
+       "cube",
+       "cylinder",
+       "square"
+      ],
+      "within_ft": 120
+     }
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "effects": [
+   {
+    "type": "interpose",
+    "wall": {
+     "length_ft": 60
+    },
+    "rebound": [
+     {
+      "type": "choose_effects",
+      "count": 1,
+      "allow_decline": true,
+      "name": "One Finger Holds Back Heaven",
+      "result": "is stopped",
+      "options": [
+       {
+        "label": "Send the force back at its source",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 19,
+             "sides": 10
+            },
+            "damage_types": [
+             "force"
+            ]
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "direction": "away"
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.force.returning_impact_counter_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damage_reduced",
+    "by": "self",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "trigger_damage",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          0,
+          8
+         ],
+         [
+          10,
+          40,
+          2,
+          8
+         ]
+        ],
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "direction": "away",
+        "force_limit": true
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "about": "attacker",
+    "within_ft": 60,
+    "types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "force"
+    ],
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 2
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.shockwave_action_origin_self_or_anchor_within_60_ft_10_ft_sphere_enemies_only_2_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f80edf3152257c5307344d3c9bbaaee295bd411962f4c34b6e06f9be4ba6e1af": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "mark": "Pressure Anchor",
+    "reach_ft": 60
+   },
+   {
+    "type": "rider_choose_area_recipients"
+   },
+   {
+    "type": "save",
+    "recipient_text": "enemies only",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        3,
+        6
+       ],
+       [
+        5,
+        9,
+        5,
+        6
+       ],
+       [
+        10,
+        14,
+        7,
+        6
+       ],
+       [
+        15,
+        40,
+        9,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "direction": "away_center",
+      "force_limit": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.force.sundering_pressure_impact_augment_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "text",
+     "text": "+1 CP"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Impact"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "if_creature_kind",
+     "kinds": [
+      "construct"
+     ],
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "force",
+        "bludgeoning"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 10
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.force.the_distance_between_palms": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "marked places 2 120 Pressure Anchor"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "sight": false,
+    "range_ft": 0,
+    "from": [
+     "mark:Pressure Anchor"
+    ],
+    "to": [
+     "mark:Pressure Anchor"
+    ],
+    "may_include_first": true,
+    "area": {
+     "shape": "line",
+     "width_ft": 20
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 34,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward_center",
+        "distance_ft": 120
+       },
+       {
+        "type": "if_state",
+        "names": [
+         "kinetic_reservoir"
+        ],
+        "applies_to": "self",
+        "effects": [
+         {
+          "type": "paid_option",
+          "name": "Discharge Reservoir",
+          "ways": [
+           []
+          ],
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "formula": "held_in_kinetic_reservoir",
+            "damage_types": [
+             "force"
+            ],
+            "on_hit_bonus": null
+           },
+           {
+            "type": "remove_condition",
+            "condition": "state.kinetic_reservoir",
+            "applies_to": "self"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "midpoint": true,
+    "endpoints_ft": 120
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.force.world_bracing_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "one_minute",
+    "flat": 3,
+    "formula": "none",
+    "on": "",
+    "type": "ac_bonus"
+   },
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "force"
+    ],
+    "distance_ft": 0,
+    "duration": "one_minute",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "type": "resistance"
+   },
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "one_minute",
+    "flat": 0,
+    "formula": "none",
+    "on": "vs forced movement and Prone",
+    "roll_target": {
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "kind": "save",
+     "next": false,
+     "preview": {
+      "group": "vs forced movement and prone",
+      "kind": "save"
+     }
+    },
+    "type": "advantage"
+   },
+   {
+    "type": "state",
+    "name": "world_bracing_incarnation",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FORCE_IMPACT"
+    ],
+    "while": "world_bracing_incarnation",
+    "set": {
+     "options": [
+      {
+       "label": "Ranged",
+       "effects": [
+        {
+         "type": "origin_choice",
+         "mark": "Pressure Anchor",
+         "reach_ft": 60
+        },
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_ranged",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 10
+           },
+           "flat": 0,
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force",
+            "bludgeoning"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant"
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 15,
+           "on": "",
+           "duration": "instant",
+           "direction": "away_center",
+           "force_limit": true,
+           "optional_distance_ft": true
+          }
+         ],
+         "on_miss": []
+        }
+       ]
+      },
+      {
+       "label": "Melee",
+       "range": {
+        "kind": "touch",
+        "feet": 5
+       },
+       "effects": [
+        {
+         "type": "origin_choice",
+         "mark": "Pressure Anchor",
+         "reach_ft": 60
+        },
+        {
+         "type": "attack",
+         "attack_kind": "cultivation_melee",
+         "count": 1,
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 10
+           },
+           "flat": 0,
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force",
+            "bludgeoning"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant"
+          },
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 15,
+           "on": "",
+           "duration": "instant",
+           "direction": "away_center",
+           "force_limit": true,
+           "optional_distance_ft": true
+          }
+         ],
+         "on_miss": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "while": "world_bracing_incarnation",
+    "set": {
+     "options": [
+      {
+       "label": "Cushion the Blow",
+       "effects": [
+        {
+         "type": "damage_modifier",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "count_formula": null,
+          "sides": 10,
+          "bonus": null,
+          "bonus_formula": null
+         },
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 0,
+         "on": "",
+         "duration": "instant",
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           10
+          ],
+          [
+           5,
+           9,
+           2,
+           10
+          ],
+          [
+           10,
+           14,
+           3,
+           10
+          ],
+          [
+           15,
+           40,
+           4,
+           10
+          ]
+         ]
+        },
+        {
+         "type": "temp_hp",
+         "applies_to": "self",
+         "formula": "double_pb"
+        }
+       ]
+      },
+      {
+       "label": "Refuse the Movement",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "none",
+         "distance_ft": 10,
+         "on": "",
+         "duration": "instant",
+         "distance_ft_by_cl": [
+          [
+           1,
+           4,
+           10
+          ],
+          [
+           5,
+           9,
+           15
+          ],
+          [
+           10,
+           14,
+           20
+          ],
+          [
+           15,
+           40,
+           30
+          ]
+         ]
+        },
+        {
+         "roll_target": {
+          "kind": "save",
+          "next": false,
+          "against": [
+           "prone"
+          ],
+          "abilities": [],
+          "preview": {
+           "kind": "save",
+           "group": "one saving throw or contested check made to resist that prone condition"
+          },
+          "inside": {
+           "exclude": true
+          }
+         },
+         "type": "advantage",
+         "applies_to": "target",
+         "flat": 0,
+         "formula": "none",
+         "damage_types": [],
+         "ability": "none",
+         "condition": "prone",
+         "distance_ft": 0,
+         "on": "one saving throw or contested check made to resist that Prone condition",
+         "duration": "instant"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.force.returning_wave_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FORCE_COUNTERPRESSURE"
+    ],
+    "plus_range_ft": 30
+   },
+   {
+    "of": [
+     "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#kinetic_reservoir"
+    ],
+    "rows": {
+     "extra_damage": {
+      "formula": "held_in_kinetic_reservoir+pb"
+     }
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.force.compression_field_pressure_pin_force_wall",
+    "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact",
+    "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds"
+   ]
+  }
+ },
+ "version.force.still_air_architect": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FORCE_IMPACT"
+    ],
+    "drop": [
+     "damage"
+    ]
+   },
+   {
+    "of": [
+     "TAL_FORCE_SET_ANCHOR"
+    ],
+    "plus_range_ft": 30
+   },
+   {
+    "of": [
+     "tianxia.talent.force.barriers_counters_movement#momentary_rampart",
+     "tianxia.talent.force.compression_field_pressure_pin_force_wall#force_wall",
+     "tianxia.talent.force.invisible_mountain_rampart_of_still_air_meridian_of_impact#rampart_of_still_air",
+     "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#unanswerable_rampart"
+    ],
+    "wall": {
+     "plus": {
+      "hp": "pb"
+     }
+    },
+    "zone": {
+     "at_once": 2,
+     "profile": {
+      "counts_as": "force barrier"
+     }
+    }
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.force.sundering_pressure_impact_augment_1_cp",
+    "tianxia.talent.force.ground_answering_palm_cascading_collision_impact#cascading_collision",
+    "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#heaven_crushing_palm"
+   ]
+  }
+ }
+}

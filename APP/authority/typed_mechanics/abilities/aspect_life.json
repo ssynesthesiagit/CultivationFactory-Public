@@ -1,0 +1,4177 @@
+{
+ "LIFE_BASE_BORROWED_BREATH": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "One living creature"
+  },
+  "effects": [
+   {
+    "type": "stabilize",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "effect_slot": "life_delayed_vitality"
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "pb",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "special",
+    "cap_at_missing_hp": true,
+    "effect_slot": "life_delayed_vitality"
+   }
+  ]
+ },
+ "LIFE_BASE_LIFE_INITIATION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "LIFE_BASE_MEND_THE_PULSE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One living creature"
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ],
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "unless_kind": {
+     "kinds": [
+      "undead",
+      "construct"
+     ],
+     "except_owner_modifier": "tianxia.talent.life.esoteric_vitality"
+    },
+    "effect_slot": "life_delayed_vitality"
+   }
+  ]
+ },
+ "LIFE_BASE_PURIFY_THE_PULSE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One living creature"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Remove Blinded",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "blinded",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "condition": "purified_pulse",
+      "condition_label": "Purified Pulse",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": "key_ability_modifier"
+      },
+      "rule": {
+       "condition_immunities": [
+        "blinded"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Remove Deafened",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "deafened",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "condition": "purified_pulse",
+      "condition_label": "Purified Pulse",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": "key_ability_modifier"
+      },
+      "rule": {
+       "condition_immunities": [
+        "deafened"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Remove Paralyzed",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "paralyzed",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "condition": "purified_pulse",
+      "condition_label": "Purified Pulse",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": "key_ability_modifier"
+      },
+      "rule": {
+       "condition_immunities": [
+        "paralyzed"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Remove Poisoned",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "poisoned",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "condition": "purified_pulse",
+      "condition_label": "Purified Pulse",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": "key_ability_modifier"
+      },
+      "rule": {
+       "condition_immunities": [
+        "poisoned"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Remove a disease",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "diseased"
+     }
+    ]
+   }
+  ]
+ },
+ "LIFE_BASE_READ_THE_PULSE": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One living creature"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Pulse Seal",
+    "applies_to": "ally",
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_MEND_THE_PULSE",
+     "LIFE_BASE_BORROWED_BREATH",
+     "LIFE_BASE_PURIFY_THE_PULSE"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Pulse Seal",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "LIFE_BASE_VITALITY_REBUKE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "60 feet",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "if_creature_kind",
+        "kinds": [
+         "unclean"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         }
+        ],
+        "else": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Touch",
+    "range": {
+     "kind": "touch",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "if_creature_kind",
+        "kinds": [
+         "unclean"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         }
+        ],
+        "else": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use a Life aspect ability on an ally other than yourself",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Read the Pulse",
+    "Mend the Pulse",
+    "Borrowed Breath",
+    "Purify the Pulse",
+    "Life Initiation",
+    "Reopen the Living Meridian",
+    "Wound Memory Suturing",
+    "Fount of Life",
+    "Latent Healing",
+    "One-Breath Resuscitation",
+    "Yellow-Spring Refusal Seal"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Adrenaline Surge",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "target_reaction",
+     "applies_to": "target",
+     "exclude_self": true,
+     "options": [
+      {
+       "label": "Weapon attack",
+       "when": "weapon_target",
+       "effects": [
+        {
+         "type": "granted_weapon_attack"
+        }
+       ]
+      },
+      {
+       "label": "Move",
+       "when": "can_move",
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "distance_ft": "speed"
+        }
+       ]
+      },
+      {
+       "label": "Stand up",
+       "when": "prone",
+       "effects": [
+        {
+         "type": "stand_up"
+        }
+       ]
+      },
+      {
+       "label": "Escape",
+       "when": "held",
+       "effects": [
+        {
+         "type": "escape_option_attempt"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.clear_physician_s_eye": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#deep_root_restoration": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Purify the Pulse",
+   "requirement": null,
+   "trigger": "When you use Purify the Pulse"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Purification",
+   "precondition": "you use Purify the Pulse",
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "conditions": [
+      "blinded",
+      "deafened",
+      "paralyzed",
+      "poisoned",
+      "diseased",
+      "frightened",
+      "charmed",
+      "captivated",
+      "stunned",
+      "restrained",
+      "grappled",
+      "petrified",
+      "burning",
+      "bleeding",
+      "sickened",
+      "silenced",
+      "slowed",
+      "numb",
+      "weakened",
+      "crippled"
+     ],
+     "select": "any",
+     "count": "all",
+     "on_success": "end"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#golden_marrow_regeneration": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#hundred_medicine_core": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "resource_capacity",
+      "resource_id": "resource:named.fount_of_life",
+      "bonus": "10*cl",
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "limit": "once_per_long_rest",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "dice": {
+       "bonus_formula": "cl"
+      },
+      "formula": "key_ability_modifier",
+      "into_resource": "resource:named.fount_of_life"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#life_preserving_diagnosis": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A Sealed Ally with a banked healing would drop to 0 Hit Points",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 10000,
+     "where": {
+      "subject": [
+       "marked pulse seal",
+       "marked latent mend"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Same plane"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Latent Mend",
+    "applies_to": "target"
+   },
+   {
+    "type": "same_effects",
+    "of": "LIFE_BASE_MEND_THE_PULSE"
+   }
+  ],
+  "target": {
+   "kind": "ally"
+  },
+  "answers": [
+   {
+    "name": "Life-Preserving Diagnosis: banked Borrowed Breath",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A Sealed Ally with a banked healing would drop to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 10000,
+      "where": {
+       "subject": [
+        "marked pulse seal",
+        "marked latent breath"
+       ]
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Latent Breath",
+      "applies_to": "target"
+     },
+     {
+      "type": "same_effects",
+      "of": "LIFE_BASE_BORROWED_BREATH"
+     }
+    ]
+   },
+   {
+    "name": "Life-Preserving Diagnosis: delay death",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A Sealed Ally would drop to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 10000,
+      "where": {
+       "subject": "marked pulse seal"
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1,
+       "amount_formula": null
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "death_delayed",
+      "label": "Death delayed: fights on at 0 Hit Points for one round",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      },
+      "rule": {
+       "fights_at_zero": true
+      },
+      "on_expire": [
+       {
+        "type": "fall_at_zero",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#minute_gate_resuscitation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "One-Breath Resuscitation"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#reopen_the_living_meridian": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "categories": [
+     "cp",
+     "talent",
+     "concentration",
+     "speech",
+     "breath",
+     "movement"
+    ],
+    "select": "any",
+    "check": {
+     "name": "Cultivation Check"
+    },
+    "on_success": "end",
+    "on_failure": "none"
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#reopen_the_living_meridian_wound_memory_suturing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#soul_in_the_body_treatment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Purify the Pulse on a target",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "repeat_save",
+     "applies_to": "target",
+     "conditions": [
+      "possessed"
+     ],
+     "count": 1,
+     "advantage": true
+    }
+   ],
+   "extra_cp": 2
+  }
+ },
+ "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#wound_memory_suturing": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Healing prevented or halved",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "modifiers": [
+       "healing_reduction"
+      ],
+      "check": {
+       "name": "Cultivation Check"
+      }
+     }
+    ]
+   },
+   {
+    "label": "No Temporary HP",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "conditions": [
+       "no_temp_hp"
+      ],
+      "check": {
+       "name": "Cultivation Check"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bleeding",
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "conditions": [
+       "bleeding"
+      ],
+      "check": {
+       "name": "Cultivation Check"
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.life.empathic_transfer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_PURIFY_THE_PULSE"
+    ],
+    "options": [
+     {
+      "label": "Remove Blinded, taken into yourself",
+      "cost": [],
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "blinded",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "blinded"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Deafened, taken into yourself",
+      "cost": [],
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "deafened",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "deafened",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "deafened",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "deafened"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Paralyzed, taken into yourself",
+      "cost": [],
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "paralyzed",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "paralyzed",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "paralyzed",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "paralyzed"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Poisoned, taken into yourself",
+      "cost": [],
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "poisoned",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "poisoned"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove a disease, taken into yourself",
+      "cost": [],
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "diseased",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "diseased",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "diseased"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.esoteric_vitality": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Mend the Pulse",
+    "Borrowed Breath",
+    "Read the Pulse",
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "Pulse",
+   "precondition": "",
+   "effects": []
+  }
+ },
+ "tianxia.talent.life.fount_of_life": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Bank Mend the Pulse",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "target": {
+     "text": "Self"
+    },
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "into_resource": "resource:named.fount_of_life"
+     }
+    ]
+   },
+   {
+    "label": "Release stored healing",
+    "range": {
+     "kind": "touch",
+     "feet": 5
+    },
+    "target": {
+     "text": "One creature"
+    },
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "from_resource": "resource:named.fount_of_life"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_invigorate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "target",
+    "flat_by_cl": [
+     [
+      1,
+      9,
+      10
+     ],
+     [
+      10,
+      14,
+      15
+     ],
+     [
+      15,
+      40,
+      20
+     ]
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Borrowed Breath"
+   ],
+   "optional": true,
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "flat_by_cl": [
+      [
+       1,
+       9,
+       10
+      ],
+      [
+       10,
+       14,
+       15
+      ],
+      [
+       15,
+       40,
+       20
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_mend": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Mend the Pulse",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "text:5 x your Cultivation Level + your key ability modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Mend the Pulse"
+   ],
+   "scope": "named",
+   "when": "replace_healing",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "healing",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "text:5 x your Cultivation Level + your key ability modifier",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#life_seal_reach": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Mend the Pulse, Borrowed Breath, or Purify the Pulse",
+   "requirement": null,
+   "trigger": "When you use Mend the Pulse, Borrowed Breath, or Purify the Pulse"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Mend the Pulse",
+    "Borrowed Breath",
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "a creature bearing your Pulse Seal",
+   "range_ft_by_cl": [
+    [
+     1,
+     9,
+     30
+    ],
+    [
+     10,
+     14,
+     60
+    ],
+    [
+     15,
+     40,
+     120
+    ]
+   ],
+   "target_requires_mark": "Pulse Seal"
+  },
+  "min_cl": 5
+ },
+ "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#pulse_array_treatment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Mend the Pulse",
+    "Borrowed Breath",
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "exclude_first": true,
+     "prefer": "all",
+     "automatic_recipients": "allies_and_self",
+     "count": "any",
+     "bearing_mark": "Pulse Seal",
+     "range_ft_by_cl": [
+      [
+       1,
+       9,
+       30
+      ],
+      [
+       10,
+       14,
+       60
+      ],
+      [
+       15,
+       40,
+       120
+      ]
+     ],
+     "effects": [
+      {
+       "type": "same_effects"
+      }
+     ]
+    }
+   ],
+   "optional": true,
+   "group": "Pulse Array",
+   "extra_cp": 2
+  }
+ },
+ "tianxia.talent.life.latent_healing": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One willing ally"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "ally",
+    "subject": "marked Latent Mend",
+    "effects": [
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Release the banked Mend the Pulse",
+        "of_user": true,
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Latent Mend",
+          "applies_to": "target"
+         },
+         {
+          "type": "same_effects",
+          "of": "LIFE_BASE_MEND_THE_PULSE"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "ally",
+    "subject": "marked Latent Breath",
+    "effects": [
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Release the banked Borrowed Breath",
+        "of_user": true,
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Latent Breath",
+          "applies_to": "target"
+         },
+         {
+          "type": "same_effects",
+          "of": "LIFE_BASE_BORROWED_BREATH"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Bank Mend the Pulse",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Latent Mend",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "until_long_rest"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Bank Borrowed Breath",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Latent Breath",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "until_long_rest"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.life_domain_hall_of_returning_breath_immortal_sanctuary_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a7a9edd1b5a622f65136c9cfcb9039ee77383da51cd07b814a4fed6875a2172c": "allies"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Hall of Returning Breath",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ]
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 60,
+      "on": "",
+      "inside": [
+       {
+        "id": "hall_of_returning_breath",
+        "name": "Hall of Returning Breath",
+        "who": "ally",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [],
+          "abilities": [
+           "CON"
+          ],
+          "next": false
+         },
+         "death_save_mode": {
+          "mode": "ADVANTAGE",
+          "first": false
+         },
+         "damage_resistances": [
+          "NECROTIC",
+          "POISON"
+         ]
+        },
+        "reading": "Allies inside have Advantage on death saving throws and Constitution saving throws"
+       }
+      ],
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "double_pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Pulse Seal",
+      "applies_to": "allies_in_area",
+      "duration": {
+       "kind": "until_removed"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sovereign Sanctuary",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 10
+      }
+     ]
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": false
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 60,
+      "on": "",
+      "inside": [
+       {
+        "id": "hall_of_returning_breath",
+        "name": "Hall of Returning Breath",
+        "who": "ally",
+        "rule": {
+         "save_against": {
+          "mode": "ADVANTAGE",
+          "against": [],
+          "abilities": [
+           "CON"
+          ],
+          "next": false
+         },
+         "death_save_mode": {
+          "mode": "ADVANTAGE",
+          "first": false
+         },
+         "damage_resistance_rules": [
+          {
+           "kind": "immunity",
+           "damage_types": [
+            "necrotic",
+            "poison"
+           ]
+          }
+         ],
+         "condition_immunities": [
+          "poisoned",
+          "diseased",
+          "exhaustion"
+         ]
+        },
+        "reading": "Allies inside have Advantage on death saving throws and Constitution saving throws"
+       }
+      ],
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "double_pb",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Pulse Seal",
+      "applies_to": "allies_in_area",
+      "duration": {
+       "kind": "until_removed"
+      }
+     },
+     {
+      "type": "state",
+      "name": "sovereign_sanctuary",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      },
+      "free_use": [
+       {
+        "of": [
+         "Mend the Pulse"
+        ],
+        "once": null,
+        "economy": "bonus_action"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An ally inside would drop to 0 Hit Points",
+     "trigger_reading": [
+      {
+       "kind": "ally_drop_to_zero",
+       "where": {
+        "while": "sovereign_sanctuary",
+        "subject": "near 0 life domain: hall of returning breath"
+       }
+      },
+      {
+       "kind": "drop_to_zero",
+       "where": {
+        "while": "sovereign_sanctuary",
+        "subject": "near 0 life domain: hall of returning breath"
+       }
+      }
+     ]
+    },
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.physician_s_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "effects": [
+    {
+     "type": "target_reaction",
+     "applies_to": "target",
+     "free": true,
+     "options": [
+      {
+       "label": "Stand up",
+       "when": "prone",
+       "effects": [
+        {
+         "type": "stand_up"
+        }
+       ]
+      },
+      {
+       "label": "Escape",
+       "when": "held",
+       "effects": [
+        {
+         "type": "escape_option_attempt",
+         "advantage": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.purification_mastery_resuscitation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.purification_mastery_resuscitation#break_enchantment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Purify the Pulse",
+   "requirement": null,
+   "modifies": "Purify the Pulse"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Purification",
+   "precondition": "you use Purify the Pulse",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "categories": [
+      "cp",
+      "talent",
+      "concentration",
+      "speech",
+      "breath",
+      "movement",
+      "charm"
+     ],
+     "select": "hostile",
+     "check": {
+      "name": "Cultivation Check"
+     },
+     "on_success": "end",
+     "on_failure": "suppress"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.purification_mastery_resuscitation#contagion_reversal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_PURIFY_THE_PULSE"
+    ],
+    "options": [
+     {
+      "label": "Remove Blinded, thrown onto an enemy",
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "prefer": "hostile_or_decline",
+          "count": 1,
+          "range_ft": 30,
+          "exclude_first": true,
+          "effects": [
+           {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "blinded",
+              "duration": "until_start_of_your_next_turn"
+             },
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "necrotic"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 8
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "blinded",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "blinded"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Deafened, thrown onto an enemy",
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "deafened",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "prefer": "hostile_or_decline",
+          "count": 1,
+          "range_ft": 30,
+          "exclude_first": true,
+          "effects": [
+           {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "deafened",
+              "duration": "until_start_of_your_next_turn"
+             },
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "necrotic"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 8
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "deafened",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "deafened"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Paralyzed, thrown onto an enemy",
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "paralyzed",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "prefer": "hostile_or_decline",
+          "count": 1,
+          "range_ft": 30,
+          "exclude_first": true,
+          "effects": [
+           {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "paralyzed",
+              "duration": "until_start_of_your_next_turn"
+             },
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "necrotic"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 8
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "paralyzed",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "paralyzed"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove Poisoned, thrown onto an enemy",
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "prefer": "hostile_or_decline",
+          "count": 1,
+          "range_ft": 30,
+          "exclude_first": true,
+          "effects": [
+           {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "poisoned",
+              "duration": "until_start_of_your_next_turn"
+             },
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "necrotic"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 8
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "poisoned",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "condition": "purified_pulse",
+        "condition_label": "Purified Pulse",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": "key_ability_modifier"
+        },
+        "rule": {
+         "condition_immunities": [
+          "poisoned"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "label": "Remove a disease, thrown onto an enemy",
+      "effects": [
+       {
+        "type": "if_condition",
+        "applies_to": "target",
+        "condition": "diseased",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "any",
+          "prefer": "hostile_or_decline",
+          "count": 1,
+          "range_ft": 30,
+          "exclude_first": true,
+          "effects": [
+           {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "diseased",
+              "duration": "until_start_of_your_next_turn"
+             },
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "necrotic"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 8
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "diseased"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.purification_mastery_resuscitation#greater_purification": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Purify the Pulse"
+  },
+  "cost": [],
+  "use_limit": "text:once per creature per long rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Greater Purification",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "exhaustion",
+     "amount": -1,
+     "applies_to": "target"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.purification_mastery_resuscitation#meridian_unbinding": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Purify the Pulse"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "conditions": [
+      "petrified",
+      "restrained"
+     ],
+     "categories": [
+      "speed"
+     ],
+     "select": "any",
+     "choose_instance": true,
+     "on_success": "end"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.purification_mastery_resuscitation#mind_cooling_pulse": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Purify the Pulse"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "end_effect",
+     "applies_to": "target",
+     "conditions": [
+      "charmed",
+      "frightened",
+      "stunned",
+      "unconscious"
+     ],
+     "select": "any",
+     "choose_instance": true,
+     "on_success": "end"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.purification_mastery_resuscitation#one_breath_resuscitation": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "soul_return",
+    "applies_to": "target",
+    "hp_formula": "pb",
+    "exhaustion": 1,
+    "within_rounds": 1
+   }
+  ],
+  "target": {
+   "text": "One creature that died within the last round"
+  }
+ },
+ "tianxia.talent.life.restorative_mend": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Mend the Pulse",
+    "Borrowed Breath"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "extra_cp": 1,
+   "options": [
+    {
+     "label": "Remove Blinded",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "blinded",
+       "duration": "instant"
+      },
+      {
+       "type": "ongoing",
+       "condition": "purified_pulse",
+       "condition_label": "Purified Pulse",
+       "applies_to": "target",
+       "duration": {
+        "kind": "rounds",
+        "amount": "key_ability_modifier"
+       },
+       "rule": {
+        "condition_immunities": [
+         "blinded"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Remove Deafened",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "deafened",
+       "duration": "instant"
+      },
+      {
+       "type": "ongoing",
+       "condition": "purified_pulse",
+       "condition_label": "Purified Pulse",
+       "applies_to": "target",
+       "duration": {
+        "kind": "rounds",
+        "amount": "key_ability_modifier"
+       },
+       "rule": {
+        "condition_immunities": [
+         "deafened"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Remove Paralyzed",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "paralyzed",
+       "duration": "instant"
+      },
+      {
+       "type": "ongoing",
+       "condition": "purified_pulse",
+       "condition_label": "Purified Pulse",
+       "applies_to": "target",
+       "duration": {
+        "kind": "rounds",
+        "amount": "key_ability_modifier"
+       },
+       "rule": {
+        "condition_immunities": [
+         "paralyzed"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Remove Poisoned",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "poisoned",
+       "duration": "instant"
+      },
+      {
+       "type": "ongoing",
+       "condition": "purified_pulse",
+       "condition_label": "Purified Pulse",
+       "applies_to": "target",
+       "duration": {
+        "kind": "rounds",
+        "amount": "key_ability_modifier"
+       },
+       "rule": {
+        "condition_immunities": [
+         "poisoned"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Remove a disease",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "condition": "diseased"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#greater_resurrection": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#resurrection": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#soul_lamp_continuity": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you would die while you have at least 1 CP remaining",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#world_womb_restoration": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "until_long_rest"
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "formula": "4*pb"
+   }
+  ],
+  "target": {
+   "text": "Willing allies"
+  }
+ },
+ "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#yellow_spring_refusal_seal": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the target finishes a long rest"
+  },
+  "effects": [
+   {
+    "type": "soul_seal",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "until_long_rest"
+   }
+  ],
+  "target": {
+   "text": "One willing living creature bearing your Pulse Seal",
+   "requires_mark": "Pulse Seal"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.life.revitalizing_thread_conc_1_min": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Mend the Pulse",
+   "requirement": null,
+   "modifies": "Mend the Pulse"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Mend the Pulse"
+   ],
+   "scope": "named",
+   "when": "replace_healing",
+   "optional": true,
+   "limit": "none",
+   "group": "Revitalizing Thread",
+   "precondition": "",
+   "extra_cp": 0,
+   "effects": [
+    {
+     "type": "ongoing",
+     "applies_to": "target",
+     "mark": "Revitalizing Thread",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1,
+      "concentration": true
+     },
+     "turn_start_effects": [
+      {
+       "type": "healing",
+       "applies_to": "target",
+       "formula": "pb"
+      }
+     ]
+    }
+   ],
+   "duration": {
+    "kind": "minutes",
+    "amount": 1,
+    "concentration": true
+   }
+  }
+ },
+ "tianxia.talent.life.shared_infirmary_hand_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Read the Pulse",
+    "Mend the Pulse",
+    "Borrowed Breath",
+    "Purify the Pulse"
+   ],
+   "scope": "named",
+   "when": "use",
+   "effects": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "exclude_first": true,
+     "prefer": "all",
+     "automatic_recipients": "allies_and_self",
+     "count_by_cl": [
+      [
+       1,
+       4,
+       1
+      ],
+      [
+       5,
+       9,
+       2
+      ],
+      [
+       10,
+       40,
+       "pb"
+      ]
+     ],
+     "range_ft": 5,
+     "effects": [
+      {
+       "type": "same_effects"
+      }
+     ]
+    }
+   ],
+   "optional": true,
+   "group": "Shared Infirmary",
+   "extra_cp": 1
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.life.shared_infirmary_hand_1_cp"
+    ],
+    "from_cl": 15,
+    "set": {
+     "modifier": {
+      "targets": [
+       "Read the Pulse",
+       "Mend the Pulse",
+       "Borrowed Breath",
+       "Purify the Pulse"
+      ],
+      "scope": "named",
+      "when": "use",
+      "optional": true,
+      "group": "Shared Infirmary",
+      "extra_cp": 1,
+      "options": [
+       {
+        "label": "touched allies",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_first": true,
+          "prefer": "all",
+          "automatic_recipients": "allies_and_self",
+          "count_by_cl": [
+           [
+            1,
+            4,
+            1
+           ],
+           [
+            5,
+            9,
+            2
+           ],
+           [
+            10,
+            40,
+            "pb"
+           ]
+          ],
+          "range_ft": 5,
+          "effects": [
+           {
+            "type": "same_effects"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Sealed Allies within 120 feet",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_first": true,
+          "prefer": "all",
+          "automatic_recipients": "allies_and_self",
+          "count_by_cl": [
+           [
+            1,
+            4,
+            1
+           ],
+           [
+            5,
+            9,
+            2
+           ],
+           [
+            10,
+            40,
+            "pb"
+           ]
+          ],
+          "bearing_mark": "Pulse Seal",
+          "range_ft": 120,
+          "effects": [
+           {
+            "type": "same_effects"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.life.the_physician_strikes_through_the_wound": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy damages a Sealed Ally within 120 feet",
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "range_ft": 120,
+     "where": {
+      "by": "enemy",
+      "subject": "marked Pulse Seal",
+      "apart_ft": 60
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "if_near_protected",
+    "distance_ft": 60,
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "if_creature_kind",
+        "kinds": [
+         "unclean"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ],
+          "dice": {
+           "count": 30,
+           "sides": 10
+          }
+         }
+        ],
+        "else": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 30,
+           "sides": 10
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage_recipient_effects",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "chooser": "target",
+        "name": "Purify the Pulse",
+        "allow_decline": true,
+        "count": 1,
+        "options": {
+         "part_of": "LIFE_BASE_PURIFY_THE_PULSE",
+         "part": [
+          "options"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.life.the_pulse_under_the_scar": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_MEND_THE_PULSE"
+    ],
+    "effects": [
+     {
+      "type": "if_state",
+      "applies_to": "target",
+      "target_states": [
+       "marked Pulse Seal"
+      ],
+      "effects": [
+       {
+        "type": "paid_option",
+        "name": "The Pulse Under the Scar: store the excess healing on the Pulse Seal",
+        "ways": [
+         [
+          {
+           "resource_id": "resource:core.qi",
+           "amount": 4
+          }
+         ],
+         [
+          {
+           "resource_id": "resource:core.stamina",
+           "amount": 4
+          }
+         ],
+         [
+          {
+           "resource_id": "resource:core.resonance",
+           "amount": 4
+          }
+         ]
+        ],
+        "if_any": "excess",
+        "effects": [
+         {
+          "type": "state",
+          "name": "pulse_under_the_scar",
+          "label": "Healing stored in the Pulse Seal",
+          "applies_to": "target",
+          "absorbs": "excess",
+          "most": "3*cl",
+          "duration": {
+           "kind": "hours",
+           "amount": 1
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.the_unbroken_spring_sutra": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 13
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b2dd4bb333795dc35fee96bb157c6ac54d54598ceb7d25a4dadf7dc11c064522": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "allies_in_area",
+    "max_hp_divisor": 1
+   },
+   {
+    "type": "soul_return",
+    "shout": "all",
+    "area_ft": 60,
+    "within_rounds": 10,
+    "max_hp_divisor": 2,
+    "exhaustion": 0,
+    "minute_gate": false
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "allies_in_area",
+    "select": "hostile",
+    "count": "all"
+   },
+   {
+    "type": "exhaustion",
+    "amount": -6,
+    "applies_to": "allies_in_area"
+   },
+   {
+    "type": "state",
+    "name": "spring_of_returning_life",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn",
+    "label": "Spring of Returning Life: allies within 60 feet cannot drop below 1 Hit Point"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "undead",
+       "fiend"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant"
+          ],
+          "dice": {
+           "count": 15,
+           "sides": 10
+          }
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "frightened",
+          "duration": "one_minute"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_MEND_THE_PULSE"
+    ],
+    "effects": [
+     {
+      "type": "if_target_state",
+      "marks": [
+       "Pulse Seal"
+      ],
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "LIFE_BASE_PURIFY_THE_PULSE"
+    ],
+    "set": {
+     "options": [
+      {
+       "label": "Remove Blinded",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "blinded",
+         "duration": "instant"
+        },
+        {
+         "type": "ongoing",
+         "condition": "purified_pulse",
+         "condition_label": "Purified Pulse",
+         "applies_to": "target",
+         "duration": {
+          "kind": "rounds",
+          "amount": "2*key"
+         },
+         "rule": {
+          "condition_immunities": [
+           "blinded"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Remove Deafened",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "deafened",
+         "duration": "instant"
+        },
+        {
+         "type": "ongoing",
+         "condition": "purified_pulse",
+         "condition_label": "Purified Pulse",
+         "applies_to": "target",
+         "duration": {
+          "kind": "rounds",
+          "amount": "2*key"
+         },
+         "rule": {
+          "condition_immunities": [
+           "deafened"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Remove Paralyzed",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "paralyzed",
+         "duration": "instant"
+        },
+        {
+         "type": "ongoing",
+         "condition": "purified_pulse",
+         "condition_label": "Purified Pulse",
+         "applies_to": "target",
+         "duration": {
+          "kind": "rounds",
+          "amount": "2*key"
+         },
+         "rule": {
+          "condition_immunities": [
+           "paralyzed"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Remove Poisoned",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "poisoned",
+         "duration": "instant"
+        },
+        {
+         "type": "ongoing",
+         "condition": "purified_pulse",
+         "condition_label": "Purified Pulse",
+         "applies_to": "target",
+         "duration": {
+          "kind": "rounds",
+          "amount": "2*key"
+         },
+         "rule": {
+          "condition_immunities": [
+           "poisoned"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Remove a disease",
+       "effects": [
+        {
+         "type": "remove_condition",
+         "applies_to": "target",
+         "condition": "diseased"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An ally in the Spring would drop to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 60,
+      "where": {
+       "while": "spring_of_returning_life"
+      }
+     }
+    },
+    "free": true,
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": 1
+     }
+    ]
+   },
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An ally in the Spring would drop to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "drop_to_zero",
+      "range_ft": 60,
+      "where": {
+       "while": "spring_of_returning_life"
+      }
+     }
+    },
+    "free": true,
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "self",
+      "keep": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.life.vital_court_field_life_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "size_ft_by_cl": null,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "46bc8ae978b0fc5356e47d90f6ddd41dd6d77b80a512a8b37188a7f150be02f4": "hostile",
+     "9720305f0bde4b47335484a464b33ed56b68309f33e51a93043354bdcf6b3dbc": "allies"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Pulse Seal",
+        "applies_to": "target",
+        "duration": {
+         "kind": "concentration"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Pulse Seal",
+    "applies_to": "allies_in_area",
+    "duration": {
+     "kind": "concentration"
+    }
+   },
+   {
+    "type": "state",
+    "name": "vital_court",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Vital Court Field"
+   },
+   {
+    "type": "on_event",
+    "event": "healed",
+    "by": "self",
+    "on": "ally",
+    "within_ft": 30,
+    "aspects": [
+     "tianxia.aspect.life"
+    ],
+    "while": "vital_court",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "formula": "pb"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "its next saving throw",
+      "roll_target": {
+       "kind": "save",
+       "next": true
+      },
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.life.wound_closing_palm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "on": "team",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Just Fallen",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_MEND_THE_PULSE"
+    ],
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Just Fallen",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Just Fallen",
+        "applies_to": "target"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.life.limited_restoration_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_MEND_THE_PULSE"
+    ],
+    "rows": {
+     "healing": {
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        4,
+        8
+       ],
+       [
+        15,
+        40,
+        5,
+        8
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "LIFE_BASE_BORROWED_BREATH"
+    ],
+    "plus": "1"
+   }
+  ],
+  "version": {
+   "without": [
+    "LIFE_BASE_PURIFY_THE_PULSE"
+   ],
+   "gives": [
+    {
+     "of": [],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.life.rooted_infirmary_bound_medicine_quiet_clinic": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.life.severed_mercy_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_MEND_THE_PULSE"
+    ],
+    "plus": "pb"
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.life.purification_mastery_resuscitation#one_breath_resuscitation",
+    "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#minute_gate_resuscitation",
+    "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#resurrection",
+    "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#greater_resurrection"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability",
+      "tianxia.talent.life.clear_physician_s_eye",
+      "tianxia.talent.life.empathic_transfer",
+      "tianxia.talent.life.esoteric_vitality",
+      "tianxia.talent.life.fount_of_life",
+      "tianxia.talent.life.latent_healing",
+      "tianxia.talent.life.physician_s_step",
+      "tianxia.talent.life.restorative_mend",
+      "tianxia.talent.life.revitalizing_thread_conc_1_min",
+      "tianxia.talent.life.shared_infirmary_hand_1_cp",
+      "tianxia.talent.life.wound_closing_palm",
+      "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment",
+      "tianxia.talent.life.purification_mastery_resuscitation"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.life.sympathetic_physician_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "on": "self",
+    "of": [
+     "LIFE_BASE_PURIFY_THE_PULSE"
+    ],
+    "conditions": [
+     "blinded",
+     "deafened",
+     "paralyzed",
+     "poisoned",
+     "diseased"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "LIFE_BASE_PURIFY_THE_PULSE"
+    ],
+    "set": {
+     "range": {
+      "kind": "self"
+     }
+    },
+    "change": {
+     "match": {
+      "from": "tianxia.talent.life.empathic_transfer"
+     },
+     "set": {
+      "range": {
+       "kind": "touch",
+       "feet": 5
+      }
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.life.empathic_transfer"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

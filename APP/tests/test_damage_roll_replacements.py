@@ -102,7 +102,7 @@ _MECHANICS: dict | None = None
 
 def _row(mechanic_id: str, effect_type: str) -> dict:
     # Rows come from the generated typed authority the engine itself reads, not from a
-    # reviewed_final.d file named at runtime: the public export ships only a test's static
+    # typed_mechanics/abilities file named at runtime: the public export ships only a test's static
     # dependency closure, and a bare reviewed-file name is not in it (riders_c7.json was absent).
     global _MECHANICS
     if _MECHANICS is None:

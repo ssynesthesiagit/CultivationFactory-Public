@@ -2973,7 +2973,6 @@
               "ability": "dex",
               "dc": "technique_save_dc",
               "on_success": [],
-              "origin": "model_v2",
               "on_fail": [
                 {
                   "type": "mark",

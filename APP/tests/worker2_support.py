@@ -3,7 +3,6 @@ import json
 from hashlib import sha256
 
 from combat.factory_compiler import compile_character
-from combat.on_hit_data import seal_on_hit
 from combat.gate5_service import CombatService
 from combat.tabletop_service import TabletopService
 from tests.fixture_actions import apply_transform
@@ -80,7 +79,6 @@ def fixture(tmp_path, talents, *, ally_talents=(), cl=15, seed="WORKER2", ask=Tr
                 continue
             added = [row for row in bundle['action_catalog'] if row['source_definition_id'] not in before_ids]
             if added:
-                seal_on_hit({'actions': added})
                 bundle.pop('bundle_sha256', None)
                 bundle['bundle_sha256'] = canonical_sha256(bundle)
     for bundle in bundles:

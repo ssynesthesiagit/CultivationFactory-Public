@@ -22,7 +22,7 @@ from factory_authoring.typed_mechanics import dice_for_cl
 from rule_files import rule_json
 from .effect_harm import classify_effect
 from .forged import _LASTS, _walk, known_as, mechanic_for as forged_mechanic, payload
-from .reaction_triggers import READINGS_PATH, classify_mechanic_all, rows_by_text
+from .reaction_triggers import classify_mechanic_all
 
 RULES = Path(__file__).resolve().parent / "rules" / "immortal_arts.json"
 RESTRICTED = {"FATE", "TIME", "SOUL", "HEAVEN"}
@@ -559,8 +559,6 @@ def mechanic_for(design: dict[str, Any], mechanics: dict[str, Any], who: dict[st
             lead.setdefault("on_success_by_5", []).extend(backlash)
     reach, area, duration = copy.deepcopy(source.get("range")), copy.deepcopy(source.get("area")), copy.deepcopy(source.get("duration") or {"kind": "instant"})
     activation, target = source["activation"], source.get("target")
-    if reading := rows_by_text(READINGS_PATH).get((source["mechanic_id"], (source.get("source") or {}).get("text_sha256"))):
-        activation = {**activation, "trigger_events": reading["events"]}  # what its printed trigger was read as
     answers, sizes = _merged(factors, dao, "answer"), _merged(factors, dao, "area")
     if answers:
         activation = {"economy": "reaction", "trigger": None, "source": "immortal", "trigger_reading": copy.deepcopy(next(row["on"] for row in answers if "on" in row))}

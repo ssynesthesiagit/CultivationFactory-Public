@@ -1,0 +1,1814 @@
+{
+ "HARVESTING_GATHERING_BASE_CLEAN_HARVEST": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "HARVESTING_GATHERING_BASE_READ_THE_SIGN": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_end_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "if_creature_kind",
+    "applies_to": "target",
+    "kinds": [
+     "beast",
+     "plant",
+     "monstrosity",
+     "dragon",
+     "elemental",
+     "ooze"
+    ],
+    "effects": [
+     {
+      "type": "aspect_check",
+      "harmful": true,
+      "name": "Gathering Check",
+      "dc_of": "cr",
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Analyzed",
+        "applies_to": "target",
+        "count": "max",
+        "duration": {
+         "kind": "until_removed"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Weak Point",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "target_resistance_ignored",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning",
+         "piercing",
+         "slashing"
+        ],
+        "attacker_scope": "chooser",
+        "expires_on": "END_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "subject": "marked Weak Point",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "HARVESTING_GATHERING_BASE_READ_THE_SIGN"
+    ],
+    "from_cl": 5,
+    "set": {
+     "options": [
+      {
+       "label": "Find the weak point",
+       "effects": [
+        {
+         "type": "if_creature_kind",
+         "applies_to": "target",
+         "kinds": [
+          "beast",
+          "plant",
+          "monstrosity",
+          "dragon",
+          "elemental",
+          "ooze"
+         ],
+         "effects": [
+          {
+           "type": "aspect_check",
+           "harmful": true,
+           "name": "Gathering Check",
+           "dc_of": "cr",
+           "on_success": [
+            {
+             "type": "mark",
+             "mark": "Analyzed",
+             "applies_to": "target",
+             "count": "max",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "mark",
+             "mark": "Weak Point",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            },
+            {
+             "type": "target_resistance_ignored",
+             "applies_to": "target",
+             "damage_types": [
+              "bludgeoning",
+              "piercing",
+              "slashing"
+             ],
+             "attacker_scope": "chooser",
+             "expires_on": "END_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Find the weak point as a Bonus Action",
+       "economy": "bonus_action",
+       "effects": [
+        {
+         "type": "if_creature_kind",
+         "applies_to": "target",
+         "kinds": [
+          "beast",
+          "plant",
+          "monstrosity",
+          "dragon",
+          "elemental",
+          "ooze"
+         ],
+         "effects": [
+          {
+           "type": "aspect_check",
+           "harmful": true,
+           "name": "Gathering Check",
+           "dc_of": "cr",
+           "on_success": [
+            {
+             "type": "mark",
+             "mark": "Analyzed",
+             "applies_to": "target",
+             "count": "max",
+             "duration": {
+              "kind": "until_removed"
+             }
+            },
+            {
+             "type": "mark",
+             "mark": "Weak Point",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            },
+            {
+             "type": "target_resistance_ignored",
+             "applies_to": "target",
+             "damage_types": [
+              "bludgeoning",
+              "piercing",
+              "slashing"
+             ],
+             "attacker_scope": "chooser",
+             "expires_on": "END_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "HARVESTING_GATHERING_BASE_SEAL_THE_ESSENCE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you finish a Short Rest or spend 10 minutes with a harvested Lot",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#beast_core_dressing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hazardous_harvest": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Resist Acid",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "acid"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Resist Cold",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "cold"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Resist Fire",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "fire"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Resist Lightning",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "lightning"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Resist Poison",
+    "effects": [
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "poison"
+      ],
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hidden_herb_scent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#ingredient_compatibility": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#spirit_sealing_wax": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you Seal the Essence of a Common or Uncommon Lot",
+   "requirement": null,
+   "modifies": "Seal the Essence"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Seal the Essence"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "when you Seal the Essence of a Common or Uncommon Lot",
+   "effects": []
+  },
+  "prerequisite": "CL 5+."
+ },
+ "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.camp_gatherer_first_aid_poultice": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "the next save against poison, disease or travel exhaustion",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "against": [
+        "poisoned",
+        "disease",
+        "exhaustion"
+       ],
+       "abilities": []
+      },
+      "duration": "until_removed"
+     },
+     {
+      "type": "extra_targets",
+      "count": "pb",
+      "who": "ally",
+      "choose": false,
+      "sight": false,
+      "range_from_user": false,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "the next save against poison, disease or travel exhaustion",
+        "roll_target": {
+         "kind": "save",
+         "next": true,
+         "against": [
+          "poisoned",
+          "disease",
+          "exhaustion"
+         ],
+         "abilities": []
+        },
+        "duration": "until_removed"
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ]
+ },
+ "tianxia.talent.harvesting_gathering.clean_sickle_method_root_left_alive_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you make a Clean Harvest check with proper tools",
+   "requirement": null,
+   "modifies": "Clean Harvest"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Clean Harvest"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "When you make a Clean Harvest check with proper tools",
+   "effects": []
+  }
+ },
+ "tianxia.talent.harvesting_gathering.cut_at_full_ripeness": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy you analyzed with Read the Sign becomes Bloodied within 60 feet",
+   "trigger_reading": [
+    {
+     "kind": "damage_landed",
+     "range_ft": 60,
+     "where": {
+      "on": "enemy",
+      "subject": "marked Analyzed",
+      "to_bloodied": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Cut at Full Ripeness",
+    "count": 1,
+    "options": [
+     {
+      "label": "Keep the bonus",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 22,
+           "sides": 10
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Spend Weak Point",
+      "while_target": "marked Weak Point",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Weak Point"
+       },
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "lowest_critical": 15,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 22,
+           "sides": 10
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.harvesting_gathering.dew_jar_method_drying_shed_method": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.field_ledger_market_bundle": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "on returning",
+   "requirement": null,
+   "modifies": "Read the Sign or Clean Harvest"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": null,
+    "type": "advantage",
+    "on": "returning"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Read the Sign",
+    "Clean Harvest"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "on returning",
+   "effects": [
+    {
+     "roll_target": null,
+     "type": "advantage",
+     "applies_to": "self",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "returning",
+     "duration": "special"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.harvesting_gathering.field_stewardship_expeditions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#living_source_courtesy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#medicine_mountain_map": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "1 day",
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#sect_medicine_field_steward_companion_gatherers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.forager_s_quiet_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#heavenly_material_recognition": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_beast_dressing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_clean_cut": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.heavenly_material_recognition_sovereign_clean_cut_realm_evolutions#sovereign_harvester_s_focus": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "harvest_clarity",
+    "label": "Sovereign Harvester's Focus",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "poison",
+     "acid",
+     "necrotic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "harvester_stride",
+    "duration": "one_minute",
+    "condition_data": {
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "climb",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      },
+      {
+       "kind": "movement_speed_grant",
+       "mode": "swim",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      }
+     ],
+     "rule": {
+      "ignore_difficult": true
+     },
+     "label": "Climb and Swim at full Speed; no Difficult Terrain"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "within_ft": 60,
+    "limit": "once_per_turn",
+    "while": "harvest_clarity"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.harvesting_gathering.keep_the_root_alive": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": {
+   "kind": "ally"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "damaged",
+     "creature_turn_start"
+    ],
+    "on": "ally",
+    "subject": [
+     "bloodied",
+     "marked Live Sprig"
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Live Sprig"
+     },
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "bleeding"
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked Perfect Sprig"
+      ],
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Perfect Sprig"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "poisoned"
+       },
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Pure Lot",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": 3,
+      "range_ft": 90,
+      "sight": false,
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Live Sprig",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Perfect Lot",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "exclude_self": true,
+      "count": 3,
+      "range_ft": 90,
+      "sight": false,
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Live Sprig",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Perfect Sprig",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.harvesting_gathering.one_leaf_one_world_harvest_scripture": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Analyzed"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "force"
+      ],
+      "dice": {
+       "count": 15,
+       "sides": 10
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "healing",
+    "applies_to": "self",
+    "dice": {
+     "count": 6,
+     "sides": 8
+    }
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "cp",
+    "flat": 6
+   },
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "ally",
+    "choose": false,
+    "sight": true,
+    "range_from_user": true,
+    "range_ft": 60,
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      }
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "target",
+      "resource_id": "cp",
+      "flat": 6
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#battlefield_recovery_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#cleansing_at_the_source": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#harvester_s_anatomical_cut": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_success": [],
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Sever",
+        "count": 1,
+        "options": [
+         {
+          "label": "Armor plate: no Resistance to weapon damage",
+          "effects": [
+           {
+            "type": "suppress_resistance",
+            "applies_to": "target",
+            "damage_types": [
+             "bludgeoning",
+             "piercing",
+             "slashing"
+            ],
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "Regeneration organ: cannot regain Hit Points",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "severed_organ",
+            "duration": "until_start_of_your_next_turn",
+            "condition_data": {
+             "rule": {
+              "healing_denied": true
+             },
+             "label": "Severed organ: cannot regain Hit Points"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Essence gland: no Resistance to the elements",
+          "effects": [
+           {
+            "type": "suppress_resistance",
+            "applies_to": "target",
+            "damage_types": [
+             "acid",
+             "cold",
+             "fire",
+             "lightning",
+             "poison"
+            ],
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "unless": "harvest_clarity",
+    "subject": "marked Analyzed",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 3
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_success": [],
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Sever",
+        "count": 1,
+        "options": [
+         {
+          "label": "Armor plate: no Resistance to weapon damage",
+          "effects": [
+           {
+            "type": "suppress_resistance",
+            "applies_to": "target",
+            "damage_types": [
+             "bludgeoning",
+             "piercing",
+             "slashing"
+            ],
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "Regeneration organ: cannot regain Hit Points",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "severed_organ",
+            "duration": "until_start_of_your_next_turn",
+            "condition_data": {
+             "rule": {
+              "healing_denied": true
+             },
+             "label": "Severed organ: cannot regain Hit Points"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Essence gland: no Resistance to the elements",
+          "effects": [
+           {
+            "type": "suppress_resistance",
+            "applies_to": "target",
+            "damage_types": [
+             "acid",
+             "cold",
+             "fire",
+             "lightning",
+             "poison"
+            ],
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "self",
+    "on": "enemy",
+    "limit": "once_per_turn",
+    "while": "harvest_clarity",
+    "within_ft": 60,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#rare_site_survey": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest#source_sparing_harvest": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_kind": null
+  },
+  "effects": [],
+  "prerequisite": "CL 10+, Root-Left-Alive Method."
+ },
+ "tianxia.talent.harvesting_gathering.secret_realm_expeditions_grand_preservation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.secret_realm_expeditions_grand_preservation#heaven_sealed_vault": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.secret_realm_expeditions_grand_preservation#name_the_harvest_mandate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.secret_realm_expeditions_grand_preservation#secret_realm_gatherer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.secret_realm_expeditions_grand_preservation#ten_thousand_year_ripeness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.secret_realm_expeditions_grand_preservation#world_root_courtesy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.simple_beast_dressing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#jade_knife_clean_cut": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When harvesting a spiritual plant, fungus, beast organ, venom sac, mineral seam, dew bead, or comparable material",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#quick_field_harvest": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_kind": null
+  },
+  "effects": [],
+  "prerequisite": "CL 5+."
+ },
+ "tianxia.talent.harvesting_gathering.spirit_herb_appraisal_realm_evolution_jade_knife_clean_cut#spirit_herb_appraisal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#essence_thread_packing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#formation_ward_harvest": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#living_ingredient_negotiation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#pill_hall_supply_chain_medicine_mountain_claim": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#spirit_vault_bundle": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#ten_thousand_herb_catalogue": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_kind": null,
+   "modifies": null
+  },
+  "effects": []
+ },
+ "tianxia.talent.harvesting_gathering.vaults_catalogues_sect_supply#vaults": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "version.harvesting_gathering.beast_carver_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.simple_beast_dressing"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax"
+     ],
+     "from_cl": 5
+    }
+   ]
+  }
+ },
+ "version.harvesting_gathering.hazard_taker_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.bitter_spore_caution_1_cp_stamina"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax"
+     ],
+     "from_cl": 5
+    }
+   ]
+  }
+ },
+ "version.harvesting_gathering.mortal_agrarian_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#sect_medicine_field_steward_companion_gatherers": 5
+   }
+  }
+ },
+ "version.harvesting_gathering.root_respecting_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.clean_sickle_method_root_left_alive_method"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.rare_site_survey_realm_evolution_source_sparing_harvest"
+     ],
+     "from_cl": 10
+    }
+   ]
+  }
+ },
+ "version.harvesting_gathering.sect_tithe_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.field_ledger_market_bundle"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.harvesting_gathering.field_stewardship_expeditions#medicine_mountain_map": 5
+   }
+  }
+ },
+ "version.harvesting_gathering.wild_herb_seeker_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.harvesting_gathering.farmer_s_eye_common_herbcraft"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.harvesting_gathering.beast_core_dressing_hazardous_harvest_spirit_sealing_wax#hidden_herb_scent": 5
+   }
+  }
+ }
+}

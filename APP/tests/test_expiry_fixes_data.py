@@ -1,11 +1,4 @@
-"""Expiry review (fix/expiry-clock).  ~30 rows typed with the bare ``until_end_of_turn`` -- which the engine can only read as a
-guess ("this turn" for a buff on the user's side, "the affected creature's next turn" for a foe) -- were read against the printed
-words and given the expiry those words state: "until the end of *your* next turn" (the user's turn: END_OF_SOURCE_TURN_AT),
-"its next turn" (the affected creature's), "the start of your next turn", or "the rest of the turn" (END_OF_CURRENT_TURN).  The
-rows live in authority/typed_mechanics/reviewed_final.d/expiry_fixes.json (a few in the files that already reviewed the same
-talent); the builder skips an override whose printed text has changed since, so the first tests here guard against a silently
-dropped fix, and the rest cast two of the talents for real."""
-
+"""Printed durations and expiry during combat."""
 import copy
 import json
 import re
@@ -18,15 +11,9 @@ from combat import typed_executor
 from combat.factory_compiler import TYPED_AUTHORITY, compile_character
 from tests.generic_reactions_support import FOE
 from combat.gate2_runtime_models import ActionIntent
-from combat.on_hit_data import seal_on_hit
 from non_aspect_authority import subpath_excerpts as sx
 from tests.auto_support import ME, _engine
 from tests.test_zones import SHEET
-from tools.build_typed_mechanics_authority import drop_source_pointers
-
-APP = Path(__file__).resolve().parents[1]
-OVERRIDES = APP / "authority/typed_mechanics/reviewed_final.d"
-FIXES = OVERRIDES / "expiry_fixes.json"
 
 SRC, HOLDER, START = "until_end_of_your_next_turn", "until_end_of_next_turn", "until_start_of_next_turn"
 
@@ -35,50 +22,6 @@ SRC, HOLDER, START = "until_end_of_your_next_turn", "until_end_of_next_turn", "u
 def _mechanics() -> dict:
     return json.loads(TYPED_AUTHORITY.read_text(encoding="utf-8"))["mechanics"]
 
-
-def _without_derived(value, expected=None):
-    """Ignore fields derived by the builder, not supplied by an expiry override.
-
-    Movement directions, sealed trigger events/qualifiers and recipient seals are
-    sealed after the override has been applied.
-    """
-    if isinstance(value, dict):
-        expected = expected if isinstance(expected, dict) else {}
-        return {key: _without_derived(item, expected.get(key)) for key, item in value.items()
-                if key != "direction" and (key not in {"trigger_events", "trigger_qualifiers", "printed_recipient_seal"} or key in expected)}
-    if isinstance(value, list):
-        expected = expected if isinstance(expected, list) else []
-        return [_without_derived(item, expected[i] if i < len(expected) else None) for i, item in enumerate(value)]
-    return value
-
-
-def test_every_expiry_override_reached_the_built_authority():
-    """The builder skips a reviewed override whose source text has changed (or whose key is gone) with only a warning on stderr,
-    and the built file is what runs: each field the override supplies must be, whole, in the authority."""
-    doc = json.loads(FIXES.read_text(encoding="utf-8"))
-    assert doc["mechanics"]
-    for key, override in doc["mechanics"].items():
-        for field, value in override.items():
-            if field in ("text_sha256", "reviewed_by"):
-                continue
-            if value is None:  # a full-record review (sw-spirit_companions: Sword Drawing Stance) states the nulls; the builder drops the field
-                assert field not in _mechanics()[key], f"{key}.{field} is null in the override but was built in"
-                continue
-            # The builder seals even nested extra_damage after applying the override.
-            expected = copy.deepcopy(value)
-            seal_on_hit({"reviewed": expected})
-            drop_source_pointers(expected)
-            assert _without_derived(_mechanics()[key][field], expected) == _without_derived(expected, expected), f"{key}.{field} was not built in (rebuild, or the printed text changed)"
-        assert _mechanics()[key]["typing_status"] == "reviewed_final"
-
-    # Missing generated seals and mismatched reviewed seals must still be detected.
-    built = {"type": "extra_damage", "on_hit_bonus": None}
-    assert _without_derived({"type": "extra_damage"}, built) != built
-    reviewed = {"type": "extra_damage", "on_hit_bonus": {"trigger": "hit"}}
-    assert _without_derived(built, reviewed) != reviewed
-
-
-# ---- three of the talents, cast for real ------------------------------------------------------------------------------------
 
 FAILS = 30  # the foe's saving throw (a d20 and a small modifier) against this DC never succeeds
 

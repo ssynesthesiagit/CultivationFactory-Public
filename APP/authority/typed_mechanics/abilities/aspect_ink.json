@@ -1,0 +1,3453 @@
+{
+ "INK_BASE_INK_LASH": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object you can see."
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "object_target": "unattended",
+    "object_before_effects": [
+     "ink_lash_declaration"
+    ],
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "slashing",
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Ink Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "INK_BASE_LIVING_INK": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "INK_BASE_PRESS_MARK": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "target": {
+   "kind": "any_creature",
+   "text": "One creature (a willing creature accepts; an unwilling creature makes a Dexterity save)."
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Creature",
+    "effects": [
+     {
+      "type": "choose_willing",
+      "harmful": true,
+      "applies_to": "target",
+      "target_only": true,
+      "range_ft": 5,
+      "consent_text": "You receive a simple Ink Mark for 1 hour; it anchors and originates your Ink talents.",
+      "unwilling_save": {
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_success": []
+      },
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Ink Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Surface or object",
+    "target": {
+     "text": "One surface or object"
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "mark": "Ink Mark",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "INK_BASE_READ_THE_TRACE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.a_scroll_cut_down_the_middle": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "marked places 2 120 Ink Mark"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "range_ft": 0,
+    "count": "any",
+    "sight": false,
+    "choose": false,
+    "area": {
+     "shape": "line",
+     "width_ft": 10
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 30,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "spend_places": "Ink Mark",
+    "endpoints_ft": 120,
+    "along": {
+     "name": "Scripture Wall",
+     "duration": {
+      "kind": "one_minute"
+     },
+     "wall": {
+      "height_ft": 10,
+      "blocks_movement": true,
+      "object": {
+       "ac": "14+pb",
+       "hp": "10*pb",
+       "scope": "wall",
+       "immune": [
+        "POISON",
+        "PSYCHIC"
+       ]
+      }
+     },
+     "shape": "line",
+     "size_ft": 120
+    },
+    "midpoint": {
+     "name": "Ink Mark",
+     "mark": "Ink Mark",
+     "shape": "square",
+     "size_ft": 5,
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     }
+    }
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.ink.brush_sovereign_incarnation_living_scroll_apex_ink_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "psychic"
+    ],
+    "conditions": [
+     "blinded"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "slashing",
+     "piercing",
+     "bludgeoning"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "brush_sovereign_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Ink Step"
+      ],
+      "once": "turn",
+      "costless": true
+     }
+    ],
+    "range_for": {
+     "tianxia.talent.ink.combat_strokes_mobility#ink_step": 60
+    },
+    "rule": {
+     "mark_limit": {
+      "marks": [
+       "ink mark"
+      ],
+      "double": true
+     }
+    }
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "brush_sovereign_incarnation_body",
+    "condition_data": {
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "climb",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      }
+     ],
+     "climb_ceiling": true,
+     "label": "Brush-Sovereign: walks on walls"
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "INK_BASE_INK_LASH"
+    ],
+    "while": "brush_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "slashing",
+      "psychic"
+     ],
+     "effects": [
+      {
+       "type": "target_cover_ignored",
+       "applies_to": "target",
+       "duration": "this_attack"
+      }
+     ],
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "Ink Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     ]
+    },
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     }
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Ink Mark",
+      "reach_ft": 120
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.ink.combat_strokes_mobility#ink_step"
+    ],
+    "while": "brush_sovereign_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "extra_targets",
+       "count": "any",
+       "who": "hostile",
+       "within_ft": 5,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 8
+         },
+         "damage_types": [
+          "slashing"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "teleport",
+       "applies_to": "self",
+       "distance_ft": 60,
+       "where": "marked:Ink Mark"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.ink.combat_strokes_mobility": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.ink.combat_strokes_mobility#binding_script": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "psychic"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ],
+    "disadvantage_if_marked": "ink_mark"
+   }
+  ],
+  "target": {
+   "text": "One creature you can see."
+  }
+ },
+ "tianxia.talent.ink.combat_strokes_mobility#brushstroke_shield": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally takes damage",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "range_ft": 30
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "formula": "pb",
+    "protected_if": {
+     "marks": [
+      "Ink Mark"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.ink.combat_strokes_mobility#hooked_character": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "of": [
+      "INK_BASE_INK_LASH"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Pull 15 feet toward you",
+    "effects": [
+     {
+      "type": "if_size_at_most",
+      "max_size": "Medium",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "toward"
+       }
+      ]
+     },
+     {
+      "type": "if_size_larger",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "STR",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "direction": "toward"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Pull 15 feet toward an Ink Mark",
+    "effects": [
+     {
+      "type": "if_size_at_most",
+      "max_size": "Medium",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "distance_ft": 15,
+        "direction": "toward_mark",
+        "mark": "Ink Mark",
+        "mark_within_ft": 30
+       }
+      ]
+     },
+     {
+      "type": "if_size_larger",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "STR",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "distance_ft": 15,
+          "direction": "toward_mark",
+          "mark": "Ink Mark",
+          "mark_within_ft": 30
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Slide 5 feet sideways",
+    "effects": [
+     {
+      "type": "if_size_at_most",
+      "max_size": "Medium",
+      "effects": [
+       {
+        "type": "directed_forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction_axis": "sideways"
+       }
+      ]
+     },
+     {
+      "type": "if_size_larger",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "STR",
+        "on_fail": [
+         {
+          "type": "directed_forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction_axis": "sideways"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.ink.combat_strokes_mobility#ink_cloud": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "af8222ddf59ed145859d6066b6672db0e344d3f69209b9d942f6283ab4dd565e": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Lightly Obscured",
+    "effects": [
+     {
+      "type": "rider_choose_area_recipients"
+     },
+     {
+      "type": "zone",
+      "deferred": true,
+      "obscured": "light"
+     },
+     {
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Perception"
+       ],
+       "preview": {
+        "kind": "check",
+        "group": "wisdom (perception) checks relying on sight"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "Wisdom (Perception) checks relying on sight",
+      "duration": "until_start_of_next_turn",
+      "recipient_text": "### Combat Strokes & Mobility",
+      "all_creatures": true
+     }
+    ]
+   },
+   {
+    "label": "Heavily Obscured",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "rider_choose_area_recipients"
+     },
+     {
+      "type": "zone",
+      "deferred": true,
+      "obscured": "heavy"
+     },
+     {
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Perception"
+       ],
+       "preview": {
+        "kind": "check",
+        "group": "wisdom (perception) checks relying on sight"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "creatures_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "Wisdom (Perception) checks relying on sight",
+      "duration": "until_start_of_next_turn",
+      "recipient_text": "### Combat Strokes & Mobility",
+      "all_creatures": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ink.combat_strokes_mobility#ink_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 30,
+    "where": "marked:Ink Mark"
+   }
+  ]
+ },
+ "tianxia.talent.ink.draw_the_beast_back_in": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits your Painted Beast within 90 feet",
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "range_ft": 90,
+     "where": {
+      "on": "painted_beast",
+      "self": "marked places 1 90 Ink Mark"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "negate_attack"
+   },
+   {
+    "type": "extra_targets",
+    "spend_places": "Ink Mark",
+    "endpoints_ft": 90,
+    "then": [
+     {
+      "type": "teleport",
+      "applies_to": "ally",
+      "distance_ft": "any",
+      "saved_cell": "destination"
+     }
+    ]
+   },
+   {
+    "type": "healing",
+    "applies_to": "ally",
+    "dice": {
+     "count": 8,
+     "sides": 10
+    }
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.ink.ink_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.ink.ink_domain#ink_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "follows_owner": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2b790dfe0b02b00f7d20ba2455dc83299fdc687b99dda819214396bdb4999a54": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "follows_owner": true,
+    "difficult": "hostile",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing",
+           "psychic"
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Ink Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "hours",
+           "amount": 1
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true,
+        "optional": true
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "ink_domain_hide",
+      "name": "Ink Domain",
+      "who": "ally",
+      "rule": {
+       "hide_in_light_obscurement": true
+      },
+      "reading": "Allies inside may Hide while Lightly Obscured."
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.ink.ink_domain#painted_law_of_the_scene": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null
+  },
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "min_cl": 15,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.ink.ink_domain#ink_domain"
+    ],
+    "from_cl": 15,
+    "options": [
+     {
+      "label": "No scene law",
+      "effects": []
+     },
+     {
+      "label": "Law: no one crosses the painted line (PB damage)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 10
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Painted Law of the Scene",
+        "applies_to": "enemies_in_area",
+        "distance_ft": 30,
+        "duration": "concentration",
+        "follows_owner": true,
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "damage",
+            "formula": "pb",
+            "damage_types": [
+             "psychic",
+             "force"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Law: no one crosses the painted line (Ink Mark)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 10
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Painted Law of the Scene",
+        "applies_to": "enemies_in_area",
+        "distance_ft": 30,
+        "duration": "concentration",
+        "follows_owner": true,
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Ink Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "hours",
+             "amount": 1
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Law: no one uses a technique (PB damage)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 10
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Painted Law of the Scene",
+        "applies_to": "enemies_in_area",
+        "distance_ft": 30,
+        "duration": "concentration",
+        "follows_owner": true,
+        "triggers": [
+         {
+          "on": [
+           "technique"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "damage",
+            "formula": "pb",
+            "damage_types": [
+             "psychic",
+             "force"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Law: no one uses a technique (Ink Mark)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 10
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Painted Law of the Scene",
+        "applies_to": "enemies_in_area",
+        "distance_ft": 30,
+        "duration": "concentration",
+        "follows_owner": true,
+        "triggers": [
+         {
+          "on": [
+           "technique"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Ink Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "hours",
+             "amount": 1
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Law: no one crosses the painted line (Difficult Terrain)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 10
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Painted Law of the Scene",
+        "applies_to": "enemies_in_area",
+        "distance_ft": 30,
+        "duration": "concentration",
+        "follows_owner": true,
+        "triggers": [
+         {
+          "on": [
+           "enter"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Bound by the Scene Law",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        ],
+        "difficult": "marked:Bound by the Scene Law"
+       }
+      ]
+     },
+     {
+      "label": "Law: no one uses a technique (Difficult Terrain)",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 10
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "zone",
+        "name": "Painted Law of the Scene",
+        "applies_to": "enemies_in_area",
+        "distance_ft": 30,
+        "duration": "concentration",
+        "follows_owner": true,
+        "triggers": [
+         {
+          "on": [
+           "technique"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Bound by the Scene Law",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        ],
+        "difficult": "marked:Bound by the Scene Law"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ink.marks_corrections": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.marks_corrections#concealing_script": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "hours"
+  },
+  "effects": [],
+  "target": {
+   "text": "an object, door, page, or 5-ft wall section"
+  }
+ },
+ "tianxia.talent.ink.marks_corrections#revealing_script": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_willing",
+    "harmful": true,
+    "applies_to": "target",
+    "target_only": true,
+    "range_ft": 5,
+    "consent_text": "You receive an Ink Mark for 1 hour; it reveals you while Invisible, pierces your disguises, or shows your direction within 1 mile.",
+    "unwilling_save": {
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_success": []
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Ink Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     },
+     {
+      "type": "exposed",
+      "applies_to": "target",
+      "benefits": "invisible",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature, object, disguise, illusion-covered surface, hidden door, or suspicious mark."
+  }
+ },
+ "tianxia.talent.ink.marks_corrections#vermilion_correction": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.marks_corrections#wet_ink_warning": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#ink_doppelganger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "target": {
+   "text": "A visible creature."
+  },
+  "upgrades": [
+   {
+    "of": [
+     "INK_BASE_INK_LASH"
+    ],
+    "effects": [
+     {
+      "type": "origin_choice",
+      "summon": "ink_doppelganger"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon"
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#scripture_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 20,
+    "on": "",
+    "duration": "one_minute"
+   }
+  ]
+ },
+ "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#ink_river_passage": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#name_testing_brush": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Test the name",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "harmful": false,
+        "select": "any",
+        "count": "all",
+        "conditions": [
+         "invisible"
+        ],
+        "kinds": [
+         "illusion",
+         "transformation"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "It hides its identity",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "harmful": false,
+        "select": "any",
+        "count": "all",
+        "conditions": [
+         "invisible"
+        ],
+        "kinds": [
+         "illusion",
+         "transformation"
+        ]
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#scripted_technique": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "prepare_technique",
+      "name": "Scripted Technique",
+      "realms": [
+       "base",
+       "Mortal"
+      ],
+      "economies": [
+       "ACTION",
+       "BONUS_ACTION"
+      ],
+      "applies_to": "self",
+      "who": "ally",
+      "price_cp": 5,
+      "count": "half_pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "menu",
+    "id": "ink_edict",
+    "name": "Black-Seal Edict",
+    "label": "Choose one specific action to forbid",
+    "count": 1,
+    "cast_only": true,
+    "options": [
+     "Speak commands",
+     "Teleport",
+     "Turn Invisible",
+     "Shapeshift",
+     "Draw a marked weapon",
+     "Move more than 30 feet from a point"
+    ],
+    "default": [
+     "Speak commands"
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "ink_edict",
+      "condition_label": "Black-Seal Edict",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     },
+     {
+      "type": "deny_teleport",
+      "applies_to": "target",
+      "expires_on": "CONCENTRATION_END",
+      "parent_condition": "ink_edict",
+      "menu": "ink_edict",
+      "option": "Teleport"
+     },
+     {
+      "type": "deny_invisible",
+      "applies_to": "target",
+      "expires_on": "CONCENTRATION_END",
+      "parent_condition": "ink_edict",
+      "menu": "ink_edict",
+      "option": "Turn Invisible"
+     },
+     {
+      "type": "deny_effects",
+      "effect_types": [
+       "transformation"
+      ],
+      "applies_to": "target",
+      "evidence": "Cannot change shape",
+      "duration": "concentration",
+      "parent_condition": "ink_edict",
+      "menu": "ink_edict",
+      "option": "Shapeshift"
+     },
+     {
+      "type": "condition",
+      "condition": "commands_sealed",
+      "condition_label": "Black-Seal Edict: no commands",
+      "applies_to": "target",
+      "duration": "concentration",
+      "parent_condition": "ink_edict",
+      "menu": "ink_edict",
+      "option": "Speak commands",
+      "condition_data": {
+       "rule": {
+        "no_commands": true,
+        "bars_named": [
+         "command"
+        ]
+       }
+      }
+     },
+     {
+      "type": "chosen_weapon",
+      "menu": "ink_edict",
+      "option": "Draw a marked weapon",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "weapon_sealed",
+        "condition_label": "Black-Seal Edict: it cannot draw this weapon",
+        "applies_to": "target",
+        "duration": "concentration",
+        "parent_condition": "ink_edict",
+        "condition_data": {
+         "rule": {
+          "no_draw": true
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "place_sealed",
+      "condition_label": "Black-Seal Edict: bound within 30 feet of its spot",
+      "applies_to": "target",
+      "duration": "concentration",
+      "parent_condition": "ink_edict",
+      "menu": "ink_edict",
+      "option": "Move more than 30 feet from a point",
+      "condition_data": {
+       "tether_ft": 30,
+       "tether_here": true
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "text": "One creature bearing one of your Ink Marks.",
+   "requires_mark": "Ink Mark"
+  }
+ },
+ "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#living_illustration": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#painted_beast"
+    ],
+    "set": {
+     "effects": [],
+     "options": [
+      {
+       "label": "Tiger",
+       "effects": [
+        {
+         "type": "summon",
+         "group": "illustration_tiger"
+        }
+       ]
+      },
+      {
+       "label": "Crane",
+       "effects": [
+        {
+         "type": "summon",
+         "group": "illustration_crane"
+        }
+       ]
+      },
+      {
+       "label": "Serpent",
+       "effects": [
+        {
+         "type": "summon",
+         "group": "illustration_serpent"
+        }
+       ]
+      },
+      {
+       "label": "Spider",
+       "effects": [
+        {
+         "type": "summon",
+         "group": "illustration_spider"
+        }
+       ]
+      },
+      {
+       "label": "Tortoise",
+       "effects": [
+        {
+         "type": "summon",
+         "group": "illustration_tortoise"
+        },
+        {
+         "type": "zone",
+         "name": "Tortoise Shell",
+         "anchor_id": "summon:illustration_tortoise",
+         "applies_to": "creatures_in_area",
+         "duration": "concentration",
+         "inside": [
+          {
+           "id": "tortoise_shell",
+           "who": "ally",
+           "name": "Tortoise Shell",
+           "rule": {
+            "cover": 2
+           },
+           "reading": "Allies beside the tortoise have Half Cover."
+          }
+         ]
+        }
+       ],
+       "area": {
+        "shape": "emanation",
+        "size_ft": 5
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#scripture_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "psychic"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "action_escape": {
+       "ability": "STR",
+       "name": "Scripture Prison"
+      },
+      "distance_ft": 0,
+      "on": "",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "DEX",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "on": "",
+      "expires_on": "START_OF_TARGET_NEXT_TURN",
+      "halved": true
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature you can see."
+  },
+  "min_cl": 10
+ },
+ "tianxia.talent.ink.seals_scripts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.ink.seals_scripts#living_seal_script": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature resists your Ink Mark",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "creature_save_succeeded",
+    "where": {
+     "of": [
+      "INK_BASE_PRESS_MARK"
+     ],
+     "by": "self"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "area": {
+     "shape": "square",
+     "size_ft": 5
+    },
+    "center": "impact",
+    "mark": "Ink Mark",
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "INK_BASE_PRESS_MARK"
+    ],
+    "options": [
+     {
+      "label": "Surface, then let the mark crawl 10 feet",
+      "target": {},
+      "range": {
+       "kind": "feet",
+       "feet": 15
+      },
+      "area": {
+       "shape": "square",
+       "size_ft": 5,
+       "placed": true
+      },
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "creatures_in_area",
+        "mark": "Ink Mark",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ink.seals_scripts#perfect_copy_scripture": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "until Long Rest"
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.ink.seals_scripts#seal_the_passage": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "seal_object",
+    "force": [
+     "strength",
+     "tools",
+     "cultivation"
+    ]
+   }
+  ],
+  "target": {}
+ },
+ "tianxia.talent.ink.seals_scripts#soul_staining_ink": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "deny_invisible",
+      "applies_to": "target",
+      "duration": "one_minute"
+     },
+     {
+      "type": "ongoing",
+      "condition": "ink_stained",
+      "condition_label": "Soul-Stained",
+      "duration": "one_minute",
+      "rule": {
+       "no_hide_near_source_ft": 60
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature you can see."
+  }
+ },
+ "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#marked_origin": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "INK_BASE_INK_LASH"
+    ],
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Ink Mark",
+      "reach_ft": 60
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "15-foot cone from you",
+    "area": {
+     "shape": "cone",
+     "size_ft": 15,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "ea9f7a444f07733ad56bb94ac6a997551820cb59870f5ff93fffb5e69500e47e": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "enemies only",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "creatures_in_area",
+        "dice": {
+         "count": 5,
+         "count_formula": null,
+         "sides": 6,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "slashing",
+         "psychic"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Ink Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "creatures_in_area",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "20-foot cone from an Ink Mark",
+    "area": {
+     "shape": "cone",
+     "size_ft": 20,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "ea9f7a444f07733ad56bb94ac6a997551820cb59870f5ff93fffb5e69500e47e": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "origin_choice",
+      "mark": "Ink Mark",
+      "reach_ft": 60,
+      "only": true
+     },
+     {
+      "type": "save",
+      "recipient_text": "enemies only",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "creatures_in_area",
+        "dice": {
+         "count": 5,
+         "count_formula": null,
+         "sides": 6,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "slashing",
+         "psychic"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Ink Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "creatures_in_area",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.ink.true_name_calligraphy": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_week",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "force"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "force"
+      ],
+      "dice": {
+       "count": 16,
+       "sides": 10
+      }
+     },
+     {
+      "type": "affliction",
+      "applies_to": "target",
+      "menu": "true_name",
+      "name": "True Name Calligraphy",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "cha",
+       "ends": "all"
+      },
+      "parts": {
+       "Set its Speed to 0": {
+        "rule": {
+         "speed_zero": true
+        }
+       },
+       "Silence its words and command arts": {
+        "companions": [
+         "silenced"
+        ]
+       },
+       "Compel a one-word command each turn": {
+        "start_effects": [
+         {
+          "type": "choose_effects",
+          "name": "One word",
+          "count": 1,
+          "options": [
+           {
+            "label": "Halt",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "commanded",
+              "applies_to": "target",
+              "duration": "until_end_of_current_turn"
+             }
+            ]
+           },
+           {
+            "label": "Kneel",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target",
+              "duration": "instant"
+             },
+             {
+              "type": "ongoing",
+              "condition": "kneeling",
+              "condition_label": "It kneels",
+              "applies_to": "target",
+              "duration": "until_end_of_current_turn",
+              "rule": {
+               "cannot_stand": true
+              }
+             }
+            ]
+           },
+           {
+            "label": "Drop",
+            "effects": [
+             {
+              "type": "drop_item",
+              "applies_to": "target"
+             }
+            ]
+           },
+           {
+            "label": "Approach",
+            "effects": [
+             {
+              "type": "compelled_walk",
+              "direction": "toward",
+              "applies_to": "target"
+             }
+            ]
+           },
+           {
+            "label": "Flee",
+            "effects": [
+             {
+              "type": "compelled_walk",
+              "direction": "away",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "type": "choose_system",
+      "applies_to": "target",
+      "menu": "true_name",
+      "option": "Strip one Damage Immunity",
+      "name": "Strip one Damage Immunity",
+      "of": "immunities",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "immunity_stripped",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "parent_condition": "affliction",
+        "condition_data": {
+         "label": "No $label Immunity",
+         "rule": {
+          "immunity_lost": [
+           "$system"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose_system",
+      "applies_to": "target",
+      "menu": "true_name",
+      "option": "Seal one Aspect",
+      "name": "Seal one Aspect",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "technique_sealed",
+        "applies_to": "target",
+        "duration": "one_minute",
+        "parent_condition": "affliction",
+        "condition_data": {
+         "label": "Sealed: $label",
+         "rule": {
+          "bars_system": [
+           "$system"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "silenced",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "menu",
+    "id": "true_name",
+    "name": "True Name Calligraphy",
+    "label": "Choose two traits to edit",
+    "count": 2,
+    "cast_only": true,
+    "options": [
+     "Set its Speed to 0",
+     "Silence its words and command arts",
+     "Strip one Damage Immunity",
+     "Seal one Aspect",
+     "Compel a one-word command each turn"
+    ],
+    "default": [
+     "Set its Speed to 0",
+     "Silence its words and command arts"
+    ]
+   }
+  ],
+  "min_cl": 17,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#heaven_sealing_writ": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 11,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "psychic"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "incapacitated",
+      "duration": "until_end_of_next_turn",
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "a creature, portal, summoned entity, or active technique",
+   "requires_mark": "Ink Mark"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#immortal_scripture": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "8 hours",
+  "effects": []
+ },
+ "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#ten_thousand_illustrated_soldiers": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8dd00a5f5fe413f9174e5fc23246850592fa1d746a62e4ce99570d0e0c3c56a4": "hostile",
+     "29ea99871cb9ed70d06eb89a892e674db5786e19729fdd8f4666db2f3bf4c179": "hostile",
+     "16521012dd1dd11cacec5c46c38923780aeeedeb29ffec8dd34a828f1a3cff7d": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "distance_ft": 60,
+    "area": {
+     "shape": "sphere",
+     "size_ft": 60
+    },
+    "menu": "world_as_canvas",
+    "option": "Cover the ground in difficult terrain for enemies that cuts them",
+    "difficult": {
+     "who": "hostile"
+    },
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "slashing",
+           "psychic"
+          ],
+          "dice": {
+           "count": 7,
+           "sides": 8
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "menu",
+    "id": "world_as_canvas",
+    "name": "World as Canvas",
+    "label": "Choose three strokes when you create World as Canvas",
+    "count": 3,
+    "cast_only": true,
+    "options": [
+     "Raise up to three Scripture Walls",
+     "Cover the ground in difficult terrain for enemies that cuts them",
+     "Summon two Living Illustrations",
+     "Put your Ink Mark on every foe inside",
+     "Raise a 20-foot-radius Binding Zone"
+    ],
+    "default": [
+     "Cover the ground in difficult terrain for enemies that cuts them",
+     "Summon two Living Illustrations",
+     "Put your Ink Mark on every foe inside"
+    ]
+   },
+   {
+    "type": "rider_targets",
+    "menu": "world_as_canvas",
+    "option": "Put your Ink Mark on every foe inside",
+    "hostile_only": true,
+    "area_only": true,
+    "requires_visibility": false,
+    "range_ft": 180,
+    "count": 99,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Ink Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "type": "summon",
+    "menu": "world_as_canvas",
+    "option": "Summon two Living Illustrations",
+    "group": "living_illustration",
+    "applies_to": "self"
+   },
+   {
+    "type": "zone",
+    "menu": "world_as_canvas",
+    "option": "Raise a 20-foot-radius Binding Zone",
+    "name": "Binding Zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "name": "Binding Zone",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "amount": -10,
+          "flat": -10,
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       }
+      ],
+      "within_ft": 20
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "canvas_walls",
+    "applies_to": "self",
+    "duration": "concentration",
+    "menu": "world_as_canvas",
+    "option": "Raise up to three Scripture Walls"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "Raise a Scripture Wall (World as Canvas)",
+    "state": "canvas_walls",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "use_limit": "text:three times per long rest",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "one_minute",
+      "at_once": 3,
+      "wall": {
+       "length_ft": 20,
+       "thick_ft": 5,
+       "height_ft": 10,
+       "blocks_movement": true,
+       "material": "glyphs",
+       "object": {
+        "ac": "14+pb",
+        "hp": "10*pb",
+        "scope": "wall",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "version.ink.blood_ink_heresy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {}
+ },
+ "version.ink.brush_bound_calligrapher": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {}
+ }
+}

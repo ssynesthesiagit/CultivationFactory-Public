@@ -1,0 +1,4480 @@
+{
+ "TAL_MAGMA_MAGMA_GLOB": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        40,
+        4,
+        10
+       ]
+      ]
+     },
+     {
+      "type": "terrain_patch",
+      "terrain": "molten terrain",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     },
+     {
+      "type": "paid_option",
+      "name": "Spend 1 CP: splatter a second adjacent enemy",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "hostile",
+        "exclude_first": true,
+        "range_ft": 80,
+        "within_ft_of_first": 5,
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "damage_types": [
+           "fire"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any"
+   }
+  ],
+  "options": []
+ },
+ "TAL_MAGMA_MAGMA_INITIATION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_MAGMA_SHAPE_THE_CRUST": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "square",
+   "size_ft": 5,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Cool one patch of Molten Terrain into Obsidian Terrain",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "molten terrain",
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "03ab847414e635f20dbfd465ee347516f59198900ea4ffaad04c004d5bdb4ef3": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": true,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "molten terrain",
+      "to": "obsidian terrain",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "until_start_of_your_next_turn",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Re-melt Obsidian Terrain into Molten Terrain",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "obsidian terrain"
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "obsidian terrain",
+      "to": "molten terrain"
+     }
+    ]
+   },
+   {
+    "label": "Crack one 5-ft Obsidian Terrain square",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "obsidian terrain",
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "d819d9566c1f1a1cf6a102cfa49c394e57404614d7689a8fae5934ed3aff062e": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": true,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "obsidian terrain",
+      "squares": 1,
+      "who": "any",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "slashing"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.blackglass_lifeboat": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally on your Molten Terrain within 60 feet takes damage",
+   "trigger_reading": [
+    {
+     "kind": "damaged",
+     "range_ft": 60,
+     "where": {
+      "on": "self",
+      "subject": "inside molten terrain"
+     }
+    },
+    {
+     "kind": "ally_damaged",
+     "range_ft": 60,
+     "where": {
+      "on": "ally",
+      "subject": "inside molten terrain"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "protected",
+    "dice": {
+     "count": 6,
+     "sides": 10
+    }
+   },
+   {
+    "type": "damage_recipient_effects",
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "molten terrain",
+      "to": "obsidian terrain",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "until_start_of_your_next_turn",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_state",
+      "states": [
+       "heat_pressure"
+      ],
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 40,
+        "no_opportunity_attacks": true
+       },
+       {
+        "type": "terrain_patch",
+        "applies_to": "target",
+        "terrain": "obsidian terrain",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.magma.break_the_caldera_lid": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 150
+  },
+  "area": {
+   "shape": "cylinder",
+   "size_ft": 40,
+   "placed": true,
+   "on_own": "obsidian terrain",
+   "terrain": [
+    "lava lake"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2535f8c29e2b87a8536f04882ed89c07a2eb1b0e7699832afabe677e9a7ac3e8": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing"
+      ],
+      "dice": {
+       "count": 34,
+       "sides": 10
+      }
+     },
+     {
+      "type": "if_state",
+      "states": [
+       "heat_pressure"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "one_minute"
+       },
+       {
+        "type": "escape_option",
+        "name": "Escape the Lake",
+        "guards": [
+         "restrained"
+        ],
+        "kind": "save",
+        "abilities": [
+         "STR"
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "name": "Lava Lake",
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "on_own": "obsidian terrain",
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "41031ab15a0bba96fcba5948d549c4c3c122383f1c2624814e7bcad95342b400": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "fire"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        6
+       ],
+       [
+        5,
+        9,
+        4,
+        6
+       ],
+       [
+        10,
+        14,
+        6,
+        6
+       ],
+       [
+        15,
+        40,
+        7,
+        6
+       ]
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "enemies_in_area"
+   }
+  ]
+ },
+ "tianxia.talent.magma.cooling_crust_reaction_when_hit_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You are hit",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "hit"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "terrain_patch",
+    "applies_to": "self",
+    "terrain": "obsidian terrain",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "knocked Prone"
+   },
+   {
+    "type": "condition",
+    "condition": "reaction_denied",
+    "evidence": "cannot take Reactions"
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "terrain": [
+    "molten terrain"
+   ],
+   "shape": "line",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "width_ft": 15,
+   "surface_bound": true,
+   "surface_translation": {
+    "max_ft": 10,
+    "ai_preference": "hostiles"
+   },
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f64ffc717f4dff63b934658eefbacb79770c5252534174a64cb289ed093f25e5": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "slashing"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -15,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_its_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 40,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8aefbd77222052b9a7609d52cd2096504403c2d8cb88ddf7e394d28ce820e09f": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "distance_ft": 0,
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "duration": "instant",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            16,
+            4,
+            8
+           ],
+           [
+            17,
+            40,
+            6,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 30,
+          "direction": "down"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "recipient_text": "hostile creatures starting their turn inside make a Constitution save or take **`4d8` Fire** (`6d8` at CL 17"
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms#lava_beast": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon"
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "duration": "instant"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "duration": "instant"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "becomes": 0,
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ],
+    "applies_to": "target"
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms#mantle_breach": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 40,
+   "width_ft": 10
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Fissure",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "area": {
+     "shape": "line",
+     "size_ft": 40,
+     "width_ft": 10,
+     "placed": true,
+     "terrain": [
+      "molten terrain"
+     ],
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "42f01aedb67b1fa5b7126263807986409954f31ee3d18ece2160f1684d785998": "hostile",
+       "55ff7d1c0d2aaa863e1652570b61e702bc468efd17e2f09e81c135db28125117": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "duration": "instant",
+      "harmful": true
+     },
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "if_state",
+        "target_states": [
+         "not flying"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         },
+         {
+          "type": "ongoing",
+          "condition": "fissure_bottom",
+          "condition_label": "20 feet down in the fissure: it cannot walk until it climbs out",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "rule": {
+           "speed_zero": true
+          }
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "fissure_bottom"
+          ],
+          "kind": "check",
+          "abilities": [
+           "STR"
+          ],
+          "skills": {
+           "STR": "Athletics"
+          },
+          "name": "Climb out of the fissure"
+         }
+        ]
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "zone",
+      "name": "Fissure",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1,
+       "concentration": false
+      }
+     }
+    ]
+   },
+   {
+    "label": "Rupture an object, structure, vehicle, Barrier or Formation Anchor",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "ignore_threshold": true,
+      "ignore_resistance": true,
+      "multiplier": 2
+     }
+    ]
+   },
+   {
+    "label": "Rupture a 20-foot cube of ordinary terrain",
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "area": {
+     "shape": "cube",
+     "size_ft": 20,
+     "placed": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "42f01aedb67b1fa5b7126263807986409954f31ee3d18ece2160f1684d785998": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "creatures_in_area",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "duration": "instant",
+      "harmful": true
+     },
+     {
+      "type": "zone",
+      "name": "Ruptured Ground",
+      "difficult": "all",
+      "profile": {
+       "opens_walls": true
+      },
+      "until_cleared": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "terrain": [
+    "obsidian terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2780dc0fab3e86a8cee577437fcb0adead99cc7b2da597bcfed067207c88cb81": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Creatures inside make Dexterity saving throws.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "slashing",
+       "piercing"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 20,
+    "on": "",
+    "duration": "one_minute"
+   }
+  ]
+ },
+ "tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "terrain": [
+    "molten terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 25,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7f73d0faf908287f22ccf0a8658f989537b3e81620127bc062251069992f7dad": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            10,
+            16,
+            6,
+            6
+           ],
+           [
+            17,
+            40,
+            8,
+            6
+           ]
+          ]
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            10,
+            16,
+            3,
+            6
+           ],
+           [
+            17,
+            40,
+            4,
+            6
+           ]
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "prone",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_its_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "becomes": {
+     "terrain": "molten terrain",
+     "name": "Molten Terrain",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.magma.court_of_the_living_volcano_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "terrain": [
+    "molten terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "1a9fa184b9830075dba6032d8d0879361794521b36a0ed16a436025074dc6f9c": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "inside": [
+     {
+      "id": "volcano_plates",
+      "who": "ally",
+      "name": "Court of the Living Volcano: blackglass plates",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       }
+      ],
+      "rule": {
+       "damage_resistances": [
+        "FIRE"
+       ]
+      },
+      "reading": "You and allies inside have +2 AC and Resistance to Fire damage."
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire",
+           "bludgeoning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "ongoing",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "ability": "none",
+          "condition": "burning",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_end_of_next_turn",
+          "turn_start_effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 1,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire"
+            ],
+            "duration": "instant"
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "difficult": "hostile"
+   },
+   {
+    "type": "state",
+    "name": "living_volcano",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Erupt a Pillar",
+    "state": "living_volcano",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "area": {
+     "shape": "square",
+     "size_ft": 10,
+     "centered_on_self": false
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "enemies_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 6
+        },
+        "damage_types": [
+         "fire",
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.furnace_step_bonus_action_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "rounds",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "duration": "until_end_of_turn",
+    "ignore_difficult_terrain": true
+   },
+   {
+    "type": "condition",
+    "condition": "furnace_step",
+    "applies_to": "self",
+    "expires_on": "END_OF_CURRENT_TURN",
+    "condition_data": {
+     "label": "Furnace Step: Molten Terrain behind you",
+     "trail": {
+      "terrain": "molten terrain",
+      "feet": 15,
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.magma.lava_burst_magma_armor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "ac_bonus",
+    "amount": 2,
+    "evidence": "+2 AC"
+   }
+  ]
+ },
+ "tianxia.talent.magma.lava_burst_magma_armor#lava_burst": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "terrain": [
+    "molten terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f85752d228024fcb20b7f46528cc7c754dbe7ce038a1f764b80b4a0507841a0d": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Creatures inside make Dexterity saving throws.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 6
+      },
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        6,
+        6
+       ],
+       [
+        10,
+        14,
+        8,
+        6
+       ],
+       [
+        15,
+        40,
+        10,
+        6
+       ]
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "all_creatures": true,
+    "cast_only": true
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 15,
+    "on": "",
+    "duration": "one_minute"
+   }
+  ]
+ },
+ "tianxia.talent.magma.lava_burst_magma_armor#magma_armor": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "terrain_immunity",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "label": "Magma Armor: immunity to damage from your Molten Terrain",
+     "rule": {
+      "terrain_immunity": {
+       "names": [
+        "molten terrain"
+       ],
+       "owner": "source",
+       "parts": [
+        "damage"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "fire"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "rider_damage_state",
+    "name": "Magma Armor",
+    "applies_to": "self",
+    "duration": "concentration",
+    "once_per_turn": true,
+    "dealt_melee_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        10,
+        2,
+        6
+       ],
+       [
+        11,
+        16,
+        3,
+        6
+       ],
+       [
+        17,
+        40,
+        4,
+        6
+       ]
+      ]
+     }
+    ],
+    "grappler_turn_start": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        10,
+        2,
+        6
+       ],
+       [
+        11,
+        16,
+        3,
+        6
+       ],
+       [
+        17,
+        40,
+        4,
+        6
+       ]
+      ]
+     }
+    ],
+    "dealt_kinds": [
+     "unarmed",
+     "weapon"
+    ],
+    "received_melee_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        10,
+        2,
+        6
+       ],
+       [
+        11,
+        16,
+        3,
+        6
+       ],
+       [
+        17,
+        40,
+        4,
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "magma_armor_plates",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "label": "Magma Armor: Resistance to nonmagical Bludgeoning, Piercing and Slashing damage",
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "damage_types": [
+         "BLUDGEONING",
+         "PIERCING",
+         "SLASHING"
+        ],
+        "mundane_only": true
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "terrain": [
+    "molten terrain"
+   ],
+   "shape": "cone",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "5195b8f0003c91f3b37b7d7a4d3c18290163791de9d0e8e791514867116bd068": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "burning",
+      "duration": "until_end_of_next_turn",
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          10,
+          1,
+          6
+         ],
+         [
+          11,
+          16,
+          2,
+          6
+         ],
+         [
+          17,
+          40,
+          3,
+          6
+         ]
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "duration": "instant"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "creatures_in_area",
+    "cast_only": true
+   },
+   {
+    "type": "zone",
+    "duration": "until_end_of_your_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "terrain": [
+    "molten terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "surface_bound": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "48f0848c1f56ba6de8b3988dbd18659552819658c23a4bf9ad0b60f7a3845a17": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "triggers": [
+     {
+      "effects": [
+       {
+        "ability": "dex",
+        "applies_to": "enemies_in_area",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "dice": {
+           "bonus": null,
+           "bonus_formula": null,
+           "count": 2,
+           "count_formula": null,
+           "sides": 6
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            2,
+            6
+           ],
+           [
+            5,
+            9,
+            4,
+            6
+           ],
+           [
+            10,
+            14,
+            6,
+            6
+           ],
+           [
+            15,
+            40,
+            7,
+            6
+           ]
+          ],
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "damage"
+         }
+        ],
+        "on_success": [
+         {
+          "ability": "none",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "half_damage"
+         }
+        ],
+        "recipient_text": "enemies entering/starting turn make a Dex save",
+        "type": "save"
+       }
+      ],
+      "on": [
+       "enter",
+       "start"
+      ],
+      "per_round": false,
+      "who": "hostile"
+     }
+    ],
+    "type": "zone",
+    "difficult": "all",
+    "recipient_text": "- **Molten Ground (Action, 60 ft, 15-ft radius, Conc 1 min, 1 CP):** Turn ground into persistent **Molten Terrain** (enemies entering/starting turn make a Dex save or take **`2d6` Fire** [`4d6` CL 5, `6d6` CL 10, `7d6` CL 15"
+   }
+  ]
+ },
+ "tianxia.talent.magma.obsidian_skin_bonus_action_1_min_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute",
+    "minimum_ac": "13+key_mod"
+   },
+   {
+    "type": "rider_damage_state",
+    "name": "Obsidian Skin",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "once_per_turn": true,
+    "received_melee_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "slashing",
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "owner_chooses_type": true
+     }
+    ],
+    "grappler_turn_start": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "slashing",
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "owner_chooses_type": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.sea_of_molten_heaven": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 120,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "509e149fbd066da9f535307711fb599ff7043271bbad513e21eee58284ee9f81": "hostile",
+     "0ad19282e3935905a8207b291adc24dfa6eb9cb9280d2b13f24d980d4e47a001": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 19,
+       "sides": 10
+      },
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_removed"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "restrained"
+      ],
+      "kind": "save",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "name": "Rising Slag"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ],
+    "cast_only": true
+   },
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "creatures_in_area",
+        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "creatures_in_area",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "damage",
+          "applies_to": "creatures_in_area",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "prone",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "ongoing",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "ability": "none",
+          "condition": "burning",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_end_of_next_turn",
+          "turn_start_effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 10
+            },
+            "damage_types": [
+             "fire"
+            ],
+            "duration": "instant"
+           }
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "creatures_in_area",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "becomes": {
+     "terrain": "lava lake",
+     "name": "Lava Lake",
+     "duration": {
+      "kind": "hours",
+      "amount": 1
+     },
+     "difficult": "hostile"
+    }
+   },
+   {
+    "type": "ignore_resistance",
+    "applies_to": "target",
+    "damage_types": [
+     "fire"
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.magma.slag_grasp_1_cp_on_magma_hit_or_action_60_ft_for_1_cp_against_a_grounded_foe": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -15,
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [],
+    "surface_bound": true,
+    "name": "Slag Grasp"
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "Magma hit",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "aspects": [
+        "tianxia.aspect.magma"
+       ]
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "fire"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -15,
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "inside molten terrain",
+         "inside molten ground",
+         "inside lava burst",
+         "inside lava flow",
+         "inside lava spit",
+         "inside blackglass river",
+         "inside volcanic eruption"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "restrained",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       }
+      ],
+      "on_success": [],
+      "name": "Slag Grasp"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.sovereign_mantle_techniques": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "fall Prone"
+   },
+   {
+    "type": "advantage",
+    "on": "Blacksmith/Alchemy crafting, producing `50 GT/month` in spirit-obsidian, and powering sect forge wards",
+    "evidence": "Advantage on Blacksmith/Alchemy crafting, producing `50 GT/month` in spirit-obsidian, and powering sect forge wards",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.magma.sovereign_mantle_techniques#heaven_falling_meteor": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 300,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 30,
+   "terrain": [
+    "molten terrain"
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "37091d4667547357b3f9c54c4621675d3e1f2e84e0c12bb8fd7e943eedbc83d3": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 16,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN",
+      "name": "heat_pressure"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "until_cleared": true
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "none",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.magma.sovereign_mantle_techniques#volcanic_forge": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "none",
+  "range": {
+   "kind": "feet",
+   "feet": 150
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 40,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b5ead03458e0f69cc05c208b81489bd172cb1c93a4bee7b76c56777ff9b00058": "hostile",
+     "292b943d15883085f8308bafdfbe63389645d9315a24bf17b05611cc8ced2cac": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "triggers": [
+     {
+      "effects": [
+       {
+        "ability": "dex",
+        "applies_to": "creatures_in_area",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "ability": "none",
+          "applies_to": "creatures_in_area",
+          "condition": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "dice": {
+           "bonus": null,
+           "bonus_formula": null,
+           "count": 8,
+           "count_formula": null,
+           "sides": 8
+          },
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "damage"
+         },
+         {
+          "ability": "none",
+          "applies_to": "creatures_in_area",
+          "condition": "none",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "dice": {
+           "bonus": null,
+           "bonus_formula": null,
+           "count": 5,
+           "count_formula": null,
+           "sides": 8
+          },
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "damage"
+         },
+         {
+          "ability": "none",
+          "applies_to": "creatures_in_area",
+          "condition": "prone",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "condition"
+         },
+         {
+          "ability": "none",
+          "applies_to": "creatures_in_area",
+          "condition": "none",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "until_start_of_its_next_turn",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "reaction_denied",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "ability": "none",
+          "applies_to": "creatures_in_area",
+          "condition": "none",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "instant",
+          "flat": 0,
+          "formula": "none",
+          "on": "",
+          "type": "half_damage"
+         },
+         {
+          "ability": "none",
+          "applies_to": "creatures_in_area",
+          "condition": "none",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "until_start_of_its_next_turn",
+          "flat": -10,
+          "formula": "none",
+          "on": "",
+          "type": "speed",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
+        "type": "save"
+       }
+      ],
+      "on": [
+       "enter",
+       "start"
+      ],
+      "per_round": false,
+      "who": "hostile"
+     }
+    ],
+    "type": "zone",
+    "difficult": false,
+    "becomes": {
+     "terrain": "lava lake",
+     "name": "Lava Lake",
+     "duration": {
+      "kind": "minutes",
+      "amount": 10
+     }
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.magma.volcanic_control_siege_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "damage_types": [
+     "fire"
+    ],
+    "evidence": "Resistance to Fire damage"
+   }
+  ]
+ },
+ "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "wall": {
+     "cover": "three_quarters",
+     "height_ft": 10,
+     "length_ft": 20,
+     "thick_ft": 1,
+     "material": "glass",
+     "object": {
+      "ac": 16,
+      "hp": "12*cl",
+      "scope": "wall",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     }
+    },
+    "profile": {
+     "counts_as": "blackglass rampart"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "structure_damaged",
+    "by": "enemy",
+    "to": "actor",
+    "melee": true,
+    "of": [
+     "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart"
+    ],
+    "actor": "near blackglass rampart",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "slashing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.volcanic_control_siege_arts#eruption_strike": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you hit with Magma Glob, a melee attack or a Magma attack roll",
+     "trigger_reading": [
+      {
+       "kind": "own_hit",
+       "where": {
+        "aspects": [
+         "tianxia.aspect.magma"
+        ]
+       }
+      },
+      {
+       "kind": "own_hit",
+       "where": {
+        "melee": true
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "use_limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "duration": "instant",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "direction": "away",
+      "duration": "instant"
+     },
+     {
+      "type": "terrain_patch",
+      "terrain": "molten terrain",
+      "duration": {
+       "kind": "until_start_of_next_turn"
+      }
+     }
+    ],
+    "name": "Eruption Strike"
+   }
+  ]
+ },
+ "tianxia.talent.magma.volcanic_control_siege_arts#furnace_mantle": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "permanent"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "watcher": "any_creature",
+    "by": "enemy",
+    "within_ft": 5,
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "formula": "pb",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "heat_pressure",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "aspects": [
+     "tianxia.aspect.magma"
+    ],
+    "subject": "inside molten terrain|inside obsidian terrain",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "terrain": [
+    "molten terrain"
+   ],
+   "shape": "line",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "width_ft": 10,
+   "surface_bound": true,
+   "surface_translation": {
+    "max_ft": 10,
+    "min_ft": 0,
+    "ai_preference": "hostiles"
+   },
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8e87c1f9382fba1062f77a9489c5426d3f231553c92ee30149212fa9d5ccc0bf": "hostile",
+     "ee4df481bb36ce104d5d0894afe0207771ff8cf0542c45f9a38f6452971f7be5": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 6
+      },
+      "damage_types": [
+       "fire"
+      ],
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        6,
+        6
+       ],
+       [
+        10,
+        40,
+        8,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_its_next_turn",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 15,
+      "direction": "away",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "cast_only": true
+   },
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "enemies entering for the first time on a turn or starting their turn inside make a Dexterity save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 6
+          },
+          "damage_types": [
+           "fire"
+          ],
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            5,
+            9,
+            6,
+            6
+           ],
+           [
+            10,
+            40,
+            8,
+            6
+           ]
+          ]
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "until_start_of_its_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.volcanic_control_siege_arts#lava_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "mundane": false,
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start",
+       "end near"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "a creature that enters the wall for the first time on a turn, starts its turn inside, or ends its turn within 5 feet of it makes a Dexterity save",
+        "applies_to": "creatures_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_MAGMA_SHAPE_THE_CRUST"
+    ],
+    "options": [
+     {
+      "label": "Cool your Lava Wall into solid stone",
+      "range": {
+       "kind": "feet",
+       "feet": 60
+      },
+      "area": {
+       "shape": "square",
+       "size_ft": 5,
+       "on_own": "lava wall"
+      },
+      "effects": [
+       {
+        "type": "change_ground",
+        "from": "lava wall",
+        "set": {
+         "triggers": [],
+         "wall": {
+          "length_ft": 40,
+          "height_ft": 10,
+          "thick_ft": 5,
+          "blocks_movement": true,
+          "blocks_sight": true,
+          "material": "stone",
+          "object": {
+           "ac": 16,
+           "hp": "15*cl",
+           "scope": "wall"
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.magma.volcanic_control_siege_arts#obsidian_cage": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "concentration",
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing"
+        ],
+        "duration": "instant"
+       }
+      ]
+     },
+     {
+      "type": "bound_object",
+      "name": "Obsidian Cage",
+      "kind": "cage",
+      "material": "glass",
+      "ac": 16,
+      "hp": "10*cl",
+      "guards": [
+       "restrained"
+      ],
+      "native_lifecycle": true
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "restrained"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR"
+      ],
+      "skills": {
+       "STR": "Athletics"
+      },
+      "name": "Obsidian Cage"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One grounded creature",
+   "requires_state": [
+    "not flying"
+   ]
+  }
+ },
+ "tianxia.talent.magma.volcanic_smoke_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 15,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2d25808eba7935eaab42bb5befc7cb2e8061fde9321564c0ea4f6d5cc3a6e2bd": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "CON",
+        "on_fail": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "obscured": "heavy",
+    "visual": {
+     "obscured": "heavy"
+    },
+    "owner_sees": true
+   }
+  ]
+ },
+ "tianxia.talent.magma.volcano_sovereign_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "terrain_immunity",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "condition_data": {
+     "label": "Volcano-Sovereign Incarnation: ignore your Molten and Obsidian Terrain",
+     "rule": {
+      "terrain_immunity": {
+       "names": [
+        "molten terrain",
+        "obsidian terrain"
+       ],
+       "owner": "source",
+       "parts": [
+        "difficult",
+        "move_through",
+        "damage"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "fire"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "mark",
+    "mark": "Volcano-Sovereign Incarnation",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "volcano",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "size_change",
+    "size": "Large"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "volcano_body",
+    "condition_data": {
+     "burrow_speed_ft": 40,
+     "label": "Volcano-Sovereign: Burrow 40 feet",
+     "trail": {
+      "terrain": "molten terrain",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    }
+   },
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "area": {
+     "shape": "emanation",
+     "size_ft": 20
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "name": "Volcano-Sovereign Incarnation",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "rolled_burn",
+          "name": "Volcanic Burn",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_type": "fire",
+          "expires_on": "END_OF_HOLDER_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_MAGMA_MAGMA_GLOB"
+    ],
+    "while": "volcano",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "on_hit": [
+      {
+       "type": "terrain_patch",
+       "terrain": "molten terrain",
+       "radius_ft": 10,
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.magma.obsidian_glass": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_MAGMA_MAGMA_GLOB",
+     "TAL_MAGMA_MAGMA_INITIATION",
+     "TAL_MAGMA_SHAPE_THE_CRUST",
+     "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp",
+     "tianxia.talent.magma.cooling_crust_reaction_when_hit_1_cp",
+     "tianxia.talent.magma.core_volcanic_cataclysms",
+     "tianxia.talent.magma.core_volcanic_cataclysms#blackglass_river",
+     "tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky",
+     "tianxia.talent.magma.core_volcanic_cataclysms#lava_beast",
+     "tianxia.talent.magma.core_volcanic_cataclysms#magma_prison",
+     "tianxia.talent.magma.core_volcanic_cataclysms#mantle_breach",
+     "tianxia.talent.magma.core_volcanic_cataclysms#obsidian_rain",
+     "tianxia.talent.magma.core_volcanic_cataclysms#volcanic_eruption",
+     "tianxia.talent.magma.court_of_the_living_volcano_domain",
+     "tianxia.talent.magma.furnace_step_bonus_action_1_cp",
+     "tianxia.talent.magma.lava_burst_magma_armor",
+     "tianxia.talent.magma.lava_burst_magma_armor#lava_burst",
+     "tianxia.talent.magma.lava_burst_magma_armor#magma_armor",
+     "tianxia.talent.magma.lava_spit_action_15_ft_cone_1_cp",
+     "tianxia.talent.magma.molten_ground_action_60_ft_15_ft_radius_conc_1_min_1_cp",
+     "tianxia.talent.magma.obsidian_skin_bonus_action_1_min_1_cp",
+     "tianxia.talent.magma.sea_of_molten_heaven",
+     "tianxia.talent.magma.slag_grasp_1_cp_on_magma_hit_or_action_60_ft_for_1_cp_against_a_grounded_foe",
+     "tianxia.talent.magma.sovereign_mantle_techniques",
+     "tianxia.talent.magma.sovereign_mantle_techniques#heaven_falling_meteor",
+     "tianxia.talent.magma.sovereign_mantle_techniques#mantle_dragon_emerges",
+     "tianxia.talent.magma.sovereign_mantle_techniques#volcanic_forge",
+     "tianxia.talent.magma.sovereign_mantle_techniques#world_breaking_eruption",
+     "tianxia.talent.magma.volcanic_control_siege_arts",
+     "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart",
+     "tianxia.talent.magma.volcanic_control_siege_arts#eruption_strike",
+     "tianxia.talent.magma.volcanic_control_siege_arts#furnace_mantle",
+     "tianxia.talent.magma.volcanic_control_siege_arts#lava_flow",
+     "tianxia.talent.magma.volcanic_control_siege_arts#lava_wall",
+     "tianxia.talent.magma.volcanic_control_siege_arts#obsidian_cage",
+     "tianxia.talent.magma.volcanic_smoke_action_60_ft_15_ft_radius_conc_1_min_1_cp",
+     "tianxia.talent.magma.volcano_sovereign_incarnation_sovereign_form",
+     "version.magma.obsidian_glass"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "slashing",
+      "fire"
+     ]
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

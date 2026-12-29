@@ -7,7 +7,6 @@ test_solfmmx97r4_counted_bonus.py. Imports nothing under reference/.
 import copy
 
 from combat.factory_compiler import _attach
-from combat.on_hit_data import seal_on_hit
 from tests.test_typed_executor import _engine_with, _intent
 
 
@@ -21,8 +20,7 @@ def save(failure=20, success=None):
 
 
 def execute(effects, *, outcome="success", hit=None, kind="extra_damage", bonus=True):
-    rider = {"type": kind, "applies_to": "target", "formula": "pb", "damage_label": "Test bonus"}
-    seal_on_hit({"rider": rider})
+    rider = {"type": kind, "on_hit_bonus": None, "applies_to": "target", "formula": "pb", "damage_label": "Test bonus"}
     tree = _attach(copy.deepcopy(effects), [rider], "use") if bonus else copy.deepcopy(effects)
     engine, actor_id = _engine_with({"effects": tree, "numbers": {"pb": 6, "save_dc": 15,
                                                                   "attack_bonus": 100 if hit else -100}}, "SOLFMMX97R2")

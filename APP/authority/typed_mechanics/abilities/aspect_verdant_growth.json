@@ -1,0 +1,3796 @@
+{
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Placing a Growth Mark near a Living Claim",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT#bind": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "button": true
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "verdant_response",
+    "name": "Verdant Response",
+    "per": "turn",
+    "second_while": [
+     "grove_domain",
+     "branching_answer"
+    ],
+    "different_while": "branching_answer"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Growth Mark",
+    "count": 2,
+    "within_ft": 60,
+    "or_resource": "resource:named.root_feed",
+    "free_once": "branching_answer"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "harmful": true,
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "harmful": true,
+      "applies_to": "target",
+      "flat": -10,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT#bloom": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "button": true
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Reveal",
+    "target": {
+     "kind": "enemy"
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "verdant_response",
+      "name": "Verdant Response",
+      "per": "turn",
+      "second_while": [
+       "grove_domain",
+       "branching_answer"
+      ],
+      "different_while": "branching_answer"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 1,
+      "within_ft": 60,
+      "or_resource": "resource:named.root_feed",
+      "free_once": "branching_answer"
+     },
+     {
+      "type": "deny_invisible",
+      "harmful": true,
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "label": "Keen senses",
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "verdant_response",
+      "name": "Verdant Response",
+      "per": "turn",
+      "second_while": [
+       "grove_domain",
+       "branching_answer"
+      ],
+      "different_while": "branching_answer"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 1,
+      "within_ft": 60,
+      "or_resource": "resource:named.root_feed",
+      "free_once": "branching_answer"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "Perception, Survival, Nature and Medicine checks",
+      "duration": "until_start_of_your_next_turn",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Perception",
+        "Survival",
+        "Nature",
+        "Medicine"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT#climb": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "verdant_response",
+    "name": "Verdant Response",
+    "per": "turn",
+    "second_while": [
+     "grove_domain",
+     "branching_answer"
+    ],
+    "different_while": "branching_answer"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Growth Mark",
+    "count": 1,
+    "within_ft": 60,
+    "or_resource": "resource:named.root_feed",
+    "free_once": "branching_answer"
+   },
+   {
+    "type": "condition",
+    "condition": "timed_trait",
+    "applies_to": "target",
+    "condition_data": {
+     "label": "Vine ladder: climbs at 30 feet without a check",
+     "climb_speed_ft": 30,
+     "climb_without_check": true
+    },
+    "stance": "helpful",
+    "duration": {
+     "kind": "until_end_of_your_next_turn"
+    }
+   }
+  ],
+  "target": {
+   "kind": "ally_or_self"
+  }
+ },
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT#feed": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Growth Mark",
+    "subject": "near sow living claim",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.root_feed"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT#root": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "button": true
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "verdant_response",
+    "name": "Verdant Response",
+    "per": "turn",
+    "second_while": [
+     "grove_domain",
+     "branching_answer"
+    ],
+    "different_while": "branching_answer"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Growth Mark",
+    "count": 1,
+    "within_ft": 60,
+    "or_resource": "resource:named.root_feed",
+    "free_once": "branching_answer"
+   },
+   {
+    "type": "speed",
+    "harmful": true,
+    "applies_to": "target",
+    "flat": -10,
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "if_target_state",
+    "states": [
+     "near sow living claim",
+     "near living medium",
+     "outdoors"
+    ],
+    "effects": [
+     {
+      "type": "speed",
+      "harmful": true,
+      "applies_to": "target",
+      "flat": -5,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT#shelter": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "button": true
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "verdant_response",
+    "name": "Verdant Response",
+    "per": "turn",
+    "second_while": [
+     "grove_domain",
+     "branching_answer"
+    ],
+    "different_while": "branching_answer"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Growth Mark",
+    "count": 1,
+    "within_ft": 60,
+    "or_resource": "resource:named.root_feed",
+    "free_once": "branching_answer"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Shelter",
+    "count": 1,
+    "options": [
+     {
+      "label": "Half Cover",
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": 2,
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "label": "Temporary Hit Points",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     },
+     {
+      "label": "Lightly Obscured",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "target",
+        "zone_spec": {
+         "name": "Shelter",
+         "shape": "cube",
+         "size_ft": 5,
+         "center": "impact",
+         "placed": true,
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         },
+         "obscured": "light",
+         "visual": {
+          "material": "vines"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "requires_state": [
+    "near sow living claim|near living medium|outdoors|natural 0 wood|wielding staff,bow,spear,fan|verdant_incarnation"
+   ]
+  }
+ },
+ "TAL_VERDANT_GROWTH_FEED_THE_ROOT#thorn": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "button": true
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "verdant_response",
+    "name": "Verdant Response",
+    "per": "turn",
+    "second_while": [
+     "grove_domain",
+     "branching_answer"
+    ],
+    "different_while": "branching_answer"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Growth Mark",
+    "count": 1,
+    "within_ft": 60,
+    "or_resource": "resource:named.root_feed",
+    "free_once": "branching_answer"
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "formula": "pb",
+    "dice": {
+     "count": 0,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      0,
+      6
+     ],
+     [
+      5,
+      10,
+      1,
+      6
+     ],
+     [
+      11,
+      16,
+      2,
+      6
+     ],
+     [
+      17,
+      40,
+      3,
+      6
+     ]
+    ],
+    "damage_types": [
+     "piercing"
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "near sow living claim|near living medium|outdoors|natural 0 wood|wielding staff,bow,spear,fan|verdant_incarnation"
+   ]
+  }
+ },
+ "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "piercing",
+       "bludgeoning"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB"
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "placed": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "target",
+    "distance_ft": 5,
+    "duration": "one_minute",
+    "name": "Living Claim",
+    "at_once": "pb",
+    "profile": {
+     "counts_as": [
+      "living claim",
+      "sow living claim",
+      "living medium"
+     ]
+    },
+    "visual": {
+     "material": "vines"
+    },
+    "own_ground": [
+     "wielding staff",
+     "wielding bow",
+     "wielding spear",
+     "wielding fan",
+     "verdant_incarnation"
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+    ],
+    "zone": {
+     "ground_state": [
+      "outdoors",
+      "natural 0 wood",
+      "inside living medium",
+      "inside sow living claim"
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 10,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 120,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "00ca317d98547eed6e13f66e243c17ac62e61fd11d34688cab937a72921d45e7": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "allies_in_area",
+    "flat": 40
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "allies_in_area",
+    "condition": "poisoned"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "allies_in_area",
+    "condition": "grappled"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "allies_in_area",
+    "condition": "restrained"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "allies_in_area",
+    "condition": "prone"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "enemies_in_area",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning",
+       "piercing"
+      ]
+     },
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "The Seed That Remembers the Forest",
+    "profile": {
+     "counts_as": [
+      "living claim",
+      "sow living claim",
+      "living medium"
+     ]
+    },
+    "visual": {
+     "material": "vines"
+    },
+    "inside": [
+     {
+      "id": "remembered_forest",
+      "who": "ally",
+      "name": "The Seed That Remembers the Forest",
+      "reading": "Half Cover.",
+      "rule": {
+       "cover": 2
+      }
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "flat": 10
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "f1c258f918ff7b5ae1f63dc7be91e82622f12c52e57ac44d36e197edd1a2f1a6": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "target",
+    "distance_ft": 5,
+    "duration": "one_minute",
+    "name": "Living Claim",
+    "at_once": "pb",
+    "profile": {
+     "counts_as": [
+      "living claim",
+      "sow living claim",
+      "living medium"
+     ]
+    },
+    "visual": {
+     "material": "vines"
+    },
+    "follows_owner": true
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "formula": "pb"
+   },
+   {
+    "type": "state",
+    "name": "bark_back",
+    "label": "Bark-Back Guard: the first melee attacker takes thorns",
+    "duration": "one_minute",
+    "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "by": "enemy",
+    "melee": true,
+    "while": "bark_back",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "state",
+      "name": "bark_back_spent",
+      "label": "Bark-Back Guard: its thorns are spent",
+      "duration": "turn",
+      "applies_to": "self",
+      "ends": [
+       "bark_back"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery#branching_answer_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Growth Mark",
+    "limit": "once_per_round",
+    "unless": "branching_answer",
+    "effects": [
+     {
+      "type": "state",
+      "name": "branching_answer",
+      "label": "Branching Answer: a second Verdant Response this turn, for no Growth Mark",
+      "duration": "turn",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery#canopy_of_ten_thousand_leaves": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "centered_on_self": false,
+   "follows_owner": false,
+   "shape": "emanation",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b5f9e293b35968b810e193448cd636ea1fd7c9678025c3482d8aef32081d98fe": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "canopy_allies",
+      "who": "ally",
+      "name": "Canopy of Ten Thousand Leaves",
+      "rule": {
+       "cover": 2
+      },
+      "reading": "Allies inside have Half Cover."
+     },
+     {
+      "id": "canopy_haze",
+      "who": "hostile",
+      "name": "Canopy of Ten Thousand Leaves: leaves",
+      "rule": {
+       "check_mode": {
+        "Perception": "DISADVANTAGE"
+       }
+      },
+      "reading": "The area is lightly obscured to enemies: Disadvantage on Perception checks."
+     }
+    ],
+    "shots": {
+     "mode": "DISADVANTAGE",
+     "feet": 5,
+     "spares_inside": true
+    }
+   }
+  ],
+  "prerequisite": "CL 10+"
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery#deep_root_holds_the_gate": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Deep Root Holds the Gate",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A creature with 2 of your Growth Marks leaves a space beside your Living Claim",
+     "trigger_reading": {
+      "kind": "leaves_space",
+      "range_ft": 60,
+      "requires_mark": "Growth Mark",
+      "where": {
+       "subject": "near sow living claim"
+      }
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 2,
+      "applies_to": "target"
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "restrained",
+        "applies_to": "target",
+        "expires_on": "END_OF_TARGET_NEXT_TURN"
+       },
+       {
+        "type": "stop_movement"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "grappled",
+        "applies_to": "target",
+        "duration": "turn"
+       },
+       {
+        "type": "stop_movement"
+       }
+      ]
+     }
+    ],
+    "use_limit": "once_per_turn"
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery#forest_remembers_the_path": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Forest Remembers the Path: where it was",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A marked creature leaves its space",
+     "trigger_reading": {
+      "kind": "leaves_space",
+      "range_ft": 60,
+      "requires_mark": "Growth Mark"
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "verdant_response",
+      "name": "Verdant Response",
+      "per": "turn",
+      "second_while": [
+       "grove_domain",
+       "branching_answer"
+      ],
+      "different_while": "branching_answer"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 1,
+      "within_ft": 60,
+      "or_resource": "resource:named.root_feed",
+      "free_once": "branching_answer"
+     },
+     {
+      "type": "zone",
+      "applies_to": "target",
+      "zone_spec": {
+       "name": "Living Claim",
+       "shape": "cube",
+       "size_ft": 5,
+       "center": "impact",
+       "placed": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "profile": {
+        "counts_as": [
+         "living claim",
+         "sow living claim",
+         "living medium"
+        ]
+       },
+       "at_once": "pb",
+       "visual": {
+        "material": "vines"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Forest Remembers the Path: where it arrives",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A marked creature moves, flies or teleports",
+     "trigger_reading": [
+      {
+       "kind": "moved",
+       "range_ft": 60,
+       "requires_mark": "Growth Mark"
+      },
+      {
+       "kind": "teleported",
+       "range_ft": 60,
+       "requires_mark": "Growth Mark"
+      }
+     ]
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "verdant_response",
+      "name": "Verdant Response",
+      "per": "turn",
+      "second_while": [
+       "grove_domain",
+       "branching_answer"
+      ],
+      "different_while": "branching_answer"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 1,
+      "within_ft": 60,
+      "or_resource": "resource:named.root_feed",
+      "free_once": "branching_answer"
+     },
+     {
+      "type": "zone",
+      "applies_to": "target",
+      "zone_spec": {
+       "name": "Living Claim",
+       "shape": "cube",
+       "size_ft": 5,
+       "center": "impact",
+       "placed": true,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "profile": {
+        "counts_as": [
+         "living claim",
+         "sow living claim",
+         "living medium"
+        ]
+       },
+       "at_once": "pb",
+       "visual": {
+        "material": "vines"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery#orchard_of_bitter_medicine": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Graft the Wound Shut",
+   "requirement": null,
+   "trigger": "When you use Graft the Wound Shut"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Graft the Wound Shut"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [],
+   "options": [
+    {
+     "label": "End Poisoned",
+     "effects": [
+      {
+       "type": "remove_condition",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "poisoned",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant"
+      }
+     ]
+    },
+    {
+     "label": "Repeat a save against poison or disease",
+     "effects": [
+      {
+       "type": "repeat_save",
+       "applies_to": "target",
+       "conditions": [
+        "poisoned",
+        "diseased"
+       ],
+       "count": "1"
+      }
+     ]
+    },
+    {
+     "label": "Reduce Poison Damage",
+     "effects": [
+      {
+       "type": "damage_reduction",
+       "applies_to": "target",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier",
+       "damage_types": [
+        "poison"
+       ],
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    },
+    {
+     "label": "Temporary HP",
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "double_pb",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "instant"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery#rooted_witness_grove_verdant_crafting_posture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.verdant_growth.core_botanical_mastery#thorn_crown_reversal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "range_ft": 60,
+    "requires_mark": "Growth Mark"
+   },
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Thorn Crown Reversal (3 Marks)",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally within 60 feet is damaged by a creature bearing your Growth Marks",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "range_ft": 60,
+      "requires_mark": "Growth Mark"
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 3,
+      "applies_to": "attacker"
+     },
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "formula": "3*pb"
+     },
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "formula": "3*pb",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Thorn Crown Reversal (2 Marks)",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally within 60 feet is damaged by a creature bearing your Growth Marks",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "range_ft": 60,
+      "requires_mark": "Growth Mark"
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 2,
+      "applies_to": "attacker"
+     },
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "formula": "double_pb"
+     },
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "formula": "double_pb",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Thorn Crown Reversal (1 Mark)",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally within 60 feet is damaged by a creature bearing your Growth Marks",
+     "trigger_reading": {
+      "kind": "ally_damaged",
+      "range_ft": 60,
+      "requires_mark": "Growth Mark"
+     }
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 1,
+      "applies_to": "attacker"
+     },
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "formula": "pb"
+     },
+     {
+      "type": "damage",
+      "applies_to": "attacker",
+      "formula": "pb",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.fruit_on_the_thorn": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_FEED_THE_ROOT#thorn"
+    ],
+    "effects": [
+     {
+      "type": "each_area",
+      "area": "living claim",
+      "effects": [
+       {
+        "type": "paid_option",
+        "name": "Fruit on the Thorn",
+        "ways": [
+         [
+          {
+           "resource_id": "resource:named.root_feed",
+           "amount": 1
+          }
+         ]
+        ],
+        "effects": [
+         {
+          "type": "zone",
+          "zone_spec": {
+           "name": "Thorn Fruit",
+           "centered_on_self": true,
+           "shape": "sphere",
+           "size_ft": 5,
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           },
+           "triggers": [
+            {
+             "on": [
+              "enter",
+              "start"
+             ],
+             "who": "ally",
+             "first_entrant": true,
+             "effects": [
+              {
+               "type": "healing",
+               "applies_to": "target",
+               "dice": {
+                "count": 5,
+                "sides": 10
+               }
+              },
+              {
+               "type": "remove_condition",
+               "applies_to": "target",
+               "condition": "poisoned"
+              }
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.green_ladder_vine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_FEED_THE_ROOT#climb"
+    ],
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "Athletics and Acrobatics checks",
+      "duration": "until_end_of_your_next_turn",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Athletics",
+        "Acrobatics"
+       ]
+      }
+     },
+     {
+      "type": "movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "min_cl": 5
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "fd71280d245c567939de48ca9164d37ee66d6a8dd7024d48aca9a1f671604e7e": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Grove Domain",
+    "difficult": "hostile",
+    "profile": {
+     "counts_as": "living medium"
+    },
+    "visual": {
+     "material": "vines"
+    }
+   },
+   {
+    "type": "state",
+    "name": "grove_domain",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Grove Domain (1 minute): every ground square within 30 feet is a Living Medium and difficult terrain for enemies; one free Living Claim at the start of each of your turns; two Verdant Responses per turn; enemies starting their turn touching your Claims gain 1 Growth Mark and take 2d8 Piercing or Bludgeoning damage."
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "enemy",
+    "while": "grove_domain",
+    "subject": [
+     "inside grove domain",
+     "near sow living claim"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing",
+       "bludgeoning"
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Grove Domain's free Living Claim",
+    "state": "grove_domain",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "feet",
+     "feet": 30
+    },
+    "area": {
+     "shape": "cube",
+     "size_ft": 5,
+     "placed": true
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "duration": "one_minute",
+      "name": "Living Claim",
+      "at_once": "pb",
+      "profile": {
+       "counts_as": [
+        "living claim",
+        "sow living claim",
+        "living medium"
+       ]
+      },
+      "visual": {
+       "material": "vines"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.medicinal_sprout_bloom": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_FEED_THE_ROOT#shelter"
+    ],
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "on": "its next Constitution save against Poisoned, disease or Exhaustion",
+      "duration": "until_start_of_your_next_turn",
+      "roll_target": {
+       "kind": "save",
+       "next": true,
+       "abilities": [
+        "CON"
+       ],
+       "against": [
+        "poisoned",
+        "disease",
+        "exhaustion"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.reed_screen_canopy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "while_active": [
+   {
+    "name": "Shelter: Reed Screen",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "target": {
+     "kind": "ally"
+    },
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "verdant_response",
+      "name": "Verdant Response",
+      "per": "turn",
+      "second_while": "grove_domain"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Growth Mark",
+      "count": 1,
+      "within_ft": 60,
+      "or_resource": "resource:named.root_feed"
+     },
+     {
+      "type": "zone",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "duration": "minutes",
+      "zone_spec": {
+       "name": "Shelter brush",
+       "shape": "cube",
+       "size_ft": 5,
+       "placed": true,
+       "obscured": "light",
+       "color": "#7fb3d5",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.root_snare_step_root": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a marked foe moves 10+ ft",
+   "trigger_reading": {
+    "kind": "moved",
+    "min_move_ft": 10,
+    "requires_mark": "Growth Mark",
+    "mark_on": "subject",
+    "at_step": true
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Growth Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "stop_movement"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "once_group": "verdant_response"
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#bramble_refusal": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a marked foe attacks you or an ally near a Living Claim",
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "by": "enemy",
+     "requires_mark": "Growth Mark",
+     "where": {
+      "subject": "near sow living claim"
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "by": "enemy",
+     "requires_mark": "Growth Mark",
+     "range_ft": 60,
+     "where": {
+      "subject": "near sow living claim"
+     }
+    }
+   ]
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Growth Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "formula": "pb",
+    "damage_types": [
+     "piercing"
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "harmful": true,
+    "on_fail": [
+     {
+      "type": "disadvantage",
+      "roll": "triggering_attack",
+      "roll_target": {
+       "kind": "attack"
+      },
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "square",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b1cf211a3c48d92fcb10a167e348fd8fde434fb28f13d2d1400fdf552018e8b5": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "difficult": "hostile",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Growth Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "stacking": "PB"
+       }
+      ]
+     },
+     {
+      "on": [
+       "enter",
+       "traverse",
+       "leave"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       }
+      ],
+      "id": "overgrowth_thorns",
+      "name": "Cultivated Overgrowth: thorns",
+      "is": "dashed"
+     }
+    ],
+    "name": "Cultivated Overgrowth",
+    "profile": {
+     "counts_as": "living medium"
+    },
+    "visual": {
+     "material": "vines"
+    }
+   },
+   {
+    "type": "select_zone_terrain_enemies"
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#graft_the_wound_shut": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "ally",
+    "formula": "key_ability_modifier",
+    "hit_dice": 1
+   },
+   {
+    "type": "stabilize",
+    "applies_to": "ally"
+   },
+   {
+    "type": "if_target_state",
+    "states": [
+     "near sow living claim",
+     "inside grove domain: court of root and branch"
+    ],
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#hungry_root_drinks_the_spill": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "healed",
+    "on": "any",
+    "within_ft": 60,
+    "subject": "near sow living claim",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Hungry Root Drinks the Spill",
+      "count": 1,
+      "options": [
+       {
+        "label": "1 Root Feed on the Living Claim",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "flat": 1,
+          "resource_id": "resource:named.root_feed"
+         }
+        ]
+       },
+       {
+        "label": "1 Growth Mark on the creature (Constitution save)",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "harmful": true,
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Growth Mark",
+            "applies_to": "target",
+            "stacking": "PB",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#rooted_lineage_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "enemy",
+    "subject": [
+     "marked",
+     "near sow living claim"
+    ],
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -5,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth",
+     "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain"
+    ],
+    "zone": {
+     "holds_marks": [
+      "Growth Mark"
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#shelter_grove_posture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_FEED_THE_ROOT#shelter"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "verdant_response",
+       "name": "Verdant Response",
+       "per": "turn",
+       "second_while": [
+        "grove_domain",
+        "branching_answer"
+       ],
+       "different_while": "branching_answer"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Growth Mark",
+       "count": 1,
+       "within_ft": 60,
+       "or_resource": "resource:named.root_feed",
+       "free_once": "branching_answer"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Shelter",
+       "count": 2,
+       "options": [
+        {
+         "label": "Half Cover",
+         "effects": [
+          {
+           "type": "ac_bonus",
+           "applies_to": "target",
+           "flat": 2,
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Temporary Hit Points",
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb"
+          }
+         ]
+        },
+        {
+         "label": "Lightly Obscured",
+         "effects": [
+          {
+           "type": "zone",
+           "applies_to": "target",
+           "zone_spec": {
+            "name": "Shelter",
+            "shape": "cube",
+            "size_ft": 5,
+            "center": "impact",
+            "placed": true,
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            },
+            "obscured": "light",
+            "visual": {
+             "material": "vines"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#vine_bridge": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Vine Bridge",
+    "wall": {
+     "material": "wood",
+     "object": {
+      "ac": 12,
+      "hp": 10,
+      "scope": "section"
+     },
+     "see_through": true,
+     "length_ft": 30,
+     "thick_ft": 5,
+     "height_ft": 10,
+     "walk_ft": 10
+    }
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#wild_trellis_step_seed_script_marker_willow_bend_defense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#willow_bend_defense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "forced_moved",
+    "self_only": true
+   },
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth",
+     "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain"
+    ],
+    "zone": {
+     "inside": [
+      {
+       "id": "willow_bend",
+       "who": "self",
+       "name": "Willow-Bend Defense",
+       "rule": {
+        "forced_movement_ft": -10
+       },
+       "reading": "Pushes and pulls move you 10 feet less."
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "name": "Willow-Bend Defense",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "A push or pull is cut to nothing while you touch living plants",
+     "trigger_reading": {
+      "kind": "push_stopped",
+      "where": {
+       "subject": "near living medium"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.seed_pouch_method_graft": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+    ],
+    "zone": {
+     "own_ground": "self"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.soft_step_under_leaves_farmer_s_patient_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth",
+     "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain"
+    ],
+    "zone": {
+     "obscured": "light",
+     "inside": [
+      {
+       "id": "soft_step",
+       "who": "self",
+       "name": "Soft Step Under Leaves",
+       "rule": {
+        "hide_in_light_obscurement": true
+       },
+       "reading": "You may Hide here."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.sovereign_grove_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.verdant_growth.sovereign_grove_arts#forest_without_center": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.verdant_growth.grove_domain_court_of_root_and_branch_domain"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "grove_nodes",
+      "label": "Forest Without Center: Verdant techniques may start from your Grove Nodes",
+      "duration": "one_minute",
+      "applies_to": "self",
+      "lends_origin": {
+       "type": "origin_choice",
+       "mark": "Grove Node",
+       "reach_ft": 60,
+       "aspect": "tianxia.aspect.verdant_growth"
+      }
+     },
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Grove Node",
+       "shape": "cube",
+       "size_ft": 5,
+       "count": 3,
+       "ask_place": 30,
+       "at_once": 3,
+       "mark": "Grove Node",
+       "duration": {
+        "kind": "one_minute"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Grove Node",
+    "state": "grove_domain",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "area": {
+     "shape": "cube",
+     "size_ft": 5,
+     "placed": true,
+     "on_own": "Grove Domain: Court of Root and Branch"
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Grove Node",
+      "at_once": 3,
+      "mark": "Grove Node",
+      "visual": {
+       "material": "vines"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.sovereign_grove_arts#inheritance_orchard_preparation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 30
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "healing",
+    "applies_to": "allies_in_area",
+    "hit_dice": 2,
+    "formula": "pb+key",
+    "target_select": {
+     "count": 6
+    }
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "allies_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "poisoned",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "target_select": {
+     "count": 6
+    }
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "allies_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "prone",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "target_select": {
+     "count": 6
+    }
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "allies_in_area",
+    "flat": 20,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "target_select": {
+     "count": 6
+    }
+   }
+  ],
+  "options": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.verdant_growth.sovereign_grove_arts#thousand_root_prison": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     },
+     {
+      "type": "periodic_damage_state",
+      "name": "Thousand-Root Prison",
+      "label": "Thousand-Root Prison: 5d8 at the start of each of its turns while Restrained",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "requires_condition": "restrained",
+      "damage": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning",
+         "piercing"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "root_prison",
+      "label": "Thousand-Root Prison: 4d10 Piercing damage if it teleports out",
+      "duration": "one_minute",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "grappled",
+      "applies_to": "target",
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "root_prison",
+      "label": "Thousand-Root Prison: 4d10 Piercing damage if it teleports out",
+      "duration": "one_minute",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "teleported",
+    "by": "enemy",
+    "subject": [
+     "root_prison",
+     "restrained"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "restrained"
+     },
+     {
+      "type": "state",
+      "name": "root_prison_torn",
+      "label": "The roots tear away",
+      "duration": "turn",
+      "applies_to": "target",
+      "ends": [
+       "root_prison"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "teleported",
+    "by": "enemy",
+    "subject": [
+     "root_prison",
+     "grappled"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "grappled"
+     },
+     {
+      "type": "state",
+      "name": "root_prison_torn",
+      "label": "The roots tear away",
+      "duration": "turn",
+      "applies_to": "target",
+      "ends": [
+       "root_prison"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature with at least 3 of your Growth Marks",
+   "requires_mark": "Growth Mark",
+   "mark_count": 3
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.verdant_growth.sovereign_grove_arts#wood_dragon_climbs_the_sky": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "name": "Wood Dragon Highway",
+    "wall": {
+     "material": "wood",
+     "object": {
+      "ac": 16,
+      "hp": "15*cl",
+      "scope": "wall"
+     },
+     "see_through": true,
+     "length_ft": 120,
+     "thick_ft": 10,
+     "height_ft": 30,
+     "walk_ft": 30,
+     "course": true,
+     "blocks_movement": false,
+     "walk_top": true
+    },
+    "inside": [
+     {
+      "id": "highway",
+      "who": "ally",
+      "name": "Wood Dragon Highway",
+      "rule": {
+       "ignore_difficult": true
+      }
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "created"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "exclude_self": true,
+    "count": "any",
+    "choose": false,
+    "range_ft": 0,
+    "requires_state": [
+     "inside Wood Dragon Highway|within 5"
+    ],
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "unwilling": false,
+      "distance_ft": "any",
+      "in_my_zone": "Wood Dragon Highway",
+      "destination_requires_sight": false,
+      "on_top": true
+     }
+    ],
+    "sight": false
+   }
+  ],
+  "options": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.verdant_growth.staff_becomes_branch_graft": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "with": [
+     "staff",
+     "spear",
+     "bow"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.thorned_warning_thorn": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "structure_damaged",
+    "by": "enemy",
+    "to": "actor",
+    "within_ft": 60,
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB",
+      "count": 1
+     },
+     {
+      "type": "mark",
+      "mark": "Thorned Warning",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "structure_destroyed",
+    "by": "enemy",
+    "to": "actor",
+    "within_ft": 60,
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Growth Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "stacking": "PB",
+      "count": 1
+     },
+     {
+      "type": "mark",
+      "mark": "Thorned Warning",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "subject": "marked Thorned Warning",
+    "of": [
+     "TAL_VERDANT_GROWTH_FEED_THE_ROOT#thorn"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "piercing"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Thorned Warning",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round"
+    ],
+    "zone": {
+     "sections": {
+      "ac": 12,
+      "hp": 10
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.verdant_growth.verdant_incarnation_body_becomes_the_ancient_tree_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ongoing",
+    "condition": "verdant_incarnation_immunity",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "rule": {
+     "condition_immunities": [
+      "poisoned",
+      "prone"
+     ]
+    },
+    "turn_start_effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "formula": "double_pb"
+     }
+    ]
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "cold",
+     "lightning"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "verdant_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "label": "Verdant Incarnation (1 minute): a free Living Claim on your body at the start of each turn; you count as a Living Medium."
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "poisoned",
+     "prone",
+     "forced_movement"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "verdant_incarnation",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "duration": "one_minute",
+      "zone_spec": {
+       "name": "Sow Living Claim",
+       "shape": "cube",
+       "size_ft": 5,
+       "placed": true,
+       "color": "#7fb3d5",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE"
+    ],
+    "while": "verdant_incarnation",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "piercing",
+      "bludgeoning"
+     ],
+     "on_hit": [
+      {
+       "type": "mark",
+       "mark": "Growth Mark",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       },
+       "stacking": "PB"
+      },
+      {
+       "type": "healing",
+       "applies_to": "self",
+       "formula": "pb"
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#graft_the_wound_shut"
+    ],
+    "while": "verdant_incarnation",
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 15
+     }
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.verdant_growth.walk_old_orchard": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "needs": [
+    "by 120 living claim"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "walking_orchard",
+    "label": "Walking Orchard",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1,
+     "concentration": true
+    }
+   },
+   {
+    "type": "each_area",
+    "area": "living claim",
+    "effects": [
+     {
+      "type": "renew_area",
+      "profile": {
+       "centre_object": {
+        "name": "Walking Tree",
+        "ac": 18,
+        "hp": "6*cl",
+        "scope": "wall"
+       }
+      }
+     },
+     {
+      "type": "move_typed_area",
+      "applies_to": "self",
+      "area": "here",
+      "distance_ft": 30,
+      "choice": "walking_tree",
+      "label": "Walk the tree"
+     }
+    ],
+    "count": 3,
+    "choose": true,
+    "within_ft": 120
+   },
+   {
+    "type": "each_area",
+    "area": "Walking Tree",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "same_effects",
+        "of": "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE",
+        "add_on_hit": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "flat": 1,
+          "resource_id": "resource:named.root_feed"
+         }
+        ]
+       }
+      ],
+      "different": true
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "while_active": [
+   {
+    "name": "Walk the trees",
+    "state": "walking_orchard",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "each_area",
+      "area": "Walking Tree",
+      "effects": [
+       {
+        "type": "move_typed_area",
+        "applies_to": "self",
+        "area": "here",
+        "distance_ft": 30,
+        "choice": "walking_tree",
+        "label": "Walk the tree"
+       }
+      ]
+     },
+     {
+      "type": "each_area",
+      "area": "Walking Tree",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "who": "hostile",
+        "range_ft": 60,
+        "effects": [
+         {
+          "type": "same_effects",
+          "of": "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE",
+          "add_on_hit": [
+           {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "flat": 1,
+            "resource_id": "resource:named.root_feed"
+           }
+          ]
+         }
+        ],
+        "different": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.verdant_growth.garden_tender_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_FEED_THE_ROOT#shelter"
+    ],
+    "rows": {
+     "temp_hp": {
+      "formula": "pb+key_ability_modifier"
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.verdant_growth.medicinal_sprout_bloom"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.verdant_growth.grafted_body_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM"
+    ],
+    "zone": {
+     "own_ground": "self"
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity"
+    ],
+    "set": {
+     "area": {
+      "centered_on_self": false,
+      "shape": "sphere",
+      "size_ft": 30,
+      "across": {
+       "owned": [
+        "Living Claim",
+        "Cultivated Overgrowth",
+        "Grove Domain",
+        "Canopy of Ten Thousand Leaves"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth"
+    ],
+    "set": {
+     "area": {
+      "shape": "square",
+      "size_ft": 20,
+      "centered_on_self": false,
+      "across": {
+       "owned": [
+        "Living Claim",
+        "Cultivated Overgrowth",
+        "Grove Domain",
+        "Canopy of Ten Thousand Leaves"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.verdant_growth.core_botanical_mastery#canopy_of_ten_thousand_leaves"
+    ],
+    "set": {
+     "area": {
+      "centered_on_self": false,
+      "follows_owner": false,
+      "shape": "emanation",
+      "size_ft": 20,
+      "across": {
+       "owned": [
+        "Living Claim",
+        "Cultivated Overgrowth",
+        "Grove Domain",
+        "Canopy of Ten Thousand Leaves"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.verdant_growth.thorn_hedge_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_THE_SEED_THAT_REMEMBERS_THE_FOREST",
+     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#graft_the_wound_shut",
+     "tianxia.talent.verdant_growth.sovereign_grove_arts#spring_after_calamity",
+     "tianxia.talent.verdant_growth.verdant_incarnation_body_becomes_the_ancient_tree_sovereign_form"
+    ],
+    "drop": [
+     "healing"
+    ]
+   },
+   {
+    "of": [
+     "TAL_VERDANT_GROWTH_FEED_THE_ROOT#thorn"
+    ],
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -5,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.verdant_growth.thorned_warning_thorn"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.verdant_growth.wild_overgrowth_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth"
+    ],
+    "zone": {
+     "difficult": "all",
+     "profile": {
+      "grow_on_difficult": 5
+     }
+    },
+    "rows": {
+     "select_zone_terrain_enemies": {
+      "spare_ally": true
+     }
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": 5
+   }
+  }
+ }
+}

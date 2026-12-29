@@ -1,0 +1,3510 @@
+{
+ "TAL_SCOUNDREL_CLEANED_OUT": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Trick",
+   "precondition": "One Trick talent on each success",
+   "effects": [],
+   "row_set": [
+    {
+     "type": "pick_object",
+     "set": {
+      "count": 2
+     }
+    }
+   ]
+  }
+ },
+ "TAL_SCOUNDREL_CUT_AND_RUN": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "by": "self",
+    "of": [
+     "TAL_SCOUNDREL_DIRTY_TRICK",
+     "TAL_SCOUNDREL_STEAL"
+    ],
+    "self": "focused",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SCOUNDREL_DIRTY_TRICK": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5,
+   "text": "Natural reach"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Dexterity (Sleight of Hand)",
+     "opening": true
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "success_branch": true,
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning",
+       "slashing"
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "Dirty Trick",
+      "options": [
+       {
+        "label": "Blinded",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Deafened",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "deafened",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Speed halved and no Reactions",
+        "effects": [
+         {
+          "type": "speed",
+          "halved": true,
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Exploited Opening",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "incoming_attack"
+          },
+          "shared_next_attack": true,
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "ignore_oa_from_target",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_fail": [],
+    "unaware_check": {
+     "kind": "dc",
+     "basis": "passive_perception",
+     "label": "Passive Perception"
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SCOUNDREL_DIRTY_TRICK"
+    ],
+    "from_cl": 5,
+    "set": {
+     "effects": [
+      {
+       "type": "contest_against",
+       "applies_to": "target",
+       "harmful": true,
+       "actor_check": {
+        "kind": "check",
+        "ability": "DEX",
+        "skill": "Sleight of Hand",
+        "label": "Dexterity (Sleight of Hand)",
+        "opening": true
+       },
+       "target_check": {
+        "options": [
+         {
+          "kind": "check",
+          "ability": "STR",
+          "skill": "Athletics",
+          "label": "Strength (Athletics)"
+         },
+         {
+          "kind": "check",
+          "ability": "DEX",
+          "skill": "Acrobatics",
+          "label": "Dexterity (Acrobatics)"
+         }
+        ]
+       },
+       "success_branch": true,
+       "on_success": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 6
+         },
+         "damage_ability": "DEX",
+         "damage_types": [
+          "bludgeoning",
+          "slashing"
+         ]
+        },
+        {
+         "type": "choose_effects",
+         "applies_to": "target",
+         "name": "Dirty Trick",
+         "options": [
+          {
+           "label": "Blinded",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "blinded",
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Deafened",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "deafened",
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Speed halved and no Reactions",
+           "effects": [
+            {
+             "type": "speed",
+             "halved": true,
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "condition",
+             "condition": "reaction_denied",
+             "applies_to": "target",
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            }
+           ]
+          },
+          {
+           "label": "Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ]
+          },
+          {
+           "label": "Exploited Opening",
+           "effects": [
+            {
+             "type": "advantage",
+             "applies_to": "target",
+             "roll_target": {
+              "kind": "incoming_attack"
+             },
+             "shared_next_attack": true,
+             "expires_on": "START_OF_SOURCE_NEXT_TURN"
+            },
+            {
+             "type": "ignore_oa_from_target",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_fail": [],
+       "unaware_check": {
+        "kind": "dc",
+        "basis": "passive_perception",
+        "label": "Passive Perception"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_SCOUNDREL_DISTRACTING_TRICKERY": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Dirty Trick",
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "Trick",
+   "precondition": "One Trick talent on each success",
+   "effects": [
+    {
+     "type": "condition",
+     "condition": "no_opportunity_attacks",
+     "applies_to": "target",
+     "expires_on": "START_OF_SOURCE_NEXT_TURN"
+    }
+   ]
+  }
+ },
+ "TAL_SCOUNDREL_FANCY_FOOTWORK": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "On a successful Dirty Trick or Steal",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Dirty Trick",
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "Trick",
+   "precondition": "One Trick talent on each success",
+   "effects": [
+    {
+     "type": "forced_movement",
+     "applies_to": "target",
+     "distance_ft": 5
+    }
+   ]
+  }
+ },
+ "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "by": "self",
+    "of": [
+     "TAL_SCOUNDREL_DIRTY_TRICK"
+    ],
+    "unseen": true,
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Perception"
+       ]
+      },
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SCOUNDREL_RANGED_TRICKERY": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Dirty Trick",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "add_range_ft": 10,
+   "effects": [],
+   "group": "",
+   "limit": "none",
+   "optional": true,
+   "precondition": "While holding Martial Focus",
+   "scope": "named",
+   "targets": [
+    "Dirty Trick"
+   ],
+   "when": "use"
+  }
+ },
+ "TAL_SCOUNDREL_SCOUNDREL_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you learn Scoundrel"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_SCOUNDREL_STEAL": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5,
+   "text": "Natural reach"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "pick_object",
+    "name": "Steal"
+   },
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Dexterity (Sleight of Hand)",
+     "opening": true,
+     "picked": true
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "success_branch": true,
+    "on_success": [
+     {
+      "type": "take_object",
+      "name": "Steal"
+     }
+    ],
+    "on_fail": [],
+    "unaware_check": {
+     "kind": "dc",
+     "basis": "passive_perception",
+     "label": "Passive Perception"
+    }
+   }
+  ]
+ },
+ "TAL_SCOUNDREL_SWITCHEROO": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "Trick",
+   "precondition": "One Trick talent on each success",
+   "effects": [
+    {
+     "type": "plant_object",
+     "name": "Switcheroo"
+    }
+   ]
+  }
+ },
+ "TAL_SCOUNDREL_TWIST_THE_KNIFE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Dirty Trick or Steal",
+   "requirement": null,
+   "trigger": "when you succeed on Dirty Trick or Steal against a creature within melee reach",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Dirty Trick",
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "Trick",
+   "precondition": "One Trick talent on each success",
+   "effects": [
+    {
+     "type": "if_moved",
+     "min_ft": 0,
+     "once_per_turn": "twist_the_knife",
+     "effects": [
+      {
+       "type": "if_state",
+       "applies_to": "self",
+       "names": [
+        "sovereign_of_ten_thousand_empty_sleeves"
+       ],
+       "effects": [
+        {
+         "type": "state",
+         "name": "knife_twisted",
+         "label": "Twist the Knife: +3d10",
+         "duration": "until_end_of_turn"
+        }
+       ]
+      },
+      {
+       "type": "opportunity_attack",
+       "applies_to": "target",
+       "move_ft": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.scoundrel.bob_and_weave_bonus_action_0_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "needs": "in_line|beside_object"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": {
+   "text": "Self"
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "bob_and_weave",
+    "applies_to": "self",
+    "condition_data": {
+     "label": "Bob and Weave: Half Cover while you stay beside an ally or object",
+     "rule": {
+      "cover": 2
+     },
+     "lasts_while": "in_line|beside_object"
+    },
+    "duration": "until_start_of_your_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies#everything_in_the_wrong_place": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "84b534ab99cf618dd342a020ddc81e2d7762402e103aa97a57aeff214379132b": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_choose_area_recipients",
+    "hostile_only": true,
+    "perceived_only_for_automatic": true,
+    "count": "pb"
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "wrong_place_fail",
+      "label": "Failed save: choose one result",
+      "count": 1,
+      "options": [
+       {
+        "id": "held",
+        "label": "It loses one held item; choose where it lands",
+        "effects": [
+         {
+          "type": "take_object",
+          "by_owner": true,
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "id": "move",
+        "label": "Slide it 15 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "id": "prone",
+        "label": "Give it the Prone condition",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "id": "opening",
+        "label": "Exploited Opening and 4d8 Bludgeoning or Slashing damage",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Exploited Opening",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         },
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "incoming_attack"
+          },
+          "shared_next_attack": true,
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "ignore_oa_from_target",
+          "applies_to": "target"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "bludgeoning",
+           "slashing"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies#grand_switcheroo": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within Empty-Sleeve range uses an item",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "creature_acts",
+    "range_ft": 60,
+    "where": {
+     "item": true,
+     "by": "enemy"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Scoundrel Check",
+     "opening": true
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "fail_act"
+     },
+     {
+      "type": "take_object",
+      "name": "Grand Switcheroo"
+     }
+    ],
+    "on_fail": []
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies#rigged_escape": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when Grappled, Restrained, Prone, or Opportunity-Attacked",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": [
+    {
+     "kind": "condition_gained",
+     "conditions": [
+      "grappled",
+      "restrained",
+      "prone"
+     ]
+    },
+    {
+     "kind": "attacked",
+     "opportunity_only": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "applies_to": "self",
+    "name": "Rigged Escape",
+    "options": [
+     {
+      "label": "Stand free",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "prone"
+       },
+       {
+        "type": "escape_option_attempt",
+        "advantage": true
+       }
+      ]
+     },
+     {
+      "label": "Dash 30 feet",
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 30,
+        "no_opportunity_attacks": true
+       }
+      ]
+     },
+     {
+      "label": "Swap places with an ally",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": 1,
+        "range_ft": 30,
+        "exclude_self": true,
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "ally"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "after": "condition_applied"
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies#steal_equipment": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "Worn gear too",
+   "effects": [],
+   "row_set": [
+    {
+     "type": "pick_object",
+     "set": {
+      "worn": true,
+      "deft": true
+     }
+    }
+   ],
+   "martial_focus": true
+  }
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies#steal_heart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "enemy",
+    "mark": "Smitten",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "charmed"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Smitten",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "if_not_marked",
+     "mark": "Heart Stolen",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Heart Stolen",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_removed"
+       }
+      },
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "condition",
+         "condition": "charmed",
+         "applies_to": "target",
+         "duration": "one_minute"
+        },
+        {
+         "type": "mark",
+         "mark": "Smitten",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ],
+   "martial_focus": true
+  }
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies#steal_momentum": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": {
+    "kind": "moved",
+    "at_step": true,
+    "min_move_ft": 5,
+    "range_ft": 60,
+    "where": {
+     "by": "enemy"
+    }
+   },
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Scoundrel Check",
+     "opening": true
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "cultivation",
+     "label": "Cultivation Save DC"
+    },
+    "on_success": [
+     {
+      "type": "stop_movement",
+      "seize": true
+     },
+     {
+      "type": "remaining_movement",
+      "applies_to": "target",
+      "flat": -999
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Steal Momentum: a teleport",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An enemy near you teleports",
+     "trigger_reading": {
+      "kind": "technique_used",
+      "range_ft": 60,
+      "where": {
+       "by": "enemy",
+       "carries": [
+        "teleport"
+       ]
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Sleight of Hand",
+       "label": "Scoundrel Check",
+       "opening": true
+      },
+      "target_check": {
+       "kind": "dc",
+       "basis": "cultivation",
+       "label": "Cultivation Save DC"
+      },
+      "on_success": [
+       {
+        "type": "fail_act",
+        "of": "technique"
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": "speed",
+        "no_oa": true,
+        "label": "Steal Momentum"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Steal Skill",
+   "requirement": null,
+   "trigger": "when using Steal Skill"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Steal Skill"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": null,
+   "effects": [
+    {
+     "type": "if_target_state",
+     "states": [
+      "marked Talent Stolen"
+     ],
+     "effects": [],
+     "otherwise": [
+      {
+       "type": "mark",
+       "mark": "Talent Stolen",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_long_rest"
+       }
+      },
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "take_ability",
+         "seen": true,
+         "applies_to": "target",
+         "duration": "one_minute"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.scoundrel.court_of_ten_thousand_empty_sleeves_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Sleight of Hand"
+     ]
+    },
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "self",
+    "by_within_ft": 30,
+    "while": "sleeve_court",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "Court of Ten Thousand Empty Sleeves",
+      "options": [
+       {
+        "label": "Exploited Opening",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "incoming_attack"
+          },
+          "shared_next_attack": true,
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         },
+         {
+          "type": "ignore_oa_from_target",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Steal",
+        "effects": [
+         {
+          "type": "take_object",
+          "name": "Steal"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "sleeve_court",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Dirty Trick",
+       "Steal"
+      ],
+      "once": "turn",
+      "economy": "bonus_action",
+      "costless": true
+     }
+    ],
+    "range_for": {
+     "TAL_SCOUNDREL_DIRTY_TRICK": 30,
+     "TAL_SCOUNDREL_STEAL": 30
+    }
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.double_dip_expend_focus": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Dirty Trick",
+   "requirement": null,
+   "trigger": "When you succeed on Dirty Trick",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Dirty Trick"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "Trick",
+   "precondition": "One Trick talent on each success",
+   "effects": [
+    {
+     "type": "paid_option",
+     "ways": [
+      [
+       {
+        "resource_id": "resource:core.martial_focus",
+        "amount": 1
+       }
+      ]
+     ],
+     "talent": "tianxia.talent.scoundrel.double_dip_expend_focus",
+     "name": "Double Dip",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "applies_to": "target",
+       "name": "Double Dip",
+       "options": [
+        {
+         "label": "Exploited Opening",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "target",
+           "roll_target": {
+            "kind": "incoming_attack"
+           },
+           "shared_next_attack": true,
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "ignore_oa_from_target",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ]
+        },
+        {
+         "label": "Speed halved and no Reactions",
+         "effects": [
+          {
+           "type": "speed",
+           "halved": true,
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          },
+          {
+           "type": "condition",
+           "condition": "reaction_denied",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Deafened",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "deafened",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        },
+        {
+         "label": "Blinded",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "blinded",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery#empty_sleeve_hand": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Dirty Trick",
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Realm Evolution",
+   "precondition": "While holding Focus (or spending 1 Stamina/CP)",
+   "effects": [],
+   "range_ft_by_cl": [
+    [
+     1,
+     11,
+     30
+    ],
+    [
+     12,
+     40,
+     60
+    ]
+   ]
+  }
+ },
+ "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery#quick_thievery": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Dirty Trick or Steal",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "effects": [],
+   "group": "",
+   "limit": "once_per_turn",
+   "martial_focus": true,
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Dirty Trick",
+    "Steal"
+   ],
+   "when": "use",
+   "economy": "bonus_action"
+  }
+ },
+ "tianxia.talent.scoundrel.focusing_thievery_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "by": "self",
+    "of": [
+     "TAL_SCOUNDREL_DIRTY_TRICK",
+     "TAL_SCOUNDREL_STEAL"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "focusing_thievery",
+      "applies_to": "self",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "if_state",
+    "names": [
+     "focusing_thievery"
+    ],
+    "applies_to": "self",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.grifter_s_hands": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "general_skill_expertise",
+    "skill": "Sleight of Hand",
+    "ability": "DEX",
+    "evidence": "authority/bible/02_aspects_of_the_dao/59_scoundrel.md:60"
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.heaven_s_treasury_was_never_locked": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "dex",
+     "skill": "Sleight of Hand",
+     "label": "Scoundrel Check",
+     "mode": "ADVANTAGE"
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "cultivation",
+     "label": "the creature's Cultivation Save DC"
+    },
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic",
+       "force"
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Heaven's Treasury",
+      "count": 3,
+      "options": [
+       {
+        "label": "Steal Reaction",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Footing",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "stolen_footing",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Its footing is stolen: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Defense",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "resistances",
+          "one": true,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Awareness",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "senses",
+          "one": true,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Equipment",
+        "effects": [
+         {
+          "type": "take_object",
+          "by_owner": true,
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Steal the Next Answer",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Stolen Answer",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "harmful": true
+     }
+    ],
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic",
+       "force"
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Heaven's Treasury",
+      "count": 1,
+      "options": [
+       {
+        "label": "Steal Reaction",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Footing",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "stolen_footing",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Its footing is stolen: Speed 0",
+           "rule": {
+            "speed_zero": true
+           }
+          },
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Defense",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "resistances",
+          "one": true,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Awareness",
+        "effects": [
+         {
+          "type": "steal_trait",
+          "trait": "senses",
+          "one": true,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Steal Equipment",
+        "effects": [
+         {
+          "type": "take_object",
+          "by_owner": true,
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "harmful": true
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "no_oa": true,
+      "label": "Heaven's Treasury Was Never Locked"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "name": "The stolen answer",
+    "free": true,
+    "optional": false,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "The robbed creature acts",
+     "trigger_reading": {
+      "kind": "creature_acts",
+      "range_ft": 1000,
+      "requires_mark": "Stolen Answer",
+      "economies": [
+       "ACTION"
+      ]
+     }
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Stolen Answer",
+      "applies_to": "target"
+     },
+     {
+      "type": "contest_against",
+      "applies_to": "target",
+      "harmful": true,
+      "actor_check": {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Sleight of Hand",
+       "label": "Scoundrel Check"
+      },
+      "target_check": {
+       "kind": "cultivation",
+       "label": "Cultivation Check"
+      },
+      "on_success": [
+       {
+        "type": "fail_act"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.hidden_tool_cache_bonus_action_1_sr": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.scoundrel.hide_in_the_opening": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "ally",
+    "on": "enemy",
+    "subject": "marked Exploited Opening",
+    "to": "actor",
+    "limit": "once_per_round",
+    "optional": true,
+    "effects": [
+     {
+      "type": "swap_places",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "hidden",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "hidden_opening",
+      "label": "Hide in the Opening",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SCOUNDREL_DIRTY_TRICK"
+    ],
+    "rows": {
+     "contest_against": {
+      "on_success": [
+       {
+        "type": "if_state",
+        "states": [
+         [
+          "hidden_opening",
+          "hidden"
+         ]
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "conditions": [
+           "state.hidden_opening"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.master_thief_expend_focus": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "Ignore how it is fastened or held",
+   "effects": [],
+   "row_set": [
+    {
+     "type": "pick_object",
+     "set": {
+      "deft": true
+     }
+    }
+   ],
+   "martial_focus": true
+  }
+ },
+ "tianxia.talent.scoundrel.nothing_up_either_sleeve": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_paid",
+    "by": "enemy",
+    "by_within_ft": 60,
+    "to": "actor",
+    "self": "can_react",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 10
+     }
+    ],
+    "effects": [
+     {
+      "type": "with_reaction",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "spend_resource",
+          "resource_id": "cp",
+          "applies_to": "target",
+          "formula": "trigger_damage",
+          "most": 12,
+          "then": [
+           {
+            "type": "extra_targets",
+            "who": "ally",
+            "exclude_self": true,
+            "count": 2,
+            "range_ft": 60,
+            "sight": false,
+            "effects": [
+             {
+              "type": "gain_resource",
+              "applies_to": "target",
+              "resource_id": "cp",
+              "formula": "pool_spent",
+              "divide": true
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Exploited Opening",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "spend_resource",
+          "resource_id": "cp",
+          "applies_to": "target",
+          "flat": 3,
+          "then": [
+           {
+            "type": "extra_targets",
+            "who": "ally",
+            "exclude_self": true,
+            "count": 2,
+            "range_ft": 60,
+            "sight": false,
+            "effects": [
+             {
+              "type": "gain_resource",
+              "applies_to": "target",
+              "resource_id": "cp",
+              "formula": "pool_spent",
+              "divide": true
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.scoundrel.reliances_reversals": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#counter_theft": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when attacked within Empty-Sleeve range",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "range_ft": 30,
+    "self_only": true
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Scoundrel Check",
+     "opening": true
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "take_object",
+      "weapon_only": true,
+      "landing_range_ft": 30,
+      "name": "Counter Theft"
+     }
+    ],
+    "on_fail": []
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.scoundrel.reliances_reversals#counter_theft"
+    ],
+    "from_cl": 12,
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger_reading": {
+       "kind": "attacked",
+       "range_ft": 60,
+       "self_only": true
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#impossible_fastening": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Dirty Trick",
+   "requirement": null,
+   "trigger": "When a physical Dirty Trick you impose would end at the start of your next turn"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Impossible Fastening",
+     "count": 1,
+     "options": [
+      {
+       "label": "Blinded for 1 minute",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "blinded",
+         "applies_to": "target",
+         "duration": "one_minute"
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "blinded"
+         ],
+         "kind": "certain",
+         "help": true,
+         "name": "Impossible Fastening"
+        }
+       ],
+       "while_target": "blinded"
+      },
+      {
+       "label": "Deafened for 1 minute",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "deafened",
+         "applies_to": "target",
+         "duration": "one_minute"
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "deafened"
+         ],
+         "kind": "certain",
+         "help": true,
+         "name": "Impossible Fastening"
+        }
+       ],
+       "while_target": "deafened"
+      },
+      {
+       "label": "Speed halved and no Reactions for 1 minute",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "fouled",
+         "applies_to": "target",
+         "condition_data": {
+          "label": "Fouled: Speed halved and no Reactions",
+          "rule": {
+           "speed_halved": true,
+           "no_reactions": true
+          }
+         },
+         "duration": "one_minute"
+        },
+        {
+         "type": "escape_option",
+         "guards": [
+          "fouled"
+         ],
+         "kind": "certain",
+         "help": true,
+         "name": "Impossible Fastening"
+        }
+       ],
+       "while_target": "reaction_denied"
+      }
+     ]
+    }
+   ],
+   "group": "",
+   "limit": "none",
+   "martial_focus": true,
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Dirty Trick"
+   ],
+   "when": "success"
+  }
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#misdirected_attack": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "when provoked for an Opportunity Attack",
+   "trigger_events": [
+    {
+     "kind": "attacked",
+     "opportunity_only": true
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "self_only": true,
+    "where": {
+     "opportunity": true
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Scoundrel Check",
+     "opening": true
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "set_outcome",
+      "outcome": "failure",
+      "applies_to": "target"
+     },
+     {
+      "type": "redirect_miss"
+     }
+    ],
+    "on_fail": []
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#reliances": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#steal_charm_steal_identity": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Steal a Reliance",
+     "options": [
+      {
+       "label": "Steal Charm",
+       "effects": [
+        {
+         "type": "disadvantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "CHA"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "charisma checks"
+          }
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "CHA"
+          ],
+          "next": true,
+          "preview": {
+           "kind": "check",
+           "group": "charisma checks"
+          }
+         },
+         "duration": {
+          "kind": "minutes",
+          "amount": 10
+         }
+        }
+       ]
+      },
+      {
+       "label": "Steal Identity",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "on": "Charisma (Deception) checks made to impersonate that creature",
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Deception"
+          ],
+          "preview": {
+           "kind": "check",
+           "group": "deception checks"
+          }
+         },
+         "duration": "one_hour"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "martial_focus": true
+  }
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#steal_footing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Dirty Trick"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": true,
+   "limit": "none",
+   "group": "Trick",
+   "precondition": "One Trick talent on each success",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "applies_to": "target",
+     "name": "Steal Footing",
+     "options": [
+      {
+       "label": "Slide 10 feet",
+       "effects": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 10
+        }
+       ]
+      },
+      {
+       "label": "Prone",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "label": "Speed 0",
+       "effects": [
+        {
+         "type": "speed",
+         "becomes": 0,
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      },
+      {
+       "label": "No Reactions",
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#steal_identity": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you succeed on Steal against a creature",
+   "requirement": null,
+   "modifies": "Steal"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#steal_skill": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5,
+   "text": "Natural reach"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Dexterity (Sleight of Hand)",
+     "opening": true
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "success_branch": true,
+    "on_success": [
+     {
+      "type": "steal_trait",
+      "trait": "skill",
+      "duration": "one_minute"
+     }
+    ],
+    "on_fail": [],
+    "unaware_check": {
+     "kind": "dc",
+     "basis": "passive_perception",
+     "label": "Passive Perception"
+    }
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.scoundrel.reliances_reversals#steal_voice": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you succeed on Dirty Trick or Steal against a creature",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Dirty Trick",
+    "Steal"
+   ],
+   "scope": "named",
+   "when": "success",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "martial_focus": true,
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "con",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "silenced",
+       "duration": "until_end_of_next_turn"
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.scoundrel.sovereign_heists": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.scoundrel.sovereign_heists#empty_handed_theft_of_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "where": {
+      "by": "enemy",
+      "technique": true,
+      "aspects": [
+       "tianxia.aspect.axes",
+       "tianxia.aspect.barrage",
+       "tianxia.aspect.chains",
+       "tianxia.aspect.dual_wielding",
+       "tianxia.aspect.sabers",
+       "tianxia.aspect.shield",
+       "tianxia.aspect.sniper",
+       "tianxia.aspect.spear",
+       "tianxia.aspect.sword",
+       "tianxia.aspect.talismans",
+       "tianxia.aspect.weapons"
+      ]
+     }
+    },
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "where": {
+      "by": "enemy",
+      "technique": true,
+      "weapon": true
+     }
+    },
+    {
+     "kind": "creature_acts",
+     "range_ft": 60,
+     "where": {
+      "by": "enemy",
+      "item": true
+     }
+    }
+   ],
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Scoundrel Check",
+     "opening": true
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "cultivation",
+     "label": "Cultivation Save DC"
+    },
+    "on_success": [
+     {
+      "type": "counter_technique",
+      "against": "nothing",
+      "turned_back": true
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per long rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60,
+   "text": "Empty-Sleeve Hand range"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "check",
+     "ability": "DEX",
+     "skill": "Sleight of Hand",
+     "label": "Scoundrel Check",
+     "opening": true
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "cultivation",
+     "label": "Cultivation Save DC"
+    },
+    "on_success": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "beneficial",
+      "count": 1,
+      "choose_instance": true,
+      "on_success": "take",
+      "spares_secret": true,
+      "whole": true
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One enemy"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.scoundrel.sovereign_heists#steal_the_decisive_moment": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within 60 feet succeeds on an attack, check, or saving throw",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "creature_d20",
+    "rolls": [
+     "attack",
+     "check",
+     "save"
+    ],
+    "outcome": "success",
+    "range_ft": 60
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "set_outcome",
+    "outcome": "failure",
+    "applies_to": "target"
+   },
+   {
+    "type": "next_d20_mode",
+    "applies_to": "self",
+    "mode": "ADVANTAGE",
+    "kinds": [
+     "attack",
+     "check",
+     "save"
+    ],
+    "duration": "one_minute"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.scoundrel.sovereign_heists#strip_the_battlefield_bare": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "229f779843b67023c8e1d32cfd00c21b1e224d5995751340f0a7e40dffc27119": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_choose_area_recipients"
+   },
+   {
+    "type": "menu",
+    "id": "strip_the_battlefield_bare",
+    "name": "Strip the Battlefield Bare",
+    "label": "Choose two (Failed Save)",
+    "count": 2,
+    "cast_only": true,
+    "options": [
+     "Lose one held item",
+     "Fall Prone",
+     "Speed 0 until the end of your next turn",
+     "No Reactions until the end of your next turn",
+     "6d10 Slashing or Bludgeoning damage"
+    ],
+    "default": [
+     "Fall Prone",
+     "Speed 0 until the end of your next turn"
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "take_object",
+      "by_owner": true,
+      "applies_to": "target",
+      "menu": "strip_the_battlefield_bare",
+      "option": "Lose one held item"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "instant",
+      "menu": "strip_the_battlefield_bare",
+      "option": "Fall Prone"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "becomes": 0,
+      "duration": "until_end_of_your_next_turn",
+      "menu": "strip_the_battlefield_bare",
+      "option": "Speed 0 until the end of your next turn"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "menu": "strip_the_battlefield_bare",
+      "option": "No Reactions until the end of your next turn"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "menu": "strip_the_battlefield_bare",
+      "option": "6d10 Slashing or Bludgeoning damage"
+     }
+    ],
+    "on_success": [],
+    "applies_to": "enemies_in_area"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.scoundrel.sovereign_heists#the_dao_of_shameless_survival": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "drop_to_zero"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "self",
+    "keep": 1
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "self",
+    "flat": 25
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "name": "Shameless Survival: the save succeeds",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You fail a save",
+     "trigger_reading": {
+      "kind": "creature_d20",
+      "rolls": [
+       "save"
+      ],
+      "outcome": "fail",
+      "self_only": true,
+      "includes_self": true
+     }
+    },
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "self"
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "once_per_long_rest"
+   },
+   {
+    "name": "Shameless Survival: not there",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An attack targets you",
+     "trigger_reading": {
+      "kind": "attacked",
+      "self_only": true
+     }
+    },
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Shameless Survival",
+      "options": [
+       {
+        "label": "Vanish 60 feet away",
+        "effects": [
+         {
+          "type": "negate_attack"
+         },
+         {
+          "type": "movement",
+          "applies_to": "self",
+          "distance_ft": 60,
+          "mode": "teleport",
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Turn it on another enemy",
+        "effects": [
+         {
+          "type": "set_outcome",
+          "outcome": "failure",
+          "applies_to": "target"
+         },
+         {
+          "type": "redirect_miss"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "once_per_long_rest"
+   }
+  ]
+ },
+ "tianxia.talent.scoundrel.sovereign_of_ten_thousand_empty_sleeves_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "sovereign_of_ten_thousand_empty_sleeves",
+    "duration": "one_minute",
+    "range_for": {
+     "TAL_SCOUNDREL_DIRTY_TRICK": 90,
+     "TAL_SCOUNDREL_STEAL": 90,
+     "tianxia.talent.scoundrel.sovereign_heists#steal_ongoing_technique": 90
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "sovereign_of_ten_thousand_empty_sleeves",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "while": "knife_twisted",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 10
+      },
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ }
+}

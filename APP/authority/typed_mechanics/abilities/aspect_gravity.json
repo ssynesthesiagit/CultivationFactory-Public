@@ -1,0 +1,6515 @@
+{
+ "GRAVITY_BASE_WEIGHTED_STRIKE": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "weapon": true,
+     "melee": true,
+     "self": "body_heavying"
+    }
+   },
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "once": "turn"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      5,
+      9,
+      2,
+      6
+     ],
+     [
+      10,
+      14,
+      3,
+      6
+     ],
+     [
+      15,
+      40,
+      4,
+      6
+     ]
+    ],
+    "damage_types": [
+     "force"
+    ],
+    "on_hit_bonus": null
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "gravity_heavying",
+      "count": 1,
+      "label": "Push 5 feet, pull 5 feet or knock Prone",
+      "options": [
+       {
+        "id": "push",
+        "label": "Push it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "id": "pull",
+        "label": "Pull it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "toward"
+         }
+        ]
+       },
+       {
+        "id": "prone",
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "once": "turn",
+  "once_group": "weighted_strike",
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "weapon": true,
+       "melee": true,
+       "self": "body_lightening"
+      }
+     }
+    },
+    "free": true,
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 1
+      }
+     ],
+     [
+      {
+       "resource": "stamina",
+       "amount": 1
+      }
+     ]
+    ],
+    "once": "turn",
+    "once_group": "weighted_strike",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "rider_step",
+      "distance_ft": 10,
+      "label": "Lightening Blow"
+     },
+     {
+      "roll_target": {
+       "kind": "opportunity_attack",
+       "next": true
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "on": "the next Opportunity Attack it makes"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Willing: Body Lightening",
+    "target": {
+     "kind": "ally",
+     "text": "One willing creature"
+    },
+    "effects": [
+     {
+      "type": "if_size_at_most",
+      "max_size": "Large",
+      "max_cl": 4,
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": 10,
+        "duration": "concentration"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+        "duration": "concentration",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Acrobatics"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+         },
+         "inside": {
+          "exclude": true
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_lightening",
+        "label": "Body Lightening",
+        "applies_to": "target",
+        "duration": "concentration",
+        "ends_if_incapacitated": true,
+        "rule": {
+         "jump_ft": "5+pb",
+         "fall_damage_less": "5*pb"
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Huge",
+      "min_cl": 5,
+      "max_cl": 10,
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": 10,
+        "duration": "concentration"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+        "duration": "concentration",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Acrobatics"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+         },
+         "inside": {
+          "exclude": true
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_lightening",
+        "label": "Body Lightening",
+        "applies_to": "target",
+        "duration": "concentration",
+        "ends_if_incapacitated": true,
+        "rule": {
+         "jump_ft": "5+pb",
+         "fall_damage_less": "5*pb"
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Gargantuan",
+      "min_cl": 11,
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": 10,
+        "duration": "concentration"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+        "duration": "concentration",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Acrobatics"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+         },
+         "inside": {
+          "exclude": true
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_lightening",
+        "label": "Body Lightening",
+        "applies_to": "target",
+        "duration": "concentration",
+        "ends_if_incapacitated": true,
+        "rule": {
+         "jump_ft": "5+pb",
+         "fall_damage_less": "5*pb"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Willing: Body Heavying",
+    "target": {
+     "kind": "ally",
+     "text": "One willing creature"
+    },
+    "effects": [
+     {
+      "type": "if_size_at_most",
+      "max_size": "Large",
+      "max_cl": 4,
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "duration": "concentration"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "Strength checks/saves vs forced movement and Prone",
+        "duration": "concentration",
+        "roll_target": {
+         "kind": "save",
+         "abilities": [
+          "STR"
+         ],
+         "against": [
+          "forced_movement",
+          "prone"
+         ],
+         "inside": {
+          "saves": [
+           "STR"
+          ]
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_heavying",
+        "label": "Body Heavying",
+        "applies_to": "target",
+        "duration": "concentration",
+        "ends_if_incapacitated": true,
+        "passive_traits": [
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "resist"
+          ],
+          "purposes": [
+           "shove",
+           "grapple",
+           "forced",
+           "prone"
+          ]
+         },
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "act"
+          ],
+          "purposes": [
+           "carrying"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Huge",
+      "min_cl": 5,
+      "max_cl": 10,
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "duration": "concentration"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "Strength checks/saves vs forced movement and Prone",
+        "duration": "concentration",
+        "roll_target": {
+         "kind": "save",
+         "abilities": [
+          "STR"
+         ],
+         "against": [
+          "forced_movement",
+          "prone"
+         ],
+         "inside": {
+          "saves": [
+           "STR"
+          ]
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_heavying",
+        "label": "Body Heavying",
+        "applies_to": "target",
+        "duration": "concentration",
+        "ends_if_incapacitated": true,
+        "passive_traits": [
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "resist"
+          ],
+          "purposes": [
+           "shove",
+           "grapple",
+           "forced",
+           "prone"
+          ]
+         },
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "act"
+          ],
+          "purposes": [
+           "carrying"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Gargantuan",
+      "min_cl": 11,
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -5,
+        "duration": "concentration"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "Strength checks/saves vs forced movement and Prone",
+        "duration": "concentration",
+        "roll_target": {
+         "kind": "save",
+         "abilities": [
+          "STR"
+         ],
+         "against": [
+          "forced_movement",
+          "prone"
+         ],
+         "inside": {
+          "saves": [
+           "STR"
+          ]
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_heavying",
+        "label": "Body Heavying",
+        "applies_to": "target",
+        "duration": "concentration",
+        "ends_if_incapacitated": true,
+        "passive_traits": [
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "resist"
+          ],
+          "purposes": [
+           "shove",
+           "grapple",
+           "forced",
+           "prone"
+          ]
+         },
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "act"
+          ],
+          "purposes": [
+           "carrying"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Unwilling: Burden",
+    "target": {
+     "kind": "enemy",
+     "text": "One creature"
+    },
+    "effects": [
+     {
+      "type": "if_size_at_most",
+      "max_size": "Large",
+      "max_cl": 4,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_repeat_group",
+          "name": "Burden",
+          "duration": "concentration",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "burdened",
+            "applies_to": "target",
+            "duration": "concentration",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "concentration"
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "movement_mode": "fly",
+            "halved": true,
+            "duration": "concentration"
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "Acrobatics and jump checks",
+            "duration": "concentration",
+            "roll_target": {
+             "kind": "check",
+             "checks": [
+              "Acrobatics",
+              "Athletics (jump)"
+             ]
+            }
+           },
+           {
+            "type": "state",
+            "name": "weighed_down",
+            "label": "Burden: jumps half as far",
+            "applies_to": "target",
+            "duration": "concentration",
+            "rule": {
+             "jump_halved": true
+            }
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Huge",
+      "min_cl": 5,
+      "max_cl": 10,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_repeat_group",
+          "name": "Burden",
+          "duration": "concentration",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "burdened",
+            "applies_to": "target",
+            "duration": "concentration",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "concentration"
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "movement_mode": "fly",
+            "halved": true,
+            "duration": "concentration"
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "Acrobatics and jump checks",
+            "duration": "concentration",
+            "roll_target": {
+             "kind": "check",
+             "checks": [
+              "Acrobatics",
+              "Athletics (jump)"
+             ]
+            }
+           },
+           {
+            "type": "state",
+            "name": "weighed_down",
+            "label": "Burden: jumps half as far",
+            "applies_to": "target",
+            "duration": "concentration",
+            "rule": {
+             "jump_halved": true
+            }
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Gargantuan",
+      "min_cl": 11,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_repeat_group",
+          "name": "Burden",
+          "duration": "concentration",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "burdened",
+            "applies_to": "target",
+            "duration": "concentration",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -10,
+            "duration": "concentration"
+           },
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "movement_mode": "fly",
+            "halved": true,
+            "duration": "concentration"
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "Acrobatics and jump checks",
+            "duration": "concentration",
+            "roll_target": {
+             "kind": "check",
+             "checks": [
+              "Acrobatics",
+              "Athletics (jump)"
+             ]
+            }
+           },
+           {
+            "type": "state",
+            "name": "weighed_down",
+            "label": "Burden: jumps half as far",
+            "applies_to": "target",
+            "duration": "concentration",
+            "rule": {
+             "jump_halved": true
+            }
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Unwilling: Uplift",
+    "target": {
+     "kind": "enemy",
+     "text": "One creature"
+    },
+    "effects": [
+     {
+      "type": "if_size_at_most",
+      "max_size": "Large",
+      "max_cl": 4,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_repeat_group",
+          "name": "Uplift",
+          "duration": "concentration",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "uplifted",
+            "applies_to": "target",
+            "duration": "concentration",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "Strength checks",
+            "duration": "concentration",
+            "roll_target": {
+             "kind": "check",
+             "checks": [
+              "STR"
+             ]
+            }
+           },
+           {
+            "type": "state",
+            "name": "afloat",
+            "label": "Uplift: afloat off the ground, and moved farther",
+            "applies_to": "target",
+            "duration": "concentration",
+            "rule": {
+             "flight_suspended": 1,
+             "forced_movement_ft": 5
+            }
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Huge",
+      "min_cl": 5,
+      "max_cl": 10,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_repeat_group",
+          "name": "Uplift",
+          "duration": "concentration",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "uplifted",
+            "applies_to": "target",
+            "duration": "concentration",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "Strength checks",
+            "duration": "concentration",
+            "roll_target": {
+             "kind": "check",
+             "checks": [
+              "STR"
+             ]
+            }
+           },
+           {
+            "type": "state",
+            "name": "afloat",
+            "label": "Uplift: afloat off the ground, and moved farther",
+            "applies_to": "target",
+            "duration": "concentration",
+            "rule": {
+             "flight_suspended": 1,
+             "forced_movement_ft": 5
+            }
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     },
+     {
+      "type": "if_size_at_most",
+      "max_size": "Gargantuan",
+      "min_cl": 11,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_repeat_group",
+          "name": "Uplift",
+          "duration": "concentration",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "uplifted",
+            "applies_to": "target",
+            "duration": "concentration",
+            "repeat_save": {
+             "ability": "STR",
+             "when": "end"
+            }
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "on": "Strength checks",
+            "duration": "concentration",
+            "roll_target": {
+             "kind": "check",
+             "checks": [
+              "STR"
+             ]
+            }
+           },
+           {
+            "type": "state",
+            "name": "afloat",
+            "label": "Uplift: afloat off the ground, and moved farther",
+            "applies_to": "target",
+            "duration": "concentration",
+            "rule": {
+             "flight_suspended": 1,
+             "forced_movement_ft": 5
+            }
+           }
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_GRAVITY_WEIGHT_SHIFT_BASE": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Body Lightening",
+    "effects": [
+     {
+      "type": "singleton_benefit",
+      "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+      "duration": "until_start_of_next_turn",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": 10,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+        "duration": "until_start_of_next_turn",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Acrobatics"
+         ],
+         "preview": {
+          "kind": "check",
+          "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+         },
+         "inside": {
+          "exclude": true
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_lightening",
+        "label": "Body Lightening",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn",
+        "ends_if_incapacitated": true,
+        "rule": {
+         "jump_ft": "5+pb",
+         "fall_damage_less": "5*pb"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Body Heavying",
+    "effects": [
+     {
+      "type": "singleton_benefit",
+      "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+      "duration": "until_start_of_next_turn",
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": -5,
+        "duration": "until_start_of_next_turn"
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "on": "Strength checks/saves vs forced movement and Prone",
+        "duration": "until_start_of_next_turn",
+        "roll_target": {
+         "kind": "save",
+         "abilities": [
+          "STR"
+         ],
+         "against": [
+          "forced_movement",
+          "prone"
+         ],
+         "inside": {
+          "saves": [
+           "STR"
+          ]
+         }
+        }
+       },
+       {
+        "type": "state",
+        "name": "body_heavying",
+        "label": "Body Heavying",
+        "applies_to": "self",
+        "duration": "until_start_of_next_turn",
+        "ends_if_incapacitated": true,
+        "passive_traits": [
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "resist"
+          ],
+          "purposes": [
+           "shove",
+           "grapple",
+           "forced",
+           "prone"
+          ]
+         },
+         {
+          "kind": "effective_size",
+          "steps": 1,
+          "roles": [
+           "act"
+          ],
+          "purposes": [
+           "carrying"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Neutral Weight",
+    "economy": "no_action",
+    "effects": [
+     {
+      "type": "singleton_benefit",
+      "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+      "duration": "until_start_of_next_turn",
+      "effects": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.counterweight": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An ally within 60 feet is pushed or pulled while you use Body Heavying",
+   "trigger_reading": [
+    {
+     "kind": "ally_forced_moved",
+     "range_ft": 60,
+     "where": {
+      "self": "body_heavying"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "forced_movement",
+    "applies_to": "target",
+    "distance_ft": "any"
+   },
+   {
+    "type": "remove_condition",
+    "condition": "state.body_heavying",
+    "applies_to": "self"
+   },
+   {
+    "type": "cast_technique",
+    "name": "Body Lightening",
+    "of": [
+     "TAL_GRAVITY_WEIGHT_SHIFT_BASE#body_lightening"
+    ],
+    "paid": true
+   },
+   {
+    "type": "take_displacement",
+    "heading": "$event:heading",
+    "distance_ft": "$event:prevented"
+   },
+   {
+    "type": "granted_weapon_attack",
+    "melee": true,
+    "unarmed": "too",
+    "on_hit": [
+     {
+      "type": "same_effects",
+      "of": "GRAVITY_BASE_WEIGHTED_STRIKE"
+     }
+    ],
+    "includes": "GRAVITY_BASE_WEIGHTED_STRIKE"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   },
+   {
+    "type": "condition",
+    "condition": "prone",
+    "evidence": "fall Prone"
+   }
+  ]
+ },
+ "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#crushing_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b83b5a72ff9f5bcf8317fbe0a9f53a1a07dc753770eeff63e1fd46921af33357": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "who": "hostile",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            9,
+            4,
+            6
+           ],
+           [
+            10,
+            14,
+            6,
+            6
+           ],
+           [
+            15,
+            40,
+            8,
+            6
+           ]
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "prone",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "difficult": "hostile"
+   }
+  ]
+ },
+ "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "0f084d7aee1c8c472570d1b0925f09e3f303dbf7bedb0217f0ff610253f3f21c": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "fly",
+          "flat": -999,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "movement_mode": "fly",
+          "halved": true,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#gravity_well": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "35694804fed16a143d4bd33a53bf0b756a7c7796cbbd0accbe507960505fa965": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "ability": "str",
+    "applies_to": "enemies_in_area",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "direction": "toward_center",
+      "distance_ft": 20,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "forced_movement"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force"
+      ],
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        6
+       ],
+       [
+        10,
+        40,
+        6,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone",
+        "duration": "instant"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_success": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "direction": "toward_center",
+      "distance_ft": 5,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "forced_movement"
+     },
+     {
+      "type": "half_damage"
+     }
+    ],
+    "type": "save"
+   }
+  ]
+ },
+ "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#weight_of_the_mountain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "if_size_at_most",
+    "max_size": "Huge",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "force"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "restrained",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_start_of_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.field_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.gravity.field_arts#falling_line": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a225abb6ce5855e6befd88dd83eef6a9f6f2ea73d1c29565c46d8d315a4f1daf": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "rider_menu",
+      "id": "gravity_falling_line",
+      "count": 1,
+      "label": "Pull it 10 feet along the line: which way?",
+      "options": [
+       {
+        "id": "away",
+        "label": "Along the line, away from you",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "id": "toward",
+        "label": "Along the line, toward you",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "toward"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Line",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "rider_menu",
+        "id": "gravity_falling_line",
+        "count": 1,
+        "label": "Pull it 10 feet along the line: which way?",
+        "options": [
+         {
+          "id": "away",
+          "label": "Along the line, away from you",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "away"
+           }
+          ]
+         },
+         {
+          "id": "toward",
+          "label": "Along the line, toward you",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "toward"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "One foe (0 CP)",
+    "cost": [],
+    "area": null,
+    "target": {
+     "kind": "creature"
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "rider_menu",
+        "id": "gravity_falling_line",
+        "count": 1,
+        "label": "Pull it 10 feet along the line: which way?",
+        "options": [
+         {
+          "id": "away",
+          "label": "Along the line, away from you",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "away"
+           }
+          ]
+         },
+         {
+          "id": "toward",
+          "label": "Along the line, toward you",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "toward"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.field_arts#gravitic_pull": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_size_at_most",
+    "max_size": "Large",
+    "max_cl": 4,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "toward",
+        "max_cl": 9
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "toward",
+        "min_cl": 10
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "toward"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "if_size_at_most",
+    "max_size": "Huge",
+    "min_cl": 5,
+    "max_cl": 10,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "toward",
+        "max_cl": 9
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "toward",
+        "min_cl": 10
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "toward"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "if_size_at_most",
+    "max_size": "Gargantuan",
+    "min_cl": 11,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "toward",
+        "max_cl": 9
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "toward",
+        "min_cl": 10
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "toward"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.field_arts#gravitic_pull_gravitic_push": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.gravity.field_arts#gravitic_push": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_size_at_most",
+    "max_size": "Large",
+    "max_cl": 4,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "away",
+        "max_cl": 9
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "away",
+        "min_cl": 10
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "away"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "if_size_at_most",
+    "max_size": "Huge",
+    "min_cl": 5,
+    "max_cl": 10,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "away",
+        "max_cl": 9
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "away",
+        "min_cl": 10
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "away"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "if_size_at_most",
+    "max_size": "Gargantuan",
+    "min_cl": 11,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15,
+        "direction": "away",
+        "max_cl": 9
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "away",
+        "min_cl": 10
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "direction": "away"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.field_arts#gravity_sense": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.gravity.gravity_domain": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e0b9224af7c99f734b1c49649ae5155e68e5ff622afee331a3303f6de1d9b461": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          }
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "applies_to": "enemies_in_area"
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "no_fly_unless_hover",
+      "name": "Gravity Domain",
+      "who": "hostile",
+      "rule": {
+       "flight_disabled": true,
+       "flight_disabled_unless_hover": true
+      },
+      "reading": "Hostile creatures cannot fly unless they can Hover."
+     },
+     {
+      "id": "lightened_step",
+      "name": "Gravity Domain",
+      "who": "ally",
+      "rule": {},
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 10
+       }
+      ],
+      "reading": "Allies inside have +10 ft Speed."
+     },
+     {
+      "id": "heavy_limbs",
+      "who": "hostile",
+      "name": "Sovereign Weight",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "abilities": [
+         "STR",
+         "DEX"
+        ],
+        "against": [],
+        "of_source": true,
+        "aspect": "tianxia.aspect.gravity"
+       }
+      },
+      "reading": "Disadvantage on Strength and Dexterity saves against the Gravity of the aura's maker."
+     },
+     {
+      "id": "weightless_allies",
+      "who": "ally",
+      "name": "Sovereign Weight",
+      "rule": {
+       "fall_damage_immune": true
+      },
+      "reading": "Allies inside take no falling damage."
+     }
+    ],
+    "difficult": "hostile"
+   }
+  ]
+ },
+ "tianxia.talent.gravity.heaven_s_weight": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15
+    }
+   ]
+  ],
+  "use_limit": "text:once per week.",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ignore_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 19,
+       "sides": 10
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     },
+     {
+      "type": "ongoing",
+      "condition": "restrained",
+      "base_condition": "restrained",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       }
+      ],
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      }
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "duration": "until_end_of_current_turn",
+      "movement_mode": "fly",
+      "flat": -999
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN",
+      "movement_mode": "fly",
+      "flat": -999
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 19,
+     "sides": 10
+    },
+    "damage_types": [
+     "force"
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#gravitic_armor": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "gravitic_armor",
+    "label": "Gravitic Armor",
+    "duration": "concentration",
+    "rule": {
+     "save_against": {
+      "against": [
+       "grappled",
+       "prone",
+       "forced_movement"
+      ]
+     },
+     "fall_damage_immune": true
+    }
+   }
+  ]
+ },
+ "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#meteoric_descent": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": "You come down 20 feet or more",
+   "trigger_reading": [
+    {
+     "kind": "descends",
+     "includes_self": true,
+     "range_ft": 0,
+     "where": {
+      "on": "self",
+      "least": 20
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "star_fall",
+    "label": "Meteoric Descent: the fall does you no harm",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "fall_damage_immune": true
+    }
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "range_ft": 15,
+    "sight": false,
+    "choose": false,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 8,
+         "plus_formula": "trigger_tens_20_4"
+        },
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "instant"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.gravity.meteoric_descent_gravitic_armor_orbit_breaking_guard_weight_arts#orbit_breaking_guard": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "where": {
+     "melee": true,
+     "self": "orbiting_guard"
+    }
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Slide it 10 feet around you",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "attacker",
+      "distance_ft": 10,
+      "direction": "perpendicular"
+     }
+    ]
+   },
+   {
+    "label": "Shift 10 feet",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "label": "Orbit-Breaking Guard",
+      "no_oa": true
+     }
+    ]
+   },
+   {
+    "label": "Knock it Prone",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "attacker",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "attacker",
+        "condition": "prone"
+       },
+       {
+        "type": "if_state",
+        "names": [
+         "gravitic_armor"
+        ],
+        "applies_to": "self",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "attacker",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.moon_weight_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "moon_weight_incarnation",
+    "label": "Moon-Weight Incarnation",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "force"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "size_change",
+    "steps": 0,
+    "functional_steps": 2
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "moon_weight_incarnation_body",
+    "condition_data": {
+     "fall_damage_immune": true,
+     "label": "Moon-Weight: falling does no harm"
+    }
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+    "duration": "one_minute",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Acrobatics"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+     },
+     "inside": {
+      "exclude": true
+     }
+    }
+   },
+   {
+    "type": "state",
+    "name": "body_lightening",
+    "label": "Body Lightening",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "ends_if_incapacitated": true,
+    "rule": {
+     "jump_ft": "5+pb",
+     "fall_damage_less": "5*pb"
+    }
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "Strength checks/saves vs forced movement and Prone",
+    "duration": "one_minute",
+    "roll_target": {
+     "kind": "save",
+     "abilities": [
+      "STR"
+     ],
+     "against": [
+      "forced_movement",
+      "prone"
+     ],
+     "inside": {
+      "saves": [
+       "STR"
+      ]
+     }
+    }
+   },
+   {
+    "type": "state",
+    "name": "body_heavying",
+    "label": "Body Heavying",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "ends_if_incapacitated": true,
+    "passive_traits": [
+     {
+      "kind": "effective_size",
+      "steps": 1,
+      "roles": [
+       "act"
+      ],
+      "purposes": [
+       "carrying"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "GRAVITY_BASE_WEIGHTED_STRIKE"
+    ],
+    "while": "moon_weight_incarnation",
+    "set": {
+     "cost": [],
+     "activation": {
+      "economy": "no_action",
+      "trigger_reading": {
+       "kind": "own_hit",
+       "where": {
+        "weapon": true,
+        "melee": true,
+        "self": "moon_weight_incarnation"
+       }
+      }
+     },
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "rider_menu",
+         "id": "gravity_heavying",
+         "count": 1,
+         "label": "Push 5 feet, pull 5 feet or knock Prone",
+         "options": [
+          {
+           "id": "push",
+           "label": "Push it 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          },
+          {
+           "id": "pull",
+           "label": "Pull it 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "toward"
+            }
+           ]
+          },
+          {
+           "id": "prone",
+           "label": "Knock it Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      },
+      {
+       "type": "rider_step",
+       "distance_ft": 10,
+       "label": "Lightening Blow"
+      },
+      {
+       "roll_target": {
+        "kind": "opportunity_attack",
+        "next": true
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "on": "the next Opportunity Attack it makes"
+      }
+     ],
+     "answers": []
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "60–90 ft"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#black_star_grip": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "grappled",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "concentration",
+      "condition_data": {
+       "reach_ft": 100000
+      }
+     },
+     {
+      "type": "ongoing",
+      "condition": "black_star_grip",
+      "applies_to": "target",
+      "duration": "concentration",
+      "rule": {},
+      "turn_start_effects": [
+       {
+        "type": "if_condition",
+        "condition": "grappled",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "grappled"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics",
+       "DEX": "Acrobatics"
+      },
+      "applies_to": "target",
+      "name": "Black-Star Grip"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#local_down": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b2b3af295359bb599f0f24e419aa925c976ae85954e1d015d92323675b29b0c1": "hostile",
+     "f3e31fbb1db9dc556e465cf92fd71cc6d2368b3e3a893fcc630586d45be0241e": "hostile",
+     "cdd3d9d604f7afec98b39281ad89a3f1155c2bb5c8fd0b6a4258615c3bff76ef": "hostile",
+     "fa63e25b5262c9d4168ce12dcadc54419ae7f5195f10cbb8977a9ee55601c042": "hostile",
+     "83a350571e63abaa72b9c475c73f739eac6c8baa678f444bd1c2ac560a44b4c0": "hostile",
+     "db02449e9ceedebad162bd33fcfd1338e6ee987a8fc7cb936e5acf37b6f84495": "hostile",
+     "c2358474fcad71f5b3417680c3d12f41b09a2bb620777b97c71d707f1bf1623e": "hostile",
+     "ab506981b20a2362024f68850393b2a34372a7101d2eafe500caa575fd53649e": "hostile",
+     "12cb4224cdb08a6f8861c7f984f48570cf0b3ec50afaf46f70ce5e51afdb8195": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Down is north",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             0,
+             -1
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is north-east",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             1,
+             -1
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is east",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             1,
+             0
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is south-east",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             1,
+             1
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is south",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             0,
+             1
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is south-west",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             -1,
+             1
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is west",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             -1,
+             0
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is north-west",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 40,
+            "in_area": true,
+            "heading": [
+             -1,
+             -1
+            ],
+            "on_collision": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "bludgeoning"
+              ],
+              "dice": {
+               "count_formula": "trigger_tens",
+               "sides": 6
+              }
+             }
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Down is up",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "distance_ft": 20,
+      "duration": "concentration",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 20,
+            "direction": "up"
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#singularity_seed": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cf47cd182199f6026c7eecb5828397c4db577cb5decddf21811a5fb9924b8fb9": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "recipient_text": "Enemies only (90 ft, 15-ft sphere): Strength save.",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 15,
+      "direction": "toward_center"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 10,
+      "on": "",
+      "duration": "instant",
+      "direction": "toward_center"
+     },
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.two_bodies_one_orbit": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": "foes 2 120 affected by TAL_GRAVITY_WEIGHT_SHIFT_BASE,TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT,GRAVITY_BASE_WEIGHTED_STRIKE,weight_arts,weight_arts_counters,field_arts"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": "affected by TAL_GRAVITY_WEIGHT_SHIFT_BASE,TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT,GRAVITY_BASE_WEIGHTED_STRIKE,weight_arts,weight_arts_counters,field_arts"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 2,
+    "fewest": 2,
+    "prefer": "all_hostile",
+    "sight": false,
+    "range_ft": 120,
+    "requires_state": [
+     "affected by TAL_GRAVITY_WEIGHT_SHIFT_BASE,TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT,GRAVITY_BASE_WEIGHTED_STRIKE,weight_arts,weight_arts_counters,field_arts"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Orbital Pair",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 34,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "toward_mark",
+        "mark": "Orbital Pair",
+        "distance_ft": "any"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "partner 5 Orbital Pair"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone"
+       }
+      ]
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Orbital Pair",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.gravity.weight_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.gravity.weight_arts#anchor_stance": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_events": null,
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": "Body Heavying",
+    "requires_zone_los": null
+   },
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+    ],
+    "effects": [
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "if_state",
+        "names": [
+         "body_heavying"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "anchor_stance",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "condition_data": {
+           "label": "Anchor Stance",
+           "passive_traits": [
+            {
+             "kind": "forced_movement_reduction",
+             "distance_ft": 10
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.gravity.weight_arts#anchor_stance"
+    ],
+    "from_cl": 5,
+    "set": {
+     "while_active": [
+      {
+       "state": "body_heavying",
+       "name": "Share Anchor Stance",
+       "economy": "no_action",
+       "cost": [],
+       "range": {
+        "kind": "touch",
+        "feet": 5
+       },
+       "target": {
+        "kind": "ally",
+        "count": 1
+       },
+       "effects": [
+        {
+         "type": "condition",
+         "condition": "anchor_stance",
+         "applies_to": "ally",
+         "duration": "until_start_of_next_turn",
+         "condition_data": {
+          "label": "Anchor Stance",
+          "passive_traits": [
+           {
+            "kind": "forced_movement_reduction",
+            "distance_ft": 10
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger_reading": {
+      "kind": "push_stopped",
+      "where": {
+       "self": "anchor_stance"
+      }
+     }
+    },
+    "cost": [],
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts#falling_hammer": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "weapon": true,
+     "melee": true,
+     "self": [
+      "body_heavying",
+      "descended 10"
+     ]
+    }
+   },
+   "keeps_compiling": true
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 2,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      2,
+      6
+     ],
+     [
+      5,
+      9,
+      3,
+      6
+     ],
+     [
+      10,
+      10,
+      4,
+      6
+     ],
+     [
+      11,
+      14,
+      5,
+      6
+     ],
+     [
+      15,
+      40,
+      6,
+      6
+     ]
+    ],
+    "damage_types": [
+     "force"
+    ],
+    "on_hit_bonus": null
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "gravity_heavying",
+      "count": 1,
+      "label": "Push 5 feet, pull 5 feet or knock Prone",
+      "options": [
+       {
+        "id": "push",
+        "label": "Push it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "id": "pull",
+        "label": "Pull it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "toward"
+         }
+        ]
+       },
+       {
+        "id": "prone",
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "once": "turn",
+  "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE",
+  "once_group": "weighted_strike",
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "weapon": true,
+       "melee": true,
+       "self": [
+        "body_lightening",
+        "descended 10"
+       ]
+      }
+     }
+    },
+    "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE",
+    "free": true,
+    "cost": [],
+    "once": "turn",
+    "once_group": "weighted_strike",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        6
+       ],
+       [
+        5,
+        9,
+        3,
+        6
+       ],
+       [
+        10,
+        10,
+        4,
+        6
+       ],
+       [
+        11,
+        14,
+        5,
+        6
+       ],
+       [
+        15,
+        40,
+        6,
+        6
+       ]
+      ],
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "rider_step",
+      "distance_ft": 10,
+      "label": "Lightening Blow"
+     },
+     {
+      "roll_target": {
+       "kind": "opportunity_attack",
+       "next": true
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "on": "the next Opportunity Attack it makes"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts#feather_body": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+    ],
+    "effects": [
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "if_state",
+        "names": [
+         "body_lightening"
+        ],
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": 5,
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "condition",
+          "condition": "feather_body",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "condition_data": {
+           "label": "Feather Body",
+           "rule": {
+            "fall_ignored_ft": 30
+           },
+           "passive_traits": [
+            {
+             "kind": "standing_cost",
+             "cost_ft": 5
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts#heavy_weapon_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "GRAVITY_BASE_WEIGHTED_STRIKE"
+    ],
+    "set": {
+     "activation": {
+      "economy": "no_action",
+      "trigger": null,
+      "trigger_reading": [
+       {
+        "kind": "own_hit",
+        "where": {
+         "weapon": true,
+         "melee": true,
+         "self": "body_heavying",
+         "with": [
+          "two-handed"
+         ]
+        }
+       },
+       {
+        "kind": "own_hit",
+        "where": {
+         "weapon": true,
+         "melee": true,
+         "self": "body_heavying",
+         "of": [
+          "unarmed"
+         ]
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         9,
+         2,
+         8
+        ],
+        [
+         10,
+         14,
+         3,
+         8
+        ],
+        [
+         15,
+         40,
+         4,
+         8
+        ]
+       ],
+       "damage_types": [
+        "force"
+       ],
+       "on_hit_bonus": null
+      },
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "rider_menu",
+         "id": "gravity_heavying",
+         "count": 1,
+         "label": "Push 5 feet, pull 5 feet or knock Prone",
+         "options": [
+          {
+           "id": "push",
+           "label": "Push it 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "away"
+            }
+           ]
+          },
+          {
+           "id": "pull",
+           "label": "Pull it 5 feet",
+           "effects": [
+            {
+             "type": "forced_movement",
+             "applies_to": "target",
+             "distance_ft": 5,
+             "direction": "toward"
+            }
+           ]
+          },
+          {
+           "id": "prone",
+           "label": "Knock it Prone",
+           "effects": [
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "condition",
+         "condition": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_SOURCE_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    },
+    "answers": [
+     {
+      "activation": {
+       "economy": "no_action",
+       "trigger": null,
+       "trigger_reading": [
+        {
+         "kind": "own_hit",
+         "where": {
+          "weapon": true,
+          "melee": true,
+          "self": "body_heavying",
+          "without": [
+           "two-handed",
+           "unarmed"
+          ]
+         }
+        }
+       ]
+      },
+      "free": true,
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource": "stamina",
+         "amount": 1
+        }
+       ]
+      ],
+      "once": "turn",
+      "once_group": "weighted_strike",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          2,
+          6
+         ],
+         [
+          10,
+          14,
+          3,
+          6
+         ],
+         [
+          15,
+          40,
+          4,
+          6
+         ]
+        ],
+        "damage_types": [
+         "force"
+        ],
+        "on_hit_bonus": null
+       },
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "rider_menu",
+          "id": "gravity_heavying",
+          "count": 1,
+          "label": "Push 5 feet, pull 5 feet or knock Prone",
+          "options": [
+           {
+            "id": "push",
+            "label": "Push it 5 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "direction": "away"
+             }
+            ]
+           },
+           {
+            "id": "pull",
+            "label": "Pull it 5 feet",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 5,
+              "direction": "toward"
+             }
+            ]
+           },
+           {
+            "id": "prone",
+            "label": "Knock it Prone",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "prone",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts#light_body_flurry": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "weapon": true,
+     "melee": true,
+     "self": "body_lightening",
+     "walked_ft": 10
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      6
+     ],
+     [
+      5,
+      9,
+      2,
+      6
+     ],
+     [
+      10,
+      14,
+      3,
+      6
+     ],
+     [
+      15,
+      40,
+      4,
+      6
+     ]
+    ],
+    "damage_types": [
+     "force"
+    ],
+    "on_hit_bonus": null
+   },
+   {
+    "type": "rider_step",
+    "distance_ft": 10,
+    "label": "Lightening Blow"
+   },
+   {
+    "roll_target": {
+     "kind": "opportunity_attack",
+     "next": true
+    },
+    "type": "disadvantage",
+    "applies_to": "target",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN",
+    "on": "the next Opportunity Attack it makes"
+   }
+  ],
+  "free": true,
+  "once": "turn",
+  "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE",
+  "once_group": "weighted_strike"
+ },
+ "tianxia.talent.gravity.weight_arts#mountain_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+    ],
+    "effects": [
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "if_state",
+        "names": [
+         "body_heavying"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "mountain_body",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "condition_data": {
+           "label": "Mountain Body",
+           "passive_traits": [
+            {
+             "kind": "effective_size",
+             "steps": 1,
+             "roles": [
+              "act"
+             ],
+             "purposes": [
+              "carrying"
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "unarmed"
+    ],
+    "while": "body_heavying",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "of": [
+     "shove"
+    ],
+    "while": "body_heavying",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ]
+   },
+   {
+    "on": "checks made to brace a door or a charge",
+    "roll_target": {
+     "inside": {
+      "exclude": true
+     },
+     "kind": null
+    },
+    "type": "advantage"
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts#orbiting_guard": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 1,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute",
+    "flat_by_cl": [
+     [
+      1,
+      4,
+      1
+     ],
+     [
+      5,
+      40,
+      2
+     ]
+    ]
+   },
+   {
+    "type": "state",
+    "name": "orbiting_guard",
+    "label": "Orbiting Guard",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_opportunity_attacks": true
+     }
+    ],
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "limit": "once_per_round",
+    "once_group": "orbiting_guard",
+    "while": "orbiting_guard"
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_reading": {
+      "kind": "missed",
+      "where": {
+       "melee": true,
+       "self": "orbiting_guard"
+      }
+     }
+    },
+    "free": true,
+    "cost": [],
+    "use_limit": "once_per_round",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "label": "Orbiting Guard",
+      "no_oa": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts#weight_borrowing_throw": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": {
+    "kind": "creature_save_failed",
+    "where": {
+     "by": "self",
+     "of": [
+      "shove",
+      "grapple"
+     ],
+     "self": "body_heavying"
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Slide it 5 feet (10 feet if Grappled)",
+    "effects": [
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5
+     },
+     {
+      "type": "if_condition",
+      "condition": "grappled",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Knock it Prone",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.gravity.weight_arts_counters": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.gravity.weight_arts_counters#anchor_breaking_palm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "of": [
+     "GRAVITY_BASE_WEIGHTED_STRIKE"
+    ],
+    "while": "body_heavying",
+    "effects": [
+     {
+      "type": "state",
+      "name": "unmoored",
+      "label": "Anchor broken: nothing keeps it from being moved",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "unmoored": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts_counters#light_body_rush": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "requires_state": "body_lightening"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Dash",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": "speed"
+     }
+    ]
+   },
+   {
+    "label": "Disengage",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 0,
+      "mode": "move",
+      "no_opportunity_attacks": true
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "weapon": true,
+       "melee": true,
+       "self": "body_lightening",
+       "walked_ft": 20
+      }
+     }
+    },
+    "free": true,
+    "cost": [],
+    "once": "turn",
+    "once_group": "weighted_strike",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "rider_step",
+      "distance_ft": 10,
+      "label": "Lightening Blow"
+     },
+     {
+      "roll_target": {
+       "kind": "opportunity_attack",
+       "next": true
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "on": "the next Opportunity Attack it makes"
+     }
+    ],
+    "instead_of": "GRAVITY_BASE_WEIGHTED_STRIKE"
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts_counters#moon_falling_counter": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature misses you with a melee attack",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "where": {
+     "self": "body_lightening",
+     "melee": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "distance_ft": 10
+   },
+   {
+    "type": "attack",
+    "attack_kind": "weapon_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ],
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "rider_step",
+      "distance_ft": 10,
+      "label": "Lightening Blow"
+     },
+     {
+      "roll_target": {
+       "kind": "opportunity_attack",
+       "next": true
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "on": "the next Opportunity Attack it makes"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "free": false
+ },
+ "tianxia.talent.gravity.weight_arts_counters#mountain_crushing_step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "free": true,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "melee": true,
+     "self": "body_heavying",
+     "walked_ft": 10
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "gravity_mountain_crushing_step",
+      "count": 1,
+      "label": "Mountain-Crushing Step: fall Prone or be pushed 10 feet?",
+      "options": [
+       {
+        "id": "prone",
+        "label": "It falls Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "id": "push",
+        "label": "It is pushed 10 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "away"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "of": [
+     "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+    ],
+    "effects": [
+     {
+      "type": "after_technique",
+      "effects": [
+       {
+        "type": "if_state",
+        "names": [
+         "body_heavying"
+        ],
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "mountain_crushing_step",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "condition_data": {
+           "label": "Mountain-Crushing Step: rough ground does not slow you",
+           "rule": {
+            "ignore_difficult": true
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true,
+  "once": "turn"
+ },
+ "tianxia.talent.gravity.weight_arts_counters#reverse_gravity_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_end_of_turn"
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": "walk",
+    "hover": true,
+    "duration": {
+     "kind": "rounds",
+     "amount": 1
+    },
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "state",
+    "name": "reverse_gravity",
+    "label": "Reverse Gravity: falling does no harm",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "rule": {
+     "fall_damage_immune": true
+    }
+   }
+  ]
+ },
+ "tianxia.talent.gravity.weight_arts_counters#shared_weight": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_GRAVITY_WEIGHT_SHIFT_BASE"
+    ],
+    "options": [
+     {
+      "label": "Body Lightening, shared",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource": "stamina",
+         "amount": 1
+        }
+       ]
+      ],
+      "range": {
+       "kind": "self",
+       "feet": 0
+      },
+      "effects": [
+       {
+        "type": "singleton_benefit",
+        "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+        "duration": "until_start_of_next_turn",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": 10,
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "advantage",
+          "applies_to": "self",
+          "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+          "duration": "until_start_of_next_turn",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "Acrobatics"
+           ],
+           "preview": {
+            "kind": "check",
+            "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+           },
+           "inside": {
+            "exclude": true
+           }
+          }
+         },
+         {
+          "type": "state",
+          "name": "body_lightening",
+          "label": "Body Lightening",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "ends_if_incapacitated": true,
+          "rule": {
+           "jump_ft": "5+pb",
+           "fall_damage_less": "5*pb"
+          }
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "count_by_cl": [
+         [
+          1,
+          10,
+          1
+         ],
+         [
+          11,
+          40,
+          2
+         ]
+        ],
+        "who": "ally",
+        "range_ft": 5,
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "Advantage on Acrobatics to escape Grapple or cross narrow footing",
+          "duration": "until_start_of_next_turn",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "Acrobatics"
+           ],
+           "preview": {
+            "kind": "check",
+            "group": "dexterity (acrobatics) checks made to escape a grapple or move across narrow, fragile, or unstable footing"
+           },
+           "inside": {
+            "exclude": true
+           }
+          }
+         },
+         {
+          "type": "state",
+          "name": "body_lightening",
+          "label": "Body Lightening",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "ends_if_incapacitated": true,
+          "rule": {
+           "jump_ft": "5+pb",
+           "fall_damage_less": "5*pb"
+          }
+         }
+        ],
+        "exclude_self": true
+       }
+      ]
+     },
+     {
+      "label": "Body Heavying, shared",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 1
+        }
+       ],
+       [
+        {
+         "resource": "stamina",
+         "amount": 1
+        }
+       ]
+      ],
+      "range": {
+       "kind": "self",
+       "feet": 0
+      },
+      "effects": [
+       {
+        "type": "singleton_benefit",
+        "mechanic_id": "TAL_GRAVITY_WEIGHT_SHIFT_BASE",
+        "duration": "until_start_of_next_turn",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "self",
+          "flat": -5,
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "advantage",
+          "applies_to": "self",
+          "on": "Strength checks/saves vs forced movement and Prone",
+          "duration": "until_start_of_next_turn",
+          "roll_target": {
+           "kind": "save",
+           "abilities": [
+            "STR"
+           ],
+           "against": [
+            "forced_movement",
+            "prone"
+           ],
+           "inside": {
+            "saves": [
+             "STR"
+            ]
+           }
+          }
+         },
+         {
+          "type": "state",
+          "name": "body_heavying",
+          "label": "Body Heavying",
+          "applies_to": "self",
+          "duration": "until_start_of_next_turn",
+          "ends_if_incapacitated": true,
+          "passive_traits": [
+           {
+            "kind": "effective_size",
+            "steps": 1,
+            "roles": [
+             "resist"
+            ],
+            "purposes": [
+             "shove",
+             "grapple",
+             "forced",
+             "prone"
+            ]
+           },
+           {
+            "kind": "effective_size",
+            "steps": 1,
+            "roles": [
+             "act"
+            ],
+            "purposes": [
+             "carrying"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "count": 1,
+        "count_by_cl": [
+         [
+          1,
+          10,
+          1
+         ],
+         [
+          11,
+          40,
+          2
+         ]
+        ],
+        "who": "ally",
+        "range_ft": 5,
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -5,
+          "duration": "until_start_of_next_turn"
+         },
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "on": "Strength checks/saves vs forced movement and Prone",
+          "duration": "until_start_of_next_turn",
+          "roll_target": {
+           "kind": "save",
+           "abilities": [
+            "STR"
+           ],
+           "against": [
+            "forced_movement",
+            "prone"
+           ],
+           "inside": {
+            "saves": [
+             "STR"
+            ]
+           }
+          }
+         },
+         {
+          "type": "state",
+          "name": "body_heavying",
+          "label": "Body Heavying",
+          "applies_to": "target",
+          "duration": "until_start_of_next_turn",
+          "ends_if_incapacitated": true,
+          "passive_traits": [
+           {
+            "kind": "effective_size",
+            "steps": 1,
+            "roles": [
+             "resist"
+            ],
+            "purposes": [
+             "shove",
+             "grapple",
+             "forced",
+             "prone"
+            ]
+           },
+           {
+            "kind": "effective_size",
+            "steps": 1,
+            "roles": [
+             "act"
+            ],
+            "purposes": [
+             "carrying"
+            ]
+           }
+          ]
+         }
+        ],
+        "exclude_self": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#event_horizon_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 12
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "79c39f00a3211aa656b1a8dc740bcd8688a270f725bc373beb7dc9661aab0f88": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "who": "hostile",
+      "on": [
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "count_formula": null,
+           "sides": 10,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "event_horizon",
+      "who": "hostile",
+      "name": "Event Horizon Prison",
+      "rule": {
+       "save_to_cross": {
+        "ability": "str",
+        "way": "out"
+       },
+       "teleport_save": {
+        "ability": "CHA",
+        "out": true
+       }
+      },
+      "reading": "Leaving takes a Strength save; teleporting out takes a Charisma save."
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#falling_star_calamity": {
+  "activation": {
+   "economy": "ritual",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15
+    }
+   ]
+  ],
+  "use_limit": "text:once per week.",
+  "range": {
+   "feet": null,
+   "kind": "special",
+   "text": "1 mile."
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7053f9347803fdd4e1b2a49a55278da2229951d62adece535796fafa0d8ac13c": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "preparation_time": "1 minute.",
+  "effects": [
+   {
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "ability": "none",
+      "applies_to": "creatures_in_area",
+      "condition": "none",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 8,
+       "count_formula": null,
+       "sides": 10
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "damage"
+     },
+     {
+      "ability": "none",
+      "applies_to": "creatures_in_area",
+      "condition": "none",
+      "damage_types": [
+       "fire"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 8,
+       "count_formula": null,
+       "sides": 10
+      },
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "damage"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "ability": "none",
+      "applies_to": "creatures_in_area",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "half_damage"
+     }
+    ],
+    "type": "save"
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 16,
+     "sides": 10
+    },
+    "damage_types": [
+     "bludgeoning"
+    ],
+    "multiplier": 2
+   }
+  ]
+ },
+ "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#ten_thousand_weight_body": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "ten_thousand_weight",
+    "label": "Ten-Thousand-Weight Body",
+    "applies_to": "self",
+    "duration": "until_start_of_next_turn",
+    "anchored": true
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "while": "ten_thousand_weight",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "formula": "pb",
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "weapon": true,
+    "melee": true,
+    "while": "ten_thousand_weight",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#world_crushing_pressure": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "567f61e3ae1de2cb307baaf721e174e6231fdcb1c3f6d784b206386b4a2c5749": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "who": "hostile",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Enemies entering or starting turn inside save (Strength)",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 9,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "force"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "prone",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "becomes": 0,
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "profile": {
+     "double_damage": [
+      "object"
+     ],
+     "double_damage_from": "gravity"
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.gravity.fallen_star_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "self": "descended 20",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.gravity.crushing_field_gravity_well_weight_of_the_mountain_field_arts#flight_suppression"
+    ],
+    "set": {
+     "min_cl": 10
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.gravity.moon_weight_incarnation_sovereign_form"
+    ],
+    "drop": [
+     "general_flight"
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.gravity.weight_arts#falling_hammer",
+      "tianxia.talent.gravity.weight_arts_counters#reverse_gravity_step"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.gravity.feather_step_moon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "self": "body_lightening",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true,
+      "label": "Feather-Step Moon"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.gravity.world_crushing_pressure_event_horizon_prison_ten_thousand_weight_body#ten_thousand_weight_body"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.gravity.weight_arts#feather_body",
+      "tianxia.talent.gravity.weight_arts#light_body_flurry"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

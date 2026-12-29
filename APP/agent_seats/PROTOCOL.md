@@ -35,14 +35,11 @@ the CLI account or an environment variable, never in the registry or fight.
   asks one `action` question with `type:"choice"` and those criteria, then returns
   `{choice, confidence, probabilities, ms}`. An unoffered choice, malformed
   metrics, HTTP error or deadline uses the existing logged built-in fallback.
-  No model server is started by the game. Start `tools/d1/d1_server.py` explicitly
-  on the model host; use `tools/d1/fight_harness.py` for seeded stock comparisons.
+  No model server is started by the game.
   Successful decision logs add `decision` with the chosen letter,
   confidence, probabilities and server inference milliseconds. Existing
   `chosen`, `built_in_pick` and `latency_ms` retain their usual meanings.
   `decision_menu` records the offered criteria even when dispatch falls back.
-  `tools/d1/providers.example.json` is an external-registry example; merge its
-  row into an existing registry to preserve other configured providers.
 
 Candidate option pools are expanded through the engine's typed choice domains;
 the seat offers complete legal selections with readable mode names and selection

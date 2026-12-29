@@ -1,0 +1,3928 @@
+{
+ "EARTH_BASE_CORE_EARTH_RESPONSES": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "EARTH_BASE_CORE_EARTH_RESPONSES#anchor_step": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a creature with your Burden Mark moves or stands up",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "at_step": true,
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000,
+     "min_move_ft": 5
+    },
+    {
+     "kind": "stood_up",
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "earth_response",
+    "name": "Earth Response",
+    "per": "round",
+    "second_while": [
+     "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+     "incarnation_of_the_patient_mountain"
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "speed",
+    "applies_to": "target",
+    "flat": -15,
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "formula": "pb",
+    "damage_types": [
+     "bludgeoning"
+    ],
+    "min_cl": 5
+   }
+  ],
+  "free": true
+ },
+ "EARTH_BASE_CORE_EARTH_RESPONSES#bear_the_blow": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a creature with your Burden Mark damages you or an ally on your Foundation",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "includes_self": true,
+     "range_ft": 1000,
+     "requires_mark": "Burden Mark",
+     "where": {
+      "subject": "inside set foundation"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "earth_response",
+    "name": "Earth Response",
+    "per": "round",
+    "second_while": [
+     "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+     "incarnation_of_the_patient_mountain"
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "sides": 10
+    },
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      10
+     ],
+     [
+      5,
+      9,
+      2,
+      10
+     ],
+     [
+      10,
+      14,
+      3,
+      10
+     ],
+     [
+      15,
+      40,
+      4,
+      10
+     ]
+    ],
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "attacker"
+   }
+  ],
+  "free": true
+ },
+ "EARTH_BASE_CORE_EARTH_RESPONSES#drag_down": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a creature with your Burden Mark jumps, flies within 15 feet of the ground, or moves on your Foundation",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "at_step": true,
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000,
+     "crosses": "set foundation"
+    },
+    {
+     "kind": "moved",
+     "at_step": true,
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000,
+     "min_move_ft": 5,
+     "where": {
+      "gait": [
+       "jump"
+      ]
+     }
+    },
+    {
+     "kind": "moved",
+     "at_step": true,
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000,
+     "min_move_ft": 5,
+     "where": {
+      "gait": [
+       "fly"
+      ],
+      "subject": "low 15"
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "earth_response",
+    "name": "Earth Response",
+    "per": "round",
+    "second_while": [
+     "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+     "incarnation_of_the_patient_mountain"
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "free": true
+ },
+ "EARTH_BASE_CORE_EARTH_RESPONSES#raise_the_ridge": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a creature with your Burden Mark attacks you or an ally",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "requires_mark": "Burden Mark"
+    },
+    {
+     "kind": "ally_attacked",
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "earth_response",
+    "name": "Earth Response",
+    "per": "round",
+    "second_while": [
+     "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+     "incarnation_of_the_patient_mountain"
+    ]
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "ally",
+    "flat": 2,
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "attacker"
+   }
+  ],
+  "free": true
+ },
+ "EARTH_BASE_SET_FOUNDATION": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 5,
+   "blocks_by_cl": [
+    [
+     1,
+     4,
+     2
+    ],
+    [
+     5,
+     9,
+     3
+    ],
+    [
+     10,
+     14,
+     4
+    ],
+    [
+     15,
+     40,
+     6
+    ]
+   ],
+   "placed": true,
+   "text": "Up to two 5-ft spaces (`3` CL 5, `4` CL 10, `6` CL 15)"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "difficult": "hostile",
+    "duration": "one_minute",
+    "inside": [
+     {
+      "id": "set_foundation",
+      "who": "ally",
+      "name": "Foundation Space",
+      "rule": {
+       "ignore_difficult": true
+      },
+      "reading": "Allies in your Foundation Spaces ignore ordinary difficult terrain."
+     }
+    ]
+   }
+  ]
+ },
+ "EARTH_BASE_WEIGHT_SEEKING_CLOD": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "object_target": "any",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        40,
+        4,
+        10
+       ]
+      ],
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "mark",
+      "mark": "Burden Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_EARTH_PACKED_ROAD_STEP": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_EARTH_THE_WORLD_RESTS_ON_MY_PALM": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "special",
+   "size_ft": null,
+   "text": "1-mile region (or 120-ft combat shockwave)"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "enemy",
+    "about": "actor",
+    "while": "The Burden Returns to the Violent",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Burden Mark",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "becomes": 0,
+        "duration": "until_end_of_turn"
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Burden Mark",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Burden Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "mark": "Burden Mark",
+    "while": "The Burden Returns to the Violent",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Nothing Unmoored May Rule",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "emanation",
+     "size_ft": 120,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile",
+       "261e1474847e7ccd81a39ccd8b0821e658ee4671dd24f84f863ca528713d706d": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": true,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "nothing_unmoored",
+      "applies_to": "enemies_in_area",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      },
+      "condition_data": {
+       "label": "Nothing Unmoored May Rule: teleporting takes a Charisma save",
+       "rule": {
+        "teleport_save": {
+         "ability": "CHA",
+         "on_success": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ]
+          },
+          {
+           "type": "mark",
+           "mark": "Burden Mark",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "The Ground Bears the Innocent",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "emanation",
+     "size_ft": 120,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": true,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "death_save"
+      },
+      "on": "death saving throws",
+      "duration": {
+       "kind": "hours",
+       "amount": 1,
+       "concentration": false
+      }
+     },
+     {
+      "type": "immunity",
+      "applies_to": "allies_in_area",
+      "conditions": [
+       "forced_movement"
+      ],
+      "duration": {
+       "kind": "hours",
+       "amount": 1,
+       "concentration": false
+      }
+     },
+     {
+      "type": "state",
+      "name": "ground_bears_it",
+      "applies_to": "allies_in_area",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   },
+   {
+    "label": "The Burden Returns to the Violent",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "emanation",
+     "size_ft": 120,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "cbbd56a2b7ee5f0dbaef843bfaa789942888965aadbd01c0668d65b47d4c18fc": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": true,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ]
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "state",
+      "name": "The Burden Returns to the Violent",
+      "applies_to": "self",
+      "duration": {
+       "kind": "hours",
+       "amount": 1,
+       "concentration": false
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "name": "The Ground Bears the Innocent",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you or an ally touching the ground is hurt for the first time in a minute",
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "ally_damaged",
+       "includes_self": true,
+       "range_ft": 5280,
+       "where": {
+        "subject": [
+         "ground_bears_it",
+         "on_foot"
+        ]
+       }
+      }
+     ]
+    },
+    "free": true,
+    "range": {
+     "kind": "feet",
+     "feet": 5280
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "ally",
+      "condition": "state.ground_bears_it"
+     },
+     {
+      "type": "state",
+      "name": "ground_rests",
+      "applies_to": "ally",
+      "on_expire": [
+       {
+        "type": "state",
+        "name": "ground_bears_it",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 1
+        }
+       }
+      ],
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "turns": 10
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_EARTH_VALLEY_THAT_RECEIVES_THE_ARMY": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 10,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "26d4d3d52d1135ec076f61c26766863858454e3a66c88af6c184ad8da6619f24": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Burden Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "valley_allies",
+      "who": "ally",
+      "name": "Valley That Receives the Army",
+      "rule": {
+       "ignore_difficult": true,
+       "cover": 2,
+       "damage_resistance_rules": [
+        {
+         "kind": "reduction",
+         "amount": "pb",
+         "damage_types": [
+          "BLUDGEONING",
+          "PIERCING",
+          "SLASHING"
+         ],
+         "once_per_round": true
+        }
+       ]
+      },
+      "reading": "Allies inside ignore all difficult terrain, have Half Cover, and once per round reduce Bludgeoning, Piercing or Slashing damage by its maker's Proficiency Bonus."
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "TAL_EARTH_WEIGHT_SEAL_STRIKE": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You hit with Weight-Seeking Clod or a melee attack",
+   "trigger_reading": [
+    {
+     "kind": "own_hit",
+     "where": {
+      "melee": true
+     }
+    },
+    {
+     "kind": "own_hit",
+     "where": {
+      "of": [
+       "EARTH_BASE_WEIGHT_SEEKING_CLOD"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Speed -5 ft",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -5,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Disadvantage on next Shove or Grapple",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "its next Shove or Grapple",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Athletics"
+       ],
+       "next": true
+      },
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Cannot Jump",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "no_jump",
+      "duration": "until_start_of_your_next_turn",
+      "condition_data": {
+       "rule": {
+        "no_jumping": true
+       },
+       "label": "Cannot Jump"
+      }
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#earth_carries_the_fallen": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When a grounded ally (or you) would drop to 0 HP",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 30
+    },
+    {
+     "kind": "drop_to_zero"
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   },
+   "trigger_reading": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 30
+    },
+    {
+     "kind": "drop_to_zero"
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Earth Carries the Fallen",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ]
+    ],
+    "use_limit": "once_per_long_rest",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You would drop to 0 HP on the ground",
+     "trigger_reading": {
+      "kind": "drop_to_zero",
+      "where": {
+       "self": "on_foot"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "keep": "4*cl",
+      "applies_to": "self"
+     },
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 15
+     },
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "zone_spec": {
+       "name": "Set Foundation",
+       "shape": "cube",
+       "size_ft": 5,
+       "difficult": "hostile",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "visual": {
+        "material": "stone"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Earth Carries the Fallen (ally)",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ]
+    ],
+    "use_limit": "once_per_long_rest",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A grounded ally within 30 feet would drop to 0 HP",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 30,
+      "where": {
+       "subject": "on_foot"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "keep": "4*cl",
+      "applies_to": "ally"
+     },
+     {
+      "type": "movement",
+      "applies_to": "ally",
+      "distance_ft": 15
+     },
+     {
+      "type": "zone",
+      "applies_to": "ally",
+      "zone_spec": {
+       "name": "Set Foundation",
+       "shape": "cube",
+       "size_ft": 5,
+       "difficult": "hostile",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "visual": {
+        "material": "stone"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#seal_the_fault_below": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "62e37daae902b55c2020fd14a559b50151dfbb41c647cd4830d11f0a7b009e90": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "duration": {
+     "kind": "hours",
+     "amount": 24,
+     "concentration": false
+    },
+    "inside": [
+     {
+      "id": "sealed_fault",
+      "who": "any",
+      "name": "Seal the Fault Below",
+      "rule": {
+       "save_to_cross": {
+        "ability": "str",
+        "way": "any"
+       },
+       "teleport_save": {
+        "ability": "CHA"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#the_burden_of_ten_thousand_steps": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an enemy moves 30 feet, takes the Dash action, teleports, or crosses three of your Foundation Spaces",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "at_step": true,
+     "min_move_ft": 30,
+     "range_ft": 120
+    },
+    {
+     "kind": "moved",
+     "at_step": true,
+     "crosses": "set foundation",
+     "min_move_ft": 15,
+     "range_ft": 120
+    },
+    {
+     "kind": "creature_acted",
+     "range_ft": 120,
+     "where": {
+      "of": [
+       "system:combat.dash"
+      ]
+     }
+    },
+    {
+     "kind": "teleported",
+     "range_ft": 120
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "becomes": 0,
+      "duration": "until_end_of_next_turn",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     },
+     {
+      "type": "exhaustion",
+      "applies_to": "target",
+      "amount": 1
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "halved": true,
+      "duration": "until_end_of_next_turn",
+      "expires_on": "END_OF_HOLDER_NEXT_TURN"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a marked creature hits with a weapon attack",
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "requires_mark": "Burden Mark",
+     "where": {
+      "weapon": true
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "attacker"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ]
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "attacker",
+    "roll": "attack",
+    "mode": "DISADVANTAGE",
+    "consume": "next"
+   }
+  ]
+ },
+ "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden#burden_the_blade": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a creature with your Burden Mark hits you or an ally with a weapon",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "requires_mark": "Burden Mark",
+     "where": {
+      "weapon": true
+     }
+    },
+    {
+     "kind": "ally_hit",
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000,
+     "where": {
+      "weapon": true
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "earth_response",
+    "name": "Earth Response",
+    "per": "round",
+    "second_while": [
+     "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+     "incarnation_of_the_patient_mountain"
+    ]
+   },
+   {
+    "type": "resistance",
+    "applies_to": "ally",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "attacker",
+    "roll": "attack",
+    "mode": "DISADVANTAGE",
+    "consume": "next"
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "attacker"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden#the_ground_keeps_score": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "to": "actor",
+    "actor": "marked",
+    "from_cl": 7,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "The Ground Keeps Score",
+      "applies_to": "self",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Move its Burden Mark to another foe",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "within_ft_of_first": 30,
+          "exclude_first": true,
+          "requires_state": [
+           "on_foot"
+          ],
+          "choice_name": "The Ground Keeps Score",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Burden Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Burden Mark",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "on": "enemy",
+    "subject": "marked",
+    "abilities": [
+     "STR",
+     "DEX"
+    ],
+    "from_cl": 7,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "The Ground Keeps Score",
+      "applies_to": "self",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Move its Burden Mark to another foe",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 1,
+          "within_ft_of_first": 30,
+          "exclude_first": true,
+          "requires_state": [
+           "on_foot"
+          ],
+          "choice_name": "The Ground Keeps Score",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Burden Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         },
+         {
+          "type": "spend_mark",
+          "mark": "Burden Mark",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.deep_root_stance_body_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "saves and checks against being moved or knocked Prone",
+    "roll_target": {
+     "kind": "save",
+     "against": [
+      "prone",
+      "forced_movement"
+     ]
+    },
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "condition",
+    "condition": "deep_root",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn",
+    "condition_data": {
+     "passive_traits": [
+      {
+       "kind": "forced_movement_reduction",
+       "distance_ft": 5
+      }
+     ],
+     "label": "Deep Root Stance: forced movement moves you 5 feet less"
+    }
+   },
+   {
+    "type": "state",
+    "name": "deep_root_stance",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "zone_spec": {
+     "name": "Set Foundation",
+     "shape": "cube",
+     "size_ft": 5,
+     "follows_owner": true,
+     "difficult": "hostile",
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     },
+     "visual": {
+      "material": "stone"
+     }
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "self",
+    "melee": true,
+    "to": "actor",
+    "while": "deep_root_stance",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Burden Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "23783d24695fcd7562b34fc34fafdb81dfe6d6551a80a61b8dbd4b3dba776d39": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_bearing_ground",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "one_minute",
+    "difficult": "hostile",
+    "follows_owner": true,
+    "profile": {
+     "counts_as": "set foundation"
+    },
+    "inside": [
+     {
+      "id": "bearing_ground",
+      "who": "ally",
+      "name": "Court of Bearing Ground",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 1
+       }
+      ],
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "prone",
+         "forced_movement"
+        ],
+        "abilities": []
+       }
+      },
+      "reading": "Allies have +1 AC and Advantage against being moved or knocked Prone.",
+      "is": "not flying"
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Burden Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "no_dash",
+          "applies_to": "target",
+          "expires_on": "END_OF_HOLDER_NEXT_TURN",
+          "condition_data": {
+           "label": "Cannot take the Dash action this turn (Court of Bearing Ground)"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ],
+        "recipient_text": "Enemies starting their turn grounded inside the Court make a Strength saving throw."
+       }
+      ],
+      "is": "not flying"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "13433c6ea9d3faf30034cd9ea19cc6b6da8bd73fa959dc5bbce88f228b5185c8": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "profile": {
+     "counts_as": "set foundation"
+    },
+    "recipient_text": "enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** and **Restrained** until your next turn)",
+    "triggers": [
+     {
+      "on": [
+       "cross"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_marked",
+        "mark": "Burden Mark",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "restrained",
+            "applies_to": "target",
+            "duration": "until_start_of_your_next_turn"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "damage_types": [
+             "bludgeoning"
+            ]
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       },
+       {
+        "type": "if_not_marked",
+        "mark": "Burden Mark",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Burden Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "difficult": "hostile"
+   }
+  ]
+ },
+ "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "square",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7f83132bd547ff64d40736705f804c442a55140264f333d92214542990910442": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "profile": {
+     "counts_as": "set foundation"
+    },
+    "difficult": "hostile",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 6
+          },
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Burden Mark",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ],
+        "recipient_text": "enemies entering or starting turn inside save (Strength)"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.earthen_handhold_bonus_action_1_min": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 10,
+   "recipients": "all"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Earthen Handhold",
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute",
+    "inside": [
+     {
+      "id": "earthen_handhold",
+      "who": "any",
+      "name": "Earthen Handhold",
+      "rule": {
+       "fall_damage_half": true,
+       "climb_check_modes": [
+        "ADVANTAGE"
+       ]
+      },
+      "reading": "Advantage on Athletics to climb here, and a fall that ends here deals half damage."
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.furrow_shield_earth_response": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "EARTH_BASE_CORE_EARTH_RESPONSES#raise_the_ridge"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "earth_response",
+       "name": "Earth Response",
+       "per": "round",
+       "second_while": [
+        "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+        "incarnation_of_the_patient_mountain"
+       ]
+      },
+      {
+       "type": "ac_bonus",
+       "applies_to": "ally",
+       "flat": 5,
+       "duration": "triggering_attack"
+      },
+      {
+       "type": "spend_mark",
+       "mark": "Burden Mark",
+       "applies_to": "attacker"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Furrow Shield",
+       "applies_to": "ally",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Keep the ridge as a Foundation Space (1 CP)",
+         "cost": [
+          [
+           {
+            "resource": "cp",
+            "amount": 1
+           }
+          ]
+         ],
+         "effects": [
+          {
+           "type": "zone",
+           "applies_to": "ally",
+           "zone_spec": {
+            "name": "Set Foundation",
+            "shape": "cube",
+            "size_ft": 5,
+            "difficult": "hostile",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            },
+            "visual": {
+             "material": "stone"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "wall": {
+     "cover": "half",
+     "see_through": true,
+     "height_ft": 3,
+     "length_ft": 10,
+     "thick_ft": 5,
+     "move_cost": 2,
+     "material": "stone",
+     "object": {
+      "ac": 14,
+      "hp": "15+cl",
+      "scope": "section",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.earth.incarnation_of_the_patient_mountain_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "on": "",
+    "duration": "one_minute",
+    "area": {
+     "shape": "emanation",
+     "size_ft": 15,
+     "centered_on_self": true
+    },
+    "follows_owner": true,
+    "difficult": "hostile",
+    "profile": {
+     "counts_as": "set foundation"
+    }
+   },
+   {
+    "type": "state",
+    "name": "incarnation_of_the_patient_mountain",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "thunder",
+     "force"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "prone",
+     "forced_movement"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "gain_sense",
+    "sense": "tremorsense",
+    "range_ft": 60
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "incarnation_of_the_patient_mountain_body",
+    "condition_data": {
+     "burrow_speed_ft": 40,
+     "label": "Patient Mountain: Burrow 40 feet"
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "EARTH_BASE_WEIGHT_SEEKING_CLOD"
+    ],
+    "while": "incarnation_of_the_patient_mountain",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "bludgeoning",
+      "force"
+     ],
+     "on_hit": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "duration": "instant"
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "when a foe moves 10+ ft on your Foundation/rubble"
+  },
+  "cost": [],
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "button": true,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "earth_response",
+    "name": "Earth Response",
+    "per": "round",
+    "second_while": [
+     "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+     "incarnation_of_the_patient_mountain"
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 5,
+       "sides": 8
+      }
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 40,
+      "direction": "down"
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     },
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "movement_mode": "fly",
+      "flat": -999,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 15,
+      "direction": "down"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Burden Mark",
+   "requires_state": "flying",
+   "text": "A flying creature that bears your Burden Mark"
+  }
+ },
+ "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#landslide_argument": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a creature with your Burden Mark moves 10 feet on your Foundation",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "at_step": true,
+     "requires_mark": "Burden Mark",
+     "range_ft": 1000,
+     "crosses": "set foundation",
+     "min_move_ft": 10
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "response_use",
+    "group": "earth_response",
+    "name": "Earth Response",
+    "per": "round",
+    "second_while": [
+     "court_of_bearing_ground|incarnation_of_the_patient_mountain",
+     "incarnation_of_the_patient_mountain"
+    ]
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Burden Mark",
+    "applies_to": "target"
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 15,
+      "direction": "away"
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "direction": "away"
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.earth.load_bearing_back_body": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When an adjacent ally would be moved against its will",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "trigger_reading": [
+    {
+     "kind": "ally_forced_moved",
+     "range_ft": 5
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "forced_movement",
+    "applies_to": "target",
+    "distance_ft": 15
+   },
+   {
+    "type": "if_state",
+    "names": [
+     "deep_root_stance"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Burden Mark",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#buried_foundation_remembers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "EARTH_BASE_SET_FOUNDATION",
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line",
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut",
+     "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain"
+    ],
+    "from_cl": 12,
+    "effects": [
+     {
+      "type": "zone",
+      "keep_inferred_triggers": true,
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "if_condition",
+          "condition": "known_to_the_ground",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Burden Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_end_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "known_to_the_ground",
+          "applies_to": "target",
+          "expires_on": "END_OF_SCENE",
+          "condition_data": {
+           "label": "Has stood on this Foundation: coming back to it brings a Burden Mark"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#mountain_root_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "EARTH_BASE_CORE_EARTH_RESPONSES#bear_the_blow"
+    ],
+    "plus": "pb"
+   }
+  ]
+ },
+ "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#province_road_scripture": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 10
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "inside": [
+     {
+      "id": "province_road",
+      "who": "ally",
+      "name": "Province Road",
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 10
+       }
+      ],
+      "rule": {
+       "ignore_difficult": true
+      },
+      "reading": "Allies on the road have +10 feet Speed and ignore difficult terrain."
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#tremor_court_hearing": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Tremor-Listening Palm"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.earth.tremor_listening_palm_bonus_action"
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "tremor_court_hearing",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn",
+      "condition_data": {
+       "label": "Tremor Court Hearing: knows where every creature on your Foundation is",
+       "rule": {
+        "pinpoints_in": "set foundation"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Deep Root Stance"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#doorstone_seal": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "seal_object",
+    "force": [
+     "strength"
+    ]
+   }
+  ],
+  "target": {}
+ },
+ "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#mule_shoulder_method": {
+  "activation": {
+   "economy": "no_action",
+   "button": true
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "mule_shoulder",
+    "applies_to": "self",
+    "duration": "until_start_of_your_next_turn",
+    "condition_data": {
+     "label": "Mule-Shoulder: ignores difficult terrain, moved half as far",
+     "rule": {
+      "ignore_difficult": true,
+      "forced_movement_half": true
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#ox_bearing_foundation": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.earth.deep_root_stance_body_bonus_action"
+    ],
+    "effects": [
+     {
+      "type": "choose_willing",
+      "applies_to": "ally",
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "on": "saves and checks against being moved or knocked Prone",
+        "roll_target": {
+         "kind": "save",
+         "against": [
+          "prone",
+          "forced_movement"
+         ]
+        },
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "deep_root",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn",
+        "condition_data": {
+         "passive_traits": [
+          {
+           "kind": "forced_movement_reduction",
+           "distance_ft": 5
+          }
+         ],
+         "label": "Deep Root Stance: forced movement moves you 5 feet less"
+        }
+       },
+       {
+        "type": "damage_reduction",
+        "applies_to": "target",
+        "formula": "pb",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ],
+    "answers": [
+     {
+      "name": "Step with them",
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When the ally who shares your Deep Root Stance is moved",
+       "trigger_events": null,
+       "trigger_qualifiers": null,
+       "modifies": null,
+       "trigger_reading": [
+        {
+         "kind": "ally_forced_moved",
+         "range_ft": 1000,
+         "where": {
+          "subject": "deep_root"
+         }
+        }
+       ]
+      },
+      "free": true,
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "self",
+        "distance_ft": 5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#stone_lung_shelter": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": {
+   "shape": "cube",
+   "size_ft": 10,
+   "centered_on_self": false
+  },
+  "duration": {
+   "amount": 10,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "duration": {
+     "kind": "minutes",
+     "amount": 10,
+     "concentration": false
+    },
+    "inside": [
+     {
+      "id": "stone_lung",
+      "who": "any",
+      "name": "Stone-Lung Shelter",
+      "rule": {
+       "cover": 5
+      },
+      "reading": "Three-Quarters Cover."
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#terraced_ascent": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "area": {
+     "shape": "cube",
+     "size_ft": 5,
+     "blocks": 8
+    },
+    "rise_ft": 30
+   }
+  ]
+ },
+ "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "1 min out of combat"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "special",
+   "size_ft": null,
+   "text": "Stabilize 5 × CL muddy/rubble spaces for 1 hour (Patient Roadmaker); erase or preserve tracks across PB + key mod squares (Buried Trace)"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "preparation_time": "1 minute",
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#raise_the_load_bearing_wall": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "duration": "one_minute",
+    "wall": {
+     "length_ft": 30,
+     "thick_ft": 5,
+     "height_ft": 10,
+     "material": "stone",
+     "blocks_movement": true,
+     "see_through": false,
+     "object": {
+      "ac": 16,
+      "hp": "30+2*cl",
+      "scope": "section",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#the_grave_refuses_the_step": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a foe on your Foundation tries to teleport, burrow, or phase out",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "range_ft": 1000,
+     "where": {
+      "by": "enemy",
+      "actor": "inside set foundation",
+      "carries": [
+       "teleport",
+       "swap_places",
+       "spatial_absence",
+       "incorporeal"
+      ]
+     }
+    },
+    {
+     "kind": "leaves_space",
+     "range_ft": 1000,
+     "where": {
+      "by": "enemy",
+      "actor": "inside set foundation",
+      "gait": [
+       "burrow"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "fail_act"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.sinking_foot_rebuke_earth_response": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "EARTH_BASE_CORE_EARTH_RESPONSES#anchor_step",
+     "EARTH_BASE_CORE_EARTH_RESPONSES#drag_down"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Sinking Foot Rebuke",
+      "count": 1,
+      "options": [
+       {
+        "label": "It cannot Dash this turn",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "no_dash",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Cannot take the Dash action",
+           "rule": {
+            "no_dash": true
+           }
+          },
+          "duration": "until_end_of_turn"
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage on its next Dexterity save",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "its next Dexterity saving throw",
+          "roll_target": {
+           "kind": "save",
+           "next": true,
+           "abilities": [
+            "DEX"
+           ]
+          },
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Standing up costs it 5 more feet",
+        "effects": [
+         {
+          "type": "standing_burden",
+          "applies_to": "target",
+          "extra_ft": 5,
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.the_ridge_remains": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "wall",
+   "size_ft": 30,
+   "height_ft": 20
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "mark": "Burden Mark",
+    "by": "self",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Raise the ridge",
+      "applies_to": "self",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Raise the ridge",
+        "costs": [
+         [
+          "cp",
+          5
+         ]
+        ],
+        "effects": [
+         {
+          "type": "zone",
+          "name": "Stone Ridge",
+          "profile": {
+           "counts_as": "set foundation"
+          },
+          "wall": {
+           "length_ft": 30,
+           "height_ft": 20,
+           "blocks_movement": true,
+           "material": "stone",
+           "object": {
+            "scope": "wall",
+            "ac": 18,
+            "hp": "6*cl"
+           },
+           "walk_top": true,
+           "touching": "set foundation"
+          },
+          "ask_place": 60,
+          "applies_to": "area"
+         },
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "range_ft": 0,
+          "count": "any",
+          "choose": false,
+          "requires_state": [
+           "near Stone Ridge"
+          ],
+          "effects": [
+           {
+            "type": "teleport",
+            "applies_to": "target",
+            "unwilling": false,
+            "distance_ft": "any",
+            "in_my_zone": "Stone Ridge",
+            "on_top": true,
+            "destination_requires_sight": false
+           }
+          ],
+          "exclude_self": true,
+          "sight": false
+         }
+        ],
+        "while": "near 60 set foundation"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.earth.tremor_listening_palm_bonus_action": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "target": {
+   "text": "Self"
+  },
+  "effects": [
+   {
+    "type": "gain_sense",
+    "sense": "tremorsense",
+    "range_by_cl": [
+     [
+      1,
+      9,
+      30
+     ],
+     [
+      10,
+      40,
+      60
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.earth.turn_the_mountain_over": {
+  "activation": {
+   "economy": "action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 30,
+   "width_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ec544d8e1b673a6a7fe886049be8bb22bc0c383bb31ec1523a96c9cd19d3d871": "hostile",
+     "56884cf34c83bd164a4f8908c27b38d378b2a9d49bd83c7c6dfe42f4f5421214": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "origin_choice",
+    "area": "Stone Ridge",
+    "only": true,
+    "within_ft": 120
+   },
+   {
+    "type": "each_area",
+    "area": "here",
+    "uses_up": true,
+    "effects": []
+   },
+   {
+    "type": "zone",
+    "name": "Fallen Ridge",
+    "profile": {
+     "counts_as": "set foundation"
+    },
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "if_marked",
+    "applies_to": "enemies_in_area",
+    "mark": "Burden Mark",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Spend a Burden Mark",
+      "ways": [
+       []
+      ],
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Burden Mark"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "duration": "until_end_of_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "dex",
+    "applies_to": "enemies_in_area",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Burden Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "version.earth.grave_soil_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "subject": "kind undead",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 8
+      }
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.earth.mountain_root_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "EARTH_BASE_CORE_EARTH_RESPONSES",
+     "EARTH_BASE_CORE_EARTH_RESPONSES#anchor_step",
+     "EARTH_BASE_CORE_EARTH_RESPONSES#bear_the_blow",
+     "EARTH_BASE_CORE_EARTH_RESPONSES#drag_down",
+     "EARTH_BASE_CORE_EARTH_RESPONSES#raise_the_ridge",
+     "EARTH_BASE_SET_FOUNDATION",
+     "EARTH_BASE_WEIGHT_SEEKING_CLOD",
+     "TAL_EARTH_PACKED_ROAD_STEP",
+     "TAL_EARTH_THE_WORLD_RESTS_ON_MY_PALM",
+     "TAL_EARTH_VALLEY_THAT_RECEIVES_THE_ARMY",
+     "TAL_EARTH_WEIGHT_SEAL_STRIKE",
+     "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below",
+     "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#earth_carries_the_fallen",
+     "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#seal_the_fault_below",
+     "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#the_burden_of_ten_thousand_steps",
+     "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden",
+     "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden#burden_the_blade",
+     "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden#the_ground_keeps_score",
+     "tianxia.talent.earth.deep_root_stance_body_bonus_action",
+     "tianxia.talent.earth.earth_domain_court_of_bearing_ground_earth_domain",
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation",
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#earthbind_line",
+     "tianxia.talent.earth.earthbind_line_sink_the_wheel_rut_foundation#sink_the_wheel_rut",
+     "tianxia.talent.earth.earthen_handhold_bonus_action_1_min",
+     "tianxia.talent.earth.furrow_shield_earth_response",
+     "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp",
+     "tianxia.talent.earth.incarnation_of_the_patient_mountain_sovereign_form",
+     "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden",
+     "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing",
+     "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#landslide_argument",
+     "tianxia.talent.earth.load_bearing_back_body",
+     "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation",
+     "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#buried_foundation_remembers",
+     "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#mountain_root_body",
+     "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#province_road_scripture",
+     "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#tremor_court_hearing",
+     "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures",
+     "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#doorstone_seal",
+     "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#mule_shoulder_method",
+     "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#ox_bearing_foundation",
+     "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#stone_lung_shelter",
+     "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#terraced_ascent",
+     "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat",
+     "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step",
+     "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#raise_the_load_bearing_wall",
+     "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#the_grave_refuses_the_step",
+     "tianxia.talent.earth.sinking_foot_rebuke_earth_response",
+     "tianxia.talent.earth.tremor_listening_palm_bonus_action",
+     "version.earth.grave_soil_scripture",
+     "version.earth.mountain_root_scripture",
+     "version.earth.road_builder_scripture",
+     "version.earth.tiller_s_mercy_scripture"
+    ],
+    "needs": "grounded"
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.earth.deep_root_stance_body_bonus_action",
+      "tianxia.talent.earth.load_bearing_back_body"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.earth.road_builder_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.earth.patient_roadmaker_buried_trace_1_min_out_of_combat"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.earth.tiller_s_mercy_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.earth.load_bearing_back_body"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below"
+     ],
+     "from_cl": 15
+    }
+   ]
+  }
+ }
+}

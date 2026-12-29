@@ -1,0 +1,2575 @@
+{
+ "DREAMS_BASE_DREAMSCAPE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "DREAMS_BASE_DREAM_SEED": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature within 60 feet"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Willing or Sleeping Target",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dream Seed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ],
+    "target": {
+     "kind": "ally"
+    }
+   },
+   {
+    "label": "Awake Unwilling Target",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Dream Seed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "drowsy",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "condition_data": {
+         "speed_delta": -10
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "target": {
+     "kind": "enemy",
+     "requires_state": [
+      "not sleeping",
+      "not asleep",
+      "not sleep",
+      "not dream_sleep",
+      "not cursed_sleep"
+     ]
+    }
+   },
+   {
+    "label": "Sleeping Target",
+    "target": {
+     "kind": "enemy",
+     "requires_state": "sleeping|asleep|sleep|dream_sleep|cursed_sleep"
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Dream Seed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "DREAMS_BASE_DROWSY_THOUGHT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature within 60 feet"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "DREAMS_BASE_DREAM_SEED"
+    ],
+    "from_cl": 5,
+    "options": [
+     {
+      "label": "Press Aggressively",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Dream Seed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         },
+         {
+          "type": "condition",
+          "condition": "drowsy",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "condition_data": {
+           "speed_delta": -10
+          }
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 6
+          },
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "target": {
+       "kind": "enemy",
+       "requires_state": {
+        "part_of": "DREAMS_BASE_DREAM_SEED",
+        "part": [
+         "options",
+         1,
+         "target",
+         "requires_state"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "DREAMS_BASE_RESTFUL_DREAM": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "until_long_rest"
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "formula": "2*pb"
+   }
+  ]
+ },
+ "TAL_DREAM_DREAM_NEEDLE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Dream Needle",
+      "count": 1,
+      "result": "was hit",
+      "options": [
+       {
+        "label": "Dream Seed until the start of your next turn",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Dream Seed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_start_of_your_next_turn"
+          }
+         }
+        ]
+       },
+       {
+        "label": "+1d4 Psychic if it is Drowsy or Seeded",
+        "effects": [
+         {
+          "type": "if_condition",
+          "condition": "drowsy",
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 1,
+             "sides": 4
+            },
+            "damage_types": [
+             "psychic"
+            ],
+            "once_per_turn": "dream_needle",
+            "on_hit_bonus": null
+           }
+          ]
+         },
+         {
+          "type": "if_marked",
+          "mark": "Dream Seed",
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 1,
+             "sides": 4
+            },
+            "damage_types": [
+             "psychic"
+            ],
+            "once_per_turn": "dream_needle",
+            "on_hit_bonus": null
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.dreams.a_dream_too_light_to_break": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A willing ally bearing your Dream Seed takes damage within 90 feet.",
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "range_ft": 90,
+     "where": {
+      "subject": "marked Dream Seed"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "immunity",
+    "applies_to": "ally",
+    "protected_if": {
+     "state": "dream_sleep|asleep"
+    },
+    "inherit_damage_type": true
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 10,
+     "sides": 10
+    }
+   },
+   {
+    "type": "spend_mark",
+    "mark": "Dream Seed",
+    "applies_to": "ally"
+   },
+   {
+    "type": "damage_recipient_effects",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "chooser": "target",
+      "name": "Wake immediately",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Wake and move",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "ally",
+          "conditions": [
+           "dream_sleep",
+           "unconscious"
+          ],
+          "select": "any",
+          "count": "all"
+         },
+         {
+          "type": "stand_up",
+          "applies_to": "ally"
+         },
+         {
+          "type": "movement",
+          "applies_to": "ally",
+          "distance_ft": "half_speed",
+          "no_opportunity_attacks": true
+         }
+        ],
+        "while_target": "unconscious|dream_sleep"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.dreams.court_of_the_half_waking_moon_dreams_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6ba68b615bfc06d8be8a5c4d97e7e379defd306e00e1fbed347daa134e65b68b": "hostile",
+     "d615d1ae57b69d95412a2f5121b9bf9d2b9457461b82e487ec73439c917a6429": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "follows_owner": true,
+    "holds_marks": [
+     "Dream Seed"
+    ],
+    "triggers": [
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Dream Seed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Dream Seed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "condition": "drowsy",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "condition_data": {
+           "speed_delta": -10
+          }
+         },
+         {
+          "type": "ongoing",
+          "condition": "half_waking",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn",
+          "rule": {
+           "no_advantage_against_source": true
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "recipient_text": "Enemies: enemies starting their turn inside save (Wisdom)"
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "dreams:court_allies",
+      "name": "Court of the Half-Waking Moon",
+      "who": "ally",
+      "rule": {
+       "damage_resistances": [
+        "PSYCHIC"
+       ],
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "charmed",
+         "frightened",
+         "dream_sleep"
+        ],
+        "abilities": [],
+        "next": false
+       }
+      },
+      "reading": "Allies inside have Resistance to Psychic damage and Advantage on saves against Charmed, Frightened and Dream Sleep."
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Dream Seed",
+    "applies_to": "enemies_in_area",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.dreams.dream_beast": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon"
+   }
+  ]
+ },
+ "tianxia.talent.dreams.dream_mirror_false_awakening": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "its next attack",
+    "evidence": "Disadvantage on its next attack",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.dreams.dream_mirror_false_awakening#dream_mirror": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "technique_targets",
+    "where": {
+     "by": "enemy",
+     "against": [
+      "charmed",
+      "frightened",
+      "damage:psychic",
+      "dream_sleep"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Dream Mirror",
+      "count": 1,
+      "result": "failed its Wisdom save",
+      "options": [
+       {
+        "label": "The effect fails against you",
+        "effects": [
+         {
+          "type": "fail_act",
+          "of": "technique",
+          "spares": "self"
+         }
+        ]
+       },
+       {
+        "label": "4d8 Psychic damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "psychic"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          }
+         }
+        ]
+       },
+       {
+        "label": "Drowsy",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "drowsy",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN",
+          "condition_data": {
+           "speed_delta": -10
+          }
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage on its next attack",
+        "effects": [
+         {
+          "roll_target": {
+           "kind": "attack",
+           "next": true,
+           "preview": {
+            "kind": "attack",
+            "group": "attack"
+           }
+          },
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "its next attack roll",
+          "duration": "until_removed"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [],
+    "applies_to": "target"
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.dreams.dream_mirror_false_awakening#false_awakening": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_reading": {
+    "kind": "creature_save_succeeded",
+    "range_ft": 60,
+    "requires_mark": "Dream Seed",
+    "where": {
+     "by": "self",
+     "aspects": [
+      "tianxia.aspect.dreams"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_round",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "drowsy",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "condition_data": {
+       "speed_delta": -10
+      }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [],
+    "applies_to": "target"
+   }
+  ],
+  "min_cl": 7
+ },
+ "tianxia.talent.dreams.dream_prison_slumber": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature bearing your Dream Seed",
+   "requires_mark": "Dream Seed"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "dream_prison",
+      "rule": {
+       "speed_zero": true,
+       "no_reactions": true,
+       "target_within_ft": 10
+      },
+      "turn_start_effects": [],
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      },
+      "duration": "concentration"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "condition",
+      "condition": "drowsy",
+      "applies_to": "target",
+      "condition_data": {
+       "speed_delta": -10
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dreams.dream_road_thousand_night_repose_rites": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.dreams.dream_road_thousand_night_repose_rites#dream_road": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.dreams.dream_road_thousand_night_repose_rites#thousand_night_repose": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "preparation_time": "1 hour",
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "limit": "once_per_scene",
+    "optional": true,
+    "name": "Thousand-Night Repose at your last Long Rest",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "pb",
+      "choice_name": "Thousand-Night Repose: up to PB allies",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "4*pb"
+       },
+       {
+        "type": "exhaustion",
+        "applies_to": "target",
+        "amount": -1
+       }
+      ],
+      "choose": false,
+      "exclude_self": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dreams.dream_sovereign_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "psychic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "charmed",
+     "frightened",
+     "dream_sleep"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "stance",
+    "name": "Dream-Sovereign Incarnation",
+    "rounds": 10
+   },
+   {
+    "type": "condition",
+    "condition": "dream_sovereign_body",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "condition_data": {
+     "fly_speed_ft": 60,
+     "flight_hover": 1,
+     "dream_creature_passage": 1,
+     "label": "Dream-Sovereign Incarnation: Fly 60 feet and Hover; cross creatures as difficult terrain, stop in a free space."
+    }
+   },
+   {
+    "type": "state",
+    "name": "dream_sovereign_incarnation",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Lucid Escape, Waking Dream Passage & Dreamwalk"
+      ],
+      "once": "turn",
+      "keep_economy": true,
+      "costless": true
+     }
+    ]
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DREAM_DREAM_NEEDLE"
+    ],
+    "while": "dream_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "on_hit": [
+      {
+       "type": "condition",
+       "condition": "drowsy",
+       "applies_to": "target",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN",
+       "condition_data": {
+        "speed_delta": -10
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.dreams.dream_that_swallows_the_waking_world": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "condition": "waking_world_dream",
+      "applies_to": "target",
+      "duration": "concentration",
+      "base_condition": "incapacitated",
+      "rule": {
+       "speed_zero": true
+      },
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "duration": "instant"
+       }
+      ],
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      },
+      "damage_save": "any",
+      "damage_save_mode": "DISADVANTAGE"
+     },
+     {
+      "type": "if_target_state",
+      "immune_to": "unconscious",
+      "effects": [
+       {
+        "type": "ongoing",
+        "condition": "waking_world_dream",
+        "applies_to": "target",
+        "duration": "concentration",
+        "base_condition": "stunned",
+        "rule": {
+         "speed_zero": true
+        },
+        "turn_start_effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "damage_types": [
+           "psychic"
+          ],
+          "duration": "instant"
+         }
+        ],
+        "repeat_save": {
+         "ability": "WIS",
+         "when": "end"
+        },
+        "damage_save": "any",
+        "damage_save_mode": "DISADVANTAGE"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "minimum": {
+       "count": 4,
+       "sides": 10
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "drowsy",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn",
+      "condition_data": {
+       "speed_delta": -10
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "frightened",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.dreams.dream_ward_reaction_30_ft_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "allies": true,
+     "conditions": [
+      "charmed",
+      "frightened"
+     ],
+     "includes_self": true,
+     "kind": "creature_d20",
+     "range_ft": 30,
+     "rolls": [
+      "save"
+     ]
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": true,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.dreams.dream_whisper_rite_10_min_same_plane_1_cp": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.dreams.gentle_awakening_action_touch": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5,
+   "feet_by_cl": [
+    [
+     1,
+     9,
+     5
+    ],
+    [
+     10,
+     40,
+     30
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One willing creature"
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Gentle Awakening",
+    "count": 1,
+    "result": "is touched",
+    "options": [
+     {
+      "label": "End Dream Sleep",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "dream_sleep",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "label": "End Drowsy",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "drowsy",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "label": "End Frightened",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "frightened",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "label": "End Nightmare Chain",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "nightmare_chain",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dreams.half_waking_haze_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DREAMS_BASE_DREAMSCAPE",
+     "triggers": [
+      {
+       "id": "tianxia.talent.dreams.half_waking_haze_1_cp",
+       "name": "Half-Waking Haze",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "condition",
+           "condition": "drowsy",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "condition_data": {
+            "speed_delta": -10
+           }
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "until_start_of_next_turn"
+          }
+         ],
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "inside": []
+    }
+   }
+  ]
+ },
+ "tianxia.talent.dreams.lucid_escape_waking_dream_passage_dreamwalk": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 60,
+    "duration": "instant",
+    "where": [
+     "dreamscape",
+     "court of the half-waking moon",
+     "world of dreams",
+     {
+      "beside": "ally",
+      "state": [
+       "dream_sleep"
+      ]
+     },
+     {
+      "beside": "enemy",
+      "within_ft": 10,
+      "state": [
+       "marked Dream Seed",
+       "drowsy"
+      ],
+      "while": "dream_sovereign_incarnation"
+     }
+    ]
+   }
+  ],
+  "min_cl": 12
+ },
+ "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DREAMS_BASE_DREAMSCAPE",
+     "triggers": [
+      {
+       "id": "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden",
+       "name": "Lucid Veil",
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 2,
+            "count_formula": null,
+            "sides": 8,
+            "bonus": null,
+            "bonus_formula": null
+           },
+           "flat": 0,
+           "formula": "none",
+           "damage_types": [
+            "psychic"
+           ],
+           "ability": "none",
+           "condition": "none",
+           "distance_ft": 0,
+           "on": "",
+           "duration": "instant"
+          },
+          {
+           "type": "condition",
+           "condition": "drowsy",
+           "applies_to": "target",
+           "expires_on": "START_OF_SOURCE_NEXT_TURN",
+           "condition_data": {
+            "speed_delta": -10
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ],
+     "inside": [
+      {
+       "id": "dreams:lucid_veil_allies",
+       "name": "Lucid Veil",
+       "who": "ally",
+       "rule": {
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "charmed",
+          "frightened",
+          "dream_sleep",
+          "illusion"
+         ],
+         "abilities": [],
+         "next": false
+        }
+       },
+       "reading": "Allies inside gain Advantage on saves against Charmed, Frightened, Dream Sleep and Illusions."
+      }
+     ]
+    }
+   }
+  ],
+  "min_cl": 7
+ },
+ "tianxia.talent.dreams.nightmare_chain_nightmare": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature bearing your Dream Seed",
+   "requires_mark": "Dream Seed"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "nightmare_chain",
+      "rule": {},
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack",
+         "next": true
+        },
+        "on": "its next attack roll",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       },
+       {
+        "type": "condition",
+        "condition": "drowsy",
+        "applies_to": "target",
+        "condition_data": {
+         "speed_delta": -10
+        },
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ],
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      },
+      "duration": "concentration"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          3,
+          8
+         ],
+         [
+          10,
+          14,
+          4,
+          8
+         ],
+         [
+          15,
+          40,
+          5,
+          8
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "drowsy",
+      "applies_to": "target",
+      "condition_data": {
+       "speed_delta": -10
+      },
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dreams.nightmare_glimpse_nightmare": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "requires_mark": "Dream Seed",
+   "requires_condition": "drowsy",
+   "text": "One Seeded or Drowsy foe"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        3,
+        8
+       ],
+       [
+        5,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "frightened",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dreams.sleep_slumber": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature bearing your Dream Seed or currently Drowsy"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "skip_if_immune": "unconscious",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "dream_sleep",
+      "applies_to": "target",
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      },
+      "condition_data": {
+       "rule": {
+        "no_actions": true,
+        "no_reactions": true,
+        "speed_zero": true,
+        "attacked_with": "ADVANTAGE",
+        "save_mode": {
+         "STR": "AUTO_FAIL",
+         "DEX": "AUTO_FAIL"
+        }
+       },
+       "label": "Dream Sleep: Unconscious; damage or another creature’s Action within reach awakens you.",
+       "awaken_action": 1
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "drowsy",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "condition_data": {
+       "speed_delta": -10
+      }
+     }
+    ],
+    "forced_while": "dream_sovereign_incarnation",
+    "advantage_if_immune": "unconscious"
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.dreams.symbolic_shelter_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "shape_spec": {
+     "zone": "DREAMS_BASE_DREAMSCAPE",
+     "triggers": [],
+     "inside": [
+      {
+       "id": "dreams:symbolic_shelter",
+       "name": "Symbolic Shelter",
+       "who": "ally",
+       "rule": {
+        "dream_nightmare_resistance": 1,
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "frightened",
+          "dream_sleep"
+         ]
+        }
+       },
+       "reading": "Allies inside gain Advantage on saves against Frightened and Dream Sleep, and Resistance to Psychic damage from Nightmare effects."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.dreams.what_wakes_beside_you": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "summon": {
+    "creature": "dream_beast",
+    "group": "waking_beast",
+    "arrives": "action",
+    "count": 1,
+    "command": "bonus_action",
+    "command_range_ft": 120,
+    "range_ft": 120
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "on": "enemy",
+    "conditions": [
+     "dream_sleep"
+    ],
+    "to": "subject",
+    "within_ft": 120,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 9
+     }
+    ],
+    "optional": true,
+    "effects": [
+     {
+      "type": "summon",
+      "group": "waking_beast",
+      "within_ft_of_target": 5,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "granted_weapon_attack",
+      "summon": "waking_beast",
+      "at": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "waking_beast",
+    "on": "enemy",
+    "subject": "drowsy",
+    "limit": "once_per_turn",
+    "to": "subject",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "range_from_user": false,
+      "sight": false,
+      "exclude_first": true,
+      "bearing_mark": "Dream Seed",
+      "effects": [
+       {
+        "type": "state",
+        "name": "dream_landing",
+        "applies_to": "target",
+        "duration": "until_end_of_turn"
+       }
+      ]
+     },
+     {
+      "type": "on_summon",
+      "summon": "waking_beast",
+      "effects": [
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": 90,
+        "where": {
+         "beside": "enemy",
+         "state": [
+          "dream_landing"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "range_from_user": false,
+      "sight": false,
+      "exclude_first": true,
+      "bearing_mark": "Dream Seed",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "state.dream_landing"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.dreams.world_of_dreams": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": {
+   "centered_on_self": false,
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "841071605d51c7d297cf3024fc0600a214b13487efaafa9d498933f4a6b7f62f": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "menu",
+    "id": "world_of_dreams",
+    "name": "World of Dreams",
+    "label": "Choose three effects",
+    "count": 3,
+    "cast_only": true,
+    "options": [
+     "Difficult terrain for enemies",
+     "Enemies cannot take Reactions",
+     "Enemies have Disadvantage on Wisdom saves",
+     "Enemies have Disadvantage on attacks beyond 15 feet",
+     "Allies regain PB HP and clear Frightened at the start of their turns"
+    ],
+    "default": [
+     "Difficult terrain for enemies",
+     "Enemies cannot take Reactions",
+     "Enemies have Disadvantage on Wisdom saves"
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "menu_parts": [
+     {
+      "menu": "world_of_dreams",
+      "option": "Difficult terrain for enemies",
+      "difficult": "hostile"
+     },
+     {
+      "menu": "world_of_dreams",
+      "option": "Enemies cannot take Reactions",
+      "inside": [
+       {
+        "id": "tianxia.talent.dreams.world_of_dreams:reactions",
+        "name": "World of Dreams: no Reactions",
+        "who": "hostile",
+        "rule": {
+         "no_reactions": true
+        },
+        "reading": "Enemies inside the World of Dreams cannot take Reactions."
+       }
+      ]
+     },
+     {
+      "menu": "world_of_dreams",
+      "option": "Enemies have Disadvantage on Wisdom saves",
+      "inside": [
+       {
+        "id": "tianxia.talent.dreams.world_of_dreams:wis",
+        "name": "World of Dreams: Wisdom saves",
+        "who": "hostile",
+        "rule": {
+         "save_mode": {
+          "WIS": "DISADVANTAGE"
+         }
+        },
+        "reading": "Enemies inside the World of Dreams have Disadvantage on Wisdom saves."
+       }
+      ]
+     },
+     {
+      "menu": "world_of_dreams",
+      "option": "Allies regain PB HP and clear Frightened at the start of their turns",
+      "triggers": [
+       {
+        "on": [
+         "start"
+        ],
+        "who": "ally",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "pb",
+          "damage_types": [],
+          "duration": "instant"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         }
+        ],
+        "id": "tianxia.talent.dreams.world_of_dreams:repose",
+        "name": "World of Dreams: allies restored"
+       }
+      ]
+     },
+     {
+      "menu": "world_of_dreams",
+      "option": "Enemies have Disadvantage on attacks beyond 15 feet",
+      "inside": [
+       {
+        "id": "tianxia.talent.dreams.world_of_dreams:far",
+        "name": "World of Dreams: far attacks",
+        "who": "hostile",
+        "rule": {
+         "attacks_beyond": {
+          "feet": 15,
+          "mode": "DISADVANTAGE"
+         }
+        },
+        "reading": "Enemies inside the World of Dreams have Disadvantage on attacks beyond 15 feet."
+       }
+      ]
+     }
+    ],
+    "triggers": [
+     {
+      "id": "tianxia.talent.dreams.world_of_dreams:psychic",
+      "name": "World of Dreams",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "recipient_text": "Enemies entering or starting their turn inside save (Wisdom) or take 8d8 Psychic damage (half on success)",
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "WIS",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.dreams.keeper_of_quiet_dreams": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "DREAMS_BASE_RESTFUL_DREAM"
+    ],
+    "plus": "key_ability_modifier"
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.dreams.nightmare_glimpse_nightmare",
+    "tianxia.talent.dreams.nightmare_chain_nightmare"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.dreams.dream_ward_reaction_30_ft_1_cp",
+      "tianxia.talent.dreams.gentle_awakening_action_touch",
+      "tianxia.talent.dreams.dream_whisper_rite_10_min_same_plane_1_cp",
+      "tianxia.talent.dreams.lucid_veil_shared_dream_memory_garden",
+      "tianxia.talent.dreams.lucid_escape_waking_dream_passage_dreamwalk",
+      "tianxia.talent.dreams.dream_road_thousand_night_repose_rites"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.dreams.nightmare_eater": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "by": "self",
+    "conditions": [
+     "drowsy",
+     "frightened"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "psychic"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "tianxia.talent.dreams.nightmare_glimpse_nightmare",
+     "tianxia.talent.dreams.nightmare_chain_nightmare"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "DREAMS_BASE_RESTFUL_DREAM",
+     "tianxia.talent.dreams.dream_road_thousand_night_repose_rites#thousand_night_repose"
+    ],
+    "aim": {
+     "requires_state": "self"
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.dreams.nightmare_glimpse_nightmare",
+      "tianxia.talent.dreams.nightmare_chain_nightmare",
+      "tianxia.talent.dreams.sleep_slumber",
+      "tianxia.talent.dreams.dream_prison_slumber"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

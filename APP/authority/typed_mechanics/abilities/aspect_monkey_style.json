@@ -1,0 +1,5006 @@
+{
+ "MONKEY_STYLE_BASE_BORROWED_WEAPON": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "MONKEY_STYLE_BASE_FINISH": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "of": [
+     "weapon",
+     "unarmed"
+    ],
+    "melee": true,
+    "while": "monkey_chain",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Finish the Chain",
+      "count": 1,
+      "options": [
+       {
+        "label": "Slip: move 10 feet, no Opportunity Attacks",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "label": "Slip",
+          "no_oa": true
+         }
+        ]
+       },
+       {
+        "label": "Laugh: Disadvantage on its next attack",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack",
+           "next": true
+          },
+          "on": "its next attack roll",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Tap: +PB damage and push 5 feet",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "on_hit_bonus": null,
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "if_state",
+          "names": [
+           "improvised"
+          ],
+          "only_with": "TAL_MONKEY_STYLE_IMPROVISED_MASTER",
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "inherit_damage_type": true,
+            "dice": {
+             "count": 1,
+             "sides": 6
+            },
+            "formula": "pb",
+            "on_hit_bonus": null
+           }
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "label": "Snatch: Strength or Dexterity save, or lose one small object",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str_or_dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "take_object",
+            "small": true
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ],
+      "riders": "Finish",
+      "allow_decline": true,
+      "result": "was hit"
+     }
+    ]
+   }
+  ]
+ },
+ "MONKEY_STYLE_BASE_LAUGHING_STAFF": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "MONKEY_STYLE_BASE_MONKEY_LINK_1_TURN_2_TURN_IN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "MONKEY_STYLE_BASE_MONKEY_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "Athletics/Acrobatics checks to climb, balance, or keep your footing, and double your standing jump distance",
+    "evidence": "Advantage on Athletics/Acrobatics checks to climb, balance, or keep your footing, and double your standing jump distance",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Acrobatics",
+      "Athletics"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "athletics/acrobatics checks to climb, balance, or keep your footing, and double your standing jump distance"
+     }
+    }
+   }
+  ]
+ },
+ "MONKEY_STYLE_BASE_OPENER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "unarmed"
+    ],
+    "unless": "monkey_chain",
+    "effects": [
+     {
+      "type": "state",
+      "name": "monkey_chain",
+      "label": "Monkey Chain open",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "staff",
+     "improvised"
+    ],
+    "unless": "monkey_chain",
+    "effects": [
+     {
+      "type": "state",
+      "name": "monkey_chain",
+      "label": "Monkey Chain open",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "effects": [
+     {
+      "type": "state",
+      "name": "monkey_chain",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "label": "Monkey Chain open"
+     }
+    ],
+    "by": "self",
+    "own_turn": true,
+    "unless": "monkey_chain",
+    "gait": [
+     "jump"
+    ],
+    "least": 10
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "effects": [
+     {
+      "type": "state",
+      "name": "monkey_chain",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "label": "Monkey Chain open"
+     }
+    ],
+    "by": "self",
+    "own_turn": true,
+    "unless": "monkey_chain",
+    "gait": [
+     "jump",
+     "climb"
+    ],
+    "self": "passed 5"
+   }
+  ]
+ },
+ "TAL_MONKEY_STYLE_CAPERING_FOOTWORK": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "special",
+   "text": "Until the end of your current turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "duration": "instant"
+   },
+   {
+    "type": "free_feet",
+    "smooth": 15
+   },
+   {
+    "type": "state",
+    "name": "capering",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "label": "Capering Footwork: through enemy spaces; no Opportunity Attacks from creatures you hit this turn",
+    "passive_traits": [
+     {
+      "kind": "crosses_creatures"
+     }
+    ],
+    "rule": {
+     "unprovoking": "hit this turn"
+    }
+   },
+   {
+    "type": "state",
+    "name": "monkey_chain",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "label": "Monkey Chain open"
+   }
+  ]
+ },
+ "TAL_MONKEY_STYLE_IMPROVISED_MASTER": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Break it over the foe",
+      "count": 1,
+      "options": [
+       {
+        "label": "Break the improvised weapon: 1d10 more damage",
+        "effects": [
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "inherit_damage_type": true,
+          "dice": {
+           "count": 1,
+           "sides": 10
+          },
+          "on_hit_bonus": null
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "improvised"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "by": "self",
+    "with": [
+     "improvised"
+    ]
+   }
+  ]
+ },
+ "TAL_MONKEY_STYLE_LAUGHING_STAFF_AND_BORROWED_WEAPON": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_MONKEY_STYLE_MONKEY_GRIP": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "Until the end of your current turn"
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": "walk",
+    "hover": false,
+    "duration": {
+     "kind": "rounds",
+     "amount": 1
+    },
+    "expires_on": "END_OF_CURRENT_TURN"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step"
+    ],
+    "from_cl": 10,
+    "set": {
+     "effects": [
+      {
+       "type": "general_flight",
+       "applies_to": "self",
+       "speed_ft": "walk",
+       "hover": true,
+       "duration": {
+        "kind": "rounds",
+        "amount": 1
+       },
+       "expires_on": "END_OF_SOURCE_NEXT_TURN"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   []
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "staff_of_the_laughing_sage",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "ends_if_incapacitated": true,
+    "label": "Staff of the Laughing Sage: staff reach +5 feet for 1 minute"
+   },
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 5,
+    "attacks": {
+     "group": "staff"
+    },
+    "state": "staff_of_the_laughing_sage",
+    "label": "Staff of the Laughing Sage",
+    "feet_by_cl": [
+     [
+      1,
+      10,
+      5
+     ],
+     [
+      11,
+      40,
+      10
+     ]
+    ],
+    "own_turn": true
+   },
+   {
+    "type": "stance",
+    "name": "Staff of the Laughing Sage",
+    "rounds": 10,
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "weapon"
+      ],
+      "weapon_groups": [
+       "staff"
+      ],
+      "once_per_turn": true,
+      "label": "+2d6 damage and knocked 10 feet",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ],
+        "on_hit_bonus": null
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 10,
+        "direction": "away"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "with": [
+     "staff"
+    ],
+    "while": "staff_of_the_laughing_sage",
+    "effects": [
+     {
+      "type": "if_state",
+      "names": [
+       "capering"
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Staff Finish",
+        "count": 1,
+        "options": [
+         {
+          "label": "Sweeping Tail: push it 10 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "away"
+           }
+          ]
+         },
+         {
+          "label": "Crooked Branch: pull it 10 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 10,
+            "direction": "toward"
+           }
+          ]
+         },
+         {
+          "label": "Peach-Stealing Tap: no Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_its_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "Upside-Down Strike: shift yourself 10 feet",
+          "effects": [
+           {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 10,
+            "label": "Upside-Down Strike",
+            "no_oa_from_target": true
+           }
+          ]
+         }
+        ],
+        "allow_decline": true,
+        "result": "was hit"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.core_monkey_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.monkey_style.core_monkey_mastery#golden_hoop_staff": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "attack_or_aspect_technique",
+   "scope_filter": {
+    "weapon_groups": [
+     "staff"
+    ],
+    "attacks_only": true
+   },
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "cost": [
+    [
+     {
+      "resource": "stamina",
+      "amount": 4
+     }
+    ],
+    [
+     {
+      "resource": "cp",
+      "amount": 4
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "applies_to": "target",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "damage_types": [
+        "bludgeoning"
+       ]
+      },
+      {
+       "type": "condition",
+       "condition": "prone",
+       "applies_to": "target"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage"
+      }
+     ]
+    },
+    {
+     "type": "extra_targets",
+     "count": "any",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "str",
+       "dc": "technique_save_dc",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 5,
+          "sides": 8
+         },
+         "damage_types": [
+          "bludgeoning"
+         ]
+        },
+        {
+         "type": "condition",
+         "condition": "prone",
+         "applies_to": "target"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage"
+        }
+       ]
+      }
+     ],
+     "behind_first": {
+      "shape": "line",
+      "size_ft": 30,
+      "width_ft": 15
+     },
+     "sight": false,
+     "range_from_user": false,
+     "prefer": "all_hostile",
+     "who": "hostile"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 5,
+   "centered_on_self": true,
+   "to_aim": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "2d0899f6d6b966c8db4a7db9f51bc62f0db8c8e80d01a5d0ead5021591fc6f75": "hostile",
+     "e1110bce44bab44bcb83f9b5e700e34c9e07d826670bce51d6d9deca35591dab": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "until_end_of_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "move_to_aim",
+    "straight": true,
+    "distance_ft": 60
+   },
+   {
+    "type": "extra_targets",
+    "count": 3,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8,
+       "bonus_formula": "key_ability_modifier"
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "away"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "who": "hostile",
+    "range_ft": 5,
+    "beside_the_way": true,
+    "range_from_user": false,
+    "sight": false,
+    "prefer": "all_hostile"
+   },
+   {
+    "type": "state",
+    "name": "monkey_chain",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "label": "Monkey Chain open"
+   },
+   {
+    "type": "state",
+    "name": "bridge_swung",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "label": "Heaven-Bridge Swing: your next melee attack after a Monkey Link deals more damage"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "conditions": [
+       "state.bridge_swung"
+      ],
+      "select": "any",
+      "count": "all"
+     }
+    ],
+    "by": "self",
+    "melee": true,
+    "own_turn": true,
+    "while": "bridge_swung"
+   }
+  ],
+  "while_active": [
+   {
+    "state": "capering",
+    "name": "Heaven-Bridge Swing (Capering Footwork)",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "cost": [
+     [
+      {
+       "resource": "stamina",
+       "amount": 2,
+       "amount_formula": null
+      }
+     ],
+     [
+      {
+       "resource": "cp",
+       "amount": 2,
+       "amount_formula": null
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "shape": "line",
+     "size_ft": 60,
+     "width_ft": 5,
+     "centered_on_self": true,
+     "to_aim": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "2d0899f6d6b966c8db4a7db9f51bc62f0db8c8e80d01a5d0ead5021591fc6f75": "hostile",
+       "e1110bce44bab44bcb83f9b5e700e34c9e07d826670bce51d6d9deca35591dab": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "duration": {
+     "kind": "until_end_of_turn",
+     "amount": null,
+     "concentration": false
+    },
+    "effects": [
+     {
+      "type": "move_to_aim",
+      "straight": true,
+      "distance_ft": 60
+     },
+     {
+      "type": "extra_targets",
+      "count": 3,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 5,
+         "sides": 8,
+         "bonus_formula": "key_ability_modifier"
+        },
+        "damage_types": [
+         "bludgeoning"
+        ]
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 20,
+          "direction": "away"
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "who": "hostile",
+      "range_ft": 5,
+      "beside_the_way": true,
+      "range_from_user": false,
+      "sight": false,
+      "prefer": "all_hostile"
+     },
+     {
+      "type": "state",
+      "name": "monkey_chain",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "label": "Monkey Chain open"
+     },
+     {
+      "type": "state",
+      "name": "bridge_swung",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "label": "Heaven-Bridge Swing: your next melee attack after a Monkey Link deals more damage"
+     },
+     {
+      "type": "on_event",
+      "event": "own_hit",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "on_hit_bonus": null
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "conditions": [
+         "state.bridge_swung"
+        ],
+        "select": "any",
+        "count": "all"
+       }
+      ],
+      "by": "self",
+      "melee": true,
+      "own_turn": true,
+      "while": "bridge_swung"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "65da2069637fa45a3f70d2ef01d2a292bea6a76beb95d3640b8d8fb3bb10ba1b": "hostile",
+     "a853288bdc0ebe7b925f23b558389167f3695d0f76baea80512482c1df70a179": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 7,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "enemies_in_area"
+   },
+   {
+    "type": "rider_targets",
+    "area_only": true,
+    "count": "pb",
+    "hostile_only": true,
+    "harmful": true,
+    "applies_to": "target",
+    "prompt": "Hundred-Handed Trickster: who is tripped or robbed?",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Hundred-Handed Trickster",
+      "count": 1,
+      "result": "was struck",
+      "options": [
+       {
+        "label": "Laughing Trip",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str_or_dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Snatch",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str_or_dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "take_object",
+            "small": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "creature_acts",
+     "economies": [
+      "BONUS_ACTION",
+      "REACTION"
+     ],
+     "range_ft": 30
+    }
+   ],
+   "modifies": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "fail_act"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Laughing Theft of Timing",
+      "count": 1,
+      "options": [
+       {
+        "label": "Extra Attack",
+        "effects": [
+         {
+          "type": "granted_weapon_attack"
+         }
+        ]
+       },
+       {
+        "label": "30-foot leap",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 30,
+          "no_oa": true,
+          "label": "Laughing Theft of Timing"
+         }
+        ]
+       }
+      ],
+      "applies_to": "self"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "Catch any ranged attack, boulder, or spell projectile aimed within 15 feet of you",
+   "trigger_reading": null,
+   "trigger_events": [
+    {
+     "kind": "ally_damaged",
+     "ranged_only": true,
+     "range_ft": 15,
+     "includes_self": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ],
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 5,
+     "sides": 10
+    },
+    "formula": "key+cl",
+    "on": "reducing damage"
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "trigger_damage",
+      "types_from": "trigger"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a3a750f794fc409df2e798dff6806cac557569efb37f1acaf4d4f08ce7a30e12": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "duration": "one_minute",
+    "inside": [
+     {
+      "id": "laughing_sage_allies",
+      "who": "ally",
+      "name": "Court of the Laughing Sage",
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 15
+       }
+      ],
+      "reading": "You and allies inside gain +15 feet of Speed, ignore Difficult Terrain and walk on the air.",
+      "rule": {
+       "ignore_difficult": true
+      },
+      "speeds": {
+       "fly_speed_ft": "speed",
+       "flight_hover": 1
+      }
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "opportunity_attack",
+         "next": false
+        },
+        "on": "Opportunity Attacks",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "court_of_the_laughing_sage",
+    "label": "Court of the Laughing Sage",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "answers": [
+   {
+    "name": "Court of the Laughing Sage: free Finish",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An enemy inside misses you",
+     "trigger_reading": {
+      "kind": "missed",
+      "where": {
+       "while": "court_of_the_laughing_sage",
+       "actor": "inside court of the laughing sage"
+      }
+     }
+    },
+    "free": true,
+    "cost": [],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Base Finish",
+      "count": 1,
+      "options": [
+       {
+        "label": "Slip: move 10 feet, no Opportunity Attacks",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "label": "Slip",
+          "no_oa": true
+         }
+        ]
+       },
+       {
+        "label": "Laugh: Disadvantage on its next attack",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack",
+           "next": true
+          },
+          "on": "its next attack roll",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Tap: PB damage and push 5 feet",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "damage_types": [
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 5,
+          "direction": "away"
+         }
+        ]
+       },
+       {
+        "label": "Snatch: Strength or Dexterity save, or lose one small object",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "str_or_dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "take_object",
+            "small": true
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ],
+      "result": "missed you"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "amount": 12,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "great_sage_equal_to_heaven",
+    "label": "Great Sage Equal to Heaven",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "jump_times": 10,
+    "rule": {
+     "used_twice": [
+      "MONKEY_STYLE_BASE_FINISH",
+      "TAL_MONKEY_STYLE_IMPROVISED_MASTER",
+      "tianxia.talent.monkey_style.tail_qi_hook_link",
+      "tianxia.talent.monkey_style.staff_swing_step_link",
+      "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip",
+      "stone_skipping_second",
+      "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage"
+     ]
+    }
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 30,
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "grappled",
+     "restrained"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 15,
+    "attacks": "unarmed",
+    "state": "great_sage_equal_to_heaven",
+    "label": "Great Sage Equal to Heaven"
+   },
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 15,
+    "attacks": {
+     "group": "staff"
+    },
+    "state": "great_sage_equal_to_heaven",
+    "label": "Great Sage Equal to Heaven"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "unarmed"
+    ],
+    "while": "great_sage_equal_to_heaven",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "staff"
+    ],
+    "while": "great_sage_equal_to_heaven",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "damage_types": [
+       "force",
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.monkey_style.high_branch_guard_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a melee attack misses you",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "instant",
+    "only_if_miss": true
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.laughing_trip_finish": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "End your Chain on a hit",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_target_state",
+    "conditions": [
+     "prone"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "on_hit_bonus": null,
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "str_or_dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.mischievous_feint_bonus_action": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 15
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "your next attack",
+      "duration": "until_end_of_turn",
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       },
+       "next": true
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.miss_by_a_tail": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "with": [
+     "staff",
+     "improvised",
+     "unarmed_strike"
+    ],
+    "limit": "once_per_turn",
+    "optional": true,
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "monkey_link",
+      "name": "Monkey Link",
+      "per": "turn",
+      "second_while": "great_sage_equal_to_heaven"
+     },
+     {
+      "type": "teleport",
+      "arrival": true,
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "across_target": 5,
+      "on_arrival": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "weapon_damage": true
+         },
+         {
+          "type": "same_effects",
+          "of": "MONKEY_STYLE_BASE_FINISH",
+          "option": "Tap: +PB damage and push 5 feet"
+         },
+         {
+          "type": "same_effects",
+          "of": "MONKEY_STYLE_BASE_FINISH",
+          "option": "Slip: move 10 feet, no Opportunity Attacks"
+         }
+        ],
+        "strike_with": "last_strike"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.monkey_style.seventy_two_earthly_transformations": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 20,
+    "attacks": "melee",
+    "state": "colossal_war_ape",
+    "label": "Colossal War-Ape"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "of": [
+     "weapon",
+     "unarmed"
+    ],
+    "while": "colossal_war_ape",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "effects": [
+     {
+      "type": "granted_weapon_attack"
+     },
+     {
+      "type": "granted_weapon_attack"
+     }
+    ],
+    "by": "self",
+    "own_turn": true,
+    "limit": "once_per_turn",
+    "once_group": "dharma_form",
+    "of": [
+     "weapon",
+     "unarmed"
+    ],
+    "while": "dharma_form"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "granted_weapon_attack"
+     },
+     {
+      "type": "granted_weapon_attack"
+     }
+    ],
+    "by": "self",
+    "own_turn": true,
+    "limit": "once_per_turn",
+    "once_group": "dharma_form",
+    "of": [
+     "weapon",
+     "unarmed"
+    ],
+    "while": "dharma_form"
+   }
+  ],
+  "options": [
+   {
+    "label": "Colossal War-Ape",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "size_change",
+      "applies_to": "self",
+      "size": "Huge",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "state",
+      "name": "colossal_war_ape",
+      "label": "Colossal War-Ape",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "ability": "str",
+      "on": "Strength checks",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "STR"
+       ]
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Golden Cicada, Sparrow or Fish",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "size_change",
+      "applies_to": "self",
+      "size": "Tiny",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "general_flight",
+      "applies_to": "self",
+      "speed_ft": 90,
+      "wings": true,
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "state",
+      "name": "swim_form",
+      "label": "Swim Speed 90 feet",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "swim_speed_ft": 90
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "ability": "dex",
+      "on": "Dexterity (Stealth) checks",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Stealth"
+       ]
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Three-Headed, Six-Armed Dharma Form",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "state",
+      "name": "dharma_form",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Dharma Form: 2 extra attacks with the Attack action, a second Reaction"
+     }
+    ]
+   },
+   {
+    "label": "Object or twin disguise",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "state",
+      "name": "seventy_two_disguise",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Disguised as an object or a person"
+     }
+    ]
+   },
+   {
+    "label": "Tiny Scout",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "size_change",
+      "applies_to": "self",
+      "size": "Tiny",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "speed",
+      "applies_to": "self",
+      "becomes": 30,
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "state",
+      "name": "climb_form",
+      "label": "Climb Speed 30 feet",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "climb_speed_ft": 30
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "ability": "dex",
+      "on": "Dexterity (Stealth) checks",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Stealth"
+       ]
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Swift Beast",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "speed",
+      "applies_to": "self",
+      "becomes": 60,
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "ability": "dex",
+      "on": "Dexterity (Acrobatics) checks",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Acrobatics"
+       ]
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Climbing Beast",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "state",
+      "name": "climb_form",
+      "label": "Climb Speed 50 feet",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "climb_speed_ft": 50
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "ability": "str",
+      "on": "Strength (Athletics) checks",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Athletics"
+       ]
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Aquatic Beast",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "state",
+      "name": "swim_form",
+      "label": "Swim Speed 60 feet",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "swim_speed_ft": 60
+     }
+    ]
+   },
+   {
+    "label": "Powerful Beast",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "size_change",
+      "applies_to": "self",
+      "size": "Large",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "ability": "str",
+      "on": "Strength checks",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "STR"
+       ]
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "state",
+      "name": "powerful_beast",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Powerful Beast: 1d12 natural weapon",
+      "unarmed_die": {
+       "count": 1,
+       "sides": 12
+      }
+     }
+    ]
+   },
+   {
+    "label": "Armored Beast",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 3,
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     },
+     {
+      "type": "speed",
+      "applies_to": "self",
+      "flat": -10,
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Burrowing Beast",
+    "effects": [
+     {
+      "type": "state",
+      "name": "seventy_two_forms",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "label": "Seventy-Two Earthly Transformations"
+     },
+     {
+      "type": "state",
+      "name": "burrow_form",
+      "label": "Burrow Speed 30 feet",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 10
+      },
+      "burrow_speed_ft": 30
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "Shift form",
+    "state": "seventy_two_forms",
+    "economy": "bonus_action",
+    "options": [
+     {
+      "label": "Colossal War-Ape",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "size_change",
+        "applies_to": "self",
+        "size": "Huge",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "state",
+        "name": "colossal_war_ape",
+        "label": "Colossal War-Ape",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "ability": "str",
+        "on": "Strength checks",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "STR"
+         ]
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      ]
+     },
+     {
+      "label": "Golden Cicada, Sparrow or Fish",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "size_change",
+        "applies_to": "self",
+        "size": "Tiny",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "general_flight",
+        "applies_to": "self",
+        "speed_ft": 90,
+        "wings": true,
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "state",
+        "name": "swim_form",
+        "label": "Swim Speed 90 feet",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "swim_speed_ft": 90
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "ability": "dex",
+        "on": "Dexterity (Stealth) checks",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Stealth"
+         ]
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      ]
+     },
+     {
+      "label": "Three-Headed, Six-Armed Dharma Form",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "state",
+        "name": "dharma_form",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Dharma Form: 2 extra attacks with the Attack action, a second Reaction"
+       }
+      ]
+     },
+     {
+      "label": "Object or twin disguise",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_disguise",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Disguised as an object or a person"
+       }
+      ]
+     },
+     {
+      "label": "Tiny Scout",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "size_change",
+        "applies_to": "self",
+        "size": "Tiny",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "becomes": 30,
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "state",
+        "name": "climb_form",
+        "label": "Climb Speed 30 feet",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "climb_speed_ft": 30
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "ability": "dex",
+        "on": "Dexterity (Stealth) checks",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Stealth"
+         ]
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      ]
+     },
+     {
+      "label": "Swift Beast",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "becomes": 60,
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "ability": "dex",
+        "on": "Dexterity (Acrobatics) checks",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Acrobatics"
+         ]
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      ]
+     },
+     {
+      "label": "Climbing Beast",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "state",
+        "name": "climb_form",
+        "label": "Climb Speed 50 feet",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "climb_speed_ft": 50
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "ability": "str",
+        "on": "Strength (Athletics) checks",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "Athletics"
+         ]
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      ]
+     },
+     {
+      "label": "Aquatic Beast",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "state",
+        "name": "swim_form",
+        "label": "Swim Speed 60 feet",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "swim_speed_ft": 60
+       }
+      ]
+     },
+     {
+      "label": "Powerful Beast",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "size_change",
+        "applies_to": "self",
+        "size": "Large",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "advantage",
+        "applies_to": "self",
+        "ability": "str",
+        "on": "Strength checks",
+        "roll_target": {
+         "kind": "check",
+         "checks": [
+          "STR"
+         ]
+        },
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "state",
+        "name": "powerful_beast",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Powerful Beast: 1d12 natural weapon",
+        "unarmed_die": {
+         "count": 1,
+         "sides": 12
+        }
+       }
+      ]
+     },
+     {
+      "label": "Armored Beast",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "ac_bonus",
+        "applies_to": "self",
+        "flat": 3,
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       },
+       {
+        "type": "speed",
+        "applies_to": "self",
+        "flat": -10,
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        }
+       }
+      ]
+     },
+     {
+      "label": "Burrowing Beast",
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "self",
+        "of": [
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+         "tianxia.talent.monkey_style.seventy_two_earthly_transformations+shift_form"
+        ],
+        "select": "any",
+        "count": "all"
+       },
+       {
+        "type": "state",
+        "name": "seventy_two_forms",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "label": "Seventy-Two Earthly Transformations"
+       },
+       {
+        "type": "state",
+        "name": "burrow_form",
+        "label": "Burrow Speed 30 feet",
+        "applies_to": "self",
+        "duration": {
+         "kind": "minutes",
+         "amount": 10
+        },
+        "burrow_speed_ft": 30
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cicada shell",
+    "state": "seventy_two_forms",
+    "economy": "reaction",
+    "use_limit": "once_per_long_rest",
+    "activation": {
+     "free": true,
+     "trigger_events": [
+      {
+       "kind": "drop_to_zero"
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "keep": 50
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "60",
+      "no_oa": true,
+      "label": "Cicada shell"
+     },
+     {
+      "type": "condition",
+      "condition": "invisible",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.snatch_and_scatter_finish_1_stamina_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Finish: end your Monkey chain on a hit",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "take_object",
+      "weapon_only": true,
+      "landing_range_ft": 15
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.monkey_style.sovereign_monkey_techniques": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "875362682c62a561370b280891c7e6970877a6611ed81299d87802bfcb72aaf8": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 13,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "instant"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.monkey_style.sovereign_monkey_techniques#impossible_ape_reversal": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_events": null,
+   "modifies": null,
+   "trigger": null,
+   "trigger_reading": [
+    {
+     "kind": "hit"
+    },
+    {
+     "kind": "own_d20_fail",
+     "rolls": [
+      "save"
+     ],
+     "self_only": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "stamina"
+    }
+   ],
+   [
+    {
+     "amount": 8,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Negate the hit",
+    "answers": [
+     "hit"
+    ],
+    "effects": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "mark",
+      "mark": "Ape's Back",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 30,
+      "where": "next_to:marked Ape's Back"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10,
+       "bonus_formula": "key_ability_modifier"
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "label": "Turn the failed save into a success",
+    "answers": [
+     "own_d20_fail"
+    ],
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "self"
+     },
+     {
+      "type": "mark",
+      "mark": "Ape's Back",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 30,
+      "where": "next_to:marked Ape's Back"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10,
+       "bonus_formula": "key_ability_modifier"
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 9,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "amount": 9,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b3230287a962817bd5f644ee6868ff2aec623838c4e09bdcf896da4a4731f685": "hostile",
+     "367d7c6f3d4f3ff0a7e35588290a45fc3f46de2be18ec6f2fdc685c008cfbe36": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon",
+    "group": "monkey_clone"
+   },
+   {
+    "type": "state",
+    "name": "monkey_uprising",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "zone",
+    "applies_to": "enemies_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "traverse"
+      ],
+      "who": "hostile",
+      "id": "thousand_monkey_uprising",
+      "name": "Thousand-Monkey Uprising",
+      "effects": [
+       {
+        "type": "if_not_marked",
+        "mark": "Uprising",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Uprising",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          }
+         },
+         {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "choose_effects",
+            "name": "Thousand-Monkey Uprising",
+            "count": 1,
+            "result": "failed its Wisdom saving throw",
+            "options": [
+             {
+              "label": "Drop one held object",
+              "effects": [
+               {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "disarmed"
+               }
+              ]
+             },
+             {
+              "label": "3d8 Psychic or Bludgeoning damage",
+              "effects": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "psychic",
+                 "bludgeoning"
+                ],
+                "dice": {
+                 "count": 3,
+                 "sides": 8
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "on_success": [],
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "by_within_ft": 30,
+    "to": "actor",
+    "watcher": "any_creature",
+    "while": "monkey_uprising",
+    "effects": [
+     {
+      "type": "if_not_marked",
+      "mark": "Uprising",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Uprising",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       },
+       {
+        "type": "save",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "choose_effects",
+          "name": "Thousand-Monkey Uprising",
+          "count": 1,
+          "result": "failed its Wisdom saving throw",
+          "options": [
+           {
+            "label": "Drop one held object",
+            "effects": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "disarmed"
+             }
+            ]
+           },
+           {
+            "label": "3d8 Psychic or Bludgeoning damage",
+            "effects": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "damage_types": [
+               "psychic",
+               "bludgeoning"
+              ],
+              "dice": {
+               "count": 3,
+               "sides": 8
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [],
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "Shared Monkey Strikes",
+    "state": "monkey_uprising",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 2,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 10
+        },
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "choose_effects",
+        "name": "Clone's Finish",
+        "count": 1,
+        "options": [
+         {
+          "label": "Slip: move 10 feet, no Opportunity Attacks",
+          "effects": [
+           {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 10,
+            "label": "Slip",
+            "no_oa": true
+           }
+          ]
+         },
+         {
+          "label": "Tap: PB damage and push 5 feet",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "formula": "pb",
+            "damage_types": [
+             "bludgeoning"
+            ]
+           },
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "away"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     },
+     {
+      "type": "origin_choice",
+      "summon": "monkey_clone",
+      "only": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.staff_swing_step_link": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Capering Footwork"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "once_per_turn",
+   "group": "",
+   "precondition": "While wielding a staff or suitable long object",
+   "effects": [
+    {
+     "type": "choose_effects",
+     "name": "Staff-Swing Step",
+     "count": 1,
+     "options": [
+      {
+       "label": "Vault 20 feet across",
+       "effects": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 20,
+         "label": "Staff-Swing Step",
+         "no_oa": true
+        }
+       ]
+      },
+      {
+       "label": "Vault 15 feet up",
+       "effects": [
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "label": "Staff-Swing Step",
+         "no_oa": true,
+         "straight_up": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "user_requires_state": "wielding staff,reach"
+  }
+ },
+ "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30,
+   "long_feet": 90,
+   "overrides_weapon": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        6
+       ],
+       [
+        5,
+        9,
+        3,
+        6
+       ],
+       [
+        10,
+        14,
+        4,
+        6
+       ],
+       [
+        15,
+        40,
+        5,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "within_ft_of_first": 15,
+      "range_from_user": false,
+      "sight": false,
+      "prefer": "hostile_or_decline",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 6
+          },
+          "damage_types": [
+           "bludgeoning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            6
+           ],
+           [
+            5,
+            9,
+            2,
+            6
+           ],
+           [
+            10,
+            14,
+            3,
+            6
+           ],
+           [
+            15,
+            40,
+            4,
+            6
+           ]
+          ]
+         }
+        ],
+        "on_miss": []
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "limit": "once_per_turn",
+    "once_group": "stone_skipping_second",
+    "while": "stone_skipping",
+    "effects": [
+     {
+      "type": "if_not_marked",
+      "mark": "Stone-Skipping Strike",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "inherit_damage_type": true,
+        "on_hit_bonus": null,
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          6
+         ],
+         [
+          5,
+          9,
+          3,
+          6
+         ],
+         [
+          10,
+          14,
+          4,
+          6
+         ],
+         [
+          15,
+          40,
+          5,
+          6
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "limit": "once_per_turn",
+    "while": "monkey_chain",
+    "unless": "stone_skipping",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Stone-Skipping Strike",
+      "count": 1,
+      "options": [
+       {
+        "label": "Bounce 10 feet toward another enemy: your next attack this turn at another creature deals more",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Stone-Skipping Strike",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          }
+         },
+         {
+          "type": "state",
+          "name": "stone_skipping",
+          "label": "Stone-Skipping Strike: your next attack at another creature deals more",
+          "applies_to": "self",
+          "duration": "until_end_of_turn"
+         },
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "no_oa": true,
+          "label": "Stone-Skipping Strike"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.tail_qi_hook_link": {
+  "activation": {
+   "economy": "linked_modifier",
+   "trigger": "as part of your movement or attack",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Unarmed Strike",
+    "melee weapon attack"
+   ],
+   "scope": "attack_or_aspect_technique",
+   "scope_filter": {
+    "attack_flags": [
+     "weapon",
+     "unarmed",
+     "melee"
+    ],
+    "aspect_ids": [
+     "tianxia.aspect.monkey_style"
+    ],
+    "attacks_only": true
+   },
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "as part of your movement or attack",
+   "effects": [
+    {
+     "type": "if_state",
+     "effects": [
+      {
+       "type": "response_use",
+       "group": "monkey_link",
+       "name": "Monkey Link",
+       "per": "turn",
+       "second_while": "great_sage_equal_to_heaven"
+      },
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "flat": 10,
+         "distance_ft": 10,
+         "direction": "toward"
+        },
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "flat": -10,
+         "damage_types": [],
+         "duration": "until_end_of_turn"
+        }
+       ],
+       "on_success": [],
+       "applies_to": "target"
+      }
+     ],
+     "states": [
+      "monkey_chain"
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.monkey_style.trickster_reversals_stances": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": [
+    {
+     "kind": "attacked",
+     "where": {
+      "by_within_ft": "reach",
+      "weapon": true
+     }
+    },
+    {
+     "kind": "ally_attacked",
+     "range_ft": 60,
+     "where": {
+      "by_within_ft": "reach",
+      "weapon": true
+     }
+    },
+    {
+     "kind": "creature_acts",
+     "range_ft": 5,
+     "economies": [
+      "ACTION",
+      "BONUS_ACTION"
+     ],
+     "where": {
+      "item": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   []
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_attack",
+    "onto": "another",
+    "within_ft": 10,
+    "contest": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Sleight of Hand",
+       "label": "Sleight of Hand"
+      },
+      {
+       "kind": "weapon_attack",
+       "label": "Attack roll"
+      }
+     ]
+    },
+    "against": {
+     "options": [
+      {
+       "kind": "save",
+       "ability": "STR",
+       "label": "STR"
+      },
+      {
+       "kind": "save",
+       "ability": "DEX",
+       "label": "DEX"
+      }
+     ]
+    },
+    "otherwise": {
+     "type": "take_object",
+     "small": true
+    }
+   },
+   {
+    "type": "save",
+    "ability": "str_or_dex",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "take_object",
+      "small": true
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [],
+     "abilities": [
+      "DEX"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "dexterity saving throws"
+     },
+     "inside": {
+      "saves": [
+       "DEX"
+      ]
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Dexterity saving throws",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "drunken_monkey_stance",
+    "applies_to": "self",
+    "label": "Drunken Monkey Stance",
+    "duration": "one_minute",
+    "rule": {
+     "standing_cost_ft": 0
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "melee": true,
+    "while": "drunken_monkey_stance",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_oa": true,
+      "label": "Slip"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.trickster_reversals_stances#mirror_monkey_technique": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "witnessed 60"
+   ],
+   "needs_target": [
+    "held reach"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "witnessed",
+    "range_ft": 60,
+    "strike": {
+     "type": "attack",
+     "attack_kind": "weapon",
+     "count": 1,
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [],
+       "dice_by_cl": [
+        [
+         1,
+         9,
+         4,
+         8
+        ],
+        [
+         10,
+         40,
+         6,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "formula": "key_ability_modifier"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Mirror-Monkey Technique",
+       "count": 1,
+       "result": "was hit",
+       "options": [
+        {
+         "label": "Push 10 ft",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 10
+          }
+         ],
+         "requires_kind": "forced_movement"
+        },
+        {
+         "label": "Knock Prone",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "prone",
+           "applies_to": "target"
+          }
+         ],
+         "requires_kind": "prone"
+        },
+        {
+         "label": "Disarm",
+         "effects": [
+          {
+           "type": "condition",
+           "condition": "disarmed",
+           "applies_to": "target"
+          }
+         ],
+         "requires_kind": "disarmed"
+        }
+       ]
+      }
+     ],
+     "strike_with": "weapon"
+    }
+   }
+  ],
+  "target": {
+   "kind": "enemy"
+  }
+ },
+ "tianxia.talent.monkey_style.trickster_reversals_stances#peach_thief_escape": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when targeted or Grappled",
+   "trigger_events": [
+    {
+     "kind": "attacked"
+    },
+    {
+     "kind": "condition_gained",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ]
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "stamina",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "prevent_condition"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "grappled"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "restrained"
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "target",
+    "roll_target": {
+     "kind": "attack"
+    },
+    "on": "triggering_attack"
+   },
+   {
+    "type": "reaction_move",
+    "applies_to": "self",
+    "direction": "away",
+    "distance_ft": 25
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.vaulting_strike_opener_link": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": "Move, jump, or vault at least 10 feet (or off an adjacent creature/pillar) before attacking"
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach",
+   "feet": 5,
+   "weapon_delivery": {
+    "kind": "melee"
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_moved",
+    "min_ft": 10,
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "the next attack",
+      "duration": "until_end_of_turn",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "if_moved",
+      "min_ft": 10,
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          10,
+          2,
+          8
+         ],
+         [
+          11,
+          40,
+          3,
+          8
+         ]
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    ],
+    "on_miss": [],
+    "type": "attack"
+   }
+  ]
+ },
+ "tianxia.talent.monkey_style.which_one_stole_the_peach": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "exclude_self": true,
+    "range_ft": 60,
+    "count": 4,
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "state",
+      "name": "monkey_clone",
+      "label": "Monkey Clone",
+      "applies_to": "target",
+      "duration": "one_minute"
+     },
+     {
+      "type": "bound_object",
+      "name": "Monkey Clone",
+      "guards": [
+       "state.monkey_clone"
+      ],
+      "at": "beside",
+      "ac": 16,
+      "hp": "4*cl"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Monkey Clone",
+    "free": true,
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally beside its Monkey Clone is hit",
+     "trigger_reading": [
+      {
+       "kind": "ally_hit",
+       "where": {
+        "subject": "monkey_clone"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "swap_places",
+      "applies_to": "protected",
+      "object": "Monkey Clone"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.monkey_clone",
+      "applies_to": "protected"
+     },
+     {
+      "type": "use_now",
+      "of": "TAL_MONKEY_STYLE_CAPERING_FOOTWORK",
+      "free": true
+     }
+    ]
+   }
+  ]
+ },
+ "version.monkey_style.beast_brother_ape": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "MONKEY_STYLE_BASE_BORROWED_WEAPON",
+     "MONKEY_STYLE_BASE_FINISH",
+     "MONKEY_STYLE_BASE_LAUGHING_STAFF",
+     "MONKEY_STYLE_BASE_MONKEY_LINK_1_TURN_2_TURN_IN",
+     "MONKEY_STYLE_BASE_MONKEY_TRAINING",
+     "MONKEY_STYLE_BASE_OPENER",
+     "TAL_MONKEY_STYLE_CAPERING_FOOTWORK",
+     "TAL_MONKEY_STYLE_IMPROVISED_MASTER",
+     "TAL_MONKEY_STYLE_LAUGHING_STAFF_AND_BORROWED_WEAPON",
+     "TAL_MONKEY_STYLE_MONKEY_GRIP",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage",
+     "tianxia.talent.monkey_style.core_monkey_mastery",
+     "tianxia.talent.monkey_style.core_monkey_mastery#golden_hoop_staff",
+     "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing",
+     "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster",
+     "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing",
+     "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon",
+     "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain",
+     "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form",
+     "tianxia.talent.monkey_style.high_branch_guard_reaction",
+     "tianxia.talent.monkey_style.laughing_trip_finish",
+     "tianxia.talent.monkey_style.mischievous_feint_bonus_action",
+     "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+     "tianxia.talent.monkey_style.snatch_and_scatter_finish_1_stamina_cp",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#impossible_ape_reversal",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising",
+     "tianxia.talent.monkey_style.staff_swing_step_link",
+     "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip",
+     "tianxia.talent.monkey_style.tail_qi_hook_link",
+     "tianxia.talent.monkey_style.trickster_reversals_stances",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#mirror_monkey_technique",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#peach_thief_escape",
+     "tianxia.talent.monkey_style.vaulting_strike_opener_link",
+     "version.monkey_style.beast_brother_ape",
+     "version.monkey_style.cloud_skipping",
+     "version.monkey_style.golden_hoop_staff",
+     "version.monkey_style.laughing_sage",
+     "version.monkey_style.peach_thief"
+    ],
+    "needs": "empty_handed"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.monkey_style.vaulting_strike_opener_link"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.monkey_style.cloud_skipping": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance"
+   ],
+   "brings": {
+    "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step": 5
+   }
+  }
+ },
+ "version.monkey_style.golden_hoop_staff": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "staff"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "MONKEY_STYLE_BASE_BORROWED_WEAPON",
+     "MONKEY_STYLE_BASE_FINISH",
+     "MONKEY_STYLE_BASE_LAUGHING_STAFF",
+     "MONKEY_STYLE_BASE_MONKEY_LINK_1_TURN_2_TURN_IN",
+     "MONKEY_STYLE_BASE_MONKEY_TRAINING",
+     "MONKEY_STYLE_BASE_OPENER",
+     "TAL_MONKEY_STYLE_CAPERING_FOOTWORK",
+     "TAL_MONKEY_STYLE_IMPROVISED_MASTER",
+     "TAL_MONKEY_STYLE_LAUGHING_STAFF_AND_BORROWED_WEAPON",
+     "TAL_MONKEY_STYLE_MONKEY_GRIP",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage",
+     "tianxia.talent.monkey_style.core_monkey_mastery",
+     "tianxia.talent.monkey_style.core_monkey_mastery#golden_hoop_staff",
+     "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing",
+     "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster",
+     "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing",
+     "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon",
+     "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain",
+     "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form",
+     "tianxia.talent.monkey_style.high_branch_guard_reaction",
+     "tianxia.talent.monkey_style.laughing_trip_finish",
+     "tianxia.talent.monkey_style.mischievous_feint_bonus_action",
+     "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+     "tianxia.talent.monkey_style.snatch_and_scatter_finish_1_stamina_cp",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#impossible_ape_reversal",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising",
+     "tianxia.talent.monkey_style.staff_swing_step_link",
+     "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip",
+     "tianxia.talent.monkey_style.tail_qi_hook_link",
+     "tianxia.talent.monkey_style.trickster_reversals_stances",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#mirror_monkey_technique",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#peach_thief_escape",
+     "tianxia.talent.monkey_style.vaulting_strike_opener_link",
+     "version.monkey_style.beast_brother_ape",
+     "version.monkey_style.cloud_skipping",
+     "version.monkey_style.golden_hoop_staff",
+     "version.monkey_style.laughing_sage",
+     "version.monkey_style.peach_thief"
+    ],
+    "needs": "wielding staff"
+   },
+   {
+    "of": [
+     "MONKEY_STYLE_BASE_OPENER",
+     "MONKEY_STYLE_BASE_FINISH"
+    ],
+    "change": {
+     "match": {
+      "type": "on_event",
+      "event": "own_hit"
+     },
+     "set": {
+      "with": [
+       "staff"
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": 5
+   }
+  }
+ },
+ "version.monkey_style.laughing_sage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "laughing_sage",
+      "label": "Laughing Sage",
+      "applies_to": "self",
+      "duration": "until_removed",
+      "rule": {
+       "hiding_denied": [
+        "visual_concealment",
+        "sound_reliance"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "MONKEY_STYLE_BASE_BORROWED_WEAPON",
+     "MONKEY_STYLE_BASE_FINISH",
+     "MONKEY_STYLE_BASE_LAUGHING_STAFF",
+     "MONKEY_STYLE_BASE_MONKEY_LINK_1_TURN_2_TURN_IN",
+     "MONKEY_STYLE_BASE_MONKEY_TRAINING",
+     "MONKEY_STYLE_BASE_OPENER",
+     "TAL_MONKEY_STYLE_CAPERING_FOOTWORK",
+     "TAL_MONKEY_STYLE_IMPROVISED_MASTER",
+     "TAL_MONKEY_STYLE_LAUGHING_STAFF_AND_BORROWED_WEAPON",
+     "TAL_MONKEY_STYLE_MONKEY_GRIP",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step",
+     "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage",
+     "tianxia.talent.monkey_style.core_monkey_mastery",
+     "tianxia.talent.monkey_style.core_monkey_mastery#golden_hoop_staff",
+     "tianxia.talent.monkey_style.core_monkey_mastery#heaven_bridge_swing",
+     "tianxia.talent.monkey_style.core_monkey_mastery#hundred_handed_trickster",
+     "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing",
+     "tianxia.talent.monkey_style.core_monkey_mastery#monkey_catches_the_moon",
+     "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain",
+     "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form",
+     "tianxia.talent.monkey_style.high_branch_guard_reaction",
+     "tianxia.talent.monkey_style.laughing_trip_finish",
+     "tianxia.talent.monkey_style.mischievous_feint_bonus_action",
+     "tianxia.talent.monkey_style.seventy_two_earthly_transformations",
+     "tianxia.talent.monkey_style.snatch_and_scatter_finish_1_stamina_cp",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#impossible_ape_reversal",
+     "tianxia.talent.monkey_style.sovereign_monkey_techniques#thousand_monkey_uprising",
+     "tianxia.talent.monkey_style.staff_swing_step_link",
+     "tianxia.talent.monkey_style.stone_skipping_strike_link_or_action_30_90_ft_thrown_skip",
+     "tianxia.talent.monkey_style.tail_qi_hook_link",
+     "tianxia.talent.monkey_style.trickster_reversals_stances",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#drunken_monkey_stance",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#mirror_monkey_technique",
+     "tianxia.talent.monkey_style.trickster_reversals_stances#peach_thief_escape",
+     "tianxia.talent.monkey_style.vaulting_strike_opener_link",
+     "version.monkey_style.beast_brother_ape",
+     "version.monkey_style.cloud_skipping",
+     "version.monkey_style.golden_hoop_staff",
+     "version.monkey_style.laughing_sage",
+     "version.monkey_style.peach_thief"
+    ],
+    "needs": "not hidden"
+   },
+   {
+    "of": [
+     "MONKEY_STYLE_BASE_FINISH"
+    ],
+    "by_label": {
+     "Laugh:": {
+      "effects": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.monkey_style.mischievous_feint_bonus_action"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.monkey_style.peach_thief": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.monkey_style.sovereign_monkey_techniques#heaven_uprooting_staff"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.monkey_style.snatch_and_scatter_finish_1_stamina_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

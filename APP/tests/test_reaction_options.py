@@ -1,8 +1,7 @@
 """A "Choose one" reaction runs one option (owner 2026-09-26, step 14).
 
 The reaction hook fires with no moment to pick, so the whole printed menu used to run at once (157 reactions).
-tools/build_typed_mechanics_authority.split_reaction_menu splits a reaction's menu the way actions' menus are
-split, keeping an earlier-typed effect the options leave out; combat/factory_compiler.py _generic_reaction runs
+combat/factory_compiler.py _generic_reaction runs
 the option the character's reaction plan picks (a default by trigger until the player picks one); the sheet's
 Reactions panel saves the pick (combat/tabletop.py ButtonStore.save_reactions).
 """
@@ -10,13 +9,6 @@ Reactions panel saves the pick (combat/tabletop.py ButtonStore.save_reactions).
 import pytest
 
 from combat.factory_compiler import compile_character
-from tools.typed_mechanics_helpers import split_reaction_menu
-
-_AC = {"type": "ac_bonus", "amount": 2, "applies_to": "self", "evidence": "Gain +2 AC against the triggering attack"}
-_TEMP = {"type": "temp_hp", "flat": 5, "applies_to": "self", "evidence": "gain 5 temporary Hit Points"}
-_MOVE = {"type": "movement", "distance_ft": 10, "applies_to": "self", "evidence": "move 10 feet"}
-_TEXT = "Gain +2 AC against the triggering attack. Choose one: Brace: gain 5 temporary Hit Points. Slip: move 10 feet."
-
 
 def _reaction(effects: list) -> dict:
     return {"mechanic_id": "MENU", "name": "Menu Guard", "aspect_id": "tianxia.aspect.test", "kind": "talent",
@@ -26,25 +18,6 @@ def _reaction(effects: list) -> dict:
 
 def _types(effects: list) -> list:
     return sorted(effect["type"] for effect in effects)
-
-
-def test_the_split_keeps_an_effect_the_options_leave_out_in_every_option():
-    mechanic = _reaction([dict(_AC), dict(_TEMP), dict(_MOVE)])
-    split_reaction_menu(mechanic, {"common_effects": [], "options": [{"label": "Brace", "effects": [dict(_TEMP)]},
-                                                                      {"label": "Slip", "effects": [dict(_MOVE)]}]}, _TEXT)
-    assert _types(mechanic["effects"]) == ["ac_bonus"]
-    assert [(option["label"], _types(option["effects"])) for option in mechanic["options"]] == [
-        ("Brace", ["ac_bonus", "temp_hp"]), ("Slip", ["ac_bonus", "movement"])]
-
-
-def test_a_menu_whose_left_out_effect_shares_a_row_with_an_option_stays_whole():
-    save = {"type": "save", "ability": "dex", "on_fail": [{"type": "condition", "condition": "prone", "evidence": "falls prone"}, dict(_TEMP)],
-            "on_success": []}
-    mechanic = _reaction([save])
-    before = [dict(row) for row in mechanic["effects"]]
-    split_reaction_menu(mechanic, {"common_effects": [], "options": [{"label": "Brace", "effects": [dict(_TEMP)]},
-                                                                      {"label": "Slip", "effects": [dict(_MOVE)]}]}, _TEXT)
-    assert "options" not in mechanic and mechanic["effects"] == before
 
 
 SHEET = {

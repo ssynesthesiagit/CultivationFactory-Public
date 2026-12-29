@@ -1,0 +1,3989 @@
+{
+ "TAL_THE_HIDDEN_EYE_ASSASSINATE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_THE_HIDDEN_EYE_DEADLY_STRIKE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "self": "stalking",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "self": "stalking",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "Deadly Strike: expend Martial Focus for precision damage",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.martial_focus",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "none",
+        "inherit_damage_type": true,
+        "dice": {
+         "count": null,
+         "count_formula": "pb",
+         "sides": 6
+        },
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_THE_HIDDEN_EYE_EXPEDITED_CUNNING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_THE_HIDDEN_EYE_FAR_SIGHT_ANALYSIS": {
+  "activation": {
+   "economy": "passive",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze"
+    ],
+    "set": {
+     "area": {
+      "size_ft": 120
+     }
+    }
+   }
+  ]
+ },
+ "TAL_THE_HIDDEN_EYE_FAST_STEALTH": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Hide"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_THE_HIDDEN_EYE_SKILL_AFFINITY_STEALTH": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_THE_HIDDEN_EYE_SOMNAMBULANCE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_THE_HIDDEN_EYE_TRACK_THE_SCENE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "Survival to track",
+    "evidence": "Advantage on Survival to track",
+    "roll_target": null
+   }
+  ]
+ },
+ "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "while": "1 of stalking",
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    }
+   },
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "from_cl": 10,
+    "answers": [
+     {
+      "name": "Uncanny Stalker: Analyze as a Reaction",
+      "activation": {
+       "economy": "reaction",
+       "trigger": "While hidden, when a foe you have not Analyzed starts its turn",
+       "trigger_reading": {
+        "kind": "creature_turn_start",
+        "range_ft": 60,
+        "where": {
+         "by": "enemy",
+         "self": "stalking",
+         "subject": "not marked Analyzed"
+        }
+       }
+      },
+      "cost": [
+       [
+        {
+         "resource": "martial_focus",
+         "amount": 1
+        }
+       ]
+      ],
+      "use_limit": null,
+      "effects": [
+       {
+        "type": "contest_against",
+        "applies_to": "target",
+        "harmful": true,
+        "actor_check": {
+         "best": true,
+         "options": [
+          {
+           "kind": "check",
+           "ability": "INT",
+           "skill": "Investigation",
+           "label": "Intelligence (Investigation)"
+          },
+          {
+           "kind": "check",
+           "ability": "WIS",
+           "skill": "Perception",
+           "label": "Wisdom (Perception)"
+          }
+         ]
+        },
+        "target_check": {
+         "kind": "dc",
+         "basis": "ten_plus_pb",
+         "label": "10 + its Proficiency Bonus"
+        },
+        "on_success": [
+         {
+          "type": "mark",
+          "mark": "Analyzed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_THE_HIDDEN_EYE_WIND_READER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "THE_HIDDEN_EYE_BASE_ANALYZE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_creature_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "target": {
+   "kind": "creature",
+   "relation": "enemy"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "best": true,
+     "options": [
+      {
+       "kind": "check",
+       "ability": "INT",
+       "skill": "Investigation",
+       "label": "Intelligence (Investigation)"
+      },
+      {
+       "kind": "check",
+       "ability": "WIS",
+       "skill": "Perception",
+       "label": "Wisdom (Perception)"
+      }
+     ]
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "ten_plus_pb",
+     "label": "10 + its Proficiency Bonus"
+    },
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Analyzed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     },
+     {
+      "type": "rider_menu",
+      "id": "characteristics",
+      "label": "Characteristics",
+      "count": 2,
+      "options": [
+       {
+        "id": "ac",
+        "label": "Armor Class",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "ac"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "wounds",
+        "label": "HP tier",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "wounds"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "saves",
+        "label": "Highest / lowest save",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "saves"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "defenses",
+        "label": "Damage defenses",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "defenses"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "speeds",
+        "label": "Speeds",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "speeds"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "creature_type",
+        "label": "Creature type",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "creature_type"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "systems",
+        "label": "Active school",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "systems"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "attack",
+        "label": "Primary attack mode",
+        "effects": [
+         {
+          "type": "read_creature",
+          "applies_to": "target",
+          "facts": [
+           "attack"
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Primary Attack Mode",
+          "applies_to": "target",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Analyzed",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "from_cl": 10,
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.a_warning_without_a_sound": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "While Hidden, you see an enemy force an ally within 90 feet to make a saving throw",
+   "trigger_reading": [
+    {
+     "kind": "save_forced",
+     "requires_sight": true,
+     "self": "hidden",
+     "by": "enemy",
+     "on": "ally",
+     "subject": "within 90",
+     "actor": "not marked Primary Attack Mode"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "roll_modifier",
+    "applies_to": "target",
+    "roll": "save",
+    "mode": "ADVANTAGE",
+    "consume": "next"
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "A Warning Without a Sound",
+    "activation": {
+     "economy": "reaction",
+     "trigger_reading": [
+      {
+       "kind": "save_forced",
+       "requires_sight": true,
+       "self": "hidden",
+       "by": "enemy",
+       "on": "ally",
+       "subject": "within 90",
+       "actor": [
+        "marked Analyzed",
+        "marked Primary Attack Mode"
+       ]
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 4
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "save",
+      "mode": "ADVANTAGE",
+      "consume": "next"
+     },
+     {
+      "type": "save_damage_scale",
+      "applies_to": "ally",
+      "on_success": "none",
+      "on_failure": "half"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.advisory_stalker_prereq_cooperative_stealth": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "became_hidden",
+    "watcher": "any_creature",
+    "by": "ally",
+    "to": "subject",
+    "effects": [
+     {
+      "type": "chosen_loan",
+      "condition": "hidden",
+      "of": [
+       "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#greater_stalker",
+       "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#shadow_stalker",
+       "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#vanish_between_heartbeats",
+       "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.ambush_precision_evolutions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#counter_ambush_callout": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An unseen foe attacks an ally within 60 feet",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "range_ft": 60,
+    "where": {
+     "unseen": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll_target": {
+     "kind": "attack"
+    },
+    "roll": "triggering_attack",
+    "on": "the triggering attack roll"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "ally",
+    "formula": "pb",
+    "duration": "triggering_attack"
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#fatal_opening": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "On a hit against an Analyzed foe",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "requires_mark": "Analyzed"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "target_resistance_ignored",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "attacker_scope": "chooser",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "formula": "none",
+    "inherit_damage_type": true,
+    "on_hit_bonus": null,
+    "dice": {
+     "count": 4,
+     "sides": 6
+    },
+    "dice_by_cl": [
+     [
+      1,
+      9,
+      4,
+      6
+     ],
+     [
+      10,
+      14,
+      6,
+      6
+     ],
+     [
+      15,
+      40,
+      8,
+      6
+     ]
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#greater_stalker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.ambush_precision_evolutions#shadow_stalker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "all checks and saves against it",
+    "evidence": "Advantage on all checks and saves against it",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#advisory_researcher": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "ally",
+      "choose": false,
+      "exclude_self": true,
+      "range_ft": 60,
+      "requires_state": [
+       "cooperative_perception"
+      ],
+      "effects": [
+       {
+        "type": "chosen_loan",
+        "condition": "state.cooperative_perception",
+        "of": [
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#adroit_focus",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#exploit_weakness",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#find_gap",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#follow_footwork",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#part_breaker",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#persistent_analysis",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#sabotage_mobility",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#thorough_analysis",
+         "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#worthy_opponent"
+        ],
+        "share_mark": "Analyzed",
+        "within_ft": 60
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#detect_surface_thoughts": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn"
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "saves against it",
+    "duration": "until_start_of_next_turn",
+    "roll_target": {
+     "kind": "save",
+     "vs": true
+    }
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "checks against it",
+    "duration": "until_start_of_next_turn",
+    "roll_target": {
+     "kind": "check",
+     "vs": true,
+     "checks": [
+      "ALL"
+     ]
+    }
+   }
+  ],
+  "target": {
+   "kind": "any_creature",
+   "requires_mark": "Analyzed"
+  }
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#discern_illusions": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "name": "discern_illusions",
+      "label": "Discern Illusions: Advantage on Investigation checks",
+      "applies_to": "self",
+      "duration": "special",
+      "rule": {
+       "check_mode": {
+        "Investigation": "ADVANTAGE"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#magehunter_s_vision": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#meridian_seeking_ledger": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "button": true
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "+2 to hit your Analyzed foes",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attack",
+      "duration": "until_long_rest",
+      "facing": "marked Analyzed",
+      "amount": 2,
+      "consume": "until_expiry"
+     }
+    ]
+   },
+   {
+    "label": "+2 AC against your Analyzed foes",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "attacked",
+      "duration": "until_long_rest",
+      "facing": "marked Analyzed",
+      "amount": 2,
+      "consume": "until_expiry"
+     }
+    ]
+   },
+   {
+    "label": "Advantage on its first save against one",
+    "effects": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "roll": "save",
+      "duration": "until_long_rest",
+      "facing": "marked Analyzed",
+      "mode": "ADVANTAGE",
+      "consume": "next"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "text": "One willing creature"
+  }
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#piercing_senses": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "While Focused",
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Analyze",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    }
+   },
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "answers": [
+     {
+      "name": "Rapid Analysis",
+      "activation": {
+       "economy": "no_action",
+       "trigger": "When you roll Initiative",
+       "trigger_reading": {
+        "kind": "initiative"
+       }
+      },
+      "cost": null,
+      "use_limit": null,
+      "free": true,
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_ft": 60,
+        "effects": [
+         {
+          "type": "contest_against",
+          "applies_to": "target",
+          "harmful": true,
+          "actor_check": {
+           "best": true,
+           "options": [
+            {
+             "kind": "check",
+             "ability": "INT",
+             "skill": "Investigation",
+             "label": "Intelligence (Investigation)"
+            },
+            {
+             "kind": "check",
+             "ability": "WIS",
+             "skill": "Perception",
+             "label": "Wisdom (Perception)"
+            }
+           ]
+          },
+          "target_check": {
+           "kind": "dc",
+           "basis": "ten_plus_pb",
+           "label": "10 + its Proficiency Bonus"
+          },
+          "on_success": [
+           {
+            "type": "mark",
+            "mark": "Analyzed",
+            "applies_to": "target",
+            "duration": {
+             "kind": "hours",
+             "amount": 24
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#spirit_trace_pursuit": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#walking_dream_sentinel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#arcane_dao_reader": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+     "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "INT",
+      "skill": "Arcana",
+      "label": "Intelligence (Arcana)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#biological_insight": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+     "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "INT",
+      "skill": "Nature",
+      "label": "Intelligence (Nature)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#empirical_tracker": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Analyze",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+     "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "WIS",
+      "skill": "Survival",
+      "label": "Wisdom (Survival)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#folklorist": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Analyze",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+     "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "INT",
+      "skill": "History",
+      "label": "Intelligence (History)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#physical_examination": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+     "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "WIS",
+      "skill": "Medicine",
+      "label": "Wisdom (Medicine)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_engineering": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+     "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "CHA",
+      "skill": "Deception",
+      "label": "Charisma (Deception)"
+     },
+     {
+      "kind": "check",
+      "ability": "CHA",
+      "skill": "Intimidation",
+      "label": "Charisma (Intimidation)"
+     },
+     {
+      "kind": "check",
+      "ability": "CHA",
+      "skill": "Persuasion",
+      "label": "Charisma (Persuasion)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_read": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#rapid_analysis",
+     "TAL_THE_HIDDEN_EYE_UNCANNY_STALKER"
+    ],
+    "checks": [
+     {
+      "kind": "check",
+      "ability": "WIS",
+      "skill": "Insight",
+      "label": "Wisdom (Insight)"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "skill_check",
+    "applies_to": "self",
+    "ability": "WIS",
+    "skill": "Perception",
+    "dc": 0,
+    "on_success": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "pb",
+      "range_ft": 60,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "state",
+        "name": "cooperative_perception",
+        "label": "Cooperative Perception: its ally's Perception roll",
+        "applies_to": "target",
+        "duration": "one_hour",
+        "rule": {
+         "passive_perception": true
+        },
+        "holds": "last_check"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e77fe07e92de0120ea0558eea8646b627d1fa6705ecea17076cf35234e3d41e5": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "best": true,
+     "options": [
+      {
+       "kind": "check",
+       "ability": "INT",
+       "skill": "Investigation",
+       "label": "Intelligence (Investigation)"
+      },
+      {
+       "kind": "check",
+       "ability": "WIS",
+       "skill": "Perception",
+       "label": "Wisdom (Perception)"
+      }
+     ]
+    },
+    "target_check": {
+     "kind": "dc",
+     "basis": "ten_plus_pb",
+     "label": "10 + its Proficiency Bonus"
+    },
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Analyzed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      }
+     }
+    ],
+    "one_roll": true
+   }
+  ],
+  "target": {
+   "kind": "creature",
+   "relation": "enemy"
+  }
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#modify_characteristics": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "On a Critical Hit against an Analyzed foe",
+   "trigger_reading": {
+    "kind": "own_hit",
+    "requires_mark": "Analyzed",
+    "where": {
+     "critical": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "hours",
+   "amount": 1
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Halve its Speed",
+    "effects": [
+     {
+      "type": "speed",
+      "halved": true,
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Bludgeoning",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Piercing",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "piercing"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Slashing",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "slashing"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Fire",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "fire"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Cold",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "cold"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Lightning",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "lightning"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Thunder",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "thunder"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Acid",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "acid"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Poison",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "poison"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Necrotic",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "necrotic"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Radiant",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "radiant"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Psychic",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "psychic"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Suppress its Resistance to Force",
+    "effects": [
+     {
+      "type": "suppress_resistance",
+      "damage_types": [
+       "force"
+      ],
+      "duration": "one_hour"
+     }
+    ]
+   },
+   {
+    "label": "Strip its Darkvision",
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "stripped_darkvision",
+      "condition_label": "Stripped of its Darkvision",
+      "applies_to": "target",
+      "duration": "one_hour",
+      "rule": {
+       "loses_senses": [
+        "darkvision"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Strip its Blindsight",
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "stripped_blindsight",
+      "condition_label": "Stripped of its Blindsight",
+      "applies_to": "target",
+      "duration": "one_hour",
+      "rule": {
+       "loses_senses": [
+        "blindsight"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Strip its Tremorsense",
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "stripped_tremorsense",
+      "condition_label": "Stripped of its Tremorsense",
+      "applies_to": "target",
+      "duration": "one_hour",
+      "rule": {
+       "loses_senses": [
+        "tremorsense"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Strip its Truesight",
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "stripped_truesight",
+      "condition_label": "Stripped of its Truesight",
+      "applies_to": "target",
+      "duration": "one_hour",
+      "rule": {
+       "loses_senses": [
+        "truesight"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "-2 on its strongest save",
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "strongest_save_broken",
+      "condition_label": "-2 on its strongest save",
+      "applies_to": "target",
+      "duration": "one_hour",
+      "rule": {
+       "save_bonus": {
+        "bonus": -2,
+        "abilities": [
+         "STRONGEST"
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#perfect_counter_read": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#sever_the_escape_route": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An Analyzed foe begins to move",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "leaves_space",
+    "range_ft": 120,
+    "where": {
+     "by": "enemy"
+    },
+    "requires_mark": "Analyzed"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Its walking Speed",
+    "effects": [
+     {
+      "type": "speed",
+      "becomes": 0,
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "label": "Its flying Speed",
+    "effects": [
+     {
+      "type": "speed",
+      "movement_mode": "fly",
+      "flat": -1000,
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "label": "Its climbing Speed",
+    "effects": [
+     {
+      "type": "speed",
+      "movement_mode": "climb",
+      "flat": -1000,
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "label": "Its swimming Speed",
+    "effects": [
+     {
+      "type": "speed",
+      "movement_mode": "swim",
+      "flat": -1000,
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "label": "Its burrowing Speed",
+    "effects": [
+     {
+      "type": "speed",
+      "movement_mode": "burrow",
+      "flat": -1000,
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#thousand_lantern_sweep": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 120,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "search"
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#unseen_execution": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "On a hit against an Analyzed foe, unseen or with Advantage",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "requires_mark": "Analyzed",
+    "where": {
+     "advantage": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "formula": "none",
+    "inherit_damage_type": true,
+    "on_hit_bonus": null,
+    "dice": {
+     "count": 5,
+     "sides": 8
+    }
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Unseen Execution",
+      "count": 1,
+      "options": [
+       {
+        "label": "Blind",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Silence",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "silenced",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#vanish_between_heartbeats": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an attack misses you or you pass a Dexterity save",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "missed"
+    },
+    {
+     "kind": "own_save_succeeded",
+     "save_abilities": [
+      "dex"
+     ]
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Away",
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "away",
+      "distance_ft": "half_speed"
+     },
+     {
+      "type": "basic_action",
+      "action": "hide",
+      "applies_to": "self",
+      "inside": "obscured"
+     }
+    ]
+   },
+   {
+    "label": "Toward",
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "toward",
+      "distance_ft": "half_speed"
+     },
+     {
+      "type": "basic_action",
+      "action": "hide",
+      "applies_to": "self",
+      "inside": "obscured"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.court_of_the_hidden_eye_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a35d8211195bdad859555f7a6ba1c54d54c350c2c53c43580d8e815004d5c8be": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "attack_mode_removal": {
+     "remove": [
+      "ADVANTAGE:flanking",
+      "ADVANTAGE:unseen"
+     ],
+     "who": "hostile",
+     "against": "ally"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Analyzed",
+    "within_ft": 60,
+    "while": "Court of the Hidden Eye",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 2,
+       "sides": 8
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Analyzed",
+    "limit": "once_per_round",
+    "while": "Court of the Hidden Eye",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "Court of the Hidden Eye",
+    "label": "Court of the Hidden Eye",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "while": "Court of the Hidden Eye",
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     },
+     "cost": []
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Search (Court of the Hidden Eye)",
+    "state": "Court of the Hidden Eye",
+    "economy": "bonus_action",
+    "effects": [
+     {
+      "type": "search"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.danger_sense": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.expert_scout_repeatable": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.heaven_keeps_no_secret_from_the_patient_eye_absolute_exposure_assassination_mark": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": "once_per_week",
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": {
+   "kind": "enemy",
+   "text": "One creature"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Analyzed",
+    "applies_to": "target",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Exposed",
+    "applies_to": "target",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "rule": {
+     "no_invisible": true,
+     "hiding_denied": [
+      "visual_concealment",
+      "sound_reliance"
+     ],
+     "loses_cover": true
+    }
+   },
+   {
+    "type": "read_creature",
+    "applies_to": "target"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 10
+      },
+      "on_hit_bonus": null,
+      "inherit_damage_type": true
+     }
+    ],
+    "by": "self",
+    "watcher": "any_creature",
+    "mark": "Exposed",
+    "limit": "once_per_turn"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "target",
+    "condition": "invisible"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "target",
+    "condition": "hidden"
+   },
+   {
+    "type": "target_resistance_ignored",
+    "applies_to": "target",
+    "damage_types": [
+     "acid",
+     "bludgeoning",
+     "cold",
+     "fire",
+     "force",
+     "lightning",
+     "necrotic",
+     "piercing",
+     "poison",
+     "psychic",
+     "radiant",
+     "slashing",
+     "thunder"
+    ],
+    "attacker_scope": "chooser",
+    "duration": "one_minute"
+   },
+   {
+    "type": "creature_bar",
+    "applies_to": "target",
+    "bar": {
+     "penalty": {
+      "mode": "DISADVANTAGE",
+      "vs": "source"
+     }
+    },
+    "label": "Disadvantage attacking the one who exposed it",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "watcher": "any_creature",
+    "mark": "Exposed",
+    "limit": "fight",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "until_end_of_next_turn"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "beneficial",
+        "count": 1,
+        "choose_instance": true,
+        "on_success": "end"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.hidden_focus_120_ft": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "self",
+   "requires_condition": "hidden"
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:core.martial_focus",
+    "flat": 1
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.keen_observation_sudden_acuity": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "self"
+  },
+  "effects": [
+   {
+    "type": "search"
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.lurker_reaction_expend_focus": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.magical_cognizance_10_ft": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 10
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.notice_profiling_120_ft": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "While Focused, immediately know whenever a creature tries to Analyze or scan you",
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.reflexive_stealth_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You succeed on a Dexterity save against an area",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "own_save_succeeded",
+    "save_abilities": [
+     "dex"
+    ],
+    "where": {
+     "against": [
+      "area"
+     ]
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "basic_action",
+    "action": "hide",
+    "applies_to": "self",
+    "inside": "anywhere"
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#adroit_focus": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "watcher": "any_creature",
+    "on": "enemy",
+    "mark": "Analyzed",
+    "effects": [
+     {
+      "type": "state",
+      "name": "adroit_focus",
+      "applies_to": "self",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "if_state",
+    "names": [
+     "adroit_focus"
+    ],
+    "applies_to": "self",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Adroit Focus",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When a creature Analyzed by you is reduced to 0 Hit Points",
+     "requirement": null,
+     "trigger_reading": {
+      "kind": "any_drop_to_zero",
+      "where": {
+       "on": "enemy"
+      },
+      "requires_mark": "Analyzed"
+     }
+    },
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#assault_analysis": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#discern_tells": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#exploit_weakness": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Analyzed",
+    "weapon": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "none",
+        "inherit_damage_type": true,
+        "on_hit_bonus": null,
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          6
+         ],
+         [
+          5,
+          9,
+          3,
+          6
+         ],
+         [
+          10,
+          14,
+          4,
+          6
+         ],
+         [
+          15,
+          40,
+          5,
+          6
+         ]
+        ]
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#find_gap": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#follow_footwork": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an Analyzed foe you see moves",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "requires_mark": "Analyzed"
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Toward it",
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "toward",
+      "distance_ft": "half_speed"
+     },
+     {
+      "type": "paid_option",
+      "name": "Follow Footwork: expend Martial Focus for your full Speed",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.martial_focus",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "reaction_move",
+        "applies_to": "self",
+        "direction": "toward",
+        "distance_ft": "half_speed"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Away from it",
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "away",
+      "distance_ft": "half_speed"
+     },
+     {
+      "type": "paid_option",
+      "name": "Follow Footwork: expend Martial Focus for your full Speed",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.martial_focus",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "reaction_move",
+        "applies_to": "self",
+        "direction": "away",
+        "distance_ft": "half_speed"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "requires_mark": "Analyzed"
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "formula": "half_pb",
+    "duration": "triggering_attack"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#part_breaker": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "On a hit against an Analyzed foe",
+   "trigger_reading": {
+    "kind": "own_hit",
+    "requires_mark": "Analyzed"
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "rider_menu",
+      "id": "part_breaker",
+      "count": 1,
+      "label": "Part-Breaker",
+      "options": [
+       {
+        "id": "speed",
+        "label": "Halve its Speed",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "halved": true,
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "reactions",
+        "label": "It loses its Reactions",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "id": "attack",
+        "label": "Disadvantage on its next attack",
+        "effects": [
+         {
+          "type": "next_d20_mode",
+          "applies_to": "target",
+          "mode": "DISADVANTAGE",
+          "kinds": [
+           "attack"
+          ],
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#persistent_analysis": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "set": {
+     "use_limit": null
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#prognosis": {
+  "activation": {
+   "economy": "passive",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "weapon": true,
+    "mark": "Analyzed",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "healing_reduction",
+        "amount": "none",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": false
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#sabotage_mobility": {
+  "activation": {
+   "economy": "passive",
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Analyzed",
+    "weapon": true,
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "formula": "-5*key",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#thorough_analysis": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#worthy_opponent": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.sense_and_resist_scrying_30_ft": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "saves against it",
+    "evidence": "Advantage on saves against it",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "self",
+    "self": "stalking",
+    "within_ft": 120,
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "shifty_poison",
+      "condition_label": "Disadvantage on saves against the poisoner's poisons and diseases",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "against": [
+         "disease",
+         "diseased",
+         "poison",
+         "poisoned",
+         "damage:poison"
+        ],
+        "of_source": true
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Tremorsense",
+    "effects": [
+     {
+      "type": "gain_sense",
+      "sense": "tremorsense",
+      "range_by_cl": [
+       [
+        1,
+        4,
+        15
+       ],
+       [
+        5,
+        9,
+        30
+       ],
+       [
+        10,
+        14,
+        45
+       ],
+       [
+        15,
+        40,
+        60
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Blindsight (expend Martial Focus)",
+    "effects": [
+     {
+      "type": "gain_sense",
+      "sense": "blindsight",
+      "range_by_cl": [
+       [
+        1,
+        4,
+        15
+       ],
+       [
+        5,
+        9,
+        30
+       ],
+       [
+        10,
+        14,
+        45
+       ],
+       [
+        15,
+        40,
+        60
+       ]
+      ],
+      "expend": "martial_focus"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#heaven_watching_survey": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#no_footstep_escapes_the_world": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#phantom_erasure": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "invisible",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "condition",
+    "condition": "phantom_erasure",
+    "condition_data": {
+     "rule": {
+      "undetectable": true
+     }
+    },
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "Phantom Erasure",
+    "label": "Phantom Erasure",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "while": "Phantom Erasure",
+    "effects": [
+     {
+      "type": "basic_action",
+      "action": "hide",
+      "applies_to": "self",
+      "inside": "anywhere"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 120,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.strike_between_breaths": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": "hidden"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "reach",
+   "weapon_delivery": {
+    "kind": "any"
+   }
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_state": "marked Analyzed"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked Lowest Save"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str_or_dex_or_con_or_int_or_wis_or_cha",
+        "worse": true,
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "stunned",
+          "applies_to": "target",
+          "duration": "until_end_of_its_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_its_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "weapon_delivery": {
+   "kind": "any",
+   "family": null,
+   "special_attack": false
+  },
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "THE_HIDDEN_EYE_BASE_ANALYZE"
+    ],
+    "rows": {
+     "contest_against": {
+      "on_success": [
+       {
+        "type": "paid_option",
+        "name": "Learn lowest save",
+        "ways": [
+         []
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Lowest Save",
+          "applies_to": "target",
+          "duration": {
+           "kind": "hours",
+           "amount": 24
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.trained_awareness_repeatable": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.the_hidden_eye.unblinking_phantom_omniscience_sovereign_hidden_eye_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "Unblinking Phantom Omniscience",
+    "label": "Unblinking Phantom Omniscience",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Analyzed",
+    "weapon": true,
+    "while": "Unblinking Phantom Omniscience",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 3,
+       "sides": 8
+      }
+     }
+    ]
+   },
+   {
+    "type": "gain_sense",
+    "sense": "truesight",
+    "range_ft": 120,
+    "duration": "one_minute"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "roll_target": {
+     "kind": "attack",
+     "mark": "Analyzed"
+    },
+    "on": "attack rolls against Analyzed foes"
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "while": "Unblinking Phantom Omniscience",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": 120,
+      "sight": true,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Analyzed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "target_cover_ignored",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "while": "Unblinking Phantom Omniscience",
+    "optional": true,
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10
+     },
+     {
+      "type": "basic_action",
+      "action": "hide",
+      "applies_to": "self",
+      "inside": "covered"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.the_hidden_eye.vanish_step_expend_focus": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "basic_action",
+    "action": "hide",
+    "applies_to": "self",
+    "inside": "obscured"
+   }
+  ]
+ },
+ "version.the_hidden_eye.hidden_eyes": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "self": "hidden",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        6
+       ],
+       [
+        5,
+        9,
+        2,
+        6
+       ],
+       [
+        10,
+        14,
+        3,
+        6
+       ],
+       [
+        15,
+        40,
+        4,
+        6
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze",
+    "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes"
+   ],
+   "without": [
+    "THE_HIDDEN_EYE_BASE_ANALYZE"
+   ],
+   "gives": [
+    {
+     "of": [
+      "TAL_THE_HIDDEN_EYE_FAST_STEALTH"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.the_hidden_eye.vanish_step_expend_focus"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

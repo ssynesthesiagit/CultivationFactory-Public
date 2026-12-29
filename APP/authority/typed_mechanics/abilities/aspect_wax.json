@@ -1,0 +1,6369 @@
+{
+ "TAL_WAX_CLINGING_SEAL": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Press Seal",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_WAX_FLOWING_WAX_STEP": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "ignore_difficult",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "state",
+    "name": "flowing_wax_step",
+    "applies_to": "self",
+    "label": "Flowing Wax Step: leaves Soft Wax behind",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "unprovoking": "marked Impressed|inside soft wax"
+    },
+    "trail": {
+     "name": "Soft Wax",
+     "terrain": "soft wax",
+     "difficult": "hostile",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Impressed",
+         "applies_to": "target",
+         "duration": {
+          "kind": "one_minute"
+         }
+        }
+       ]
+      }
+     ],
+     "duration": {
+      "kind": "until_start_of_your_next_turn"
+     }
+    }
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": "speed"
+   }
+  ]
+ },
+ "TAL_WAX_LIVING_WAX_FORM": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "waxen_set",
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "to": "actor",
+    "on": "self",
+    "melee": true,
+    "by": "enemy",
+    "while": "waxen_wick",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "mark",
+      "mark": "Impressed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "of": [
+     "WAX_BASE_SCALDING_WAX"
+    ],
+    "while": "waxen_wick",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "on": "self",
+    "condition": "state.living_wax_form",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.waxen_soft"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.waxen_set"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.waxen_wick"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Soft Body",
+    "effects": [
+     {
+      "type": "state",
+      "name": "living_wax_form",
+      "label": "Living Wax Form",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "waxen_soft",
+      "label": "Living Wax Form: Soft Body",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends": [
+       "waxen_set",
+       "waxen_wick"
+      ],
+      "rule": {
+       "condition_immunities": [
+        "grappled",
+        "restrained"
+       ],
+       "damage_resistances": [
+        "bludgeoning",
+        "piercing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Set Body",
+    "effects": [
+     {
+      "type": "state",
+      "name": "living_wax_form",
+      "label": "Living Wax Form",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "waxen_set",
+      "label": "Living Wax Form: Set Body",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends": [
+       "waxen_soft",
+       "waxen_wick"
+      ],
+      "rule": {
+       "condition_immunities": [
+        "forced_movement",
+        "prone"
+       ],
+       "ac_bonus": 2
+      }
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "3*cl"
+     }
+    ]
+   },
+   {
+    "label": "Wick Body",
+    "effects": [
+     {
+      "type": "state",
+      "name": "living_wax_form",
+      "label": "Living Wax Form",
+      "applies_to": "self",
+      "duration": "one_minute"
+     },
+     {
+      "type": "state",
+      "name": "waxen_wick",
+      "label": "Living Wax Form: Wick Body",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends": [
+       "waxen_soft",
+       "waxen_set"
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 10,
+  "while_active": [
+   {
+    "name": "Switch to Soft Body",
+    "state": "living_wax_form",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "waxen_soft",
+      "label": "Living Wax Form: Soft Body",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends": [
+       "waxen_set",
+       "waxen_wick"
+      ],
+      "rule": {
+       "condition_immunities": [
+        "grappled",
+        "restrained"
+       ],
+       "damage_resistances": [
+        "bludgeoning",
+        "piercing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "Switch to Set Body",
+    "state": "living_wax_form",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "waxen_set",
+      "label": "Living Wax Form: Set Body",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends": [
+       "waxen_soft",
+       "waxen_wick"
+      ],
+      "rule": {
+       "condition_immunities": [
+        "forced_movement",
+        "prone"
+       ],
+       "ac_bonus": 2
+      }
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "3*cl"
+     }
+    ]
+   },
+   {
+    "name": "Switch to Wick Body",
+    "state": "living_wax_form",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "waxen_wick",
+      "label": "Living Wax Form: Wick Body",
+      "applies_to": "self",
+      "duration": "one_minute",
+      "ends": [
+       "waxen_soft",
+       "waxen_set"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_WAX_MOLD_WAX": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "square",
+   "size_ft": 10
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "area": {
+     "shape": "square",
+     "size_ft": 10,
+     "size_ft_by_cl": [
+      [
+       5,
+       9,
+       15
+      ],
+      [
+       10,
+       14,
+       20
+      ],
+      [
+       15,
+       99,
+       25
+      ]
+     ],
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "ed24333c12779852d8670a41a85b4cbc0550c1d287965c074d0cadcfec8461ec": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "ability": "none",
+      "applies_to": "enemies_in_area",
+      "condition": "none",
+      "difficult": "hostile",
+      "distance_ft": 10,
+      "duration": "concentration",
+      "on": "",
+      "triggers": [
+       {
+        "effects": [
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Impressed",
+          "duration": {
+           "kind": "one_minute"
+          }
+         }
+        ],
+        "on": [
+         "enter",
+         "start"
+        ],
+        "who": "hostile"
+       }
+      ],
+      "type": "zone",
+      "profile": {
+       "counts_as": "soft wax"
+      }
+     }
+    ],
+    "label": "Soft Spread"
+   },
+   {
+    "label": "Set Shape",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "duration": "concentration",
+      "wall": {
+       "length_ft": 10,
+       "length_by_cl": [
+        [
+         1,
+         10
+        ],
+        [
+         5,
+         20
+        ],
+        [
+         10,
+         30
+        ],
+        [
+         15,
+         40
+        ]
+       ],
+       "thick_ft": 5,
+       "height_ft": 5,
+       "material": "wax",
+       "blocks_movement": true,
+       "see_through": false,
+       "object": {
+        "ac": "12+pb",
+        "hp": "10+3*cl",
+        "scope": "section",
+        "immune": [
+         "POISON",
+         "PSYCHIC"
+        ],
+        "vulnerable": [
+         "FIRE"
+        ]
+       }
+      },
+      "profile": {
+       "counts_as": "set wax"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_WAX_PRESS_SEAL": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_success": [],
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Wax Seal",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "mark:Wax Seal"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics"
+      },
+      "help": true,
+      "name": "Tear off the Wax Seal"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Clinging Seal",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_success": [],
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Wax Seal",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        },
+        "speed_delta": -15
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "mark:Wax Seal"
+        ],
+        "kind": "check",
+        "abilities": [
+         "STR",
+         "DEX"
+        ],
+        "skills": {
+         "STR": "Athletics"
+        },
+        "help": true,
+        "name": "Tear off the Wax Seal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Witness Seal",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_success": [],
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Wax Seal",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Witness Seal",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "mark:Wax Seal"
+        ],
+        "kind": "check",
+        "abilities": [
+         "STR",
+         "DEX"
+        ],
+        "skills": {
+         "STR": "Athletics"
+        },
+        "help": true,
+        "name": "Tear off the Wax Seal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Seal an ally",
+    "who": "ally",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Wax Seal",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Witness Seal on an ally",
+    "who": "ally",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Wax Seal",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Witness Seal",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Closing Seal",
+    "target": {},
+    "effects": [
+     {
+      "type": "seal_object",
+      "force": [
+       "strength",
+       "tools"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_WAX_SEAL_WOUND": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "target",
+    "condition": "none",
+    "damage_types": [],
+    "dice": {
+     "bonus": null,
+     "bonus_formula": null,
+     "count": 1,
+     "count_formula": null,
+     "sides": 8
+    },
+    "distance_ft": 0,
+    "duration": "special",
+    "flat": 0,
+    "formula": "pb+key",
+    "on": "",
+    "type": "temp_hp",
+    "dice_by_cl": [
+     [
+      1,
+      4,
+      1,
+      8
+     ],
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ]
+   },
+   {
+    "type": "repeat_save",
+    "applies_to": "target",
+    "conditions": [
+     "bleeding",
+     "burning"
+    ],
+    "count": 1,
+    "advantage": true
+   }
+  ]
+ },
+ "TAL_WAX_WAXEN_SHELL": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "text:2 x your Proficiency Bonus + your key ability modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "forced_movement",
+      "grappled",
+      "prone"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against forced movement, Grappled, and Prone"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "saving throws against forced movement, Grappled, and Prone",
+    "expires_on": "TEMP_HP_GONE"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "target",
+    "flat": 1,
+    "expires_on": "TEMP_HP_GONE"
+   }
+  ]
+ },
+ "WAX_BASE_KINDLE_WAX": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "requires_mark": "Wax Seal",
+   "text": "a creature bearing your Wax Seal"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Release Seal (enemy)",
+    "target": {
+     "requires_mark": "Wax Seal",
+     "text": "a creature bearing your Wax Seal"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wax Seal",
+      "applies_to": "target"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        99,
+        4,
+        8
+       ]
+      ],
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Release Seal (ally)",
+    "target": {
+     "requires_mark": "Wax Seal",
+     "text": "a creature bearing your Wax Seal"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wax Seal",
+      "applies_to": "target"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "2*pb+key",
+      "flat": 0,
+      "duration": "one_minute"
+     }
+    ]
+   },
+   {
+    "label": "Candleflare",
+    "target": {
+     "requires_mark": "Wax Seal",
+     "text": "a creature bearing your Wax Seal",
+     "kind": "enemy"
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wax Seal",
+      "applies_to": "target"
+     },
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          99,
+          4,
+          8
+         ]
+        ],
+        "damage_types": [
+         "fire"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "sight": false,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            99,
+            4,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ],
+          "formula": "key_ability_modifier"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire"
+          ]
+         }
+        ]
+       }
+      ],
+      "within_ft_of_first": 10,
+      "range_from_user": false,
+      "choose": false
+     }
+    ]
+   },
+   {
+    "label": "Smoke Puff",
+    "target": {
+     "requires_mark": "Wax Seal",
+     "text": "a creature bearing your Wax Seal",
+     "any_side": true
+    },
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wax Seal",
+      "applies_to": "target"
+     },
+     {
+      "type": "zone",
+      "zone_spec": {
+       "shape": "sphere",
+       "size_ft": 10,
+       "center": "impact",
+       "obscured": "heavy",
+       "duration": {
+        "kind": "until_start_of_next_turn",
+        "amount": 1
+       },
+       "visual": {
+        "obscured": "heavy",
+        "material": "smoke"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "label": "Candleflare from a wax form or candle",
+    "target": null,
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "soft wax|set wax|wax candle",
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "22e05599b05f10e3265af6f20526006ee551230dbaccccfd450bec3550046165": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "soft wax|set wax|wax candle",
+      "within_ft": 10,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ],
+          "damage_types": [
+           "fire"
+          ],
+          "formula": "key_ability_modifier"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Smoke Puff from a wax form or candle",
+    "target": null,
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "on_own": "soft wax|set wax|wax candle"
+    },
+    "effects": [
+     {
+      "type": "change_ground",
+      "from": "soft wax|set wax|wax candle"
+     },
+     {
+      "type": "zone",
+      "zone_spec": {
+       "shape": "sphere",
+       "size_ft": 10,
+       "center": "impact",
+       "obscured": "heavy",
+       "duration": {
+        "kind": "until_start_of_next_turn",
+        "amount": 1
+       },
+       "visual": {
+        "obscured": "heavy",
+        "material": "smoke"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "WAX_BASE_SCALDING_WAX": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        19,
+        4,
+        8
+       ],
+       [
+        20,
+        99,
+        5,
+        8
+       ]
+      ],
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "formula": "key_ability_modifier"
+     },
+     {
+      "type": "choose_effects",
+      "options": [
+       {
+        "label": "Slow",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": -10,
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Soft Wax",
+        "effects": [
+         {
+          "type": "zone",
+          "zone_spec": {
+           "shape": "square",
+           "size_ft": 5,
+           "center": "impact",
+           "difficult": "hostile",
+           "obscured": null,
+           "duration": {
+            "kind": "until_start_of_next_turn",
+            "amount": 1
+           },
+           "triggers": [
+            {
+             "on": [
+              "enter",
+              "start"
+             ],
+             "who": "hostile",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Impressed",
+               "applies_to": "target",
+               "duration": {
+                "kind": "one_minute"
+               }
+              }
+             ]
+            }
+           ],
+           "visual": {
+            "material": "wax"
+           }
+          },
+          "profile": {
+           "counts_as": "soft wax"
+          }
+         }
+        ]
+       },
+       {
+        "label": "Fire, if already Impressed",
+        "effects": [
+         {
+          "type": "if_marked",
+          "mark": "Impressed",
+          "effects": [
+           {
+            "type": "extra_damage",
+            "applies_to": "target",
+            "flat": 0,
+            "formula": "pb",
+            "damage_types": [
+             "fire"
+            ],
+            "on_hit_bonus": null
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Impressed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.wax.a_mold_for_the_wound": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "an Impressed ally within 60 feet takes damage",
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "range_ft": 60,
+     "where": {
+      "subject": "marked Impressed"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Wax Seal",
+    "applies_to": "ally",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "state",
+    "name": "wound_mold",
+    "applies_to": "ally",
+    "label": "A Mold for the Wound",
+    "holds": "trigger_damage",
+    "most": "4*cl",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "mark": "Wax Seal",
+    "of": [
+     "WAX_BASE_KINDLE_WAX"
+    ],
+    "lent_to": "wound_mold",
+    "on": "self",
+    "while": "wound_mold",
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "formula": "held_in_wound_mold"
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "self",
+      "conditions": [
+       "state.wound_mold"
+      ],
+      "select": "any"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.wax.adhesive_pool_mold_talent": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Soft Spread",
+   "requirement": null,
+   "trigger": "Enemies entering or starting their turn in your Soft Spread"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Soft Spread"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "Mold",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "zone",
+     "applies_to": "enemies_in_area",
+     "duration": "concentration",
+     "triggers": [
+      {
+       "on": [
+        "enter",
+        "start"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "str",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "speed",
+           "applies_to": "target",
+           "becomes": 0,
+           "expires_on": "START_OF_TARGET_NEXT_TURN"
+          },
+          {
+           "type": "mark",
+           "mark": "Impressed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.wax.candle_procession_wick_talent": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "difficult": false,
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "candlelight",
+      "who": "ally",
+      "name": "Candle Procession",
+      "modifiers": [
+       {
+        "field": "saving_throw_bonus",
+        "operation": "ADD",
+        "value": 1
+       }
+      ],
+      "reading": "+1 to saving throws and no slowing by Difficult Terrain near a candle.",
+      "rule": {
+       "ignore_difficult": true
+      }
+     }
+    ],
+    "profile": {
+     "counts_as": "wax candle"
+    },
+    "second_area": {
+     "size_ft": 10,
+     "within_ft": 60,
+     "shape": "sphere",
+     "count": 5
+    }
+   },
+   {
+    "type": "state",
+    "name": "candle_procession",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Move the Candles",
+    "state": "candle_procession",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "move_typed_area",
+      "applies_to": "self",
+      "area_source": "tianxia.talent.wax.candle_procession_wick_talent",
+      "distance_ft": 30,
+      "choice": "candle_procession",
+      "label": "Move your candles"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.clinging_lock_seal_augment": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_PRESS_SEAL"
+    ],
+    "options": [
+     {
+      "label": "Clinging Seal + Clinging Lock",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "mark",
+          "mark": "Wax Seal",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          },
+          "speed_delta": -15,
+          "rule": {
+           "no_dash": true,
+           "no_disengage": true
+          }
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "mark:Wax Seal"
+          ],
+          "kind": "check",
+          "abilities": [
+           "STR",
+           "DEX"
+          ],
+          "skills": {
+           "STR": "Athletics"
+          },
+          "help": true,
+          "name": "Tear off the Wax Seal"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.court_of_ten_thousand_candles_wax_domain": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "c75cccd8cae67e1636d4e5000560a33496ee70c329eb323cdce20cf8aae13edb": "allies",
+     "ca088ab1a52adc8422e17c885212ff3663522b0614c164ba1cc091e358b058de": "hostile",
+     "13b5fb5bba850cee19eecc7e8c91cf8acd85dfde6de6132b15b61e8012d08a3a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "forced_movement",
+    "applies_to": "ally",
+    "flat": -15,
+    "distance_ft": -15,
+    "duration": "concentration",
+    "deferred": true
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "difficult": "hostile",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "holds_marks": [
+     "Impressed"
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "double_pb"
+       }
+      ]
+     },
+     {
+      "on": [
+       "enter"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "mark",
+          "mark": "Wax Seal",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          },
+          "speed_delta": -15
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "recipient_text": "When an enemy starts its turn inside, it makes a Dexterity save."
+       }
+      ]
+     }
+    ],
+    "profile": {
+     "counts_as": "soft wax"
+    }
+   },
+   {
+    "type": "mark",
+    "mark": "Impressed",
+    "applies_to": "enemies_in_area",
+    "duration": {
+     "kind": "one_minute"
+    }
+   },
+   {
+    "type": "state",
+    "name": "wax_court",
+    "duration": "concentration",
+    "label": "Court of Ten Thousand Candles: allies in the court ignore your wax's Difficult Terrain"
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance#borrowed_countenance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance#greater_mold": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "options": [
+     {
+      "area": {
+       "shape": "square",
+       "size_ft": 5,
+       "size_ft_by_cl": [
+        [
+         5,
+         9,
+         10
+        ],
+        [
+         10,
+         14,
+         15
+        ],
+        [
+         15,
+         99,
+         20
+        ]
+       ],
+       "printed_recipient_seal": {
+        "inclusive": false,
+        "other_creatures": false,
+        "chosen": false,
+        "payload_scopes": {
+         "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
+        },
+        "cues": {
+         "enemy": true,
+         "allies": false,
+         "choice": false,
+         "in_area": false,
+         "self": false
+        }
+       }
+      },
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "difficult": "hostile",
+        "distance_ft": 10,
+        "duration": "concentration",
+        "on": "",
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Impressed",
+            "duration": {
+             "kind": "one_minute"
+            }
+           }
+          ],
+          "on": [
+           "enter",
+           "start"
+          ],
+          "who": "hostile"
+         }
+        ],
+        "type": "zone",
+        "profile": {
+         "counts_as": "soft wax"
+        },
+        "second_area": {
+         "size_ft_by_cl": [
+          [
+           5,
+           9,
+           10
+          ],
+          [
+           10,
+           14,
+           10
+          ],
+          [
+           15,
+           99,
+           15
+          ]
+         ],
+         "within_ft": 60
+        }
+       }
+      ],
+      "label": "Soft Spread in two areas"
+     },
+     {
+      "label": "Set Shape in two structures",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "duration": "concentration",
+        "wall": {
+         "length_ft": 10,
+         "length_by_cl": [
+          [
+           5,
+           10
+          ],
+          [
+           10,
+           15
+          ],
+          [
+           15,
+           20
+          ]
+         ],
+         "thick_ft": 5,
+         "height_ft": 5,
+         "material": "wax",
+         "blocks_movement": true,
+         "see_through": false,
+         "object": {
+          "ac": "12+pb",
+          "hp": "10+3*cl",
+          "scope": "section",
+          "immune": [
+           "POISON",
+           "PSYCHIC"
+          ],
+          "vulnerable": [
+           "FIRE"
+          ]
+         }
+        },
+        "profile": {
+         "counts_as": "set wax"
+        },
+        "second_area": {
+         "size_ft_by_cl": [
+          [
+           5,
+           9,
+           10
+          ],
+          [
+           10,
+           14,
+           15
+          ],
+          [
+           15,
+           99,
+           20
+          ]
+         ],
+         "within_ft": 60
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance#returning_wax": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When one of your Wax forms is destroyed by damage",
+   "requirement": null,
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "structure_destroyed",
+     "range_ft": 1000,
+     "any_subject": true,
+     "includes_self": true,
+     "where": {
+      "on": "self",
+      "of": [
+       "TAL_WAX_MOLD_WAX",
+       "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 1000
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Returning Wax",
+    "applies_to": "self",
+    "count": 1,
+    "options": [
+     {
+      "label": "Gain Temporary HP",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ]
+     },
+     {
+      "label": "Leave Soft Wax where it stood",
+      "effects": [
+       {
+        "type": "zone",
+        "zone_spec": {
+         "shape": "square",
+         "size_ft": 5,
+         "difficult": "hostile",
+         "profile": {
+          "counts_as": "soft wax"
+         },
+         "duration": {
+          "kind": "one_minute"
+         },
+         "triggers": [
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "who": "hostile",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Impressed",
+             "applies_to": "target",
+             "duration": {
+              "kind": "one_minute"
+             }
+            }
+           ]
+          }
+         ],
+         "visual": {
+          "material": "wax"
+         },
+         "center": "broken"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance#waxen_bulwark": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "wall": {
+     "inside": [
+      {
+       "id": "bulwark",
+       "who": "ally",
+       "beside": true,
+       "name": "Waxen Bulwark",
+       "rule": {
+        "cover": 2
+       },
+       "reading": "Half Cover while beside your rampart."
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "range_ft": 1000,
+      "sight": false,
+      "choose": false,
+      "exclude_self": false,
+      "requires_state": [
+       "near 10 set wax"
+      ],
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "2*pb"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.guiding_candle_wick_talent": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "any_creature",
+   "requires_mark": "Guiding Candle"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 20,
+    "range_ft": 15,
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "ignore_difficult",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "rolls": [
+       "attack",
+       "save"
+      ],
+      "roll": "attack",
+      "amount": "1d4",
+      "consume": "next",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX",
+     "TAL_WAX_PRESS_SEAL"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Guiding Candle",
+      "applies_to": "self",
+      "duration": {
+       "kind": "one_hour"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.hundred_seal_conflagration_wick_talent": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Every seal, candle and wax form",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "range_ft": 105,
+      "requires_state": [
+       "near 15 wax seal",
+       "near 15 soft wax",
+       "near 15 set wax",
+       "near 15 wax candle"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "harmful": true,
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "flat": 15,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 15,
+          "on": "",
+          "duration": "instant",
+          "direction": "away"
+         },
+         {
+          "type": "mark",
+          "mark": "Impressed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "disadvantage_if_marked": "Wax Seal",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "range_ft": 90,
+      "requires_mark": "Wax Seal",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Wax Seal",
+        "applies_to": "target",
+        "all": true
+       }
+      ]
+     },
+     {
+      "type": "end_areas",
+      "own": "soft wax"
+     },
+     {
+      "type": "end_areas",
+      "own": "set wax"
+     },
+     {
+      "type": "end_areas",
+      "own": "wax candle"
+     }
+    ]
+   },
+   {
+    "label": "Wax Seals only",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "range_ft": 105,
+      "requires_state": [
+       "near 15 wax seal"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "harmful": true,
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "flat": 15,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 15,
+          "on": "",
+          "duration": "instant",
+          "direction": "away"
+         },
+         {
+          "type": "mark",
+          "mark": "Impressed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "disadvantage_if_marked": "Wax Seal",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "range_ft": 90,
+      "requires_mark": "Wax Seal",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Wax Seal",
+        "applies_to": "target",
+        "all": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Candles and wax forms only",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "choose": false,
+      "range_ft": 105,
+      "requires_state": [
+       "near 15 soft wax",
+       "near 15 set wax",
+       "near 15 wax candle"
+      ],
+      "effects": [
+       {
+        "type": "save",
+        "harmful": true,
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "fire"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            10,
+            14,
+            8,
+            8
+           ],
+           [
+            15,
+            40,
+            10,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "flat": 15,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 15,
+          "on": "",
+          "duration": "instant",
+          "direction": "away"
+         },
+         {
+          "type": "mark",
+          "mark": "Impressed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ],
+        "disadvantage_if_marked": "Wax Seal",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "end_areas",
+      "own": "soft wax"
+     },
+     {
+      "type": "end_areas",
+      "own": "set wax"
+     },
+     {
+      "type": "end_areas",
+      "own": "wax candle"
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.wax.medicinal_wax_augment": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "self",
+    "subject": "numbing_wax",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "numbing_wax"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "on": "ally",
+    "subject": "numbing_wax",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "numbing_wax"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_SEAL_WOUND",
+     "TAL_WAX_WAXEN_SHELL"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Cooling",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "save",
+           "against": [
+            "damage:fire",
+            "damage:poison",
+            "poisoned",
+            "disease"
+           ]
+          },
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Stimulating",
+        "effects": [
+         {
+          "type": "speed",
+          "applies_to": "target",
+          "flat": 10,
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Numbing",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "numbing_wax",
+          "applies_to": "target",
+          "condition_data": {
+           "label": "Numbing wax: the next damage it takes is reduced"
+          },
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Numbing wax",
+    "free": true,
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger": null,
+     "trigger_events": null,
+     "trigger_qualifiers": null,
+     "modifies": null,
+     "trigger_reading": [
+      {
+       "kind": "damaged",
+       "where": {
+        "self": "numbing_wax"
+       }
+      },
+      {
+       "kind": "ally_damaged",
+       "range_ft": 1000,
+       "where": {
+        "subject": "numbing_wax"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "target",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.melting_rebuke_wick_talent": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "A creature within 10 ft of your Wax damages it, touches a Witness Seal, or attempts to remove a Wax Seal",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "trigger_reading": [
+    {
+     "kind": "structure_damaged",
+     "range_ft": 1000,
+     "where": {
+      "on": "self",
+      "of": [
+       "TAL_WAX_MOLD_WAX",
+       "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold"
+      ],
+      "actor": "near 10 soft wax|near 10 set wax"
+     }
+    },
+    {
+     "kind": "ally_hit",
+     "range_ft": 1000,
+     "includes_self": true,
+     "melee_reach": true,
+     "requires_mark": "Witness Seal",
+     "mark_on": "subject"
+    },
+    {
+     "kind": "creature_acts",
+     "economies": [
+      "ACTION"
+     ],
+     "range_ft": 1000,
+     "requires_mark": "Wax Seal",
+     "where": {
+      "of": [
+       "system:combat.escape_option.self"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        3,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "mark",
+      "mark": "Impressed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_its_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "target"
+   }
+  ]
+ },
+ "tianxia.talent.wax.molten_snare_mold_talent": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "about": "actor",
+    "on": "enemy",
+    "subject": [
+     "boiling_wax",
+     "near soft wax"
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "forced_moved",
+    "on": "enemy",
+    "subject": [
+     "boiling_wax",
+     "near soft wax"
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "fire"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "from_cl": 5,
+    "options": [
+     {
+      "area": {
+       "shape": "square",
+       "size_ft": 10,
+       "size_ft_by_cl": [
+        [
+         5,
+         9,
+         15
+        ],
+        [
+         10,
+         14,
+         20
+        ],
+        [
+         15,
+         99,
+         25
+        ]
+       ],
+       "printed_recipient_seal": {
+        "inclusive": false,
+        "other_creatures": false,
+        "chosen": false,
+        "payload_scopes": {
+         "200193e1e2c66ed3f3324849b6c9b64b139ee2d3dd0cf844957a9d982f2cc46d": "hostile"
+        },
+        "cues": {
+         "enemy": true,
+         "allies": false,
+         "choice": false,
+         "in_area": false,
+         "self": false
+        }
+       }
+      },
+      "effects": [
+       {
+        "ability": "none",
+        "applies_to": "enemies_in_area",
+        "condition": "none",
+        "difficult": "hostile",
+        "distance_ft": 10,
+        "duration": "concentration",
+        "on": "",
+        "triggers": [
+         {
+          "effects": [
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "Impressed",
+            "duration": {
+             "kind": "one_minute"
+            }
+           }
+          ],
+          "on": [
+           "enter",
+           "start"
+          ],
+          "who": "hostile"
+         },
+         {
+          "on": [
+           "enter",
+           "start",
+           "traverse"
+          ],
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "save",
+            "ability": "dex",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 3,
+               "sides": 8
+              },
+              "dice_by_cl": [
+               [
+                1,
+                9,
+                3,
+                8
+               ],
+               [
+                10,
+                14,
+                5,
+                8
+               ],
+               [
+                15,
+                99,
+                7,
+                8
+               ]
+              ],
+              "damage_types": [
+               "fire"
+              ]
+             },
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "halved": true,
+              "duration": "until_start_of_its_next_turn",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "half_damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 3,
+               "sides": 8
+              },
+              "damage_types": [
+               "fire"
+              ]
+             }
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "boiling_wax",
+            "applies_to": "target",
+            "condition_data": {
+             "label": "Boiling wax: moving in it burns"
+            },
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         }
+        ],
+        "type": "zone",
+        "profile": {
+         "counts_as": "soft wax"
+        }
+       }
+      ],
+      "label": "Soft Spread + Molten Snare",
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 2
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#effigy_of_the_absent": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "days",
+   "amount": 7,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#palace_raised_from_one_drip": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#sealed_archive": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "days",
+   "amount": 30,
+   "concentration": false
+  },
+  "preparation_time": "1 hour",
+  "effects": []
+ },
+ "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#unmelting_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "options": [
+     {
+      "label": "Set Shape + Unmelting Scripture",
+      "effects": [
+       {
+        "type": "zone",
+        "applies_to": "self",
+        "duration": "concentration",
+        "wall": {
+         "length_ft": 10,
+         "length_by_cl": [
+          [
+           1,
+           10
+          ],
+          [
+           5,
+           20
+          ],
+          [
+           10,
+           30
+          ],
+          [
+           15,
+           40
+          ]
+         ],
+         "thick_ft": 5,
+         "height_ft": 5,
+         "material": "wax",
+         "blocks_movement": true,
+         "see_through": false,
+         "object": {
+          "ac": "12+pb",
+          "hp": "10+3*cl",
+          "scope": "section",
+          "immune": [
+           "POISON",
+           "PSYCHIC",
+           "FIRE"
+          ],
+          "vulnerable": []
+         }
+        },
+        "profile": {
+         "counts_as": "set wax"
+        }
+       }
+      ],
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 2
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.wax.wax_tomb_seal_talent"
+    ],
+    "options": [
+     {
+      "label": "Wax Tomb + Unmelting Scripture",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 6,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "condition": "restrained",
+          "applies_to": "target",
+          "duration": "concentration"
+         },
+         {
+          "type": "condition",
+          "condition": "blinded",
+          "applies_to": "target",
+          "duration": "concentration"
+         },
+         {
+          "type": "bound_object",
+          "kind": "shell",
+          "name": "Wax Tomb",
+          "material": "wax",
+          "ac": "12+pb",
+          "hp": "10+3*cl",
+          "guards": [
+           "restrained",
+           "blinded"
+          ],
+          "resist": [
+           "BLUDGEONING",
+           "PIERCING",
+           "SLASHING"
+          ],
+          "immune": [
+           "POISON",
+           "PSYCHIC",
+           "FIRE"
+          ]
+         },
+         {
+          "type": "escape_option",
+          "guards": [
+           "restrained",
+           "blinded"
+          ],
+          "kind": "save",
+          "abilities": [
+           "STR"
+          ],
+          "name": "Wax Tomb"
+         },
+         {
+          "type": "periodic_damage_state",
+          "name": "Wax Tomb",
+          "label": "Wax Tomb: 3d8 Fire at the start of each of its turns while Restrained",
+          "applies_to": "target",
+          "duration": "concentration",
+          "requires_condition": "restrained",
+          "damage": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 8
+            },
+            "damage_types": [
+             "fire"
+            ]
+           }
+          ]
+         },
+         {
+          "type": "mark",
+          "mark": "Impressed",
+          "applies_to": "target",
+          "duration": {
+           "kind": "one_minute"
+          }
+         },
+         {
+          "type": "mark",
+          "mark": "Wax Tomb",
+          "applies_to": "target",
+          "duration": {
+           "kind": "concentration"
+          }
+         },
+         {
+          "type": "state",
+          "name": "wax_tomb",
+          "label": "Wax Tomb",
+          "applies_to": "self",
+          "duration": "concentration"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         },
+         {
+          "type": "zone",
+          "zone_spec": {
+           "shape": "square",
+           "size_ft": 5,
+           "center": "impact",
+           "difficult": "hostile",
+           "obscured": null,
+           "duration": {
+            "kind": "concentration"
+           },
+           "triggers": [
+            {
+             "on": [
+              "enter",
+              "start"
+             ],
+             "who": "hostile",
+             "effects": [
+              {
+               "type": "mark",
+               "mark": "Impressed",
+               "applies_to": "target",
+               "duration": {
+                "kind": "one_minute"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          "profile": {
+           "counts_as": "soft wax"
+          }
+         }
+        ],
+        "max_size_cells": 3
+       }
+      ],
+      "cost": [
+       [
+        {
+         "resource": "cp",
+         "amount": 4
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.preserving_shroud_seal_of_preservation_seal_talent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wax.preserving_shroud_seal_of_preservation_seal_talent#preserving_shroud": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "ally",
+    "on": "saving throws against poison, disease, bleeding, and environmental hazards",
+    "duration": {
+     "kind": "scene"
+    },
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "poison",
+      "poisoned",
+      "disease",
+      "diseased",
+      "bleeding",
+      "environment"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against poison, disease, bleeding, and environmental hazards"
+     }
+    }
+   },
+   {
+    "type": "repeat_save",
+    "applies_to": "ally",
+    "conditions": [
+     "poisoned",
+     "diseased"
+    ],
+    "count": "1"
+   }
+  ]
+ },
+ "tianxia.talent.wax.preserving_shroud_seal_of_preservation_seal_talent#seal_of_preservation": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.wax.procession_of_wax_attendants_effigy_talent": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "summon",
+    "applies_to": "self",
+    "duration": "minutes",
+    "group": "wax_attendant"
+   },
+   {
+    "type": "on_event",
+    "event": "any_drop_to_zero",
+    "watcher": "any_creature",
+    "own_summon": "wax_attendant",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "any",
+      "within_ft_of_first": 10,
+      "exclude_first": true,
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 6
+          },
+          "damage_types": [
+           "fire"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "WAX_BASE_KINDLE_WAX"
+    ],
+    "options": [
+     {
+      "label": "Kindle a Wax Attendant",
+      "target": {
+       "kind": "any_creature",
+       "requires_state": "my wax_attendant"
+      },
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "who": "any",
+        "within_ft_of_first": 10,
+        "exclude_first": true,
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 3,
+             "sides": 6
+            },
+            "damage_types": [
+             "fire"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "sever_calls",
+        "applies_to": "target",
+        "of": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "if they teleport or turn Invisible"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "teleported",
+    "by": "any",
+    "mark": "Wax Seal",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wax Seal",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "invisible",
+    "on": "any",
+    "mark": "Wax Seal",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Wax Seal",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.sculpted_implements_smoke_wick": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "WAX_BASE_KINDLE_WAX"
+    ],
+    "set": {
+     "options": [
+      {
+       "label": "Release Seal (enemy)",
+       "target": {
+        "requires_mark": "Wax Seal",
+        "text": "a creature bearing your Wax Seal"
+       },
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Wax Seal",
+         "applies_to": "target"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 1,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           9,
+           2,
+           8
+          ],
+          [
+           10,
+           14,
+           3,
+           8
+          ],
+          [
+           15,
+           99,
+           4,
+           8
+          ]
+         ],
+         "formula": "pb",
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Release Seal (ally)",
+       "target": {
+        "requires_mark": "Wax Seal",
+        "text": "a creature bearing your Wax Seal"
+       },
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Wax Seal",
+         "applies_to": "target"
+        },
+        {
+         "type": "temp_hp",
+         "applies_to": "target",
+         "formula": "2*pb+key",
+         "flat": 0,
+         "duration": "one_minute"
+        }
+       ]
+      },
+      {
+       "label": "Candleflare",
+       "target": {
+        "requires_mark": "Wax Seal",
+        "text": "a creature bearing your Wax Seal"
+       },
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Wax Seal",
+         "applies_to": "target"
+        },
+        {
+         "type": "extra_targets",
+         "count": "any",
+         "within_ft": 10,
+         "who": "hostile",
+         "sight": false,
+         "prefer": "all_hostile",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               8
+              ],
+              [
+               5,
+               9,
+               2,
+               8
+              ],
+              [
+               10,
+               14,
+               3,
+               8
+              ],
+              [
+               15,
+               99,
+               4,
+               8
+              ]
+             ],
+             "damage_types": [
+              "fire"
+             ],
+             "formula": "key_ability_modifier"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "damage_types": [
+              "fire"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Smoke Puff",
+       "target": {
+        "requires_mark": "Wax Seal",
+        "text": "a creature bearing your Wax Seal",
+        "any_side": true
+       },
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "Wax Seal",
+         "applies_to": "target"
+        },
+        {
+         "type": "zone",
+         "zone_spec": {
+          "shape": "sphere",
+          "size_ft": 10,
+          "center": "impact",
+          "obscured": "heavy",
+          "duration": {
+           "kind": "until_start_of_next_turn",
+           "amount": 1
+          },
+          "visual": {
+           "obscured": "heavy",
+           "material": "smoke"
+          },
+          "becomes": {
+           "name": "Thinning smoke",
+           "obscured": "light",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "label": "Candleflare from a wax form or candle",
+       "target": null,
+       "area": {
+        "shape": "square",
+        "size_ft": 5,
+        "on_own": "soft wax|set wax|wax candle"
+       },
+       "effects": [
+        {
+         "type": "change_ground",
+         "from": "soft wax|set wax|wax candle",
+         "within_ft": 10,
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 1,
+              "sides": 8
+             },
+             "dice_by_cl": [
+              [
+               1,
+               4,
+               1,
+               8
+              ],
+              [
+               5,
+               9,
+               2,
+               8
+              ],
+              [
+               10,
+               14,
+               3,
+               8
+              ],
+              [
+               15,
+               40,
+               4,
+               8
+              ]
+             ],
+             "damage_types": [
+              "fire"
+             ],
+             "formula": "key_ability_modifier"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Smoke Puff from a wax form or candle",
+       "target": null,
+       "area": {
+        "shape": "square",
+        "size_ft": 5,
+        "on_own": "soft wax|set wax|wax candle"
+       },
+       "effects": [
+        {
+         "type": "change_ground",
+         "from": "soft wax|set wax|wax candle"
+        },
+        {
+         "type": "zone",
+         "zone_spec": {
+          "shape": "sphere",
+          "size_ft": 10,
+          "center": "impact",
+          "obscured": "heavy",
+          "duration": {
+           "kind": "until_start_of_next_turn",
+           "amount": 1
+          },
+          "visual": {
+           "obscured": "heavy",
+           "material": "smoke"
+          },
+          "becomes": {
+           "name": "Thinning smoke",
+           "obscured": "light",
+           "duration": {
+            "kind": "until_end_of_your_next_turn"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wax.searing_seal_wick_talent": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Kindle Wax",
+   "requirement": null,
+   "trigger": "When you kindle a Wax Seal on a hostile creature"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        5,
+        8
+       ],
+       [
+        10,
+        14,
+        7,
+        8
+       ],
+       [
+        15,
+        40,
+        9,
+        8
+       ]
+      ],
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "its next attack roll or saving throw",
+      "duration": "until_start_of_your_next_turn",
+      "roll_target": {
+       "kind": null
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "target"
+   }
+  ],
+  "modifier": {
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "dice_by_cl": [
+        [
+         5,
+         9,
+         5,
+         8
+        ],
+        [
+         10,
+         14,
+         7,
+         8
+        ],
+        [
+         15,
+         40,
+         9,
+         8
+        ]
+       ],
+       "dice": {
+        "count": 5,
+        "sides": 8
+       },
+       "duration": "instant"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Searing Seal",
+       "count": 1,
+       "options": [
+        {
+         "label": "Disadvantage on its next attack",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "next attack",
+           "roll_target": {
+            "kind": "attack",
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        },
+        {
+         "label": "Disadvantage on its next save",
+         "effects": [
+          {
+           "type": "disadvantage",
+           "applies_to": "target",
+           "on": "next save",
+           "roll_target": {
+            "kind": "save",
+            "next": true
+           },
+           "duration": "until_start_of_your_next_turn"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target",
+       "duration": "instant"
+      }
+     ],
+     "applies_to": "target"
+    }
+   ],
+   "extra_cp": 1,
+   "group": "",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "named",
+   "targets": [
+    "Kindle Wax"
+   ],
+   "when": "use",
+   "target_requires_mark": "Wax Seal"
+  }
+ },
+ "tianxia.talent.wax.sovereign_seal_of_the_chosen_shape_seal_talent": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "Shape of Stillness",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 11,
+         "sides": 10
+        },
+        "damage_types": [
+         "fire",
+         "force"
+        ]
+       },
+       {
+        "type": "ongoing",
+        "condition": "Shape of Stillness",
+        "applies_to": "target",
+        "rule": {
+         "speed_zero": true,
+         "no_teleport": true
+        },
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Shape of Truth",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "condition": "Shape of Truth",
+        "applies_to": "target",
+        "rule": {
+         "attacked_with": "ADVANTAGE"
+        },
+        "duration": "concentration",
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       },
+       {
+        "type": "deny_invisible",
+        "applies_to": "target",
+        "duration": "concentration",
+        "parent_condition": "shape of truth"
+       },
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "any",
+        "count": "all",
+        "conditions": [],
+        "kinds": [
+         "transformation"
+        ]
+       },
+       {
+        "type": "deny_effects",
+        "effect_types": [
+         "transformation"
+        ],
+        "applies_to": "target",
+        "evidence": "Cannot change shape",
+        "duration": "concentration",
+        "parent_condition": "shape of truth"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Shape of Preservation",
+    "who": "ally",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Shape of Preservation",
+      "applies_to": "ally",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Shape of Closure",
+    "target": {},
+    "effects": [
+     {
+      "type": "seal_object",
+      "force": [
+       "cultivation"
+      ],
+      "dc": "save_dc+5",
+      "opposed": true
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When the sealed ally would drop to 0 Hit Points",
+     "trigger_reading": {
+      "kind": "ally_drop_to_zero",
+      "range_ft": 60,
+      "includes_self": true,
+      "requires_mark": "Shape of Preservation",
+      "mark_on": "subject"
+     }
+    },
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "target",
+      "keep": "4*pb"
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Shape of Preservation",
+      "applies_to": "target"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Shed one condition",
+      "applies_to": "target",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Blinded",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "blinded"
+         }
+        ]
+       },
+       {
+        "label": "Charmed",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "charmed"
+         }
+        ]
+       },
+       {
+        "label": "Deafened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "deafened"
+         }
+        ]
+       },
+       {
+        "label": "Frightened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "frightened"
+         }
+        ]
+       },
+       {
+        "label": "Grappled",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "grappled"
+         }
+        ]
+       },
+       {
+        "label": "Paralyzed",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "paralyzed"
+         }
+        ]
+       },
+       {
+        "label": "Poisoned",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "poisoned"
+         }
+        ]
+       },
+       {
+        "label": "Prone",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "prone"
+         }
+        ]
+       },
+       {
+        "label": "Restrained",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "restrained"
+         }
+        ]
+       },
+       {
+        "label": "Stunned",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "stunned"
+         }
+        ]
+       },
+       {
+        "label": "Bleeding",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "bleeding"
+         }
+        ]
+       },
+       {
+        "label": "Burning",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "condition": "burning"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites#candle_procession_across_the_night": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites#candle_that_remembers_every_footstep": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.wax.sovereign_tracking_shelter_procession_rites#funeral_candle_shelter": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature within 60 feet would die",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per long rest per creature",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "target",
+    "keep": 1
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.wax.tempered_sealant_temper_talent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "wall": {
+     "object": {
+      "vulnerable": [],
+      "resist": [
+       "BLUDGEONING",
+       "PIERCING",
+       "SLASHING"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wax.the_effigy_holds_the_wick": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requires_state": "wax_effigy"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "enemy",
+   "requires_mark": "Impressed"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "on_summon",
+      "summon": "wax_attendant",
+      "act": "attack0",
+      "at": "target",
+      "all": true
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "on_summon",
+      "summon": "wax_attendant",
+      "act": "attack0",
+      "at": "target",
+      "choose": "Wax Grasp"
+     }
+    ]
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.wax_effigy"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.wax.the_last_candle_refuses_to_forget_the_departed_domain_preservation_miracle": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week *(or renewed by completing a major act of remembrance/justice)*",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "harmful": true,
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "dice": {
+       "count": 16,
+       "sides": 10
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Impressed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "scene"
+      }
+     },
+     {
+      "type": "exposed",
+      "benefits": "invisible",
+      "against": "anyone",
+      "applies_to": "target",
+      "duration": "one_minute"
+     },
+     {
+      "type": "suppress_resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "acid",
+       "bludgeoning",
+       "cold",
+       "fire",
+       "force",
+       "lightning",
+       "necrotic",
+       "piercing",
+       "poison",
+       "psychic",
+       "radiant",
+       "slashing",
+       "thunder"
+      ],
+      "duration": "one_minute"
+     },
+     {
+      "type": "ongoing",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      },
+      "rule": {},
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "fire"
+        ],
+        "dice": {
+         "count": 5,
+         "sides": 10
+        }
+       }
+      ]
+     },
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "count": "all",
+      "conditions": [],
+      "kinds": [
+       "transformation"
+      ]
+     },
+     {
+      "type": "deny_effects",
+      "effect_types": [
+       "transformation"
+      ],
+      "applies_to": "target",
+      "evidence": "Cannot change shape",
+      "duration": "one_minute"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "dice": {
+       "count": 8,
+       "sides": 10
+      }
+     },
+     {
+      "type": "exposed",
+      "benefits": "invisible",
+      "against": "anyone",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.wax.thousand_faced_wax_sovereign_effigy_sealing_apex": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "roll_target": {
+     "kind": null,
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "all disguise, seal-analysis, and identity checks",
+    "duration": "special"
+   },
+   {
+    "type": "state",
+    "name": "thousand_faced_wax_sovereign",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 10
+    },
+    "free_use": [
+     {
+      "of": [
+       "Press Seal"
+      ],
+      "once": "turn",
+      "costless": true
+     },
+     {
+      "of": [
+       "Kindle Wax"
+      ],
+      "once": "turn",
+      "keep_economy": true,
+      "costless": true
+     }
+    ]
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 10
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "damage_types": [
+     "fire"
+    ],
+    "conditions": [
+     "grappled",
+     "restrained",
+     "prone"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 10
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.wax.thousand_faced_wax_sovereign_effigy_sealing_apex"
+    ],
+    "options": [
+     {
+      "label": "Action",
+      "effects": []
+     },
+     {
+      "label": "Bonus Action",
+      "effects": [],
+      "economy": "bonus_action"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When an attack hits you",
+     "trigger_reading": {
+      "kind": "damaged",
+      "where": {
+       "while": "thousand_faced_wax_sovereign"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "formula": "key_ability_modifier",
+      "on": "reduce the triggering damage"
+     },
+     {
+      "type": "mark",
+      "mark": "Impressed",
+      "applies_to": "attacker",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.wax_cage_mold_talent": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One Huge or smaller creature"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "concentration"
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "restrained"
+      ],
+      "kind": "check",
+      "abilities": [
+       "STR",
+       "DEX"
+      ],
+      "skills": {
+       "STR": "Athletics",
+       "DEX": "Acrobatics"
+      },
+      "name": "Wax Cage"
+     },
+     {
+      "type": "mark",
+      "mark": "Impressed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "direction": "away"
+     }
+    ],
+    "max_size_cells": 3
+   }
+  ]
+ },
+ "tianxia.talent.wax.wax_effigy_effigy_talent": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "wax_effigy",
+    "label": "Wax Effigy",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Prick the Wax Effigy",
+    "state": "wax_effigy",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "text": "One creature bearing your Impressed mark",
+     "requires_mark": "Impressed"
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire",
+         "psychic"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "next": true
+        },
+        "on": "its next saving throw against a Wax talent",
+        "expires_on": "END_OF_CURRENT_TURN"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.wax_mask_effigy_rite": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "Deception and Disguise checks",
+    "evidence": "Advantage on Deception and Disguise checks",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Deception"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "deception and disguise checks"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wax.wax_rampart_mold_talent": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "wall": {
+     "cover": true,
+     "move_cost": 2,
+     "blocks_movement": false,
+     "plus": {
+      "hp": "2*cl"
+     }
+    }
+   },
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "from_cl": 5,
+    "wall": {
+     "cover": "three_quarters"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.wax.wax_tomb_seal_talent": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One Huge or smaller creature"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire",
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "restrained",
+      "applies_to": "target",
+      "duration": "concentration"
+     },
+     {
+      "type": "condition",
+      "condition": "blinded",
+      "applies_to": "target",
+      "duration": "concentration"
+     },
+     {
+      "type": "bound_object",
+      "kind": "shell",
+      "name": "Wax Tomb",
+      "material": "wax",
+      "ac": "12+pb",
+      "hp": "10+3*cl",
+      "guards": [
+       "restrained",
+       "blinded"
+      ],
+      "resist": [
+       "BLUDGEONING",
+       "PIERCING",
+       "SLASHING"
+      ],
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     },
+     {
+      "type": "escape_option",
+      "guards": [
+       "restrained",
+       "blinded"
+      ],
+      "kind": "save",
+      "abilities": [
+       "STR"
+      ],
+      "name": "Wax Tomb"
+     },
+     {
+      "type": "periodic_damage_state",
+      "name": "Wax Tomb",
+      "label": "Wax Tomb: 3d8 Fire at the start of each of its turns while Restrained",
+      "applies_to": "target",
+      "duration": "concentration",
+      "requires_condition": "restrained",
+      "damage": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Impressed",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Wax Tomb",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      }
+     },
+     {
+      "type": "state",
+      "name": "wax_tomb",
+      "label": "Wax Tomb",
+      "applies_to": "self",
+      "duration": "concentration"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     },
+     {
+      "type": "zone",
+      "zone_spec": {
+       "shape": "square",
+       "size_ft": 5,
+       "center": "impact",
+       "difficult": "hostile",
+       "obscured": null,
+       "duration": {
+        "kind": "concentration"
+       },
+       "triggers": [
+        {
+         "on": [
+          "enter",
+          "start"
+         ],
+         "who": "hostile",
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Impressed",
+           "applies_to": "target",
+           "duration": {
+            "kind": "one_minute"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "profile": {
+       "counts_as": "soft wax"
+      }
+     }
+    ],
+    "max_size_cells": 3
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Kindle the Wax Tomb",
+    "state": "wax_tomb",
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "text": "The creature in your Wax Tomb",
+     "requires_mark": "Wax Tomb"
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "lose_concentration",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.wax.waxen_city_of_one_breath_sovereign_mold": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b90b04c384eeb9c2a5ee987f93f017e6e820d50a6657c2a7e80564db13ead7f0": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "difficult": "hostile",
+    "triggers": [
+     {
+      "id": "district",
+      "name": "Waxen City",
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "per_round": true,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       },
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "sides": 8
+          },
+          "damage_types": [
+           "fire",
+           "bludgeoning"
+          ]
+         },
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "restrained",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "structures",
+      "who": "ally",
+      "name": "Waxen City: wax structures",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       }
+      ],
+      "reading": "Allies beside your wax structures have +2 AC."
+     }
+    ],
+    "profile": {
+     "counts_as": "soft wax"
+    },
+    "name": "Waxen City",
+    "facets": {
+     "name": "architectural features",
+     "count": 4,
+     "of": [
+      {
+       "label": "Ramparts",
+       "inside": [
+        {
+         "id": "ramparts",
+         "who": "ally",
+         "name": "Waxen City: ramparts",
+         "rule": {
+          "cover": 5
+         },
+         "reading": "Allies have Three-Quarters Cover from the ramparts."
+        }
+       ]
+      },
+      {
+       "label": "Healing alcoves",
+       "triggers": [
+        {
+         "id": "alcove",
+         "name": "Waxen City: healing alcove",
+         "on": [
+          "enter"
+         ],
+         "who": "ally",
+         "per_round": true,
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "triple_pb"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Elevated bridges",
+       "inside": [
+        {
+         "id": "bridges",
+         "who": "ally",
+         "name": "Waxen City: elevated bridges",
+         "rule": {
+          "move_through": true,
+          "unprovoking": true
+         },
+         "reading": "Allies cross over the heads of enemies on the bridges."
+        }
+       ]
+      },
+      {
+       "label": "Sealed gates",
+       "inside": [
+        {
+         "id": "gates",
+         "who": "hostile",
+         "name": "Waxen City: sealed gates",
+         "rule": {
+          "no_leaving": true
+         },
+         "reading": "Enemies cannot walk out through the sealed gates."
+        }
+       ]
+      },
+      {
+       "label": "Witness-sealed walls",
+       "inside": [
+        {
+         "id": "witness",
+         "who": "hostile",
+         "name": "Waxen City: Witness-sealed walls",
+         "rule": {
+          "hiding_denied": [
+           "all"
+          ],
+          "traced": 1000
+         },
+         "reading": "The walls tell you where every enemy in the district is."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.wax.white_wax_edict_of_stillness_seal_domain": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "difficult": "hostile",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "concentration",
+    "name": "White Wax Edict"
+   }
+  ],
+  "answers": [
+   {
+    "name": "White Wax Edict: Reaction",
+    "free": true,
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": [
+      {
+       "kind": "reaction_used",
+       "range_ft": 1000,
+       "where": {
+        "by": "enemy",
+        "actor": "inside white wax edict"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "reaction_fails"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire",
+         "force"
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       },
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "White Wax Edict: Teleport, Invisibility or Shape",
+    "free": true,
+    "range": {
+     "kind": "feet",
+     "feet": 1000
+    },
+    "duration": {
+     "kind": "instant"
+    },
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": [
+      {
+       "kind": "technique_used",
+       "where": {
+        "by": "enemy",
+        "actor": "inside white wax edict",
+        "carries": [
+         "teleport",
+         "invisible",
+         "transformation",
+         "swap_places"
+        ]
+       },
+       "range_ft": 1000
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "pending_technique_result",
+        "cancel": true
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 8
+        },
+        "damage_types": [
+         "fire",
+         "force"
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       },
+       {
+        "type": "mark",
+        "mark": "Impressed",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.wax.honeyed_soft_wax_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.wax.greater_mold_waxen_bulwark_returning_wax_borrowed_countenance#greater_mold",
+     "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#unmelting_scripture",
+     "tianxia.talent.wax.tempered_sealant_temper_talent",
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "wall": {
+     "object": {
+      "half_hp": true
+     }
+    }
+   },
+   {
+    "of": [
+     "TAL_WAX_MOLD_WAX"
+    ],
+    "change": {
+     "match": {
+      "label": "Soft Spread"
+     },
+     "set": {
+      "area": {
+       "shape": "square",
+       "size_ft": 20,
+       "size_ft_by_cl": [
+        [
+         5,
+         9,
+         30
+        ],
+        [
+         10,
+         14,
+         40
+        ],
+        [
+         15,
+         40,
+         50
+        ]
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.wax.adhesive_pool_mold_talent"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.wax.sealkeeper_s_practice": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_WAX_PRESS_SEAL"
+    ],
+    "set": {
+     "activation": {
+      "economy": "bonus_action"
+     }
+    },
+    "rows": {
+     "escape_option": {
+      "check_mode": "DISADVANTAGE",
+      "on_success": [
+       {
+        "type": "mark",
+        "mark": "Crossed Wax Seal",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_removed"
+        }
+       }
+      ]
+     },
+     "seal_object": {
+      "check_mode": "DISADVANTAGE",
+      "triggers": [
+       {
+        "on": [
+         "enter",
+         "forced_open"
+        ],
+        "who": "any",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Crossed Wax Seal",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_removed"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "WAX_BASE_KINDLE_WAX"
+    ],
+    "aim": {
+     "requires_state": "marked Impressed|marked Crossed Wax Seal"
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

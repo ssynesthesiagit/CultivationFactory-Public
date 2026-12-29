@@ -432,7 +432,7 @@ STARS_SHEET = {
 
 
 def test_a_reviewed_row_with_zone_fields_reaches_its_compiled_zone_spec():
-    """The zone fields are data on the printed row (reviewed_final.d), copied into the compiled
+    """The zone fields are data on the printed row (typed_mechanics/abilities), copied into the compiled
     zone_spec by factory_compiler._zone_spec: Heaven-Falling Star's crater is centred on the
     impact and lasts until cleared, not a one-off effect type nothing reads."""
     bundle = compile_character(STARS_SHEET, actor_id=OWNER)

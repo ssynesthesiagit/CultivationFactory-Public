@@ -1,0 +1,3706 @@
+{
+ "BEAUTY_BASE_ADORN_THE_MOMENT": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "Self or one willing ally"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Advantage on the next check",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "Acrobatics",
+        "Insight",
+        "Performance",
+        "Persuasion"
+       ],
+       "next": true
+      }
+     }
+    ]
+   },
+   {
+    "label": "AC against the next attack",
+    "effects": [
+     {
+      "type": "next_attack_ac",
+      "applies_to": "target",
+      "amount": 1,
+      "flat_by_cl": [
+       [
+        1,
+        9,
+        1
+       ],
+       [
+        10,
+        40,
+        2
+       ]
+      ],
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "BEAUTY_BASE_CATCH_THE_EYE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_end_of_your_next_turn"
+  },
+  "target": {
+   "text": "One creature that can perceive you"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Beauty Mark and Captivated",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "captivated",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Beauty Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ],
+      "advantage_if_immune": "charmed"
+     }
+    ]
+   },
+   {
+    "label": "Also Psychic damage",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       },
+       {
+        "type": "condition",
+        "condition": "captivated",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Beauty Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ],
+      "advantage_if_immune": "charmed"
+     }
+    ]
+   }
+  ]
+ },
+ "BEAUTY_BASE_TURN_THE_BLADE_ASIDE": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature bearing your Beauty Mark targets you or an ally within 30 ft with an attack",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "disadvantage",
+      "applies_to": "attacker",
+      "roll_target": {
+       "kind": "attack"
+      },
+      "roll": "triggering_attack",
+      "on": "the triggering attack roll"
+     },
+     {
+      "type": "mark",
+      "mark": "Dissonance",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "on": "team",
+    "answered_with": [
+     "BEAUTY_BASE_TURN_THE_BLADE_ASIDE"
+    ],
+    "mark": "Dissonance",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Dissonance"
+     },
+     {
+      "type": "damage",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#aura_of_unapproachable_elegance": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true,
+   "follows_owner": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "41889f464f96ed2d9eba469fb27634a7106d578c3e17b931c31004d67943cfae": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "one_minute",
+    "follows_owner": true,
+    "difficult": "marked:Beauty Mark",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "if_marked",
+        "mark": "Beauty Mark",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "creature_bar",
+            "applies_to": "target",
+            "bar": {
+             "attack": "source"
+            },
+            "label": "Cannot willingly attack the one it fears to spoil",
+            "duration": "until_start_of_next_turn"
+           },
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "psychic"
+            ],
+            "dice": {
+             "count": 2,
+             "sides": 8
+            }
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#jewel_mind_reflection": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "own_save_succeeded",
+     "conditions": [
+      "charmed",
+      "frightened",
+      "possession",
+      "category:possession",
+      "category:compulsion",
+      "commanded"
+     ]
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Beauty Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "captivated",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "advantage_if_immune": "charmed"
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.beauty.awe_before_violence_beauty_in_motion": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "success)",
+    "evidence": "Disadvantage on success)",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "awe_before_violence",
+    "applies_to": "self",
+    "duration": "concentration",
+    "condition_data": {
+     "bar": {
+      "declare_save": {
+       "ability": "wis",
+       "vs": "source",
+       "perception": true,
+       "passes": 1,
+       "remedy": "new_target"
+      }
+     },
+     "label": "Awe Before Violence: the first time each turn a creature targets you with an attack, it saves or must aim at someone else"
+    }
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#beauty_in_motion": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": "When you move at least 10 feet on your turn",
+   "trigger_events": [
+    {
+     "kind": "attacked",
+     "opportunity_only": true
+    }
+   ],
+   "trigger_reading": {
+    "kind": "attacked",
+    "where": {
+     "opportunity": true,
+     "walked_ft": 10
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "negate_attack",
+      "applies_to": "self"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "attack"
+      },
+      "on": "triggering_attack"
+     }
+    ]
+   }
+  ],
+  "min_cl": 5,
+  "free": true
+ },
+ "tianxia.talent.beauty.beauty_beyond_form_court_authority_miracle": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "Up to 2 × PB creatures that can perceive you"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "double_pb",
+    "sight": true,
+    "range_ft": 120,
+    "who": "any",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "charmed",
+      "applies_to": "allies_in_area"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "frightened",
+      "applies_to": "allies_in_area"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "allies_in_area",
+      "formula": "5*pb"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "attack",
+       "next": false,
+       "preview": {
+        "kind": "attack",
+        "group": "all attacks"
+       }
+      },
+      "on": "all attacks",
+      "duration": "one_minute"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "allies_in_area",
+      "roll_target": {
+       "kind": "save",
+       "next": false,
+       "against": [],
+       "abilities": [],
+       "preview": {
+        "kind": "save",
+        "group": "all saving throws"
+       }
+      },
+      "on": "all saving throws",
+      "duration": "one_minute"
+     },
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "recipient_text": "Each chosen enemy makes a Wisdom saving throw, even if it is immune to Charmed.",
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Beauty Beyond Form",
+        "result": "failed its Wisdom save; choose Absolute Truce or Heart-Stopping Awe",
+        "options": [
+         {
+          "label": "Absolute Truce",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "disarmed",
+            "applies_to": "target",
+            "condition_label": "Absolute Truce: drops held weapons"
+           },
+           {
+            "type": "condition",
+            "condition": "charmed",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "condition_data": {
+             "bar": {
+              "attack": "source",
+              "fragile": "source_side",
+              "unless": "harmed_since_turn"
+             },
+             "label": "Absolute Truce"
+            }
+           }
+          ]
+         },
+         {
+          "label": "Heart-Stopping Awe",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 15,
+             "sides": 10
+            },
+            "damage_types": [
+             "psychic"
+            ]
+           },
+           {
+            "type": "condition",
+            "condition": "stunned",
+            "applies_to": "target",
+            "expires_on": "END_OF_HOLDER_NEXT_TURN"
+           },
+           {
+            "type": "condition",
+            "condition": "captivated",
+            "applies_to": "target",
+            "duration": "one_minute",
+            "condition_data": {
+             "bar": {
+              "captivated": true
+             },
+             "label": "Captivated"
+            }
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack",
+             "next": false,
+             "preview": {
+              "kind": "attack",
+              "group": "all attacks"
+             }
+            },
+            "on": "all attacks",
+            "duration": "one_minute"
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "save",
+             "next": false,
+             "against": [],
+             "abilities": [],
+             "preview": {
+              "kind": "save",
+              "group": "all saving throws"
+             }
+            },
+            "on": "all saving throws",
+            "duration": "one_minute"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "condition",
+        "condition": "captivated",
+        "applies_to": "target",
+        "condition_data": {
+         "bar": {
+          "captivated": true
+         },
+         "label": "Captivated"
+        },
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       },
+       {
+        "type": "mark",
+        "mark": "Truce Awe",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "by": "enemy",
+    "mark": "Truce Awe",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Truce Awe",
+      "applies_to": "target",
+      "count": 1
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 17,
+  "prerequisite": "CL 17+, Sovereign of Unbearable Grace, perfected presence scripture",
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beauty.beauty_that_judges": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": {
+   "requires_mark": "Beauty Mark"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "charmed",
+      "duration": "one_minute",
+      "condition_data": {
+       "bar": {
+        "attack": "source",
+        "fragile": "repeat",
+        "retaliate": {
+         "damage_type": "PSYCHIC",
+         "first": "each",
+         "dice": [
+          3,
+          8
+         ],
+         "formula": "pb",
+         "vs": "others",
+         "no_reaction": true
+        }
+       }
+      },
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#beloved_voice": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#imperial_face_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 10,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#perfect_entrance": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When you enter a scene",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "initiative"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "range_ft": 1000,
+    "who": "hostile",
+    "prefer": "all_hostile",
+    "requires_perception": true,
+    "sight": false,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Beauty Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ],
+  "min_cl": 5,
+  "free": true
+ },
+ "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#unforgettable_face": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.captive_audience": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "30-foot cone"
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7d0b20ddd6c5d42840bd54a9dfcb3d5cad4d920e4846b5f7016e61197713933f": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "Enemies in the cone"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "any",
+    "area_only": true,
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "Enemies in the cone make a Wisdom save",
+      "applies_to": "enemies_in_area",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "dice_by_cl": [
+         [
+          5,
+          9,
+          5,
+          6
+         ],
+         [
+          10,
+          14,
+          7,
+          6
+         ],
+         [
+          15,
+          40,
+          9,
+          6
+         ]
+        ],
+        "dice": {
+         "count": 5,
+         "sides": 6
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "captivated",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Beauty Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "advantage_if_immune": "charmed"
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "charmed",
+    "evidence": "becomes Charmed"
+   },
+   {
+    "type": "disadvantage",
+    "on": "all attacks against anyone except you (repeats save end of turn)",
+    "evidence": "Disadvantage on all attacks against anyone except you (repeats save end of turn)",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#court_of_one": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "condition": "charmed",
+      "applies_to": "target",
+      "duration": "concentration",
+      "condition_data": {
+       "bar": {
+        "attack": "source",
+        "fragile": "repeat",
+        "penalty": {
+         "mode": "DISADVANTAGE",
+         "vs": "others"
+        }
+       }
+      },
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [],
+    "skip_if_immune": "charmed"
+   }
+  ],
+  "target": {
+   "text": "One creature bearing your Beauty Mark",
+   "requires_mark": "Beauty Mark"
+  },
+  "min_cl": 5
+ },
+ "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#lotus_gaze_pacification": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "charmed",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "condition_data": {
+       "bar": {
+        "attack": "any",
+        "unless": "harmed_since_turn",
+        "fragile": "repeat"
+       }
+      },
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [],
+    "skip_if_immune": "charmed"
+   }
+  ],
+  "target": {
+   "text": "One creature that can perceive you"
+  },
+  "min_cl": 5
+ },
+ "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When you roll Initiative",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "initiative"
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "options": [
+       {
+        "label": "Advantage on the next check",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "self",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          },
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "Acrobatics",
+            "Insight",
+            "Performance",
+            "Persuasion"
+           ],
+           "next": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "AC against the next attack",
+        "effects": [
+         {
+          "type": "next_attack_ac",
+          "applies_to": "self",
+          "amount": 1,
+          "flat_by_cl": [
+           [
+            1,
+            9,
+            1
+           ],
+           [
+            10,
+            40,
+            2
+           ]
+          ],
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 1,
+    "range_ft": 0,
+    "sight": true,
+    "requires_perception": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Beauty Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#courtly_grace": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "modifies": "Adorn the Moment"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Adorn the Moment"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": []
+  },
+  "upgrades": [
+   {
+    "of": [
+     "BEAUTY_BASE_ADORN_THE_MOMENT",
+     "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning"
+    ],
+    "plus_uses": 1
+   }
+  ]
+ },
+ "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Adorn the Moment",
+   "requirement": null,
+   "modifies": "Adorn the Moment"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Adorn the Moment"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": []
+  },
+  "upgrades": [
+   {
+    "of": [
+     "BEAUTY_BASE_ADORN_THE_MOMENT"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "target": {
+      "text": "One willing ally within 30 feet"
+     },
+     "options": [
+      {
+       "label": "Advantage on the next check",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Acrobatics",
+           "Insight",
+           "Performance",
+           "Persuasion"
+          ],
+          "next": true
+         }
+        },
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         },
+         "roll_target": {
+          "kind": "check",
+          "checks": [
+           "Acrobatics",
+           "Insight",
+           "Performance",
+           "Persuasion"
+          ],
+          "next": true
+         }
+        }
+       ]
+      },
+      {
+       "label": "AC against the next attack",
+       "effects": [
+        {
+         "type": "next_attack_ac",
+         "applies_to": "self",
+         "amount": 1,
+         "flat_by_cl": [
+          [
+           1,
+           9,
+           1
+          ],
+          [
+           10,
+           40,
+           2
+          ]
+         ],
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "next_attack_ac",
+         "applies_to": "target",
+         "amount": 1,
+         "flat_by_cl": [
+          [
+           1,
+           9,
+           1
+          ],
+          [
+           10,
+           40,
+           2
+          ]
+         ],
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.beauty.domain_of_the_perfect_moment": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0,
+   "emanation_ft": 60
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 60,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6af362601b9180a3945212a31131479daf997e9fbf59006415402d8bb2411a90": "hostile",
+     "415caa4e8bdc761243571902953c8289123280ce24b2e44ce5a93bf2e0b216d3": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "any",
+    "area_only": true,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 7,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "psychic"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "condition": "captivated",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Beauty Mark",
+        "duration": {
+         "kind": "one_minute"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       }
+      ],
+      "recipient_text": "Each hostile target must make a Wisdom saving throw.",
+      "advantage_if_immune": "charmed"
+     }
+    ],
+    "cast_only": true,
+    "who": "hostile"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 60,
+    "duration": "concentration",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "perfect_moment",
+      "who": "ally",
+      "name": "Domain of the Perfect Moment",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "charmed",
+         "frightened"
+        ]
+       }
+      },
+      "reading": "Allies inside have Advantage on saves against mental effects."
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 7,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "psychic"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "condition",
+          "condition": "captivated",
+          "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Beauty Mark",
+          "duration": {
+           "kind": "one_minute"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage"
+         }
+        ],
+        "recipient_text": "Each hostile target must make a Wisdom saving throw.",
+        "advantage_if_immune": "charmed"
+       }
+      ]
+     },
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "pb",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beauty.envious_glance": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "target": {
+   "text": "One creature bearing your Beauty Mark",
+   "requires_mark": "Beauty Mark"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "captivated",
+      "duration": "concentration",
+      "condition_data": {
+       "bar": {
+        "penalty": {
+         "mode": "DISADVANTAGE",
+         "vs": "others",
+         "first": "turn"
+        }
+       }
+      },
+      "repeat_save": {
+       "ability": "WIS",
+       "when": "end"
+      }
+     }
+    ],
+    "advantage_if_immune": "charmed"
+   }
+  ]
+ },
+ "tianxia.talent.beauty.face_that_halts_the_army": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "Up to PB enemies"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "area_only": false,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "psychic"
+        ],
+        "dice": {
+         "count": 7,
+         "sides": 8
+        }
+       },
+       {
+        "type": "condition",
+        "condition": "captivated",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "halved": true,
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "advantage_if_immune": "charmed"
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.beauty.fragrant_sleeve_diversion": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "requires_mark": "Beauty Mark"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "reaction_denied",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "speed",
+      "flat": -10,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "no_opportunity_attacks",
+      "duration": "until_start_of_your_next_turn",
+      "on": "cannot make Opportunity Attacks against you"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beauty.grace_that_shames_the_cruel": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature bearing your Beauty Mark damages a creature other than you",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "any_subject": true,
+     "kind": "ally_damaged",
+     "requires_mark": "Beauty Mark",
+     "reading": "A marked creature damages someone other than you"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "Until the end of the triggering creature's next turn"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "psychic"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        5,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ]
+     },
+     {
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "type": "disadvantage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "attack rolls",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "one enemy's save per round against your Beauty talents",
+    "evidence": "Disadvantage on one enemy's save per round against your Beauty talents",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart#heaven_cannot_look_away": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Captive Audience",
+    "Face That Halts the Army",
+    "Domain of the Perfect Moment"
+   ],
+   "scope": "named",
+   "when": "failed_save",
+   "optional": true,
+   "extra_cp": 2,
+   "effects": [
+    {
+     "type": "exposed",
+     "benefits": "hidden",
+     "against": "you",
+     "duration": "until_end_of_your_next_turn"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart#thousand_faces_of_the_heart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.lotus_court_aura_beauty_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0,
+   "emanation_ft": 30
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ac6bee3838de6fc8dbee998b986ab892d2d6df49b9954d095bf48a46c3025a69": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "distance_ft": 30,
+    "difficult": false,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "count_formula": null,
+           "sides": 8,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "psychic"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "mark",
+          "applies_to": "target",
+          "mark": "Beauty Mark",
+          "duration": {
+           "kind": "one_minute"
+          }
+         },
+         {
+          "type": "creature_bar",
+          "applies_to": "target",
+          "bar": {
+           "penalty": {
+            "mode": "DISADVANTAGE",
+            "vs": "others",
+            "first": "once"
+           }
+          },
+          "duration": "until_start_of_next_turn",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "lotus_court_allies",
+      "who": "ally",
+      "name": "Lotus Court Aura",
+      "rule": {
+       "check_mode": {
+        "Performance": "ADVANTAGE",
+        "Acrobatics": "ADVANTAGE",
+        "Persuasion": "ADVANTAGE"
+       },
+       "save_bonus": {
+        "bonus": 2,
+        "abilities": [],
+        "against": [
+         "charmed",
+         "frightened"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "lotus_court",
+    "applies_to": "self",
+    "duration": "concentration"
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#lovely_monster_bearing": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#perfect_posture": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.red_lip_command": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "special",
+   "amount": null,
+   "concentration": false,
+   "text": "Until the end of the target's next turn"
+  },
+  "target": {
+   "text": "One Charmed or marked creature",
+   "requires_condition": "charmed",
+   "requires_mark": "Beauty Mark"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Stop or Wait",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_success": [
+       {
+        "type": "damage",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "commanded",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Kneel",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_success": [
+       {
+        "type": "damage",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+       },
+       {
+        "type": "condition",
+        "condition": "commanded",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Drop",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_success": [
+       {
+        "type": "damage",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "disarmed",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Look at Me",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_success": [
+       {
+        "type": "damage",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "captivated",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beauty.social_perception_craft": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "a hostile Intimidation, Deception, or Insight check against you",
+    "evidence": "Disadvantage on a hostile Intimidation, Deception, or Insight check against you",
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "Deception",
+      "Insight",
+      "Intimidation"
+     ],
+     "preview": {
+      "kind": "check",
+      "group": "a hostile intimidation, deception, or insight check against you"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.beauty.social_perception_craft#admiring_crowd_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.social_perception_craft#disarming_courtesy": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.social_perception_craft#gentle_smile_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.social_perception_craft#mirror_of_the_heart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.social_perception_craft#softened_heart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you make a Charisma check to de-escalate hostility, ask for mercy, request a pause in violence, negotiate surrender, or prevent cruelty",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": null,
+    "type": "attack_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 6,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.beauty.social_perception_craft#unapproachable_poise": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Turn the Blade Aside and the target fails its saving throw",
+   "requirement": null,
+   "modifies": "Turn the Blade Aside"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 15,
+    "label": "Unapproachable Poise",
+    "no_oa": true
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Turn the Blade Aside"
+   ],
+   "scope": "named",
+   "when": "failed_save",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "the target fails its saving throw",
+   "effects": [
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 15,
+     "label": "Unapproachable Poise",
+     "no_oa": true
+    }
+   ]
+  }
+ },
+ "tianxia.talent.beauty.sovereign_of_unbearable_grace_court_presence_apex_grounded": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 3,
+    "evidence": "+3 AC"
+   },
+   {
+    "type": "resistance",
+    "damage_types": [
+     "psychic"
+    ],
+    "evidence": "Resistance to Psychic damage"
+   },
+   {
+    "type": "state",
+    "name": "beauty_sovereign_form",
+    "applies_to": "self",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "charmed",
+     "frightened"
+    ],
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "zone",
+    "follows_owner": true,
+    "area": {
+     "shape": "emanation",
+     "size_ft": 30
+    },
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "name": "Sovereign of Unbearable Grace",
+      "effects": [
+       {
+        "type": "if_perceives",
+        "effects": [
+         {
+          "type": "if_not_marked",
+          "mark": "Beauty Mark",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Beauty Mark",
+            "applies_to": "target",
+            "duration": {
+             "kind": "one_minute"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "condition",
+    "condition": "unbearable_grace",
+    "duration": "one_minute",
+    "applies_to": "self",
+    "condition_data": {
+     "label": "Unbearable Grace: Resistance to non-cultivated weapon attacks",
+     "rule": {
+      "damage_resistance_rules": [
+       {
+        "kind": "resistance",
+        "damage_types": [
+         "BLUDGEONING",
+         "PIERCING",
+         "SLASHING"
+        ],
+        "mundane_only": true
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "BEAUTY_BASE_CATCH_THE_EYE"
+    ],
+    "while": "beauty_sovereign_form",
+    "strike": {
+     "dice": [
+      5,
+      10
+     ],
+     "damage_types": [
+      "psychic"
+     ],
+     "targets": 2,
+     "on_hit": [
+      {
+       "type": "creature_bar",
+       "bar": {
+        "penalty": {
+         "mode": "DISADVANTAGE",
+         "vs": "others",
+         "first": "once"
+        }
+       },
+       "duration": "one_minute",
+       "label": "Disadvantage on its next attack against anyone else"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.beauty.tears_like_pearls": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature that can perceive you"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "charmed",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "condition_data": {
+       "bar": {
+        "fragile": "source",
+        "repeat_on_ally_harm": true
+       }
+      }
+     }
+    ],
+    "on_success": [],
+    "skip_if_immune": "charmed"
+   }
+  ]
+ },
+ "tianxia.talent.beauty.the_cost_of_a_second_glance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "by": "self",
+    "on": "enemy",
+    "cause": "tianxia.talent.beauty.",
+    "within_ft": 120,
+    "self": "can_react",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 9
+     }
+    ],
+    "effects": [
+     {
+      "type": "with_reaction",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 3,
+        "exclude_first": true,
+        "range_ft": 120,
+        "bearing_mark": "Beauty Mark",
+        "prefer": "all",
+        "effects": [
+         {
+          "type": "spend_mark",
+          "mark": "Beauty Mark",
+          "applies_to": "target"
+         },
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "who": "ally",
+          "range_ft": 120,
+          "effects": [
+           {
+            "type": "granted_weapon_attack",
+            "by": "target"
+           }
+          ],
+          "exclude_self": true
+         }
+        ]
+       },
+       {
+        "type": "save",
+        "ability": "cha",
+        "applies_to": "target",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "psychic"
+          ],
+          "dice": {
+           "count": 30,
+           "sides": 10
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.beauty.the_unnoticed_guest": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": [
+     "own_hit",
+     "missed"
+    ],
+    "by": "ally",
+    "actor": "marked Unnoticed Guest",
+    "subject": "not marked Beauty Mark",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "invisible"
+     },
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Unnoticed Guest"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "effect_ended",
+     "any_drop_to_zero"
+    ],
+    "on": "enemy",
+    "self": [
+     "not foe 60 captivated"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "requires_state": "marked Unnoticed Guest",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "applies_to": "target",
+        "condition": "invisible"
+       },
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Unnoticed Guest"
+       }
+      ],
+      "range_ft": null
+     }
+    ],
+    "conditions": [
+     "captivated",
+     null
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "BEAUTY_BASE_ADORN_THE_MOMENT"
+    ],
+    "effects": [
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "states": [
+       "foe 60 captivated"
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Unnoticed Guest",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Unnoticed Guest",
+          "costs": [
+           [
+            "cp",
+            4
+           ]
+          ],
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "Unnoticed Guest",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "invisible",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war#beauty_that_ends_war": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "charmed",
+      "duration": "one_minute",
+      "condition_data": {
+       "bar": {
+        "attack": "any",
+        "damaging_saves": true,
+        "fragile": "repeat",
+        "retaliate": {
+         "damage_type": "PSYCHIC",
+         "first": "each",
+         "dice": [
+          4,
+          10
+         ],
+         "vs": "any"
+        }
+       }
+      }
+     }
+    ],
+    "skip_if_immune": "charmed"
+   }
+  ],
+  "target": {
+   "text": "One creature that can perceive you"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war#unbearable_splendor": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 4,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     },
+     {
+      "type": "condition",
+      "condition": "charmed",
+      "duration": "one_minute",
+      "condition_data": {
+       "bar": {
+        "attack": "source",
+        "fragile": "repeat"
+       }
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "disarmed"
+     },
+     {
+      "type": "creature_bar",
+      "bar": {
+       "one_activity": true
+      },
+      "duration": "until_end_of_next_turn",
+      "label": "Overwhelmed by Splendor"
+     },
+     {
+      "type": "reaction_denied",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature bearing your Beauty Mark",
+   "requires_mark": "Beauty Mark"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "on": "Performance, Acrobatics, and saves vs Frightened",
+    "evidence": "Advantage on Performance, Acrobatics, and saves vs Frightened",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "frightened"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "performance, acrobatics, and saves vs frightened"
+     }
+    }
+   },
+   {
+    "type": "disadvantage",
+    "on": "Stealth and saves vs your Beauty talents",
+    "evidence": "Disadvantage on Stealth and saves vs your Beauty talents",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#name_written_in_silk": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#radiant_rivalry": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_succeeded",
+    "by": "self",
+    "on": "enemy",
+    "subject": "marked",
+    "aspects": [
+     "tianxia.aspect.beauty"
+    ],
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Rivalry Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "terrain": [
+    "adorned terrain"
+   ],
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "8001dd0954722b9e65e0cedb67e87fc1bf4e40e7a92adb785a322848741d8cf5": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "difficult": false,
+    "distance_ft": 20,
+    "inside": [
+     {
+      "id": "adorned_allies",
+      "who": "ally",
+      "name": "Adorned Terrain",
+      "rule": {
+       "check_mode": {
+        "Performance": "ADVANTAGE",
+        "Acrobatics": "ADVANTAGE"
+       },
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "frightened"
+        ],
+        "abilities": []
+       }
+      }
+     },
+     {
+      "id": "adorned_foes",
+      "who": "hostile",
+      "name": "Adorned Terrain",
+      "rule": {
+       "check_mode": {
+        "Stealth": "DISADVANTAGE"
+       },
+       "save_against": {
+        "mode": "DISADVANTAGE",
+        "of_source": true,
+        "aspect": "tianxia.aspect.beauty"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "version.beauty.terrible_beauty_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BEAUTY_BASE_CATCH_THE_EYE"
+    ],
+    "drop": [
+     "condition"
+    ]
+   },
+   {
+    "of": [
+     "BEAUTY_BASE_CATCH_THE_EYE"
+    ],
+    "rows": {
+     "save": {
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Terrible Beauty",
+        "count": 1,
+        "allow_decline": false,
+        "options": [
+         {
+          "label": "Captivated",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "captivated",
+            "duration": "until_end_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "Frightened",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "frightened",
+            "duration": "until_end_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.beauty.veiled_face_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "BEAUTY_BASE_ADORN_THE_MOMENT",
+     "BEAUTY_BASE_CATCH_THE_EYE",
+     "BEAUTY_BASE_TURN_THE_BLADE_ASIDE",
+     "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection",
+     "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#aura_of_unapproachable_elegance",
+     "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#jewel_mind_reflection",
+     "tianxia.talent.beauty.awe_before_violence_beauty_in_motion",
+     "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence",
+     "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#beauty_in_motion",
+     "tianxia.talent.beauty.beauty_beyond_form_court_authority_miracle",
+     "tianxia.talent.beauty.beauty_that_judges",
+     "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face",
+     "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#beloved_voice",
+     "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#imperial_face_method",
+     "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#perfect_entrance",
+     "tianxia.talent.beauty.beloved_voice_perfect_entrance_imperial_face_unforgettable_face#unforgettable_face",
+     "tianxia.talent.beauty.captive_audience",
+     "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification",
+     "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#court_of_one",
+     "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#lotus_gaze_pacification",
+     "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning",
+     "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#beautiful_warning",
+     "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#courtly_grace",
+     "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight",
+     "tianxia.talent.beauty.domain_of_the_perfect_moment",
+     "tianxia.talent.beauty.envious_glance",
+     "tianxia.talent.beauty.face_that_halts_the_army",
+     "tianxia.talent.beauty.fragrant_sleeve_diversion",
+     "tianxia.talent.beauty.grace_that_shames_the_cruel",
+     "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart",
+     "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart#heaven_cannot_look_away",
+     "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart#thousand_faces_of_the_heart",
+     "tianxia.talent.beauty.lotus_court_aura_beauty_domain",
+     "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture",
+     "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#lovely_monster_bearing",
+     "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture#perfect_posture",
+     "tianxia.talent.beauty.red_lip_command",
+     "tianxia.talent.beauty.social_perception_craft",
+     "tianxia.talent.beauty.social_perception_craft#admiring_crowd_method",
+     "tianxia.talent.beauty.social_perception_craft#disarming_courtesy",
+     "tianxia.talent.beauty.social_perception_craft#gentle_smile_method",
+     "tianxia.talent.beauty.social_perception_craft#mirror_of_the_heart",
+     "tianxia.talent.beauty.social_perception_craft#softened_heart",
+     "tianxia.talent.beauty.social_perception_craft#unapproachable_poise",
+     "tianxia.talent.beauty.sovereign_of_unbearable_grace_court_presence_apex_grounded",
+     "tianxia.talent.beauty.tears_like_pearls",
+     "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war",
+     "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war#beauty_that_ends_war",
+     "tianxia.talent.beauty.unbearable_splendor_beauty_that_ends_war#unbearable_splendor",
+     "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk",
+     "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#name_written_in_silk",
+     "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#radiant_rivalry",
+     "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#world_adorning_gesture",
+     "version.beauty.terrible_beauty_scripture",
+     "version.beauty.veiled_face_scripture"
+    ],
+    "numbers": {
+     "save_dc": 1
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning",
+      "tianxia.talent.beauty.envious_glance",
+      "tianxia.talent.beauty.fragrant_sleeve_diversion",
+      "tianxia.talent.beauty.lovely_monster_bearing_perfect_posture",
+      "tianxia.talent.beauty.red_lip_command",
+      "tianxia.talent.beauty.social_perception_craft",
+      "tianxia.talent.beauty.tears_like_pearls"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

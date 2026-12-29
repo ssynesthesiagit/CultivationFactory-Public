@@ -337,15 +337,6 @@ def test_cl_scaled_dice_roll_the_row_for_the_characters_cl():
     assert rolled and rolled[0].payload["expression"].startswith("2d8")
 
 
-def test_the_parser_reads_both_printed_cl_scaling_forms():
-    from factory_authoring.typed_mechanics import cl_dice_table, dice_for_cl
-
-    table = cl_dice_table("| CL | Damage |\n|---:|---:|\n| 1–4 | `1d8 + Wisdom modifier` |\n| 5–10 | `2d8` |\n| 11–16 | `3d8` |\n| 17–20 | `4d8` |")
-    assert dice_for_cl(table, 10) == {"count": 2, "sides": 8} and dice_for_cl(table, 17) == {"count": 4, "sides": 8}
-    growth = cl_dice_table("The target takes 1d8 bludgeoning damage. The damage increases by 1d8 at CL 5, CL 11, and CL 17.", {"count": 1, "sides": 8})
-    assert dice_for_cl(growth, 4) == {"count": 1, "sides": 8} and dice_for_cl(growth, 11) == {"count": 3, "sides": 8}
-
-
 def _reactor(seed: str, rows: list[dict], resource: str = "resource:core.stamina", amount: int = 5):
     engine = factory_engine(seed)
     target = next(a for a in engine.state.actors.values() if a.entity_id != engine.state.current_actor_id)
@@ -2043,7 +2034,6 @@ def _probe_retype256_awe_before_violence_declaration_bar():
 
     mechanics = _named_c_mechanics()
     awe = mechanics["tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence"]
-    assert awe["typing_status"] == "reviewed_final"
     row = awe["effects"][0]
     assert row["type"] == "condition" and row["condition"] == "awe_before_violence" and row["applies_to"] == "self"
     assert row["duration"] == "concentration"
@@ -3189,7 +3179,6 @@ def test_retype155_stolen_rhythm_save_spends_string_and_applies_chosen_effects()
 
     mechanics = _named_c_mechanics()
     row = mechanics["tianxia.tradition.spirit.soulstring_dancer.feature.stolen_rhythm"]
-    assert row["typing_status"] == "reviewed_final"
     assert row["target"] == {"requires_mark": "Choreography String"}
     save = row["effects"][0]
     assert save["type"] == "save" and save["ability"] == "wis"
@@ -3283,7 +3272,6 @@ def test_spirit_weighted_projectile_snipe_options_are_typed_and_land():
 
     mechanics = _named_c_mechanics()
     mechanic = mechanics["tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#spirit_weighted_projectile"]
-    assert mechanic["typing_status"] == "reviewed_final"
     modifier = mechanic["modifier"]
     assert modifier["targets"] == ["Snipe Shot"] and modifier["when"] == "hit"
     assert modifier.get("martial_focus") is True and modifier["group"] == "Snipe"
@@ -4658,7 +4646,7 @@ def test_escape_option_attempt_advantage_rolls_with_advantage_and_spends_record(
 
 
 # ---------------------------------------------------------------- rider retype rows (RIDERRET1)
-# Synthetic rows mirroring the reviewed_final.d rows retyped from bespoke types to existing engine
+# Synthetic rows mirroring the typed_mechanics/abilities rows retyped from bespoke types to existing engine
 # blocks. Each probe runs the real executor block at table level (Gate2Engine), no authority record.
 
 
@@ -5513,7 +5501,6 @@ def test_retype20_keep_the_measure_runs_as_the_general_state():
 def test_engpush196_trampling_line_options_and_limit_are_the_general_forms():
     mechanic = _rr7_mechanic(
         "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#trampling_line")
-    assert mechanic["typing_status"] == "reviewed_final"
     modifier = mechanic["modifier"]
     assert modifier["targets"] == ["Overrun"] and modifier["when"] == "success"
     assert modifier["limit"] == "once_per_turn"
@@ -5734,7 +5721,7 @@ def test_retype93_headsmans_red_line_modifier_reaches_only_axe_attacks():
 
 
 def test_retyped_rider12_rows_do_what_the_bible_prints():
-    # RIDERRET12 synthetic rows mirror the retyped reviewed_final.d shapes.
+    # RIDERRET12 synthetic rows mirror the retyped typed_mechanics/abilities shapes.
     # Immune to Frightened and +1 AC: the immunity rides the ongoing condition's rule, the AC is its own modifier.
     courage = {"effects": [
         {"type": "ongoing", "condition": "music_courage", "applies_to": "target", "duration": "concentration",
@@ -5810,7 +5797,7 @@ def test_retyped_rider12_rows_do_what_the_bible_prints():
 
 
 def test_retyped_rider13_rows_do_what_the_bible_prints():
-    # RIDERRET13 synthetic rows mirror the retyped reviewed_final.d shapes.
+    # RIDERRET13 synthetic rows mirror the retyped typed_mechanics/abilities shapes.
     # The One False Premise Beneath Heaven (Bible 37_illusion.md:47-50): on a failed
     # Wisdom save, choose two Misdirection Responses; False Opening gives Advantage on
     # the next attack roll against the target, Lost Timing denies its Reactions.
@@ -6306,7 +6293,6 @@ def _probe_qi_armor_header_cost(_mechanic_id):
     # restatement; the CL10 drop stays in feature_blocks cost_from_cl.
     qi_armor = "tianxia.path.qi_cultivation.feature.qi_armor"
     record = json.loads(CONDITION_AUTHORITY.read_text(encoding="utf-8"))["mechanics"][qi_armor]
-    assert record["typing_status"] == "reviewed_final"
     assert record["activation"]["economy"] == "reaction"
     assert {(part.get("resource"), part.get("amount"))
             for alternative in record.get("cost") or []
@@ -6890,7 +6876,6 @@ def test_retype176_unspoken_intention_success_branch_is_typed_save_with_spiritua
     mechanic_id = "tianxia.tradition.spirit.plain_truth_fist.feature.unspoken_intention_made_visible"
     mechanics = _named_c_mechanics()
     row = mechanics[mechanic_id]
-    assert row["typing_status"] == "reviewed_final", mechanic_id
     assert row["activation"]["economy"] == "reaction", mechanic_id
     assert row["activation"]["trigger_events"] == [
         {"kind": "creature_turn_start", "range_ft": 60, "requires_mark": "Resonance Mark"}], mechanic_id

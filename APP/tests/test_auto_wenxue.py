@@ -1,7 +1,7 @@
 """Wen Xue's Sabers core and Empty Bowl Mark generation (owner 2026-09-28, "automate every aspect before another
 playtest"): Edge Momentum/Guard Pressured, Saber-Line Pressure's once-a-turn choice, Hard Draw Cut's next-hit
 bonus, Saber Scare, and Gather Empty Bowl Mark. combat/ext/wenxue_sabers.py, combat/ext/wenxue_foundation.py,
-authority/typed_mechanics/reviewed_final.d/wenxue.json."""
+typed_mechanics/abilities."""
 
 from pathlib import Path
 

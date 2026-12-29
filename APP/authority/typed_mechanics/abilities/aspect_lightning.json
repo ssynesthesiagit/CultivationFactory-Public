@@ -1,0 +1,6719 @@
+{
+ "TAL_LIGHTNING_ELECTRIC_FIST_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Your Unarmed Strikes",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "melee_only": true
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "unarmed_types",
+    "add": true,
+    "damage_types": [
+     "lightning"
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Unarmed Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "once_per_turn",
+   "precondition": "once per turn, on a hit",
+   "effects": [],
+   "options": [
+    {
+     "label": "Gain 1 Charge",
+     "effects": [
+      {
+       "type": "gain_resource",
+       "applies_to": "self",
+       "flat": 1,
+       "resource_id": "resource:named.thunder_charge",
+       "duration": "instant"
+      },
+      {
+       "type": "choose_effects",
+       "name": "Arc",
+       "result": "hit",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+         "rider": "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+         "costs": [
+          [
+           "resource:named.thunder_charge",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "hostile",
+           "exclude_first": true,
+           "range_from_user": false,
+           "within_ft_of_first": 10,
+           "within_ft_of_first_by_cl": [
+            [
+             1,
+             4,
+             10
+            ],
+            [
+             5,
+             9,
+             15
+            ],
+            [
+             10,
+             14,
+             20
+            ],
+            [
+             15,
+             40,
+             30
+            ]
+           ],
+           "prefer": "all_hostile",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "lightning"
+             ],
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Target Conductive",
+     "effects": [
+      {
+       "type": "mark",
+       "mark": "Conductive",
+       "applies_to": "target",
+       "duration": {
+        "kind": "until_end_of_your_next_turn"
+       }
+      },
+      {
+       "type": "choose_effects",
+       "name": "Arc",
+       "result": "hit",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+         "rider": "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+         "costs": [
+          [
+           "resource:named.thunder_charge",
+           1
+          ]
+         ],
+         "effects": [
+          {
+           "type": "extra_targets",
+           "count": 1,
+           "who": "hostile",
+           "exclude_first": true,
+           "range_from_user": false,
+           "within_ft_of_first": 10,
+           "within_ft_of_first_by_cl": [
+            [
+             1,
+             4,
+             10
+            ],
+            [
+             5,
+             9,
+             15
+            ],
+            [
+             10,
+             14,
+             20
+            ],
+            [
+             15,
+             40,
+             30
+            ]
+           ],
+           "prefer": "all_hostile",
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "damage_types": [
+              "lightning"
+             ],
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "while": "edge_circuit",
+    "limit": "once_per_round",
+    "once_group": "first_circuit",
+    "weapon": true,
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "formula": "pb"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.edge_circuit",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "on": "enemy",
+    "while": "edge_circuit",
+    "limit": "once_per_round",
+    "once_group": "first_circuit",
+    "aspects": [
+     "tianxia.aspect.lightning"
+    ],
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "formula": "pb"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.edge_circuit",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "damage_type": "lightning",
+    "while": "body_circuit",
+    "limit": "once_per_round",
+    "once_group": "first_circuit",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa_from_target": true,
+      "label": "Body Circuit"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.body_circuit",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "self",
+    "spent": "resource:named.thunder_charge",
+    "while": "body_circuit",
+    "limit": "once_per_round",
+    "once_group": "first_circuit",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa_from_target": true,
+      "label": "Body Circuit"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.body_circuit",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "conditions": [
+     "speed_reduced"
+    ],
+    "on": "self",
+    "by": "enemy",
+    "while": "nerve_circuit",
+    "limit": "once_per_round",
+    "once_group": "first_circuit",
+    "effects": [
+     {
+      "type": "ignore_speed_loss",
+      "applies_to": "self",
+      "feet": 10
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.nerve_circuit",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "conditions": [
+     "prone"
+    ],
+    "on": "self",
+    "by": "enemy",
+    "while": "nerve_circuit",
+    "limit": "once_per_round",
+    "once_group": "first_circuit",
+    "effects": [
+     {
+      "type": "state",
+      "name": "nerve_rise",
+      "label": "Nerve Circuit: stands up for 5 feet less",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "stands_cheaper_ft": 5
+      }
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.nerve_circuit",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "conditions": [
+     "reaction_denied"
+    ],
+    "on": "self",
+    "by": "enemy",
+    "while": "nerve_circuit",
+    "limit": "once_per_round",
+    "once_group": "first_circuit",
+    "effects": [
+     {
+      "type": "state",
+      "name": "nerve_return",
+      "label": "Nerve Circuit: its Reaction returns",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn",
+      "on_expire": [
+       {
+        "type": "remove_condition",
+        "condition": "reaction_denied",
+        "applies_to": "self"
+       },
+       {
+        "type": "regain_reaction"
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.nerve_circuit",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Charged",
+    "while": "conduction_circuit",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Conductive",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.conduction_circuit",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "upgrades": [],
+  "answers": [
+   {
+    "name": "Nerve Circuit",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "You make a save against losing Speed, falling Prone or losing Reactions",
+     "trigger_reading": {
+      "kind": "creature_d20",
+      "rolls": [
+       "save"
+      ],
+      "self_only": true,
+      "includes_self": true,
+      "conditions": [
+       "prone",
+       "speed_reduced",
+       "reaction_denied"
+      ],
+      "where": {
+       "self": "nerve_circuit"
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "the triggering save",
+      "duration": "instant",
+      "roll_target": {
+       "kind": "save",
+       "next": true
+      }
+     },
+     {
+      "type": "state",
+      "name": "nerve_spent",
+      "label": "Nerve Circuit: discharged",
+      "duration": "turn",
+      "applies_to": "self",
+      "ends": [
+       "nerve_circuit"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_LIGHTNING_GATHER_CHARGE": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30,
+   "feet_by_cl": [
+    [
+     5,
+     40,
+     60
+    ]
+   ]
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": {
+   "text": "Yourself, one weapon you are holding, or one 5-foot space you can see"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "on": "self",
+    "by": "enemy",
+    "melee": true,
+    "while": "charged_static",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "lightning"
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Charge Yourself",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 10
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 15
+     },
+     {
+      "type": "state",
+      "name": "charged_static",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Charged",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "label": "Charge a 5-foot Space",
+    "area": {
+     "shape": "square",
+     "size_ft": 5,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "31de2fc31336f7561d849f695277c93ed3141cfd34011e8a68a7512688ad8d1b": "hostile"
+      },
+      "cues": {
+       "enemy": false,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 10
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 15
+     },
+     {
+      "type": "state",
+      "name": "charged_static",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": "until_start_of_next_turn",
+      "triggers": [
+       {
+        "on": [
+         "enter"
+        ],
+        "who": "any",
+        "name": "Charged space",
+        "first_entrant": true,
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "pb",
+          "damage_types": [
+           "lightning"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Charge Yourself: Edge Circuit",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 10
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 15
+     },
+     {
+      "type": "state",
+      "name": "charged_static",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Charged",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "edge_circuit",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Charge Yourself: Body Circuit",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 10
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 15
+     },
+     {
+      "type": "state",
+      "name": "charged_static",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Charged",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "body_circuit",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Charge Yourself: Nerve Circuit",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 10
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 15
+     },
+     {
+      "type": "state",
+      "name": "charged_static",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Charged",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "state",
+      "name": "nerve_circuit",
+      "label": "Nerve Circuit: Advantage on one save against lost Speed, Prone or lost Reactions",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Charge Yourself: Conduction Circuit",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 10
+     },
+     {
+      "type": "gain_resource",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 1,
+      "min_cl": 15
+     },
+     {
+      "type": "state",
+      "name": "charged_static",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "conduction_circuit",
+      "label": "Conduction Circuit: laying a Charge makes you Conductive",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "mark",
+      "mark": "Charged",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "Weapon hit",
+     "requirement": null,
+     "modifies": null,
+     "trigger_reading": {
+      "kind": "own_hit",
+      "where": {
+       "of": [
+        "weapon"
+       ]
+      }
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "thunder_charge",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "lightning"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_LIGHTNING_LIGHTNING_LASH": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature or unattended object you can see"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation",
+    "object_target": "unattended",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "lightning"
+      ],
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Lightning Lash",
+      "result": "hit",
+      "count": 1,
+      "options": [
+       {
+        "label": "Gain 1 Charge",
+        "effects": [
+         {
+          "type": "gain_resource",
+          "applies_to": "self",
+          "flat": 1,
+          "resource_id": "resource:named.thunder_charge",
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "label": "Conductive until the end of your next turn",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Conductive",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     },
+     {
+      "type": "choose_effects",
+      "name": "Arc",
+      "result": "hit",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+        "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+        "costs": [
+         [
+          "resource:named.thunder_charge",
+          1
+         ]
+        ],
+        "effects": [
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "who": "hostile",
+          "exclude_first": true,
+          "range_from_user": false,
+          "within_ft_of_first": 10,
+          "within_ft_of_first_by_cl": [
+           [
+            1,
+            4,
+            10
+           ],
+           [
+            5,
+            9,
+            15
+           ],
+           [
+            10,
+            14,
+            20
+           ],
+           [
+            15,
+            40,
+            30
+           ]
+          ],
+          "prefer": "all_hostile",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "formula": "pb"
+           }
+          ],
+          "mark_reach": {
+           "mark": "Conductive",
+           "ft": 10
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.lightning.catch_the_loose_end": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy passes its save against one of your Lightning arcs",
+   "trigger_reading": [
+    {
+     "kind": "creature_save_succeeded",
+     "where": {
+      "by": "self",
+      "on": "enemy",
+      "aspects": [
+       "tianxia.aspect.lightning"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.thunder_charge",
+    "flat": 2
+   },
+   {
+    "type": "state",
+    "name": "loose_end",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "cast_technique",
+    "name": "Catch the Loose End",
+    "of": [
+     "TAL_LIGHTNING_LIGHTNING_LASH"
+    ],
+    "at": "target",
+    "paid": true,
+    "again": true
+   },
+   {
+    "type": "remove_condition",
+    "condition": "state.loose_end",
+    "applies_to": "self"
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_LIGHTNING_LIGHTNING_LASH"
+    ],
+    "while": "loose_end",
+    "menu": "Lightning Lash",
+    "plus_picks": 1,
+    "attack": {
+     "on_hit": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 4,
+        "sides": 10
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "on weapon or unarmed hit"
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "group": "Imbuement, Shock",
+   "limit": "once_per_turn",
+   "optional": true,
+   "precondition": "",
+   "scope": "attack_or_aspect_technique",
+   "targets": [
+    "Unarmed Strike",
+    "weapon attack"
+   ],
+   "when": "hit",
+   "scope_filter": {
+    "attack_flags": [
+     "weapon",
+     "unarmed",
+     "melee",
+     "ranged"
+    ]
+   },
+   "options": [
+    {
+     "label": "+1d6 Lightning (2d6 CL 5, 3d6 CL 11)",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 6
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         6
+        ],
+        [
+         5,
+         10,
+         2,
+         6
+        ],
+        [
+         11,
+         40,
+         3,
+         6
+        ]
+       ],
+       "duration": "instant",
+       "on_hit_bonus": null
+      },
+      {
+       "type": "mark",
+       "mark": "Conductive",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "metal_armor",
+        "in_water"
+       ],
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "1 Charge: +1d8 + PB Lightning (2d8 CL 5, 3d8 CL 11)",
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 1,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         1,
+         4,
+         1,
+         8
+        ],
+        [
+         5,
+         10,
+         2,
+         8
+        ],
+        [
+         11,
+         40,
+         3,
+         8
+        ]
+       ],
+       "duration": "instant",
+       "formula": "pb",
+       "on_hit_bonus": null
+      },
+      {
+       "type": "mark",
+       "mark": "Conductive",
+       "applies_to": "target",
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       }
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "metal_armor",
+        "in_water"
+       ],
+       "effects": [
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "expires_on": "START_OF_TARGET_NEXT_TURN"
+        }
+       ]
+      }
+     ],
+     "modifier": {
+      "cost": [
+       [
+        {
+         "resource": "thunder_charge",
+         "amount": 1
+        }
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Ranged attacks",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "duration": "instant"
+       }
+      ]
+     },
+     {
+      "type": "if_marked",
+      "mark": "Conductive",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "count": 3,
+        "who": "hostile",
+        "exclude_first": true,
+        "range_ft": 120,
+        "prefer": "all_hostile",
+        "sight": false,
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Conductive",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 4,
+        "who": "hostile",
+        "exclude_first": true,
+        "range_ft": 120,
+        "prefer": "all_hostile",
+        "sight": false,
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Dexterity saves",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "duration": "instant"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "if_marked",
+      "mark": "Conductive",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          },
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "type": "extra_targets",
+        "count": 3,
+        "who": "hostile",
+        "exclude_first": true,
+        "range_ft": 120,
+        "prefer": "all_hostile",
+        "sight": false,
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "duration": "instant"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Conductive",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": 4,
+        "who": "hostile",
+        "exclude_first": true,
+        "range_ft": 120,
+        "prefer": "all_hostile",
+        "sight": false,
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "duration": "instant"
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 120,
+   "width_ft": 10,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3f6e1b437d66b3eacd7debc882ff748b893e0b6ebe42ffa894b3a9de99bbbf2e": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning",
+       "thunder"
+      ],
+      "dice": {
+       "count": 8,
+       "sides": 8
+      },
+      "duration": "instant"
+     },
+     {
+      "type": "if_creature_kind",
+      "applies_to": "target",
+      "kinds": [
+       "construct"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning",
+         "thunder"
+        ],
+        "dice": {
+         "count": 16,
+         "sides": 8
+        },
+        "duration": "instant"
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ],
+    "all_creatures": true
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 8,
+     "sides": 8
+    },
+    "damage_types": [
+     "lightning",
+     "thunder"
+    ],
+    "multiplier": 3,
+    "multiplier_for": [
+     [
+      "barrier"
+     ],
+     [
+      "temporary_barrier"
+     ],
+     [
+      "formation_anchor"
+     ]
+    ]
+   },
+   {
+    "type": "end_areas",
+    "kinds": [
+     "any"
+    ],
+    "hostile": true,
+    "spares_secret": true,
+    "check": {
+     "name": "Cultivation Check"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "size_ft": 15,
+   "shape": "sphere",
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e8b75d091b20b84612e7f447f4c17cfd76f30501ba11a4de53734de7643e1345": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "cross"
+      ],
+      "who": "any",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "dice": {
+           "count": 5,
+           "sides": 8
+          }
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "flat": 15,
+          "distance_ft": 15,
+          "direction": "toward"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#ride_the_return_stroke": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A Conductive enemy within 90 feet deals damage to you or an ally",
+   "trigger_events": [
+    {
+     "kind": "damaged",
+     "range_ft": 90,
+     "requires_mark": "Conductive"
+    },
+    {
+     "kind": "ally_damaged",
+     "range_ft": 90,
+     "requires_mark": "Conductive"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "reaction_move",
+    "direction": "toward",
+    "distance_ft": 90,
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "the next attack",
+    "duration": "until_end_of_turn",
+    "roll_target": {
+     "kind": "attack",
+     "next": true,
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    }
+   },
+   {
+    "type": "choose_effects",
+    "name": "Free attack",
+    "count": 1,
+    "options": [
+     {
+      "label": "Melee attack",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "melee weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "weapon_damage": true
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 0,
+           "sides": 8
+          },
+          "damage_types": [
+           "lightning"
+          ],
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "label": "Lightning Lash",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "damage_types": [
+           "lightning"
+          ],
+          "formula": "key_ability_modifier",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 0,
+           "sides": 8
+          },
+          "damage_types": [
+           "lightning"
+          ],
+          "formula": "pb"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": 60,
+    "exclude_self": true,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Nerve Net",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "up to PB willing allies"
+  },
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A linked ally begins its turn",
+     "trigger_reading": [
+      {
+       "kind": "ally_turn_start",
+       "requires_mark": "Nerve Net"
+      }
+     ]
+    },
+    "free": true,
+    "cost": [],
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": 15
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [
+     "psychic",
+     "lightning"
+    ],
+    "dice": {
+     "count": 6,
+     "sides": 8
+    },
+    "only_kind": [
+     "spirit",
+     "ghost",
+     "possessing spirit",
+     "possessing entity",
+     "possession entity",
+     "possessed"
+    ]
+   },
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "stunned",
+      "applies_to": "target",
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "possessed"
+     }
+    ],
+    "on_success": [],
+    "applies_to": "target",
+    "only_kind": [
+     "spirit",
+     "ghost",
+     "possessing spirit",
+     "possessing entity",
+     "possession entity",
+     "possessed"
+    ]
+   }
+  ],
+  "target": {
+   "text": "a spirit or possessor"
+  }
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Lightning Lash",
+    "Thunder Arrow"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "precondition": "convert all stored Charge into this strike",
+   "cost": [
+    [
+     {
+      "resource": "thunder_charge",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "spend_pool_scaled",
+     "resource_id": "resource:named.thunder_charge",
+     "counted_cost": 1,
+     "per_unit": {
+      "count": 2,
+      "sides": 8
+     },
+     "effects": [
+      {
+       "type": "extra_damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 0,
+        "sides": 8
+       },
+       "on_hit_bonus": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": null,
+   "kind": "weapon"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Weapon attack (2 CP)",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "range": {
+     "kind": "weapon",
+     "at_most_ft": 120,
+     "weapon_delivery": {
+      "kind": "ranged"
+     }
+    },
+    "effects": [
+     {
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "bonus": null,
+         "bonus_formula": null,
+         "count": 3,
+         "count_formula": null,
+         "sides": 8
+        },
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       },
+       {
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "mark": "Conductive",
+        "type": "mark"
+       },
+       {
+        "count": "pb",
+        "effects": [
+         {
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "duration": "instant",
+            "flat": 0,
+            "formula": "none",
+            "type": "damage"
+           },
+           {
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "type": "reaction_denied"
+           }
+          ],
+          "on_success": [
+           {
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "type": "half_damage"
+           }
+          ],
+          "type": "save"
+         }
+        ],
+        "range_from_user": false,
+        "range_ft": 20,
+        "sight": false,
+        "type": "extra_targets",
+        "who": "hostile",
+        "within_ft_of_first": 20
+       }
+      ],
+      "on_miss": [
+       {
+        "count": 1,
+        "effects": [
+         {
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "formula": "pb",
+          "type": "damage"
+         }
+        ],
+        "range_from_user": false,
+        "range_ft": 20,
+        "sight": false,
+        "type": "extra_targets",
+        "who": "hostile",
+        "within_ft_of_first": 20
+       }
+      ],
+      "type": "attack"
+     }
+    ]
+   },
+   {
+    "label": "Cultivation Attack (2 CP)",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 2
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "formula": "key_ability_modifier",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          8
+         ],
+         [
+          5,
+          9,
+          2,
+          8
+         ],
+         [
+          10,
+          14,
+          3,
+          8
+         ],
+         [
+          15,
+          40,
+          4,
+          8
+         ]
+        ]
+       },
+       {
+        "ability": "none",
+        "applies_to": "target",
+        "condition": "none",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "bonus": null,
+         "bonus_formula": null,
+         "count": 3,
+         "count_formula": null,
+         "sides": 8
+        },
+        "distance_ft": 0,
+        "duration": "instant",
+        "flat": 0,
+        "formula": "none",
+        "on": "",
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       },
+       {
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "mark": "Conductive",
+        "type": "mark"
+       },
+       {
+        "count": "pb",
+        "effects": [
+         {
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "dice": {
+             "count": 2,
+             "sides": 8
+            },
+            "duration": "instant",
+            "flat": 0,
+            "formula": "none",
+            "type": "damage"
+           },
+           {
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "type": "reaction_denied"
+           }
+          ],
+          "on_success": [
+           {
+            "applies_to": "target",
+            "damage_types": [
+             "lightning"
+            ],
+            "type": "half_damage"
+           }
+          ],
+          "type": "save"
+         }
+        ],
+        "range_from_user": false,
+        "range_ft": 20,
+        "sight": false,
+        "type": "extra_targets",
+        "who": "hostile",
+        "within_ft_of_first": 20
+       }
+      ],
+      "on_miss": [
+       {
+        "count": 1,
+        "effects": [
+         {
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "formula": "pb",
+          "type": "damage"
+         }
+        ],
+        "range_from_user": false,
+        "range_ft": 20,
+        "sight": false,
+        "type": "extra_targets",
+        "who": "hostile",
+        "within_ft_of_first": 20
+       }
+      ],
+      "type": "attack"
+     }
+    ]
+   },
+   {
+    "label": "30-foot cone (5 CP)",
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 5
+      }
+     ]
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "area": {
+     "shape": "cone",
+     "size_ft": 30,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "7f4c3d00e7e22b3c3cb9d404f2b77375af072a1f2e2b8f05331f99b0ce6cccfa": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "creatures_in_area",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "damage_types": [
+         "piercing",
+         "lightning"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#thunderhead_lattice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "placed": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "name": "Thunderhead Lattice",
+    "move_through": {
+     "min_ft": 10,
+     "inclusive": true,
+     "who": "hostile",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "lightning"
+         ],
+         "dice": {
+          "count": 5,
+          "sides": 8
+         }
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 45,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "damage_types": [],
+    "duration": "concentration"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "lightning",
+     "thunder"
+    ],
+    "duration": "concentration"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "on": "nonmagical damage",
+    "duration": "concentration"
+   },
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "damage_types": [
+     "lightning"
+    ],
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "deferred": true,
+    "duration": "concentration",
+    "on_hit_bonus": {
+     "attach_to_attack": true,
+     "bound": false,
+     "clause": " with a melee attack or Lightning Lash",
+     "limit": "once_per_turn",
+     "named": false,
+     "trigger": "hit"
+    }
+   },
+   {
+    "type": "rider_damage_state",
+    "applies_to": "self",
+    "duration": "concentration",
+    "near_hostile_turn_start": {
+     "radius_ft": 10,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "duration": "instant"
+      }
+     ]
+    },
+    "name": "True Lightning-God Mantle"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.court_of_charged_paths_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": {
+   "centered_on_self": true,
+   "shape": "emanation",
+   "size_ft": 30,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cdc5a8ed110c21e7f67358793f004241b989540c21f9bbd160eee89dff0efc0b": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": 1,
+   "concentration": true,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "duration": "concentration",
+    "name": "Court of Charged Paths",
+    "inside": [
+     {
+      "id": "charged_paths_allies",
+      "who": "ally",
+      "name": "Court of Charged Paths",
+      "rule": {
+       "ignore_difficult": true
+      },
+      "modifiers": [
+       {
+        "field": "speed_ft",
+        "operation": "ADD",
+        "value": 15
+       }
+      ],
+      "reading": "Allies inside ignore Difficult Terrain and have +15 ft Speed."
+     }
+    ]
+   },
+   {
+    "type": "rider_damage_state",
+    "name": "Court of Charged Paths",
+    "applies_to": "self",
+    "duration": "concentration",
+    "own_turn_start": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.thunder_charge",
+      "duration": "instant"
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "hostile",
+      "in_my_zone": true,
+      "sight": false,
+      "range_ft": 0,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Conductive",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "damage_type": "lightning",
+    "subject": "near court of charged paths",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "requires_mark": "Conductive",
+      "in_my_zone": true,
+      "exclude_first": true,
+      "sight": false,
+      "range_ft": 0,
+      "prefer": "hostile_or_decline",
+      "choice_name": "Arc",
+      "choice_prompt": "Court of Charged Paths: choose the Conductive enemy the lightning arcs to",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "lightning"
+        ]
+       }
+      ]
+     }
+    ],
+    "limit": "once_per_use"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Gather Charge",
+   "requirement": null,
+   "trigger": "Infuse a ranged weapon or thrown needle",
+   "trigger_reading": [
+    {
+     "kind": "own_hit"
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "attack_or_aspect_technique",
+   "scope_filter": {
+    "implement_ids": [
+     "tianxia.mortal.weapon.fei_biao"
+    ],
+    "attack_flags": [
+     "needle"
+    ],
+    "weapon_families": [
+     "Projectile / Throwing Dart Proficiency"
+    ],
+    "weapon_groups": [
+     "ranged_or_thrown"
+    ]
+   },
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Imbuement, Shock",
+   "precondition": "",
+   "effects": [
+    {
+     "applies_to": "target",
+     "damage_types": [
+      "lightning"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on_hit_bonus": null,
+     "type": "extra_damage"
+    },
+    {
+     "type": "mark",
+     "mark": "Conductive",
+     "applies_to": "target",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "choice_name": "Charged Needle",
+     "choice_prompt": "Charged Needle: after {actor}'s {action} hits {first}, choose one other creature within 5 feet of {first} (15 feet at CL 11). It takes lightning damage equal to your Proficiency Bonus. You may decline.",
+     "count": 1,
+     "effects": [
+      {
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "formula": "pb",
+       "type": "damage"
+      }
+     ],
+     "prefer": "hostile_or_decline",
+     "range_from_user": false,
+     "sight": false,
+     "type": "extra_targets",
+     "within_ft_of_first": 5,
+     "within_ft_of_first_by_cl": [
+      [
+       11,
+       40,
+       15
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you make a ranged weapon attack with ammunition or a thrown weapon"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "effects": [
+    {
+     "applies_to": "target",
+     "damage_types": [
+      "lightning"
+     ],
+     "dice": {
+      "count": 1,
+      "sides": 8
+     },
+     "duration": "instant",
+     "flat": 0,
+     "formula": "none",
+     "on_hit_bonus": null,
+     "type": "extra_damage"
+    },
+    {
+     "type": "mark",
+     "mark": "Conductive",
+     "applies_to": "target",
+     "duration": {
+      "kind": "minutes",
+      "amount": 1
+     }
+    },
+    {
+     "choice_name": "Crackling Arrow",
+     "choice_prompt": "Crackling Arrow: after {actor}'s {action} hits {first}, choose one other creature within 5 feet of {first} (15 feet at CL 11). It takes lightning damage equal to your Proficiency Bonus. You may decline.",
+     "count": 1,
+     "effects": [
+      {
+       "applies_to": "target",
+       "damage_types": [
+        "lightning"
+       ],
+       "formula": "pb",
+       "type": "damage"
+      }
+     ],
+     "prefer": "hostile_or_decline",
+     "range_from_user": false,
+     "sight": false,
+     "type": "extra_targets",
+     "within_ft_of_first": 5,
+     "within_ft_of_first_by_cl": [
+      [
+       11,
+       40,
+       15
+      ]
+     ]
+    }
+   ],
+   "group": "Imbuement, Arc",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "attack_or_aspect_technique",
+   "targets": [],
+   "when": "hit",
+   "scope_filter": {
+    "weapon_groups": [
+     "ranged_or_thrown"
+    ],
+    "attack_flags": [
+     "needle"
+    ],
+    "delivery": "ranged"
+   }
+  }
+ },
+ "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow_charged_needle": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 90,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        6,
+        8
+       ],
+       [
+        15,
+        40,
+        8,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "who": "hostile",
+    "exclude_first": true,
+    "range_from_user": false,
+    "within_ft_of_first": 10,
+    "within_ft_of_first_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      9,
+      15
+     ],
+     [
+      10,
+      14,
+      20
+     ],
+     [
+      15,
+      40,
+      30
+     ]
+    ],
+    "prefer": "all_hostile",
+    "sight": false,
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "duration": "instant",
+        "dice_by_cl": [
+         [
+          1,
+          9,
+          4,
+          8
+         ],
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "mark_reach": {
+     "mark": "Conductive",
+     "ft": 10
+    },
+    "chain": true
+   }
+  ],
+  "target": {
+   "text": "One creature you can see"
+  }
+ },
+ "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Charge",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "lightning",
+     "thunder"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "size_ft": 20,
+   "shape": "sphere",
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "87ccda7cbd4af6b415a2c48e5210e06b474e2115af2a711660a4f381ed92d8aa": "hostile",
+     "ca7bbac614102f7a6ad02c61036852735006c5aef393b97bb0ae45a478dffc8b": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "deny_invisible",
+    "applies_to": "enemies_in_area",
+    "expires_on": "START_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "enemies_in_area",
+    "condition": "hidden"
+   },
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [],
+    "applies_to": "enemies_in_area"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.grounding_breath_reaction_0_cp": {
+  "activation": {
+   "economy": "reaction",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you take Lightning or Thunder damage"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "lightning",
+     "thunder"
+    ],
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "flat": 1,
+    "resource_id": "resource:named.thunder_charge",
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.lightning_god_body_flash_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.lightning.lightning_god_body_flash_step#flash_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "any",
+    "who": "hostile",
+    "range_ft": 5,
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "thunder"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "flat": 40,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 40,
+    "on": "",
+    "duration": "instant",
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "extra_targets",
+    "count": "any",
+    "who": "hostile",
+    "range_ft": 5,
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "damage_types": [
+         "thunder"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first"
+    ],
+    "options": [
+     {
+      "label": "Flash Step",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "who": "hostile",
+        "range_ft": 5,
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 6
+            },
+            "damage_types": [
+             "thunder"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "teleport",
+        "applies_to": "self",
+        "flat": 40,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 40,
+        "on": "",
+        "duration": "instant",
+        "no_opportunity_attacks": true
+       },
+       {
+        "type": "extra_targets",
+        "count": "any",
+        "who": "hostile",
+        "range_ft": 5,
+        "prefer": "all_hostile",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 2,
+             "sides": 6
+            },
+            "damage_types": [
+             "thunder"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 15,
+    "duration": "concentration"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "damage_types": [],
+    "duration": "concentration"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "on": "Dexterity saving throws",
+    "duration": "concentration",
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [],
+     "abilities": [
+      "DEX"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "dexterity saving throws"
+     },
+     "inside": {
+      "saves": [
+       "DEX"
+      ]
+     }
+    }
+   },
+   {
+    "applies_to": "target",
+    "damage_types": [
+     "lightning"
+    ],
+    "deferred": true,
+    "duration": "one_minute",
+    "flat": 0,
+    "formula": "pb",
+    "on": "unarmed strike, melee weapon attack, or Lightning Lash",
+    "on_hit_bonus": {
+     "attach_to_attack": true,
+     "bound": false,
+     "clause": " with an unarmed strike, melee weapon attack, or Lightning Lash",
+     "limit": "once_per_turn",
+     "named": false,
+     "trigger": "hit"
+    },
+    "type": "extra_damage",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "exclude_first": true,
+      "within_ft_of_first": 10,
+      "within_ft_of_first_by_cl": [
+       [
+        1,
+        4,
+        10
+       ],
+       [
+        5,
+        9,
+        15
+       ],
+       [
+        10,
+        14,
+        20
+       ],
+       [
+        15,
+        40,
+        30
+       ]
+      ],
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "damage_types": [
+         "lightning"
+        ],
+        "formula": "pb"
+       }
+      ],
+      "mark_reach": {
+       "mark": "Conductive",
+       "ft": 10
+      }
+     }
+    ]
+   },
+   {
+    "duration": "one_minute",
+    "ends_if_incapacitated": true,
+    "name": "lightning_god_body",
+    "type": "state"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "lightning"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "thunder"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 60,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "lightning_sovereign_incarnation",
+    "duration": "one_minute"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.thunder_charge",
+    "flat": 20
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "while": "lightning_sovereign_incarnation",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.thunder_charge",
+      "flat": 2
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_LIGHTNING_LIGHTNING_LASH"
+    ],
+    "while": "lightning_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      6,
+      10
+     ],
+     "on_hit": [
+      {
+       "type": "extra_targets",
+       "count": 2,
+       "who": "hostile",
+       "exclude_first": true,
+       "within_ft_of_first": 30,
+       "prefer": "all_hostile",
+       "requires_mark": "Conductive",
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 3,
+          "sides": 10
+         },
+         "damage_types": [
+          "lightning"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Lightning Passage",
+    "state": "lightning_sovereign_incarnation",
+    "economy": "no_action",
+    "effects": [
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 30
+     }
+    ],
+    "use_limit": "once_per_turn"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": [
+    {
+     "kind": "own_hit"
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You are targeted by a spell or ranged attack",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "attacked",
+     "where": {
+      "of": [
+       "ranged",
+       "cultivation"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "thunder_charge",
+     "amount": 2
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "negate_attack"
+   },
+   {
+    "type": "damage",
+    "applies_to": "attacker",
+    "dice": {
+     "count": 3,
+     "sides": 8
+    },
+    "damage_types": [
+     "lightning"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "4cfdb2854d7ba03fda578258209457ec70dbcf8e6231ff1bd5ccea21725ef32c": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "count_formula": null,
+           "sides": 6,
+           "bonus": null,
+           "bonus_formula": null
+          },
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "lightning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         },
+         {
+          "type": "mark",
+          "mark": "Conductive",
+          "applies_to": "target",
+          "duration": {
+           "kind": "minutes",
+           "amount": 1
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "flat": 0,
+          "formula": "none",
+          "damage_types": [
+           "lightning"
+          ],
+          "ability": "none",
+          "condition": "none",
+          "distance_ft": 0,
+          "on": "",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Lightning Lash"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "formula": "key_ability_modifier",
+      "duration": "instant"
+     },
+     {
+      "type": "ongoing",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "STR",
+       "when": "end"
+      },
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 6
+        },
+        "duration": "instant"
+       }
+      ],
+      "link": "arc"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "target"
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "hostile",
+    "range_ft": 20,
+    "range_from_user": false,
+    "within_ft_of_first": 20,
+    "exclude_self": true,
+    "sight": false,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "formula": "key_ability_modifier",
+        "duration": "instant"
+       },
+       {
+        "type": "ongoing",
+        "applies_to": "target",
+        "condition": "restrained",
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "STR",
+         "when": "end"
+        },
+        "turn_start_effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "lightning"
+          ],
+          "dice": {
+           "count": 2,
+           "sides": 6
+          },
+          "duration": "instant"
+         }
+        ],
+        "link": "arc"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "duration": "instant"
+       }
+      ],
+      "applies_to": "target"
+     }
+    ],
+    "mark_reach": {
+     "mark": "Conductive",
+     "ft": 10
+    }
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "moved",
+     "forced_moved"
+    ],
+    "by": "any",
+    "subject": "separated 20 arc",
+    "limit": "once_per_turn_per_target",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "lightning"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "trigger_events": [
+    {
+     "kind": "own_turn_start"
+    }
+   ],
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "rounds",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 40,
+    "duration": {
+     "kind": "rounds",
+     "amount": 1
+    },
+    "expires_on": "END_OF_CURRENT_TURN"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst_charged_countermeasure": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#meridian_stopping_spark": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Lightning Lash",
+    "Thunder Arrow"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "cost": [
+    [
+     {
+      "resource": "cp",
+      "amount": 1
+     }
+    ]
+   ],
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "duration": "until_start_of_next_turn",
+       "expires_on": "START_OF_SOURCE_NEXT_TURN"
+      },
+      {
+       "type": "speed",
+       "applies_to": "target",
+       "halved": true,
+       "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "disadvantage",
+       "applies_to": "target",
+       "roll_target": {
+        "kind": "concentration"
+       },
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ],
+   "scope_filter": {
+    "aspect_ids": [
+     "tianxia.aspect.lightning"
+    ],
+    "attacks_only": true
+   }
+  }
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "A Ward or Formation",
+    "effects": [
+     {
+      "type": "suppress_area",
+      "section": "all",
+      "maker_check": "Cultivation Check",
+      "until": {
+       "rounds": 1
+      },
+      "wall_dice": {
+       "count": 12,
+       "sides": 8
+      }
+     }
+    ]
+   },
+   {
+    "label": "A Barrier or object",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "lightning"
+      ],
+      "multiplier": 2
+     }
+    ]
+   },
+   {
+    "label": "A construct",
+    "target": {
+     "kind": "enemy",
+     "text": "One construct"
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 8
+      },
+      "damage_types": [
+       "lightning"
+      ],
+      "only_kind": [
+       "construct"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning",
+       "thunder"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      }
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "flat": 15,
+        "distance_ft": 15,
+        "direction": "away"
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_breaks_command": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "When a creature within 60 feet activates a talisman, verbal command, or spell",
+   "trigger_events": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "requires_hearing_technique": true
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": null,
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "its attack/Concentration roll",
+      "roll_target": {
+       "kind": "attack",
+       "next": true,
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "its attack/Concentration roll",
+      "roll_target": {
+       "kind": "concentration",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "thunder"
+      ],
+      "dice": {
+       "count": 3,
+       "sides": 8
+      }
+     }
+    ],
+    "on_success": [],
+    "type": "save"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.ozone_reading_arc_primer": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "a Conductive target",
+   "kind": "creature",
+   "requires_mark": [
+    "Conductive",
+    "Charged"
+   ]
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "mark": "Arc Primer",
+    "applies_to": "target",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "lightning"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "spend_mark",
+      "mark": "Arc Primer",
+      "applies_to": "target"
+     },
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "who": "hostile",
+      "exclude_first": true,
+      "within_ft_of_first": 10,
+      "within_ft_of_first_by_cl": [
+       [
+        1,
+        4,
+        10
+       ],
+       [
+        5,
+        9,
+        15
+       ],
+       [
+        10,
+        14,
+        20
+       ],
+       [
+        15,
+        40,
+        30
+       ]
+      ],
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "lightning"
+        ]
+       }
+      ],
+      "mark_reach": {
+       "mark": "Conductive",
+       "ft": 10
+      }
+     }
+    ],
+    "on": "enemy",
+    "watcher": "any_creature",
+    "mark": "Arc Primer",
+    "types": [
+     "lightning"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.sovereign_thunder_techniques": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "placed": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b5267123e1c2a6ce61bb0eab228a76151376fb5205e12e5480408f9366773cd4": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "suppress_area",
+    "section": "all",
+    "end": true,
+    "on_success": [
+     {
+      "type": "save",
+      "applies_to": "creatures_in_area",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "thunder"
+        ],
+        "dice": {
+         "count": 10,
+         "sides": 10
+        },
+        "duration": "instant"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ],
+      "all_creatures": true
+     },
+     {
+      "type": "choose_effects",
+      "name": "Formation-Extinguishing Edict",
+      "count": 1,
+      "applies_to": "self",
+      "result": "is shattered",
+      "options": [
+       {
+        "label": "It was no network's core",
+        "effects": []
+       },
+       {
+        "label": "It was the core of an active network: arcs lash out",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": 3,
+          "range_ft": 180,
+          "effects": [
+           {
+            "type": "damage",
+            "dice": {
+             "count": 4,
+             "sides": 8
+            },
+            "formula": "key_ability_modifier",
+            "damage_types": [
+             "lightning"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "any non-Secret Formation, Ward, or Barrier"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "self",
+      "flat": 15
+     },
+     {
+      "type": "immunity",
+      "applies_to": "self",
+      "conditions": [
+       "paralyzed"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "types": [
+     "lightning"
+    ],
+    "attack": true,
+    "walked_ft": 30,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle",
+     "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form"
+    ],
+    "effects": [
+     {
+      "type": "general_flight",
+      "applies_to": "self",
+      "speed_ft": 60,
+      "hover": true,
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 120,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "ba910ba349b7a39ddb2a30c493718e4c7a6119191fb86490fd9a53d01d4bd068": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 8
+      },
+      "damage_types": [
+       "lightning"
+      ],
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 8
+      },
+      "damage_types": [
+       "lightning"
+      ],
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "enemies_in_area",
+    "target_select": {
+     "who": "hostile",
+     "requires_mark": "Conductive"
+    }
+   }
+  ],
+  "target": {
+   "text": "Every Conductive enemy within 120 feet"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.lightning.sovereign_thunder_techniques#return_stroke_through_the_void": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A ranged attack or technique hurts an ally",
+   "trigger_events": [
+    {
+     "kind": "ally_damaged",
+     "range_ft": 120
+    }
+   ],
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "range_ft": 120,
+     "where": {
+      "melee": false
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 120
+   },
+   {
+    "type": "redirect_damage_to_self",
+    "half": true
+   },
+   {
+    "type": "damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 6,
+     "sides": 10
+    },
+    "damage_types": [
+     "lightning"
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first": {
+  "activation": {
+   "economy": "no_action",
+   "requirement": null,
+   "trigger": "You roll Initiative",
+   "trigger_events": null,
+   "trigger_qualifiers": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "initiative"
+   }
+  },
+  "cost": [
+   [
+    {
+     "amount": 3,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Lightning Lash",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "this Lightning Lash",
+      "roll_target": {
+       "kind": "attack",
+       "next": true
+      },
+      "duration": "until_removed"
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 60,
+      "choice_name": "Lightning Lash: whom",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_ranged",
+        "object_target": "unattended",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "flat": 0,
+          "formula": "key_ability_modifier",
+          "damage_types": [
+           "lightning"
+          ],
+          "duration": "instant",
+          "dice_by_cl": [
+           [
+            1,
+            4,
+            1,
+            8
+           ],
+           [
+            5,
+            9,
+            2,
+            8
+           ],
+           [
+            10,
+            14,
+            3,
+            8
+           ],
+           [
+            15,
+            40,
+            4,
+            8
+           ]
+          ]
+         },
+         {
+          "type": "choose_effects",
+          "name": "Lightning Lash",
+          "result": "hit",
+          "count": 1,
+          "options": [
+           {
+            "label": "Gain 1 Charge",
+            "effects": [
+             {
+              "type": "gain_resource",
+              "applies_to": "self",
+              "flat": 1,
+              "resource_id": "resource:named.thunder_charge",
+              "duration": "instant"
+             }
+            ]
+           },
+           {
+            "label": "Conductive until the end of your next turn",
+            "effects": [
+             {
+              "type": "mark",
+              "mark": "Conductive",
+              "applies_to": "target",
+              "duration": {
+               "kind": "until_end_of_your_next_turn"
+              }
+             }
+            ]
+           }
+          ],
+          "allow_decline": true
+         },
+         {
+          "type": "choose_effects",
+          "name": "Arc",
+          "result": "hit",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Spend 1 Charge: arc PB lightning to one other enemy",
+            "rider": "TAL_LIGHTNING_LIGHTNING_LASH",
+            "costs": [
+             [
+              "resource:named.thunder_charge",
+              1
+             ]
+            ],
+            "effects": [
+             {
+              "type": "extra_targets",
+              "count": 1,
+              "who": "hostile",
+              "exclude_first": true,
+              "range_from_user": false,
+              "within_ft_of_first": 10,
+              "within_ft_of_first_by_cl": [
+               [
+                1,
+                4,
+                10
+               ],
+               [
+                5,
+                9,
+                15
+               ],
+               [
+                10,
+                14,
+                20
+               ],
+               [
+                15,
+                40,
+                30
+               ]
+              ],
+              "prefer": "all_hostile",
+              "effects": [
+               {
+                "type": "damage",
+                "applies_to": "target",
+                "damage_types": [
+                 "lightning"
+                ],
+                "formula": "pb"
+               }
+              ],
+              "mark_reach": {
+               "mark": "Conductive",
+               "ft": 10
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_miss": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.lightning.sovereign_thunder_techniques#world_nerve_judgment": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 150
+  },
+  "area": {
+   "shape": "cylinder",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "0bb1aa8b9e7b5e42bbfb69963995beb1048f558b641de3edb6434ebdf9d3cce2": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 15,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "lightning",
+       "thunder"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "paralyzed",
+      "duration": {
+       "kind": "rounds",
+       "amount": 1
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "applies_to": "creatures_in_area"
+   }
+  ],
+  "target": {
+   "text": "Creatures in the pillar"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Lightning Lash"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "damage_type": [
+    "thunder",
+    "lightning"
+   ],
+   "effects": [],
+   "range_ft": 90
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp"
+    ],
+    "set": {
+     "effects": [
+      {
+       "ability": "con",
+       "applies_to": "creatures_in_area",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [
+          "thunder",
+          "lightning"
+         ],
+         "dice": {
+          "bonus": null,
+          "bonus_formula": null,
+          "count": 1,
+          "count_formula": null,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           4,
+           1,
+           8
+          ],
+          [
+           5,
+           10,
+           2,
+           8
+          ],
+          [
+           11,
+           16,
+           3,
+           8
+          ],
+          [
+           17,
+           40,
+           4,
+           8
+          ]
+         ],
+         "distance_ft": 0,
+         "duration": "instant",
+         "flat": 0,
+         "formula": "key_ability_modifier",
+         "on": "",
+         "type": "damage"
+        },
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [],
+         "direction": "away",
+         "distance_ft": 10,
+         "duration": "instant",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "type": "forced_movement"
+        },
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "deafened",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "until_start_of_next_turn",
+         "flat": 0,
+         "formula": "none",
+         "min_cl": 5,
+         "on": "",
+         "type": "condition"
+        }
+       ],
+       "on_success": [
+        {
+         "ability": "none",
+         "applies_to": "target",
+         "condition": "none",
+         "damage_types": [],
+         "distance_ft": 0,
+         "duration": "instant",
+         "flat": 0,
+         "formula": "none",
+         "on": "",
+         "type": "half_damage"
+        }
+       ],
+       "recipient_text": "Creatures in the cone make a Constitution saving throw.",
+       "type": "save"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.lightning.spark_step_bonus_action_0_cp_or_1_charge": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 15,
+   "width_ft": 5,
+   "to_aim": true,
+   "seal": 0,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a4666a6a4eaef0f8dd59c7f8625b0514bacdd0bb8b3bed4fece1184e480eb374": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "move_to_aim",
+    "applies_to": "self",
+    "straight": true,
+    "distance_ft": 15,
+    "beside_ft": 0
+   },
+   {
+    "type": "damage",
+    "applies_to": "enemies_in_area",
+    "formula": "pb",
+    "damage_types": [
+     "lightning"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "trigger": "You are hit in melee",
+   "trigger_events": [
+    {
+     "kind": "hit",
+     "melee_only": true
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "damage",
+    "applies_to": "attacker",
+    "dice": {
+     "count": 1,
+     "sides": 8
+    },
+    "formula": "pb",
+    "damage_types": [
+     "lightning"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.lightning.storm_in_the_nerves": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "requires_mark": "Conductive",
+    "range_ft": 120,
+    "count": {
+     "paid": {
+      "resource": "resource:named.thunder_charge",
+      "base": 0,
+      "per_extra": 1,
+      "maximum": 5
+     }
+    },
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "state",
+      "name": "storm_in_the_nerves",
+      "label": "Storm in the Nerves",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "technique_used",
+    "by": "enemy",
+    "actor": "storm_in_the_nerves",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "condition": "state.storm_in_the_nerves"
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "fail_act"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "no_bonus_actions",
+        "expires_on": "NEXT_BONUS_ACTION"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "37a5480ba0b316fde35364f2bb296f1e8410bfa2faa03f6b3d4617d3b1d64e22": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "ability": "con",
+    "applies_to": "creatures_in_area",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "thunder"
+      ],
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 1,
+       "count_formula": null,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        10,
+        2,
+        8
+       ],
+       [
+        11,
+        16,
+        3,
+        8
+       ],
+       [
+        17,
+        40,
+        4,
+        8
+       ]
+      ],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "on": "",
+      "type": "damage"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "direction": "away",
+      "distance_ft": 10,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "forced_movement"
+     },
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "deafened",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "until_start_of_next_turn",
+      "flat": 0,
+      "formula": "none",
+      "min_cl": 5,
+      "on": "",
+      "type": "condition"
+     }
+    ],
+    "on_success": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [],
+      "distance_ft": 0,
+      "duration": "instant",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "type": "half_damage"
+     }
+    ],
+    "recipient_text": "Creatures in the cone make a Constitution saving throw.",
+    "type": "save"
+   }
+  ]
+ },
+ "tianxia.talent.lightning.when_potential_becomes_judgment": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 5,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 5280
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "placed": true,
+   "seal": 0,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7bb6d385d2a5a28e6d86e353972177dac275619cfe3a147e1db19a7dab5c1325": "hostile",
+     "93559af9eb50eac17038a086added999e808ab9a18b6e021213d4db933f8563c": "hostile",
+     "7a851b8bfe7eb7852c4022ff1603b2700c55e26157239bd40fa581fcef326033": "hostile",
+     "2da4c7d1741ba43aca3c7bd333b9ec26ebd29b5163a52e93446633ebcb261ea8": "hostile",
+     "c2f13d2110a2c3a729e98402be366f140633c3e7fdb454dcbb526bbb7c12a679": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "menu",
+    "id": "judgment_decrees",
+    "name": "Additional Judgment Decrees",
+    "label": "Choose up to three decrees",
+    "count": 3,
+    "cast_only": true,
+    "options": [
+     "The Circuit Was Always One",
+     "The Ward Forgets Its Shape",
+     "The Command Arrives Too Late",
+     "The Sky Writes the Shortest Path",
+     "The Thunder Speaks After"
+    ],
+    "default": [
+     "The Circuit Was Always One"
+    ]
+   },
+   {
+    "type": "zone",
+    "name": "pillars of judgment",
+    "duration": {
+     "kind": "turn",
+     "amount": 1
+    },
+    "triggers": [],
+    "second_area": {
+     "size_ft": 30,
+     "shape": "sphere",
+     "count": "pb-1",
+     "within_ft": 5280
+    }
+   },
+   {
+    "type": "shatter_barriers",
+    "inside": "pillars of judgment"
+   },
+   {
+    "type": "end_areas",
+    "kinds": [
+     "any"
+    ],
+    "hostile": true,
+    "spares_secret": true,
+    "inside": "pillars of judgment"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "choose": false,
+    "range_ft": 5280,
+    "sight": false,
+    "requires_state": [
+     "inside pillars of judgment"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning",
+         "thunder"
+        ]
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 19,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "lightning",
+         "thunder"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [],
+        "ability": "none",
+        "condition": "stunned",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Struck by Judgment",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       },
+       {
+        "type": "mark",
+        "mark": "Struck by Judgment",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "teleport",
+    "applies_to": "self",
+    "distance_ft": 5280,
+    "where": "pillars of judgment"
+   },
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 120,
+    "hover": true,
+    "duration": {
+     "kind": "rounds",
+     "amount": 1
+    },
+    "expires_on": "END_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "lightning",
+     "thunder"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "Dexterity saving throws",
+    "duration": "until_end_of_your_next_turn",
+    "roll_target": {
+     "kind": "save",
+     "abilities": [
+      "DEX"
+     ],
+     "against": [],
+     "next": false
+    }
+   },
+   {
+    "type": "state",
+    "name": "body_becomes_thunder",
+    "label": "The Body Becomes Thunder",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "rider_targets",
+    "menu": "judgment_decrees",
+    "option": "The Circuit Was Always One",
+    "hostile_only": true,
+    "range_ft": 5280,
+    "count": "triple_pb",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Charged",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 8,
+           "sides": 8
+          },
+          "damage_types": [
+           "lightning"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_end_of_next_turn"
+         },
+         {
+          "type": "mark",
+          "mark": "Struck by Judgment",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          }
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "mark",
+          "mark": "Struck by Judgment",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "end_areas",
+    "menu": "judgment_decrees",
+    "option": "The Ward Forgets Its Shape",
+    "kinds": [
+     "any"
+    ],
+    "hostile": true,
+    "spares_secret": true,
+    "everywhere": true,
+    "one": true,
+    "until": "end_of_your_next_turn",
+    "check": {
+     "name": "Lightning Check"
+    },
+    "weaken": true
+   },
+   {
+    "type": "extra_targets",
+    "menu": "judgment_decrees",
+    "option": "The Command Arrives Too Late",
+    "who": "hostile",
+    "count": "any",
+    "range_ft": 5280,
+    "sight": false,
+    "requires_state": [
+     "concentrating|commanding|area_up"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "ongoing",
+        "applies_to": "target",
+        "condition": "command_too_late",
+        "condition_label": "Its commands arrive too late",
+        "rule": {
+         "no_ally_help": true,
+         "no_commands": true
+        },
+        "expires_on": "END_OF_HOLDER_NEXT_TURN"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "menu": "judgment_decrees",
+    "option": "The Sky Writes the Shortest Path",
+    "distance_ft": 5280,
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "extra_targets",
+    "menu": "judgment_decrees",
+    "option": "The Thunder Speaks After",
+    "who": "hostile",
+    "count": "any",
+    "range_ft": 5280,
+    "sight": false,
+    "requires_state": [
+     "by 120 struck by judgment|marked struck by judgment"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "deafened",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "frightened",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "deafened",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "types": [
+     "lightning"
+    ],
+    "attack": true,
+    "limit": "once_per_turn",
+    "while": "body_becomes_thunder",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "version.lightning.grounded_conductor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+     "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD",
+     "TAL_LIGHTNING_GATHER_CHARGE",
+     "TAL_LIGHTNING_LIGHTNING_LASH",
+     "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit",
+     "tianxia.talent.lightning.core_circuit_storm_techniques",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#ride_the_return_stroke",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#thunderhead_lattice",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle",
+     "tianxia.talent.lightning.court_of_charged_paths_domain",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow_charged_needle",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin",
+     "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp",
+     "tianxia.talent.lightning.grounding_breath_reaction_0_cp",
+     "tianxia.talent.lightning.lightning_god_body_flash_step",
+     "tianxia.talent.lightning.lightning_god_body_flash_step#flash_step",
+     "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body",
+     "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst_charged_countermeasure",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#meridian_stopping_spark",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_breaks_command",
+     "tianxia.talent.lightning.ozone_reading_arc_primer",
+     "tianxia.talent.lightning.sovereign_thunder_techniques",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#return_stroke_through_the_void",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#world_nerve_judgment",
+     "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method",
+     "tianxia.talent.lightning.spark_step_bonus_action_0_cp_or_1_charge",
+     "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge",
+     "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp",
+     "tianxia.talent.lightning.when_potential_becomes_judgment",
+     "version.lightning.grounded_conductor",
+     "version.lightning.inner_lightning_god",
+     "version.lightning.oath_of_the_safe_hand",
+     "version.lightning.thunder_without_storm"
+    ],
+    "drop": [
+     "general_flight"
+    ]
+   }
+  ],
+  "version": {}
+ },
+ "version.lightning.inner_lightning_god": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "melee": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "inherit_damage_type": false,
+      "on_hit_bonus": null,
+      "damage_types": [
+       "lightning"
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+     "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD",
+     "TAL_LIGHTNING_GATHER_CHARGE",
+     "TAL_LIGHTNING_LIGHTNING_LASH",
+     "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit",
+     "tianxia.talent.lightning.core_circuit_storm_techniques",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#ride_the_return_stroke",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#thunderhead_lattice",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle",
+     "tianxia.talent.lightning.court_of_charged_paths_domain",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow_charged_needle",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin",
+     "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp",
+     "tianxia.talent.lightning.grounding_breath_reaction_0_cp",
+     "tianxia.talent.lightning.lightning_god_body_flash_step",
+     "tianxia.talent.lightning.lightning_god_body_flash_step#flash_step",
+     "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body",
+     "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst_charged_countermeasure",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#meridian_stopping_spark",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_breaks_command",
+     "tianxia.talent.lightning.ozone_reading_arc_primer",
+     "tianxia.talent.lightning.sovereign_thunder_techniques",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#return_stroke_through_the_void",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#world_nerve_judgment",
+     "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method",
+     "tianxia.talent.lightning.spark_step_bonus_action_0_cp_or_1_charge",
+     "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge",
+     "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp",
+     "tianxia.talent.lightning.when_potential_becomes_judgment",
+     "version.lightning.grounded_conductor",
+     "version.lightning.inner_lightning_god",
+     "version.lightning.oath_of_the_safe_hand",
+     "version.lightning.thunder_without_storm"
+    ],
+    "at_most_ft": 30
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_LIGHTNING_ELECTRIC_FIST_METHOD"
+     ],
+     "from_cl": 1
+    },
+    {
+     "of": [
+      "tianxia.talent.lightning.lightning_god_body_flash_step"
+     ],
+     "from_cl": 10
+    }
+   ]
+  }
+ },
+ "version.lightning.oath_of_the_safe_hand": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.lightning.sovereign_thunder_techniques#world_nerve_judgment"
+    ],
+    "change": {
+     "match": {
+      "applies_to": "creatures_in_area"
+     },
+     "set": {
+      "applies_to": "enemies_in_area"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow"
+    ],
+    "change": {
+     "match": {
+      "type": "extra_targets"
+     },
+     "set": {
+      "who": "hostile"
+     }
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.lightning.grounding_breath_reaction_0_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.lightning.thunder_without_storm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_LIGHTNING_ELECTRIC_FIST_METHOD",
+     "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD",
+     "TAL_LIGHTNING_GATHER_CHARGE",
+     "TAL_LIGHTNING_LIGHTNING_LASH",
+     "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit",
+     "tianxia.talent.lightning.core_circuit_storm_techniques",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#formation_splitting_bolt",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#ride_the_return_stroke",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#sky_fire_nerve_net",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#spirit_circuit_shock",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#thunderhead_lattice",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle",
+     "tianxia.talent.lightning.court_of_charged_paths_domain",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow",
+     "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow_charged_needle",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin",
+     "tianxia.talent.lightning.flash_reveal_bonus_action_0_cp",
+     "tianxia.talent.lightning.grounding_breath_reaction_0_cp",
+     "tianxia.talent.lightning.lightning_god_body_flash_step",
+     "tianxia.talent.lightning.lightning_god_body_flash_step#flash_step",
+     "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body",
+     "tianxia.talent.lightning.lightning_sovereign_incarnation_sovereign_form",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#charged_countermeasure",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#conductive_field",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_wings_burst_charged_countermeasure",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#meridian_stopping_spark",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_breaks_command",
+     "tianxia.talent.lightning.ozone_reading_arc_primer",
+     "tianxia.talent.lightning.sovereign_thunder_techniques",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#formation_extinguishing_edict",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#return_stroke_through_the_void",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#world_nerve_judgment",
+     "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method",
+     "tianxia.talent.lightning.spark_step_bonus_action_0_cp_or_1_charge",
+     "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge",
+     "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp",
+     "tianxia.talent.lightning.when_potential_becomes_judgment",
+     "version.lightning.grounded_conductor",
+     "version.lightning.inner_lightning_god",
+     "version.lightning.oath_of_the_safe_hand",
+     "version.lightning.thunder_without_storm"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "thunder"
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_LIGHTNING_LIGHTNING_LASH",
+     "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt",
+     "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#lightning_chains",
+     "tianxia.talent.lightning.ozone_reading_arc_primer",
+     "tianxia.talent.lightning.sovereign_thunder_techniques#thunder_that_answers_first"
+    ],
+    "change": {
+     "match": {
+      "mark_reach": {
+       "mark": "Conductive",
+       "ft": 10
+      }
+     },
+     "set": {
+      "mark_reach": null
+     }
+    }
+   },
+   {
+    "of": [
+     "TAL_LIGHTNING_FIRST_CIRCUIT_METHOD",
+     "tianxia.talent.lightning.core_circuit_storm_techniques#lightning_prison_bars",
+     "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow",
+     "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp"
+    ],
+    "numbers": {
+     "save_dc": 2
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

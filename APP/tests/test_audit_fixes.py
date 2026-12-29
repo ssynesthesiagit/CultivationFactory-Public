@@ -15,7 +15,6 @@ from combat import typed_executor
 from combat.factory_compiler import compile_character
 from combat.gate2_engine import Gate2Engine
 from combat.typed_executor import Context
-from factory_authoring.typed_structure import removals_as_removals
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,14 +55,6 @@ def test_each_option_is_aimed_by_its_own_effects():
 
 
 def test_a_removed_condition_is_removed_not_applied():
-    effects = [{"type": "condition", "condition": "poisoned", "applies_to": "target", "evidence": "Poisoned"},
-               {"type": "condition", "condition": "restrained", "applies_to": "target", "evidence": "The target is Restrained"}]
-    by_label = removals_as_removals(effects, "Remove Poisoned")
-    assert [row["type"] for row in by_label] == ["remove_condition", "condition"]  # the label names only Poisoned
-    by_text = removals_as_removals([{"type": "condition", "condition": "frightened", "evidence": "End the Frightened condition on the target"},
-                                    {"type": "condition", "condition": "blinded", "evidence": "Blinded until the end of your next turn"}])
-    assert [row["type"] for row in by_text] == ["remove_condition", "condition"]  # "until the end of" is not a removal
-
     bundle = compile_character(_sheet([]), actor_id=ACTOR, typed_authority={"mechanics": {}})
     engine = Gate2Engine(ROOT, match_seed="AUDIT-REMOVE", typed_bundles=(bundle, foe_bundle()),
                          roster_setup={"primary_actor_ids": [ACTOR, FOE], "team_by_actor": {ACTOR: "team:a", FOE: "team:b"}})

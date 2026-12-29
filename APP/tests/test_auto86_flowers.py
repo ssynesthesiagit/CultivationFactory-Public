@@ -7,7 +7,7 @@ for, a first Petal Dart that rolled straight, and three GM lines about Concentra
 The printed text is authority/typed_mechanics/rules_text.json (TAL_FLOWERS_*, FLOWERS_BASE_FRAGRANCE); the answers live in
 APP/combat/ext/flowers_aspect.py, the shared Drowsy condition (combat/ext/dreams_core.py), the shared "keep it without
 Concentration" augment (combat/effect_kinds.py) and the reviewed rows of
-APP/authority/typed_mechanics/reviewed_final.d/.
+typed_mechanics/abilities
 
 AUTO86f1 (the pre-merge review) added the regressions AUTO86's own tests could not see:
   * the Drowsy a Soporific Pollen leaves is Flowers' own list -- Speed -10, no Reactions, Disadvantage on Wisdom (Perception)

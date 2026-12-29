@@ -1,12 +1,4 @@
-"""Mark tracking in combat (owner 2026-09-26): many Aspect talents place a named mark on a creature
-("place a Faultline Mark on it", "the target also gains a Faultline Mark") and other talents key off
-"a creature bearing your <Mark>" or "spend/consume the <Mark>". Placement recognition lives in
-factory_authoring/typed_structure.py (add_marks_from_text/add_spend_mark_from_text/
-gate_extra_damage_on_mark); tracking and use live in combat/typed_executor.py (block_mark/
-block_spend_mark/block_if_marked, bears_mark), combat/reaction_triggers.py (requires_mark) and
-combat/typed_reactions.py (_generic_mark_ok). Built like tests/test_reaction_limits.py and
-tests/test_typed_executor.py.
-"""
+"""Marks placed, spent and checked by the combat engine."""
 
 from pathlib import Path
 
@@ -17,7 +9,6 @@ from tests.factory_character_support import factory_engine
 from combat.gate2_runtime_models import ActionDefinition, ActionIntent, EconomyKind
 from combat.history_feed import format_history_feed
 from combat.reaction_triggers import classify_trigger
-from factory_authoring.typed_structure import add_marks_from_text, add_spend_mark_from_text
 from tests.generic_reactions_support import FOE, foe_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,52 +17,6 @@ FOE3 = "actor:factory.foe3"
 
 
 # ------------------------------------------------------------------ placement parsed from text
-def test_mark_placement_is_parsed_from_printed_text_and_lands_on_hit():
-    effects = [{"type": "attack", "attack_kind": "cultivation_melee", "count": 1, "on_hit": [], "on_miss": []}]
-    text = ("Make a melee Cultivation Attack. On a hit, the attack deals its normal damage. "
-            "The target also gains a Faultline Mark.")
-    result = add_marks_from_text(effects, text)
-    marks = [e for e in result[0]["on_hit"] if e.get("type") == "mark"]
-    assert len(marks) == 1
-    assert marks[0]["mark"] == "Faultline Mark" and marks[0]["applies_to"] == "target"
-    assert marks[0]["duration"] == {"kind": "until_removed"} and "gains a Faultline Mark" in marks[0]["evidence"]
-
-
-def test_mark_placement_lands_top_level_for_a_non_attack_ability_with_its_printed_duration():
-    text = "Choose a creature you can see. It gains your Dream Seed, which lasts until the end of your next turn."
-    result = add_marks_from_text([], text)
-    assert result[0]["type"] == "mark" and result[0]["mark"] == "Dream Seed"
-    assert result[0]["duration"] == {"kind": "target_next_turn"}
-
-
-def test_mark_placement_ignores_a_trigger_menu_and_ordinary_words():
-    # "when one of the following happens" introduces a Foundation's whole trigger menu, not one
-    # ability's own placement; "Hit Points" is not a mark despite ending in a mark-suffix word.
-    menu = "You may place a Faultline Mark when one of the following happens: your Faultline Strike hits."
-    assert add_marks_from_text([], menu) == []
-    ordinary = "On a hit, the target gains 4 Hit Points."
-    assert add_marks_from_text([], ordinary) == []
-
-
-def test_mark_placement_deduplicates_a_name_repeated_in_flavour_text():
-    text = "Plant a Smoke Trace on the target. The Smoke Trace lasts until removed or spent."
-    result = add_marks_from_text([], text)
-    assert len([e for e in result if e.get("type") == "mark"]) == 1
-
-
-def test_spend_mark_is_parsed_and_not_double_booked_with_a_placement():
-    text = "You may spend a Faultline Mark to reroll a failed save."
-    result = add_spend_mark_from_text([], text)
-    assert len(result) == 1 and result[0] == {
-        "type": "spend_mark", "mark": "Faultline Mark", "applies_to": "target",
-        "evidence": "spend a Faultline Mark", "origin": "structure"}
-    # A placement and a spend of the identical name printed in the same ability text describes the
-    # mark's own limit ("place... a talent explicitly places a Faultline Mark"), not a use of it.
-    placing = [{"type": "mark", "mark": "Faultline Mark", "applies_to": "target"}]
-    assert add_spend_mark_from_text(placing, text) == placing
-
-
-# ------------------------------------------------------------------ classifier: requires_mark
 def test_classifier_parses_requires_mark_from_a_bearing_your_subject():
     match = classify_trigger("A creature bearing your Beauty Mark makes an attack roll against you.")
     assert match.kind == "attacked" and match.requires_mark == "Beauty Mark"

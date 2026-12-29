@@ -1,0 +1,5505 @@
+{
+ "TAL_FATE_SENSE_THE_LEDGER": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "type": "aspect_check",
+    "applies_to": "target",
+    "name": "Cultivation Check",
+    "dc_of": "target_save_dc",
+    "on_success": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "conditions"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_FATE_THREEFOLD_LEDGER": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_FATE_TWIST_OF_FATE": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "compiled_by_plugin": true
+ },
+ "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empress_of_hidden_growth_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_empress",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Empress of Hidden Growth"
+   },
+   {
+    "type": "next_d20_mode",
+    "applies_to": "ally",
+    "mode": "ADVANTAGE",
+    "kinds": [
+     "attack",
+     "check",
+     "save"
+    ],
+    "duration": "concentration"
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: reroll a miss",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "auspice_empress",
+      "label": "Empress of Hidden Growth: may reroll a missed attack or check",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empty_road_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_empty_road",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Empty Road",
+    "rule": {
+     "save_mode": {
+      "STR": "DISADVANTAGE",
+      "DEX": "DISADVANTAGE",
+      "CON": "DISADVANTAGE",
+      "INT": "DISADVANTAGE",
+      "WIS": "DISADVANTAGE",
+      "CHA": "DISADVANTAGE"
+     }
+    }
+   },
+   {
+    "type": "save_bonus",
+    "applies_to": "target",
+    "flat": 5,
+    "formula": "none",
+    "against": [],
+    "duration": "concentration"
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: reroll a failed save",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "auspice_empty_road",
+      "label": "Empty Road: may reroll a failed save",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_jade_seal",
+    "label": "Jade Seal",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "rule": {
+     "eases_penalties": 1
+    }
+   },
+   {
+    "type": "bearer_action",
+    "state": "auspice_jade_seal",
+    "release": true,
+    "name": "Release the Jade Seal: your next penalty is a bonus",
+    "effects": [
+     {
+      "type": "state",
+      "name": "jade_seal_released",
+      "label": "Jade Seal released: the next penalty on a roll is a bonus",
+      "applies_to": "self",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "turns_penalty": true
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "text": "One willing creature"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice"
+    ],
+    "from_cl": 5,
+    "set": {
+     "effects": [
+      {
+       "type": "state",
+       "name": "auspice_jade_seal",
+       "label": "Jade Seal",
+       "applies_to": "ally",
+       "duration": "concentration",
+       "rule": {
+        "eases_penalties": 2
+       }
+      },
+      {
+       "type": "bearer_action",
+       "state": "auspice_jade_seal",
+       "release": true,
+       "name": "Release the Jade Seal: your next penalty is a bonus",
+       "effects": [
+        {
+         "type": "state",
+         "name": "jade_seal_released",
+         "label": "Jade Seal released: the next penalty on a roll is a bonus",
+         "applies_to": "self",
+         "duration": "until_end_of_your_next_turn",
+         "rule": {
+          "turns_penalty": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice"
+    ],
+    "from_cl": 11,
+    "set": {
+     "effects": [
+      {
+       "type": "state",
+       "name": "auspice_jade_seal",
+       "label": "Jade Seal",
+       "applies_to": "ally",
+       "duration": "concentration",
+       "rule": {
+        "eases_penalties": 3
+       }
+      },
+      {
+       "type": "bearer_action",
+       "state": "auspice_jade_seal",
+       "release": true,
+       "name": "Release the Jade Seal: your next penalty is a bonus",
+       "effects": [
+        {
+         "type": "state",
+         "name": "jade_seal_released",
+         "label": "Jade Seal released: the next penalty on a roll is a bonus",
+         "applies_to": "self",
+         "duration": "until_end_of_your_next_turn",
+         "rule": {
+          "turns_penalty": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice"
+    ],
+    "from_cl": 17,
+    "set": {
+     "effects": [
+      {
+       "type": "state",
+       "name": "auspice_jade_seal",
+       "label": "Jade Seal",
+       "applies_to": "ally",
+       "duration": "concentration",
+       "rule": {
+        "eases_penalties": 4
+       }
+      },
+      {
+       "type": "bearer_action",
+       "state": "auspice_jade_seal",
+       "release": true,
+       "name": "Release the Jade Seal: your next penalty is a bonus",
+       "effects": [
+        {
+         "type": "state",
+         "name": "jade_seal_released",
+         "label": "Jade Seal released: the next penalty on a roll is a bonus",
+         "applies_to": "self",
+         "duration": "until_end_of_your_next_turn",
+         "rule": {
+          "turns_penalty": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Ledger Override: the next penalty is a bonus",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "jade_seal_released",
+      "label": "Jade Seal released: the next penalty on a roll is a bonus",
+      "applies_to": "target",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "turns_penalty": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#lone_lantern_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_lone_lantern",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Lone Lantern"
+   },
+   {
+    "type": "bearer_action",
+    "state": "auspice_lone_lantern",
+    "economy": "bonus_action",
+    "alone_ft": 5,
+    "name": "Lone Lantern: Help yourself",
+    "effects": [
+     {
+      "type": "next_d20_mode",
+      "applies_to": "self",
+      "mode": "ADVANTAGE",
+      "kinds": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "state": "auspice_lone_lantern",
+    "release": true,
+    "name": "Release the Lone Lantern: hunt the isolated",
+    "effects": [
+     {
+      "type": "state",
+      "name": "lone_lantern_released",
+      "label": "Lone Lantern: Advantage against isolated enemies",
+      "applies_to": "self",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "rule": {
+       "attacks_against": {
+        "state": "not crowded 5",
+        "mode": "ADVANTAGE"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: hunt the isolated",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "lone_lantern_released",
+      "label": "Lone Lantern: Advantage against isolated enemies",
+      "applies_to": "target",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "rule": {
+       "attacks_against": {
+        "state": "not crowded 5",
+        "mode": "ADVANTAGE"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_moving_star",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Moving Star"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "incapacitated",
+      "paralyzed",
+      "stunned",
+      "unconscious"
+     ],
+     "abilities": [],
+     "preview": {
+      "kind": "save",
+      "group": "saving throws against incapacitated, paralyzed, stunned, and unconscious"
+     }
+    },
+    "type": "advantage",
+    "applies_to": "ally",
+    "on": "saving throws against Incapacitated, Paralyzed, Stunned, and Unconscious",
+    "duration": "concentration"
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "incapacitated",
+    "on": "team",
+    "subject": "auspice_moving_star",
+    "effects": [
+     {
+      "type": "release",
+      "state": "auspice_moving_star",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "incapacitated",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "paralyzed",
+    "on": "team",
+    "subject": "auspice_moving_star",
+    "effects": [
+     {
+      "type": "release",
+      "state": "auspice_moving_star",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "paralyzed",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "stunned",
+    "on": "team",
+    "subject": "auspice_moving_star",
+    "effects": [
+     {
+      "type": "release",
+      "state": "auspice_moving_star",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "stunned",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "condition": "unconscious",
+    "on": "team",
+    "subject": "auspice_moving_star",
+    "effects": [
+     {
+      "type": "release",
+      "state": "auspice_moving_star",
+      "effects": [
+       {
+        "type": "remove_condition",
+        "condition": "unconscious",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: end a condition",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "conditions": [
+       "incapacitated",
+       "paralyzed",
+       "stunned",
+       "unconscious"
+      ],
+      "count": 1,
+      "choose_instance": true,
+      "on_success": "end"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_red_thread",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Red Thread"
+   },
+   {
+    "type": "save_bonus",
+    "applies_to": "ally",
+    "allies_within_ft": 5,
+    "duration": "concentration"
+   },
+   {
+    "type": "bearer_action",
+    "state": "auspice_red_thread",
+    "release": true,
+    "name": "Release the Red Thread: swap places",
+    "target": "ally",
+    "range_ft": 30,
+    "effects": [
+     {
+      "type": "swap_places",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "bearer_action",
+    "state": "auspice_red_thread",
+    "release": true,
+    "name": "Release the Red Thread: spend a Hit Die for Temporary HP",
+    "target": "ally",
+    "range_ft": 30,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "hit_dice": 1,
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: swap places",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "swap_places",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "name": "Ledger Override: a Hit Die of Temporary HP",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "hit_dice": 1,
+      "formula": "key_ability_modifier"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_unique": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.auspices_unique#clear_mirror_judge_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_clear_mirror",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Clear Mirror Judge",
+    "rule": {
+     "unseen_foes_gain_nothing": true
+    }
+   },
+   {
+    "type": "bearer_action",
+    "state": "auspice_clear_mirror",
+    "release": true,
+    "name": "Release the Clear Mirror: Truesight",
+    "effects": [
+     {
+      "type": "gain_sense",
+      "applies_to": "self",
+      "sense": "truesight",
+      "range_ft": 60,
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: Truesight",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "gain_sense",
+      "applies_to": "ally",
+      "sense": "truesight",
+      "range_ft": 60,
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_unique#coincidental_discovery": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.auspices_unique#guiding_star_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_guiding_star",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Guiding Star",
+    "rule": {
+     "attacked_with": "DISADVANTAGE",
+     "own_turn_only": true
+    }
+   },
+   {
+    "type": "bearer_action",
+    "state": "auspice_guiding_star",
+    "release": true,
+    "name": "Release the Guiding Star: no Opportunity Attacks",
+    "effects": [
+     {
+      "type": "state",
+      "name": "guiding_star_released",
+      "label": "Guiding Star: provokes no Opportunity Attacks",
+      "applies_to": "self",
+      "rule": {
+       "unprovoking": true
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: no Opportunity Attacks",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "guiding_star_released",
+      "label": "Guiding Star: provokes no Opportunity Attacks",
+      "applies_to": "target",
+      "rule": {
+       "unprovoking": true
+      },
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_unique#harmonizing_cup_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "auspice_harmonizing_cup",
+    "applies_to": "ally",
+    "duration": "concentration",
+    "label": "Harmonizing Cup"
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: force a reroll",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "auspice_harmonizing_cup",
+      "label": "Harmonizing Cup: may force a reroll",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.auspices_unique#red_thread_knot": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ongoing",
+    "condition": "red_thread_knot",
+    "condition_label": "Red Thread Knot",
+    "applies_to": "self",
+    "duration": {
+     "kind": "hours",
+     "amount": 24
+    },
+    "rule": {}
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "who": "ally",
+    "exclude_self": true,
+    "range_ft": 30,
+    "effects": [
+     {
+      "type": "ongoing",
+      "condition": "red_thread_knot",
+      "condition_label": "Red Thread Knot",
+      "applies_to": "target",
+      "duration": {
+       "kind": "hours",
+       "amount": 24
+      },
+      "rule": {}
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "self",
+   "text": "You and one ally"
+  }
+ },
+ "tianxia.talent.fate.auspices_unique#turning_wheel_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Turning Wheel",
+    "rolled": 6,
+    "options": [
+     {
+      "label": "Turning Wheel: attack and damage rolls",
+      "effects": [
+       {
+        "type": "state",
+        "name": "turning_wheel_strikes",
+        "applies_to": "ally",
+        "duration": "concentration",
+        "label": "Turning Wheel: attack and damage rolls"
+       },
+       {
+        "type": "roll_modifier",
+        "applies_to": "ally",
+        "rolls": [
+         "attack",
+         "damage"
+        ],
+        "flat_by_cl": [
+         [
+          1,
+          10,
+          1
+         ],
+         [
+          11,
+          16,
+          2
+         ],
+         [
+          17,
+          40,
+          3
+         ]
+        ],
+        "consume": "until_expiry",
+        "duration": "concentration",
+        "label": "Turning Wheel: attack and damage rolls"
+       }
+      ]
+     },
+     {
+      "label": "Turning Wheel: saving throws",
+      "effects": [
+       {
+        "type": "state",
+        "name": "turning_wheel_saves",
+        "applies_to": "ally",
+        "duration": "concentration",
+        "label": "Turning Wheel: saving throws"
+       },
+       {
+        "type": "roll_modifier",
+        "applies_to": "ally",
+        "rolls": [
+         "save"
+        ],
+        "flat_by_cl": [
+         [
+          1,
+          10,
+          1
+         ],
+         [
+          11,
+          16,
+          2
+         ],
+         [
+          17,
+          40,
+          3
+         ]
+        ],
+        "consume": "until_expiry",
+        "duration": "concentration",
+        "label": "Turning Wheel: saving throws"
+       }
+      ]
+     },
+     {
+      "label": "Turning Wheel: ability checks",
+      "effects": [
+       {
+        "type": "state",
+        "name": "turning_wheel_checks",
+        "applies_to": "ally",
+        "duration": "concentration",
+        "label": "Turning Wheel: ability checks"
+       },
+       {
+        "type": "roll_modifier",
+        "applies_to": "ally",
+        "rolls": [
+         "check"
+        ],
+        "flat_by_cl": [
+         [
+          1,
+          10,
+          1
+         ],
+         [
+          11,
+          16,
+          2
+         ],
+         [
+          17,
+          40,
+          3
+         ]
+        ],
+        "consume": "until_expiry",
+        "duration": "concentration",
+        "label": "Turning Wheel: ability checks"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One willing creature"
+  },
+  "while_active": [
+   {
+    "name": "Ledger Override: a bonus to one roll",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "turning_wheel_strikes",
+      "label": "Turning Wheel: a bonus to one roll",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "turning_wheel_saves",
+      "label": "Turning Wheel: a bonus to one roll",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "state",
+      "name": "turning_wheel_checks",
+      "label": "Turning Wheel: a bonus to one roll",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.borrowed_lifespan_talisman_sever_the_red_thread_golden_road_of_fortune": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Ally drops to 1 HP instead of 0 HP",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 30
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per creature per long rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Hold at 1 HP: the ally gains 1 Exhaustion",
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": 1
+     },
+     {
+      "type": "exhaustion",
+      "applies_to": "ally",
+      "amount": 1
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.heaven_s_notice",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "label": "Hold at 1 HP: you take 2 x CL Necrotic",
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": 1
+     },
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "formula": "2*cl",
+      "damage_types": [
+       "necrotic"
+      ]
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.heaven_s_notice",
+      "flat": 1
+     }
+    ]
+   },
+   {
+    "label": "Hold at 1 HP: +2 Heaven's Notice",
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "ally",
+      "keep": 1
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.heaven_s_notice",
+      "flat": 3
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "while_active": [
+   {
+    "name": "Sever the Red Thread",
+    "economy": "action",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 10,
+       "amount_formula": null
+      }
+     ]
+    ],
+    "target": {
+     "kind": "enemy",
+     "text": "One creature"
+    },
+    "effects": [
+     {
+      "type": "end_effect",
+      "applies_to": "target",
+      "select": "any",
+      "choose_instance": true,
+      "conditions": [
+       "possessed",
+       "dominated"
+      ],
+      "words": [
+       "possess\\w*",
+       "oath",
+       "vow",
+       "pact",
+       "covenant",
+       "bond",
+       "tether",
+       "link\\w*",
+       "summon\\w*",
+       "thread"
+      ],
+      "check": {
+       "name": "Cultivation Check"
+      },
+      "by_cl_gap": [
+       [
+        0,
+        "end"
+       ],
+       [
+        -20,
+        10
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#calamity_finds_a_path": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "psychic",
+       "force",
+       "bludgeoning",
+       "piercing",
+       "slashing",
+       "fire",
+       "cold",
+       "lightning",
+       "thunder"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "menu",
+      "id": "calamity_finds_a_path",
+      "name": "Calamity Finds a Path",
+      "label": "Choose the secondary calamities (until the start of your next turn)",
+      "count": 3,
+      "cast_only": true,
+      "options": [
+       "Prone",
+       "Disarmed",
+       "Restrained",
+       "Blinded",
+       "No Reactions"
+      ],
+      "default": [
+       "Prone",
+       "Disarmed",
+       "Restrained"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "until_start_of_next_turn",
+      "menu": "calamity_finds_a_path",
+      "option": "Prone"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "disarmed",
+      "duration": "until_start_of_next_turn",
+      "menu": "calamity_finds_a_path",
+      "option": "Disarmed"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_start_of_next_turn",
+      "menu": "calamity_finds_a_path",
+      "option": "Restrained"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "blinded",
+      "duration": "until_start_of_next_turn",
+      "menu": "calamity_finds_a_path",
+      "option": "Blinded"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_next_turn",
+      "menu": "calamity_finds_a_path",
+      "option": "No Reactions"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.fate.calamity_finds_a_path_rewrite_the_disaster#rewrite_the_disaster": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#chain_of_misfortune": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Chain of Misfortune",
+      "applies_to": "target",
+      "duration": {
+       "kind": "concentration"
+      }
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "about": "actor",
+    "mark": "Chain of Misfortune",
+    "limit": "once_per_round",
+    "once_group": "chain_of_misfortune",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Chain of Misfortune",
+      "count": 1,
+      "options": [
+       {
+        "label": "3d8 Psychic damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Strip its Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_its_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "harmful": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "on": "enemy",
+    "mark": "Chain of Misfortune",
+    "limit": "once_per_round",
+    "once_group": "chain_of_misfortune",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Chain of Misfortune",
+      "count": 1,
+      "options": [
+       {
+        "label": "3d8 Psychic damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Strip its Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_its_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "harmful": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "check_lost",
+    "by": "enemy",
+    "about": "actor",
+    "mark": "Chain of Misfortune",
+    "limit": "once_per_round",
+    "once_group": "chain_of_misfortune",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Chain of Misfortune",
+      "count": 1,
+      "options": [
+       {
+        "label": "3d8 Psychic damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Strip its Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_its_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "harmful": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "check_won",
+    "on": "enemy",
+    "mark": "Chain of Misfortune",
+    "limit": "once_per_round",
+    "once_group": "chain_of_misfortune",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Chain of Misfortune",
+      "count": 1,
+      "options": [
+       {
+        "label": "3d8 Psychic damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Strip its Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_its_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "harmful": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "condition_gained",
+    "on": "enemy",
+    "condition": "prone",
+    "mark": "Chain of Misfortune",
+    "limit": "once_per_round",
+    "once_group": "chain_of_misfortune",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Chain of Misfortune",
+      "count": 1,
+      "options": [
+       {
+        "label": "3d8 Psychic damage",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 3,
+           "sides": 8
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Strip its Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_its_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       }
+      ],
+      "harmful": true
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "target": {
+   "kind": "enemy",
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#complete_mandala_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "d20_floor",
+    "applies_to": "target",
+    "floor": 10,
+    "duration": "concentration"
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Ledger Override: one roll counts as 15",
+    "state": "fate_sovereign_incarnation",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "once_group": "ledger_override",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "kind": "ally",
+     "text": "One ally"
+    },
+    "effects": [
+     {
+      "type": "d20_floor",
+      "applies_to": "target",
+      "floor": 10,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#execration_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "spend_mark",
+    "mark": "Curse Word",
+    "applies_to": "target"
+   },
+   {
+    "type": "ongoing",
+    "condition": "execration_word",
+    "condition_label": "Execration Word",
+    "applies_to": "target",
+    "duration": "concentration",
+    "harmful": true,
+    "rule": {
+     "attacks_have": "DISADVANTAGE",
+     "save_mode": {
+      "STR": "DISADVANTAGE",
+      "DEX": "DISADVANTAGE",
+      "CON": "DISADVANTAGE",
+      "INT": "DISADVANTAGE",
+      "WIS": "DISADVANTAGE",
+      "CHA": "DISADVANTAGE"
+     },
+     "check_mode": {
+      "ALL": "DISADVANTAGE"
+     }
+    },
+    "repeat_save": {
+     "ability": "CHA",
+     "when": "end"
+    }
+   }
+  ],
+  "target": {
+   "kind": "creature",
+   "requires_mark": "Curse Word",
+   "text": "One creature suffering an active 1-round Curse Word from you"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.fate.words_action_30_ft_unique#curse_word"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "cha",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "next_d20_mode",
+         "applies_to": "target",
+         "mode": "DISADVANTAGE",
+         "kinds": [
+          "attack",
+          "check",
+          "save"
+         ],
+         "duration": "until_end_of_next_turn"
+        },
+        {
+         "type": "mark",
+         "mark": "Curse Word",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_end_of_next_turn"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#name_written_in_red_ink": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5280
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "red_ink",
+    "label": "Name Written in Red Ink",
+    "applies_to": "self",
+    "duration": {
+     "kind": "hours",
+     "amount": 24
+    }
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.heaven_s_notice",
+    "flat": 1
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Name Written in Red Ink: the name is ...",
+    "state": "red_ink",
+    "economy": "no_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5280
+    },
+    "target": {
+     "kind": "enemy",
+     "text": "One creature"
+    },
+    "use_limit": "once_per_scene",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "mark",
+        "mark": "Red Ink",
+        "applies_to": "target",
+        "duration": {
+         "kind": "hours",
+         "amount": 24
+        }
+       },
+       {
+        "type": "next_d20_mode",
+        "applies_to": "target",
+        "mode": "DISADVANTAGE",
+        "kinds": [
+         "attack",
+         "save"
+        ],
+        "duration": {
+         "kind": "hours",
+         "amount": 24
+        }
+       }
+      ],
+      "on_success": []
+     },
+     {
+      "type": "on_event",
+      "event": "hit",
+      "mark": "Red Ink",
+      "by": "enemy",
+      "about": "actor",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Red Ink",
+        "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "on_event",
+      "event": "missed",
+      "mark": "Red Ink",
+      "by": "enemy",
+      "about": "actor",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Red Ink",
+        "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "on_event",
+      "event": "creature_save_failed",
+      "mark": "Red Ink",
+      "on": "enemy",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Red Ink",
+        "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "on_event",
+      "event": "creature_save_succeeded",
+      "mark": "Red Ink",
+      "on": "enemy",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "mark": "Red Ink",
+        "applies_to": "target"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "psychic"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#registrar_star_auspice": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "persist_without_concentration",
+    "name": "Registrar Star",
+    "technique": [
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empress_of_hidden_growth_auspice",
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empty_road_auspice",
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice",
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#lone_lantern_auspice",
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice",
+     "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice",
+     "tianxia.talent.fate.auspices_unique#clear_mirror_judge_auspice",
+     "tianxia.talent.fate.auspices_unique#guiding_star_auspice",
+     "tianxia.talent.fate.auspices_unique#harmonizing_cup_auspice",
+     "tianxia.talent.fate.auspices_unique#turning_wheel_auspice",
+     "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#complete_mandala_auspice",
+     "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#registrar_star_auspice"
+    ],
+    "cp": 0
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "text": "One willing creature"
+  }
+ },
+ "tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 7,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "82f70577d82b789f8367904c6a7ff2162969f3a08a42235caf15f0ac538a2b07": "allies"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "heavenly_ledger",
+    "applies_to": "self",
+    "duration": "concentration"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "heavenly_ledger",
+      "who": "ally",
+      "name": "Court of the Heavenly Ledger",
+      "rule": {
+       "save_penalty": 1
+      },
+      "reading": "Allies inside have +1 AC and +1 on saving throws.",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "creature_nat",
+    "natural": [
+     1
+    ],
+    "by": "enemy",
+    "by_within_ft": 30,
+    "while": "heavenly_ledger",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.edicts#bound_edict": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#serendipity_edict",
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#misfortune_edict",
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict",
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict",
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict",
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#undo_harm_edict",
+     "tianxia.talent.fate.edicts#hallow_mandate_edict",
+     "tianxia.talent.fate.edicts#reveal_mandate_edict"
+    ],
+    "options": [
+     {
+      "label": "Around you",
+      "effects": []
+     },
+     {
+      "label": "Anchored where you stand",
+      "effects": [
+       {
+        "type": "zone",
+        "follows_owner": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts#consecrated_ground": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Serendipity Edict",
+    "Misfortune Edict",
+    "Consequence Edict",
+    "Quiet Mandate Edict",
+    "Purity Edict",
+    "Undo Harm Edict",
+    "Hallow Mandate Edict",
+    "Reveal Mandate Edict"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "group": "augment",
+   "extra_cp": 3,
+   "duration": {
+    "kind": "hours",
+    "amount": 8,
+    "concentration": false
+   },
+   "effects": [
+    {
+     "type": "zone",
+     "follows_owner": false
+    },
+    {
+     "type": "gain_resource",
+     "applies_to": "self",
+     "resource_id": "resource:named.heaven_s_notice",
+     "flat": 1
+    }
+   ]
+  }
+ },
+ "tianxia.talent.fate.edicts#hallow_mandate_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Fiends and demons",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Fiends and demons",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Fiends and demons",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "fiend",
+           "demon"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Undead",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Undead",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Undead",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "undead"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Ghosts and possessing spirits",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Ghosts and possessing spirits",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Ghosts and possessing spirits",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "ghost",
+           "possessing spirit"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Spirits",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Spirits",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Spirits",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "spirit"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Constructs",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Constructs",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Constructs",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "construct"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Dragons",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Dragons",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Dragons",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "dragon"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Beasts",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Beasts",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Beasts",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "beast"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Monsters",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Monsters",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Monsters",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "monstrosity",
+           "aberration"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Humanoids",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "duration": "concentration",
+      "name": "Hallow Mandate: Humanoids",
+      "inside": [
+       {
+        "id": "hallow_mandate",
+        "who": "ally",
+        "name": "Hallow Mandate: Humanoids",
+        "rule": {
+         "attacked_by_kinds": {
+          "kinds": [
+           "humanoid"
+          ],
+          "mode": "DISADVANTAGE"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.fate.edicts#hallow_mandate_edict"
+    ],
+    "from_cl": 10,
+    "set": {
+     "options": [
+      {
+       "label": "Fiends and demons",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Fiends and demons",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Fiends and demons",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "fiend",
+              "demon"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "fiend",
+              "demon"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Undead",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Undead",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Undead",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "undead"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "undead"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Ghosts and possessing spirits",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Ghosts and possessing spirits",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Ghosts and possessing spirits",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "ghost",
+              "possessing spirit"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "ghost",
+              "possessing spirit"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Spirits",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Spirits",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Spirits",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "spirit"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "spirit"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Constructs",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Constructs",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Constructs",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "construct"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "construct"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Dragons",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Dragons",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Dragons",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "dragon"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "dragon"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Beasts",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Beasts",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Beasts",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "beast"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "beast"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Monsters",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Monsters",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Monsters",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "monstrosity",
+              "aberration"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "monstrosity",
+              "aberration"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Humanoids",
+       "effects": [
+        {
+         "type": "zone",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "duration": "concentration",
+         "name": "Hallow Mandate: Humanoids",
+         "inside": [
+          {
+           "id": "hallow_mandate",
+           "who": "ally",
+           "name": "Hallow Mandate: Humanoids",
+           "rule": {
+            "attacked_by_kinds": {
+             "kinds": [
+              "humanoid"
+             ],
+             "mode": "DISADVANTAGE"
+            },
+            "save_against": {
+             "mode": "ADVANTAGE",
+             "against": [],
+             "by_kinds": [
+              "humanoid"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts#reveal_mandate_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     10,
+     15
+    ],
+    [
+     11,
+     16,
+     20
+    ],
+    [
+     17,
+     40,
+     25
+    ]
+   ],
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cdc51c5ffa8720748bb7efaf78497fbc281e7508a143aabe5cee79bff71e36e6": "allies"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": true,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "about": "actor",
+    "on": "enemy",
+    "subject": "inside consequence edict",
+    "limit": "once_per_round",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "psychic"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#misfortune_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     10,
+     15
+    ],
+    [
+     11,
+     16,
+     20
+    ],
+    [
+     17,
+     40,
+     25
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a8b7926ce7d30df4955beff7aa19b22dee042c77c68673670b2472bd99b106e1": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "roll_modifier",
+          "applies_to": "target",
+          "rolls": [
+           "attack",
+           "save"
+          ],
+          "amount": "-1d4",
+          "consume": "next",
+          "duration": "until_start_of_next_turn",
+          "harmful": true
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "follows_owner": true,
+    "recipient_text": "- **Misfortune Edict *(Curse)*:** Hostiles entering or starting turn inside save (Charisma) or subtract **`1d4`** from their first attack or save before next turn"
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     10,
+     15
+    ],
+    [
+     11,
+     16,
+     20
+    ],
+    [
+     17,
+     40,
+     25
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "purity_edict",
+      "who": "ally",
+      "name": "Purity Edict",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [],
+        "abilities": [
+         "WIS"
+        ],
+        "next": false
+       },
+       "death_save_mode": {
+        "mode": "ADVANTAGE",
+        "first": false
+       }
+      },
+      "reading": "Allies inside have Advantage on Wisdom saving throws and death saving throws"
+     }
+    ],
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "ally",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "pb",
+        "min_cl": 10
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#quiet_mandate_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     10,
+     15
+    ],
+    [
+     11,
+     16,
+     20
+    ],
+    [
+     17,
+     40,
+     25
+    ]
+   ],
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "7f5844e55deee438d74818b8eed297486b5c6fd341697b1e61d34c91211fd875": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "concentration",
+    "inside": [
+     {
+      "id": "quiet_mandate",
+      "who": "any",
+      "name": "Quiet Mandate Edict",
+      "rule": {
+       "silenced": true,
+       "cant_hear": true
+      },
+      "reading": "Creatures inside are Deafened and cannot use audible verbal incantations."
+     }
+    ],
+    "distance_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      16,
+      20
+     ],
+     [
+      17,
+      40,
+      25
+     ]
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#serendipity_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     10,
+     15
+    ],
+    [
+     11,
+     16,
+     20
+    ],
+    [
+     17,
+     40,
+     25
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "concentration",
+    "distance_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      16,
+      20
+     ],
+     [
+      17,
+      40,
+      25
+     ]
+    ],
+    "follows_owner": true
+   }
+  ]
+ },
+ "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#undo_harm_edict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 10,
+   "centered_on_self": true,
+   "size_ft_by_cl": [
+    [
+     1,
+     4,
+     10
+    ],
+    [
+     5,
+     10,
+     15
+    ],
+    [
+     11,
+     16,
+     20
+    ],
+    [
+     17,
+     40,
+     25
+    ]
+   ]
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 10,
+    "on": "",
+    "duration": "concentration",
+    "distance_ft_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      10,
+      15
+     ],
+     [
+      11,
+      16,
+      20
+     ],
+     [
+      17,
+      40,
+      25
+     ]
+    ],
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "hurt"
+      ],
+      "who": "any",
+      "per_round": true,
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "pb"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#undo_harm_edict"
+    ],
+    "from_cl": 5,
+    "set": {
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 10,
+       "on": "",
+       "duration": "concentration",
+       "distance_ft_by_cl": [
+        [
+         1,
+         4,
+         10
+        ],
+        [
+         5,
+         10,
+         15
+        ],
+        [
+         11,
+         16,
+         20
+        ],
+        [
+         17,
+         40,
+         25
+        ]
+       ],
+       "follows_owner": true,
+       "triggers": [
+        {
+         "on": [
+          "hurt"
+         ],
+         "who": "any",
+         "per_round": true,
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "target",
+           "formula": "pb+key"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.fate.fate_sovereign_incarnation_court_authority_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "fate_sovereign_incarnation",
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "fate_sovereign_incarnation_body",
+    "condition_data": {
+     "rule": {
+      "unprovoking": true,
+      "save_mode": {
+       "STR": "ADVANTAGE",
+       "DEX": "ADVANTAGE",
+       "CON": "ADVANTAGE",
+       "INT": "ADVANTAGE",
+       "WIS": "ADVANTAGE",
+       "CHA": "ADVANTAGE"
+      }
+     },
+     "label": "Fate-Sovereign: no Opportunity Attacks"
+    }
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.heaven_s_notice",
+    "flat": 1
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FATE_TWIST_OF_FATE"
+    ],
+    "rewrite": {
+     "wider": [
+      [
+       "fate_sovereign_incarnation",
+       60
+      ]
+     ]
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.fate.fortune_reversal_steal_the_auspicious_hour_reactions": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.heaven_takes_notice": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "pool_raised",
+    "by": "self",
+    "pool": "resource:named.heaven_s_notice",
+    "limit": "once_per_round",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 10
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 120,
+      "requires_state": "inside * Edict|marked Curse Word",
+      "effects": [
+       {
+        "type": "save",
+        "ability": "cha",
+        "applies_to": "target",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 30,
+           "sides": 10
+          },
+          "damage_types": [
+           "radiant"
+          ]
+         },
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "range_ft": 120,
+          "count": 1,
+          "effects": [
+           {
+            "type": "cast_technique",
+            "name": "Place an Auspice",
+            "paid": true,
+            "of": [
+             "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empress_of_hidden_growth_auspice",
+             "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empty_road_auspice",
+             "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice",
+             "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#lone_lantern_auspice",
+             "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice",
+             "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice",
+             "tianxia.talent.fate.auspices_unique#clear_mirror_judge_auspice",
+             "tianxia.talent.fate.auspices_unique#guiding_star_auspice",
+             "tianxia.talent.fate.auspices_unique#harmonizing_cup_auspice",
+             "tianxia.talent.fate.auspices_unique#turning_wheel_auspice",
+             "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#complete_mandala_auspice",
+             "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#registrar_star_auspice"
+            ],
+            "persist": true,
+            "reach_ft": 120,
+            "at": "target"
+           }
+          ],
+          "exclude_self": true
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "foe_within_ft": 120,
+    "foe_is": "as_target"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.fate.ink_brush_that_corrects_heaven": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within 60 feet drops to 0 HP",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 60
+    },
+    {
+     "kind": "drop_to_zero"
+    }
+   ],
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:1/Week",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "ally",
+    "keep": "3*cl"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.heaven_s_notice",
+    "flat": 2
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature within 60 feet suffers a critical hit",
+     "trigger_reading": [
+      {
+       "kind": "hit",
+       "where": {
+        "critical": true
+       }
+      },
+      {
+       "kind": "ally_hit",
+       "range_ft": 60,
+       "where": {
+        "critical": true
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "cp",
+       "amount": 15
+      }
+     ]
+    ],
+    "use_limit": "text:1/Week",
+    "effects": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.heaven_s_notice",
+      "flat": 2
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.the_other_face_of_the_coin": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "roll_raised",
+    "by": "self",
+    "of": [
+     "TAL_FATE_TWIST_OF_FATE"
+    ],
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "The Other Face of the Coin: keep the Fate Die",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 4
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 4
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 4
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "state",
+        "name": "fate_die_added",
+        "label": "Fate Die to subtract from an enemy's attack",
+        "applies_to": "self",
+        "holds": "trigger_damage",
+        "keeps": "new",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "roll_lowered",
+    "by": "self",
+    "of": [
+     "TAL_FATE_TWIST_OF_FATE"
+    ],
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "The Other Face of the Coin: keep the Fate Die",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 4
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 4
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 4
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "state",
+        "name": "fate_die_taken",
+        "label": "Fate Die to add to an ally's save",
+        "applies_to": "self",
+        "holds": "trigger_damage",
+        "keeps": "new",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "The Other Face of the Coin: subtract the kept die",
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": {
+      "kind": "creature_d20",
+      "rolls": [
+       "attack"
+      ],
+      "range_ft": 60,
+      "where": {
+       "by": "enemy",
+       "self": "fate_die_added"
+      }
+     }
+    },
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "attack_modifier",
+      "roll_target": null,
+      "applies_to": "attacker",
+      "formula": "held_in_fate_die_added",
+      "duration": "instant"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.fate_die_added",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "name": "The Other Face of the Coin: add the kept die",
+    "activation": {
+     "economy": "no_action",
+     "trigger_reading": {
+      "kind": "creature_d20",
+      "rolls": [
+       "save"
+      ],
+      "range_ft": 60,
+      "allies": true,
+      "where": {
+       "self": "fate_die_taken"
+      }
+     }
+    },
+    "free": true,
+    "optional": true,
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "effects": [
+     {
+      "type": "attack_modifier",
+      "roll_target": null,
+      "applies_to": "ally",
+      "formula": "held_in_fate_die_taken",
+      "duration": "instant"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.fate_die_taken",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.words": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.words#exorcising_name": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Radiant",
+    "effects": [
+     {
+      "type": "repeat_save",
+      "applies_to": "target",
+      "conditions": [
+       "charmed",
+       "dominated",
+       "possessed"
+      ],
+      "count": 1,
+      "source_damage": {
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "radiant"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Psychic",
+    "effects": [
+     {
+      "type": "repeat_save",
+      "applies_to": "target",
+      "conditions": [
+       "charmed",
+       "dominated",
+       "possessed"
+      ],
+      "count": 1,
+      "source_damage": {
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "psychic"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "label": "Necrotic",
+    "effects": [
+     {
+      "type": "repeat_save",
+      "applies_to": "target",
+      "conditions": [
+       "charmed",
+       "dominated",
+       "possessed"
+      ],
+      "count": 1,
+      "source_damage": {
+       "dice": {
+        "count": 4,
+        "sides": 8
+       },
+       "damage_types": [
+        "necrotic"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "any_creature",
+   "text": "a possessed/dominated target"
+  }
+ },
+ "tianxia.talent.fate.words#jinxed_name": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "jinxed_name",
+      "applies_to": "target",
+      "expires_on": "CONCENTRATION_END",
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "target",
+      "rolls": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "amount": "-1d4",
+      "consume": "next",
+      "duration": "until_removed"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.words#marked_by_the_ledger": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "ability": "cha",
+    "applies_to": "target",
+    "condition": "none",
+    "damage_types": [],
+    "distance_ft": 0,
+    "duration": "concentration",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "on_fail": [
+     {
+      "ability": "none",
+      "applies_to": "target",
+      "condition": "none",
+      "damage_types": [
+       "psychic",
+       "necrotic"
+      ],
+      "deferred": true,
+      "dice": {
+       "bonus": null,
+       "bonus_formula": null,
+       "count": 1,
+       "count_formula": null,
+       "sides": 6
+      },
+      "distance_ft": 0,
+      "duration": "concentration",
+      "flat": 0,
+      "formula": "none",
+      "on": "",
+      "on_hit_bonus": {
+       "attach_to_attack": true,
+       "bound": true,
+       "clause": " when you damage it",
+       "limit": "once_per_turn",
+       "named": false,
+       "trigger": "hit"
+      },
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        10,
+        40,
+        2,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Marked by the Ledger",
+      "count": 1,
+      "options": [
+       {
+        "label": "Strength checks",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "STR"
+           ]
+          },
+          "duration": "concentration",
+          "on": "Strength checks"
+         }
+        ]
+       },
+       {
+        "label": "Dexterity checks",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "DEX"
+           ]
+          },
+          "duration": "concentration",
+          "on": "Dexterity checks"
+         }
+        ]
+       },
+       {
+        "label": "Constitution checks",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "CON"
+           ]
+          },
+          "duration": "concentration",
+          "on": "Constitution checks"
+         }
+        ]
+       },
+       {
+        "label": "Intelligence checks",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "INT"
+           ]
+          },
+          "duration": "concentration",
+          "on": "Intelligence checks"
+         }
+        ]
+       },
+       {
+        "label": "Wisdom checks",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "WIS"
+           ]
+          },
+          "duration": "concentration",
+          "on": "Wisdom checks"
+         }
+        ]
+       },
+       {
+        "label": "Charisma checks",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "check",
+           "checks": [
+            "CHA"
+           ]
+          },
+          "duration": "concentration",
+          "on": "Charisma checks"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "type": "save"
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.fate.words#subvert_harm": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack damages you or an ally within 60 feet",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "ally_damaged",
+    "includes_self": true,
+    "range_ft": 60,
+    "where": {
+     "by": "enemy",
+     "alone": true
+    }
+   },
+   "trigger_events": null,
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "immunity",
+      "applies_to": "ally",
+      "duration": "triggering_attack"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "formula": "trigger_damage",
+      "inherit_damage_type": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.words#violence_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "state",
+      "name": "violence_word",
+      "label": "Violence Word: strikes the nearest creature",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn",
+      "harmful": true
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "creature_turn_start",
+    "by": "enemy",
+    "subject": "violence_word",
+    "watcher": "any_creature",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "state.violence_word",
+      "applies_to": "target"
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target",
+      "melee": true,
+      "nearest": true,
+      "spends": "action"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#binding_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -10,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#blessing_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "next_d20_mode",
+    "applies_to": "target",
+    "mode": "ADVANTAGE",
+    "kinds": [
+     "attack",
+     "check",
+     "save"
+    ],
+    "duration": "until_end_of_next_turn"
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#curse_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "next_d20_mode",
+      "applies_to": "target",
+      "mode": "DISADVANTAGE",
+      "kinds": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#freedom_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": "check",
+     "checks": [
+      "STR",
+      "DEX"
+     ],
+     "preview": {
+      "kind": "save",
+      "group": "escape checks made to escape grappled or restrained"
+     },
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "escape checks made to escape Grappled or Restrained",
+    "hazards": [
+     "grappled",
+     "restrained"
+    ],
+    "duration": "until_start_of_next_turn"
+   },
+   {
+    "type": "escape_option_attempt",
+    "applies_to": "target"
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#harm_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "next_damage_taken_bonus",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "psychic"
+      ],
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#open_close_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Shut its eyes",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "blinded",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": 1
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   },
+   {
+    "label": "Shut its mouth",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "silenced",
+        "applies_to": "target",
+        "duration": {
+         "kind": "rounds",
+         "amount": 1
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#soothe_word": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "healing_reduction",
+    "applies_to": "target",
+    "amount": "plus:pb",
+    "next": true,
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "target": {
+   "kind": "any_creature",
+   "text": "One creature within 30 feet"
+  }
+ },
+ "tianxia.talent.fate.words_action_30_ft_unique#three_coins_in_the_sleeve": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "You roll your Fate Die for yourself or for a creature within 60 feet",
+   "requirement": null,
+   "trigger_events": []
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_FATE_TWIST_OF_FATE"
+    ],
+    "rewrite": {
+     "for": {
+      "op": "bonus"
+     },
+     "option": {
+      "name": "Three Coins in the Sleeve",
+      "costs": [
+       {
+        "cp": 2
+       }
+      ],
+      "twice": true
+     }
+    }
+   }
+  ]
+ },
+ "version.fate.severed_ledger_heretic": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#misfortune_edict",
+     "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict",
+     "tianxia.talent.fate.words_action_30_ft_unique#curse_word",
+     "tianxia.talent.fate.words_action_30_ft_unique#binding_word",
+     "tianxia.talent.fate.words_action_30_ft_unique#harm_word",
+     "tianxia.talent.fate.words_action_30_ft_unique#open_close_word",
+     "tianxia.talent.fate.words#jinxed_name",
+     "tianxia.talent.fate.words#marked_by_the_ledger",
+     "tianxia.talent.fate.words#subvert_harm",
+     "tianxia.talent.fate.words#violence_word",
+     "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#chain_of_misfortune",
+     "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#name_written_in_red_ink"
+    ],
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": -5,
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empress_of_hidden_growth_auspice",
+    "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#empty_road_auspice",
+    "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#jade_seal_auspice",
+    "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#lone_lantern_auspice",
+    "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#moving_star_auspice",
+    "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice",
+    "tianxia.talent.fate.auspices_unique#clear_mirror_judge_auspice",
+    "tianxia.talent.fate.auspices_unique#guiding_star_auspice",
+    "tianxia.talent.fate.auspices_unique#harmonizing_cup_auspice",
+    "tianxia.talent.fate.auspices_unique#turning_wheel_auspice",
+    "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#complete_mandala_auspice",
+    "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#registrar_star_auspice",
+    "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#purity_edict",
+    "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#undo_harm_edict",
+    "tianxia.talent.fate.words_action_30_ft_unique#soothe_word"
+   ]
+  }
+ }
+}

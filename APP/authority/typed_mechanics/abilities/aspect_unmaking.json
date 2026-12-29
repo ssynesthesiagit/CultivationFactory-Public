@@ -1,0 +1,3968 @@
+{
+ "TAL_UNMAKING_BLACK_TRACE": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 30,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature or object you can see"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Crack",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 10
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          40,
+          4,
+          10
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ],
+        "bonus_if_kind": {
+         "kinds": [
+          "construct"
+         ],
+         "formula": "pb"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Mark",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 10
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          10
+         ],
+         [
+          5,
+          9,
+          2,
+          10
+         ],
+         [
+          10,
+          14,
+          3,
+          10
+         ],
+         [
+          15,
+          40,
+          4,
+          10
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Black Trace Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   },
+   {
+    "label": "Crack, Unbound Trace",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          10
+         ],
+         [
+          5,
+          9,
+          4,
+          10
+         ],
+         [
+          10,
+          14,
+          6,
+          10
+         ],
+         [
+          15,
+          40,
+          8,
+          10
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ],
+        "bonus_if_kind": {
+         "kinds": [
+          "construct"
+         ],
+         "formula": "pb"
+        }
+       }
+      ],
+      "on_miss": []
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 1
+     },
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula_by_cl": [
+       [
+        1,
+        9,
+        "pb"
+       ],
+       [
+        10,
+        40,
+        "double_pb"
+       ]
+      ],
+      "damage_types": [
+       "ruin"
+      ],
+      "bypass_temporary_hp": true
+     }
+    ]
+   },
+   {
+    "label": "Mark, Unbound Trace",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_ranged",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          2,
+          10
+         ],
+         [
+          5,
+          9,
+          4,
+          10
+         ],
+         [
+          10,
+          14,
+          6,
+          10
+         ],
+         [
+          15,
+          40,
+          8,
+          10
+         ]
+        ],
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "mark",
+        "mark": "Black Trace Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        }
+       }
+      ],
+      "on_miss": []
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 1
+     },
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula_by_cl": [
+       [
+        1,
+        9,
+        "pb"
+       ],
+       [
+        10,
+        40,
+        "double_pb"
+       ]
+      ],
+      "damage_types": [
+       "ruin"
+      ],
+      "bypass_temporary_hp": true
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_UNMAKING_RUIN_CHANNEL": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "feet": 0,
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "ruin_channel",
+    "duration": "until_start_of_next_turn",
+    "on_expire": [
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "formula": "pb",
+      "damage_types": [
+       "ruin"
+      ],
+      "bypass_temporary_hp": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "unarmed"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 1
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ruin_channel"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "weapon"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        8
+       ],
+       [
+        5,
+        9,
+        4,
+        8
+       ],
+       [
+        10,
+        14,
+        5,
+        8
+       ],
+       [
+        15,
+        40,
+        7,
+        8
+       ]
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "crack",
+      "applies_to": "self"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.ruin_channel"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_UNMAKING_UNBOUND_TRACE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Black Trace"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        2,
+        10
+       ],
+       [
+        5,
+        9,
+        4,
+        10
+       ],
+       [
+        10,
+        14,
+        6,
+        10
+       ],
+       [
+        15,
+        40,
+        8,
+        10
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "force"
+      ],
+      "bonus_if_kind": {
+       "kinds": [
+        "construct"
+       ],
+       "formula": "pb"
+      }
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any"
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.black_vein_strain",
+    "flat": 1
+   },
+   {
+    "type": "damage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula_by_cl": [
+     [
+      1,
+      9,
+      "pb"
+     ],
+     [
+      10,
+      40,
+      "double_pb"
+     ]
+    ],
+    "damage_types": [
+     "ruin"
+    ],
+    "bypass_temporary_hp": true
+   }
+  ]
+ },
+ "UNMAKING_BASE_UNMAKING_INITIATION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.unmaking.bitter_release_overdraw": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.unmaking.black_vein_palm_black_vein": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Ruin Channel",
+   "requirement": null,
+   "trigger": "Internal Ruin Channel"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "unarmed"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 1
+     },
+     {
+      "type": "choose_effects",
+      "options": [
+       {
+        "label": "No Hit Point recovery",
+        "effects": [
+         {
+          "type": "healing_reduction",
+          "applies_to": "target",
+          "amount": "none",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage on the next Constitution save",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "save",
+           "next": true,
+           "abilities": [
+            "CON"
+           ],
+           "against": []
+          },
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "No Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.core_unraveling_execution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "its next check",
+    "evidence": "Disadvantage on its next check",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.core_unraveling_execution#crack_the_name_of_the_tool": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.unmaking"
+    ],
+    "kinds": [
+     "summon",
+     "puppet",
+     "clone",
+     "spirit"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack"
+        },
+        "duration": "until_end_of_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "Concentration saves",
+        "roll_target": {
+         "kind": "concentration",
+         "next": false,
+         "preview": {
+          "kind": "save",
+          "group": "Concentration saves"
+         }
+        },
+        "duration": "until_end_of_next_turn"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "unarmed",
+     "weapon"
+    ],
+    "kinds": [
+     "summon",
+     "puppet",
+     "clone",
+     "spirit"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack"
+        },
+        "duration": "until_end_of_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "on": "Concentration saves",
+        "roll_target": {
+         "kind": "concentration",
+         "next": false,
+         "preview": {
+          "kind": "save",
+          "group": "Concentration saves"
+         }
+        },
+        "duration": "until_end_of_next_turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.core_unraveling_execution#execution_through_the_fault": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you damage a Bloodied creature with an Unmaking talent"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.unmaking.core_unraveling_execution#hollowing_field": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a4030d9d092b0b0884ded254bdb16694a8c0994e3ef2df2bdcb580b101cdfa01": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Enemies entering/starting turn make a Con save",
+        "applies_to": "creatures_in_area",
+        "ability": "con",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "name": "Hollowing Field",
+    "profile": {
+     "double_damage": [
+      "object"
+     ],
+     "double_damage_from": "unmaking"
+    },
+    "inside": [
+     {
+      "id": "hollowing",
+      "who": "any",
+      "is": "kind summoned construct",
+      "name": "Hollowing Field",
+      "rule": {
+       "damage_resistance_rules": [
+        {
+         "kind": "vulnerability",
+         "damage_types": [
+          "FORCE",
+          "NECROTIC"
+         ],
+         "aspects": [
+          "tianxia.aspect.unmaking"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.unmaking.core_unraveling_execution#lattice_unraveling": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Unravel an ongoing effect",
+    "area": {
+     "shape": "square",
+     "size_ft": 5
+    },
+    "effects": [
+     {
+      "type": "suppress_area",
+      "check": {
+       "name": "Unmaking Check"
+      },
+      "section": "all",
+      "until": "start_of_your_next_turn",
+      "on_failure": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "resource_id": "resource:named.black_vein_strain",
+        "flat": 1
+       }
+      ],
+      "failed_damage": {
+       "count": 4,
+       "sides": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Blast a creature",
+    "target": {
+     "count": 1
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "on": "its next check",
+      "roll_target": {
+       "kind": "check",
+       "checks": [
+        "ALL"
+       ],
+       "next": true,
+       "preview": {
+        "kind": "check",
+        "group": "its next check"
+       }
+      },
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "a Formation node, ward, Barrier, or non-Secret ongoing effect, or a Construct/creature"
+  }
+ },
+ "tianxia.talent.unmaking.core_unraveling_execution#unmake_the_answer": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A foe within 60 feet creates a Barrier, shield, summon or defensive buff",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "technique_used",
+     "range_ft": 60,
+     "where": {
+      "by": "enemy",
+      "carries": [
+       "summon",
+       "defense"
+      ]
+     }
+    },
+    {
+     "kind": "area_made",
+     "range_ft": 60,
+     "where": {
+      "by": "enemy",
+      "walled": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "aspect_check",
+    "name": "Unmaking Check",
+    "dc_of": "target_save_dc",
+    "on_success": [
+     {
+      "type": "pending_technique_result",
+      "after": [
+       {
+        "type": "crack_defense",
+        "applies_to": "target"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "crack_defense",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "on_success_by_5": [
+     {
+      "type": "choose_effects",
+      "name": "Unmake the Answer",
+      "count": 1,
+      "options": [
+       {
+        "label": "5d10 to its creator",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ]
+       },
+       {
+        "label": "5d10 to the defense: it shatters",
+        "effects": [
+         {
+          "type": "pending_technique_result",
+          "after": [
+           {
+            "type": "crack_defense",
+            "applies_to": "target",
+            "broken": true
+           }
+          ],
+          "otherwise": [
+           {
+            "type": "crack_defense",
+            "applies_to": "target",
+            "broken": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.unmaking.crack_the_guard_crack": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "unarmed",
+     "weapon"
+    ],
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "str_or_con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "crack",
+        "applies_to": "target"
+       },
+       {
+        "type": "break_guard",
+        "applies_to": "target",
+        "shield": true,
+        "expires_on": "START_OF_SOURCE_NEXT_TURN"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.fifth_sixth_ruin_forms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.unmaking.fifth_sixth_ruin_forms#fifth_ruin_form_domain_of_collapse": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "b37532d46f81c4bc724cc06633255c7635d32e5b238c3f9539876b0655096c84": "hostile",
+     "73c534a6cb0d8cae24be745f12c8d6a05e0ee5542b8e565c3bfa25b2e06048e1": "hostile",
+     "6dcfdc27e2738d1e5625a3375eba4f70a7248fde7cb78e5be5d0a5132a3df102": "hostile",
+     "e18a321bcc1f636a23e9db3714f55db57ce862f1220e6fcf204fe2354ea206ec": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Domain of Collapse",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "concentrating"
+        ],
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count_formula": "pb",
+             "sides": 10
+            },
+            "damage_types": [
+             "force"
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "half_damage",
+            "applies_to": "target",
+            "dice": {
+             "count_formula": "pb",
+             "sides": 10
+            },
+            "damage_types": [
+             "force"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "on": [
+       "technique"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count_formula": "pb",
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target",
+          "dice": {
+           "count_formula": "pb",
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "types": [
+     "force",
+     "necrotic"
+    ],
+    "subject": "inside domain of collapse",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "types": [
+     "force",
+     "necrotic"
+    ],
+    "subject": "inside domain of collapse",
+    "effects": [
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "by": "self",
+    "self": "inside domain of collapse",
+    "effects": [
+     {
+      "type": "object_damage",
+      "inside": "Domain of Collapse",
+      "needs_any": [
+       "temporary_barrier",
+       "barrier",
+       "formation_anchor",
+       "construct"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "at_least": "cl"
+     },
+     {
+      "type": "extra_targets",
+      "who": "any",
+      "count": "any",
+      "choose": false,
+      "sight": false,
+      "range_ft": 60,
+      "requires_state": "inside domain of collapse",
+      "effects": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "kind summoned construct"
+        ],
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ],
+          "at_least": "cl"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.unmaking.fifth_sixth_ruin_forms#sixth_ruin_form_star_sundering_cut": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 300,
+   "centered_on_self": false,
+   "width_ft": 10,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "38ea653280061a9e4ce179b57502477f6558a5be2fa9586a3698d5a871db6960": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Each creature in the line makes a Dexterity saving throw.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 24,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     },
+     {
+      "type": "condition",
+      "condition": "no_cp_regain",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     },
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "summon",
+       "construct",
+       "puppet body",
+       "clone",
+       "projection",
+       "temporary body"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 24,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.black_vein_strain",
+    "flat": 2
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.unmaking.first_second_ruin_forms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.unmaking.first_second_ruin_forms#first_ruin_form_external_vessel_mandate": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "weapon"
+      ],
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       }
+      ],
+      "label": "+2d8 Ruin damage",
+      "once_per_turn": true
+     }
+    ],
+    "name": "First Ruin Form",
+    "rounds": 10,
+    "type": "stance"
+   },
+   {
+    "type": "on_event",
+    "event": "would_crack",
+    "by": "self",
+    "self": [
+     "first_ruin_form"
+    ],
+    "effects": [
+     {
+      "type": "prevent_crack",
+      "at_least": 5
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.first_second_ruin_forms#second_ruin_form_black_palm_vessel": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "effects": [
+   {
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "unarmed"
+      ],
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 2,
+         "sides": 10
+        },
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       }
+      ],
+      "label": "+2d10 Ruin damage",
+      "once_per_turn": true
+     }
+    ],
+    "name": "Second Ruin Form",
+    "rounds": 10,
+    "type": "stance",
+    "unarmed_ruin": true
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "unarmed"
+    ],
+    "self": [
+     "second_ruin_form"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "half_damage",
+    "evidence": "half damage"
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#black_vein_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "overdraw",
+    "by": "self",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_oa": true,
+      "label": "Black-Vein Step"
+     },
+     {
+      "type": "if_adjacent",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "count": 1,
+        "allow_decline": true,
+        "name": "Black-Vein Step",
+        "result": "is beside you",
+        "options": [
+         {
+          "label": "Take 1 Black Vein Strain for a free Unarmed Strike",
+          "effects": [
+           {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "resource:named.black_vein_strain",
+            "flat": 1
+           },
+           {
+            "type": "granted_weapon_attack",
+            "unarmed": true
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Overdraw",
+   "requirement": null,
+   "trigger": "When you Overdraw and the target is reduced to 0 HP, destroyed, or broken by the triggering damage"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 5,
+   "kind": "touch"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Ordinary (DC 13)",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "ruin"
+      ],
+      "check": {
+       "name": "Unmaking Check",
+       "dc": 13,
+       "on_failure": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.black_vein_strain",
+         "flat": 1
+        }
+       ]
+      },
+      "overdraw": {
+       "count": 6,
+       "sides": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Reinforced (DC 16)",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "ruin"
+      ],
+      "check": {
+       "name": "Unmaking Check",
+       "dc": 16,
+       "on_failure": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.black_vein_strain",
+         "flat": 1
+        }
+       ]
+      },
+      "overdraw": {
+       "count": 6,
+       "sides": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Cultivation barrier (DC 19)",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "ruin"
+      ],
+      "check": {
+       "name": "Unmaking Check",
+       "dc": 19,
+       "on_failure": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.black_vein_strain",
+         "flat": 1
+        }
+       ]
+      },
+      "overdraw": {
+       "count": 6,
+       "sides": 10
+      }
+     }
+    ]
+   },
+   {
+    "label": "Sect formation (DC 22)",
+    "effects": [
+     {
+      "type": "object_damage",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "ruin"
+      ],
+      "check": {
+       "name": "Unmaking Check",
+       "dc": 22,
+       "on_failure": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:named.black_vein_strain",
+         "flat": 1
+        }
+       ]
+      },
+      "overdraw": {
+       "count": 6,
+       "sides": 10
+      }
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One object, door, lock, wall section, chain, shield, ward plate, armor plate, formation tile, or temporary barrier"
+  }
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#hollow_the_armor": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "On hit",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit"
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "on_fail": [
+     {
+      "type": "next_attack_ac",
+      "applies_to": "target",
+      "amount": -2,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "next_attack_ac",
+      "applies_to": "target",
+      "amount": -1,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "modifier": {
+   "targets": [],
+   "scope": "any_attack",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Crack",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "save",
+     "ability": "con",
+     "on_fail": [
+      {
+       "type": "next_attack_ac",
+       "applies_to": "target",
+       "amount": -2,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "next_attack_ac",
+       "applies_to": "target",
+       "amount": -1,
+       "duration": "until_start_of_your_next_turn"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#meridian_ruin_shock": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "1 CP on hit",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit"
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_attack",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Black Vein",
+   "precondition": "",
+   "extra_cp": 1,
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "con",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "condition": "no_cp_regain",
+       "applies_to": "target",
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "roll_target": {
+        "kind": "concentration",
+        "next": false,
+        "preview": {
+         "kind": "save",
+         "group": "constitution saving throws to maintain concentration"
+        },
+        "inside": {
+         "saves": [
+          "CON"
+         ]
+        }
+       },
+       "type": "disadvantage",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "Constitution saving throws to maintain Concentration",
+       "duration": "until_end_of_next_turn"
+      },
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_next_turn"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "reaction_denied",
+       "applies_to": "target",
+       "flat": 0,
+       "formula": "none",
+       "damage_types": [],
+       "ability": "none",
+       "condition": "none",
+       "distance_ft": 0,
+       "on": "",
+       "duration": "until_end_of_next_turn"
+      }
+     ]
+    }
+   ]
+  },
+  "min_cl": 5
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#ruin_wave": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "e28a150c9012ede236b9f1c8682d51d47e8406649a9481e0ac1f3f0634c693e1": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "dex",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "type": "overdraw_rule",
+    "targets": "one_failed_save"
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#shred_the_temporary_shape": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "aspects": [
+     "tianxia.aspect.unmaking"
+    ],
+    "kinds": [
+     "summon",
+     "construct",
+     "clone",
+     "puppet"
+    ],
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "formula": "pb",
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "mark",
+      "mark": "Shredded Shape",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "unarmed",
+     "weapon"
+    ],
+    "kinds": [
+     "summon",
+     "construct",
+     "clone",
+     "puppet"
+    ],
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 1
+     }
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "formula": "pb",
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "mark",
+      "mark": "Shredded Shape",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "mark": "Shredded Shape",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "cp",
+      "flat": 1
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.last_inch_control_black_vein_1_turn": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you would gain Black Vein Strain from an Unmaking talent",
+   "requirement": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "applies_to": "self",
+    "on_fail": [],
+    "on_success": [
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "pb",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.let_the_black_vein_burst": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_round",
+  "area": {
+   "shape": "cone",
+   "size_ft": 60,
+   "evidence": "60-foot cone",
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "0fed1d6ff4d0e38ad76fb176a7e932803caa0c4073004b41d578b1915a6c5735": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "ruin_backlash",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "choose": false,
+      "count": "any",
+      "sight": false,
+      "range_ft": 0,
+      "area": {
+       "shape": "cone",
+       "size_ft": 60
+      },
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "ruin"
+          ],
+          "dice": {
+           "count": 34,
+           "sides": 10
+          }
+         },
+         {
+          "type": "same_effects",
+          "from": "mark"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "from": [
+       "self"
+      ]
+     }
+    ],
+    "optional": true,
+    "limit": "once_per_round",
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 10
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.unmaking.pay_with_the_hilt": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "a melee attack hits you while you hold an External Channel with at least 1 Crack",
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "where": {
+      "melee": true,
+      "self": "cracked_weapon"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "crack",
+    "applies_to": "self",
+    "on_break": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "ruin_channel",
+      "duration": "until_end_of_your_next_turn",
+      "on_expire": {
+       "part_of": "TAL_UNMAKING_RUIN_CHANNEL",
+       "part": [
+        "effects",
+        0,
+        "on_expire"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 6,
+     "sides": 10
+    }
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.unmaking.ruin_bitten_edge_channel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "weapon"
+    ],
+    "melee": true,
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "amount": -5,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "cracked",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "weapon"
+    ],
+    "melee": true,
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "amount": -10,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.ruin_needle_channel": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "ruin_channel",
+    "of": [
+     "tianxia.mortal.weapon.fei_biao"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "options": [
+       {
+        "label": "No Reactions",
+        "effects": [
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "No CP recovery",
+        "effects": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "no_cp_regain",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage maintaining a stance or form",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "on": "Concentration saves",
+          "roll_target": {
+           "kind": "concentration",
+           "next": false,
+           "preview": {
+            "kind": "save",
+            "group": "Concentration saves"
+           }
+          },
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.ruin_sheath_method_channel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Ruin Channel",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_UNMAKING_RUIN_CHANNEL"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "ruin_channel",
+      "duration": "until_end_of_next_turn",
+      "on_expire": [
+       {
+        "type": "choose_effects",
+        "options": [
+         {
+          "label": "Take 1 Black Vein Strain",
+          "effects": [
+           {
+            "type": "gain_resource",
+            "applies_to": "self",
+            "resource_id": "resource:named.black_vein_strain",
+            "flat": 1
+           }
+          ]
+         },
+         {
+          "label": "The weapon takes 1 Crack",
+          "effects": [
+           {
+            "type": "crack",
+            "applies_to": "self"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.sovereign_ruin_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "on": "saves until it ends",
+    "evidence": "Disadvantage on saves until it ends",
+    "roll_target": null
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.sovereign_ruin_arts#black_star_vessel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "ruin_backlash",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "count": 1,
+      "allow_decline": true,
+      "name": "Black Star Vessel",
+      "result": "suffers Ruin Backlash",
+      "options": [
+       {
+        "label": "Embrace the black star until the end of your next turn",
+        "effects": [
+         {
+          "type": "state",
+          "name": "black_star",
+          "label": "Black Star Vessel",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "state",
+          "name": "black_star_burst",
+          "label": "Black Star: +8d10 on your next Ruin damage",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "healing_reduction",
+          "amount": "none",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn"
+         },
+         {
+          "type": "disadvantage",
+          "applies_to": "self",
+          "on": "all saving throws",
+          "roll_target": {
+           "kind": "save",
+           "preview": {
+            "kind": "save",
+            "group": "all saving throws"
+           }
+          },
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "by": "self",
+    "self": [
+     "state.black_star_burst"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.black_star_burst"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ],
+    "event": "damaged",
+    "aspects": [
+     "tianxia.aspect.unmaking"
+    ]
+   },
+   {
+    "type": "on_event",
+    "by": "self",
+    "self": [
+     "state.black_star_burst"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.black_star_burst"
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 8,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ],
+    "event": "hit",
+    "while": "ruin_channel",
+    "of": [
+     "unarmed",
+     "weapon"
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.sovereign_ruin_arts#sever_the_mountain_s_memory": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 24,
+     "sides": 10
+    },
+    "damage_types": [
+     "ruin"
+    ],
+    "then": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 2
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One gate, wall section, fortress barrier, bridge support, or mountain seal"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.unmaking.sovereign_ruin_arts#unbody_the_false_vessel": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "only_kind": [
+     "summon",
+     "puppet",
+     "clone",
+     "spirit projection",
+     "construct",
+     "temporary body"
+    ],
+    "ability": "con_or_wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "sustainer_damage",
+      "range_ft": 120
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One summon, puppet, clone, spirit projection, construct, or temporary body"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.unmaking.splintering_trace_trace": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "of": [
+     "TAL_UNMAKING_BLACK_TRACE"
+    ],
+    "kinds": [
+     "construct"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        1,
+        10
+       ],
+       [
+        11,
+        40,
+        2,
+        10
+       ]
+      ],
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.the_moment_nothing_answers": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 300
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature, Barrier, Construct, Formation node, or vessel"
+  },
+  "effects": [
+   {
+    "type": "ignore_resistance",
+    "damage_types": [
+     "force"
+    ]
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "if_target_state",
+      "bloodied": true,
+      "conditions": [
+       "impaired",
+       "restrained",
+       "incapacitated",
+       "stunned",
+       "paralyzed",
+       "unconscious",
+       "petrified",
+       "reaction_denied"
+      ],
+      "states": [
+       "cannot_heal"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "temporary body",
+       "projection",
+       "construct",
+       "puppet body",
+       "clone",
+       "summoned construct",
+       "possession vessel"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 12,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 24,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "if_target_state",
+      "bloodied": true,
+      "conditions": [
+       "impaired",
+       "restrained",
+       "incapacitated",
+       "stunned",
+       "paralyzed",
+       "unconscious",
+       "petrified",
+       "reaction_denied"
+      ],
+      "states": [
+       "cannot_heal"
+      ],
+      "effects": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "temporary body",
+       "projection",
+       "construct",
+       "puppet body",
+       "clone",
+       "summoned construct",
+       "possession vessel"
+      ],
+      "effects": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 12,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 24,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "end_effect",
+    "applies_to": "target",
+    "harmful": true,
+    "select": "beneficial",
+    "count": "all",
+    "on_success": "end",
+    "spares_secret": true
+   },
+   {
+    "type": "healing_reduction",
+    "amount": "none",
+    "applies_to": "target",
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "condition",
+    "applies_to": "target",
+    "condition": "no_cp_regain",
+    "duration": "until_end_of_your_next_turn"
+   },
+   {
+    "type": "deny_temp_hp",
+    "applies_to": "target",
+    "expires_on": "END_OF_SOURCE_NEXT_TURN"
+   },
+   {
+    "type": "object_damage",
+    "dice": {
+     "count": 36,
+     "sides": 10
+    },
+    "damage_types": [
+     "force"
+    ],
+    "ignore_resistance": true,
+    "then": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 2
+     },
+     {
+      "type": "ruin_backlash"
+     }
+    ]
+   },
+   {
+    "type": "gain_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.black_vein_strain",
+    "flat": 2
+   },
+   {
+    "type": "ruin_backlash"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.unmaking.third_fourth_ruin_forms": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.unmaking.third_fourth_ruin_forms#fourth_ruin_form_black_vein_body": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "ability": "none",
+    "applies_to": "self",
+    "condition": "none",
+    "damage_types": [
+     "necrotic",
+     "force"
+    ],
+    "distance_ft": 0,
+    "duration": "one_minute",
+    "flat": 0,
+    "formula": "none",
+    "on": "",
+    "type": "resistance"
+   },
+   {
+    "hit_riders": [
+     {
+      "attack_kinds": [
+       "weapon",
+       "unarmed"
+      ],
+      "effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       }
+      ],
+      "label": "+4d10 Ruin damage",
+      "melee_only": true,
+      "once_per_turn": true,
+      "surge_effects": [
+       {
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count": 4,
+         "sides": 10
+        },
+        "on_hit_bonus": null,
+        "type": "extra_damage"
+       }
+      ]
+     }
+    ],
+    "melee_ruin": true,
+    "name": "Fourth Ruin Form",
+    "on_end": [],
+    "rounds": 10,
+    "type": "stance"
+   },
+   {
+    "applies_to": "self",
+    "duration": "one_minute",
+    "name": "Fourth Ruin Form",
+    "received_melee_hit": [
+     {
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "formula": "pb",
+      "type": "damage"
+     }
+    ],
+    "type": "rider_damage_state"
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.third_fourth_ruin_forms#third_ruin_form_severing_wave": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "width_ft": 10,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "368160bd1e115b8250c98b1c83245cc8a51ca2c7655770b6628cf043df7916cf": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "dex",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     },
+     {
+      "type": "condition",
+      "condition": "no_cp_regain",
+      "applies_to": "target",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "healing_reduction",
+      "amount": "none",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "overdraw_rule",
+    "targets": "every_failed_save",
+    "then_backlash": true
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.unmaking.weapon_pays_first_channel_1_turn": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When an External Channel would gain Crack from one of your Unmaking talents",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "would_crack",
+    "by": "self",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Pay with your own flesh",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "self",
+          "formula": "2*pb",
+          "damage_types": [
+           "ruin"
+          ],
+          "bypass_temporary_hp": true
+         },
+         {
+          "type": "prevent_crack"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.unmaking.wound_that_refuses_execution": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "version.unmaking.ashless_mercy_doctrine": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.unmaking.splintering_trace_trace"
+     ],
+     "from_cl": 1
+    }
+   ],
+   "brings": {
+    "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam": 5
+   }
+  }
+ },
+ "version.unmaking.black_vein_body_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_UNMAKING_RUIN_CHANNEL"
+    ],
+    "damage": {
+     "dice": -1,
+     "step": 0,
+     "types": [
+      "ruin"
+     ]
+    }
+   },
+   {
+    "of": [
+     "TAL_UNMAKING_RUIN_CHANNEL"
+    ],
+    "for_event_of": "unarmed",
+    "before_events": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "ruin"
+      ],
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "of": [
+     "TAL_UNMAKING_RUIN_CHANNEL"
+    ],
+    "for_event_of": "weapon",
+    "before_events": [
+     {
+      "type": "if_state",
+      "states": [
+       "struck_with_cracked"
+      ],
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "damage_types": [
+         "ruin"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 8
+        },
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.unmaking.black_vein_palm_black_vein"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.unmaking.external_weapon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "of": [
+     "unarmed"
+    ],
+    "self": "ruin_channel",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:named.black_vein_strain",
+      "flat": 2
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.unmaking.weapon_pays_first_channel_1_turn"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.unmaking.ruined_vessel_curse": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "pool_raised",
+    "by": "self",
+    "pool": "resource:named.black_vein_strain",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "self",
+      "formula": "pb",
+      "damage_types": [
+       "ruin"
+      ],
+      "bypass_temporary_hp": true
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_UNMAKING_RUIN_CHANNEL",
+     "TAL_UNMAKING_BLACK_TRACE"
+    ],
+    "damage": {
+     "step": 1,
+     "dice": 0
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.unmaking.tool_sacrificing_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_UNMAKING_RUIN_CHANNEL"
+    ],
+    "rows": {
+     "crack": {
+      "on_break": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "damage_types": [
+         "ruin"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 10
+        },
+        "on_hit_bonus": null
+       }
+      ]
+     }
+    },
+    "for_event_of": "weapon"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.unmaking.ruin_sheath_method_channel"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

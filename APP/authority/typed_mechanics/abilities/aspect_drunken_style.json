@@ -1,0 +1,4398 @@
+{
+ "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "self",
+    "by": "enemy",
+    "mark": "False Opening",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Off-Rhythm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "on": "self",
+    "by": "enemy",
+    "mark": "False Opening",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "False Opening",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "mark": "False Opening",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "False Opening",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "at": "hit",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 4
+        },
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          4
+         ],
+         [
+          5,
+          9,
+          1,
+          6
+         ],
+         [
+          10,
+          14,
+          1,
+          8
+         ],
+         [
+          15,
+          40,
+          1,
+          10
+         ]
+        ],
+        "inherit_damage_type": true,
+        "on_hit_bonus": null
+       }
+      ]
+     },
+     {
+      "type": "mark",
+      "mark": "Off-Rhythm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "if_missed_by",
+      "max": 5,
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "False Opening",
+        "count": 1,
+        "options": [
+         {
+          "label": "Grant it a False Opening",
+          "effects": [
+           {
+            "type": "mark",
+            "mark": "False Opening",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           },
+           {
+            "type": "advantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack",
+             "vs": true,
+             "next": true
+            },
+            "expires_on": "START_OF_SOURCE_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Keep your guard",
+          "effects": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "weapon_delivery": {
+   "kind": "melee",
+   "special_attack": true,
+   "unarmed": true
+  }
+ },
+ "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_REELING_STEP"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Off-Rhythm",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "attack",
+          "vs": true,
+          "next": true
+         },
+         "expires_on": "END_OF_SOURCE_NEXT_TURN",
+         "on": "your next attack against it"
+        }
+       ],
+       "on_success": []
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 15,
+       "distance_by_cl": [
+        [
+         1,
+         4,
+         15
+        ],
+        [
+         5,
+         40,
+         25
+        ]
+       ],
+       "label": "Reeling Step",
+       "no_oa_from_target": true,
+       "ignore_difficult_terrain": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR": {
+  "activation": {
+   "economy": "action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": {
+   "text": "One creature"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "mark",
+        "mark": "Off-Rhythm",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_miss": [],
+    "no_damage": true
+   }
+  ]
+ },
+ "TAL_DRUNKEN_STYLE_REELING_STEP": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 10
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Off-Rhythm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "distance_by_cl": [
+     [
+      1,
+      4,
+      10
+     ],
+     [
+      5,
+      40,
+      20
+     ]
+    ],
+    "label": "Reeling Step",
+    "no_oa_from_target": true
+   }
+  ],
+  "options": [
+   {
+    "label": "Reeling Step",
+    "effects": [
+     {
+      "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+      "part": [
+       "effects",
+       0
+      ]
+     },
+     {
+      "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+      "part": [
+       "effects",
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Move first",
+    "range": {
+     "kind": "self"
+    },
+    "target": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+      "part": [
+       "effects",
+       1
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 10,
+      "prefer": "all_hostile",
+      "effects": [
+       {
+        "part_of": "TAL_DRUNKEN_STYLE_REELING_STEP",
+        "part": [
+         "effects",
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DRUNKEN_STYLE_SLIPPING_PALM": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": "Hitting an Off-Rhythm foe",
+   "trigger_reading": [
+    {
+     "kind": "own_hit"
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Unarmed Strike",
+    "melee weapon attack"
+   ],
+   "scope": "attack_or_aspect_technique",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "Rhythm",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Off-Rhythm",
+     "at": "hit",
+     "effects": [
+      {
+       "type": "save",
+       "ability": "dex",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "menu",
+         "id": "drunken_slipping_palm_choice",
+         "name": "Slipping Palm",
+         "label": "Choose the Slipping Palm outcome",
+         "count": 1,
+         "options": [
+          "Push the target 5 feet away",
+          "Knock the target Prone",
+          "Move yourself 5 feet freely"
+         ],
+         "default": [
+          "Push the target 5 feet away"
+         ],
+         "cast_only": true
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "menu": "drunken_slipping_palm_choice",
+         "option": "Push the target 5 feet away"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "menu": "drunken_slipping_palm_choice",
+         "option": "Knock the target Prone"
+        },
+        {
+         "type": "general_rider_step",
+         "distance_ft": 5,
+         "no_oa_from_target": true,
+         "menu": "drunken_slipping_palm_choice",
+         "option": "Move yourself 5 feet freely",
+         "label": "Slipping Palm"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "general_rider_step",
+         "distance_ft": 5,
+         "no_oa_from_target": true,
+         "label": "Slipping Palm"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "scope_filter": {
+    "attack_flags": [
+     "weapon",
+     "unarmed",
+     "melee"
+    ]
+   }
+  }
+ },
+ "TAL_DRUNKEN_STYLE_SWAYING_GUARD": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature you can see makes an attack roll against you",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked",
+     "requires_mark": "Off-Rhythm"
+    },
+    {
+     "kind": "attacked",
+     "where": {
+      "walked_ft": 5
+     }
+    }
+   ],
+   "trigger_events": [
+    {
+     "kind": "attacked"
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_marked",
+    "mark": "Off-Rhythm",
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "attacker",
+      "roll_target": {
+       "kind": "attack"
+      },
+      "roll": "triggering_attack",
+      "on": "the triggering attack roll"
+     }
+    ]
+   },
+   {
+    "type": "if_not_marked",
+    "mark": "Off-Rhythm",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "formula": "pb",
+      "flat": 0,
+      "duration": "triggering_attack"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DRUNKEN_STYLE_TOO_FOOLISH_TO_PIN": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "escaped",
+    "by": "self",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_oa": true,
+      "label": "Reeling Step",
+      "distance_by_cl": [
+       [
+        1,
+        4,
+        10
+       ],
+       [
+        5,
+        40,
+        20
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
+    ],
+    "set": {
+     "weapon_delivery": {
+      "kind": "melee",
+      "special_attack": true,
+      "unarmed": true,
+      "ability": "DEX"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.accidental_counter_counter_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a melee attack within reach misses you",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "melee_only": true
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_marked",
+    "mark": "Off-Rhythm",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "attack",
+       "vs": true,
+       "next": true
+      },
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "attack",
+    "attack_kind": "weapon_melee",
+    "count": 1,
+    "on_hit": [],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_REELING_STEP"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Sleeve, Bowl, and Boot",
+      "count": 1,
+      "options": [
+       {
+        "label": "Pick up an improvised weapon",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "improvised",
+          "applies_to": "self",
+          "duration": "until_removed"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true,
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "answered_with": [
+     "TAL_DRUNKEN_STYLE_SWAYING_GUARD"
+    ],
+    "by_within_ft": 30,
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "incoming_attack"
+      },
+      "shared_next_attack": true,
+      "on": "the next attack against you",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an Off-Rhythm creature misses you with an attack roll",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "requires_mark": "Off-Rhythm"
+   },
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_miss",
+    "otherwise": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "no_oa": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.bent_reed_recovery_sway_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "condition_gained",
+    "conditions": [
+     "prone"
+    ]
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "prevent_condition"
+   },
+   {
+    "type": "choose_effects",
+    "name": "Bent-Reed Recovery",
+    "count": 1,
+    "options": [
+     {
+      "label": "Roll 5 ft, stay upright",
+      "effects": [
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "label": "Bent-Reed Recovery: roll"
+       }
+      ]
+     },
+     {
+      "label": "Drop Prone, regain Martial Focus",
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "self"
+       },
+       {
+        "type": "martial_focus_regain",
+        "applies_to": "self"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Bent-Reed Recovery",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When you are moved against your will",
+     "trigger_reading": {
+      "kind": "forced_moved"
+     },
+     "modifies": null
+    },
+    "cost": [],
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Bent-Reed Recovery",
+      "count": 1,
+      "options": [
+       {
+        "label": "Be moved 10 feet less",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "no_oa": true,
+          "label": "Bent-Reed Recovery: move back"
+         }
+        ]
+       },
+       {
+        "label": "Roll 5 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_oa": true,
+          "label": "Bent-Reed Recovery: roll"
+         }
+        ]
+       },
+       {
+        "label": "Drop Prone, regain Martial Focus",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "self"
+         },
+         {
+          "type": "martial_focus_regain",
+          "applies_to": "self"
+         }
+        ]
+       }
+      ],
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "min_cl": 5
+ },
+ "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "6c7cbca52ada3333829607d50317c5ed9e39f57c6a753ab8723252801fb2b2d7": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 30,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "court_of_broken_rhythm",
+    "label": "Court of Broken Rhythm",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "mark": "Off-Rhythm",
+    "while": "court_of_broken_rhythm",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "on_hit_bonus": null,
+      "inherit_damage_type": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "to": "actor",
+    "mark": "Off-Rhythm",
+    "limit": "once_per_round",
+    "while": "court_of_broken_rhythm",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "enemy",
+    "about": "actor",
+    "by_within_ft": 30,
+    "limit": "once_per_turn",
+    "while": "court_of_broken_rhythm",
+    "effects": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "optional_distance_ft": true
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#crooked_cup_procession": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_REELING_STEP"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "save",
+       "ability": "wis",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "mark",
+         "mark": "Off-Rhythm",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        },
+        {
+         "type": "reaction_denied",
+         "applies_to": "target",
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      },
+      {
+       "type": "creature_passage",
+       "applies_to": "self",
+       "duration": "until_end_of_current_turn"
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 10,
+       "distance_by_cl": [
+        [
+         1,
+         4,
+         10
+        ],
+        [
+         5,
+         40,
+         20
+        ]
+       ],
+       "label": "Reeling Step",
+       "no_oa_from_target": true
+      },
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": 20,
+       "range_ft": 5,
+       "exclude_first": true,
+       "allow_decline": true,
+       "choice_name": "whose spaces you passed",
+       "effects": [
+        {
+         "type": "save",
+         "ability": "wis",
+         "dc": "technique_save_dc",
+         "applies_to": "target",
+         "on_fail": [
+          {
+           "type": "mark",
+           "mark": "Off-Rhythm",
+           "applies_to": "target",
+           "duration": {
+            "kind": "until_start_of_your_next_turn"
+           }
+          },
+          {
+           "type": "reaction_denied",
+           "applies_to": "target",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "on_success": []
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#thousand_mistake_parade": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_from_user": false,
+        "within_ft_of_first": 60,
+        "in_my_zone": true,
+        "requires_perception": true,
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Off-Rhythm",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           },
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack",
+             "next": true
+            },
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.crooked_orbit_step_palm_of_the_missing_beat_stumble_through_blades": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": "Hitting an Off-Rhythm foe",
+   "trigger_reading": [
+    {
+     "kind": "own_hit"
+    }
+   ]
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "modifier": {
+   "effects": [
+    {
+     "at": "hit",
+     "effects": [
+      {
+       "applies_to": "target",
+       "damage_types": [],
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "dice_by_cl": [
+        [
+         10,
+         40,
+         3,
+         8
+        ]
+       ],
+       "flat": 0,
+       "formula": "none",
+       "inherit_damage_type": true,
+       "on_hit_bonus": null,
+       "type": "extra_damage"
+      },
+      {
+       "ability": "wis",
+       "applies_to": "target",
+       "on_fail": [
+        {
+         "type": "choose_effects",
+         "name": "Palm of the Missing Beat",
+         "count": 1,
+         "result": "failed its Wisdom saving throw",
+         "options": [
+          {
+           "label": "No Reactions until your next turn",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "No Bonus Action until your next turn",
+           "effects": [
+            {
+             "type": "condition",
+             "applies_to": "target",
+             "condition": "no_bonus_actions",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "No Opportunity Attacks until your next turn",
+           "effects": [
+            {
+             "type": "reaction_denied",
+             "applies_to": "target",
+             "on": "Opportunity Attacks",
+             "duration": "until_start_of_your_next_turn"
+            }
+           ]
+          },
+          {
+           "label": "No Advantage until your next turn",
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Missing Beat",
+             "applies_to": "target",
+             "duration": {
+              "kind": "until_start_of_your_next_turn"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "on_success": [],
+       "type": "save"
+      }
+     ],
+     "mark": "Off-Rhythm",
+     "type": "if_marked"
+    }
+   ],
+   "group": "Rhythm",
+   "limit": "none",
+   "optional": true,
+   "precondition": "",
+   "scope": "attack_or_aspect_technique",
+   "targets": [
+    "Unarmed Strike",
+    "melee weapon attack"
+   ],
+   "when": "hit",
+   "scope_filter": {
+    "attack_flags": [
+     "weapon",
+     "unarmed",
+     "melee"
+    ],
+    "aspect_ids": [
+     "tianxia.aspect.drunken_style"
+    ],
+    "attacks_only": true
+   },
+   "martial_focus": true
+  },
+  "min_cl": 5,
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_REELING_STEP"
+    ],
+    "first": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 20,
+      "prefer": "hostile_or_decline",
+      "allow_decline": true,
+      "name": "Stumble Through Blades",
+      "effects": [
+       {
+        "type": "if_size_at_most",
+        "larger": 1,
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Stumbled Through",
+          "applies_to": "target",
+          "duration": {
+           "kind": "until_end_of_turn"
+          }
+         },
+         {
+          "type": "save",
+          "ability": "wis",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "mark",
+            "mark": "Off-Rhythm",
+            "applies_to": "target",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           },
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "on": "Opportunity Attacks",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "creature_passage",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "no_oa": "none",
+      "requires_mark": "Stumbled Through"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Crooked Orbit Step",
+    "free": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you hit an Off-Rhythm creature",
+     "trigger_reading": [
+      {
+       "kind": "own_hit",
+       "requires_mark": "Off-Rhythm"
+      }
+     ]
+    },
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Crooked Orbit Step",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "It makes a Dexterity save: trade places with it, or circle it",
+        "effects": [
+         {
+          "type": "save",
+          "ability": "dex",
+          "dc": "technique_save_dc",
+          "applies_to": "target",
+          "on_fail": [
+           {
+            "type": "if_size_at_most",
+            "larger": 1,
+            "effects": [
+             {
+              "type": "swap_places",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ],
+          "on_success": [
+           {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 10,
+            "no_oa": true,
+            "label": "Crooked Orbit Step"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.falling_leaf_drop_sway_reaction": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "attacked",
+    "ranged_only": true
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll_target": {
+     "kind": "attack"
+    },
+    "roll": "triggering_attack",
+    "on": "the triggering attack roll"
+   },
+   {
+    "type": "condition",
+    "condition": "prone",
+    "applies_to": "self"
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "modifies": null,
+     "trigger": null,
+     "trigger_reading": {
+      "kind": "missed",
+      "where": {
+       "answered_with": [
+        "tianxia.talent.drunken_style.falling_leaf_drop_sway_reaction"
+       ]
+      }
+     },
+     "economy": "no_action"
+    },
+    "free": true,
+    "cost": [],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "prone",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "trigger_reading": null,
+   "requires_any_state": [
+    "prone",
+    "falling"
+   ],
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "use_limit": "once_per_short_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#drunken_monkey_theft_of_balance": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "reach",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "no_damage": true,
+    "on_hit": [
+     {
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "dex",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "label": "Theft of Balance",
+        "no_oa_from_target": true
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "target": {
+   "text": "One creature"
+  }
+ },
+ "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#empty_cup_stance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "answers": [
+   {
+    "name": "Empty Cup Stance",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "When you Dodge",
+     "trigger_reading": {
+      "kind": "own_action",
+      "action": "dodge",
+      "where": {
+       "self": "focused"
+      }
+     },
+     "modifies": null
+    },
+    "cost": [],
+    "free": true,
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_oa": true,
+      "label": "Reeling Step",
+      "distance_by_cl": [
+       [
+        1,
+        4,
+        10
+       ],
+       [
+        5,
+        40,
+        20
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#false_fall_true_escape": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When a creature hits you with an attack while you are Prone or while you are falling",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit"
+   },
+   "modifies": null,
+   "trigger_events": null,
+   "requires_any_state": [
+    "prone",
+    "falling"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 2,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "pb+key",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   },
+   {
+    "type": "rider_step",
+    "no_oa_from_target": true,
+    "label": "False Fall, True Escape",
+    "trigger": "an attack hits you while you are prone or falling",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 15,
+    "on": "",
+    "duration": "instant"
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#heaven_trips_over_you": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_targets",
+    "count": "pb",
+    "range_ft": 60,
+    "hostile_only": true,
+    "harmful": true,
+    "applies_to": "target",
+    "effects": [
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 11,
+         "count_formula": null,
+         "sides": 10,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "force",
+         "bludgeoning"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Off-Rhythm",
+        "duration": {
+         "kind": "rounds",
+         "amount": 2
+        }
+       },
+       {
+        "type": "choose_effects",
+        "name": "Heaven Trips Over You",
+        "result": "failed its Wisdom saving throw",
+        "count": 3,
+        "options": [
+         {
+          "label": "Knocked Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": "instant"
+           }
+          ]
+         },
+         {
+          "label": "No Reactions",
+          "effects": [
+           {
+            "type": "reaction_denied",
+            "applies_to": "target",
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Speed halved",
+          "effects": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "halved": true,
+            "duration": "until_start_of_next_turn",
+            "expires_on": "START_OF_TARGET_NEXT_TURN"
+           }
+          ]
+         },
+         {
+          "label": "Disadvantage on its next turn's attacks",
+          "effects": [
+           {
+            "type": "disadvantage",
+            "applies_to": "target",
+            "roll_target": {
+             "kind": "attack",
+             "preview": {
+              "kind": "attack",
+              "group": "attack"
+             }
+            },
+            "on": "attack rolls",
+            "duration": "until_end_of_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage"
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Off-Rhythm",
+        "duration": {
+         "kind": "rounds",
+         "amount": 2
+        }
+       }
+      ],
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step": {
+  "activation": {
+   "economy": "reaction",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "range_ft": 60,
+     "requires_mark": "Off-Rhythm"
+    },
+    {
+     "kind": "ally_missed",
+     "range_ft": 60,
+     "requires_mark": "Off-Rhythm"
+    },
+    {
+     "kind": "creature_save_failed",
+     "range_ft": 60,
+     "requires_mark": "Off-Rhythm"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "reaction_move",
+    "applies_to": "self",
+    "direction": "toward",
+    "distance_ft": "speed",
+    "no_opportunity_attacks": true
+   },
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 4
+      },
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        4
+       ],
+       [
+        5,
+        9,
+        1,
+        6
+       ],
+       [
+        10,
+        14,
+        1,
+        8
+       ],
+       [
+        15,
+        40,
+        1,
+        10
+       ]
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 10
+      },
+      "on_hit_bonus": null
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone"
+     },
+     {
+      "type": "mark",
+      "mark": "Off-Rhythm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.drunken_style.impossible_angle_counter_collapse_into_victory_counter": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An Off-Rhythm creature hits you with a melee attack",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "hit",
+    "melee_only": true,
+    "requires_mark": "Off-Rhythm"
+   },
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 3,
+     "count_formula": null,
+     "sides": 10,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "pb",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant"
+   }
+  ],
+  "options": [
+   {
+    "label": "Knock the attacker Prone",
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "attacker",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "Strip its Reactions",
+    "effects": [
+     {
+      "type": "reaction_denied",
+      "applies_to": "attacker",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Shift 15 ft freely",
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 15,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "label": "Make 1 immediate melee attack against it",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [],
+      "on_miss": []
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Impossible Angle Counter",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature within 30 feet misses",
+     "trigger_reading": {
+      "kind": "missed",
+      "range_ft": 30
+     },
+     "modifies": null
+    },
+    "cost": [],
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "toward",
+      "distance_ft": 20,
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         },
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "on_hit_bonus": null,
+          "inherit_damage_type": true
+         }
+        ],
+        "on_miss": [],
+        "strike_with": "weapon",
+        "advantage": true
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Off-Rhythm",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         }
+        ],
+        "on_miss": [],
+        "strike_with": "weapon"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Impossible Angle Counter",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature within 30 feet misses",
+     "trigger_reading": {
+      "kind": "ally_missed",
+      "range_ft": 30
+     },
+     "modifies": null
+    },
+    "cost": [],
+    "use_limit": null,
+    "effects": [
+     {
+      "type": "reaction_move",
+      "applies_to": "self",
+      "direction": "toward",
+      "distance_ft": 20,
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "if_marked",
+      "mark": "Off-Rhythm",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         },
+         {
+          "type": "extra_damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "on_hit_bonus": null,
+          "inherit_damage_type": true
+         }
+        ],
+        "on_miss": [],
+        "strike_with": "weapon",
+        "advantage": true
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Off-Rhythm",
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "weapon",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "damage",
+          "weapon_damage": true
+         }
+        ],
+        "on_miss": [],
+        "strike_with": "weapon"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#falling_upward_scripture": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You start falling",
+   "requirement": null,
+   "modifies": null,
+   "trigger_events": [
+    {
+     "kind": "starts_falling",
+     "includes_self": true,
+     "range_ft": 0
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "soft_fall",
+    "applies_to": "self",
+    "duration": "until_end_of_turn",
+    "condition_data": {
+     "label": "Falling Upward: no falling damage",
+     "fall_damage_immune": true,
+     "fall_lands_upright": true
+    }
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": "half_speed"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 1,
+    "range_ft": 5,
+    "allow_decline": true,
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "unarmed",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       }
+      ],
+      "on_miss": [],
+      "strike_with": "unarmed"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#the_world_swings_wide": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "button": true
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 1,
+    "requires_mark": "Off-Rhythm",
+    "in_my_zone": true,
+    "range_from_user": false,
+    "sight": false,
+    "effects": [
+     {
+      "type": "directed_forced_movement",
+      "applies_to": "target",
+      "distance_ft": 15
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.laughing_feint": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "Applying Off-Rhythm"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "Off-Rhythm",
+    "watcher": "target",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Laughing Feint",
+      "count": 1,
+      "result": "became Off-Rhythm",
+      "options": [
+       {
+        "label": "No Opportunity Attacks against you",
+        "effects": [
+         {
+          "type": "ignore_oa_from_target",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Advantage on the next ally's attack against it",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "incoming_attack",
+           "preview": {
+            "group": "attack",
+            "kind": "attack"
+           }
+          },
+          "shared_next_attack": true,
+          "on": "the next ally attack against it",
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Disadvantage on its next Perception or Insight check",
+        "effects": [
+         {
+          "ability": "wis",
+          "applies_to": "target",
+          "condition": "none",
+          "damage_types": [],
+          "distance_ft": 0,
+          "duration": "until_start_of_next_turn",
+          "flat": 0,
+          "formula": "none",
+          "on": "its next Perception/Insight check",
+          "roll_target": {
+           "checks": [
+            "Insight",
+            "Perception"
+           ],
+           "kind": "check",
+           "preview": {
+            "group": "its next perception/insight check",
+            "kind": "check"
+           },
+           "next": true
+          },
+          "type": "disadvantage"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.leave_the_door_wide_open": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_REELING_STEP"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "False Opening",
+      "count": 1,
+      "applies_to": "self",
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "False Opening",
+        "costs": [
+         [
+          "cp",
+          4
+         ]
+        ],
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": "any",
+          "choose": false,
+          "range_ft": 5,
+          "beside_the_way": true,
+          "range_from_user": false,
+          "sight": false,
+          "effects": [
+           {
+            "type": "mark",
+            "applies_to": "target",
+            "mark": "False Opening",
+            "duration": {
+             "kind": "until_start_of_your_next_turn"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_SWAYING_GUARD"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An enemy attacks you or takes your False Opening against an ally within 30 feet.",
+      "trigger_reading": [
+       {
+        "kind": "attacked",
+        "requires_mark": "Off-Rhythm"
+       },
+       {
+        "kind": "attacked",
+        "where": {
+         "walked_ft": 5
+        }
+       },
+       {
+        "kind": "ally_attacked",
+        "range_ft": 30,
+        "requires_mark": "False Opening"
+       }
+      ]
+     }
+    },
+    "first": [
+     {
+      "type": "if_marked",
+      "mark": "False Opening",
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "attacker",
+        "mark": "Off-Rhythm",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.lucky_looking_miss_counter": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "mark": "False Opening",
+    "watcher": "target",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "attacked",
+       "on": "self",
+       "by": "enemy",
+       "mark": "False Opening",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Off-Rhythm",
+         "applies_to": "target",
+         "duration": {
+          "kind": "until_start_of_your_next_turn"
+         }
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "hit",
+       "on": "self",
+       "by": "enemy",
+       "mark": "False Opening",
+       "effects": [
+        {
+         "type": "spend_mark",
+         "mark": "False Opening",
+         "applies_to": "target"
+        }
+       ]
+      },
+      {
+       "type": "on_event",
+       "event": "missed",
+       "on": "self",
+       "by": "enemy",
+       "mark": "False Opening",
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "self",
+         "roll_target": {
+          "kind": "attack",
+          "vs": true,
+          "next": true
+         },
+         "expires_on": "END_OF_SOURCE_NEXT_TURN"
+        },
+        {
+         "type": "spend_mark",
+         "mark": "False Opening",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.slapstick_escape_sway": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a creature misses you with a melee attack",
+   "trigger_reading": {
+    "kind": "missed",
+    "melee_only": true
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "no_oa": true
+   },
+   {
+    "type": "if_marked",
+    "mark": "Off-Rhythm",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.drunken_style.sovereign_chaos_step_grandmaster_martial_tempo_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "chaos_step_incarnation",
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 4,
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 30,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "psychic"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "prone",
+     "grappled",
+     "restrained"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "condition",
+    "applies_to": "self",
+    "condition": "chaos_step_incarnation_body",
+    "condition_data": {
+     "rule": {
+      "unprovoking": true
+     },
+     "passive_traits": [
+      {
+       "kind": "movement_speed_grant",
+       "mode": "climb",
+       "basis": "walk",
+       "numerator": 1,
+       "denominator": 1
+      }
+     ],
+     "label": "Chaos-Step: no Opportunity Attacks; walks up walls"
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "while": "chaos_step_incarnation",
+    "of": [
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
+    ],
+    "mark": "Off-Rhythm",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "creature_passage",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ],
+  "min_cl": 15,
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "no_action",
+     "trigger": "Once per turn when an attack misses you",
+     "trigger_reading": {
+      "kind": "missed",
+      "where": {
+       "while": "chaos_step_incarnation"
+      }
+     }
+    },
+    "free": true,
+    "use_limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "redirect_miss"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When you hit an Off-Rhythm creature with an Unarmed Strike or melee weapon attack"
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Unarmed Strike",
+    "melee weapon attack"
+   ],
+   "scope": "attack_or_aspect_technique",
+   "when": "hit",
+   "optional": true,
+   "limit": "none",
+   "group": "Rhythm",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "if_marked",
+     "mark": "Off-Rhythm",
+     "at": "hit",
+     "effects": [
+      {
+       "type": "choose_effects",
+       "name": "Borrowed Momentum",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Shift yourself 5 feet",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 5,
+           "no_oa": true,
+           "label": "Borrowed Momentum"
+          }
+         ]
+        },
+        {
+         "label": "Push it 5 feet away",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "away"
+          }
+         ]
+        },
+        {
+         "label": "Pull it 5 feet closer",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "distance_ft": 5,
+           "direction": "toward"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "scope_filter": {
+    "attack_flags": [
+     "weapon",
+     "unarmed",
+     "melee"
+    ]
+   }
+  }
+ },
+ "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.the_blow_that_missed_by_a_mile": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": "once_per_turn",
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "of": [
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
+    ],
+    "limit": "once_per_turn",
+    "optional": true,
+    "costs": [
+     {
+      "resource_id": "cp",
+      "amount": 10
+     }
+    ],
+    "to": "subject",
+    "effects": [
+     {
+      "type": "state",
+      "name": "follow_swing",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE"
+    ],
+    "by_label": {
+     "Grant it a False Opening": {
+      "effects": [
+       {
+        "type": "state",
+        "name": "opening_granted",
+        "applies_to": "self",
+        "duration": "until_end_of_turn"
+       }
+      ]
+     }
+    },
+    "attack": {
+     "on_miss": [
+      {
+       "type": "if_state",
+       "states": [
+        "follow_swing"
+       ],
+       "effects": [
+        {
+         "type": "remove_condition",
+         "condition": "state.follow_swing",
+         "applies_to": "self"
+        },
+        {
+         "type": "rider_step",
+         "distance_ft": "speed",
+         "label": "Follow the swing"
+        },
+        {
+         "type": "extra_targets",
+         "count": 1,
+         "who": "hostile",
+         "range_ft": 5,
+         "exclude_first": true,
+         "bearing_mark": "Off-Rhythm",
+         "effects": [
+          {
+           "type": "save",
+           "ability": "dex",
+           "dc": "technique_save_dc",
+           "applies_to": "target",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 34,
+              "sides": 10
+             },
+             "damage_types": [
+              "bludgeoning"
+             ]
+            },
+            {
+             "type": "condition",
+             "condition": "prone",
+             "applies_to": "target"
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ],
+           "disadvantage_if_state": "owner opening_granted"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "remove_condition",
+       "condition": "state.opening_granted",
+       "applies_to": "self"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [],
+  "min_cl": 10
+ },
+ "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#borrowed_misfortune": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "creature_nat",
+    "natural": [
+     1
+    ],
+    "range_ft": 60,
+    "where": {
+     "by": "enemy"
+    }
+   }
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_marked",
+    "mark": "Off-Rhythm",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": 1,
+    "range_from_user": false,
+    "within_ft_of_first": 30,
+    "sight": false,
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Off-Rhythm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "next_d20_mode",
+      "applies_to": "target",
+      "mode": "DISADVANTAGE",
+      "kinds": [
+       "attack",
+       "check",
+       "save"
+      ],
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#no_beat_repeats": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "mark_applied",
+    "by": "self",
+    "mark": "Off-Rhythm",
+    "again": true,
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "No Beat Repeats",
+      "count": 1,
+      "options": [
+       {
+        "label": "Off-Rhythm lasts 1 more round",
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Off-Rhythm",
+          "applies_to": "target",
+          "duration": {
+           "kind": "rounds",
+           "amount": 2
+          }
+         }
+        ]
+       },
+       {
+        "label": "Shift 10 feet",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "no_oa": true,
+          "label": "No Beat Repeats"
+         }
+        ]
+       },
+       {
+        "label": "Advantage on your next attack against it",
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack",
+           "vs": true,
+           "next": true
+          },
+          "expires_on": "END_OF_SOURCE_NEXT_TURN"
+         }
+        ]
+       },
+       {
+        "label": "Its next attack cannot have Advantage",
+        "effects": [
+         {
+          "type": "disadvantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "attack",
+           "next": true
+          },
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#the_floor_betrays_you": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "requires_mark": "Off-Rhythm"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 3,
+     "sides": 8
+    },
+    "inherit_damage_type": true,
+    "on_hit_bonus": null
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "condition": "drunken_dazed",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "choose_effects",
+      "name": "The Floor Betrays You",
+      "count": 1,
+      "options": [
+       {
+        "label": "Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "Dazed",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "drunken_dazed",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance": {
+  "activation": {
+   "economy": "passive",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.drunken_style.the_step_heaven_could_not_predict": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "kind": "enemy",
+   "count": "pb"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic",
+       "force"
+      ],
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "owner_chooses_type": true
+     },
+     {
+      "type": "mark",
+      "mark": "Off-Rhythm",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "mark",
+      "mark": "Unpredicted",
+      "applies_to": "target",
+      "duration": {
+       "kind": "one_minute"
+      }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "on": "Opportunity Attacks",
+      "duration": "one_minute"
+     },
+     {
+      "type": "condition",
+      "condition": "unpredicted",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "condition_data": {
+       "label": "No Advantage against the one it could not predict",
+       "rule": {
+        "no_advantage_against_source": true
+       }
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "The Step Heaven Could Not Predict",
+      "count": 1,
+      "options": [
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Stumble it 15 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "direction": "away"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "enemy",
+    "to": "actor",
+    "mark": "Unpredicted",
+    "limit": "once_per_round",
+    "each_creature": true
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "name": "Wrong Target",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An attack targets you or an ally within 120 feet",
+     "trigger_reading": [
+      {
+       "kind": "ally_attacked",
+       "includes_self": true,
+       "allies": true,
+       "range_ft": 120
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "text:once per week",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "redirect_attack",
+      "onto": "another"
+     }
+    ]
+   },
+   {
+    "name": "Wrong Target: a technique",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A technique targets one of you within 120 feet",
+     "trigger_reading": [
+      {
+       "kind": "technique_targets",
+       "includes_self": true,
+       "allies": true,
+       "range_ft": 120,
+       "where": {
+        "alone": true
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "text:once per week",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "counter_technique",
+      "against": "nothing",
+      "turned_back": true
+     }
+    ]
+   },
+   {
+    "name": "Wrong Place",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An area or line catches you or an ally within 120 feet",
+     "trigger_reading": [
+      {
+       "kind": "technique_targets",
+       "includes_self": true,
+       "allies": true,
+       "range_ft": 120,
+       "where": {
+        "area": true
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "text:once per week",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 30,
+      "no_opportunity_attacks": true
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": "pb",
+      "range_ft": 120,
+      "exclude_self": true,
+      "allow_decline": true,
+      "effects": [
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "distance_ft": 30,
+        "no_opportunity_attacks": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Wrong Beat",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A creature within 120 feet attacks, uses a technique or moves",
+     "trigger_reading": [
+      {
+       "kind": "attacked",
+       "range_ft": 120
+      },
+      {
+       "kind": "ally_attacked",
+       "range_ft": 120
+      },
+      {
+       "kind": "technique_used",
+       "range_ft": 120
+      },
+      {
+       "kind": "moved",
+       "at_step": true,
+       "min_move_ft": 5,
+       "range_ft": 120
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "text:once per week",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 16,
+       "sides": 10
+      }
+     },
+     {
+      "type": "save",
+      "ability": "wis",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "stunned",
+        "applies_to": "target",
+        "duration": "until_end_of_next_turn"
+       },
+       {
+        "type": "fail_act"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Wrong Certainty",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An attack hits you",
+     "trigger_reading": [
+      {
+       "kind": "hit"
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "text:once per week",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "negate_attack"
+     }
+    ]
+   },
+   {
+    "name": "Wrong Certainty: a save",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You fail a saving throw",
+     "trigger_reading": [
+      {
+       "kind": "own_d20_fail",
+       "rolls": [
+        "save"
+       ],
+       "self_only": true
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "use_limit": "text:once per week",
+    "range": {
+     "kind": "feet",
+     "feet": 120
+    },
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.drunken_style.wrong_target_right_lesson_counter_expend_focus": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When a False Opening attack misses you",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "missed",
+    "requires_mark": "False Opening"
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_miss"
+   }
+  ],
+  "free": true
+ },
+ "version.drunken_style.empty_cup_discipline": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING",
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE",
+     "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK",
+     "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR",
+     "TAL_DRUNKEN_STYLE_REELING_STEP",
+     "TAL_DRUNKEN_STYLE_SLIPPING_PALM",
+     "TAL_DRUNKEN_STYLE_SWAYING_GUARD",
+     "TAL_DRUNKEN_STYLE_TOO_FOOLISH_TO_PIN",
+     "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE",
+     "tianxia.talent.drunken_style.accidental_counter_counter_reaction",
+     "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.bent_reed_recovery_sway_reaction",
+     "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution",
+     "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#crooked_cup_procession",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#thousand_mistake_parade",
+     "tianxia.talent.drunken_style.crooked_orbit_step_palm_of_the_missing_beat_stumble_through_blades",
+     "tianxia.talent.drunken_style.falling_leaf_drop_sway_reaction",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#drunken_monkey_theft_of_balance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#empty_cup_stance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#false_fall_true_escape",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#heaven_trips_over_you",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.impossible_angle_counter_collapse_into_victory_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#falling_upward_scripture",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#the_world_swings_wide",
+     "tianxia.talent.drunken_style.laughing_feint",
+     "tianxia.talent.drunken_style.lucky_looking_miss_counter",
+     "tianxia.talent.drunken_style.slapstick_escape_sway",
+     "tianxia.talent.drunken_style.sovereign_chaos_step_grandmaster_martial_tempo_apex",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#borrowed_misfortune",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#the_floor_betrays_you",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance",
+     "tianxia.talent.drunken_style.the_step_heaven_could_not_predict",
+     "tianxia.talent.drunken_style.wrong_target_right_lesson_counter_expend_focus",
+     "version.drunken_style.empty_cup_discipline",
+     "version.drunken_style.no_stillness_scripture",
+     "version.drunken_style.prop_bound_fool",
+     "version.drunken_style.ridiculous_display"
+    ],
+    "needs": "not wielding improvised"
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised"
+   ],
+   "gives": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE",
+      "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK",
+      "tianxia.talent.drunken_style.laughing_feint",
+      "TAL_DRUNKEN_STYLE_SLIPPING_PALM",
+      "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum",
+      "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR",
+      "TAL_DRUNKEN_STYLE_TOO_FOOLISH_TO_PIN",
+      "tianxia.talent.drunken_style.falling_leaf_drop_sway_reaction",
+      "tianxia.talent.drunken_style.bent_reed_recovery_sway_reaction",
+      "tianxia.talent.drunken_style.slapstick_escape_sway"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.drunken_style.no_stillness_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DRUNKEN_STYLE_SWAYING_GUARD"
+    ],
+    "needs": "moved 5"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.drunken_style.prop_bound_fool": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "with": [
+     "improvised"
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "formula": "none",
+      "inherit_damage_type": true,
+      "on_hit_bonus": null,
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING",
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE",
+     "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK",
+     "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR",
+     "TAL_DRUNKEN_STYLE_REELING_STEP",
+     "TAL_DRUNKEN_STYLE_SLIPPING_PALM",
+     "TAL_DRUNKEN_STYLE_TOO_FOOLISH_TO_PIN",
+     "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE",
+     "tianxia.talent.drunken_style.accidental_counter_counter_reaction",
+     "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.bent_reed_recovery_sway_reaction",
+     "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution",
+     "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#crooked_cup_procession",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#thousand_mistake_parade",
+     "tianxia.talent.drunken_style.crooked_orbit_step_palm_of_the_missing_beat_stumble_through_blades",
+     "tianxia.talent.drunken_style.falling_leaf_drop_sway_reaction",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#drunken_monkey_theft_of_balance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#empty_cup_stance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#false_fall_true_escape",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#heaven_trips_over_you",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.impossible_angle_counter_collapse_into_victory_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#falling_upward_scripture",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#the_world_swings_wide",
+     "tianxia.talent.drunken_style.laughing_feint",
+     "tianxia.talent.drunken_style.lucky_looking_miss_counter",
+     "tianxia.talent.drunken_style.slapstick_escape_sway",
+     "tianxia.talent.drunken_style.sovereign_chaos_step_grandmaster_martial_tempo_apex",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#borrowed_misfortune",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#the_floor_betrays_you",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance",
+     "tianxia.talent.drunken_style.the_step_heaven_could_not_predict",
+     "tianxia.talent.drunken_style.wrong_target_right_lesson_counter_expend_focus",
+     "version.drunken_style.empty_cup_discipline",
+     "version.drunken_style.no_stillness_scripture",
+     "version.drunken_style.prop_bound_fool",
+     "version.drunken_style.ridiculous_display"
+    ],
+    "needs": "wielding improvised"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.drunken_style.ridiculous_display": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING",
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE",
+     "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK",
+     "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR",
+     "TAL_DRUNKEN_STYLE_REELING_STEP",
+     "TAL_DRUNKEN_STYLE_SLIPPING_PALM",
+     "TAL_DRUNKEN_STYLE_SWAYING_GUARD",
+     "TAL_DRUNKEN_STYLE_TOO_FOOLISH_TO_PIN",
+     "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE",
+     "tianxia.talent.drunken_style.accidental_counter_counter_reaction",
+     "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.bent_reed_recovery_sway_reaction",
+     "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution",
+     "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#crooked_cup_procession",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#thousand_mistake_parade",
+     "tianxia.talent.drunken_style.crooked_orbit_step_palm_of_the_missing_beat_stumble_through_blades",
+     "tianxia.talent.drunken_style.falling_leaf_drop_sway_reaction",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#drunken_monkey_theft_of_balance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#empty_cup_stance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#false_fall_true_escape",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#heaven_trips_over_you",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.impossible_angle_counter_collapse_into_victory_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#falling_upward_scripture",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#the_world_swings_wide",
+     "tianxia.talent.drunken_style.laughing_feint",
+     "tianxia.talent.drunken_style.lucky_looking_miss_counter",
+     "tianxia.talent.drunken_style.slapstick_escape_sway",
+     "tianxia.talent.drunken_style.sovereign_chaos_step_grandmaster_martial_tempo_apex",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#borrowed_misfortune",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#the_floor_betrays_you",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance",
+     "tianxia.talent.drunken_style.the_step_heaven_could_not_predict",
+     "tianxia.talent.drunken_style.wrong_target_right_lesson_counter_expend_focus",
+     "version.drunken_style.empty_cup_discipline",
+     "version.drunken_style.no_stillness_scripture",
+     "version.drunken_style.prop_bound_fool",
+     "version.drunken_style.ridiculous_display"
+    ],
+    "needs": "not hidden"
+   },
+   {
+    "of": [
+     "DRUNKEN_STYLE_BASE_DRUNKEN_MASTER_TRAINING",
+     "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE",
+     "TAL_DRUNKEN_STYLE_LOOSE_CUP_FOOTWORK",
+     "TAL_DRUNKEN_STYLE_OPEN_PALM_CLOSED_DOOR",
+     "TAL_DRUNKEN_STYLE_REELING_STEP",
+     "TAL_DRUNKEN_STYLE_SLIPPING_PALM",
+     "TAL_DRUNKEN_STYLE_SWAYING_GUARD",
+     "TAL_DRUNKEN_STYLE_TOO_FOOLISH_TO_PIN",
+     "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE",
+     "tianxia.talent.drunken_style.accidental_counter_counter_reaction",
+     "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#afterimage_sway",
+     "tianxia.talent.drunken_style.afterimage_sway_laughing_qi_misdirection#laughing_qi_misdirection",
+     "tianxia.talent.drunken_style.bent_reed_recovery_sway_reaction",
+     "tianxia.talent.drunken_style.chaos_step_awakening_realm_evolution",
+     "tianxia.talent.drunken_style.court_of_broken_rhythm_martial_domain",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#crooked_cup_procession",
+     "tianxia.talent.drunken_style.crooked_cup_procession_thousand_mistake_parade_domain_upgrades#thousand_mistake_parade",
+     "tianxia.talent.drunken_style.crooked_orbit_step_palm_of_the_missing_beat_stumble_through_blades",
+     "tianxia.talent.drunken_style.falling_leaf_drop_sway_reaction",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#broken_gourd_recovery",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#drunken_monkey_theft_of_balance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#empty_cup_stance",
+     "tianxia.talent.drunken_style.false_fall_empty_cup_drunken_monkey_broken_gourd#false_fall_true_escape",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#heaven_trips_over_you",
+     "tianxia.talent.drunken_style.heaven_trips_over_you_strike_from_the_missing_step#strike_from_the_missing_step",
+     "tianxia.talent.drunken_style.impossible_angle_counter_collapse_into_victory_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#falling_upward_scripture",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#laughing_at_certain_death",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter",
+     "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#the_world_swings_wide",
+     "tianxia.talent.drunken_style.laughing_feint",
+     "tianxia.talent.drunken_style.lucky_looking_miss_counter",
+     "tianxia.talent.drunken_style.slapstick_escape_sway",
+     "tianxia.talent.drunken_style.sovereign_chaos_step_grandmaster_martial_tempo_apex",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum",
+     "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#staggering_shove",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#borrowed_misfortune",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#no_beat_repeats",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#the_floor_betrays_you",
+     "tianxia.talent.drunken_style.the_floor_betrays_you_unreliable_center_borrowed_misfortune_no_beat_repeats#unreliable_center_stance",
+     "tianxia.talent.drunken_style.the_step_heaven_could_not_predict",
+     "tianxia.talent.drunken_style.wrong_target_right_lesson_counter_expend_focus",
+     "version.drunken_style.empty_cup_discipline",
+     "version.drunken_style.no_stillness_scripture",
+     "version.drunken_style.prop_bound_fool",
+     "version.drunken_style.ridiculous_display"
+    ],
+    "numbers": {
+     "save_dc": 1
+    }
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.drunken_style.laughing_feint"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

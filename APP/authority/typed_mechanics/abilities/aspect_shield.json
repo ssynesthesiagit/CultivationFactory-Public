@@ -1,0 +1,3799 @@
+{
+ "SHIELD_BASE_ACTIVE_DEFENSE": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "when an attack roll targets you while wielding a Shield",
+   "requirement": "Wielding a Shield",
+   "requires_shield": true
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "formula": "none",
+    "on": "the triggering attack",
+    "duration": "triggering_attack",
+    "flat_by_cl": [
+     [
+      1,
+      10,
+      2
+     ],
+     [
+      11,
+      40,
+      3
+     ]
+    ]
+   }
+  ],
+  "after": "roll",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.catch_blade_deflect_counter",
+     "tianxia.talent.shield.smashing_counter_deflect_counter",
+     "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus",
+     "tianxia.talent.shield.sacrificial_shield_deflect",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#rain_on_the_lotus_deflection"
+    ],
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "deflect",
+      "name": "Deflect",
+      "per": "turn",
+      "second_while": "greater_deflect"
+     }
+    ]
+   }
+  ]
+ },
+ "SHIELD_BASE_SHIELD_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_SHIELD_BLOCKADE": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When you make a Dexterity saving throw for half damage",
+   "requirement": "Wielding a Shield",
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "save",
+    "save_abilities": [
+     "DEX"
+    ]
+   },
+   "trigger_events": null,
+   "requires_shield": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save_damage_scale",
+    "ability": "dex",
+    "on_success": "none",
+    "on_failure": "full",
+    "shield_bonus": true
+   }
+  ]
+ },
+ "TAL_SHIELD_COVER_ALLY": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "any ally within your melee reach",
+   "requirement": "Wielding a Shield",
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "range_ft": 5,
+    "natural_reach": true
+   },
+   "trigger_events": [
+    {
+     "kind": "ally_attacked",
+     "range_ft": 5
+    }
+   ],
+   "trigger_qualifiers": {
+    "requires_resource": null,
+    "requires_zone_los": null,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "includes_self": false,
+    "reactor_hears": false,
+    "once": null
+   }
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "ally",
+    "flat": 2,
+    "flat_by_cl": [
+     [
+      1,
+      10,
+      2
+     ],
+     [
+      11,
+      40,
+      3
+     ]
+    ],
+    "formula": "none",
+    "duration": "triggering_attack"
+   }
+  ],
+  "after": "roll"
+ },
+ "TAL_SHIELD_GUARDED_STANCE": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": []
+ },
+ "TAL_SHIELD_INTERPOSING_SHIELD": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SHIELD_BASE_ACTIVE_DEFENSE"
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "formula": "pb",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "of": [
+     "TAL_SHIELD_COVER_ALLY",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+     "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+    ],
+    "effects": [
+     {
+      "type": "next_attack_damage",
+      "applies_to": "attacker",
+      "amount": "pb",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_SHIELD_PUNCH_BLOCK": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "When an attack roll targets you",
+   "requirement": "Wielding a Shield",
+   "modifies": null,
+   "trigger_reading": "attacked",
+   "trigger_events": null,
+   "requires_shield": true
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "negate_attack",
+    "contest": "attack"
+   }
+  ]
+ },
+ "tianxia.talent.shield.behind_the_returning_rim": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.projected_shield_face_returning_shield_disc#returning_shield_disc"
+    ],
+    "effects": [
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "disc_passenger"
+      ],
+      "otherwise": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "exclude_self": true,
+        "within_ft_of_first": 10,
+        "range_ft": 100,
+        "count": 1,
+        "allow_decline": true,
+        "effects": [
+         {
+          "type": "state",
+          "name": "disc_passenger",
+          "applies_to": "self",
+          "duration": "until_end_of_turn"
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "target",
+          "conditions": [
+           "grappled",
+           "restrained"
+          ],
+          "count": "all"
+         },
+         {
+          "type": "teleport",
+          "applies_to": "target",
+          "distance_ft": 105,
+          "beside_user": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.shield.catch_blade_deflect_counter": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the triggering melee weapon attack misses",
+   "requirement": "Wielding a Shield",
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "melee": true,
+      "weapon": true
+     }
+    },
+    {
+     "kind": "ally_missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "melee": true,
+      "weapon": true
+     }
+    }
+   ],
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "contest_against",
+    "applies_to": "target",
+    "harmful": true,
+    "actor_check": {
+     "kind": "weapon_attack",
+     "label": "your attack roll"
+    },
+    "target_check": {
+     "options": [
+      {
+       "kind": "check",
+       "ability": "STR",
+       "skill": "Athletics",
+       "label": "Strength (Athletics)"
+      },
+      {
+       "kind": "check",
+       "ability": "DEX",
+       "skill": "Acrobatics",
+       "label": "Dexterity (Acrobatics)"
+      }
+     ]
+    },
+    "on_success": [
+     {
+      "type": "condition",
+      "condition": "disarmed",
+      "applies_to": "target"
+     }
+    ],
+    "on_fail": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.core_shield_mastery": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.shield.core_shield_mastery#celestial_disc_sweep": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "cba275e83e9691d65753fc8ab9c72dc42a4128ee4285acb8088972643d5ed366": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "owner_chooses_type": true
+     },
+     {
+      "type": "choose_effects",
+      "count": 1,
+      "result": "failed the Dexterity saving throw",
+      "options": [
+       {
+        "label": "Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target",
+          "duration": "instant"
+         }
+        ]
+       },
+       {
+        "label": "Pushed 15 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 15,
+          "direction": "away",
+          "duration": "instant"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "options": [
+   {
+    "label": "Cone",
+    "area": {
+     "shape": "cone",
+     "size_ft": 30,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "cba275e83e9691d65753fc8ab9c72dc42a4128ee4285acb8088972643d5ed366": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "owner_chooses_type": true
+       },
+       {
+        "type": "choose_effects",
+        "count": 1,
+        "result": "failed the Dexterity saving throw",
+        "options": [
+         {
+          "label": "Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target",
+            "duration": "instant"
+           }
+          ]
+         },
+         {
+          "label": "Pushed 15 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 15,
+            "direction": "away",
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Line",
+    "area": {
+     "shape": "line",
+     "size_ft": 30,
+     "width_ft": 5,
+     "centered_on_self": false,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "cba275e83e9691d65753fc8ab9c72dc42a4128ee4285acb8088972643d5ed366": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "count_formula": null,
+         "sides": 8,
+         "bonus": null,
+         "bonus_formula": null
+        },
+        "flat": 0,
+        "formula": "key_ability_modifier",
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant",
+        "owner_chooses_type": true
+       },
+       {
+        "type": "choose_effects",
+        "count": 1,
+        "result": "failed the Dexterity saving throw",
+        "options": [
+         {
+          "label": "Prone",
+          "effects": [
+           {
+            "type": "condition",
+            "condition": "prone",
+            "applies_to": "target",
+            "duration": "instant"
+           }
+          ]
+         },
+         {
+          "label": "Pushed 15 feet",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 15,
+            "direction": "away",
+            "duration": "instant"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target",
+        "flat": 0,
+        "formula": "none",
+        "damage_types": [
+         "bludgeoning",
+         "force"
+        ],
+        "ability": "none",
+        "condition": "none",
+        "distance_ft": 0,
+        "on": "",
+        "duration": "instant"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.shield.core_shield_mastery#heaven_rebuke_bash": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.smashing_counter_deflect_counter"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "STR_OR_DEX",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "menu",
+         "id": "smashing_counter",
+         "name": "Smashing Counter",
+         "label": "Choose one",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Push 5 feet",
+          "Knock Prone"
+         ],
+         "default": [
+          "Knock Prone"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "menu": "smashing_counter",
+         "option": "Push 5 feet"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "menu": "smashing_counter",
+         "option": "Knock Prone"
+        },
+        {
+         "type": "menu",
+         "id": "heaven_rebuke",
+         "name": "Heaven-Rebuke Bash",
+         "label": "Add one impact",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Push 15 feet",
+          "2d8 Bludgeoning",
+          "Knock Prone",
+          "Follow 15 feet"
+         ],
+         "default": [
+          "2d8 Bludgeoning"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "distance_by_cl": [
+          [
+           1,
+           16,
+           15
+          ],
+          [
+           17,
+           40,
+           30
+          ]
+         ],
+         "direction": "away",
+         "menu": "heaven_rebuke",
+         "option": "Push 15 feet"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           40,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "menu": "heaven_rebuke",
+         "option": "2d8 Bludgeoning"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "menu": "heaven_rebuke",
+         "option": "Knock Prone"
+        },
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "no_oa": true,
+         "menu": "heaven_rebuke",
+         "option": "Follow 15 feet"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.core_shield_mastery#orbiting_shield_disc": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "orbiting_shield_disc",
+    "applies_to": "self",
+    "duration": "one_minute"
+   }
+  ]
+ },
+ "tianxia.talent.shield.core_shield_mastery#seal_the_breach": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": "Wielding a Shield",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "wall": {
+     "blocks_movement": true,
+     "see_through": true,
+     "height_ft": 15,
+     "length_ft": 15,
+     "thick_ft": 5,
+     "material": "glass",
+     "object": {
+      "ac": "save_dc",
+      "hp": "10*cl",
+      "scope": "wall",
+      "immune": [
+       "POISON",
+       "PSYCHIC"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.core_shield_mastery#shield_of_the_second_answer": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "state",
+      "name": "second_answer",
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn",
+      "label": "Second Answer: the next attack meets an echo of your Shield"
+     }
+    ],
+    "on": "self",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "answered_with": [
+     "SHIELD_BASE_ACTIVE_DEFENSE",
+     "TAL_SHIELD_COVER_ALLY",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+     "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+    ],
+    "limit": "once_per_round",
+    "once_group": "second_answer"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "effects": [
+     {
+      "type": "state",
+      "name": "second_answer",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn",
+      "label": "Second Answer: the next attack meets an echo of your Shield"
+     }
+    ],
+    "on": "ally",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "answered_with": [
+     "SHIELD_BASE_ACTIVE_DEFENSE",
+     "TAL_SHIELD_COVER_ALLY",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+     "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+    ],
+    "limit": "once_per_round",
+    "once_group": "second_answer"
+   }
+  ],
+  "answers": [
+   {
+    "name": "The echo answers",
+    "free": true,
+    "after": "roll",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "The next attack against you while you bear the echo",
+     "trigger_reading": [
+      {
+       "kind": "attacked",
+       "where": {
+        "self": "second_answer"
+       }
+      }
+     ]
+    },
+    "stands_for": "SHIELD_BASE_ACTIVE_DEFENSE",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 3,
+      "duration": "triggering_attack"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.second_answer"
+     }
+    ]
+   },
+   {
+    "name": "The echo answers",
+    "free": true,
+    "after": "roll",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "The next attack against an ally who bears the echo",
+     "trigger_reading": [
+      {
+       "kind": "ally_attacked",
+       "range_ft": 1000,
+       "where": {
+        "subject": "second_answer"
+       }
+      }
+     ]
+    },
+    "stands_for": "SHIELD_BASE_ACTIVE_DEFENSE",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "ally",
+      "flat": 3,
+      "duration": "triggering_attack"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "ally",
+      "condition": "state.second_answer"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.shield.core_shield_mastery#the_mountain_fits_behind_one_shield": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+    ],
+    "shield_face": {
+     "slows_ft": 20,
+     "width_ft": 30
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.shield.core_shield_mastery#seal_the_breach"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "zone",
+       "applies_to": "creatures_in_area",
+       "duration": "concentration",
+       "wall": {
+        "blocks_movement": true,
+        "see_through": true,
+        "height_ft": 20,
+        "length_ft": 30,
+        "thick_ft": 5,
+        "material": "glass",
+        "object": {
+         "ac": "save_dc",
+         "hp": "10*cl",
+         "scope": "wall",
+         "immune": [
+          "POISON",
+          "PSYCHIC"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.core_shield_mastery#thousand_ricochet_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "redirect_miss",
+       "foes": 3
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.court_of_ten_thousand_turning_faces_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "stamina",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "fb4c337b7eec9fc3e2bbd69f58a71912a29d990b5ef48832672a0b3631b41aa2": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_turning_faces",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": null,
+    "by": "enemy",
+    "watcher": "any_creature",
+    "by_within_ft": 30,
+    "answered_with": [
+     "SHIELD_BASE_ACTIVE_DEFENSE",
+     "TAL_SHIELD_COVER_ALLY",
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+     "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+    ],
+    "while": "court_of_turning_faces",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 10,
+      "direction": "away"
+     }
+    ],
+    "about": "actor"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SHIELD_COVER_ALLY"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "An ally you can cover is attacked",
+      "trigger_reading": [
+       {
+        "kind": "ally_attacked",
+        "range_ft": 15
+       },
+       {
+        "kind": "ally_attacked",
+        "range_ft": 30,
+        "where": {
+         "while": "court_of_turning_faces"
+        }
+       }
+      ],
+      "modifies": null,
+      "trigger_events": null,
+      "requires_shield": true
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.extensive_defense_focus_no_action": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "button": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "extensive_defense",
+    "duration": "until_start_of_next_turn"
+   }
+  ]
+ },
+ "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Wielding a Shield",
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "until_start_of_next_turn"
+  },
+  "target": null,
+  "effects": [],
+  "options": [
+   {
+    "label": "North",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "north",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "South",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "south",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "West",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "west",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "East",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "east",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Quick, North",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "north",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "bonus_action",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Quick, South",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "south",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "bonus_action",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Quick, West",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "west",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "bonus_action",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Quick, East",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "east",
+      "width_ft": 5,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "bonus_action",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "When an attack comes from another side than your Shield Face",
+     "requirement": "Wielding a Shield",
+     "trigger_reading": {
+      "kind": "attacked",
+      "where": {
+       "around_face": true
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#foundation_deflections": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Redirecting Shield"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Redirecting Shield"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": []
+  }
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#heaven_warding_blockade": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SHIELD_BLOCKADE"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "save_damage_scale",
+       "ability": "dex",
+       "on_success": "none",
+       "on_failure": "full",
+       "behind_face": true,
+       "shield_bonus": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#mountain_rooted_rim": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SHIELD_BASE_ACTIVE_DEFENSE",
+     "TAL_SHIELD_BLOCKADE",
+     "TAL_SHIELD_COVER_ALLY"
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "rooted_rim",
+      "condition_data": {
+       "rule": {
+        "forced_movement_ft": -10,
+        "save_against": {
+         "mode": "ADVANTAGE",
+         "against": [
+          "prone"
+         ]
+        }
+       },
+       "label": "Rooted: pushed and pulled 10 feet less, Advantage on saves against being knocked Prone"
+      },
+      "applies_to": "self",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#moving_rampart": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_turn_start",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Behind the Wall",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_end_of_turn"
+        }
+       }
+      ],
+      "who": "ally",
+      "range_ft": 5,
+      "sight": false,
+      "automatic_recipients": "allies"
+     }
+    ],
+    "by": "self"
+   },
+   {
+    "type": "on_event",
+    "event": "moved",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "effects": [
+       {
+        "type": "teleport",
+        "applies_to": "target",
+        "distance_ft": 120,
+        "no_opportunity_attacks": true,
+        "beside_user": true
+       }
+      ],
+      "who": "ally",
+      "requires_mark": "Behind the Wall",
+      "range_ft": 120,
+      "sight": false,
+      "allow_decline": true,
+      "choice_name": "Moving Rampart: carry allies"
+     }
+    ],
+    "by": "self",
+    "own_turn": true,
+    "self": "shield_face"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+    ],
+    "set": {
+     "activation": {
+      "economy": "bonus_action",
+      "trigger": null,
+      "requirement": "Wielding a Shield"
+     },
+     "options": [
+      {
+       "label": "North",
+       "effects": [
+        {
+         "type": "shield_face",
+         "applies_to": "self",
+         "edge": "north",
+         "width_ft": 5,
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "South",
+       "effects": [
+        {
+         "type": "shield_face",
+         "applies_to": "self",
+         "edge": "south",
+         "width_ft": 5,
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "West",
+       "effects": [
+        {
+         "type": "shield_face",
+         "applies_to": "self",
+         "edge": "west",
+         "width_ft": 5,
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      },
+      {
+       "label": "East",
+       "effects": [
+        {
+         "type": "shield_face",
+         "applies_to": "self",
+         "edge": "east",
+         "width_ft": 5,
+         "duration": "until_start_of_next_turn"
+        }
+       ]
+      }
+     ],
+     "answers": [
+      {
+       "activation": {
+        "economy": "no_action",
+        "trigger": "When an attack comes from another side than your Shield Face",
+        "requirement": "Wielding a Shield",
+        "trigger_reading": {
+         "kind": "attacked",
+         "where": {
+          "around_face": true
+         }
+        }
+       },
+       "effects": [
+        {
+         "type": "shield_face",
+         "applies_to": "target"
+        }
+       ],
+       "free": true,
+       "use_limit": "once_per_turn"
+      },
+      {
+       "activation": {
+        "economy": "reaction",
+        "trigger": "When an attack comes from another side than your Shield Face",
+        "requirement": "Wielding a Shield",
+        "trigger_reading": {
+         "kind": "attacked",
+         "where": {
+          "around_face": true
+         }
+        }
+       },
+       "effects": [
+        {
+         "type": "shield_face",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "Moving Rampart: turn the Shield Face",
+    "activation": {
+     "needs": "shield_face"
+    },
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "self"
+    },
+    "target": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Turn the Shield Face",
+      "count": 1,
+      "options": [
+       {
+        "label": "North",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "north",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "South",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "south",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "West",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "west",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       },
+       {
+        "label": "East",
+        "effects": [
+         {
+          "type": "shield_face",
+          "applies_to": "self",
+          "edge": "east",
+          "width_ft": 5,
+          "duration": "until_start_of_next_turn"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#perfect_redirection": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus"
+    ],
+    "set": {
+     "activation": {
+      "economy": "no_action",
+      "requirement": null,
+      "modifies": null,
+      "trigger": "When an attack misses a creature benefiting from your Active Defense",
+      "trigger_reading": [
+       {
+        "kind": "missed",
+        "where": {
+         "answered_with": [
+          "SHIELD_BASE_ACTIVE_DEFENSE",
+          "TAL_SHIELD_COVER_ALLY",
+          "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+          "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+         ]
+        }
+       },
+       {
+        "kind": "ally_missed",
+        "where": {
+         "answered_with": [
+          "SHIELD_BASE_ACTIVE_DEFENSE",
+          "TAL_SHIELD_COVER_ALLY",
+          "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+          "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#rain_on_the_lotus_deflection": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When Active Defense makes a ranged weapon attack miss",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "melee": false,
+      "weapon": true
+     }
+    },
+    {
+     "kind": "ally_missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "melee": false,
+      "weapon": true
+     }
+    }
+   ],
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "redirect_miss",
+    "at": "attacker"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#riding_the_falling_star": {
+  "activation": {
+   "economy": "passive",
+   "modifies": null,
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "condition",
+      "condition": "timed_trait",
+      "applies_to": "self",
+      "condition_data": {
+       "label": "Riding the Falling Star",
+       "rule": {
+        "fall_damage_less": "5*cl"
+       }
+      },
+      "duration": "until_removed"
+     }
+    ],
+    "by": "self"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.shield_skate_bonus_action_when_dashing_or_moving_downhill"
+    ],
+    "effects": [
+     {
+      "type": "state",
+      "name": "riding_the_falling_star",
+      "applies_to": "self",
+      "duration": "until_end_of_turn",
+      "label": "Riding the Falling Star: surfing on water, snow and walls",
+      "passive_traits": [
+       {
+        "kind": "movement_speed_grant",
+        "mode": "climb",
+        "basis": "walk",
+        "numerator": 1,
+        "denominator": 1
+       }
+      ],
+      "rule": {
+       "climb_without_check": true,
+       "firm_ground": [
+        "water",
+        "snow"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Riding the Falling Star: surge on",
+    "free": true,
+    "optional": true,
+    "activation": {
+     "economy": "no_action",
+     "trigger": "You land from a drop of 20 feet or more",
+     "trigger_reading": {
+      "kind": "descends",
+      "min_move_ft": 20,
+      "self_only": true
+     }
+    },
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "label": "Riding the Falling Star"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "requires_shield": true,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "range_ft": 30
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "ally",
+    "flat": 2,
+    "flat_by_cl": [
+     [
+      1,
+      10,
+      2
+     ],
+     [
+      11,
+      40,
+      3
+     ]
+    ],
+    "formula": "none",
+    "duration": "triggering_attack"
+   }
+  ]
+ },
+ "tianxia.talent.shield.foundation_deflections_rescue_arts#unbroken_rim": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When your Shield would be knocked from your hand",
+   "trigger_reading": {
+    "kind": "condition_gained",
+    "conditions": [
+     "shield_broken"
+    ]
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "prevent_condition",
+    "condition": "shield_broken"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.greater_deflect_focus": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "After you use Active Defense",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_ability",
+    "source_name": "Active Defense"
+   },
+   "modifies": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "state",
+    "name": "greater_deflect",
+    "label": "Greater Deflect: two Deflects on this attack",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.heaven_rebuking_bash_counter_cl_10_prereq_smashing_counter_projected_shield_face": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When Smashing Counter succeeds",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.smashing_counter_deflect_counter"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "STR_OR_DEX",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "menu",
+         "id": "smashing_counter",
+         "name": "Smashing Counter",
+         "label": "Choose one",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Push 5 feet",
+          "Knock Prone"
+         ],
+         "default": [
+          "Knock Prone"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 5,
+         "direction": "away",
+         "menu": "smashing_counter",
+         "option": "Push 5 feet"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "menu": "smashing_counter",
+         "option": "Knock Prone"
+        },
+        {
+         "type": "menu",
+         "id": "heaven_rebuke",
+         "name": "Heaven-Rebuke Bash",
+         "label": "Add one impact",
+         "count": 1,
+         "cast_only": true,
+         "options": [
+          "Push 15 feet",
+          "2d8 Bludgeoning",
+          "Knock Prone",
+          "Follow 15 feet"
+         ],
+         "default": [
+          "2d8 Bludgeoning"
+         ]
+        },
+        {
+         "type": "forced_movement",
+         "applies_to": "target",
+         "distance_ft": 15,
+         "distance_by_cl": [
+          [
+           1,
+           16,
+           15
+          ],
+          [
+           17,
+           40,
+           30
+          ]
+         ],
+         "direction": "away",
+         "menu": "heaven_rebuke",
+         "option": "Push 15 feet"
+        },
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "dice_by_cl": [
+          [
+           1,
+           16,
+           2,
+           8
+          ],
+          [
+           17,
+           40,
+           4,
+           8
+          ]
+         ],
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "menu": "heaven_rebuke",
+         "option": "2d8 Bludgeoning"
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "prone",
+         "menu": "heaven_rebuke",
+         "option": "Knock Prone"
+        },
+        {
+         "type": "rider_step",
+         "applies_to": "self",
+         "distance_ft": 15,
+         "no_oa": true,
+         "menu": "heaven_rebuke",
+         "option": "Follow 15 feet"
+        }
+       ],
+       "on_success": []
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.projected_shield_face_returning_shield_disc": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Wielding a Shield",
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30,
+   "long_feet": 90
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon_ranged",
+    "count": 1,
+    "shield_disc": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.shield.projected_shield_face_returning_shield_disc#projected_shield_face": {
+  "activation": {
+   "economy": "passive",
+   "modifies": "Active Defense, Deflect, Cover Ally, Flexible Cover",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_SHIELD_COVER_ALLY"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "any ally within your melee reach",
+      "requirement": "Wielding a Shield",
+      "trigger_reading": {
+       "kind": "ally_attacked",
+       "range_ft": 15
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+    ],
+    "plus_ft": 10
+   }
+  ]
+ },
+ "tianxia.talent.shield.projected_shield_face_returning_shield_disc#returning_shield_disc": {
+  "activation": {
+   "economy": "action",
+   "trigger": "Replace 1 attack",
+   "requirement": "Wielding a Shield",
+   "modifies": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30,
+   "long_feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon_ranged",
+    "count": 1,
+    "on_miss": [],
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        1,
+        8
+       ],
+       [
+        11,
+        16,
+        2,
+        8
+       ],
+       [
+        17,
+        40,
+        3,
+        8
+       ]
+      ],
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ]
+     }
+    ],
+    "shield_disc": 1
+   }
+  ]
+ },
+ "tianxia.talent.shield.reactive_defense_counter": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Whenever you take the Dodge action while holding a Shield",
+   "requirement": null,
+   "requires_shield": true,
+   "trigger_reading": {
+    "kind": "missed",
+    "range_ft": 5,
+    "where": {
+     "self": "dodge"
+    }
+   }
+  },
+  "cost": [],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "count": 1,
+    "on_hit": [],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When a weapon attack misses a creature benefiting from your Active Defense",
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "weapon": true
+     }
+    },
+    {
+     "kind": "ally_missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "weapon": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "redirect_miss"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.sacrificial_shield_deflect": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When the triggering attack hits and is a Critical Hit",
+   "requires_shield": true,
+   "trigger_reading": {
+    "kind": "critical_hit"
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "critical_becomes_normal"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.shield_skate_bonus_action_when_dashing_or_moving_downhill": {
+  "activation": {
+   "economy": "bonus_action",
+   "modifies": null,
+   "requirement": null,
+   "trigger": "When moving down an incline or taking the Dash action",
+   "requires_shield": true,
+   "needs": "dashed"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 20,
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "condition",
+    "condition": "ignore_difficult",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   }
+  ]
+ },
+ "tianxia.talent.shield.smashing_counter_deflect_counter": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When the triggering attack misses and the attacker is adjacent to you",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "by_within_ft": 5
+     }
+    },
+    {
+     "kind": "ally_missed",
+     "where": {
+      "answered_with": [
+       "SHIELD_BASE_ACTIVE_DEFENSE",
+       "TAL_SHIELD_COVER_ALLY",
+       "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+       "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+      ],
+      "by_within_ft": 5
+     }
+    }
+   ]
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "menu",
+      "id": "smashing_counter",
+      "name": "Smashing Counter",
+      "label": "Choose one",
+      "count": 1,
+      "cast_only": true,
+      "options": [
+       "Push 5 feet",
+       "Knock Prone"
+      ],
+      "default": [
+       "Knock Prone"
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 5,
+      "direction": "away",
+      "menu": "smashing_counter",
+      "option": "Push 5 feet"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "menu": "smashing_counter",
+      "option": "Knock Prone"
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.sovereign_bastion_techniques": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.shield.sovereign_bastion_techniques#heaven_crushing_shield_descent": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "cylinder",
+   "size_ft": 20,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "392bf5846fca7c9c2fe02cc52d5010ec2c9ed554d9c20554b2b3040feb00a489": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
+    "applies_to": "enemies_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "enemies_in_area",
+      "dice": {
+       "count": 12,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "bludgeoning",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "restrained",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "allies_in_area",
+    "formula": "3*pb",
+    "duration": "until_end_of_your_next_turn"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.shield.sovereign_bastion_techniques#return_the_heavensent_blow": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A line, cone, breath weapon or projectile storm crosses your Shield Face",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": {
+    "kind": "technique_used",
+    "range_ft": 1000,
+    "where": {
+     "by": "enemy",
+     "area": true,
+     "around_face": false
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "counter_technique",
+    "check": {
+     "name": "Cultivation Check"
+    },
+    "turned_back": true
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.shield.sovereign_bastion_techniques#shield_soul_never_falls": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You would drop to 0 HP, lose Concentration or have your Shield shattered",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero"
+    },
+    {
+     "kind": "losing_concentration"
+    },
+    {
+     "kind": "shield_breaking"
+    }
+   ],
+   "modifies": null
+  },
+  "cost": [],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Hold at 1 HP with 25 Temporary HP",
+    "answers": [
+     "drop_to_zero"
+    ],
+    "effects": [
+     {
+      "type": "hold_at_1hp",
+      "applies_to": "self",
+      "keep": 1
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "flat": 25
+     }
+    ]
+   },
+   {
+    "label": "Keep Concentration",
+    "answers": [
+     "losing_concentration"
+    ],
+    "effects": [
+     {
+      "type": "set_outcome",
+      "outcome": "success",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "label": "Keep the Shield whole",
+    "answers": [
+     "shield_breaking"
+    ],
+    "effects": [
+     {
+      "type": "prevent_crack"
+     }
+    ]
+   },
+   {
+    "label": "Raise a Shield Face: North",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "north",
+      "width_ft": 15,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "no_action"
+   },
+   {
+    "label": "Raise a Shield Face: South",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "south",
+      "width_ft": 15,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "no_action"
+   },
+   {
+    "label": "Raise a Shield Face: West",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "west",
+      "width_ft": 15,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "no_action"
+   },
+   {
+    "label": "Raise a Shield Face: East",
+    "effects": [
+     {
+      "type": "shield_face",
+      "applies_to": "self",
+      "edge": "east",
+      "width_ft": 15,
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "economy": "no_action"
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.shield.sovereign_bastion_techniques#shield_without_distance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "requires_shield": true,
+      "trigger_reading": {
+       "kind": "ally_attacked",
+       "range_ft": 300
+      }
+     }
+    }
+   },
+   {
+    "of": [
+     "TAL_SHIELD_COVER_ALLY"
+    ],
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "requires_shield": true,
+      "trigger_reading": {
+       "kind": "ally_attacked",
+       "range_ft": 120
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null,
+   "requires_shield": true,
+   "trigger_reading": {
+    "kind": "ally_attacked",
+    "range_ft": 60
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "ally",
+    "flat": 3,
+    "formula": "none",
+    "duration": "triggering_attack"
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "exclude_self": true,
+    "exclude_first": true,
+    "range_ft": 60,
+    "count": "pb-1",
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "next_attack_ac",
+      "applies_to": "target",
+      "amount": 3,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.shield.sovereign_bastion_techniques#world_shouldering_face": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A siege engine or a creature larger than you charges or strikes at you or an ally beside you",
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": [
+    {
+     "kind": "moved",
+     "at_step": true,
+     "toward": true,
+     "any_subject": true,
+     "range_ft": 10,
+     "where": {
+      "by": "enemy",
+      "subject": "larger 1"
+     }
+    },
+    {
+     "kind": "attacked",
+     "where": {
+      "by": "enemy",
+      "actor": "larger 1"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Stop it where it stands",
+    "answers": [
+     "moved"
+    ],
+    "effects": [
+     {
+      "type": "stop_movement"
+     },
+     {
+      "type": "shield_face",
+      "applies_to": "target",
+      "cover": 99,
+      "width_ft": 15,
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "held_at_distance",
+      "applies_to": "target",
+      "mode": "closer",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "label": "Hold the blow back",
+    "answers": [
+     "attacked"
+    ],
+    "effects": [
+     {
+      "type": "negate_attack"
+     },
+     {
+      "type": "shield_face",
+      "applies_to": "target",
+      "cover": 99,
+      "width_ft": 15,
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "held_at_distance",
+      "applies_to": "target",
+      "mode": "closer",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.shield.sovereign_shield_soul_bastion_absolute_defense_apex": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 1,
+     "resource": "martial_focus"
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": 1,
+   "concentration": false,
+   "kind": "minutes"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 4,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing",
+     "force"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "immunity",
+    "applies_to": "self",
+    "conditions": [
+     "prone",
+     "forced_movement"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "state",
+    "name": "sovereign_shield_soul_incarnation",
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "ally",
+    "by": "enemy",
+    "watcher": "any_creature",
+    "within_ft": 15,
+    "behind": true,
+    "while": "sovereign_shield_soul_incarnation",
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 2,
+      "duration": "triggering_attack"
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.projected_shield_face_returning_shield_disc#returning_shield_disc"
+    ],
+    "while": "sovereign_shield_soul_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "attack",
+       "attack_kind": "weapon",
+       "attack_delivery": "ranged",
+       "count": 1,
+       "on_miss": [],
+       "on_hit": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 4,
+          "sides": 10
+         },
+         "formula": "key_ability_modifier",
+         "damage_types": [
+          "force"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "extra_targets",
+       "count": 2,
+       "who": "hostile",
+       "exclude_first": true,
+       "within_ft_of_first": 30,
+       "prefer": "all_hostile",
+       "effects": [
+        {
+         "type": "attack",
+         "attack_kind": "weapon",
+         "attack_delivery": "ranged",
+         "count": 1,
+         "on_miss": [],
+         "on_hit": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 4,
+            "sides": 10
+           },
+           "formula": "key_ability_modifier",
+           "damage_types": [
+            "force"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "of": [
+     "SHIELD_BASE_ACTIVE_DEFENSE"
+    ],
+    "while": "sovereign_shield_soul_incarnation",
+    "set": {
+     "effects": [
+      {
+       "type": "ac_bonus",
+       "formula": "pb",
+       "flat": 0,
+       "on": "the triggering attack",
+       "duration": "triggering_attack"
+      },
+      {
+       "type": "state",
+       "name": "greater_deflect",
+       "label": "Greater Deflect: two Deflects on this attack",
+       "applies_to": "self",
+       "duration": "until_end_of_turn"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.shield.the_shield_face_closes": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "needs": [
+    "shielded"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "width_ft": 5,
+   "end_at_aim": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "bc92a40cc47dc9dc011be43e73bbc8e0a6dbd5ff1fb7e87425456575d882b46d": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 30,
+       "sides": 10
+      }
+     },
+     {
+      "type": "forced_movement",
+      "direction": "toward",
+      "applies_to": "target",
+      "distance_ft": 60
+     },
+     {
+      "type": "remember_failed_save_recipient",
+      "key": "bash"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "choose_failed_save_recipient",
+    "key": "bash",
+    "name": "Shield Bash",
+    "effects": [
+     {
+      "type": "granted_weapon_attack",
+      "at": "target",
+      "melee": true,
+      "improvised": true
+     }
+    ],
+    "within_ft": 5
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.shield.the_world_has_only_one_front": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack threatens you or an ally within 120 feet",
+   "requirement": null,
+   "trigger_reading": [
+    {
+     "kind": "attacked"
+    },
+    {
+     "kind": "ally_attacked",
+     "range_ft": 120
+    }
+   ],
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "negate_attack"
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "count": "any",
+    "prefer": "all_hostile",
+    "range_ft": 60,
+    "sight": false,
+    "area": {
+     "shape": "cone",
+     "size_ft": 60
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "harmful": true,
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ]
+       },
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 40,
+        "direction": "away"
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target"
+       },
+       {
+        "type": "condition",
+        "condition": "stunned",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A technique threatens you or an ally within 120 feet",
+     "trigger_reading": {
+      "kind": "technique_targets",
+      "range_ft": 120
+     },
+     "modifies": null,
+     "trigger_events": null
+    },
+    "use_limit": "text:once per week",
+    "cost": [
+     [
+      {
+       "resource": "martial_focus",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "counter_technique"
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "prefer": "all_hostile",
+      "range_ft": 60,
+      "sight": false,
+      "area": {
+       "shape": "cone",
+       "size_ft": 60
+      },
+      "effects": [
+       {
+        "type": "save",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "applies_to": "target",
+        "harmful": true,
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 14,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ]
+         },
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 40,
+          "direction": "away"
+         },
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         },
+         {
+          "type": "condition",
+          "condition": "stunned",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "version.shield.passive_blocker": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+    ],
+    "plus_ft": 5,
+    "plus_ft_to": [
+     "shield_face"
+    ],
+    "from_cl": 5
+   }
+  ],
+  "version": {
+   "never": [
+    "tianxia.talent.shield.catch_blade_deflect_counter",
+    "tianxia.talent.shield.smashing_counter_deflect_counter",
+    "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus",
+    "tianxia.talent.shield.sacrificial_shield_deflect",
+    "tianxia.talent.shield.greater_deflect_focus"
+   ],
+   "without": [
+    "SHIELD_BASE_ACTIVE_DEFENSE"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.shield.flexible_cover_face_action_bonus_action_if_expending_focus"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.shield.unshielded": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "SHIELD_BASE_ACTIVE_DEFENSE"
+    ],
+    "needs": "wielding melee"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_SHIELD_GUARDED_STANCE"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

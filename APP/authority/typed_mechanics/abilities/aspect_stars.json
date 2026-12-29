@@ -1,0 +1,4021 @@
+{
+ "STARS_BASE_CELESTIAL_ORIENTATION": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "STARS_BASE_DRAW_THE_STAR_LINE": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "condition",
+    "condition": "ignore_difficult",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "state",
+    "name": "stars_aligned",
+    "label": "Aligned",
+    "duration": "until_end_of_turn"
+   }
+  ]
+ },
+ "STARS_BASE_MARK_THE_DISTANT_STAR": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "area": null,
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "marked_by_the_distant_star",
+      "mark": "Stellar Mark",
+      "applies_to": "target",
+      "duration": "one_minute",
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "mark",
+      "mark": "Stellar Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "STARS_BASE_STARBOLT": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": {
+   "text": "One creature or object you can target"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "radiant",
+       "force",
+       "cold"
+      ],
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        8
+       ],
+       [
+        5,
+        9,
+        2,
+        8
+       ],
+       [
+        10,
+        14,
+        3,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "if_marked",
+      "mark": "Stellar Mark",
+      "at": "hit",
+      "effects": [
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "inherit_damage_type": true,
+        "once_per_turn": "star_glint",
+        "on_hit_bonus": null
+       }
+      ]
+     },
+     {
+      "type": "if_not_marked",
+      "mark": "Stellar Mark",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Stellar Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ],
+    "on_miss": [],
+    "object_target": "any"
+   }
+  ]
+ },
+ "tianxia.talent.stars.celestial_bearings_10_min_ritual_8_hours_1_cp": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.stars.celestial_meridian_opening_realm_feature_cl_5": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Celestial Meridian Opening: your blessing today",
+      "count": 1,
+      "options": [
+       {
+        "label": "Starbolt reaches 30 feet farther",
+        "effects": [
+         {
+          "type": "state",
+          "name": "meridian_reach",
+          "label": "Celestial Meridian: Starbolt +30 feet",
+          "applies_to": "self",
+          "duration": "until_long_rest",
+          "range_for": {
+           "STARS_BASE_STARBOLT": 120
+          }
+         }
+        ]
+       },
+       {
+        "label": "One more Star Anchor",
+        "effects": [
+         {
+          "type": "paid_option",
+          "name": "One more Star Anchor stands here: 2 CP",
+          "ways": [
+           [
+            {
+             "resource_id": "resource:core.qi",
+             "amount": 2
+            }
+           ],
+           [
+            {
+             "resource_id": "resource:core.stamina",
+             "amount": 2
+            }
+           ],
+           [
+            {
+             "resource_id": "resource:core.resonance",
+             "amount": 2
+            }
+           ]
+          ],
+          "effects": [
+           {
+            "type": "choose_effects",
+            "name": "Star Anchor: which kind",
+            "count": 1,
+            "options": [
+             {
+              "label": "Technique Anchor",
+              "effects": [
+               {
+                "type": "zone",
+                "applies_to": "creatures_in_area",
+                "duration": {
+                 "kind": "hours",
+                 "amount": 24
+                },
+                "zone_spec": {
+                 "name": "Star Anchor",
+                 "shape": "sphere",
+                 "size_ft": 30,
+                 "ask_place": 60,
+                 "duration": {
+                  "kind": "hours",
+                  "amount": 24
+                 },
+                 "visual": {
+                  "material": "light"
+                 },
+                 "inside": [
+                  {
+                   "id": "technique_anchor",
+                   "who": "self",
+                   "name": "Technique Anchor",
+                   "rule": {
+                    "cost_plus": {
+                     "amount": -1,
+                     "least": 1,
+                     "only": "first_each_turn",
+                     "aspect": "tianxia.aspect.stars"
+                    }
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             },
+             {
+              "label": "Observation Anchor",
+              "effects": [
+               {
+                "type": "zone",
+                "applies_to": "creatures_in_area",
+                "duration": {
+                 "kind": "hours",
+                 "amount": 24
+                },
+                "zone_spec": {
+                 "name": "Star Anchor",
+                 "shape": "sphere",
+                 "size_ft": 30,
+                 "ask_place": 60,
+                 "duration": {
+                  "kind": "hours",
+                  "amount": 24
+                 },
+                 "visual": {
+                  "material": "light"
+                 }
+                }
+               },
+               {
+                "type": "state",
+                "name": "observation_anchor",
+                "label": "Observation Anchor",
+                "applies_to": "self",
+                "duration": {
+                 "kind": "hours",
+                 "amount": 24
+                }
+               }
+              ]
+             },
+             {
+              "label": "Warning Anchor",
+              "effects": [
+               {
+                "type": "zone",
+                "applies_to": "creatures_in_area",
+                "duration": {
+                 "kind": "hours",
+                 "amount": 24
+                },
+                "zone_spec": {
+                 "name": "Star Anchor",
+                 "shape": "sphere",
+                 "size_ft": 30,
+                 "ask_place": 60,
+                 "duration": {
+                  "kind": "hours",
+                  "amount": 24
+                 },
+                 "visual": {
+                  "material": "light"
+                 },
+                 "triggers": [
+                  {
+                   "on": [
+                    "enter"
+                   ],
+                   "who": "hostile",
+                   "effects": [
+                    {
+                     "type": "exposed",
+                     "applies_to": "target",
+                     "benefits": "hidden",
+                     "against": "self",
+                     "duration": "until_start_of_next_turn"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               }
+              ]
+             },
+             {
+              "label": "Wayfinding Anchor",
+              "effects": [
+               {
+                "type": "zone",
+                "applies_to": "creatures_in_area",
+                "duration": {
+                 "kind": "hours",
+                 "amount": 24
+                },
+                "zone_spec": {
+                 "name": "Star Anchor",
+                 "shape": "sphere",
+                 "size_ft": 30,
+                 "ask_place": 60,
+                 "duration": {
+                  "kind": "hours",
+                  "amount": 24
+                 },
+                 "visual": {
+                  "material": "light"
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Extend a Stellar Mark each turn",
+        "effects": [
+         {
+          "type": "state",
+          "name": "meridian_mark",
+          "label": "Celestial Meridian: Stellar Marks last",
+          "applies_to": "self",
+          "duration": "until_long_rest"
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "state": "meridian_mark",
+    "name": "Celestial Meridian: extend a Stellar Mark",
+    "economy": "no_action",
+    "use_limit": "once_per_turn",
+    "range": {
+     "kind": "feet",
+     "feet": 300
+    },
+    "target": {
+     "kind": "enemy",
+     "requires_mark": "Stellar Mark"
+    },
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Stellar Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.cold_star_mantle_bonus_action_30_ft_conc_1_min_2_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "target",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "cold"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "target",
+    "roll": "damage",
+    "amount": "pb",
+    "consume": "held",
+    "once_per_turn": "stars_cold_mantle",
+    "damage_types": [
+     "radiant",
+     "force",
+     "cold"
+    ],
+    "duration": "concentration"
+   }
+  ]
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#astral_bearings": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#celestial_relay": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 150
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "if_marked",
+    "mark": "Stellar Mark",
+    "effects": [
+     {
+      "type": "target_cover_ignored",
+      "applies_to": "target",
+      "by_aspect": "tianxia.aspect.stars",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "radiant",
+       "force",
+       "cold"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        5,
+        8
+       ],
+       [
+        11,
+        16,
+        7,
+        8
+       ],
+       [
+        17,
+        40,
+        9,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 15
+       },
+       {
+        "type": "condition",
+        "condition": "prone",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#constellation_guard": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "radiant",
+     "force"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "concentration"
+   },
+   {
+    "roll_target": {
+     "kind": "save",
+     "next": false,
+     "against": [
+      "unwilling_spatial_transport",
+      "category:unwilling_spatial_transport"
+     ]
+    },
+    "type": "advantage",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "involuntary teleportation/displacement",
+    "duration": "concentration"
+   },
+   {
+    "type": "state",
+    "name": "constellation_guard",
+    "label": "Constellation Guard (seven stars)",
+    "duration": "concentration"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 2,
+    "duration": "concentration"
+   },
+   {
+    "type": "mark",
+    "mark": "Guard Star",
+    "applies_to": "self",
+    "duration": {
+     "kind": "concentration"
+    },
+    "stacking": 7,
+    "count": "max"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "self",
+    "while": "constellation_guard",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Guard Star",
+      "applies_to": "self"
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "states": [
+       "not marked guard star"
+      ],
+      "effects": [
+       {
+        "type": "end_concentration"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "name": "Constellation Guard: burst of the last star",
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An attack hits you while one star is left",
+     "trigger_reading": {
+      "kind": "hit",
+      "where": {
+       "while": "constellation_guard",
+       "self": [
+        "marked guard star",
+        "not marked 2 guard star"
+       ]
+      }
+     }
+    },
+    "cost": [],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": 10,
+      "sight": false,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "end_concentration"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 15,
+   "centered_on_self": false,
+   "recipients": "all",
+   "harmful_recipients": "all",
+   "exclude_self": true,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "48a568d1cdbac49494844391d86f3b01237cc3d4ad1f5f92ffe45f31b26a1897": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Call down a concentrated shower of falling stars. Creatures in the area make Dexterity saving throws.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "count_formula": null,
+       "sides": 6,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "radiant",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        5,
+        6
+       ],
+       [
+        11,
+        16,
+        7,
+        6
+       ],
+       [
+        17,
+        40,
+        9,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "if_state",
+      "names": [],
+      "states": [
+       "aligned"
+      ],
+      "target_states": [
+       "marked Stellar Mark"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "radiant",
+         "force"
+        ],
+        "dice": {
+         "count": 1,
+         "sides": 6
+        }
+       }
+      ]
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "until_start_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "all_creatures": true
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#seven_star_step": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "zone_spec": {
+     "name": "Seven-Star Step",
+     "shape": "emanation",
+     "size_ft": 5,
+     "follows_owner": true,
+     "duration": {
+      "kind": "until_end_of_turn"
+     },
+     "profile": {
+      "center_impact": 1,
+      "impact_min_ft": 0,
+      "impact_reach_ft": 5,
+      "impact_pass_within": 1
+     },
+     "triggers": [
+      {
+       "on": [
+        "center_approach"
+       ],
+       "who": "hostile",
+       "effects": [
+        {
+         "type": "if_marked",
+         "mark": "Stellar Mark",
+         "applies_to": "target",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "damage_types": [
+            "radiant",
+            "force"
+           ],
+           "dice": {
+            "count": 2,
+            "sides": 6
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "duration": "instant",
+    "no_opportunity_attacks": true,
+    "mode": "fly"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "duration": "instant",
+    "no_opportunity_attacks": true,
+    "mode": "fly"
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "duration": "instant",
+    "no_opportunity_attacks": true,
+    "mode": "fly"
+   }
+  ]
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#stable_stellar_mark": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "stable_stellar_mark",
+      "applies_to": "target",
+      "rule": {},
+      "turn_start_effects": [],
+      "duration": "one_minute",
+      "mark": "Stellar Mark"
+     },
+     {
+      "type": "condition",
+      "condition": "stable_stellar_mark",
+      "applies_to": "target",
+      "duration": "one_minute"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "ongoing",
+      "condition": "stable_stellar_mark",
+      "applies_to": "target",
+      "rule": {},
+      "turn_start_effects": [],
+      "mark": "Stellar Mark",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     },
+     {
+      "type": "condition",
+      "condition": "stable_stellar_mark",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "subject": "stable_stellar_mark",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "damage_types": [
+       "radiant",
+       "force",
+       "cold"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#star_anchor": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "paid_option",
+      "name": "A Star Anchor you planted today stands here: 2 CP",
+      "ways": [
+       [
+        {
+         "resource_id": "resource:core.qi",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.stamina",
+         "amount": 2
+        }
+       ],
+       [
+        {
+         "resource_id": "resource:core.resonance",
+         "amount": 2
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Star Anchor: which kind",
+        "count": 1,
+        "options": [
+         {
+          "label": "Technique Anchor",
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "duration": {
+             "kind": "hours",
+             "amount": 24
+            },
+            "zone_spec": {
+             "name": "Star Anchor",
+             "shape": "sphere",
+             "size_ft": 30,
+             "ask_place": 60,
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "visual": {
+              "material": "light"
+             },
+             "inside": [
+              {
+               "id": "technique_anchor",
+               "who": "self",
+               "name": "Technique Anchor",
+               "rule": {
+                "cost_plus": {
+                 "amount": -1,
+                 "least": 1,
+                 "only": "first_each_turn",
+                 "aspect": "tianxia.aspect.stars"
+                }
+               }
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "label": "Observation Anchor",
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "duration": {
+             "kind": "hours",
+             "amount": 24
+            },
+            "zone_spec": {
+             "name": "Star Anchor",
+             "shape": "sphere",
+             "size_ft": 30,
+             "ask_place": 60,
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "visual": {
+              "material": "light"
+             }
+            }
+           },
+           {
+            "type": "state",
+            "name": "observation_anchor",
+            "label": "Observation Anchor",
+            "applies_to": "self",
+            "duration": {
+             "kind": "hours",
+             "amount": 24
+            }
+           }
+          ]
+         },
+         {
+          "label": "Warning Anchor",
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "duration": {
+             "kind": "hours",
+             "amount": 24
+            },
+            "zone_spec": {
+             "name": "Star Anchor",
+             "shape": "sphere",
+             "size_ft": 30,
+             "ask_place": 60,
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "visual": {
+              "material": "light"
+             },
+             "triggers": [
+              {
+               "on": [
+                "enter"
+               ],
+               "who": "hostile",
+               "effects": [
+                {
+                 "type": "exposed",
+                 "applies_to": "target",
+                 "benefits": "hidden",
+                 "against": "self",
+                 "duration": "until_start_of_next_turn"
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         },
+         {
+          "label": "Wayfinding Anchor",
+          "effects": [
+           {
+            "type": "zone",
+            "applies_to": "creatures_in_area",
+            "duration": {
+             "kind": "hours",
+             "amount": 24
+            },
+            "zone_spec": {
+             "name": "Star Anchor",
+             "shape": "sphere",
+             "size_ft": 30,
+             "ask_place": 60,
+             "duration": {
+              "kind": "hours",
+              "amount": 24
+             },
+             "visual": {
+              "material": "light"
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "while_active": [
+   {
+    "state": "observation_anchor",
+    "name": "Observation Anchor",
+    "economy": "action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "state",
+      "name": "anchor_sight",
+      "label": "Seeing through the Star Anchor",
+      "applies_to": "self",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "rule": {
+       "sees_from": "star anchor"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#star_drawn_projectile": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "star_drawn",
+    "label": "Star-Drawn Projectile",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "half_cover_ignored": true,
+     "ranged_plus_ft": 60
+    },
+    "range_for": {
+     "STARS_BASE_STARBOLT": 150,
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear": 210
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "melee": false,
+    "while": "star_drawn",
+    "effects": [
+     {
+      "type": "if_marked",
+      "mark": "Stellar Mark",
+      "applies_to": "target",
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "away",
+        "distance_ft": 10
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.star_drawn",
+      "applies_to": "self"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "melee": false,
+    "while": "star_drawn",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "state.star_drawn",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.comets_anchors_seven_star_steps#star_soul_guidance": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.constellation_that_names_the_unreachable": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 5280
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Against a creature",
+    "target": {
+     "kind": "enemy"
+    },
+    "effects": [
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 18,
+         "sides": 10
+        },
+        "damage_types": [
+         "radiant",
+         "force"
+        ],
+        "duration": "instant"
+       },
+       {
+        "type": "mark",
+        "mark": "Stellar Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "concentration"
+        }
+       },
+       {
+        "type": "ongoing",
+        "condition": "named_constellation",
+        "applies_to": "target",
+        "duration": "concentration",
+        "rule": {
+         "no_teleport": true,
+         "no_invisible": true,
+         "hiding_denied": [
+          "visual_concealment",
+          "sound_reliance"
+         ],
+         "in_reach_of": "tianxia.aspect.stars"
+        },
+        "turn_start_effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "damage_types": [
+           "radiant"
+          ],
+          "duration": "instant"
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 4,
+           "sides": 10
+          },
+          "damage_types": [
+           "force"
+          ],
+          "duration": "instant"
+         }
+        ],
+        "repeat_save": {
+         "ability": "CHA",
+         "when": "end"
+        }
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Against a location or object",
+    "target": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "zone_spec": {
+       "name": "Star Anchor",
+       "shape": "sphere",
+       "size_ft": 30,
+       "ask_place": 200,
+       "duration": {
+        "kind": "minutes",
+        "amount": 1
+       },
+       "visual": {
+        "material": "light"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "min_cl": 17,
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.stars.core_stellar_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.core_stellar_arts#astral_survey_constellation_road_heaven_mirror_star_map": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.core_stellar_arts#constellation_prison": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "ongoing",
+      "condition": "constellation_prison",
+      "applies_to": "target",
+      "duration": "concentration",
+      "base_condition": "restrained",
+      "rule": {
+       "no_teleport": true,
+       "no_invisible": true,
+       "no_reactions": true
+      },
+      "turn_start_effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "force"
+        ],
+        "duration": "instant"
+       }
+      ],
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ]
+ },
+ "tianxia.talent.stars.core_stellar_arts#falling_star": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 180
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 20,
+   "centered_on_self": false,
+   "recipients": "all",
+   "harmful_recipients": "all",
+   "exclude_self": true,
+   "printed_recipient_seal": {
+    "inclusive": true,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "d96f8f72d0385071b847d77c19d91f71b6a2edebee1dc5858dee33b3988b0ce5": "all"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Call down one concentrated stellar impact. Creatures in the area make Dexterity saving throws.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "count_formula": null,
+       "sides": 8,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "radiant",
+       "force"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant",
+      "dice_by_cl": [
+       [
+        1,
+        16,
+        6,
+        8
+       ],
+       [
+        17,
+        40,
+        8,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "if_state",
+      "names": [],
+      "states": [
+       "aligned"
+      ],
+      "target_states": [
+       "marked Stellar Mark"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant",
+         "force"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "all_creatures": true
+   },
+   {
+    "type": "if_state",
+    "names": [],
+    "states": [
+     "aligned"
+    ],
+    "effects": [
+     {
+      "type": "zone",
+      "zone_spec": {
+       "name": "Falling Star Crater",
+       "shape": "sphere",
+       "size_ft": 20,
+       "center": "impact",
+       "difficult": "all",
+       "until_cleared": true,
+       "obscured": null,
+       "duration": {
+        "kind": "permanent"
+       },
+       "triggers": [],
+       "visual": {
+        "material": "crater"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "min_cl": 10
+ },
+ "tianxia.talent.stars.core_stellar_arts#star_piercing_line": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 6,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 300,
+   "kind": "feet"
+  },
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "key_ability_modifier",
+      "damage_types": [
+       "radiant",
+       "force",
+       "cold"
+      ],
+      "duration": "instant",
+      "dice": {
+       "count": 8,
+       "sides": 8
+      }
+     },
+     {
+      "type": "save",
+      "ability": "cha",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "distance_ft": 0,
+      "on_fail": [
+       {
+        "type": "condition",
+        "condition": "cannot_teleport",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "target": {
+   "kind": "enemy",
+   "requires_mark": null,
+   "requires_state": "marked stellar mark|inside star anchor",
+   "text": "A Marked foe, or an enemy within 30 feet of your Star Anchor"
+  },
+  "min_cl": 10
+ },
+ "tianxia.talent.stars.core_stellar_arts#star_shadow": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.falling_spark_action_60_ft_10_ft_radius_2_cp": {
+  "activation": {
+   "economy": "action",
+   "requirement": null,
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "amount": 2,
+     "amount_formula": null,
+     "resource": "cp"
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "feet": 60,
+   "kind": "feet"
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 10,
+   "centered_on_self": false,
+   "recipients": "all",
+   "harmful_recipients": "all",
+   "exclude_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "a0241135bad772cd434929798d40cca639ec5359ee57fd6d2cf7d47295bfbf2c": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 2,
+       "sides": 6
+      },
+      "damage_types": [
+       "radiant",
+       "force"
+      ],
+      "dice_by_cl": [
+       [
+        1,
+        10,
+        2,
+        6
+       ],
+       [
+        11,
+        16,
+        4,
+        6
+       ],
+       [
+        17,
+        40,
+        6,
+        6
+       ]
+      ]
+     },
+     {
+      "type": "if_state",
+      "names": [],
+      "states": [
+       "aligned"
+      ],
+      "target_states": [
+       "marked Stellar Mark"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "formula": "pb",
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ]
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "until_start_of_next_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "mark",
+      "mark": "Stellar Mark",
+      "applies_to": "target",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     },
+     {
+      "type": "condition",
+      "condition": "guiding_star",
+      "applies_to": "target",
+      "expires_on": "START_OF_SOURCE_NEXT_TURN",
+      "condition_data": {
+       "label": "Guiding Star: +2 to hit it for each of its foes' next attack"
+      }
+     },
+     {
+      "type": "extra_targets",
+      "count": "any",
+      "who": "ally",
+      "range_ft": 0,
+      "sight": false,
+      "choose": false,
+      "exclude_self": true,
+      "effects": [
+       {
+        "type": "condition",
+        "condition": "led_by_the_star",
+        "applies_to": "target",
+        "expires_on": "START_OF_SOURCE_NEXT_TURN",
+        "condition_data": {
+         "label": "Guiding Star: +2 to hit on its next attack against the starlit creature"
+        }
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "ally",
+    "actor": [
+     "led_by_the_star"
+    ],
+    "subject": "guiding_star",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "led_by_the_star",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "ally",
+    "actor": [
+     "led_by_the_star"
+    ],
+    "subject": "guiding_star",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "condition": "led_by_the_star",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#heavenly_star_soul": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#star_sovereign_incarnation": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 12
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "emanation",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "d7a2f940b4f545b4bf768386ea88bcf6110d792612b4935378591d67fd339190": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "general_flight",
+    "applies_to": "self",
+    "speed_ft": 80,
+    "hover": true,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 3,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [
+     "radiant",
+     "force",
+     "cold",
+     "psychic"
+    ],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "one_minute"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "one_minute",
+    "follows_owner": true,
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "recipient_text": "Sovereign Constellation. When an enemy starts its turn within 20 feet of you, it makes a Charisma saving throw.",
+        "applies_to": "enemies_in_area",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant",
+           "force",
+           "cold"
+          ],
+          "dice": {
+           "count": 4,
+           "sides": 8
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "star_sovereign_incarnation",
+    "label": "Star-Sovereign Incarnation",
+    "duration": "one_minute",
+    "free_use": [
+     {
+      "of": [
+       "Starpath Step"
+      ],
+      "once": "turn",
+      "costless": true,
+      "keep_economy": true
+     }
+    ],
+    "range_for": {
+     "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp": 60
+    }
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "STARS_BASE_STARBOLT"
+    ],
+    "while": "star_sovereign_incarnation",
+    "strike": {
+     "dice": [
+      4,
+      10
+     ],
+     "damage_types": [
+      "radiant",
+      "force",
+      "cold"
+     ],
+     "attacks": 2
+    }
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "roll_target": {
+     "kind": null,
+     "inside": {
+      "exclude": true
+     }
+    },
+    "type": "advantage",
+    "on": "spotting Star Anchors and celestial anomalies"
+   },
+   {
+    "type": "gain_sense",
+    "sense": "darkvision",
+    "range_ft": 60,
+    "duration": "one_hour"
+   }
+  ]
+ },
+ "tianxia.talent.stars.return_to_orbit": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A hit extinguishes a star from your Constellation Guard.",
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "range_ft": 90,
+     "where": {
+      "self": "constellation_guard"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "returning_star",
+    "label": "Return to Orbit",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "use_now",
+    "of": "STARS_BASE_STARBOLT",
+    "free": true
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "conditions": [
+     "state.returning_star"
+    ]
+   }
+  ],
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "STARS_BASE_STARBOLT"
+    ],
+    "attack": {
+     "on_hit": [
+      {
+       "type": "if_state",
+       "names": [
+        "returning_star"
+       ],
+       "effects": [
+        {
+         "type": "if_marked",
+         "mark": "Stellar Mark",
+         "at": "hit",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 5,
+            "sides": 10
+           },
+           "damage_types": [
+            "cold"
+           ]
+          },
+          {
+           "type": "mark",
+           "applies_to": "self",
+           "mark": "Guard Star",
+           "duration": {
+            "kind": "concentration"
+           },
+           "stacking": 7
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.stars.sovereign_celestial_arts": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.stars.sovereign_celestial_arts#astral_body_beyond_the_sky": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 8,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1,
+   "concentration": true
+  },
+  "preparation_time": "10 minutes",
+  "effects": []
+ },
+ "tianxia.talent.stars.sovereign_celestial_arts#celestial_observatory": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 15,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "preparation_time": "30 days",
+  "effects": []
+ },
+ "tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 11,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 240
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 30,
+   "centered_on_self": false,
+   "recipients": "all",
+   "harmful_recipients": "all",
+   "exclude_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "685a590f5ffe276e9d5c7b88ecbe8dbfb12bca504b3f30b372ada924d107b4aa": "hostile"
+    },
+    "cues": {
+     "enemy": false,
+     "allies": false,
+     "choice": false,
+     "in_area": true,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "recipient_text": "Call down a colossal falling star. Creatures in the area make Dexterity saving throws.",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 14,
+       "count_formula": null,
+       "sides": 10,
+       "bonus": null,
+       "bonus_formula": null
+      },
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [
+       "radiant",
+       "force",
+       "fire"
+      ],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "prone",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "flat": 0,
+      "formula": "none",
+      "damage_types": [],
+      "ability": "none",
+      "condition": "none",
+      "distance_ft": 0,
+      "on": "",
+      "duration": "instant"
+     }
+    ]
+   },
+   {
+    "type": "zone",
+    "center": "impact",
+    "until_cleared": true,
+    "difficult": "all"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.stars.sovereign_celestial_arts#star_name_seal": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "save",
+    "ability": "cha",
+    "dc": "technique_save_dc",
+    "applies_to": "target",
+    "on_fail": [
+     {
+      "type": "condition",
+      "condition": "star_name_seal",
+      "applies_to": "target",
+      "condition_data": {
+       "tether_ft": 30,
+       "tether_here": true,
+       "rule": {
+        "no_teleport": true,
+        "no_invisible": true
+       },
+       "label": "Star Name Seal: bound within 30 feet of its spot"
+      },
+      "duration": "concentration",
+      "repeat_save": {
+       "ability": "CHA",
+       "when": "end"
+      }
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "target": {
+   "text": "One creature bearing your Stellar Mark",
+   "requires_mark": "Stellar Mark"
+  },
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.stars.sovereign_celestial_arts#world_beneath_the_constellations": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "area": {
+   "shape": "sphere",
+   "size_ft": 60,
+   "centered_on_self": false,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "3c31cf9ea0d437032db25a07d56b99ace9459cd4ca50893c686c9c383dee6710": "hostile",
+     "4e6b1ab809095b3178180b3b138ff26dd14390b8d9661ae7fd71d8cea81404b0": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "holds_marks": [
+     "Stellar Mark"
+    ],
+    "triggers": [
+     {
+      "on": [
+       "enter",
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Stellar Mark",
+        "applies_to": "target",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       },
+       {
+        "type": "save",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "applies_to": "enemies_in_area",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 5,
+           "sides": 8
+          },
+          "damage_types": [
+           "radiant",
+           "force",
+           "cold"
+          ],
+          "duration": "instant"
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ],
+        "recipient_text": "When an enemy enters the area for the first time on a turn or starts its turn inside, it makes a Charisma saving throw."
+       }
+      ]
+     }
+    ],
+    "inside": [
+     {
+      "id": "constellations",
+      "who": "ally",
+      "name": "World Beneath the Constellations",
+      "rule": {
+       "check_mode": {
+        "Perception": "ADVANTAGE"
+       },
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "against": [
+         "forced_movement",
+         "unwilling_spatial_transport"
+        ]
+       }
+      },
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 2
+       }
+      ],
+      "reading": "Allies inside have +2 AC, Advantage on Perception checks and Advantage on saves against teleportation and displacement."
+     },
+     {
+      "id": "constellations_foes",
+      "who": "hostile",
+      "name": "World Beneath the Constellations",
+      "rule": {
+       "no_invisible": true
+      },
+      "reading": "Enemies inside cannot turn Invisible."
+     }
+    ]
+   },
+   {
+    "type": "mark",
+    "mark": "Stellar Mark",
+    "applies_to": "enemies_in_area",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "state",
+    "name": "world_beneath_the_constellations",
+    "label": "World Beneath the Constellations",
+    "duration": "concentration"
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.stars.star_map_10_min_ritual_24_hours_1_cp": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "hours",
+   "amount": 24,
+   "concentration": false
+  },
+  "preparation_time": "10 minutes",
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "unless": "star_map",
+    "effects": [
+     {
+      "type": "state",
+      "name": "star_map",
+      "applies_to": "self",
+      "label": "Holding a Star Map: Aligned",
+      "duration": "until_long_rest"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "until_end_of_turn",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "star_needle",
+    "label": "Star-Needle Aim",
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "roll_modifier",
+    "applies_to": "self",
+    "roll": "attack",
+    "amount": 2,
+    "consume": "next",
+    "facing": "not marked stellar mark",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "self",
+    "while": "star_needle",
+    "of": [
+     "ranged"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.star_needle"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "missed",
+    "by": "self",
+    "while": "star_needle",
+    "of": [
+     "ranged"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.star_needle"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "adaf94b28868e9eeded72af713918d69b983c7a5f08bdfd94d99aa279b3cec8a": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "ac_bonus",
+    "amount": 1,
+    "evidence": "+1 AC"
+   },
+   {
+    "type": "advantage",
+    "on": "Perception, clear sight in ordinary Darkness, Immunity to getting lost/forced teleportation, and count as Aligned",
+    "evidence": "Advantage on Perception, clear sight in ordinary Darkness, Immunity to getting lost/forced teleportation, and count as Aligned",
+    "roll_target": null
+   },
+   {
+    "type": "condition",
+    "condition": "reaction_denied",
+    "evidence": "cannot take Reactions"
+   }
+  ]
+ },
+ "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain#court_of_the_celestial_compass": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "1cea78b3389eca5f8229df0058fe7b7aefcbbfe9837a405f84cd9628c5b14dc0": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": true,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "duration": "concentration",
+    "triggers": [
+     {
+      "on": [
+       "start"
+      ],
+      "who": "hostile",
+      "effects": [
+       {
+        "type": "save",
+        "applies_to": "enemies_in_area",
+        "ability": "cha",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "radiant",
+           "force",
+           "cold"
+          ],
+          "dice": {
+           "count": 2,
+           "sides": 8
+          }
+         },
+         {
+          "type": "ongoing",
+          "mark": "Stellar Mark",
+          "condition": "mark",
+          "applies_to": "target",
+          "rule": {},
+          "duration": "instant",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         },
+         {
+          "type": "rider_menu",
+          "id": "stars_compass_pulse",
+          "count": 1,
+          "label": "Compass Pulse: choose one effect",
+          "options": [
+           {
+            "id": "reactions",
+            "label": "It cannot take Reactions until the start of its next turn",
+            "effects": [
+             {
+              "type": "condition",
+              "condition": "reaction_denied",
+              "applies_to": "target",
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           },
+           {
+            "id": "pull",
+            "label": "Pull it 10 feet toward your Star Anchor",
+            "effects": [
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 10,
+              "direction": "toward_area",
+              "area": "Star Anchor"
+             }
+            ]
+           },
+           {
+            "id": "pull_point",
+            "label": "Pull it 10 feet toward a point you choose",
+            "effects": [
+             {
+              "type": "directed_forced_movement",
+              "applies_to": "target",
+              "distance_ft": 10
+             }
+            ]
+           },
+           {
+            "id": "speed",
+            "label": "Speed reduced by 10 feet until the start of its next turn",
+            "effects": [
+             {
+              "type": "speed",
+              "applies_to": "target",
+              "flat": -10,
+              "expires_on": "START_OF_TARGET_NEXT_TURN"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "on_success": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         },
+         {
+          "type": "ongoing",
+          "mark": "Stellar Mark",
+          "condition": "mark",
+          "applies_to": "target",
+          "rule": {},
+          "duration": "instant",
+          "expires_on": "START_OF_TARGET_NEXT_TURN"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "compass_guard",
+      "who": "ally",
+      "name": "Court of the Celestial Compass",
+      "modifiers": [
+       {
+        "field": "armor_class",
+        "operation": "ADD",
+        "value": 1
+       }
+      ],
+      "rule": {
+       "check_mode": {
+        "Perception": "ADVANTAGE"
+       },
+       "condition_immunities": [
+        "unwilling_teleportation",
+        "unwilling_spatial_transport"
+       ],
+       "senses": {
+        "darkvision": 60
+       },
+       "no_unwilling_teleport": true
+      },
+      "reading": "You and allies inside: +1 AC and Advantage on Perception."
+     },
+     {
+      "id": "no_unseen",
+      "who": "hostile",
+      "name": "Court of the Celestial Compass",
+      "rule": {
+       "no_invisible": true
+      },
+      "reading": "Enemies inside cannot turn Invisible."
+     }
+    ],
+    "name": "Court of the Celestial Compass"
+   },
+   {
+    "type": "state",
+    "name": "stars_domain",
+    "label": "Stars Domain",
+    "duration": "concentration"
+   }
+  ]
+ },
+ "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "You or an ally within 30 feet takes damage",
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "dice": {
+     "count": 1,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "flat": 0,
+    "formula": "key_ability_modifier",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 0,
+    "on": "",
+    "duration": "instant",
+    "dice_by_cl": [
+     [
+      1,
+      10,
+      1,
+      8
+     ],
+     [
+      11,
+      16,
+      2,
+      8
+     ],
+     [
+      17,
+      40,
+      3,
+      8
+     ]
+    ]
+   },
+   {
+    "type": "if_state",
+    "applies_to": "self",
+    "states": [
+     "aligned"
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "formula": "pb"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 20
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "flat": 0,
+    "formula": "none",
+    "damage_types": [],
+    "ability": "none",
+    "condition": "none",
+    "distance_ft": 20,
+    "on": "",
+    "duration": "instant",
+    "no_opportunity_attacks": true,
+    "ignore_difficult_terrain": true
+   },
+   {
+    "type": "condition",
+    "condition": "starpath_step",
+    "applies_to": "self",
+    "expires_on": "END_OF_CURRENT_TURN"
+   },
+   {
+    "type": "if_state",
+    "names": [],
+    "states": [
+     "aligned"
+    ],
+    "effects": [
+     {
+      "type": "movement",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_opportunity_attacks": true,
+      "ignore_difficult_terrain": true
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.the_missing_star": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "target": {
+   "kind": "ally"
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Borrowed Orbit",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "spend_mark",
+    "by": "self",
+    "on": "enemy",
+    "of": [
+     "tianxia.talent.stars.the_missing_star"
+    ],
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "bearing_mark": "Borrowed Orbit",
+      "range_ft": 120,
+      "effects": [
+       {
+        "type": "mark",
+        "mark": "Guard Star",
+        "applies_to": "target",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "stacking": 7
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "who": "hostile",
+    "range_ft": 120,
+    "count": 7,
+    "bearing_mark": "Stellar Mark",
+    "prefer": "all_hostile",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Stellar Mark",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "type": "if_target_state",
+    "states": [
+     "marked Guard Star"
+    ],
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
+      "flat": 2,
+      "duration": "minutes:1"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "target",
+      "damage_types": [
+       "radiant",
+       "force"
+      ],
+      "duration": "minutes:1"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "against": [
+        "unwilling_spatial_transport",
+        "category:unwilling_spatial_transport"
+       ]
+      },
+      "duration": "minutes:1"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "enemy",
+    "on": "ally",
+    "subject": "marked Guard Star",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Guard Star",
+      "applies_to": "target"
+     },
+     {
+      "type": "teleport",
+      "applies_to": "target",
+      "distance_ft": "any",
+      "where": {
+       "center": "Star Anchor",
+       "within_ft": 10,
+       "visible_ft": 300
+      },
+      "optional": true,
+      "destination_requires_sight": false,
+      "unwilling": false,
+      "chooser": "target"
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked Guard Star"
+      ],
+      "effects": [
+       {
+        "type": "end_effect",
+        "applies_to": "target",
+        "select": "any",
+        "of": [
+         "tianxia.talent.stars.the_missing_star"
+        ],
+        "count": "all"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Burst of the last star",
+    "lent_to": [
+     "marked Guard Star",
+     "not marked 2 Guard Star"
+    ],
+    "activation": {
+     "economy": "reaction",
+     "trigger": "A hit extinguishes a star",
+     "trigger_reading": {
+      "kind": "hit",
+      "where": {
+       "self": "bears Borrowed Orbit"
+      }
+     }
+    },
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": "any",
+      "range_ft": 10,
+      "sight": false,
+      "choose": false,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 3,
+         "sides": 8
+        },
+        "damage_types": [
+         "radiant"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.stars.warning_star_1_min_ritual_8_hours_1_cp": {
+  "activation": {
+   "economy": "ritual",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "hours",
+   "amount": 8,
+   "concentration": false
+  },
+  "preparation_time": "1 minute",
+  "effects": []
+ },
+ "version.stars.cold_star_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "damaged",
+    "by": "self",
+    "on": "enemy",
+    "types": [
+     "cold"
+    ],
+    "aspects": [
+     "tianxia.aspect.stars"
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat_by_cl": [
+       [
+        1,
+        10,
+        -5
+       ],
+       [
+        11,
+        40,
+        -10
+       ]
+      ],
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "STARS_BASE_CELESTIAL_ORIENTATION",
+     "STARS_BASE_DRAW_THE_STAR_LINE",
+     "STARS_BASE_MARK_THE_DISTANT_STAR",
+     "STARS_BASE_STARBOLT",
+     "tianxia.talent.stars.celestial_bearings_10_min_ritual_8_hours_1_cp",
+     "tianxia.talent.stars.celestial_meridian_opening_realm_feature_cl_5",
+     "tianxia.talent.stars.cold_star_mantle_bonus_action_30_ft_conc_1_min_2_cp",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#astral_bearings",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#celestial_relay",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#constellation_guard",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#seven_star_step",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#stable_stellar_mark",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#star_anchor",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#star_drawn_projectile",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#star_soul_guidance",
+     "tianxia.talent.stars.constellation_that_names_the_unreachable",
+     "tianxia.talent.stars.core_stellar_arts",
+     "tianxia.talent.stars.core_stellar_arts#astral_survey_constellation_road_heaven_mirror_star_map",
+     "tianxia.talent.stars.core_stellar_arts#constellation_prison",
+     "tianxia.talent.stars.core_stellar_arts#falling_star",
+     "tianxia.talent.stars.core_stellar_arts#star_piercing_line",
+     "tianxia.talent.stars.core_stellar_arts#star_shadow",
+     "tianxia.talent.stars.falling_spark_action_60_ft_10_ft_radius_2_cp",
+     "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp",
+     "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form",
+     "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#heavenly_star_soul",
+     "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#star_sovereign_incarnation",
+     "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp",
+     "tianxia.talent.stars.sovereign_celestial_arts",
+     "tianxia.talent.stars.sovereign_celestial_arts#astral_body_beyond_the_sky",
+     "tianxia.talent.stars.sovereign_celestial_arts#celestial_observatory",
+     "tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star",
+     "tianxia.talent.stars.sovereign_celestial_arts#star_name_seal",
+     "tianxia.talent.stars.sovereign_celestial_arts#world_beneath_the_constellations",
+     "tianxia.talent.stars.star_map_10_min_ritual_24_hours_1_cp",
+     "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp",
+     "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain",
+     "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain#court_of_the_celestial_compass",
+     "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp",
+     "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp",
+     "tianxia.talent.stars.warning_star_1_min_ritual_8_hours_1_cp",
+     "version.stars.cold_star_scripture",
+     "version.stars.no_falling_star_vow",
+     "version.stars.open_sky_reliance_scripture"
+    ],
+    "damage": {
+     "step": 0,
+     "dice": 0,
+     "types": [
+      "cold",
+      "force"
+     ]
+    }
+   }
+  ],
+  "version": {}
+ },
+ "version.stars.no_falling_star_vow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower",
+    "tianxia.talent.stars.core_stellar_arts#falling_star",
+    "tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star"
+   ],
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.stars.star_map_10_min_ritual_24_hours_1_cp",
+      "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp",
+      "tianxia.talent.stars.comets_anchors_seven_star_steps#star_anchor",
+      "tianxia.talent.stars.comets_anchors_seven_star_steps#celestial_relay"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.stars.open_sky_reliance_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "STARS_BASE_DRAW_THE_STAR_LINE",
+     "STARS_BASE_MARK_THE_DISTANT_STAR",
+     "tianxia.talent.stars.celestial_bearings_10_min_ritual_8_hours_1_cp",
+     "tianxia.talent.stars.cold_star_mantle_bonus_action_30_ft_conc_1_min_2_cp",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#astral_bearings",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#celestial_relay",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#constellation_guard",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#seven_star_step",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#stable_stellar_mark",
+     "tianxia.talent.stars.comets_anchors_seven_star_steps#star_drawn_projectile",
+     "tianxia.talent.stars.constellation_that_names_the_unreachable",
+     "tianxia.talent.stars.core_stellar_arts#astral_survey_constellation_road_heaven_mirror_star_map",
+     "tianxia.talent.stars.core_stellar_arts#constellation_prison",
+     "tianxia.talent.stars.core_stellar_arts#falling_star",
+     "tianxia.talent.stars.core_stellar_arts#star_piercing_line",
+     "tianxia.talent.stars.core_stellar_arts#star_shadow",
+     "tianxia.talent.stars.falling_spark_action_60_ft_10_ft_radius_2_cp",
+     "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp",
+     "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form",
+     "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#star_sovereign_incarnation",
+     "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp",
+     "tianxia.talent.stars.sovereign_celestial_arts#astral_body_beyond_the_sky",
+     "tianxia.talent.stars.sovereign_celestial_arts#celestial_observatory",
+     "tianxia.talent.stars.sovereign_celestial_arts#heaven_falling_star",
+     "tianxia.talent.stars.sovereign_celestial_arts#star_name_seal",
+     "tianxia.talent.stars.sovereign_celestial_arts#world_beneath_the_constellations",
+     "tianxia.talent.stars.star_map_10_min_ritual_24_hours_1_cp",
+     "tianxia.talent.stars.star_needle_aim_bonus_action_1_cp",
+     "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain",
+     "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain#court_of_the_celestial_compass",
+     "tianxia.talent.stars.starlight_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp",
+     "tianxia.talent.stars.starpath_step_bonus_action_20_ft_10_ft_aligned_1_cp",
+     "tianxia.talent.stars.warning_star_1_min_ritual_8_hours_1_cp",
+     "version.stars.no_falling_star_vow"
+    ],
+    "needs": "outdoors|inside star anchor"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2072 @@
+{
+ "DUAL_WIELDING_BASE_BALANCED_DEFENSE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_DUAL_WIELDING_AMBIDEXTERITY": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you make the extra attack of the Light property as a Bonus Action",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_attack",
+   "when": "use",
+   "optional": true,
+   "limit": "once_per_turn",
+   "group": "",
+   "precondition": "",
+   "martial_focus": true,
+   "effects": []
+  }
+ },
+ "TAL_DUAL_WIELDING_ASYNCHRONOUS_SWING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "While Focused",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_DUAL_WIELDING_CRITICAL_FOLLOW_UP": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": "Paired Strike"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Paired Strike"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": []
+  }
+ },
+ "TAL_DUAL_WIELDING_DUAL_DRAW": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_DUAL_WIELDING_GREATER_BLADES": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_DUAL_WIELDING_PAIRED_RHYTHM": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "when you hit one or more creatures with both weapons from your Qualifying Pair during the same turn",
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [],
+   "scope": "any_attack",
+   "when": "hit",
+   "optional": false,
+   "limit": "once_per_turn",
+   "group": "",
+   "precondition": "",
+   "effects": []
+  }
+ },
+ "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "TAL_DUAL_WIELDING_THREE_SWORD_STYLE": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "paired_strike"
+    ],
+    "hits": {
+     "least": 2,
+     "anyone": true
+    },
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "weapon",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "weapon_damage": true
+       }
+      ],
+      "on_miss": [],
+      "strike_with": "weapon"
+     }
+    ]
+   }
+  ]
+ },
+ "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dual_wielding.court_of_twin_moons_martial_domain": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 5,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_short_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "court_of_twin_moons",
+    "label": "Court of Twin Moons",
+    "applies_to": "self",
+    "duration": "one_minute"
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 1,
+    "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "paired_lead",
+     "paired_strike"
+    ],
+    "limit": "once_per_turn_per_weapon",
+    "while": "court_of_twin_moons",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_oa": true,
+      "label": "Court of Twin Moons"
+     }
+    ],
+    "by": "self",
+    "action": "paired_rhythm",
+    "while": "court_of_twin_moons"
+   }
+  ]
+ },
+ "tianxia.talent.dual_wielding.cyclone_cut_realm_evolution": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Wielding a Qualifying Pair",
+   "trigger": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": null,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 15,
+   "centered_on_self": true,
+   "printed_recipient_seal": {
+    "inclusive": false,
+    "other_creatures": false,
+    "chosen": false,
+    "payload_scopes": {
+     "1d50fa81bcb59ded508864e05cd02226ad8cc2a13fd81161ac4c75031955dd1e": "hostile"
+    },
+    "cues": {
+     "enemy": true,
+     "allies": false,
+     "choice": false,
+     "in_area": false,
+     "self": false
+    }
+   }
+  },
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "save",
+    "exclude_self": true,
+    "applies_to": "enemies_in_area",
+    "recipient_text": "Enemies in the area make a Dexterity saving throw.",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "piercing",
+       "bludgeoning"
+      ],
+      "duration": "instant",
+      "formula": "attack_ability_modifier",
+      "dice": {
+       "count": 4,
+       "sides": 4,
+       "weapon": true,
+       "weapon_group": "pair"
+      }
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "slashing",
+       "piercing",
+       "bludgeoning"
+      ],
+      "duration": "instant",
+      "min_cl": 10,
+      "dice": {
+       "count": 2,
+       "sides": 8
+      },
+      "dice_by_cl": [
+       [
+        10,
+        14,
+        2,
+        8
+       ],
+       [
+        15,
+        40,
+        4,
+        8
+       ]
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "flat": 5,
+      "distance_ft": 5,
+      "direction": "away"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target",
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "min_cl": 5
+ },
+ "tianxia.talent.dual_wielding.dual_opportunity_guard_1_round": {
+  "activation": {
+   "economy": "no_action",
+   "modifies": "Opportunity Attack",
+   "requirement": null,
+   "trigger": "You make an Opportunity Attack while wielding a Qualifying Pair.",
+   "trigger_events": [
+    {
+     "action": "opportunity_attack",
+     "kind": "own_action"
+    }
+   ],
+   "trigger_qualifiers": {
+    "includes_self": false,
+    "min_move_ft": 0,
+    "movement_measure": null,
+    "once": "round",
+    "reactor_hears": false,
+    "requires_resource": null,
+    "requires_zone_los": null
+   }
+  },
+  "cost": [],
+  "use_limit": "once_per_round",
+  "range": null,
+  "area": null,
+  "duration": {
+   "amount": null,
+   "concentration": false,
+   "kind": "instant"
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "modifier": {
+   "effects": [],
+   "group": "Guard",
+   "limit": "once_per_round",
+   "optional": false,
+   "precondition": "wielding a Qualifying Pair",
+   "scope": "named",
+   "targets": [
+    "Opportunity Attack"
+   ],
+   "when": "use"
+  },
+  "free": true
+ },
+ "tianxia.talent.dual_wielding.focusing_defense_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "action": "dodge",
+    "self": [
+     "shieldless",
+     "paired"
+    ],
+    "effects": [
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 2,
+      "max_cl": 9,
+      "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "self",
+      "flat": 1,
+      "min_cl": 10,
+      "duration": "until_start_of_next_turn"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dual_wielding.high_low_combination_expend_focus": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Hitting the same target with both weapons",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "of": [
+      "paired_strike"
+     ],
+     "hits": {
+      "least": 2
+     }
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "use_limit": "none",
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "STR_OR_DEX",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "choose_effects",
+      "name": "Shove",
+      "options": [
+       {
+        "label": "Knock it Prone",
+        "effects": [
+         {
+          "type": "condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Push it 5 feet",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 5
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "on_success": []
+   }
+  ],
+  "free": true
+ },
+ "tianxia.talent.dual_wielding.keep_one_hand_in_reserve": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "button": true,
+   "needs": [
+    "answer available",
+    "paired"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 4
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "ally"
+  },
+  "effects": [
+   {
+    "type": "commit_answer"
+   },
+   {
+    "type": "mark",
+    "mark": "Reserved Hand",
+    "applies_to": "target",
+    "duration": {
+     "kind": "until_start_of_your_next_turn"
+    }
+   },
+   {
+    "type": "state",
+    "name": "reserved_hand",
+    "label": "Balanced Defense",
+    "rule": {
+     "ac": 2
+    },
+    "applies_to": "target",
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "options": [],
+  "answers": [
+   {
+    "name": "Reserved Hand",
+    "activation": {
+     "economy": "no_action",
+     "trigger": "An enemy hits the protected ally.",
+     "trigger_reading": [
+      {
+       "kind": "ally_hit",
+       "where": {
+        "subject": "marked Reserved Hand"
+       }
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      }
+     },
+     {
+      "type": "spend_mark",
+      "applies_to": "ally",
+      "mark": "Reserved Hand"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.reserved_hand",
+      "applies_to": "ally"
+     },
+     {
+      "type": "granted_weapon_attack",
+      "at": "attacker",
+      "melee": true,
+      "answering": true
+     }
+    ],
+    "free": true
+   }
+  ]
+ },
+ "tianxia.talent.dual_wielding.mirror_parry_reversal_guard": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature within reach hits or misses you with a melee attack",
+   "requirement": null,
+   "trigger_events": [
+    {
+     "kind": "hit"
+    },
+    {
+     "kind": "missed"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1,
+     "amount_formula": null
+    }
+   ],
+   [
+    {
+     "resource": "cp",
+     "amount": 2,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": null,
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": null,
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "target": null,
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": 2,
+     "count_formula": null,
+     "sides": 8,
+     "bonus": null,
+     "bonus_formula": null
+    },
+    "dice_by_cl": [
+     [
+      5,
+      9,
+      2,
+      8
+     ],
+     [
+      10,
+      14,
+      3,
+      8
+     ],
+     [
+      15,
+      40,
+      4,
+      8
+     ]
+    ],
+    "formula": "pb+key"
+   },
+   {
+    "type": "attack",
+    "attack_kind": "melee weapon",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true,
+      "applies_to": "target"
+     }
+    ],
+    "on_miss": []
+   }
+  ]
+ },
+ "tianxia.talent.dual_wielding.mixed_defense_guard": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dual_wielding.one_intent_two_horizons": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 12,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "text:once per week",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "Both horizons on one target",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "ignore_resistance",
+        "applies_to": "target",
+        "damage_types": [
+         "force",
+         "slashing"
+        ]
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 19,
+         "sides": 10
+        },
+        "damage_types": [
+         "force",
+         "slashing"
+        ]
+       },
+       {
+        "type": "extra_damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 4,
+         "weapon": true,
+         "weapon_group": "pair"
+        },
+        "damage_types": [
+         "force",
+         "slashing"
+        ],
+        "on_hit_bonus": null
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "condition": "stunned",
+          "applies_to": "target",
+          "duration": "until_end_of_your_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "on_miss": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 60,
+      "optional": true
+     }
+    ]
+   },
+   {
+    "label": "Two or three targets",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 3,
+      "who": "hostile",
+      "prefer": "all_hostile",
+      "harmful": true,
+      "effects": [
+       {
+        "type": "attack",
+        "attack_kind": "cultivation_melee",
+        "count": 1,
+        "on_hit": [
+         {
+          "type": "ignore_resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "force",
+           "slashing"
+          ]
+         },
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 10,
+           "sides": 10
+          },
+          "damage_types": [
+           "force",
+           "slashing"
+          ]
+         },
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "con",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "condition",
+            "condition": "stunned",
+            "applies_to": "target",
+            "duration": "until_end_of_your_next_turn"
+           }
+          ],
+          "on_success": []
+         }
+        ],
+        "on_miss": [
+         {
+          "type": "half_damage",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "teleport",
+      "applies_to": "self",
+      "distance_ft": 60,
+      "optional": true
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#combo_maneuvers": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "modifies": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dancing_display": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When your Paired Strike hits a creature",
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "paired_strike"
+    ],
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "pair_talent",
+      "name": "Pair talent",
+      "per": "turn",
+      "second_while": "court_of_twin_moons"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "no_opportunity_attacks",
+      "expires_on": "END_OF_CURRENT_TURN"
+     }
+    ],
+    "optional": true
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Paired Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": false,
+   "limit": "none",
+   "group": "",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "reaction_denied",
+     "applies_to": "target",
+     "expires_on": "END_OF_CURRENT_TURN",
+     "on": "Opportunity Attacks"
+    }
+   ]
+  }
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#defensive_whirl": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "Your Paired Strike hits a creature.",
+   "requirement": null,
+   "trigger_reading": {
+    "kind": "own_hit",
+    "where": {
+     "of": [
+      "paired_strike"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "disadvantage",
+    "applies_to": "target",
+    "roll_target": {
+     "kind": "attack",
+     "vs": true
+    },
+    "on": "attack rolls against you",
+    "expires_on": "END_OF_HOLDER_NEXT_TURN"
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Paired Strike"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": true,
+   "limit": "none",
+   "group": "",
+   "precondition": "your Paired Strike hits a creature and you have 1 Martial Focus",
+   "effects": [
+    {
+     "roll_target": {
+      "kind": "incoming_attack",
+      "preview": {
+       "kind": "attack",
+       "group": "attack"
+      }
+     },
+     "type": "disadvantage",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "none",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "attack rolls against you",
+     "duration": "until_end_of_next_turn"
+    }
+   ]
+  },
+  "free": true
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dizzying_combination": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Your Paired Strike hits a creature.",
+   "requirement": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "paired_strike"
+    ],
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "pair_talent",
+      "name": "Pair talent",
+      "per": "turn",
+      "second_while": "court_of_twin_moons"
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "halved": true,
+        "duration": "one_minute",
+        "repeat_save": {
+         "ability": "DEX",
+         "when": "end"
+        }
+       }
+      ]
+     }
+    ],
+    "optional": true
+   }
+  ],
+  "modifier": {
+   "targets": [
+    "Paired Strike"
+   ],
+   "scope": "named",
+   "when": "hit",
+   "optional": true,
+   "limit": "once_per_turn",
+   "group": "Pair",
+   "precondition": "",
+   "effects": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "flat": 0,
+     "formula": "none",
+     "damage_types": [],
+     "ability": "dex",
+     "condition": "none",
+     "distance_ft": 0,
+     "on": "",
+     "duration": "instant",
+     "on_fail": [
+      {
+       "type": "rider_repeat_group",
+       "name": "Dizzying Combination",
+       "duration": "one_minute",
+       "effects": [
+        {
+         "type": "speed",
+         "applies_to": "target",
+         "halved": true,
+         "duration": "one_minute"
+        },
+        {
+         "type": "condition",
+         "condition": "dizzying_combination",
+         "applies_to": "target",
+         "duration": "one_minute",
+         "repeat_save": {
+          "ability": "DEX",
+          "when": "end"
+         }
+        }
+       ]
+      }
+     ],
+     "on_success": []
+    }
+   ]
+  }
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "requires at least one Lead Weapon hit this turn",
+   "requirement": null,
+   "modifies": "Paired Strike"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "modifier": {
+   "targets": [
+    "Paired Strike"
+   ],
+   "scope": "named",
+   "when": "use",
+   "optional": false,
+   "limit": "once_per_turn",
+   "group": "",
+   "precondition": "",
+   "extra_attacks": 1,
+   "effects": []
+  }
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#perfect_set_up": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#synchronous_accuracy": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dual_wielding.sovereign_twin_flow": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null,
+   "trigger_reading": null,
+   "modifies": null,
+   "trigger_events": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": []
+ },
+ "tianxia.talent.dual_wielding.ten_thousand_paired_cuts": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "area": {
+   "shape": "cone",
+   "size_ft": 30
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "30-foot cone",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "cone",
+     "size_ft": 30,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "c55cd09e7f5c968a0d06f172b7dad7adfedcfc48d905b259587e57feaa7e8fc9": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing",
+         "piercing",
+         "force"
+        ]
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack"
+        },
+        "on": "attack rolls",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "20 feet around you",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "emanation",
+     "size_ft": 20,
+     "centered_on_self": true,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "c55cd09e7f5c968a0d06f172b7dad7adfedcfc48d905b259587e57feaa7e8fc9": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing",
+         "piercing",
+         "force"
+        ]
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack"
+        },
+        "on": "attack rolls",
+        "duration": "until_end_of_your_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ]
+ },
+ "tianxia.talent.dual_wielding.the_answer_comes_first": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": null,
+   "button": true,
+   "needs": [
+    "answer available",
+    "paired",
+    "before attacks"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 9
+    }
+   ]
+  ],
+  "use_limit": "once_per_turn",
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "effects": [
+   {
+    "type": "commit_answer"
+   },
+   {
+    "type": "attack",
+    "attack_kind": "weapon",
+    "strike_with": "off_hand",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "weapon_damage": true
+     },
+     {
+      "type": "roll_modifier",
+      "roll": "critical",
+      "applies_to": "self",
+      "lowest": 15,
+      "vs": "target",
+      "scope": {
+       "weapon": true,
+       "pair_role": "lead"
+      },
+      "consume": "until_expiry",
+      "duration": "until_end_of_turn"
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "state",
+      "name": "answer_missed",
+      "label": "The Answer Comes First",
+      "applies_to": "self",
+      "duration": "until_end_of_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "paired_lead"
+    ],
+    "to": "subject",
+    "limit": "once_per_turn",
+    "while": "answer_missed",
+    "effects": [
+     {
+      "type": "martial_focus_regain",
+      "applies_to": "self"
+     },
+     {
+      "type": "same_effects",
+      "of": "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#defensive_whirl"
+     },
+     {
+      "type": "remove_condition",
+      "condition": "state.answer_missed",
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "options": []
+ },
+ "tianxia.talent.dual_wielding.twin_blade_cross_slash": {
+  "activation": {
+   "economy": "action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 4,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "feet": null,
+   "text": "Melee reach (or 30-ft crossed wave)"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "options": [
+   {
+    "label": "One target in reach",
+    "range": {
+     "kind": "reach",
+     "feet": 5
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 4,
+         "weapon": true,
+         "weapon_group": "pair"
+        },
+        "damage_types": [
+         "slashing"
+        ],
+        "formula": "attack_ability_modifier"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing",
+         "force"
+        ],
+        "dice_by_cl": [
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "rolled_burn",
+        "applies_to": "target",
+        "name": "Bleeding",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_type": "slashing",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "label": "Crossed wave (30-foot line, 10 feet wide)",
+    "range": {
+     "kind": "self",
+     "feet": 0
+    },
+    "area": {
+     "shape": "line",
+     "size_ft": 30,
+     "width_ft": 10,
+     "printed_recipient_seal": {
+      "inclusive": false,
+      "other_creatures": false,
+      "chosen": false,
+      "payload_scopes": {
+       "7236cacf858da383a6f6ba219a5452a41cfc79c6b4f77b5d0d37f4d127f8f0d9": "hostile"
+      },
+      "cues": {
+       "enemy": true,
+       "allies": false,
+       "choice": false,
+       "in_area": false,
+       "self": false
+      }
+     }
+    },
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "enemies_in_area",
+      "ability": "dex",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 2,
+         "sides": 4,
+         "weapon": true,
+         "weapon_group": "pair"
+        },
+        "damage_types": [
+         "slashing"
+        ],
+        "formula": "attack_ability_modifier"
+       },
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 6,
+         "sides": 8
+        },
+        "damage_types": [
+         "slashing",
+         "force"
+        ],
+        "dice_by_cl": [
+         [
+          10,
+          14,
+          6,
+          8
+         ],
+         [
+          15,
+          40,
+          8,
+          8
+         ]
+        ]
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "rolled_burn",
+        "applies_to": "target",
+        "name": "Bleeding",
+        "dice": {
+         "count": 2,
+         "sides": 8
+        },
+        "damage_type": "slashing",
+        "expires_on": "START_OF_TARGET_NEXT_TURN"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.dual_wielding.twin_moon_tempo_zenith_martial_mastery_apex_grounded": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    },
+    {
+     "resource": "cp",
+     "amount": 10,
+     "amount_formula": null
+    }
+   ]
+  ],
+  "use_limit": "once_per_long_rest",
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "twin_moon_tempo_zenith",
+    "label": "Twin-Moon Tempo Zenith",
+    "applies_to": "self",
+    "duration": "one_minute",
+    "rule": {
+     "unprovoking": true
+    },
+    "free_use": [
+     {
+      "of": [
+       "Cyclone Cut"
+      ],
+      "once": "turn",
+      "economy": "bonus_action",
+      "costless": true
+     }
+    ]
+   },
+   {
+    "type": "ac_bonus",
+    "applies_to": "self",
+    "flat": 1,
+    "duration": "one_minute"
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 25,
+    "duration": "one_minute"
+   },
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "bludgeoning",
+     "piercing",
+     "slashing"
+    ],
+    "duration": "one_minute"
+   },
+   {
+    "type": "path_passive",
+    "kind": "reach_bonus",
+    "feet": 5,
+    "attacks": "melee",
+    "state": "twin_moon_tempo_zenith",
+    "label": "Twin-Moon Tempo Zenith"
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "of": [
+     "weapon"
+    ],
+    "while": "twin_moon_tempo_zenith",
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ],
+      "on_hit_bonus": null
+     },
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.martial_focus",
+      "flat": 1
+     }
+    ]
+   }
+  ],
+  "tags": [
+   "Nascent Soul"
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.dual_wielding.cyclone_cut_realm_evolution"
+    ],
+    "while": "twin_moon_tempo_zenith",
+    "set": {
+     "area": {
+      "shape": "emanation",
+      "size_ft": 20,
+      "centered_on_self": true,
+      "printed_recipient_seal": {
+       "inclusive": false,
+       "other_creatures": false,
+       "chosen": false,
+       "payload_scopes": {
+        "573683ba0bbccb6ce8676cd0dfa179febbc36080c1923f15151480a2789d8f4f": "hostile"
+       },
+       "cues": {
+        "enemy": true,
+        "allies": false,
+        "choice": false,
+        "in_area": false,
+        "self": false
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "version.dual_wielding.matched_blades_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "TAL_DUAL_WIELDING_GREATER_BLADES",
+      "TAL_DUAL_WIELDING_CRITICAL_FOLLOW_UP"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.dual_wielding.skirmisher_s_pair": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "DUAL_WIELDING_BASE_BALANCED_DEFENSE",
+     "TAL_DUAL_WIELDING_AMBIDEXTERITY",
+     "TAL_DUAL_WIELDING_ASYNCHRONOUS_SWING",
+     "TAL_DUAL_WIELDING_CRITICAL_FOLLOW_UP",
+     "TAL_DUAL_WIELDING_DUAL_DRAW",
+     "TAL_DUAL_WIELDING_GREATER_BLADES",
+     "TAL_DUAL_WIELDING_PAIRED_RHYTHM",
+     "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE",
+     "TAL_DUAL_WIELDING_THREE_SWORD_STYLE",
+     "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING",
+     "tianxia.talent.dual_wielding.court_of_twin_moons_martial_domain",
+     "tianxia.talent.dual_wielding.cyclone_cut_realm_evolution",
+     "tianxia.talent.dual_wielding.dual_opportunity_guard_1_round",
+     "tianxia.talent.dual_wielding.focusing_defense_guard",
+     "tianxia.talent.dual_wielding.high_low_combination_expend_focus",
+     "tianxia.talent.dual_wielding.mirror_parry_reversal_guard",
+     "tianxia.talent.dual_wielding.mixed_defense_guard",
+     "tianxia.talent.dual_wielding.one_intent_two_horizons",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#combo_maneuvers",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dancing_display",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#defensive_whirl",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#dizzying_combination",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#perfect_set_up",
+     "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#synchronous_accuracy",
+     "tianxia.talent.dual_wielding.sovereign_twin_flow",
+     "tianxia.talent.dual_wielding.ten_thousand_paired_cuts",
+     "tianxia.talent.dual_wielding.twin_blade_cross_slash",
+     "tianxia.talent.dual_wielding.twin_moon_tempo_zenith_martial_mastery_apex_grounded",
+     "version.dual_wielding.matched_blades_scripture",
+     "version.dual_wielding.skirmisher_s_pair",
+     "version.dual_wielding.three_blade_eccentric"
+    ],
+    "needs": "not heavy_armor"
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike",
+      "tianxia.talent.dual_wielding.mixed_defense_guard"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ },
+ "version.dual_wielding.three_blade_eccentric": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "never": [
+    "tianxia.talent.dual_wielding.focusing_defense_guard"
+   ],
+   "without": [
+    "DUAL_WIELDING_BASE_BALANCED_DEFENSE"
+   ],
+   "gives": [
+    {
+     "of": [
+      "TAL_DUAL_WIELDING_THREE_SWORD_STYLE"
+     ],
+     "from_cl": 1
+    }
+   ]
+  }
+ }
+}
