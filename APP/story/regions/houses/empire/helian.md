@@ -2,10 +2,10 @@
 name: Helian of the Nine Banners
 order: clan
 size: middling
-line: The Marshal brought forty thousand names home from the war. The soldiers' widows will trust you with nine lives.
-creed: The last man in a column can die of thirst because somebody at the head chose the wrong road at dawn. His widow is entitled to know who chose it. A Helian who gives an order takes charge of every life it costs and goes in person to the houses of the dead.
-law: Whoever commands eats last, sleeps last and is named first.
-trial: Take nine strangers over the dry pass and bring nine back. Their leader may swear for a blue coat, a bed in the old barracks and a turn guiding travellers across the mountain.
+line: The Marshal lost forty thousand men saving the people of the west. Their widows will let you lead nine.
+creed: Your job here is to get people over the dry pass alive. You'll learn to split a mountainside with your sword. Most mornings we'll ask you which road has water enough for the last man in the column. Choose wrong and he could die of thirst. If your order costs a life, you go to that house yourself and explain.
+law: Whoever gives the orders eats and sleeps last and must be named first.
+trial: Lead nine strangers over the dry pass. Count them on the far side. Bring all nine back and you can swear for a blue coat, a bed in the old barracks and a turn guiding travellers across the mountain.
 host: a weathered woman with a soldier's queue and a long stride
 wears: a blue wool coat with nine bone toggles and a full water skin
 gives: a brush and they signed away their family name on the muster roll
@@ -55,7 +55,7 @@ Last Muster was the camp where the nine regiments drew their pay after the march
 ## Helian Zhou
 The Marshal Without an Army | 18 | The Hall of the Widows
 The great captains of the west come to Last Muster to walk once across the parade ground with Helian Zhou. He comes down the steps in the blue wool of a common foot soldier, a spare old man of a hundred and sixty-five, with a white beard cut square above the breastbone. Halfway across he looks along the line. For a moment you feel the shoulders of the men on either side of you, four ranks deep, and all the strength of forty thousand people going the same way. Men who have lived in pain for years break into a run. Then he halts. There is a quarter of a mile of empty ground on either hand. He waits until his visitors can walk again.
-In the last great war of the Empire the enemy took both ends of the dry pass while the people of the west were still coming through. Zhou sent in his nine banners, one regiment after another, to hold the road open. The last carts came out on the seventh morning. He brought the mountain down on both armies with one stroke of his sword. Of his forty thousand only the Marshal came home. He gave their widows his estates to govern and went to live on a private soldier's pension. He knows every name. Guests hear him through the wall each night saying as many as he can before sleep takes him. Whenever the Throne is afraid it writes to him.
+The enemy took both ends of the dry pass while the people of the west were still fleeing through it. Helian Zhou sent all nine regiments in one after another to keep the road open. The last carts rolled clear on the seventh morning. With one sword stroke he brought the mountain down on both armies. Of his forty thousand men, only Zhou came home. He gave their widows his estates to govern and lives on a private soldier's pension. Each night guests hear him through the wall reciting his men's names till he falls asleep. He knows them all.
 Speaks: He asks where a guest came from and how the road lies today. With a frightened person he starts at their own front door and takes the road a turning at a time. He hears a servant's account before the officer's. To a liar he gives the names of the people he will have to visit to put the story right. When contradicted he asks for a better order and will serve under the person who gives it. He never calls a death necessary in the hearing of the family.
 Wants: He wants the right to refuse the next call to arms on behalf of every family that lost somebody in the pass. The Throne will grant it if he names the villages that must send men in their place. His wife led the ninth regiment. Only he knows she asked for one more hour to get her regiment up the cliff. He saw the enemy horse gaining on the carts and gave her seven breaths. He has spent sixty years walking the road to find out how much time he had.
 - "You keep looking back. Please bring the man who carried you up here to sit with us."

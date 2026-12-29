@@ -2,10 +2,10 @@
 name: Kindred of the Upper Cistern
 order: line
 size: great
-line: Carry a pot up nine landings. The dead queens must hear you while the water stays on your head.
-creed: A queen lives as long as somebody still thinks her worth the climb. Each day we go up to give our dead an hour in which to govern us. Anybody who will take a turn under the pot may tell them how they have governed. A good queen can bring the whole street up again tomorrow.
-law: When you put down a load of water you must surrender the floor to the next speaker.
-trial: Take a petition through nine ranks of living and dead kin and get an answer from the noon queen before the pot leaves your head. Win a yellow cloth, a stair bed and a royal jar to wake.
+line: Every noon we bring our dead queens back for an hour. Carry a pot upstairs and you can give them hell.
+creed: We put the water on your head at the foot of the stairs. By the top you'll know how to walk without spilling a drop and just how much you want that new well. Tell the queen yourself. If she wants another hour of life tomorrow, she'd better give us a reason to climb.
+law: As soon as you set your water down, let the next person speak.
+trial: Carry your petition past nine ranks of relatives, some living and some dead. Get the noon queen to answer before the pot comes off your head. You'll earn a yellow cloth, a bed on the stairs and a royal jar of your own to wake.
 host: a long-necked man with a deep ring worn in his white hair
 wears: a length of yellow cotton, a plaited head pad and a brass lamp with a closed lid
 gives: a warm cup from the royal cistern, and they drank it to the last grain of sand
@@ -50,7 +50,7 @@ wants: relics
 ## High Queen Atapini
 The Mother of the Nine Towers | 15 | The Lip of the Upper Cistern
 The first to see her are the carriers looking down into the cistern. They give her the news from the street until her face is quite clear in the water. Then the dead queen steps over the lip, tall and dark in a length of yellow silk wet to the waist. Her daughters rise in their funeral jars to make her welcome. When Atapini looks at somebody she gives them for a few breaths all the strength they have spent in her service. Old women stand up under loads their granddaughters have trouble lifting. The captain of the stair guard once asked her to look at him long enough for him to walk home to his wife. She went with him.
-During the siege the enemy held the wells at the foot of the ramp. On the sixth day Atapini broke the seal of her private cistern and called for carriers. For twenty days they brought water down to the nine towers and every day she went down with the last pot. When the enemy withdrew, the carriers swore to bring water up to her even after her death. They have kept that word for three hundred years. Each noon the water gives her and her daughters an hour on their feet to hear petitions and command the guard. At three hundred and twenty-six she can still name every carrier who came forward on the sixth day.
+On the sixth day of the siege the enemy still held the wells. Atapini opened her private cistern and asked for volunteers. For twenty days they carried water down to all nine towers. She took the last pot down herself each day. When the enemy left, the carriers promised to bring her water even after she died. For three hundred years they've kept climbing. At noon the water gives her and her daughters an hour to hear complaints and command the guard. At three hundred and twenty-six she still knows the name of everyone who stepped forward that first day.
 Speaks: She likes a good long interruption. It gives her time to ask a servant what the speaker left out. She tells a liar precisely how far she believes him and thanks him for that much. A shy person gets her arm and the length of the parapet to rehearse a speech. She listens to objections with her head on one side and on occasion calls a daughter out of her jar to hear how well it can be done. She never asks how much a thing costs until she knows who will carry it up.
 Wants: She promised the carriers the floor above the last inhabited landing. Then her last living grandson fled his creditors and she sealed him in there. His mother saw her do it and has refused the water that would raise her ever since. Atapini pays the masons to keep Spear Aunt Arka off the roof, where she might see him. Tomorrow the queen will offer the carriers the prison instead and pay to knock the cells into rooms as fine as her own. She knows the carriers will ask her to swear on the hot spear that the upper floor is empty.
 - "Come round to this side, please. I should like to see the woman who carried you up to complain about the stairs."

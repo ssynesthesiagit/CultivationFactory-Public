@@ -2,10 +2,10 @@
 name: House of Aramaki
 order: clan
 size: vast
-line: The Shogun's hereditary guard can march six thousand soldiers backwards over a bridge without one turning away from the capital.
-creed: At the last alarm half the people on the Red Bridge tried to run home and the other half ran to fetch them. We buried forty. Now everyone has a place to stand and a road to take. We practise until even a man who wakes in terror knows where his feet belong.
-law: Nobody turns their back towards Hoshigura.
-trial: Stand guard in full armour from noon to noon at a working gate while the House tries to get you off your stone. The ones found there get a checked coat, a barrack mat and a watch of their own.
+line: The Shogun's guards can march six thousand soldiers backwards across a bridge. Every last one keeps watch on the capital.
+creed: We get people out of the capital alive. Last time the alarm sounded half the crowd on the Red Bridge ran home and the other half ran after them. We buried forty. You'll drill at the gate until you can make a thousand terrified people fall into step at a word. We'll wake you in the dark to hear you give it.
+law: Never turn your back on Hoshigura.
+trial: Put on full armour and take your stone at a busy gate at noon. We'll spend the next day trying to shift you. If you're still there at noon tomorrow you get a checked coat, a barrack mat and your own watch.
 host: a very upright bald man with a white chin strap fastened over his beard
 wears: a coat in little blue checks, straw greaves and a spear with a brass shoe
 gives: a square of pressed rice for the walk to barracks and they tucked it into one cheek
@@ -55,7 +55,7 @@ Two miles of houses facing Hoshigura, each looking at the blank back of the next
 ## Aramaki Fuyutaka
 The Captain of the Capital | 27 | The Hall of Distances
 The captains are arguing over the map when the sentry at the door takes one pace forward. Every guard in the hall takes it with him. Through the open windows comes the single heavy tread of the six thousand men outside. Aramaki Fuyutaka has taken command. He walks among the officers in the blue coat of his first company, a spare young man of twenty-seven with his father's long, handsome face. When he looks at a guard he can make that guard's feet obey him anywhere in the capital. Every officer remembers the sound of the men on the Red Bridge trying to lift their feet as the water rose.
-His father died in the crush on the Red Bridge. Fuyutaka was seventeen and kept the tally at the toll house. He took command of the men at the rails and made them stand fast while the crowd passed between them. Then the river took the bridge. Forty died there, his elder brother among them. Twelve thousand people reached the high ground. By spring the Shogun had given him every gate in Hoshigura. He gave each household a road out of the city and a place to meet at the far end. The whole capital walks those roads together twice a year.
+Aramaki Fuyutaka was seventeen and counting tolls when his father died in the crush on the Red Bridge. He ordered the men along both rails to hold their ground so the crowd could get through between them. Twelve thousand people made it to high ground before the river swept the bridge away. Forty died, including his elder brother. By spring the Shogun had put Fuyutaka in charge of every gate in Hoshigura. He gave each family a way out and a place to meet. Twice a year the whole city goes for a walk together.
 Speaks: He asks a person where they stood and goes to stand there himself on the map. He speaks to the last man of a file first and thanks him for waiting. A frightened recruit gets a simple order and time to carry it out. He has a liar give the same account facing the people who stood beside him. He hears an objection in full and makes the objector rehearse the better course with his own company. He never says a death was necessary to the family of the dead.
 Wants: He wants command of every pair of feet in Hoshigura for the length of an alarm. That means marking the wrists of the whole population, including the Shogun. His mother has left the capital to avoid his needle. She alone heard his brother call for help. Only Fuyutaka knows there was time to let him go and that he kept him there because the others would have seen him leave.
 - "Thank you for walking all this way. Please show me where the road failed you."

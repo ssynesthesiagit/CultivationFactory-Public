@@ -2,10 +2,10 @@
 name: Suns of the Red River
 order: clan
 size: vast
-line: The Red Lady will carry you home from any battlefield. She has done it for nine of her own children.
-creed: The Suns say that land belongs to the people whose blood has gone into it. They can point to the grave of a son or daughter on every bend of the Red River. When the clans show them older graves beneath their own, the Suns ask how many more the clans are prepared to dig.
-law: Nobody of the house leaves one of theirs behind, alive or dead.
-trial: Carry a lamp for the returning dead along the night path from the last fort to the river. Those who reach the boats may swear for a red coat, a hammock and a place in the rescue party.
+line: Fall anywhere on the battlefield and the Red Lady will carry you home. She's brought home nine of her own.
+creed: We fight for every bend of the Red River because we've buried family on every one. You'll drill with a spear on the bank and learn to stop your own bleeding by willing the blood to stay in your veins. Then you can go back for the wounded. If another clan shows you older graves, ask how many more they're ready to dig.
+law: Bring every one of our people back, alive or dead.
+trial: Light a lamp for the dead coming home. Carry it along the night path from the last fort down to the river. Reach the boats and you can take the oath for a red coat, a hammock and a place on the rescue party.
 host: a broad man with a white beard and a soldier's bare feet
 wears: a red cotton coat with a long carrying cloth wound round the waist
 gives: a pot of red lacquer and they painted over their family name on the muster board
@@ -55,7 +55,7 @@ Sixteen days from Qianjie the last Sun fort stands above a village of red barges
 ## Sun Hongyu
 The Red Lady | 26 | The Hall of the River Captains
 When the watch sees her barge coming up against the flood the men on the walls begin to sing. By the time she has embraced the captain on the landing even the men in the fever sheds have found enough breath to join in. Sun Hongyu has given them some of hers. Let her take a person in her arms and for a little while the two hearts beat at the strength and speed of hers. She can do it for a whole garrison once she has embraced the captain. The men who carried a dying captain down to meet her have seen him run back up the steps. They have seen him fight all day with his bowels in his hands. She comes up laughing, her great red sleeves rolled back, with an orchid tucked behind one ear.
-To insult her great-grandfather after a victory, an emperor paid him with a map of a province he had no power to give away. It took the Suns four generations to take the jungle rivers drawn on that map. Thirty years ago the old lord went to live in the grove behind the last fort. Sun Hongyu took command at the age of eighty-eight. In her first rains the fever laid low both banks of the river. She went from fort to fort in an open boat, keeping the garrisons on their feet until the water fell. At a hundred and eighteen she has yet to lose a fort. She has buried nine children and carried each of them home herself.
+An emperor once paid Sun Hongyu's great-grandfather for a victory with a map of land he didn't own. It took the Suns four generations to capture the rivers on it. Hongyu was eighty-eight when she took command thirty years ago. With the first rains came fever on both banks. She took an open boat from fort to fort and kept the soldiers on their feet until the water fell. At a hundred and eighteen she still holds every fort. She's buried nine of her children. Each time she carried them home herself.
 Speaks: She speaks across a full hall with the ease of a woman calling her family in to eat. She asks the bearers how much the officers weigh and knows exactly which ones have been carried too far. A frightened recruit gets the place next to hers on the march. She laughs at a lie and invites the liar to try it on the company. She has a good ear for an argument and likes to hear it sung. She knows more of the jungle clans' songs than their young people do. She calls them old marching songs of her house.
 Wants: The whole length of the river open to the Suns after dark. At present the clans let a lamp go through at night for the sake of the dead. She means to send an army down the burial path under those lamps and take the clan villages in their sleep. Her eldest daughter learnt of the plan and went over to warn them. Hongyu carried her home after the fighting, as she had carried the other eight. She slept soundly that night. She calls the coming slaughter the work. What she dreads is that the clans will stop letting the dead come home.
 - "Come here, my dear. You have been holding that arm up by yourself since yesterday."

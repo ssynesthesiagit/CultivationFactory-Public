@@ -334,17 +334,3 @@ def view(one: dict) -> dict:
     odds = ODDS[min(len(data.get("unrest", [])), len(ODDS) - 1)]
     return {"words": data.get("dao", ""), "deeds": [deed["text"] for deed in reversed(data.get("deeds", []))],
             "odds": odds and f"{one['name']} {odds}.", "ripe": ripe(one)}
-
-
-def opens(scene) -> list[dict]:
-    """The Aspects that answer somebody who wakes, by what they did when it counted: the one closest to it, one that is close in another way, and the one that nothing they did leads to."""
-    one, data = scene.actor, scene.actor["data"]
-    walks = {*methods()[data["book"]]["paths"]} if "book" in data else {*PATHS} - (set() if "way" in data else {*scene.land.get("untaught", ())})  # a school takes only those who can walk a path it knows
-    names = [name for name, row in scene.world.bodies.offer(data["background"], list(aspects()))["ways"].items() if row.keys() & walks]
-    mortal.chance.shuffle(names)
-    first, *rest = sorted(names, key=lambda name: -sum(data.get("lived", {}).get(way, 0) for way in halves(name)))
-    second = next((name for name in rest[:-1] if halves(name) != halves(first)), rest[0])
-    ways = []
-    for name in (first, second, rest[-1]):  # each with a deed of its own that speaks for it
-        ways.append({"name": name, "why": next((deed["text"] for deed in reversed(data.get("deeds", [])) if deed["way"] in halves(name) and deed["text"] not in [way["why"] for way in ways]), "")})
-    return ways

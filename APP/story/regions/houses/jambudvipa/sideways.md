@@ -2,10 +2,10 @@
 name: Sideways Company
 order: clan
 size: small
-line: The crab brothers own twelve paces round a stone god. They have learnt to carry him.
-creed: At the ford you may go to bed the owner of a field and wake up the owner of six feet of brown water. The ferrymen gave us ground measured from a god. We keep our title on our backs, and when a neighbour's house begins to slide we get under that too.
-law: Measure out the twelve paces from the idol's smile afresh before you take the morning rent.
-trial: Carry the low corner of the shrine through flood mud. Change places sideways with a sinking bearer and keep the water in the idol's smile. Earn a shoulder shell, a bed in the bank and a turn guarding the soft crabs.
+line: The crab brothers own the land within twelve paces of a stone god's smile. Watch where they put him down.
+creed: We keep the ford open when the river eats the bank. You'll dig drains with us until you can feel the ground give way under a house across the street. Then you'll learn to brace your shell against the earth and carry that house on your back. Our own land travels with us. Give us a hand with the god, will you?
+law: Each morning, measure twelve paces again from the idol's smile before collecting rent.
+trial: Shoulder the low corner of the shrine in the flood mud. When another bearer starts sinking, swap places sideways without spilling the water in the idol's smile. You'll get a shoulder shell, a bed in the bank and a turn guarding the soft crabs.
 host: a great sand-coloured crab with white bands across both claws
 wears: a green waistcloth with a clay lamp and a curved shoulder shell lined with tow
 gives: a little cup of river water from the idol's smile, and they drank it
@@ -49,7 +49,7 @@ wants: beasts relics
 ## Ford Captain Marudanai
 The Brother Underneath | 10 | The Hall of Stranded Boats
 At the sound of his feet under the floor the old ferrymen get down from their benches. They lie on their bellies to greet him, cheek to cheek. Marudanai comes up through the open boards, a river crab the breadth of a double bed, with the rich dark red of good bricks on his back. He is eighty-seven. When he looks at somebody in danger of falling, the ground under them firms all the way down to rock. Men swept off the bank have stood up in the middle of the river and walked home under his eye. In a salvage suit both claimants stand in the mud below the hall. When he turns to the second, the first begins to sink.
-He used to dig the narrow drains that take the stink out of the fish market. When the flood cut the bank in two, the ferrymen tried to save the shrine of Belly Deep, the stone boatman who guards the crossing. The mud took every post they drove. Marudanai called his brothers up out of the drains and laid them shell to shell across the breach. He took the deep end himself. Over their backs came the shrine and then every living soul on the broken bank. The ferrymen gave the brothers the ford and all the ground within twelve paces of the idol's smile. The Captain has kept the crossing open through fifty rains.
+Marudanai dug drains under the fish market. When a flood split the riverbank, the ferrymen tried to shore up the shrine of Belly Deep, the stone boatman who guarded the ford. Every post sank in the mud. Marudanai called his brothers out of the drains and lined them up shell to shell across the gap. He took the deep end. The shrine crossed on their backs, then everyone on the broken bank. The ferrymen gave them the ford and twelve paces of land round the boatman's smile. Marudanai has kept the ford open through fifty rainy seasons.
 Speaks: He speaks very distinctly, allowing time for an answer to come up through water. He asks a stranger where they would stand if the bank went now. He can tell from their glance whom they would go back for. He thanks a pole boy for correcting his depths and gives him the lead boat for the day. When somebody lies about a drowning he asks for the names of the people who tried to help and sends for them. He lets frightened people put a hand on his back. He never promises to carry more than he can lift.
 Wants: His youngest brother died under the shrine. The other brothers are old now. At each change of shell they need dry beds safe from rats, and the owners of the brick houses have doubled the rent. Ferry Aunt Paddu has twice shifted the landing to get the shrine out of the wet. He carried it after her both times. He will pay her to move again, alongside the houses while the owners are away petitioning for a safer bank. By morning the ground will be his. He has already promised their ground floors to his kin.
 - "You looked downstream when I asked about your goods. Tell me who is still in the boat, please."

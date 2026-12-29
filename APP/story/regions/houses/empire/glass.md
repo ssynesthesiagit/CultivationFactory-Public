@@ -2,10 +2,10 @@
 name: Hall of the Blown Dragon
 order: sect
 size: middling
-line: Every glassblower wears a hollow bead that holds one truth about them. Break yours and you start again at the bottom.
-creed: A sack of sand will take a hundred blows with a club. Melt it down and a spoon can break the glass. Yet a lens made from that same sand can set fire to a ship half a mile away. We put ourselves through the fire for that power. Afterwards we trust one another to ask before so much as touching a cup.
-law: Nobody touches another's glass without being asked.
-trial: Blow a hollow bead and speak one truth into it. A lie cracks it. Finish with a whole bead to earn a linen coat, a mat by the flue and work washing sand. Break it later and you start again.
+line: These glassblowers can set a ship alight half a mile away. One broken bead can cost them their rank.
+creed: We'll teach you to turn a handful of sand into a lens that can burn a ship half a mile out to sea. You'll spend your mornings at the furnace wearing a hollow bead with one truth about you sealed inside. Break it and you're back washing sand. Now you know why we give each other plenty of elbow room.
+law: Only touch someone else's glass if they've asked you to.
+trial: Blow a hollow bead and tell it one true thing. A lie will crack it. Finish with your bead whole to earn a linen coat, a mat by the flue and work washing sand. If you break it later, you start again.
 host: a woman with blue lips and a little white beard of burns
 wears: a short linen coat with leather skirts and a hollow bead on red silk
 gives: a length of red silk and they threaded it through the eye of their bead and tied it round their neck
@@ -55,7 +55,7 @@ The huts of Slagmouth face away from Huangjing. On that side a bank of green sla
 ## Ran Meizhu
 Mistress of the Great Lens | 17 | The Long Shelf
 At the far end of the shelf a woman in a coat of unbleached linen sets down her work and looks up. The desert beyond the wall comes into focus through the bead at her throat. When she turns towards a traveller the rest of the hall can see the road he came by, right back to the gate of his house. Merchants who have crossed eight days of sand to meet her are sometimes so overcome by the sight of home that they have to sit down. Ran Meizhu is forty. Her hair has been white since the burning of the wells.
-Her parents sold water by the cup. In a dry year the owners of the deep wells fenced them in and charged a camel for a drink. Meizhu took the mirrors from the dressing tables of Huangjing and taught the women of the caravans to aim the sun. By noon every fence was burning. By evening the owners had signed the wells over to the people who drew water there. Every caravan still carries a mirror. When an army came to take the wells back, she let its general see what the sun could do to an empty suit of armour. He took his men home.
+In a dry year the men who owned the deep wells fenced them off and demanded a camel for a drink. Ran Meizhu borrowed the mirrors off the dressing tables of Huangjing. She showed the caravan women how to aim the sunlight. By noon every fence was on fire. By evening the owners had signed the wells over to the people who drew the water. An army came to take them back. Meizhu showed the general what sunlight could do to an empty suit of armour. He took his men home. Every caravan still carries a mirror.
 Speaks: She has a low quick voice and the courtesy of a woman serving a long queue in the heat. She asks a servant what the journey cost and who paid. She gives a frightened visitor water and a place well out of the sun. With a liar she goes back over the road mile by mile until they agree on where they parted company with the truth. She enjoys an objection that saves time. She never asks anyone to trust her.
 Wants: She intends to set a lens above every well so that she can see who draws water and burn anyone who tries to charge for it. Her elder sister lost the sight of one eye trying to turn the first lens away from a thirsty crowd. Meizhu alone knows how little the lens showed her that day. At that distance she could see a purse change hands. She could not see what was being sold.
 - "You came all this way to ask me for a well. Please show me where your people live."

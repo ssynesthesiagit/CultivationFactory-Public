@@ -2,10 +2,10 @@
 name: House of the Slow Thaw
 order: sect
 size: small
-line: They put the incurable to bed in a glacier and spend the winter learning what to do when they wake.
-creed: In our ice a sick man's heart can take a whole winter to beat twice. That gives us time to find a cure. We take the same care over a boot as we do over a heart. Whoever starts a job sleeps on it, so that somebody with fresh eyes can see what they missed.
-law: Nothing is finished on the day on which it was begun.
-trial: Sit two nights on the ice beside a sleeper and melt a cup of water with your hands. There is a padded coat for you afterwards, a mat by the flue and somebody to look after till spring.
+line: When physicians give up on you, these healers put you to sleep inside a glacier until somebody finds a cure.
+creed: We buy time for people who have hours to live. You'll learn to slow a sick man's heart until a whole winter passes between beats. Then we spend that winter hunting for a cure. Whatever you start today, leave it overnight for a fresh pair of eyes in the morning. Yes, even if you're only mending a boot.
+law: Never finish anything on the day you start it.
+trial: Sit on the ice beside a sleeping patient for two nights. Melt enough ice in your hands to fill a cup. Afterwards you'll have a padded coat, a mat beside the warm flue and a patient in your care until spring.
 host: a plump little woman in ear flaps with very long grey plaits
 wears: a padded blue coat with mittens sewn to the cuffs and a spoon of horn
 gives: the heel of a loaf cut yesterday, and they ate it out of her hand
@@ -55,7 +55,7 @@ At the end of eleven days up from the Iron Gate the travellers see one plume of 
 ## Duan Suyue
 The First Friend in Spring | 16 | The Lending Shelf
 When the long doors open on a thawing day, the families look past the physicians to see whether Duan Suyue has come. She walks slowly along the shelf in a blue gown with a train of white fox fur. She looks thirty-one. Some of the old men who rise for her learnt to walk at her knee. When she bends over a bed and looks into a patient's eyes she can give them a day of life between one heartbeat and the next. The family draws close to share it. Outside the circle of her arms a drop of water hangs motionless at the end of an icicle.
-She was a ferryman's daughter when the river brought fever to the valley. The first village buried its sick within a day. In the second she persuaded the families to pack their sick in snow and let her slow their hearts. She walked up the river ahead of the fever and did the same in every hamlet. By the time a physician found the cure she had a thousand patients in the glacier. She woke them one household at a time. In the years between thaws she slept beside them. The last of those families came down to breakfast yesterday.
+River fever killed everyone who caught it in the first village within a day. In the next village Duan Suyue talked the families into packing their sick in snow while she slowed their hearts. The ferryman's daughter walked upstream ahead of the fever and did the same in every hamlet. By the time a physician found the cure, a thousand people lay asleep in her glacier. She woke one household at a time. Sometimes years passed between thaws and she slept beside them. Yesterday the last family came down to breakfast.
 Speaks: She speaks quite briskly to the well. She asks a cook what the patient left on the plate before she hears the physician's account. She thanks whoever brings bad news first. When a visitor is afraid she sits beside them and says how much time they have together. She lets a lie pass until the speaker asks her to act on it, then gives the date and place where she learnt the truth. She welcomes a correction and never lets anybody answer for a conscious patient.
 Wants: She means to keep every dying person alive until somebody who loves them can come. She needs the beds now reserved for the court and will wake their occupants whether a cure has been found or not. Her father spent his last hour asking for her while she was upriver saving strangers. Only she knows that he is still living that hour. She is afraid to go in and hear him finish asking.
 - "Please tell me how far your mother can walk. I will meet her there."

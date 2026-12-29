@@ -2,10 +2,10 @@
 name: Broad Keel
 order: clan
 size: middling
-line: The river turtles will keep a bed for your mother as long as you like. Even after she dies.
-creed: Here a sick man can have another season while his doctor goes to the forest for a cure. Whoever gives him that season can ask a lifetime of his kin. Our mothers remember when the family of every boatman in the fleet first came to us for a bed. We keep their places for them when they come again.
-law: Put another knot in a patient's cord only at the bedside and in the family's sight.
-trial: Carry a fever cot off a grounded punt across the lotus leaves. Change places with the turtle under the foot without letting the cot stop. Win a wicker back, a berth in the shallows and a place on the hospital boats.
+line: The turtles can give your sick mother another season to live. They can ask a lifetime of you in return.
+creed: Help us get that bed afloat. The doctor's gone into the forest for a cure and we'll keep his patient alive till he comes back. You'll learn to give a sick man another season. Ask any boatman how long his family's been working here to pay for one. If he's forgotten, our mothers will remember.
+law: Only add a knot to a patient's cord at their bedside where their family can see.
+trial: Carry a fever patient's cot off a stranded punt and out across the lotus leaves. Swap places with the turtle under the foot of the cot without stopping it. You'll get a wicker back, a berth in the shallows and work on the hospital boats.
 host: a river turtle with a pale forked scar down her black shell
 wears: a blue waistcloth with a lidded temple lamp and a wicker back padded with lotus fibre
 gives: a strand of blue waterweed from her hatch pond and they wound it round their wrist
@@ -49,7 +49,7 @@ wants: books plants
 ## First Pilot Tiruman
 Father of the Boat Families | 14 | The Court of Draughts
 The oldest captains go into the water to receive him. They lay their chins along the edge of his shell and let him carry them in, as he did when they were small. A great black river turtle comes up the flooded hall with a line of white egrets standing down his back. His eyes are gold, the lids almost white with age. When he turns those eyes on a boat the water beneath it stands still. Once he held a capsized ferry so steady that the air under it lasted till the divers came. The last captain to flee a hearing swam until sunset within an arm's length of the judge.
-Tiruman is three hundred and twelve. He was a pilot for the reed cutters when the lotus closed the channels in the year of the long fever. The hospital wards stood on rafts. He went down under each in turn and rose through the matted roots with the ward on his back. He carried nine hundred sick people into clear water. The Boat Families swore to follow in his wake and the villages dug him new channels in return for beds in his wards. Ever since, his kin have commanded the hospital fleet and settled the depth of water due to every house in Padmavati.
+Tiruman piloted boats for reed cutters when the long fever struck. The sick lay on rafts and the lotus grew so thick that none of the rafts could move. He dived beneath the first ward and pushed up through the tangle of roots until the whole raft rode on his back. Ward by ward he carried nine hundred patients to open water. The Boat Families swore to follow him. Villagers dug fresh channels in exchange for beds. He's three hundred and twelve now. His family commands the hospital fleet and decides how deep the water should be at every house.
 Speaks: Give him time to draw his head up level with the speaker. He speaks very distinctly, with a pilot's care over the sound of similar names. He thanks a human for waiting through his long breaths. He tells somebody in fear exactly where the bottom is. He knows who nursed each of his opponents and asks what that person would advise. A lie interests him chiefly for the length of time a family has managed to live on it. He never calls the dead by an endearment without asking leave of their kin.
 Wants: His daughters rent half the beds he promised the diggers to rich families keeping their dead. The rent feeds the living patients. His eldest son took his own sick wife home to die rather than put another digger out, and has eaten apart from his father ever since. Tiruman paid the Boat Families to strand the boat carrying the written vows. The marsh keeps a copy of every word written on its paper. Before low water bares the mud he means to send Paper-Mother Kamala inland. She alone among the farmers can read them what he promised.
 - "I knew your grandmother well. You are the first of you to ask what became of her boat."

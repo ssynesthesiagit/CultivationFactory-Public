@@ -2,10 +2,10 @@
 name: Further Bank Company
 order: company
 size: middling
-line: Walk with the drowned at double wages. Count the passengers going over and the shadows coming back.
-creed: A traveller can get as far as the sea with a stolen horse. If we have his shadow we can still bring him home. So we take a fare for each and walk between them all the way across. In the gap between two piers even a good man's shadow will turn and try to drown him.
-law: Ask leave of every shadow on the floor before moving a lantern.
-trial: Walk a limping man across the piers with a moving light in either hand. Keep his shadow in step when it breaks into a run. Earn a blue sash, a berth on the wall and the first watch.
+line: Earn double pay keeping travellers safe on the river crossing. Halfway over, their own shadows will try to drown them.
+creed: We bring missing people home. Give us a man's shadow and you can fetch him back even if he's ridden a stolen horse all the way to the sea. First you'll work the crossing with the guards who drowned here. Collect two fares for every passenger. Then walk between him and his shadow. Whatever it whispers to you, don't let them touch in the gaps between piers.
+law: Before moving a lantern, ask permission from every shadow on the floor.
+trial: Guide a man with a limp across the piers. Keep a light moving in each hand and force his shadow to match his limp when it tries to run. You earn a blue sash, a bed on the wall and first watch.
 host: a woman's shadow with a thick plait cut square at the shoulders
 wears: a blue sash with a hooded brass temple lamp and a hook for lifting boards
 gives: a white saucer of black rice, and they ate their share with the guard on the wall
@@ -49,7 +49,7 @@ wants: relics
 ## Captain Irulveni
 The Road over the Water | 13 | The Toll Verandah
 On the Toll Verandah the living stand along the rail and the drowned stand against the plaster. When their captain comes up out of the river the two ranks salute together. She is a shadow herself. One can still see the fine work of her plait against the whitewash, every hair of it, and the long straight nose that her granddaughters have. She was twenty when she drowned. She is a hundred and twelve tonight. When she turns to look at a man his shadow comes loose at the heels and walks over to her. Where she puts it down he will have to go. Once a king got up from his litter and walked six miles back to the place where his archers had left a wounded guard.
-She used to wade out with a pole and test the boards before the first paying party went across. The night the flood took the piers she went under with the boards. Three hundred travellers stood on the stone in midstream and watched the river rise over their feet. Then a black road unrolled across the white water. The last man over was her husband. He had to step on her face. At first light the survivors swore the shadows of the drowned guards into office. Ever since, anyone whose people fail to come home can go to the fort and ask the captain to fetch them by their shadows.
+Irulveni used to test the boards with a pole before she let anyone cross. The night the flood tore the piers away she went under with them. Three hundred travellers stood stranded on a stone in midstream with water rising round their ankles. Then her shadow stretched out across the rapids and they walked to safety on it. Her husband came last. He had to step on her face. At dawn the survivors swore in the shadows of the drowned guards. Families still come to the fort to ask Irulveni to bring their missing people home.
 Speaks: She wants the youngest guard's account first, while they still remember what they saw before their officer told them what it was. She has a carrying voice and the courtesy of a woman who has had to ask a frightened stranger to put his whole weight on her. She asks a liar for directions to the place where it happened and offers to go with him. Correct her and she thanks you in front of the company. She never calls a search off in private. She goes to the family and tells them why she has stopped looking.
 Wants: Tailapura's lost oil caravan has come back on her guards' shadows. They feel wheels grinding over them even in bed. Her own granddaughter has taken daylight work to get clear of it. Irulveni charged a year's extra escort and Tailapura stopped the lamp oil. Now she has paid the innkeepers to find the first toll in their secret accounts. If she calls out the sums on the far bank the drivers will come to collect their refunds. She has told nobody what she will do then. Her husband lies buried on that bank. She will wake his shadow to carry the carts for ever.
 - "You kept hold of his hand until he let go of yours. I believe you."

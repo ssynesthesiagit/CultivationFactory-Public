@@ -2,10 +2,10 @@
 name: House of Kagemori
 order: clan
 size: middling
-line: Kyoto taxes the Kagemori as radish farmers. They have a servant in every castle in Yamato.
-creed: The Kagemori learn to spy on lords and help poor families without anyone noticing them. A servant can tell how many soldiers a lord keeps by counting the onions in his kitchen. It takes a little more practice to mend a widow's roof without her knowing who did it. If she knew, she'd spend a day's wages on a gift to thank us. We'd sooner she kept the money.
-law: Nobody in the house accepts thanks.
-trial: Work all day in Ordinary Village market without being noticed. At evening carry a bucket through it. If nobody can pick you out, you get a brown smock, a mat in the packing shed and work in other people's kitchens.
+line: They spy on every lord in Yamato from inside his own castle. Kyoto still collects their taxes on radishes.
+creed: We spy on lords and do favours for people who can't afford to return them. Count the onions in a castle kitchen and you'll know how many soldiers to expect. After supper we'll show you how to slip into a shadow and mend a widow's roof without her seeing you. She'd spend a day's wages on a thank you gift. Let her keep it.
+law: Never accept anyone's thanks for what you do.
+trial: Work a full day in the market at Ordinary Village without drawing attention. Come evening, carry a bucket through the crowd. If nobody can pick you out, you get a brown smock, a mat in the packing shed and work in other people's kitchens.
 host: a woman with a flat nose and quite astonishing teeth
 wears: a short brown field smock with a pruning hook in a pocket of doubled cloth
 gives: the middle slice of a winter radish and they ate it standing up
@@ -55,7 +55,7 @@ The soil holds water a foot down, even in summer. There are two hundred families
 ## Kagemori Tazuru
 The Mistress of the Back Stairs | 18 | The Room of Small Requests
 The first sign of her presence is that the great men waiting for her begin to look closely at the servants. A general rises to make way for an old woman carrying water. By the time he sits down again Tazuru is beside him. She is sixty, straight and handsome in brown silk, with the broad wrists of a woman who once earned her bread at the wash tub. When she turns her eyes on a person the attention of everybody else in the room slips away from them. A prisoner once walked out between his guards under her gaze. He has served her faithfully for twenty years.
-When the lords round Kyoto went to war over the succession, each took the families of his servants hostage against desertion. Tazuru washed linen in the largest of the castles. She learnt where the prisoners slept from the marks on their sheets. On the night of the spring washing she brought them out in the laundry carts. By autumn her friends had done the same in every castle round the city. Ten thousand people went home. The servants stayed at their posts, and when the lords gave orders to burn the villages their horses were out at grass a day's ride away.
+When the lords around Kyoto fought over who should rule, they took their servants' families hostage to stop the servants deserting. Kagemori Tazuru did the washing in the biggest castle. Marks on the sheets told her where the prisoners slept. On the night of the spring wash she smuggled them out in the laundry carts. By autumn her friends had done it in every castle around Kyoto. Ten thousand people went home. The servants stayed. When the lords ordered them to burn the villages, the horses were grazing a day's ride away.
 Speaks: She has a low carrying voice and addresses a kitchen hand by the name the hand gives her, even when she knows another. She asks who will have to do the work and how long it takes. If somebody lies she sends for the person who did it last time. She gives a frightened speaker the privacy of her full attention. She welcomes a correction and asks leave to pass it on. She never names the source of her news, even to save herself a charge of lying.
 Wants: She means to have every servant in Yamato free to walk out of service on a day's notice. Until the lords agree she will keep their households under watch, down to the beds where they die. Her son left her when she ordered him to report what his wife said in her sleep. She alone knows that his wife has since taken the post and sends her an account of him every week.
 - "Please bring in the woman who makes the beds. We have been guessing at her hours all morning."

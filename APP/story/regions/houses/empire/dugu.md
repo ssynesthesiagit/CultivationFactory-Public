@@ -2,10 +2,10 @@
 name: Dugu of the Open Gate
 order: clan
 size: great
-line: Anybody can eat at the long table of the Dugu. The last ten men who tried to kill the Host lie above it.
-creed: The Dugu say a door that is shut has already been taken. The man outside decides when you may come out. They pulled the gates off their mountain hall and learnt to wrestle in the space between the benches. Now a man with a quarrel can walk straight in and they have him within reach of both hands.
-law: Nobody who comes in is asked their name before they have eaten.
-trial: Get from the foot of the long table to the head in one evening through everybody who sits at it. Swear for a coat of apricot silk, a mattress in the hall and the right to receive guests.
+line: Anyone can dine with the Host, even a man who's come to kill him. Ten of them are buried uphill.
+creed: We feed whoever walks in. We took the gates off our hall so a man with a grudge can come right up to the table. That's where you'll learn to wrestle. Soon you'll be strong enough to lift a man in armour over your head between the benches. Mind the soup. Some of us are still eating.
+law: Let every newcomer eat before you ask their name.
+trial: Start at the foot of the long table. You've one evening to get past everyone seated there and reach the head. Swear to the Dugu and you'll get an apricot silk coat, a mattress in the hall and the right to receive guests.
 host: a tall woman with a boxer's ears and a magnificent singing voice
 wears: a coat of apricot silk over stout trousers with a guest cup at the belt
 gives: a rice wafer bearing their old surname in red bean paste and they ate it
@@ -55,7 +55,7 @@ Above the free bridge on the road from Qianjie the houses have their backs to th
 ## Dugu Changsheng
 The Host | 22 | The Hall of Ten Thousand Guests
 A little way below the summit the porters put down their loads. The Host is coming to meet his guests and will be hurt if they carry anything up the last flight themselves. He comes barefoot at a great pace, a huge man of a hundred and seventy in loose silk the colour of ripe apricots. He laughs out loud at the sight of friends. A stranger gets both hands and the whole of his attention. At dinner the din of the hall carries down to the valley until he puts his cup down. Then the mountain is quiet. A man may see his own sword break against another man's guard and hear nothing. The first voice to be heard again belongs to the person the Host invites to speak.
-When he inherited the mountain, seventeen families held the road to Qianjie between them. A traveller paid seventeen times and might be killed at the last house for having eaten at the first. Dugu Changsheng carried the doors of his hall down to the river and built the first free bridge with them. For six years he went out every morning to carry the first traveller past the seventeen houses on his back. By the seventh year all seventeen were taking their meals with him. Three emperors have offered him a dukedom. To each he offered a chair. Eleven times he has dined with somebody who came to kill him. He buried ten of them with honours.
+When Dugu Changsheng inherited the mountain, seventeen families charged travellers to use the road to Qianjie. Eat with the first family and the last might kill you for it. Dugu took his hall doors down to the river and built the first free bridge. Every morning for six years he carried the first traveller on his back past all seventeen houses. By the seventh year all seventeen families ate at his table. Three emperors have offered him a dukedom. He offered each a chair. Eleven guests have tried to kill him. He buried ten with honours.
 Speaks: He calls a guest by the name they give him after dinner and keeps to it even when their own mother objects. He gives a poor speaker time to get the words out and takes a stammerer's part in a quarrel with great good humour. When a man lies he asks who would suffer if he told the truth. He enjoys a flat refusal and will make room on his bench for the person who gave it. He never asks a frightened guest to turn their back on the entrance.
 Wants: He wants the last of the eleven to come back for breakfast. She is his eldest daughter. She tried to kill him after he welcomed the men who burnt her husband's house and made her sit beside them until she forgave them. He let her go and has kept her place for forty years. He means to give her the mountain if she will come in of her own accord. He knows she will put the doors back up. He has had the bridge rebuilt in stone so she can have the old ones.
 - "Eat while it is hot. You can decide what you wish to be called afterwards."

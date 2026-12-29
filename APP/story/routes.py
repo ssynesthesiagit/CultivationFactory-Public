@@ -1,12 +1,17 @@
 """The Story's pages and calls."""
 from __future__ import annotations
 
+import base64
 from concurrent.futures import Future
 from pathlib import Path
+import secrets
+from subprocess import CalledProcessError
 from threading import Lock
 
 from app.static_build import stamp_source
+from combat import portraits
 from combat.busy import busy
+from combat.tabletop import TabletopError
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -95,9 +100,26 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         except OSError as problem:
             raise HTTPException(503, models.silent(model, problem)) from problem
 
+    @app.post("/api/story/face")
+    def face(body: dict = Body()) -> dict:
+        """Paint somebody as the player describes them. Nothing is kept."""
+        look = (body.get("look") or "").strip()
+        if not look:
+            raise HTTPException(422, "Say how they look first.")
+        seed, framing = secrets.randbelow(2**31), body["framing"]
+        land = mortal.region(body["land"])["looks"]
+        prompt = portraits.portrait_prompt(look, framing).replace("a mountain sect in ancient China", land)
+        try:
+            image = portraits.anima_generate(prompt, seed, framing=framing)
+        except TabletopError as problem:
+            raise HTTPException(503, str(problem)) from problem
+        except (OSError, CalledProcessError) as problem:
+            raise HTTPException(503, "Anima is not available. Try again.") from problem
+        return {"image": "data:image/png;base64," + base64.b64encode(image).decode(), "seed": seed, "framing": framing}
+
     @app.post("/api/story/lives")
     def begin(body: dict = Body()) -> dict:
-        return once(body, lambda: worlds()[body["world"]].begin(body["life"], body.get("party"), body.get("past")))
+        return once(body, lambda: worlds()[body["world"]].begin(body["life"], body.get("party"), body.get("past"), body.get("face")))
 
     @app.post("/api/story/tales/{key}")
     def prepared(key: str, body: dict = Body()) -> dict:
@@ -111,6 +133,13 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         if not one or one["kind"] != "player" or one["state"] == "gone":
             raise HTTPException(404, "That character is not in this world.")
         return game.view(one["data"]["party"], player, before)
+
+    @app.post("/api/story/lives/{player}/face")
+    def keep_face(player: int, body: dict = Body()) -> dict:
+        game = table(player)
+        with game.world.turn, game.world.saving():
+            game.face(player, body if body.get("picture") else None)
+        return {"ok": True}
 
     @app.get("/api/story/lives/{player}/own")
     def make(player: int) -> list[dict]:
@@ -139,7 +168,6 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.get("/api/story/lives/{player}/pictures/{name}")
     def picture(player: int, name: str):
-        """A picture never changes once it is there."""
         return FileResponse(table(player).world.folder / "pictures" / f"{name}.jpg", headers={"Cache-Control": "private, max-age=31536000"})
 
     @app.put("/api/story/lives/{player}/pictures")

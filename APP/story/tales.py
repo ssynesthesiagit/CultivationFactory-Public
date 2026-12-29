@@ -27,15 +27,14 @@ from .world import DAY
 
 AGAIN, OPEN, NEAR = .4, 3, 6  # how often a night brings a dream, how many may be waiting for an answer, and how far above their level a find may lie before it is seldom dreamt of
 
-OPENING = """Open the story, for players who have never heard of this world. {name} is "you". {others} there as well, played by somebody else at this table: say how they look and what they are busy with, never what they say or think. Write four paragraphs, 200 to 290 words together. Whatever has a name of its own is explained in plain words the first time it is named.
-First, in two or three sentences, {place} on this morning, beginning with {first}: what kind of place it is, who lives there, and what one sees, hears and smells first. Only plain facts, nothing that is just talk.
-Then, in two or three, who {name} is, and what brought them here.
-Then, in two or three, the same for {there}.
-Last, in two or three, what kind of {order} the {sect} is, what one learns there, and what a first morning in it looks like.
-Nobody speaks to {name} yet, and nothing happens yet."""
+OPENING = """Open the story, for players who have never heard of this world. {name} is "you". {others} there as well, played by somebody else at this table: say how they look and what they are busy with, never what they say or think. 330 to 420 words together, in short paragraphs. Whatever has a name of its own is explained in a few plain words the first time it is named.
+Begin some time ago, in the life {name} had before, and tell that part in the past tense. First one ordinary day of it: where they slept, what they lived on, who was there, and what they had to be careful of. It begins with {first}. Then the day it was lost, close up, with what somebody said on it. All of this stands in the RECORDS. Take from there the one thread that a stranger can follow and care about, and leave the rest for later.
+Then how a place here came to them, and what they have come for.
+Then now, in the present: this morning in {place}. Say what kind of place it is, and in two or three sentences how it stands with {there}.
+Last, one thing that an older pupil does before their eyes, which no ordinary person can do, and that today is their own first lesson in it."""
 DREAM = " In this night {name} dreamt, and the players have read the dream already, word for word: {dream} Go on with the waking. Nobody explains the dream."
 LESSON = """This passage is the lesson of today, from its beginning to its end, and nothing else comes into it: {lesson}
-Leave out the way there. First, in two or three sentences, where it is held, who teaches it, and who else sits there. Then how it goes, with {name} in the middle of it: what they have to do, and how they get on with it. Last the teacher says outright what there is to understand in it, so plainly that {name} could make use of it tomorrow, and answers what {name} has asked, if they have. Nobody picks a quarrel, and nobody wants anything of {name}. 150 to 200 words, in three paragraphs."""
+Leave out the way there. First, in two or three sentences, where it is held, who teaches it, and who else sits there. Then how it goes, with {name} in the middle of it: what they have to do, and how they get on with it. Last the teacher says outright what there is to understand in it, so plainly that {name} could make use of it tomorrow, and answers what {name} has asked, if they have. Nobody picks a quarrel, and nobody wants anything of {name}. 150 to 200 words, in short paragraphs."""
 ATTENDS = """You read what a pupil at a school does and answer one question: are they at the lesson with that, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (

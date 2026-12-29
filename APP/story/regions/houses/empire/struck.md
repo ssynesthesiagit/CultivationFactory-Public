@@ -2,10 +2,10 @@
 name: Struck Line
 order: clan
 size: small
-line: The Empire struck this family from its books. Their house stands beside the road and every tax collector walks round it.
-creed: The day the Throne crossed us out, its servants lost the power to give us orders. They also lost the power to hear us cry for help. We keep the name they took from us by teaching it to one another, and we answer the first time anybody in this house calls.
-law: Nobody writes down the name of the house and nobody forgets it.
-trial: Have your entry struck from your own village register. At evening tell the family who you are. Those they take in swear for a black sash, a bed under the burnt beams and a place on the search parties.
+line: Join the family the Empire erased and you can walk past any guard. Even screaming, you won't get his attention.
+creed: We go looking for each other because the Emperor's men can't see us. You'll learn to walk straight through a palace full of guards. You could also bleed to death at their feet without one of them hearing you beg for help. Each evening we teach one another the family name the Throne took away. Call it once. We'll come.
+law: Never write our family name down. Never forget it.
+trial: Get your village clerk to cross you out of the register. That evening tell the family who you are. If they'll have you, swear in for a black sash, a bed under the burnt beams and a place on the search parties.
 host: a tall man with silver hair and a burn along his jaw
 wears: a black sash over an undyed coat and a small axe in a leather sheath
 gives: the two halves of their registration slip, and they took one in each hand
@@ -56,7 +56,7 @@ From Shuangta the post road runs straight towards a village of black timber and 
 ## The Remainder
 Lady of the Forty Halls | 16 | The Hall of the Open Roof
 The tax procession comes through the grounds while she is receiving guests. Two files of spearmen part at the foot of her chair, pass to either side and close again. A clerk walks round her trailing sleeve without once taking his eyes off the road. She sits in a gown of gold silk spread out over the black steps, a woman of eighty-four with a full mouth and a straight black fringe cut just above the brows. When she gives somebody her attention the same mercy descends on them. An officer hunting a runaway can come up to the chair and read out a description of the man whose feet he is standing on. The people beside her hold very still. She has only to look away.
-She was nine when the herald read her family out of the Empire. Soldiers burnt all forty halls before lunch. Clerks could no longer see her. Guards looked past her. No law forbade her anything and none protected her. At twenty she walked through the whole palace to put her mother's comb back on the bedside table of the minister who stole it. He woke to find his hair neatly parted and the comb still warm. That morning he freed the servants he had bought after the fire. As word spread through the court, three hundred people came home to their families. They built a village in full view of the road. It appears on no map.
+The Remainder was nine when the Empire erased her family and soldiers burnt all forty halls. From then on palace guards looked straight through her. At twenty she walked past them into the bedroom of the minister who'd stolen her mother's comb. He woke with his hair neatly parted. The comb on his bedside table was still warm. That morning he freed the servants he'd bought after the fire. Word got round the court and three hundred people came home to their families. They built a village right beside the road. You won't find it on any map.
 Speaks: She greets a visitor by giving her full name once, very distinctly, and allows time to learn it. She asks a frightened person whom they wish to have beside them and sends the best rider she has. She believes a servant about the habits of a master. When somebody lies she asks them to repeat the story with the servants left in it. She welcomes a correction, especially to a name. She never asks a person newly arrived from the rolls to remember her until they have slept.
 Wants: Seven men divided the price of her people. She has made five of them stand in the road and give their own names to the herald for erasure. She means to have the other two. Only she knows who took the sixth share. Her elder brother sold the first servants to buy her freedom. He carried her out that morning and for seventy-five years he has come to her room each night to say the family name with her before they sleep.
 - "I saw you look for your wife when they gave you the money. I think you had better tell her first."

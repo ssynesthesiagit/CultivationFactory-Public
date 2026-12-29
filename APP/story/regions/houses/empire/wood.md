@@ -2,10 +2,10 @@
 name: Axeless Wood
 order: sect
 size: great
-line: The forest goes a pace a year towards the capital. Its disciples go ahead to ask people to move their houses.
-creed: An oak will give up a branch to a good argument. For the whole trunk it takes longer, and a man who wants to cut it down generally dies of age before the oak has quite heard him out. Our disciples learn to ask early. Some of the best timber in the Empire is coming down now in answer to their great-grandparents.
-law: No iron comes in under the trees.
-trial: Ask a tree for one branch and pay what it wants. Bring the branch out in your own hands for a coat of bark cloth, a bed among the roots and a share in the annual move.
+line: They move whole villages out of the way of a forest that's marching on the capital one pace a year.
+creed: We get timber for the village by talking trees into giving it up. You'll soon be able to talk an oak out of a branch. Spend your mornings asking for a whole tree and you may die of old age before it answers. Come and see the lovely straight trunks we're getting this year. My great-grandmother asked for those.
+law: Leave all iron outside the wood before you go under the trees.
+trial: Ask a tree to give you a branch. The tree sets the price. Pay it and carry the branch out in your own hands. You'll get a bark cloth coat, a bed among the roots and a share in moving the village each year.
 host: a heavy man in a patched green coat with moss on the shoulders
 wears: a bark cloth coat, buckskin shoes and a wooden knife in a long wooden sheath
 gives: a little bag of soil from under the tree and they put it inside their coat
@@ -55,7 +55,7 @@ A hard day's ride from Donglin, every house in Splinter stands on runners. Each 
 ## Duan Shouke
 The Forester of a Hundred Villages | 22 | The First Foot
 The road fills with people carrying their old folk out to see him pass. He comes on foot behind the oxen, a stooping man with a silver beard tucked into the breast of a green coat. When he stops beside a house and looks up at its owner, the whole weight of the roof settles on his shoulders. The owner can draw a rotten post out with one hand. Once a lord of timber ordered his men to shoot while the forester stood under a granary. Every archer knew somebody who lived in the rooms below it. They put down their bows and went to help him change the posts.
-He was the carpenter who took the first house apart ahead of the wood. The trees arrived before he had a roof over his family again. His wife died of the cold that winter. The next spring he put runners under a house and moved it with the family at breakfast. He spent the next sixty years going ahead of the oaks, teaching the trade to anybody who would feed him. A hundred villages now travel with the wood. In every one the strongest team of oxen belongs to the poorest household, by order of the man who built their house.
+Duan Shouke took his house apart to move it out of the path of the trees. They caught up with him before he got the roof back on. His wife died of cold that winter. Come spring he fitted runners under a house and moved it while the family ate breakfast. For sixty years he walked ahead of the oaks teaching anyone who'd feed him to do the same. A hundred villages travel with the forest now. In each one Duan insists the poorest family gets the strongest team of oxen.
 Speaks: He asks leave to come in, however little is left standing. He calls a young apprentice by their trade and invites them to give the first estimate of the work. He knows to a day how long a job takes and offers a liar the chance to do it in the time they claim. He gives a frightened person his hand to steady them. When somebody objects he asks to be shown the danger and goes there with them. He never hurries a person saying goodbye to a house.
 Wants: He wants a road through the capital wide enough for the forest to pass without a single oak being felled. He has begun buying houses along the route and pulling them down. His only son stood in the doorway of the first one until the men took him away. Duan alone has seen the new survey. Even with the palace pulled down there will be no room for the hospital.
 - "Please take your time. Your mother will know which window she wants beside her bed."

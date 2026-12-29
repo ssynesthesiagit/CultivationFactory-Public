@@ -2,10 +2,10 @@
 name: Zhen of the Covered Bowls
 order: clan
 size: great
-line: The Zhen forget your face the moment you turn away. They can keep your reflection for a hundred years.
-creed: A face can be taught how to receive a husband chosen by one's father. Look down into still water at the moment the two hands meet and see who draws away. We marry on water. We put our questions about the inheritance to our dead in the same way, and sometimes we wish we had left the bowls covered.
-law: Nobody of the house looks directly at a guest when there is a mirror.
-trial: Sit a night before a covered bowl. At dawn describe the person who looked out, without lying to them. Those who swear get a silk coat, a berth over water and a turn carrying the marriage bowls.
+line: The Zhen can keep your reflection for a hundred years. It'll see to it you keep your wedding promises.
+creed: We find out how a bride feels about the husband her father chose. Watch the water when she takes his hand. She's smiling, and down there she's pulling away. You'll learn to keep that reflection alive long after you've forgotten her face. When a family quarrels over a will we can even ask the dead who gets the house. Sometimes I leave the lid on.
+law: If there's a mirror, never look straight at a guest.
+trial: Sit in front of a covered bowl all night. At dawn tell the person who looked out exactly what you saw in them. Tell the truth and swear for a silk coat, a bed over water and a turn carrying the marriage bowls.
 host: a slender woman in wet green silk with a long plait
 wears: a coat of green silk over linen and a square of black cloth for covering water
 gives: a full bowl and they signed away their family name with a wet finger
@@ -55,7 +55,7 @@ South of Wanghai the sea runs a mile inland beneath the houses of Ripple. Here t
 ## Zhen Yueying
 The Lady Behind | 21 | The Long Water
 She receives everybody with her back to them. Her hair is dressed high in the great coils the women of the coast wear for a wedding, and the ends of her sleeves lie in the sheet of still water that fills the hall. In the water she faces her visitors. It is to this woman that they speak. When she looks up at a man his reflection takes a step towards her and he feels the extraordinary ease of having put down his whole weight. He could stand there all day. The admirals of the eastern fleet have themselves tied by the waist to men outside the hall before they go in to ask for a fair wind.
-At nineteen Yueying was sent to marry the man who had blockaded the coast. He had promised to let the rice boats through on their wedding day. She wrote the terms on water and when he leaned over to sign, his reflection stayed to see them kept. For nine years it called him out of bed whenever a single boat was stopped. By the time he died every harbour on the coast was open to grain. Yueying is a hundred and sixty now. Half the great marriages of the Empire are written on her water. None of the parties has ever disputed a word of them.
+At nineteen Zhen Yueying was sent to marry the man who'd cut off the coast from its rice supply. He promised to let the boats through on their wedding day. Yueying wrote the agreement on water. He bent to sign it and walked away without his reflection. For nine years it got him out of bed every time anyone stopped a rice boat. By his death grain could get into every harbour. Yueying is a hundred and sixty now. Half the great marriages in the Empire are written on her water. Nobody's ever disputed a word.
 Speaks: The woman in the water speaks first. She has a low, carrying voice and likes to hear how people met. When somebody lies she asks their reflection to go on with the story. She will sit on the floor with a frightened maid and show her how to draw her reflection back by the hand. She hears an objection with pleasure, especially when it comes from the woman on the bank. The latter speaks seldom, always with great courtesy, and insists on hearing from both families who will look after the couple when they are old.
 Wants: The woman in the water wants every husband on the coast to feed and house his wife even if he puts her away. She means to keep each man's reflection to enforce the terms until he dies. The woman on the bank has spent nine years trying to prevent her. Their own husband came down to the water every day of his last illness to ask for his reflection back. The woman on the bank gave her word he should have it. The other refused. Only the two of them know that he died reaching down for his own hand.
 - "You told me how much he gave your father. I asked what you liked about him."

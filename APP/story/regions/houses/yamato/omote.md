@@ -2,10 +2,10 @@
 name: House of Omote
 order: clan
 size: middling
-line: Wear a dead dancer's mask and her feet will teach you every step. She remembers who killed her, too.
-creed: Somewhere in the family there was a woman who could cross that roof in the rain. Her feet went on the funeral fire with her. Her skill and her wishes live in the mask carved when she died. We train until our bodies can bear what our ancestors knew how to do.
-law: Nobody fights with their own face.
-trial: Wear a dead stranger's mask through the night. Answer to their name and give the mask back at dawn. Earn a grey silk jacket, a bed by the drums and the care of one ancestor's mask.
+line: Put on a murdered dancer's mask and she'll teach you every step she knew. She can pick out her killer too.
+creed: We can teach you to run along a wet roof the way your great aunt did. When she died we carved her a mask. Put it on and her feet are yours. We spend hours every day strengthening your ankles for that first run. Before you try it, find out where she always wanted to go.
+law: You must wear a mask whenever you fight.
+trial: You'll spend the night wearing the mask of a stranger who died. Answer whenever anyone calls their name. Hand it back at daybreak for a grey silk jacket, a bed beside the drums and an ancestor's mask to care for.
 host: a handsome man with long earlobes and a pinched red mouth
 wears: a grey silk jacket pieced at the elbows and a mask of cheap paulownia in a bag
 gives: a comb with a single tooth and they drew it once through their hair
@@ -55,7 +55,7 @@ A roof covers the street from the coach yard to the castle stair. Dancers from K
 ## Omote Chigusa
 The Lady of the Last Dance | 18 | The Bridge of Six Boards
 The first person out on the bridge is a grey-haired dresser. He holds out his arm and Chigusa steps down from the rail onto it, light enough at twenty-eight to make the court ladies fear for her in a wind. She wears black silk sewn with hundreds of white pine needles. Her face is her own. When she looks into the eyes of a masked dancer the dead person has to give way. For the first time in thirteen years the judge spoke in her own voice on this bridge. Her sons stood up at the sound and neither knew what to call her.
-Chigusa was born to dance the part of a maid who opens a gate. On the night of the Kyoto rising she opened it for six hundred court dancers fleeing the palace. The rebel captains had put on the masks of the founders of their schools. No pupil could bring a blade against a teacher. Chigusa walked the length of each company and made the men inside look out through the eyes of the wood. By dawn the dancers had taken every captain alive. Since then every court dancer may demand to see the living face of a commander before obeying an order to kill.
+Chigusa had one job in the dance. She played the maid who opened the gate. During the Kyoto rising she opened it for six hundred dancers escaping the palace. The rebel captains wore the faces of the teachers who founded the dance schools. How could a pupil strike a beloved teacher? Chigusa walked through each company and made the living men show their eyes through the wooden faces. By dawn the dancers had captured every captain alive. Now any court dancer ordered to kill can insist on seeing the commander's own face first.
 Speaks: She speaks in the clear low register a dancer uses to reach the people standing at the back. To a servant she gives her name and waits to hear theirs. She asks who chose the part and who gets the fee. She lets a frightened speaker turn away from her. When she hears a lie she asks the speaker to try the line in their own voice. A contradiction delights her if it comes with a witness. She never finishes another person's sentence, even when she knows it by heart.
 Wants: She wants every living dancer free to refuse the part assigned at birth. To win that freedom she will burn the masks of all who insist on coming back. Her elder sister chose to spend her life wearing their mother's face. Chigusa made her take it off and her sister left that night. Only Chigusa knows that for the last year her sister had been speaking in her own voice and had simply come to sound like their mother.
 - "You have looked at the paymaster twice. Please let him go outside before you answer."

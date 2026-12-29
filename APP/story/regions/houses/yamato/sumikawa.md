@@ -2,10 +2,10 @@
 name: House of Sumikawa
 order: clan
 size: middling
-line: A Sumikawa tattoo gives you the strength of the beast you wear. In a wrestling match it can change sides.
-creed: The road is written on a porter's soles. We can put it on a soft foot and train the new porter to walk it. The beasts we draw live on the skin and lend us their strength. They can cross from one person to another at a touch. We show our marks so everybody knows what we carry.
-law: Nobody may cover a mark.
-trial: Spend a night telling the needle mistress what to draw and what you did to earn each line. Tell the truth and win a cutaway coat, a mat by the drying frames and a brush to scrub backs.
+line: A tattoo from Needle Street lets you wrestle with a bear's strength. Mind you, the bear can climb onto your opponent.
+creed: We give new porters the feet of old hands. Take a print from a veteran's soles and you'll learn to put every mile he's walked onto a pair of tender feet. Then we let you draw your first living beast. It'll lend you its strength as long as it stays on your skin. Be careful who you shake hands with.
+law: Keep every mark on your skin in plain sight.
+trial: Tell the needle mistress what you want on your skin. You've got all night to explain how you earned every line. An honest account gets you a cutaway coat, a mat beside the drying frames and a brush for scrubbing backs.
 host: a thickset woman in blue spectacles with a wren tattooed above her lip
 wears: a cotton coat cut to show the marks, a roll of brushes and a horn mirror
 gives: a little square mirror of polished horn and they looked at their new work in it
@@ -55,7 +55,7 @@ The first tattooists of Sakaitsu rented the sunny bank where the laundries bleac
 ## Sumikawa Isayo
 The Lord of Needle Street | 18 | The Turning Stand
 The washerwomen bring the long benches down to the river when Isayo comes to hear a case. By the time she reaches the stand both banks are full. She is fifty-four, in black silk cut away from shoulder to wrist to show the names of the people she has released from service. When she turns her eyes on a mark the ink rises high enough for a blind reader to feel the original strokes beneath every correction. The first time she looked at a general's breast in public he took off his sword and handed it to the washerwoman who had taught him his letters.
-She learnt her trade taking prints of the dead for their families. After a winter of wrecks she found the same debt on the arms of forty drowned sailors. The shipowners of Sakaitsu had been copying a single loan onto every hand they hired. Isayo made them stand on the riverbank and read the first writing aloud. By the end of the summer eight thousand sailors had their wages back. They bought her the black castle. Now a shipowner who wants credit in Sakaitsu must show both arms to a reader chosen by the crew.
+Isayo made prints of the dead for their families. One winter the sea brought her forty drowned sailors with the same debt written on their arms. The shipowners of Sakaitsu had charged every sailor they hired for a single loan. Isayo lined the owners up on the riverbank and made them read the original debt aloud. By summer's end eight thousand sailors had recovered their wages. They bought her the black castle. To borrow money in Sakaitsu now, a shipowner has to bare both arms for inspection. The crew picks the reader.
 Speaks: She has a rich, unhurried voice. She calls a washerwoman by the name of the first boat they worked together and thanks her for coming before asking her to read. She asks a liar to show her where the needle went in. If somebody is afraid she tells them exactly what she will find and waits for leave to look. She gives a challenger her own arm to examine first. She never says that a stroke can be undone.
 Wants: She wants every prison mark and debt in Yamato read back to the first stroke. She will break the seal on pardons and send free people back to prison to do it. Her eldest sister Okoto has worn a carp over a prison bar for years. Only Isayo knows that the first debt she exposed on the dead sailors was put there by their own father. She carries his signature beneath the names of the freed men. Her sister has stopped coming to dinner since she recognised it.
 - "You have offered your left hand to every person on this bank. Please show me the right."

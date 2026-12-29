@@ -2,10 +2,10 @@
 name: Reed Lake Nets
 order: clan
 size: small
-line: They will come out for you in any weather. Afterwards they will teach you to swim for somebody else.
-creed: In the iron winter the herds died for want of grass and the fish went on eating one another under the ice. We fed eleven clans on credit. Each knot on our cord stands for a debt. A fisher who knows which knot belongs to which khan could trade those debts for votes and choose the next Great Khan.
-law: Put out for every cry in fog, even one in your own voice.
-trial: Swim out to a pair of horses with an overturned hide boat between them. Right the boat and come ashore with the net still full. Earn a greased coat, a mat under a boat and a turn on rescue duty.
+line: Eleven clans owe these fishers a winter's worth of dinners. Collect in votes and you could choose the next Great Khan.
+creed: We swim out for anyone who calls, in weather that'll sink a boat. You'll learn to part the water and draw a swimmer towards you. On shore we'll teach you who owes us for the winter we fed eleven clans on fish. Each knot in this cord is a debt. Learn them all and you could pick the next Great Khan.
+law: Go out for every cry in the fog, even if you hear your own voice.
+trial: Swim to two horses caught on either side of an overturned hide boat. Turn it upright and get back to shore with the net full. You earn a greased coat, a mat beneath a boat and a turn on rescue duty.
 host: a square young woman with short braids and a swimmer's heavy shoulders
 wears: a short greased coat with a bone netting needle tucked into the sash
 gives: a strip of hot fish skin, and they ate it from her fingers
@@ -49,7 +49,7 @@ wants: beasts plants
 ## Fish-Khan Zagas
 The Khan of Eleven Suppers | 9 | The Upturned Fleet
 The first man to recognise him generally calls out that he knew by the smell. Zagas laughs, and the great men who have come to buy fish laugh too. They see a merry man of forty-one in a dripping coat, with a little casting net for a cap. Then a woman brings him a drowned man. Zagas looks into the man's face and draws the water up out of him. It comes in a clear thick rope, twists once round the khan's wrist and falls at his feet. The man coughs. When Zagas looks up at the buyers each feels the tea he drank at breakfast rise to the back of his tongue. They take off their caps. He asks them to help him dry the man.
-He used to carry fish to the tents too poor to own a net. In the last iron winter a sheet of ice covered the grass and the sheep died on their feet. His own people could live by fishing through holes in the ice. The other eleven clans came to him for food. He gave them the whole winter store on credit, and sent his swimming horses over the ice with the loads. When the ice broke he drew a lane of smooth water through the moving floes. Every boat on the lake followed him out to fish for the next day's dinner. Every night until the grass came through they did it again.
+Zagas used to deliver fish to families who couldn't afford a net. Then ice sealed off the grass and sheep died standing up. Eleven clans came hungry to the lake. His own people could fish through the ice, so he lent out their entire winter supply. His swimming horses hauled it across the lake. When the ice broke up, he drew a smooth stretch of water through the drifting slabs. Every boat followed him out to catch tomorrow's supper. They went out again every night till the grass grew back.
 Speaks: He enjoys a good story and gives the teller all the time they need, especially if they are telling it against him. He asks a liar to come a little way in the boat and tell him again without the audience. He knows how much a frightened person wants to be believed and says at once which part he believes. He asks the youngest hand what the work would cost and takes their figure over a captain's. He will thank a man for correcting him and let him have the boat to try it his way. He never calls anybody a coward, even in fun.
 Wants: The debt of eleven clans fits round his wrist on one knotted cord. Riders have offered to collect it in votes to declare the missing Great Khan dead and put Zagas in his saddle. He is horrified that a man could buy the whole Steppe so cheaply. He pays the rack keepers to gather every surviving borrower quietly. Before the riders can call an assembly he means to cut every knot in front of them. His sister sold her horses to pay the winter crews. When he told her she would get nothing back she took her sons and left him.
 - "You had better eat first. I can hear your stomach from here, and it has a much better case than you have."

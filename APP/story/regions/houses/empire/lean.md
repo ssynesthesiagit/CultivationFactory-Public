@@ -2,10 +2,10 @@
 name: Lean House
 order: sect
 size: small
-line: The Lean House once took away the hunger of all Jiubao. Ask how many people remembered to eat.
-creed: A general can lead a thousand hungry men by the smell of millet cooking. We learn to sit still while dinner goes past so we can choose whom to follow. Our masters can draw the wish for food out of a whole town into a tablecloth. They keep that cloth under lock and key.
-law: They eat once in three days and nobody eats in front of another.
-trial: Sit from noon to dawn at a laid table while the cooks describe each dish. Touch nothing and rise hungry for a white hemp robe, a mat in the linen room and a cloth to keep clean.
+line: They can take away a whole town's hunger. In Jiubao some people never thought to eat again.
+creed: We can take away the hunger that makes a man join an army for a bowl of millet. You'll start by letting dinner go past your nose while you sit quite still. In time you'll learn to draw every last pang of hunger in a town into a tablecloth. Ask the widow why we keep ours locked away.
+law: Eat once every three days. Never eat in front of anyone else.
+trial: Sit down at noon to a table full of food. Until dawn the cooks will tell you all about each dish. Touch nothing. Get up hungry and take a white hemp robe, a mat in the linen room and a cloth to keep clean.
 host: a beautifully dressed old man with quite transparent ears and a small chin
 wears: a bleached hemp robe with long close cuffs and a folded square of linen next to the skin
 gives: a length of white thread for marking the days, and they tied the first knot in it
@@ -55,7 +55,7 @@ White lengths of linen dry on the hedges of Bare Board. Beyond them stand the gr
 ## An Qiusui
 The Widow of Bare Board | 16 | The White Parlour
 The great landowners of Jiubao still rise when An Qiusui passes a window on her way to the White Parlour. She was a tenant on their fathers' land. She comes in on the arm of whichever of them has walked furthest to see her and gives him the first chair. At ninety she has the fine bones of a very old bird and wears the close white hemp of a beginner. Under her regard the strongest desire a person has falls away entirely. A hungry man can think clearly about the price of grain. A father can hear the sentence on his son without asking for mercy. She can leave him like that.
-Fifty years ago the last grain carts reached Jiubao six weeks before the harvest. An Qiusui was washing linen for the lord who owned them. She drew the hunger of the whole district into his longest tablecloth and made him sit with her while she divided the grain by household. It lasted until the millet ripened. Then she went from door to door giving people their appetites back. In some houses the portions still stood beside the beds. She buried her husband that summer. The owners gave her the hall where she had divided their grain and she opened the Lean House.
+Fifty years ago Jiubao's last grain carts came in six weeks short of harvest. An Qiusui washed linen for the lord who owned the grain. She drew the whole district's hunger into his longest tablecloth. Then she made him sit beside her while she shared out the grain among the households. It lasted till the millet ripened. When she went round giving everyone their appetite back, she found bowls still full beside some beds. She buried her husband that summer. The owners gave her the hall where she'd shared out the grain. That's where she opened the Lean House.
 Speaks: Her voice is deep and a little rough. She asks a labourer how much he took home and a landlord how much he kept. She says please even when she is asking for the keys to an estate. She makes room beside her for anybody who is afraid. When she hears a lie she asks who can afford to tell the truth. She gives a dissenter the first chance to divide the next sack. She never finishes another person's sentence for them.
 Wants: Another harvest is failing. She intends to take away the desire to own land from every lord in the villas until they have signed the fields over to their tenants. She has told nobody that her husband's appetite never came back even when she put the cloth into his hands. She knows the lords may lose all interest in the land their families depend on, even the wish to see it sown.
 - "I have eaten at your table. I know what you can spare."

@@ -2,10 +2,10 @@
 name: First Cup Household
 order: court
 size: great
-line: The yakshas of the white avenue will defend you against an army once you have tasted their tea.
-creed: A conqueror could never ask a prisoner to leave his sword outside and sit beside his brother's killer. We ask it every evening. Each guest knows that the best swords in the south will come out for him if he so much as calls for help. They will come out for his neighbour too.
-law: If a caller admires anything in your room, send it to theirs.
-trial: Find a poor traveller a title so just that the god in the first cup seats them above a prince. Win a silk sash, a mat in the dressing room and a turn at the kitchen door.
+line: One sip of tea puts the finest swords in the south at your service. Mind who else gets a cup.
+creed: We take our guests' swords at the door. You'll learn to handle a blade well enough to defend anyone who drinks our tea. Then comes the hard part. Tonight a man may sit down beside his brother's killer. You'll have to pour for both. If either draws a knife, be quicker than he is.
+law: If a visitor admires anything in your room, send it to their room.
+trial: You must give a poor traveller a title they truly deserve. Impress the god in the first cup enough to seat them above a prince. You'll earn a silk sash, a mat in the dressing room and a turn at the kitchen door.
 host: a stately yaksha woman with blue-black hair down to her heels
 wears: a saffron silk sash over fine cotton, with a temple lamp and a little scent bottle
 gives: a pair of peeled almonds, and they ate one and offered her the other
@@ -49,7 +49,7 @@ wants: relics
 ## Lord of the Doorstep Shvetaka
 The Handsomest Man in the South | 16 | The Throne Room of the First Cup
 When the palace doors swing back, the kings who have come to complain about their seats rise and offer theirs to him. Shvetaka thanks them each by name and goes down on one knee to pour. The handsomest person present serves the tea. In fifty years he has had it poured for him once, on the day his daughter married. He has the high cheeks of the orchard yakshas, hair so black it shines blue and the easy movements of a young man in his first silk. When he looks up into your face you smell supper cooking in the house where you were happiest. Men who sold that house to go to war have had to be helped to their seats.
-At fifty-one he kept the last tea stall on the white avenue. Two armies came down it from opposite ends to fight for the palace. Shvetaka took the kettles off the fire and went out between the lines. He offered to serve the bravest man first. By the time the officers had settled who that was, his kin had laid places for twelve thousand. Once the men drank they were guests and he was bound to protect each from the other. For six weeks he fed them out of the family orchards. Then the rains took the ford and the kings called their men home. Both generals yielded the palace to the keeper of the stall.
+Shvetaka was fifty-one and ran the last tea stall on the white avenue. Two armies marched towards him from opposite ends, each out to take the palace. He walked between them with a kettle and offered the first cup to the bravest man. The officers argued long enough for his family to set twelve thousand places. Once the men drank, he had to defend each guest against the others. For six weeks they ate their way through his family's orchards. Then rain washed out the ford. The kings called their armies home and both generals handed Shvetaka the palace.
 Speaks: He speaks with great pleasure to the person nearest him and will move his seat down a long table to finish a conversation with a servant. He asks frightened people what they would like to eat and waits for the answer even in a burning house. He tells a liar precisely whom they are trying to spare. When contradicted he asks his opponent to introduce him to the people who will suffer if he gets his way. He pays those calls himself. He never asks a guest to leave. As a boy he turned one away and heard the man knocking under his bed for a year.
 Wants: One general has stayed nineteen years. He draws the pay of eighty dead officers and hires men with it to take the palace back. Shvetaka paid the cook to invite all eighty widows to tea. As fellow guests they can make the general hear their claims before he draws another copper. Shvetaka's daughter married the general to keep the peace. She has begged her father to let her get her husband away first. He alone knows that the men have been paid to cut her throat if she tries. He has asked her to bring her husband in on her arm.
 - "You have come all this way to see whether I have grown old. Please come nearer."

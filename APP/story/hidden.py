@@ -12,7 +12,7 @@ from . import atlas, folds, mortal, roads, standing
 
 CORNER, DEEP = 1 / 40, 1 / 4
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}. Whoever wants to go in has to go {by}, and {name} has not done so: they stand outside, before the first step of it, and see through the opening what there is to see. {about} Before it sits {who}. They found it two days ago, have not dared to go in alone, and tell what they have seen go in and come out since then. \
-Leave nothing out of what can be seen here, and make it neither milder nor worse. 120 to 180 words, in three paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
+Leave nothing out of what can be seen here, and make it neither milder nor worse. 120 to 180 words, in short paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
 SAT = "{looks} Found {title} before anybody else, and has sat before it since then"
 
 ON = """Somebody is in a room in a story. Are they doing something meant to get them on, even if it comes to nothing? YES for an attempt to get through. NO for looking, talking, resting, waiting to see or trying some small thing to find out what it does.

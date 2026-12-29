@@ -2,10 +2,10 @@
 name: House of Narukami
 order: clan
 size: great
-line: The Narukami beat the hill drum to bring rain to the rice fields. Across the ridge people pay them to stop.
-creed: When thunder speaks the sky is listening. Answer quickly enough with a drum and you can call down rain on a field you name. A farmer cannot carry a drum all day, so we teach him to slap his belly hard enough for the sky to hear him.
-law: Every thunderclap is answered at once, whatever one is doing.
-trial: Beat the great drum on the hill through a storm until it strikes back hard enough to lift you off your feet. Earn a red belly band, a mat under the eaves and work measuring rain on the farms.
+line: They can call down rain on a single rice field. A good drummer can do it by slapping his belly.
+creed: We bring rain to farmers who need it. When you hear thunder, beat the drum straight away and name the field you want watered. Miss a beat and the sky stops listening. You can't carry a drum all day out in the rice fields, so roll up your shirt. Let's see how loud a noise you can make with what you've got.
+law: Whatever you're doing, answer every clap of thunder immediately.
+trial: Climb the hill in a storm and beat the great drum. Keep going until it hits back hard enough to knock you off your feet. You'll get a red belly band, a mat under the eaves and work measuring rainfall on the farms.
 host: a brown little woman with a magnificently deep chest and yellow front teeth
 wears: a short coat of striped hemp, a red band over the navel and two pearwood beaters
 gives: a lump of ginger preserved in the first rain of summer and they bit it in half
@@ -55,7 +55,7 @@ A sunny fold in the hills above Kitamori where the snow comes off early. Around 
 ## Narukami Chisato
 The Lady of the Summer Rains | 22 | The Measuring Porch
 The people of Kitamori can hear her speak from the hill. Those who climb it to meet her are often astonished at how young she is. She comes running up the outside stair from the fields, a strong woman of twenty-five with a heavy black plait and the long white train of a Speaker gathered over one arm. The older Speakers rise together. When she looks directly at someone the rain over their head stops in the air. They can walk between the drops. Once she kept the rain above a marching army there until its general came up the hill to say where he meant to winter his men.
-At nineteen Chisato was measuring rain on the lower terraces when the dam above Kitamori broke. Her father had called a storm to fill the reservoir and had died at the drum before he could call it off. She climbed the hill against the water and held the rest of the storm in the air for two days while the town got out. Then she walked it over the ridge and let it fall on her own family's land. There is a lake there now. Every summer the people of Kitamori come up to plant rice for the families who lost their farms.
+Narukami Chisato was nineteen and measuring rain on the lower terraces when the dam above Kitamori burst. Her father had called a storm to fill the reservoir. He died at the drum before he could stop it. Chisato fought her way uphill through the water. For two days she held the rest of the rain in the sky while the town escaped. Then she walked the storm over the ridge and emptied it onto her family's land. It's a lake now. Every summer the people of Kitamori come up to plant rice for the families who lost their farms.
 Speaks: She has a clear low voice that reaches the back of a crowd without effort. She asks a petitioner to show her where they live from the porch. She knows the farms well enough to tell a liar what grew there last year. She thanks anyone who catches her in a mistake and sends the correction down the hill in her own voice. To a frightened labourer she speaks of the work they have done together. She never lets a lord answer for his tenants.
 Wants: She wants to cut a channel through the ridge so that no storm can drown Kitamori again. It will take the water straight through the other valley's oldest village. Her mother has gone to live there and promised the villagers that her daughter will hear them before she starts. Chisato alone knows how far the diggers have already come from this side. She hears their picks through the floor when she lies down at night.
 - "Please come to the rail. I can see your house from here and I should like to know which room is yours."

@@ -2,10 +2,10 @@
 name: Guild of the Long Walk Home
 order: guild
 size: middling
-line: The guild rings a little bell at dusk and the dead get up to walk home for burial.
-creed: Everyone who dies on the road deserves a grave at home. Put the directions on a strip of paper across a dead traveller's brow and they will follow a bell all night. They think they have been asleep. Tell them the truth and their legs give way. Then somebody has to carry them the rest of the way.
-law: Nobody tells the dead that they are dead.
-trial: Take a dead traveller over the hill by night and answer the questions on the way. Bring the traveller in on foot for a straw hat, a day bed and work at the tail of the line.
+line: They get dead travellers home for burial by ringing a little bell. The dead walk the whole way.
+creed: We bring home people who die on the road. At dusk you'll write directions on a strip of paper and lay it across a dead traveller's forehead. Ring your bell and he'll get up and follow you till dawn. He thinks he's had a nap. Tell him what really happened and his knees will buckle. How far can you carry him?
+law: Never tell a dead person they're dead.
+trial: Lead a dead traveller over the hill tonight. You'll have to answer their questions along the way. Get them there on their own two feet and you'll earn a straw hat, a bed for daylight hours and work bringing up the rear.
 host: a bandy little man with a white moustache waxed against the wind
 wears: a split travelling coat and a broad straw hat with spare chin strings inside the crown
 gives: a twist of salt and they took a pinch and put the rest inside their cheek
@@ -55,7 +55,7 @@ A scatter of sunken courtyards where the roads out of Huangjing part round a lon
 ## Boru of the West Ferry
 First Bell of the Dust | 18 | The Long Map
 A great many people in Huangjing can still pick out his step in the street. They heard it coming up the path on the night their sons came home. Boru walks into the hall at the head of the last line before dawn. He is a tall man of sixty in a white travelling coat, with the clear brown skin of a man who sleeps through the day. He turns to look at the living and each hears a voice they loved calling from the road. Even the route mistress gets to her feet and goes to the door. He lets them listen until the last voice has called twice.
-He used to ferry tea across the western river. After the defeat in the Dust the army paid him to sink the barges carrying its dead. The officers feared what the city would do if it saw how many men they had lost. Boru took the first barge across, rang the landing bell and began to walk. For eleven nights he led the dead through the city in the order in which they had enlisted. Their families counted nine thousand men. The governor fled before the last company came through. Ever since, a soldier's pay has included the price of a journey home.
+After the defeat in the Dust the officers paid Boru of the West Ferry to sink the barges full of dead soldiers. They didn't dare let the city count its losses. Boru used to ferry tea across that river. He took the first barge over, rang the landing bell and set off on foot. For eleven nights the dead followed him through the city in the order they'd joined up. Their families counted nine thousand. The governor fled before the last company arrived. Now every soldier's pay includes the fare home.
 Speaks: He talks to a roomful of people in the carrying voice of a ferryman calling across open water. To one person he speaks very gently. He asks a new walker whose voice they heard and remembers the answer for years. He walks beside anyone afraid to approach him. He asks a liar to draw the journey on the floor and points to the place where the lie began. He likes being corrected on a distance. He never tells a family that somebody died easily unless he saw it himself.
 Wants: He means to bring back the men who died fighting against the city too. The road goes through the estates of officers who have built summer houses on the graves. He has bought enough of their debts to turn their families out. His eldest son died at the ferry trying to stop the first barge. Only Boru knows that his son was carrying the order to sink it and that he understood his father's refusal perfectly.
 - "I know that voice too. She used to sing to keep the horses quiet."

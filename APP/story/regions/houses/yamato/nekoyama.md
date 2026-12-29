@@ -2,10 +2,10 @@
 name: House of Nekoyama
 order: clan
 size: small
-line: Nine cats to every islander. The ones with two tails give orders while the lord sleeps. It has been six years.
-creed: The Nekoyama learn from their cats how to dodge a blow and strike back with an iron claw on each hand. We practise by dodging falling roof tiles. A cat can sleep through the whole lesson and still be round the corner before the first tile lands. We follow the cats across the rooftops to guard the island, watching for raiders coming in among the fishing boats.
-law: Nobody moves a sleeping cat.
-trial: Sit up all night in the sight of the oldest cat and tell her honestly what you came for. If she likes the account you get a blue jacket, a share of a quilt and a stretch of roof to patrol.
+line: The cats command the island guard. Only the ones with two tails can give orders, and the lord's been asleep for six years.
+creed: We watch the fishing boats for raiders. You'll patrol the roofs with a cat who can warn you the moment a stranger steps aboard. Try keeping up with her. We drop tiles at you till you can dodge one and catch the next between your iron claws. There are nine cats to every islander. You'll have plenty of teachers.
+law: Leave every sleeping cat exactly where it is.
+trial: Sit where the oldest cat can see you all night. Tell her the real reason you're here. If she likes your story, you get a blue jacket, part of a quilt and your own stretch of roof to guard.
 host: a dark woman with a white forelock and two splendid black eyes
 wears: a blue jacket with a pair of iron claws in pockets inside the cuffs
 gives: half a grilled horse mackerel and they ate it down to the bone
@@ -55,7 +55,7 @@ Between Minashio and the open sea lies a little island with a castle at the high
 ## Nekoyama Munetaka
 The Sleeping Lord | 16 | The Lord's Elbow
 For six years the lord of Fish Bones has lain on his side facing the sea. A line of captains waits outside his room on the chance that he will speak today. At forty he is still a beautiful man, though his cheek has worn a deep hollow in the pillow and his wedding coat would go round him twice. A visitor kneels at his elbow. When he gives that person his attention every cat on the island turns to look at them. Then he speaks through the nearest one. Men who have come with armed crews to take his island have heard their names called from inside their own coats.
-He was keeping the drying racks when two armies landed to fight for the island. A cat fell asleep in the gate. Both captains had sworn to respect the law of the place and their men stood in the rain for three days. Munetaka spent those days ferrying the islanders to safety. On the third night he lay down beside the cat and sent his voice out through every cat in both camps. He read each company the orders its officers had given for the killing of prisoners. By morning the men had put their captains in irons. The islanders came home and carried him up to the fort in his sleep.
+Munetaka tended the fish racks when two armies landed to fight over the island. Both captains had sworn to obey local law. Then a cat went to sleep in the gateway. For three days the troops stood in the rain while Munetaka ferried the islanders away. On the third night he lay beside the cat. Every cat in both camps spoke in his voice. Each company heard its officers' orders to kill prisoners. By morning the soldiers had chained up both captains. The islanders came back and carried Munetaka up to the fort without waking him.
 Speaks: His voice is light and quite distinct even from a very small mouth. He asks after the health of the people who brought a visitor across. A nervous messenger can give an account with the cat sitting comfortably in their lap. He lets a liar hear how the same event looked from the windows across the street. He thanks a kitchen hand who contradicts him and asks what he missed. He never makes a person kneel once they have begun to speak.
 Wants: He wants every ship within a day's sail to carry a cat through which he can hear the orders given on board. He will close the harbour to those that refuse. His wife took the last boat to Minashio when he told her what she had said in private to her sister. He alone knows how to wake himself. He could do it tonight by calling all the cats home at once, leaving the island blind until morning.
 - "Please put me on the table. I should like to see the chart."

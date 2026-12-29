@@ -2,10 +2,10 @@
 name: Unfinished Game
 order: sect
 size: middling
-line: Stand on a square in the forest above Donglin. Put your left foot forward and a regiment goes over a hill.
-creed: Our founders played a game of war on a board, one commanding Black and the other White. Both died reaching for the same piece, a little wooden horse. The two sides have been playing that game ever since. We take the place of the pieces and learn to move in formation. One step here can turn a real army on a distant road. We have marched men to their deaths by accident, so we teach every player to look ahead.
-law: A piece once touched must be moved, and whoever says they will do a thing must do it.
-trial: Stand as a piece on the great board. Bargain with Black and White for a square you can hold until nightfall. Win a coat in your chosen colour, a mat and the dawn watch. Captured pieces spend a year away.
+line: One step on the great board above Donglin can send a regiment over a hill miles away. Check the other side first.
+creed: We move armies from a clearing in the forest. You'll be one of the pieces on our board and drill with the others until a single step can turn a whole column on a distant road. Black and White have played on since both founders died reaching for the same wooden horse. We've killed men by mistake. Find out where your next step will take yours.
+law: Move any piece you touch. Do whatever you say you'll do.
+trial: Take your place as a piece on the great board. Bargain with Black and White for a square you can hold till nightfall. Hold it for a coat in your chosen colour, a mat and the dawn watch. Get captured and you spend a year away.
 host: a very broad old man with two neat partings in his hair
 wears: a sleeveless coat of black or white hemp and a flat wooden man on a thong
 gives: a wooden man cut down the middle, and they took the half in their colour
@@ -55,7 +55,7 @@ Two inns face each other across a chalk line in the oak woods half a day above D
 ## Cen Jingshu
 The First Hand | 18 | The Gallery of Fingers
 A man in a white summer gown comes down the steps among the spectators. At the sight of him the two captains step back from the rail. There is a sound of marching so loud that strangers look round for the army. It comes from under the feet of the person Cen Jingshu has chosen to address. One can feel through the boards how many men will have to walk if one gives an order here. The old man waits for the listener to get used to the weight of them. He has worn White for eighty years. Black elected him to his office.
-He used to carry stretchers for the army at Donglin. During the retreat from the eastern forts he saw a company turn and walk back into a fire each time a player on the hill repeated an opening. He climbed to the board and stood on the square himself. For nine days he held it while the wounded came down the road behind him. Then he made the players of both colours walk that road with the families looking for their dead. Since that march every general east of Donglin sends him the route of an army before it sets out.
+Cen Jingshu carried stretchers during the retreat from the eastern forts. He saw a company turn and march straight back into a fire. Every time a player up on the hill repeated his opening moves, back the men went. Cen climbed up and planted himself on the square. He stayed there nine days while the wounded got away down the road. Then he made both sides walk that road with the families searching for their dead. Ever since, every general east of Donglin sends Cen the route before his army sets out.
 Speaks: Give him a clear carrying voice and time to hear the answer. He asks for distances in days on foot. To a frightened recruit he offers the chance to show him on the board. A general caught lying must bring the last man in the column to give his own account. He welcomes a correction and always names the person who made it. He never finishes another person's sentence, however long the pause. He knows precisely what a promise costs here.
 Wants: He wants the eastern roads closed to every army until its foot soldiers vote to march. He can do it by occupying the right squares with players pledged to stay for life. His wife took the first square. For twenty years he brought her meals and last winter she died there. Only he knows that in her last week she asked to be taken off and he refused.
 - "Please count the journey back as well. Most of them have homes."

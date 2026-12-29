@@ -2,10 +2,10 @@
 name: Hanging Hive
 order: sect
 size: small
-line: Halfway down the cliff, families keep bees in the coffins of their dead. The honey pays for the burials.
-creed: A bee comes home dusty with pollen and dances the way to a flowering tree. A thousand others follow her there. Our queen lives outside the Hive and gives us no orders. When any of us wants something done we dance it on the shelf. The others vote with their feet. Even the man who leads us must dance alone until somebody joins him.
-law: Every birth, every death and every lie is told to the bees on the same day.
-trial: Go down a rope ladder over the lip of the cliff and ask the bees for a comb. Bring one back for a yellow wrap, a berth in the rock and the daily telling of the village news.
+line: Nobody can order these honey sellers about. To get the village behind you, dance alone on a cliff ledge.
+creed: You can lead the whole valley here if you can get us to follow. We keep bees in our families' coffins halfway down the cliff. You'll learn to coax flowers into bloom for them and read the directions they dance when they get home. We put our own plans to a vote the same way. Even our leader dances alone till somebody likes his idea.
+law: Tell the bees about every birth, death and lie the day it happens.
+trial: Climb over the cliff edge and down a rope ladder to the hives. Ask the bees for a comb. Bring one back and you'll get a yellow wrap, a bed in the rock and the job of telling the village news each day.
 host: a grandmother with a cropped head and a beard of live bees
 wears: a wrap of yellow bark cloth with a bone spatula and a little basket of salt
 gives: a morsel of white comb full of milk and they let it melt against the roof of the mouth
@@ -56,7 +56,7 @@ The red road out of Chiyang turns to white rock here and stops at a drop of eigh
 ## Luo Zhenhai
 The First Dancer | 16 | The Dancing Shelf
 A boy goes along the ledge asking people to make a little room. The old man who follows him has to be carried down the last ladder. He wears the yellow cloth of a House Bee and both his feet are bare. The moment his heels touch the shelf a swarm rises from the coffins and hangs in the air in the shape of the valley below. When Luo Zhenhai turns to look at someone, the bees open a path through that valley to the very spot where that person is needed. Men have left their wedding feasts to follow him. A few have gone over the edge.
-He carried honey to Chiyang for a living. On his last journey he found the salt buyers at the landing with chains to take the families who owed them money. He went home over the cliff and danced a road through the forest to a second landing. By morning the whole valley was on its way there with the year's honey. The buyers went home with empty boats. For thirty years now the families have sold their own honey and bought their own salt. Nobody here can give an order. In those thirty years the Hive has voted against him once.
+Luo Zhenhai was taking honey to Chiyang when he saw the salt buyers waiting at the landing. They'd brought chains for the families who owed them money. He climbed home over the cliff and danced the way through the forest to another landing. By morning the whole valley was carrying the year's honey there. The buyers took their boats home empty. For thirty years the families have sold their own honey and bought their own salt. Luo still has to dance for every vote. He's lost one.
 Speaks: He speaks in a deep unhurried voice with a boatman's care over the names of places. He asks who will carry the loads. Give a frightened person the end of his sash to hold. When someone lies he asks them to tell it again in front of the people who will pay for it. He thanks a dissenter and makes room at the head of the dance. He never calls a porter by the name of the man who hired him.
 Wants: He wants the Hive to leave the cliff before the salt buyers finish buying up the new landing. The families voted to stay with their dead. His wife went ahead to find another cliff and died there alone. He alone knows the place is good. He means to lead the bees there first, knowing that a family left without honey must follow or sell itself for salt.
 - "Please let him finish. He is the only one of us who has carried a coffin up that path."

@@ -2,10 +2,10 @@
 name: Drought Bridal House
 order: clan
 size: middling
-line: Marry in the rain in Nagapora and a serpent will keep one drop against the day you change your mind.
-creed: A debt lives in the water that heard it. A boatman can wash his debt away in the river and still owe it at the well. We keep the water of both families from the first bath to the last. For a hundred and forty years we have settled at supper what our neighbours settle with spears.
-law: Never mix the leavings of two water jars.
-trial: Call a single drop of rain kept in venom to witness a wedding on a cloudless day. Win recognition from both halves of the court for the marriage and earn green silk, a sleeping shelf and a turn feeding the judges.
+line: A serpent saves a drop of rain from your wedding. Years later it can tell the court exactly what you promised.
+creed: Water remembers what you owe. Tell the river you've paid up and the well may still say otherwise. We keep water from every bath both families take, from their first to their last. You'll learn to coax a promise out of a single drop. Mind what you say over supper. That's when we settle family quarrels.
+law: Never pour the remnants of two water jars together.
+trial: There's no cloud in sight. You have one raindrop preserved in venom. Call it to speak for a wedding and persuade both halves of the court to recognise the marriage. You'll get green silk, a sleeping shelf and a turn feeding the judges.
 host: a great grey serpent with a gold band behind her head
 wears: a sash of green silk wound round the shins or lower coils and a little floating lamp
 gives: a cup of water from the family tank, and they drank it to the last drop
@@ -49,7 +49,7 @@ wants: plants books
 ## Coil-Judge Neermozhi
 The Bride Above Water | 14 | The Coil Courts
 Her dead husband's brother, an old serpent, comes up through the floor to give her his back to sit on. At the rim of the pool the human judges draw their green silk tight about their ankles. Neermozhi comes down the smooth incline between them, a woman of no certain age, with long black hair silvered at the temples. She blinks so seldom that visitors find themselves doing it for her. She lays a cool hand on a petitioner's cheek. Every drop of water on that person speaks aloud the last promise it heard. A man may wash six times coming up from the river. The tears that start under her hand have come with him all the way from home.
-In the last of a hundred dry years the serpents still had water under the tank. The human court voted to dig through the floor and take it. Neermozhi, the judge's daughter, went down the shaft ahead of the diggers and asked the lord of the springs to marry her. He brought up enough water to fill the canals. She gave his people half the seats in court. When he died, the human judges broke the wedding jars to end the bargain. She made them listen to the water in the clothes of the mourners. She is a hundred and seventy-two now. In a hundred and forty years of widowhood she has heard fourteen suits to set the marriage aside and won them all.
+After a hundred dry years the human judges voted to dig through the tank floor for the serpents' water. Neermozhi beat the diggers down the shaft. She asked the lord of the springs to marry her. He filled the canals and she gave his people half the seats in court. At his funeral the human judges smashed the wedding jars to end the bargain. She called the water in the mourners' clothes to testify. Now a hundred and seventy-two, she's spent a hundred and forty years a widow. Fourteen times they've challenged her marriage. She's won every time.
 Speaks: She talks with the easy affection of a woman who has known most of the court since they came out of the egg. She asks after the health of both mothers before hearing a quarrel. She likes to be interrupted by a person with a better recollection and thanks them for it. She gives a frightened attendant her own hand under water to hold. To a liar she repeats what she heard in the water and asks how long they have known they could never keep their word. She never asks anybody to swear in anger.
 Wants: Her seat lasts till the tank runs dry. Then the human judges can put another bride in her place and bargain away the rights of her husband's kin. The Matchmakers paid the Ninth Bucket to turn the springs towards Tilapura. Neermozhi has hired turtles to save the last water in sealed jars and will sit in one herself. Her eldest daughter led the guards who cut through the sesame fields to bring water back. Neermozhi gave her up to the growers to save the other guards. She knows the price of her release. They want the jars.
 - "Please bring your chair nearer. My brother has come up to hear you and he has to breathe too."

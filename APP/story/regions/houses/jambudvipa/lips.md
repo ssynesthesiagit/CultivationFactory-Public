@@ -2,10 +2,10 @@
 name: Order of the Guarded Mouth
 order: school
 size: great
-line: Go to sleep with a serpent at your lips. In the morning walk out on the legs you came to save.
-creed: A hurt driven out of a body looks for another place to live. Our walls will carry it out through one gate after another until somebody takes it in. A physician who has seen a man get up and walk has seen half a cure. We claim a victory only when we know where the enemy went.
-law: Follow every hurt you draw off as far as the name of its next bearer.
-trial: Take a cramp from a chair man's leg into your own. Keep it through a full turn of the shell gates without passing it to your relief. Win a white sash, a warm bed and a watch at a sleeper's mouth.
+line: They can take the pain out of your legs and send you home on foot. Somebody else gets the pain.
+creed: We treat people who have to be carried here in chairs. You'll learn where to press on a man's leg to draw his cramp into your own. Let go of it and it'll travel through the gates in our walls looking for somebody else. Your patient may be halfway home by supper. You'll still be out asking whose leg hurts.
+law: For every hurt you draw out, learn the name of the next person to bear it.
+trial: Draw a chair bearer's cramp into your leg. Hold it for one full turn of the shell gates, even when your relief comes to take over. You'll earn a white sash, a warm bed and a watch at a sleeper's lips.
 host: a long copper serpent with a milk-white throat and one cloudy eye
 wears: a white sash with a lidded temple lamp and a roll of soft cotton
 gives: a folded length of her own shed skin, and they tucked it under the sash
@@ -49,7 +49,7 @@ wants: plants beasts
 ## Preceptor Senkodu
 The Physician of the Inner Ring | 15 | The Hall of Borrowed Strength
 The old patients recognise the sound of him coming up the shell stair. They put their feet to the floor. A great white serpent with a narrow red line along his spine comes in at the low door and lays his chin on the edge of the first bed. At two hundred and sixty he still makes the round himself. When he looks into a sick person's mouth every hurt in that body lets go for the length of one breath. A woman stands up straight for the first time in thirty years. The council physicians stand ready to catch her when he looks away. Men who have spent a fortune to see him once have sold their houses for a second visit.
-When the sleeping fever came over the southern wall, the watch shut the gates. That night it took the watch. Senkodu was the physician who went round to the houses in the morning to tell the families. In each bed the person who had slept with an open mouth was dead. By evening he had a serpent at every sleeper's lips in the inner ring. They caught the fever in their own mouths as it came in and held it till the shell gates could carry it out. Every sleeper in their charge woke well. The council gave his school command of the gates. Pilgrims now come from across the country to go round those walls in a chair and walk home.
+The guards shut the gates against the sleeping fever and died that night. Senkodu went to tell their families in the morning. Going from bed to bed, he saw that everyone who'd slept with an open mouth was dead. By dusk he'd put a serpent at the lips of every sleeper inside the innermost wall. The serpents caught the fever in their mouths and held it until the shell gates could carry it away. Everyone they guarded woke up well. The council put Senkodu's school in charge of the gates.
 Speaks: His voice carries through the boards of a bed. He addresses the person lying in it first, even in a room full of kings. He asks a frightened patient to tell him when to stop and obeys at once. He has a liar describe the journey home after the cure, down to who carried the bags. He thanks a pupil who disputes a treatment and makes room for them to try their own. He never says that a pain is small. His courtesy extends to the people he has decided can bear it.
 Wants: He ordered the clerk to put away Midwife Veni's six counts unread, then read them himself at night. For every patient cured at a gate somebody outside it took the hurt. His own mate went out to nurse the divers and has chosen to die there rather than come back to him. Their villages cannot bear another cramp. He pays the chair men to tell him when the doors turn south. Then he can send the next pain straight into the great sleeper's cast skin inside the wall. He has felt it breathe. If it wakes in pain, he expects it to tear its way out through the houses he saved.
 - "Please take your hand off his mouth. I asked him whether he wanted to live."

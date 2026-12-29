@@ -2,10 +2,10 @@
 name: High Jess
 order: clan
 size: small
-line: Seven years with a golden eagle on your arm. In the eighth spring ride down the hill without looking back.
-creed: A khan can send a rider where she likes once she can promise him a clear sky. Our eagles will take the purse off a running horse. We teach them to let a man in a blue sleeve ride all day with a fox tail tied to his arm. Couriers pay well for the colour. Some of them have seen us hunt.
-law: Keep your bow unstrung while another hunter's bird is up.
-trial: Fly a young eagle at two couriers who change coats in a hollow. Bring back the fox tail from the plain sleeve and leave the blue one safe. Earn a hunting coat, a bed among the hoods and a bird to feed.
+line: Their eagles can rob you at full gallop. Couriers pay good money for the one sleeve colour the birds will spare.
+creed: We sell safe passage to couriers. You'll learn to guide a golden eagle through the air so closely she can lift a purse off a galloping horse. Every day you'll ride with a fox tail on a blue sleeve till she learns to leave it alone. She's yours for seven years. In the eighth spring you ride away without looking back.
+law: Keep your bow unstrung whenever another hunter has a bird in the air.
+trial: Send a young eagle after two couriers. They'll swap coats out of sight. Get the bird to fetch the fox tail off the plain sleeve and spare the blue one. You'll earn a hunting coat, a bed among the hoods and a bird to feed.
 host: a short man with silver plaits and a beautifully mended glove
 wears: a brown riding coat and a long glove with two leather jesses for an eagle's legs
 gives: a morsel of fresh liver, and they fed it to the bird from the glove
@@ -49,7 +49,7 @@ wants: beasts relics
 ## Eagle-Khan Berkut-Aai
 First Wrist of the Hunting Families | 9 | The Open Perch
 A hunter sees her look up and sits down where he stands. By the time her eagle comes in low over the tents, even the men who bought the right to ride through this camp under arms are sitting in the grass. Berkut-Aai stands alone, a beautiful woman of forty-three in a long coat of pale fox skins. Her right forearm is scarred from wrist to elbow. When the bird settles there and both turn to look at somebody, that person sees the back of their own head from a great height. They see who came after them, where he has got to and what he has in his hand. Many people come to ask her for that one look. She charges the price of the journey to fetch whoever is following them.
-Her mother made hoods for the hunting birds. The two of them were fitting a hood to a young eagle when the bell on a rider's bridle sounded on the far side of a ridge. The men of the camp were away beating the grass for foxes. Berkut-Aai sent the birds down the blind side together, the way she had watched them go after a wolf. She took the bows from a whole raiding party before a single rider came over the crest. Her own husband rode at their head. She sent him home on foot with the others. Ever since, the hunting families have flown their birds at her call.
+Berkut-Aai was helping her mother fit an eagle's hood when she heard a bridle bell beyond the ridge. The men were out hunting foxes. She'd seen the birds hunt a wolf together, so she sent them all over the ridge at once. By the time the first raider came into view, the eagles had stripped every rider of his bow. Her husband was leading the raid. She made him walk home along with the rest. Now every hunting family sends its birds up when she calls.
 Speaks: She speaks out of doors in a low carrying voice. She has the person she is addressing stand beside her so they can both see as far. She asks a frightened courier which stretch of the road he dreads most and names the hunter who will be overhead. To a liar she gives the distances his horse would have had to cover. A rider who disputes them gets her best horse and an invitation to lead the way. She thanks each beater as the line comes in. She never tells a hunter to get another bird.
 Wants: Tea Gate refuses her people's fox skins until she returns a fort's letter taken by a hunting bird, still sealed. She read it. Her own eagle, forty years old and free to go for most of them, has brought a second offer for the same horses at twice the price in the same hand. She pays a dismissed interpreter to compare the seals. She will send both letters to the sellers before the brokers pocket the difference again. Only she knows that her old bird brings things from another sky. In that country her husband still lives with her. He has signed the dearer offer as a witness.
 - "You fastened your coat in the dark. Please take a moment now. You are quite safe here."

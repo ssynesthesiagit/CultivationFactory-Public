@@ -2,10 +2,10 @@
 name: Broad Foot Elders
 order: herd
 size: middling
-line: Join the quarry elephants of Vajragrama. Learn to take the weight of a falling gate on the flat of one foot.
-creed: An elephant can give evidence for three men and will remember every word for a hundred years. We often have to find out what was agreed a thousand years ago. A promise made with all four feet on stone will still be there when the last ear that heard it is dust. A human goes down on hands and knees.
-law: Step into the print of the one ahead until the leader gives you fresh ground.
-trial: Take the little end of a quarry lever and feel through your heels when to lift a gate block clear of the cutters. Win a blue cloth, a bed among the herd and morning watch on the weighing floor.
+line: The quarry elephants will teach you to catch a falling stone gate with the sole of one foot.
+creed: We settle quarrels over who owns the hill. An elephant remembers a bargain for a hundred years. What if the bargain's a thousand years old? Put all four feet on the stone where they stood and you'll hear every word they promised. Yes, we know you've only got two feet. Down on your hands and knees, please.
+law: Follow exactly in the footprints ahead until the leader gives you fresh ground.
+trial: Grip the short end of a quarry lever. Feel the ground shift under your heels. Lift at just the right moment to get the gate block clear of the cutters. You'll get a blue cloth, a bed among the herd and morning watch on the weighing floor.
 host: a lean bull elephant with one tusk worn flat underneath
 wears: a blue cotton wrap and a clay temple lamp in a wicker guard at the belt
 gives: a lump of wet quarry dust and they rubbed it into the soles of their feet
@@ -49,7 +49,7 @@ wants: relics
 ## Elder Kiruvai
 The Cow Who Held the Hill | 13 | The Court of the Painted Faces
 At the first tread of Kiruvai the people waiting in court put down their loads. A man can leave a full water jar standing on the air at shoulder height. The old cow takes the weight of everything in the court upon herself. The stone under her feet goes down a little way and the men taking a block across the court walk delicately out from under it. She is a hundred and forty-six, very tall and quite white about the eyes. A breadth of blue silk falls from her back to the ground on either side. When she turns her head to hear a man he feels how little he weighs. He could leave the earth at a word from her.
-Her first work was to haul waste out of the pit. One morning the upper face slipped and the cutters ran for the stair. Kiruvai got her shoulders under the edge. For two days the men came up past her, carrying those who could not walk. On the third morning she asked for her sister. Her sister had gone down by the lower road to warn the huts and the road had gone with her. When the quarry families gave Kiruvai's herd the right to divide the hill she took the richest face for a second stair. In the eighty years since then every cutter in Vajragrama has had two ways home.
+Kiruvai hauled rubble for the cutters until the day the hill fell in on them. She caught the edge on her shoulders. For two days the men carried their wounded up the stairs past her. On the third morning she asked where her sister was. She'd gone to warn the families below and the lower road had taken her with it. The families gave the herd the right to divide the hill. Kiruvai picked the richest stone and cut a second stair through it. For eighty years now every cutter in Vajragrama has had two ways home.
 Speaks: She speaks low enough for a human to feel the words through the ground. She goes over them at the higher pitch herself for a stranger. She asks a cutter where they would send their own daughter to work. When a foreman lies about the danger she sends for his daughter and asks her. She thanks the water carriers individually. A frightened speaker may stand between her forefeet. She likes a good loud objection and will move the hearing to the place in dispute. She never promises a thing until she has taken all four feet off the sand and set them on rock.
 Wants: Her sister's only calf went to study in Rajagriha under a truce for three harvests. Four have passed and the abbot still keeps her. Kiruvai has stopped the gate stones going there. Now Hira has found a stone that carries a city by day and sheds the weight at night. Kiruvai thinks the five hills of Rajagriha rest on it. She pays him to leave it unmarked. She will swear to leave it whole if the abbot sends her niece home. She alone has tried putting a little weight on one corner. By evening news came that the lowest houses on one hill had sunk to their windows.
 - "Please put your father down. He can walk while he is here."

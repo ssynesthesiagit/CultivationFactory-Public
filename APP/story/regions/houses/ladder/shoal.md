@@ -2,10 +2,10 @@
 name: House of the Sand Bar
 order: guard
 size: great
-line: The guard walks a mile of river before breakfast. By dinner the river has moved it and somebody is missing.
-creed: A fishmonger offered our lady a fish a day to move a white stake six feet towards his stall. By the next morning the whole market had followed it. We choose where the road goes. We can make a trader rich in half an hour, and a widow in less.
-law: Send a traveller only over ground you have walked yourself that day.
-trial: With a pole and two wicker hurdles turn the river under a stranded flour cart. Wash the sand clear of both hubs before the sacks get wet. Earn a blue jacket, a dry mat and the first walk of the ford.
+line: They choose where the market goes by moving the river crossing. One fishmonger got it moved six feet towards his stall.
+creed: We find a safe way across a mile of river every morning before breakfast. You'll learn to push sand into a road under the water and mark it with white stakes. Traders will offer you good money to bring the road past their stalls. Walk it again before you take a penny. By dinner the river may have swept it away.
+law: Only direct travellers over ground you've walked yourself that day.
+trial: A flour cart is stuck up to its hubs. Use a pole and two wicker hurdles to steer the current underneath it. Wash both hubs clear before the sacks get wet. You'll earn a blue jacket, a dry mat and the first walk across the ford.
 host: a square young man with a long reach and very red knees
 wears: a short blue jacket with a coil of flax rope and an iron-shod sounding pole
 gives: a duck egg still warm in a nest of straw, and they ate it raw
@@ -50,7 +50,7 @@ wants: beasts relics
 ## Lady Zuo Meiqin
 Lady of the Ford | 13 | The Toll Table
 She comes up the river on foot. At the stalls the fish stop all at once, noses upstream. The traders take their hands out of the water while they can. Wherever her attention rests the current stands still, to the bottom. A man who has just tripped over a stake hangs under the surface with the bubbles from his mouth drawn out in a string. She looks at him until his friends get a good hold and lift him out. Then the water runs again. She is forty-seven, long in the leg, very straight, with a black braid down the back of her blue guard coat. When she takes her seat the great timber merchants rise to their feet in a foot of water and stay there through the hearing.
-She used to bring the ducks in off the ford at night. One winter the river froze over too thin to bear a cart and too thick to wade. The mountain grain stood on the bank for nineteen days. On the twentieth a carter killed his team for food. Zuo walked out onto the ice with his axe. She stopped the water underfoot and let it go in a rush against the ice ahead. She cut a channel a mile long. The last grain cart came up the far bank before morning. The market gave her the toll table. Now her guard lays out the road and every cart pays her halfway across.
+Zuo Meiqin used to round up ducks on the ford at night. One winter the ice was too thin for carts and too thick to wade through. Grain carts waited nineteen days. On the twentieth a driver killed his team for food. She took his axe out onto the ice. She held the water still under her feet, then sent it smashing into the ice ahead. She opened a channel a mile long. The last cart climbed the far bank before dawn. The market gave her the right to collect tolls. Now every cart pays halfway across.
 Speaks: She speaks with the easy carrying voice of somebody used to calling from bank to bank. She asks people where they were standing when a thing happened, and gives them the length of the table to show her. She thanks a pole boy who speaks up against a captain and puts him at the head of the next crossing to try his advice. She tells a frightened guard exactly what part she will do herself. When somebody lies about a drowning she has the body brought to the table and takes them through it again, quite patiently. She never blames the current.
 Wants: The river takes one traveller in nine hundred. Ford-Captain Jiang Wet-Boots leads each crossing and picks who wades in nine hundredth. Zuo's husband went in one spring with a basket of duck eggs and she has had to listen to Jiang describe the accident at every memorial dinner since. Three of the last nine he picked owed her money. Now the market thinks she names the victims. She pays his pole boys to keep a count of their own. At the nine hundredth crossing she will send her cultivators in roped together. She means to find out whether the river can take a life from Hedu if the whole guard holds on.
 - "You have come a long way to tell me how deep my river is. Please take off your boots."

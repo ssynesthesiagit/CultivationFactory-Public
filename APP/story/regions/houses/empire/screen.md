@@ -2,10 +2,10 @@
 name: Lantern Screen
 order: troupe
 size: small
-line: This travelling troupe's shadow puppets come to life. The same little villain has collected rent on stage for two hundred years.
-creed: We cut a little figure of each player and take turns working the rods. After enough performances the figure can walk off the stage and earn a living for itself. When it comes back for a share of the takings we show it the accounts. We want every player to know whose hand makes them dance and who gets paid.
-law: Nobody says the last line of a play aloud except before an audience.
-trial: The Landlord is the puppet villain of a shadow play about tenants who drown his rent collector. As his servant, keep him dry from dusk to dawn. Break character and your puppet controls one of your joints. Finish and earn a black coat, a bed under the stage and a share of the washing.
+line: These travelling players bring shadow puppets to life. Their villain's been collecting rent on stage for two hundred years.
+creed: We'll teach you to bring a little copy of yourself to life on the screen. First you cut out the figure. Then we take turns working the rods at every show until one evening it walks off to earn its own living. You might think you'll miss it. Wait till it comes back to ask for its share of the takings.
+law: Only say the last line of a play aloud when you have an audience.
+trial: Play servant to the Landlord in a show where tenants drown his rent collector. Keep the Landlord dry from dusk till dawn. Slip out of character and your puppet takes over one of your joints. Finish for a black coat, a bed under the stage and washing duty.
 host: a thin old man with a green nose and beautifully mended cuffs
 wears: a black coat fastened under one arm and a leather roll of sticks tipped with horn
 gives: a little figure cut to their likeness and they took it by the stick and made it bow to the benches
@@ -55,7 +55,7 @@ The roofs at Backstage come down in steps to the wagon road to Qianjie. The lowe
 ## Meng Qiulu
 The Voice of the Valleys | 16 | The White Calico
 They hear her singing on the bridge before they see her. Old women who know the tune take up the second part from the windows above the theatre. Meng Qiulu steps between the lamps in her black travelling gown, a slight woman of sixty with a crown of silver hair. The visiting magistrate gets to his feet with the rest. When she turns her eyes on him his shadow comes forward on the cloth and plays the one scene of his life he would give most to see again. Once a governor sat through his wedding six times and missed the departure of his army.
-She was the daughter of a woman who sold tea at the foot of the steps. In those days each valley paid a tax for the upkeep of the road. Each was told it alone had failed to pay enough to start the work. Meng learnt the tax rolls by heart and played all the collectors at a fair in Qianjie. By morning the farmers of twelve valleys were on their way to the treasury together. They brought back the money under guard and built the road the wagons take today. The first toll of every morning still goes to her players.
+Twelve valleys paid for a road nobody ever came to build. Meng Qiulu knew why each valley blamed itself. The collectors told every one of them it was the only valley behind on its payments. Meng learnt the tax lists by heart. At the Qianjie fair she played all the collectors in turn, with the farmers of all twelve valleys watching together. By morning they were marching on the treasury. They brought their money back under guard and built the wagon road themselves. Her troupe still gets the first toll every morning.
 Speaks: She has a rich low voice and gives her listener time to enjoy a joke before she goes on. She asks a stage hand where the audience laughed and a prince what he paid to get in. She lets a liar finish and repeats the story in the voice of the person it wrongs. To a frightened player she gives the opening words. She takes correction with a bow and will never ask a player to bear the jeers for a line she wrote.
 Wants: She wants a travelling court in every valley where the poor can bring a charge for the price of a seat. She would let the audience give judgement by applause. Her brother was the first collector she played. His neighbours drove him out and he died on the road. Only Meng knows that he gave her the rolls and kept none of the money.
 - "You paid for the first bench. Please come down from there and sit beside me."

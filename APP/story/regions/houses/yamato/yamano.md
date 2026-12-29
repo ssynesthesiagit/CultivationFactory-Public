@@ -2,10 +2,10 @@
 name: House of Yamano
 order: clan
 size: small
-line: The Shogun sends his swords here for testing and his condemned friends for a last night of good company.
-creed: A condemned person has to face the sword once. The second who stands behind them practises every morning for forty years so that one stroke will be enough. Before we ever take up a blade we learn to keep somebody company through the longest night of their life.
-law: They bow to the neck.
-trial: Sit up through the last night of a person due to die at dawn and do the last thing they ask. The house gives a dove-grey coat, a mat over the bakery and the care of the callers' shoes.
+line: The Shogun trusts them to test his swords and to sit up with his condemned friends the night before they die.
+creed: We stay with the condemned until it's over. You'll learn to hear death coming close enough to know how much time a dying friend has left to speak. Only when you can keep someone company all night will we let you hold a sword. Then it's forty years of morning practice. We owe them a single stroke.
+law: Bow to the neck of the person you're about to behead.
+trial: Keep someone company all night knowing they're to die at dawn. Whatever they ask of you last, do it. You'll receive a dove-grey coat, a mat above the bakery and the job of minding visitors' shoes.
 host: a grey woman with smooth pink hands and a long upper lip
 wears: a dove-grey coat with a low collar, a folded white cloth and a little sewing case
 gives: a warm bean cake wrapped in a square of paper and they ate it down to the crumbs
@@ -55,7 +55,7 @@ A village of mat makers just outside Hoshigura. The houses stand with their narr
 ## Yamano Tsurusa
 The Lady of the Open Gates | 16 | The Room of the Pardon
 The condemned turn towards the road when they see her bow. A rider has until she straightens to bring a pardon. She can stop her heart in the middle of that bow and stay quite still without a breath until frost settles on her sleeves. Once a whole court knelt through a night of snow with her. She is a slight woman of fifty-four with a long straight back and a broad band of white in her hair. When she looks up into somebody's face they know she has decided how much longer that person shall have to live. Even the Shogun's messengers take off their swords before they approach her.
-Her father was the second who died in place of her aunt Kikuno. The pardon arrived while his daughter was washing the mat. It had taken the rider longer to pass the five gates than to ride from the edge of Hoshigura. Tsurusa spent her inheritance buying the houses that stood between the post road and the last court. She moved the families into her own rooms and had the gates rebuilt to open together. The Shogun sent her to do the same at every place of execution on the road. Forty-seven people walked home in the first year. They come to wash the mats on the anniversary of her father's death.
+Tsurusa was washing the mat where her father had died in his sister Kikuno's place when the pardon came. The rider had spent longer getting through five gates than riding from the outskirts of Hoshigura. Tsurusa spent her inheritance on the houses between the post road and the execution court. She gave the families her own rooms and rebuilt the gates so all five opened at once. The Shogun sent her to every execution ground along the road. Forty-seven people went home alive that first year. They come back to wash the mats each year on the day her father died.
 Speaks: She speaks directly to the person whose life is being discussed and asks leave to sit beside them. She thanks the shoe minders before she hears the officers. A frightened speaker can put a hand in hers and feel how to slow their breathing. When someone lies she invites them to give the same account to the family waiting outside. She receives an objection with particular care if it comes from the second holding the blade. She never tells a mourner that somebody died well. She tells them what the person said.
 Wants: She wants the condemned to be able to call off the stroke themselves once, for a single day. The Shogun will grant it if she names the officer who certified her father's body as Kikuno's. Her uncle expects her to give him up. She alone has seen the rest of the order. Every family he ever certified a death for will have to surrender its inheritance until the graves are opened and the bodies counted again.
 - "You keep looking at his shoes. Please go and turn them back. I can wait for his mother."

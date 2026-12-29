@@ -2,582 +2,582 @@ Where a life comes from, why it takes the trial and whom it has, for each backgr
 A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
-home | Kumudi, a village of potters and buffaloes, up the river
-home | the Street of the Rope Makers in the Wet Ward, where one learns to walk backwards
-home | a houseboat on the Vetra, moored for eleven years to the same dead tree
-home | Talapur, a village in the palm country that lives on toddy and lawsuits
-home | the salt pans at the river mouth, white from edge to edge, with nine huts
-home | a mango garden in the small kingdom of Kosal that belongs to a judge
-home | a milestone on the Causeway, with a tea stall at it and a family behind the tea stall
-home | the dyers' yard in Navadvara, where even the crows are blue
-home | a village behind the last sugar cane, with a ditch, a drum and a rule about whistling
-home | Uttarmath, a temple city far inland, whose wall is said to be thicker
-reason | The birth-reader has found that the family burned a granary eleven lives ago, and the instalments are due at new moon.
-reason | A small sister has been asleep since the rains, and the temple is said to know a door into that. || The sister is {girl}, seven, who smiles in her sleep and gets thinner. Mother, {woman}, alive, sings to her in case. Father, {man}, dead of the same fever, said good night first. || The sister is {girl}, four, who turns the pages of a book in her sleep. Father, {man}, alive, writes down what page she is on. Mother, {woman}, dead at the birth.
-reason | Said "I would rather climb that hill on my knees" in front of six witnesses, and one of them was a priest.
-reason | Has sold the dream of the first kiss to pay a doctor, and would like to earn enough to buy it back.
-reason | Mother drew the doorstep wrong on one morning, and what came in has the good room now. || Mother, {woman}, alive, cooks for it. Father, {man}, alive, sleeps in the cart. A little brother, {boy}, says that it is quite nice to him. || Mother, {woman}, alive, has drawn nine doorsteps around her own bed and does not leave it. Father, {man}, went in to talk to it.
-reason | The street god promised this trial as a joke, and the street has collected for it.
-reason | Has lost a debate in the market against a parrot, and by the rule has to serve its teacher, who lives up there.
-reason | Has the same face as somebody who was carried to the fire on that very day.
-reason | Has already spent the money that was for the trial, and has told everybody at home in letters how it went.
-reason | Swore it to a friend who was dying, with a hand in the river, and that kind has to be kept.
-reason | Is to be married to somebody who was, according to the Court, their murderer, so that the two of them can make up.
-reason | Would like to eat every day. Nine thousand people do it up there, one hears.
-reason | An elephant stopped in the road, looked for a long time, and pointed up the hill.
-reason | Everybody in the family was a saint last time. It would be nice to find out what they did with the money.
-reason | Was turned back at the turtles last year, and has thought of the right answer since.
-reason | The river took the house, with the others in it, between supper and the washing up. || Nobody is left. Father, {man}, mother, {woman}, and a brother, {boy}, went by a neighbour's window with the lamp still burning. || Nobody is left but a grandmother, {woman}, alive, who had gone out to scold the river. She still goes, every evening, and it keeps its distance.
-place | The temple drew a name for a free place out of a brass pot. The monkey who drew it had to be chased across three roofs to get it back.
-place | A woman who taught the whole street to swim sold her boat to pay the fee. She wants a letter every month.
-place | The Court of Former Lives found a grandfather still owed nine years of wages. He took the lot in schooling for a grandchild.
-place | Everybody in the lane put in a copper a week. The last four came from the god at the corner.
-place | A pepper merchant pays for one pupil each year in memory of the thief who taught her to count.
-place | The prize for winning the debate at the cattle fair was a place at school. The loser got the bull.
-place | An old pupil left the price of a place to the first person who could read his will. It took six years.
-place | A troupe of players paid the fee in advance for the right to put the first three years on the stage.
-place | A river turtle owed a favour for a net cut in the dark. Yesterday two of her sons came up the steps with the money.
-place | The school owes the village a place each time the river takes the bridge. This was the third good year running.
-kin | Father, {man}, alive, was told by the birth-reader that he had been a king, and has done no work since. Mother, {woman}, alive, was told nothing, for that costs extra. A younger brother, {boy}, is the prince and carries water.
-kin | Mother, {woman}, alive, draws the straightest doorstep in nine streets and speaks to her family in the same manner. Father, {man}, dead of a snake that was only looking for somewhere dry.
-kin | Father, {man}, alive, has not said a word since he lost his voice in a wager, and one can sometimes hear it in the market, selling fish. Mother, {woman}, alive, goes there to quarrel with it.
-kin | A mother, {woman}, alive, sews garlands for gods and corpses and names no father. On the first of the month one of the garlands is paid for in gold.
-kin | Father, {man}, alive, ferryman, asks everybody the same riddle and has never been told the answer. Mother, {woman}, alive, knows it and is waiting for him to ask her. An older sister, {girl}, has married the far bank.
-kin | Mother, {woman}, dead in the summer of the bad water. Father, {man}, alive, has himself dreamed of her once a year by somebody who does it for a living. A little sister, {girl}, nine, thinks that it is money thrown away and saves for it.
-kin | Father, {man}, and mother, {woman}, both alive, with eight at one leaf. The youngest, {boy}, was given the traveller's sandals to break in and cried when he had to hand them over.
-kin | Father, {man}, alive, a clerk, wrote down one name too many and has been waiting for eleven years for it to be noticed. Mother, {woman}, alive, keeps a bundle packed. An older brother, {boy}, has the name in question.
-kin | Both parents walked to a holy lake with the promise to be back for the harvest. That was twelve harvests ago. An aunt, {woman}, alive, did the raising and has brought the harvest in each time without a word.
-kin | A twin, {girl}, dead at six, who was found again last year by the Court, as a neighbour's calf. Father, {man}, and mother, {woman}, both alive, have bought the calf and do not know how to speak to it.
-kin | Mother, {woman}, alive, cooks for weddings and weeps at each one. Father, {man}, alive, plays the oboe at the same weddings and is the reason. A younger sister, {girl}, dances and takes no side.
-kin | Father, {man}, dead three years, comes every night in the same dream to ask where the sickle is. Mother, {woman}, alive, has told him.
-kin | An older sister, {girl}, went up the same hill two years ago, with a lamp at her belt, and has written every month, always the same letter. Father, {man}, alive, reads it aloud. Mother, {woman}, alive, has laid all of them side by side.
-kin | Father, {man}, alive, has two families in two wards, and they get on with each other better than with him. Mother, {woman}, alive, is having tea with the other one. Two half brothers, both called {boy}.
-kin | Grandfather, {man}, alive, did the raising and believes in none of it: gods, doorsteps, former lives. It is a very quiet house. Things keep away from it, as from a dog that might bite. Parents dead of a well.
-kin | Mother, {woman}, alive, lent her shadow to a rich woman for a wedding and did not get it back. Father, {man}, alive, walks on her sunny side so that nobody will notice. One brother, {boy}, small, tells everyone.
-against | Would have to argue in front of a whole temple, and starts to laugh when people shout.
-against | Was told by a temple's gatekeeper to come back in the next life, and took it badly.
-against | Once stood in the river with the others at dawn, and walked out on the wrong side.
-against | Prays to a god whom the temples have dismissed.
-against | Was once written down under the wrong name, and one may not answer as somebody else.
-against | Was recognised at a temple door by one of the ushers, who was very kind about it.
+home | Kumudi, where the potters chase buffaloes off the rows of wet tiles
+home | the Wet Ward, above a rope shop where sailors come to find husbands
+home | a boat on the Vetra with a little garden growing in the spare canoe
+home | Talapur, where the palm wine sellers lend their benches to the court each morning
+home | nine huts on the salt flats with one precious patch of shade between them
+home | a judge's mango orchard in Kosal, just beyond the reach of the palace goats
+home | a tea stall on the Causeway where carters leave messages for their sweethearts
+home | the dyers' yard in Navadvara, where washing day turns the river red
+home | a hamlet hidden by tall cane until the cutters come through singing
+home | Uttarmath, in a row of rooms cut deep into the city wall
+reason | A judge says the family burnt a grain store in a former life. Needs a temple reader to prove who really set the fire.
+reason | A little sister falls asleep each dawn and spends the day in a palace. Wants to learn to follow her before she decides to stay. || Sister, {girl}, alive, wakes up wearing pearls. Mother, {woman}, alive, hides them under the floor. Father, {man}, alive, has already taken one to market to see what it would fetch. || Sister, {girl}, alive, has made a friend in the palace who promises her a pony. Father, {man}, alive, is trying to teach the family donkey to jump a fence for her.
+reason | Boasted that any fool could pass the trial. Half the street has come along to see this particular fool do it.
+reason | Sold the memory of falling in love to pay a doctor. Wants to earn it back before the wedding.
+reason | Mother left a gap in the chalk line that keeps spirits out. A stranger now rules the house. Needs to learn how to evict him. || Mother, {woman}, alive, has to ask leave to use her own stove. Father, {man}, alive, slipped pepper into the stranger's milk and now has to eat in the yard. || Mother, {woman}, alive, sleeps across the door to keep him from inviting friends. Brother, {boy}, alive, has learnt to copy his voice and orders him about from behind a curtain.
+reason | The god at the corner promised the street a healer. Everyone turned to look at the one person who knew how to set a bone.
+reason | Lost a public debate to a parrot. Came to study under the woman who taught it to argue.
+reason | Looks so like a dead thief that shopkeepers demand their goods back. Wants to summon the thief and hear where the loot went.
+reason | Sent letters home describing a splendid victory in last year's trial. Has until the family visit to make the story true.
+reason | Promised a dying friend to carry her ashes to the summit. Only pupils get past the last gate.
+reason | The court ordered a marriage to settle a feud from a past life. Both brides and grooms can escape the order by taking temple vows.
+reason | Has gone hungry often enough to dream of rice. Pupils can go back for seconds.
+reason | A lame elephant carried the whole wedding party across a flood. Promised to learn healing and come back for her.
+reason | Remembers hiding a fortune in a previous life. Needs a teacher who can bring back the last few steps to the spot.
+reason | Failed last year when the guards asked for a song. Has spent every evening since singing to a brutally honest crowd of boatmen.
+reason | A flood swept the house away. Wants to learn how to turn the river aside before the neighbours lose theirs. || Father, {man}, dead, rowed out to warn the village. Mother, {woman}, dead, stayed to ring the flood bell. Aunt, {girl}, alive, keeps their boat ready for the next rains. || Grandmother, {woman}, alive, hauled six grown men out by their hair. They built her a new hut together and take turns sleeping outside when the river rises.
+place | The temple gave a free place to the winner of a foot race. The favourite stopped to argue about a shortcut.
+place | The swimming teacher sold her boat to send her best pupil. She dreams of opening a school for river rescuers.
+place | A judge finally made Grandfather's old master pay his wages. Grandfather spent every copper on lessons so someone in the family could read a contract.
+place | The neighbours saved up for a pupil who could plead their case when the landlord next put up the rent.
+place | A pepper dealer paid the fee after a sharp pair of eyes spotted the false bottom in her supplier's measure.
+place | The cattle fair judges offered the best singer a choice of a bull or tuition. The bull looked mean.
+place | An old scholar left enough for one place to whoever could read his handwriting. His own pupils tried for six years.
+place | A company of actors bought the place in exchange for permission to stage every embarrassing moment of the trial.
+place | A river trader paid in silver for the quick work with a knife that freed her from a sinking net.
+place | The bridge builders paid for a local pupil to learn the spells that keep the temple standing through floods.
+kin | Father, {man}, alive, learnt he used to be a king and gave up work. Mother, {woman}, alive, now charges him rent for his throne by the stove.
+kin | Mother, {woman}, alive, draws protective lines across every door in the lane for free. Father, {man}, dead, once opened their own door to a spirit begging shelter from the rain.
+kin | Father, {man}, alive, lost his voice at dice. Mother, {woman}, alive, goes to market every day to hear a fishmonger use it to sell prawns.
+kin | Mother, {woman}, alive, makes funeral garlands. Father, {man}, alive, sends gold once a year to keep his marriage quiet. She uses it to buy the loudest jewellery in town.
+kin | Father, {man}, alive, ferries travellers for a penny. Mother, {woman}, alive, rows the rival boat. Sister, {girl}, alive, stands on the bank shouting the merits of whichever parent fed her breakfast.
+kin | Mother, {woman}, dead, comes to visit in dreams that cost a silver piece each. Father, {man}, alive, has given up tobacco to afford another evening with her.
+kin | Father, {man}, alive, makes sandals. Mother, {woman}, alive, sewed coins into the soles of the travelling pair. Brother, {boy}, alive, whispered which heel to cut open first.
+kin | Father, {man}, alive, slipped a runaway onto the family roll to save him from prison. Mother, {woman}, alive, taught him all the family stories. Brother, {boy}, alive, still forgets his new birthday.
+kin | Aunt, {woman}, alive, raised the family when the pilgrims failed to come home. Father, {man}, dead, and Mother, {girl}, dead, lie together beside the holy lake they walked so far to see.
+kin | Twin, {girl}, alive, remembers being a cow. Father, {man}, alive, laughs about it. Mother, {woman}, alive, saw the whole herd run to greet her and has given up selling calves.
+kin | Mother, {woman}, alive, cooks wedding feasts. Father, {man}, alive, plays at them. They've been saving for twenty years to throw a party of their own.
+kin | Father, {man}, dead, visits every night to ask for his sickle. Mother, {woman}, alive, has lent it to the handsome widower next door and dreads the day Father finds out.
+kin | Sister, {girl}, alive, sends the same cheerful letter from school every time. Father, {man}, alive, believes every word. Mother, {woman}, alive, recognised the head teacher's writing straight away.
+kin | Father, {man}, alive, kept two households secret for years. Mother, {woman}, alive, now shares a tea stall with his other wife. He pays full price at both ends of the counter.
+kin | Grandfather, {man}, alive, raised the family alone. He says there's no such thing as a god. The little one living in his cupboard has taken this very much to heart.
+kin | Mother, {woman}, alive, rented her shadow to a rich bride who kept it. Father, {man}, alive, walks close beside her in the sun so theirs look joined.
+against | Hates being laughed at and saw the masters practising imitations of yesterday's hopefuls.
+against | Remembers begging at this gate and being told to try again next life.
+against | Refuses to give a master first claim on every coin earned for life.
+against | Loves the little god the temple ordered everyone to forget.
+against | Would have to give up the name an old friend died protecting.
+against | Recognised the kindly usher who once took bribes to turn poor pupils away.
 
 ## Abandoned Orphan
-home | the children's row at the Nine Thousand Kitchen, where one is fed first and asked afterwards
-home | the hollow side of the big fig in Banyan Market, nine children and one blanket
-home | the steps of the Birth Office, among the baskets
-reason | Was left in a basket with a leaf on which there was a name, and the name is that of one of the nine teachers.
-reason | The Court has no file. By law, whoever was nobody last time may not own a well, a cow or a grave.
-reason | Has seen a face in a sold dream, and knew it at once, and the seller only says that it came from the hill.
-reason | Swore it to a friend who was dying, with a hand in the river, and that kind has to be kept.
-reason | Would like to eat every day. Nine thousand people do it up there, one hears.
-kin | Father and mother unknown. A crow, {woman}, alive, brought up nine children in the big fig by stealing, and calls them all by number. A girl, {girl}, was number four and counts as a sister.
-kin | Mother, {woman}, had herself read, heard who the child had been, and put it down on the step the same evening, wrapped up well. She is alive. She goes by there sometimes. Nobody ever named a father.
-kin | A blind garland seller, {man}, alive, did the raising and has told the child every day how it looks. It turned out later that he had made it all up, and very kindly.
+home | the Nine Thousand Kitchen, among foundlings who learnt to peel onions before they could count
+home | a hollow fig tree in Banyan Market where nine sleepers share a quilt
+home | the Birth Office steps, where clerks take turns rocking the baskets
+reason | Found a teacher's name sewn inside an old baby blanket. Has come to ask that teacher who did the sewing.
+reason | Has no record of a past life and so can't own land. A temple witness could secure a patch big enough for a hut.
+reason | Recognised a familiar lullaby in a dream for sale. Wants to trace it back to the singer.
+reason | Promised the other foundlings a house with a bed apiece. Even a junior temple teacher earns enough to rent one.
+reason | Grew up on scraps from the pupils' plates. Wants a seat at that table and a say in where the leftovers go.
+kin | Foster mother, {woman}, alive, is a crow who stole enough bread to raise nine foundlings. Foster sister, {girl}, alive, still climbs onto the roof to eat with her.
+kin | Mother, {woman}, alive, left a bundle at the gate and went into service. Every year she pays a clerk to read her the list of pupils admitted.
+kin | Foster father, {man}, alive, sells flowers by touch. He used to invent grand stories about the parents who left a baby in his stall. Lately he's been asking if he was grand enough.
 
 ## Cursed Bloodline
-home | a tall house in Navadvara whose doorstep is drawn by four different people one after the other, to be safe
-home | an old well house in the palm country, with a garland on the handle that nobody has hung there
-reason | A forefather broke a vow made on the Causeway, and since then nobody in the family can finish a sentence that begins with "I promise".
-reason | In each generation one child is born without a shadow, and at twenty somebody comes to fetch it.
-reason | The Court has read the family's file, closed it, and paid them the fee back.
-reason | Everyone in the family has the same dream on the same night, and each year they get one step further down the stair in it.
-reason | The street god has moved out and has left a letter of apology.
-kin | Father, {man}, alive, has not made a promise since his wedding, and stammers when he has to ask for salt. Mother, {woman}, alive, promises for both of them. A younger brother, {boy}, promises things to everybody, for fun.
-kin | Mother, {woman}, dead at the bottom of a stair, in a house that had none. Father, {man}, alive, has been sleeping sitting up. An older sister, {girl}, is two steps further than the others and has packed.
-kin | A great-aunt, {woman}, alive, is the last who knows how it began, and she tells it differently each time, and is rather pleased with it. Father and mother are both dead of it.
+home | a house in Navadvara where four priests take turns guarding the nursery door
+home | an old well house where the bucket comes up full of funeral flowers
+reason | Loses the power of speech whenever a promise passes those lips. Needs a cure before taking wedding vows.
+reason | Was born without a shadow. A stranger collects people like that at twenty. Came to learn how to fight in the dark.
+reason | The clerk who read the family curse went blind. Wants to master the words that will give him back his sight.
+reason | Dreams of walking down a stair with the whole family each night. There are three steps left and graves at the bottom.
+reason | The local god fled when the family moved in. Wants the strength to face whatever scared him away.
+kin | Father, {man}, alive, turns to stone whenever he breaks his word. Mother, {woman}, alive, has spent all morning finding the beggar he promised a meal.
+kin | Mother, {woman}, dead, fell down a staircase that appeared in her sleep. Father, {man}, alive, ties himself to the bed. Sister, {girl}, alive, stays up to watch the knots.
+kin | Great aunt, {woman}, alive, knows who cursed the family. She'll give up his name the moment someone promises to spare him. She still wears his ring.
 
 ## Dream-Touched
-home | a dream seller's back room behind Banyan Market, on a shelf between the jars until the age of four
-home | the Wet Ward, in a street where nobody rents the room next door any longer
-reason | Dreams other people's dreams, and has woken up twice with somebody else's wedding ring on.
-reason | Was a witness in a dream court at nine years old, and the condemned man has been standing at the foot of the bed since.
-reason | The Soft Hands have made an offer for all of it, in advance, up to the grave, with a good pillow.
-reason | Dreamed of a hall with ninety mats, in which one was free.
-reason | Has the same dream as a stranger, who has put a notice about it on the big fig.
-kin | Mother, {woman}, alive, sold the child's nightmares by the jar to people who wanted to frighten somebody, and it paid for the roof. Father, {man}, alive, bought one back.
-kin | Father, {man}, alive, a night watchman, has never seen his family awake. Mother, {woman}, alive, leaves him notes. A little brother, {boy}, sleepwalks and brings the answers.
-kin | Mother, {woman}, dead since the child was three, and in the dream she has been growing older all the same, a year each year. Father, {man}, alive, asks how she looks.
+home | a dream shop behind Banyan Market where the sweetest dreams sit beside the sugar jar
+home | a rented room in the Wet Ward where the neighbours can hear every dream through the wall
+reason | Keeps waking with strangers' wedding rings on. Needs to learn how to return them before the town watch catches up.
+reason | Gave evidence in a dream that sent a man to prison. He begs for another hearing every night.
+reason | Sold a lifetime of dreams for a good pillow. Now even a nap means hours of work in a stranger's fields.
+reason | Saw a free mat in a crowded hall while asleep. Came looking for the teacher who kept it empty for a lonely dreamer.
+reason | Shares a dream with a stranger who has fallen in love. Wants to meet in daylight before agreeing to marry.
+kin | Mother, {woman}, alive, paid for the roof by selling bottled nightmares. Father, {man}, alive, bought one to see what went into it. He sleeps with a lamp now.
+kin | Father, {man}, alive, keeps the night watch. Mother, {woman}, alive, misses him so much she's learnt to visit him in her sleep. He keeps a stool for her.
+kin | Mother, {woman}, dead, grows a year older each birthday in the family dreams. Father, {man}, alive, was delighted to hear she'd gone grey first.
 
 ## Forest Hermit
-home | a tree house in the teak hills, put up for watching tigers and rented since from one
-home | a ruined shrine half a day from any path, with a god who has gone and bees that have not
-reason | The bamboo speaks in sentences, and one of them had a name in it.
-reason | The village has moved its boundary stones by night, and the hut now stands in no country at all.
-reason | A tiger came to the door in the rains with a letter, and waited for an answer.
-reason | Has not spoken for so long that the first word ought to be a good one.
-reason | The old one who lived there has turned to wood, sitting, over one summer, and he was smiling at the hill.
-kin | An old man, {man}, did the raising, in silence, by vow, and at the end said one word, and it was wrong. He is wood by now. Nobody else.
-kin | Mother, {woman}, alive, walked out of a judge's house with a child on her hip and has let the thorn hedge grow ever since. Father, {man}, alive, is the judge.
-kin | Father, {man}, alive, collects honey and is on terms with the bees. Mother, {woman}, alive, belongs to the people behind the red thread, and goes home to them for a month each year, and comes back smelling of drums.
+home | a hut high in the teak trees with a tiger asleep at the foot of the ladder
+home | a deserted shrine where ripe figs fall straight into the offering bowl
+reason | Heard woodcutters begging for help through miles of bamboo. Wants to learn how to send a warning back the same way.
+reason | The village sold the grove to a timber merchant. Only a recognised holy hermit can claim it as a shrine.
+reason | A tiger brought a plea for medicine from a village cut off by floods. Has come to learn what will travel safely in her jaws.
+reason | Broke years of silence to call a frightened deer back to life. Wants to know if the same words work on people.
+reason | Watched an old hermit turn slowly into wood. His eyes still follow visitors. Came to find someone who can set him free.
+kin | Foster father, {man}, dead, taught by example through thirty years of silence. His last breath went on saying how proud he was.
+kin | Mother, {woman}, alive, fled a judge's house and grew a thorn hedge round her hut. Father, {man}, alive, is the judge. He leaves gifts of fruit where the path ends.
+kin | Father, {man}, alive, gathers honey. Mother, {woman}, alive, leads lost travellers home. They met when he spent three days walking in circles to see her again.
 
 ## Imperial Scholar
-home | the Empire's trading house at Elephant Quay, third floor, damp, with a view of the scales
-home | a rented room by the Ant Library, where one is woken by pages being turned
-reason | Came to catalogue the superstitions of the south, in three volumes, and has got as far as the landlady.
-reason | The Registry at home has been told that here somebody can say who one was, and would like the forms.
-reason | Lost an examination at home for one wrong character and has heard that here they lose them for being too sure.
-reason | Has disproved the street god in front of the whole street, and since then it has not rained on that house, or the neighbours'.
-reason | The ship with the salary went down, twice, says the paymaster.
-kin | Father, {man}, alive, an official of the Empire, writes once a year, in the third person. Mother, {woman}, alive, puts in a few lines at the edge. An older brother, {boy}, has passed everything.
-kin | Mother, {woman}, alive, a boatman's daughter from the Vetra, was married for her songs by a scholar who then corrected them. Father, {man}, dead over a footnote.
-kin | Both parents died of the voyage. A colleague of father's, {man}, alive, did the raising from a book about it. His cook, {woman}, alive, did it from experience.
+home | the Empire's trading house on Elephant Quay, in a loft piled high with unpaid bills
+home | a lodging beside the Ant Library where students share the rent and a single lamp
+reason | Translated a peace treaty wrongly and cost two villages their grazing rights. Needs the temple seal on a correction.
+reason | A tutor stole three years of careful work. Wants to beat him in public debate using the chapter he never saw.
+reason | Found a cure for river fever in an imperial poem. Came to learn enough healing to try it safely.
+reason | Can read nine languages and still can't speak to the girl at the tea stall. Has heard the temple teaches courage.
+reason | Was sent to prove the local sages wrong. One afternoon listening to them was enough to want a place among them.
+kin | Father, {man}, alive, copies letters for merchants. Mother, {woman}, alive, learnt to read in secret and now spots the insults he slips into letters for customers who never pay.
+kin | Grandmother, {woman}, alive, learnt every verse of the imperial exams by listening through a window. She still wakes the household before dawn for questions.
+kin | Mother, {woman}, dead, left a dictionary half finished. Brother, {boy}, alive, sends home a new word from every port and insists on credit for the rude ones.
 
 ## Jambudvipan Mystic
-home | the ash benches at the Burning Ground, among people who own a bowl and an opinion
-home | a cave with a carpet on the way to Uttarmath, first a tiger's, then a saint's, now for rent
-home | the crown of the Causeway, day and night, between two men who have been standing there longer
-reason | Has kept silent for three years to hear something, and it was somebody on that hill, clearing his throat.
-reason | The teacher has gone up into a cloud during a sentence, and the sentence had a "but" in it.
-reason | Has vowed to ask each living person one question, and is held up by the first who asked one back.
-reason | Has learned to stop the heart for as long as one breath, and once it was in no hurry to go on.
-reason | Was somebody holy last time, has got it in writing, and cannot find any sign of it.
-kin | Father, {man}, alive, has held one arm up for nine years, and birds are nesting in the hand. Mother, {woman}, alive, brings him food and has a good deal to say to him, since he cannot put his fingers in his ears.
-kin | A teacher, {woman}, went up into the cloud. Father and mother had handed over the child to her for an answer, and were content with it. They are alive, and there is a younger sister, {girl}, who asked what the question had been.
-kin | Mother, {woman}, alive, was a dancer before gods, and has been a widow of one since he was dismissed. Father was the god, she says. The neighbours say {man}, a drummer.
+home | the Burning Ground, among wandering saints who share a cooking pot and quarrel over prayers
+home | a cave on the Uttarmath road where pilgrims leave cushions for the next weary visitor
+home | the highest arch of the Causeway, where holy men stand barefoot in the noon sun
+reason | Spent three years in silence listening for a god. Finally heard a very small voice asking for help up the hill.
+reason | The teacher floated away halfway through a lesson on flight. Would like to learn the part about coming down before trying it.
+reason | Swore to ease one stranger's sorrow each day. A widow asked for one more talk with her husband.
+reason | Can slow a heartbeat almost to a stop. A healer says the trick could buy time for people bitten by snakes.
+reason | Has papers proving a former life as a saint. Wants to do one thing in this life worth kneeling for.
+kin | Father, {man}, alive, vowed to hold one arm up until the rains came. Mother, {woman}, alive, now brings him breakfast while he waits for the birds nesting in his hand to fly.
+kin | Teacher, {woman}, alive, raised a pupil in exchange for one honest answer a day. Foster sister, {girl}, alive, took over the questions and has made supper rather uncomfortable.
+kin | Mother, {woman}, alive, danced for a god who promised to marry her. Stepfather, {man}, alive, played the drum and walked her home the night the god failed to appear.
 
 ## Merchant Clan Scion
-home | the House of the Ninety Sacks at Elephant Quay, pepper in the cellar and a judge in the family
-home | a cloth house on Banyan Market with its own god, who is paid by the quarter
-reason | The house has bought itself a line of saints at the Court, and somebody has read the small print.
-reason | The pepper has started to sprout in the sacks, all of it, in one direction.
-reason | The Lodge of the Sun has offered a very good price for the house, the name, and the grandmother's songs.
-reason | Said "done" aloud under the big fig, before three witnesses, as a joke, and now owns a debt with elephants in it.
-reason | Two brothers and one shop. The coin was a fair one, and it lies on the edge.
-reason | Is to be married to somebody who was, according to the Court, their murderer, so that the two of them can make up.
-kin | Father, {man}, alive, says everything important aloud and in public, and everything true in the store room. Mother, {woman}, alive, sits in the store room. A younger brother, {boy}, is learning to do both at once.
-kin | Mother, {woman}, alive, runs four ships by the smell of the money. Father, {man}, alive, was a famous beauty last time and still acts accordingly. An older sister, {girl}, has asked for the ships.
-kin | Father, {man}, choked at a banquet of the competition, and everybody clapped, since they took it for a trick. Mother, {woman}, alive, has invited them all back.
+home | the House of the Ninety Sacks on Elephant Quay, where even the milk tastes of pepper
+home | a cloth shop in Banyan Market with a shrine behind the wedding silks
+reason | The family paid for forged proof of holy ancestors. Wants to earn an honest title before the buyers find out.
+reason | Every sack of pepper sprouted overnight. Needs to master a season's worth of growth before the ships sail empty.
+reason | A rival bought the shop and means to dismiss every hand. Temple pupils can bid for the contract to supply robes.
+reason | Agreed in jest to feed twelve elephants for life. Three witnesses heard. Needs the secret of growing cane on bare stone.
+reason | Lost the shop to a cousin on a toss of the coin. Came to earn enough to buy the building next door.
+reason | Was offered in marriage to seal a bargain over salt. A place here would give both parties a decent excuse to withdraw.
+kin | Father, {man}, alive, boasts about profits in public. Mother, {woman}, alive, keeps the books. Brother, {boy}, alive, has started selling tickets to their yearly argument over the figures.
+kin | Mother, {woman}, alive, owns four ships. Sister, {girl}, alive, wants to captain one. They've agreed she'll have it once she can get through a storm without being sick.
+kin | Father, {man}, dead, choked at a rival's feast while the guests laughed at what they thought was a trick. Mother, {woman}, alive, has invited every last one to supper.
 
 ## Military Brat
-home | the watch house on the wall by the fourth gate, with a row of cots and a row of torches
-home | the elephant lines of the king of Kosal, under a grey sky that is mostly elephant
-reason | The watch counts its people each morning, and for a week now there has been one too many.
-reason | Father let somebody in after dark who was crying, and it turned out all right, and nobody will forgive him for it.
-reason | Is to go to the small king's war against the other small king, who is his brother and has the same army.
-reason | Broke the captain's nose at practice, as ordered.
-reason | Was on the wall in the night when the lamps in the Quiet Ward began to answer the signals.
-kin | Father, {man}, alive, a corporal on the wall, sleeps with his boots on and his hand on the flour bag. Mother, {woman}, alive, draws the step, and he salutes it. A younger sister, {girl}, drills the ducks.
-kin | Mother, {woman}, alive, archer in a tower on an elephant's back, is seasick. Father, {man}, dead on the losing side, which was won over the next day.
-kin | Father, {man}, went over the wall after a child's voice. The child has been found since. Mother, {woman}, alive, stands up there on his nights, though nobody has asked her to. A brother, {boy}, six, has her torch.
+home | the fourth gate watch house, where the changing guard steps softly past the cots
+home | the royal elephant camp in Kosal, under a washing line strung between two saddles
+reason | Grew up patching soldiers after every little king's quarrel. Wants the power to stop the next battle before breakfast.
+reason | The watch captain promised a command to the first recruit who could climb the wall barehanded. Came to learn how.
+reason | Fell asleep on watch and let a thief slip past. Has until the next muster to recover the regimental pay.
+reason | Knows every call on the war drum. Last night a buried army answered and asked who needed defending.
+reason | A lame veteran taught the camp children swordplay for nothing. Wants to come home with a cure for his knee.
+kin | Mother, {woman}, alive, commands the night guard. Father, {man}, alive, cooks for the day guard. They meet at dawn for one cup of tea and a kiss through the bars.
+kin | Father, {man}, dead, took an arrow meant for a king. Brother, {boy}, alive, walks to the palace each payday to ask why the promised pension still hasn't come.
+kin | Aunt, {woman}, alive, raised a whole tent of soldiers' children. She can still bring a dozen grown officers running by calling out that the cakes are ready.
 
 ## Northern Steppe Rider
-home | the horse dealers' field outside the third gate, nine tents and a smell that the city complains about
-home | the stables of the king of Kosal, who bought forty horses and, by mistake, the people with them
-reason | In this heat the horses die one after another, and the temple is said to have a hall in which it is winter.
-reason | The birth-reader has told grandfather that he was a mare last time. Somebody has to wash that off the family.
-reason | Rode down a holy cow, who has gone to court about it, and speaks very well.
-reason | Swore over a dead horse to find the man who sold it lame, and he went up this hill.
-reason | Heard hooves in the cloud on the top, unshod, a whole herd.
-kin | Father, {man}, alive, sells horses to people who are going to ride them badly, and drinks because of it. Mother, {woman}, alive, shears, and thinks of snow. A younger brother, {boy}, has shaved his head and eats lentils.
-kin | Grandfather, {man}, alive, will not get off his horse as long as he is in this country, and it has been eleven years. Father and mother went home over the mountains to see whether there is still a home. A cousin, {girl}, holds the ladder.
-kin | Mother, {woman}, alive, tames for the small king what others have spoiled. Father, {man}, dead of fever in a bed, of which he was ashamed.
+home | nine felt tents beside the horse fair outside Navadvara's third gate
+home | the royal stables of Kosal, where the northern riders sleep outdoors for a glimpse of open sky
+reason | Traded a winter cloak for a mare nobody could tame. Wants to learn her language and hear what she's so angry about.
+reason | Led the herd south to escape a terrible frost. Needs a temple promise of pasture before the grass runs out.
+reason | A racing judge ruled that a horse with wings could never enter. Came to learn how to run faster than one on foot.
+reason | A homesick friend is wasting away in the heat. Wants to bring a little northern winter into the sickroom.
+reason | Lost the way in fog and rode straight through a stone wall. Would dearly like to repeat the feat on purpose.
+kin | Grandfather, {man}, alive, still rides at the head of the herd. Grandmother, {woman}, alive, quietly leads his favourite mare wherever the family actually needs to go.
+kin | Father, {man}, alive, stayed north to tend the old horses. Sister, {girl}, alive, sends him drawings of elephants. He thinks she's making up the noses.
+kin | Mother, {woman}, dead, asked for her ashes to go wherever the herd went. Brother, {boy}, alive, carries them in a saddlebag and tells her about the scenery.
 
 ## Puppeteer's Child
-home | a cart with a folding stage, on whatever road has a festival at the end of it
-home | the shadow players' lane in Navadvara, where on some evenings the shadows are out by themselves
-reason | The leather queen says her own lines, and they are better.
-reason | At a play to mark the founding of the Court the demon had a judge's voice. It got the biggest laugh of the season.
-reason | One night all the shadows on the cloth bowed, and behind the cloth nobody had moved.
-reason | Father cut a figure from the skin of an animal that turned out to be on the citizens' list.
-reason | The whole troupe has been sold with the chest, and the buyer wants the hands as well.
-kin | Father, {man}, alive, does nine voices, and at home one no longer knows who is asking for the salt. Mother, {woman}, alive, holds the lamp and decides how large everybody is. A sister, {girl}, is the clown and means it.
-kin | Mother, {woman}, dead, had herself cut out in leather by her husband before the end, very exactly. Father, {man}, alive, gives her only good parts.
-kin | A troupe of six did the raising. The oldest, {man}, alive, bought a baby for a part in a play and could not return it after the season. The drummer, {woman}, alive, says that it was she.
+home | a painted cart with a stage that folds down over the bed at festival time
+home | the shadow players' lane in Navadvara, where paper kings fight across the washing every evening
+reason | A puppet begged for its freedom in the middle of a show. Wants to learn how to give it legs that work without strings.
+reason | Made the king look foolish with two sticks and a rag. Needs temple protection until the court finds something else to laugh at.
+reason | Can make a shadow dance long after the lamp goes out. Came to find out whose hands keep moving it.
+reason | Promised a blind friend a play worth hearing. Wants to learn the art of throwing a hundred voices round a room.
+reason | A wealthy patron bought the troupe's best puppets and shut them away. Plans to win the festival prize and buy them back.
+kin | Father, {man}, alive, speaks for every villain in the show. Mother, {woman}, alive, fell for him the night a wooden robber forgot his lines and asked her to dance.
+kin | Mother, {woman}, alive, carves faces from memory. Sister, {girl}, alive, spotted her own nose on a wicked queen and has refused to speak the queen's lines ever since.
+kin | Uncle, {man}, alive, took in the whole troupe after a fire. He claims to hate plays and can whisper every missing word from behind the screen.
 
 ## Shinobi Apprentice
-home | a fan shop near Elephant Quay that sells one fan a month and has eleven back doors
-home | an island embassy in Navadvara, four rooms, five people according to the register
-reason | Was sent from the islands to find out who sits on the ninth Bench, and has reported a name, and they have told each other never to write again.
-reason | Has been a mango seller for so long, as a cover, that the mangoes have begun to make money.
-reason | The order was to kill a dreamer in his sleep, and he looked up from inside.
-reason | Here everything counts that is said aloud, and in seven years nothing has been said that was true.
-reason | A doorstep would not let them out of a house again, where nothing had been stolen as yet.
-kin | Father, {man}, and mother, {woman}, both alive, are employed as husband and wife and have been waiting for sixteen years to be relieved. A little sister, {girl}, was not in the orders.
-kin | An instructor, {woman}, alive, beat them and sang to them in the same voice, and has now got old and tells everything to the milkman. Real parents not recorded. A boy, {boy}, alive, from the same year, went over to the crocodiles.
-kin | Father, {man}, dead, in the clothes of a priest, and has been revered since as a priest by four streets. Mother, {woman}, alive, sells the ribbons for it.
+home | a fan shop off Elephant Quay with a secret door behind each painted season
+home | the island embassy in Navadvara, in a narrow bed hidden above the guest room
+reason | Was sent to steal a master's secrets. Decided to try asking for lessons after seeing how kindly the master treated a captured spy.
+reason | Learnt to vanish so thoroughly that even old friends forget meeting yesterday. Wants to leave a lasting impression on one person.
+reason | Overheard a plot against the island envoy. Needs a place close enough to guard her during her visit to the temple.
+reason | A rival slipped a bell into the lining of the trial robes. Intends to pass the test of silence wearing it.
+reason | Delivered a sealed order that sent an innocent man into exile. Wants to track him across the sea and bring him home.
+kin | Mother, {woman}, alive, trains spies to pass unnoticed. Father, {man}, alive, sells fans so loudly that nobody hears her pupils practising upstairs.
+kin | Teacher, {man}, alive, took in a hungry pickpocket who stole his purse. He's kept one copper in it ever since for the next promising pupil.
+kin | Sister, {girl}, alive, knows a dozen ways into a locked house. Grandmother, {woman}, alive, keeps changing the hiding place of the sweets to give her a challenge.
 
 ## Temple Initiate
-home | a street shrine in the Wet Ward, with a god of the second class and leaks of the first
-home | the Hall of the Thousand Wicks in Uttarmath, where one trims from dusk to dawn
-reason | The street has dismissed the god, and the priest and the priest's pupil with him, without notice.
-reason | Dropped the lamp. It had been burning for three hundred years, and everybody had been so proud of it.
-reason | The god gives answers, and the head priest would rather that he did not.
-reason | Found out in the third year what is done with the offerings at night, and by whom, and that he has got hooves.
-reason | Is to be the next statue, and it is said to be an honour.
-kin | Father, {man}, alive, priest of a small god, talks to him the whole day and to nobody else in the house. Mother, {woman}, alive, speaks from behind the statue.
-kin | An old priest, {man}, dead since spring, took in the child for sweeping and ended up doing the sweeping. Mother, {woman}, alive, comes on feast days and stands at the back. No father is mentioned.
-kin | Father, {man}, and mother, {woman}, both alive, gave their third child to the temple in thanks for the first. The first, {boy}, is a drunkard. The second, {girl}, does the counting.
+home | a little shrine in the Wet Ward where worshippers hold umbrellas over the god
+home | the Hall of the Thousand Wicks in Uttarmath, with lamp smoke blackening the rafters
+reason | The old priest is losing his sight. Wants to qualify in time to read the dawn prayers beside him.
+reason | Was passed over for a rich donor's favourite. Came to face a trial where nobody asks what the family gave.
+reason | Kept one lamp burning through a flood. Now people bring sick relatives to its light and expect miracles. Needs to learn one quickly.
+reason | Heard a god crying in an empty shrine. Wants to learn the prayers that comfort gods when their last worshipper dies.
+reason | Can recite every rule by heart. Came to ask the masters why feeding a hungry stranger after dusk broke three of them.
+kin | Mother, {woman}, alive, makes lamp oil. Father, {man}, alive, gives the shrine a jar each week in thanks for the day the priests found them work.
+kin | Brother, {boy}, alive, rings the morning bell. Sister, {girl}, alive, sleeps directly beneath it and still needs a shake before she'll get up.
+kin | Grandmother, {woman}, alive, once swept the temple steps for food. Now she owns the broom shop and sends a new broom free whenever a pupil graduates.
 
 ## Beast Hunter
-home | the netters' huts at the edge of the reeds, with a list of citizens nailed to every door
-home | a hunters' camp in the thorn hills, where they ask before they shoot
-reason | Shot a tiger who was on the way to his own wedding, and by law has to make it up to the bride.
-reason | The snares have been empty for a year, and in each hangs a polite note.
-reason | The deer that was followed for three days turned round and wanted to know what this was about.
-reason | Something has eaten the other hunters, and it leaves the boots standing in pairs.
-reason | An elephant stopped in the road, looked for a long time, and pointed up the hill.
-kin | Father, {man}, alive, was a good shot until something thanked him. Mother, {woman}, alive, sets the snares now. A younger brother, {boy}, lets them out again, and all three know it.
-kin | Mother, {woman}, dead of a boar who afterwards came to the funeral. Father, {man}, alive, has gone into business with him.
-kin | An uncle, {man}, alive, did the raising after a tiger had eaten the parents, by mistake, as was established by the court. The tiger pays for the upkeep and visits at New Year.
+home | the reed cutters' bank, where hunters hang their nets beside portraits of beasts protected by law
+home | a thorn hill camp where talking tigers come to settle disputes over stolen goats
+reason | Set a snare for a goat thief and caught a talking leopard. Promised to learn how to heal the limp it left him.
+reason | A beast has learnt to call hunters by their pet names. Wants to see through the trick before another friend follows it.
+reason | Tracked a wounded stag to the temple gate. It turned into a teacher and offered a place to anyone who could follow it further.
+reason | The village pays handsomely for dead tigers. Wants to earn twice as much leading live ones safely back into the hills.
+reason | Can smell fear a mile off. Came to learn how to tell a frightened hunter from frightened prey before loosing another arrow.
+kin | Father, {man}, alive, makes nets. Mother, {woman}, alive, cuts trapped birds free whenever she thinks he's asleep. He's started leaving the knife where she can find it.
+kin | Sister, {girl}, alive, tracks leopards for a living. Brother, {boy}, alive, sells maps of her routes to shepherds who want to keep their flocks well away.
+kin | Grandfather, {man}, dead, left his best bow to the hunter who could outwit him. Grandmother, {woman}, alive, found the will and the bow buried together under his bed.
 
 ## Clan Heir
-home | a palace in the small kingdom of Kosal with ninety rooms, of which the roof covers eleven
-home | a great house on the inner side of the eighth gate that provides one of the Nine Benches, by its own account
-reason | Was a barber last time, says the Court, and an heir who was a barber cannot inherit an elephant.
-reason | Is the seventh in line, and the other six have invited one another to a hunt.
-reason | The family swore nine hundred years ago to send a child to each temple stair, and somebody has found the paper.
-reason | The family has one vote behind a curtain, and nobody at table can say who gives it.
-reason | Has refused to be weighed against gold at the household rite, and it has been taken for modesty and then for a rebellion.
-kin | Father, {man}, alive, king of a country that one can ride around before breakfast. Mother, {woman}, alive, governs it. An elder brother, {boy}, has the crown tried on each year and cries when it is taken away.
-kin | Father, {man}, dead of a mango. Mother, {woman}, alive, has walked behind a taster since then, and her second husband walks in front of him. A little sister, {girl}, eight, has read the will.
-kin | Grandmother, {woman}, alive, four feet tall, is carried through the house in a chair and decides who is related to her. Father, {man}, is, at the moment. Mother, {woman}, alive, is not.
+home | a palace in Kosal where everyone crowds into the eleven dry rooms when it rains
+home | a mansion inside the eighth gate with a council seat carved above the door
+reason | Must settle a quarrel between two branches of the clan before inheriting. Wants to learn how to call their common ancestor as judge.
+reason | The clan expects a splendid wedding. Would rather spend the dowry learning to keep the family lands safe from floods.
+reason | An ambitious cousin has challenged the succession. Both agreed in public that the first to win a temple sash would lead.
+reason | Inherits a seat on the council and freezes whenever anyone looks up. Came to learn how to hold a crowd.
+reason | Found a list of families driven off the estate. Needs enough authority to offer them their farms back.
+kin | Mother, {woman}, alive, rules the clan from a sickbed. Father, {man}, alive, tells visitors she's resting whenever he thinks their business will upset her. She listens at the door.
+kin | Grandfather, {man}, alive, tests every heir with a year in the kitchens. Sister, {girl}, alive, loved it so much she gave up her claim to stay.
+kin | Father, {man}, dead, left the estate in excellent order. Aunt, {woman}, alive, spent her whole life keeping it that way and would dearly like some credit.
 
 ## Exiled Noble
-home | half of an oxcart on the Causeway, with a throne on it under a cloth
-home | a guest house by the third gate for former kings, who dine at separate tables
-reason | The kingdom was lost at dice in one evening, fairly, with everybody in it.
-reason | The new king is a kind man and sends money every month, and that has to stop.
-reason | By a decision of the Court, somebody else was born last time as the rightful one, and he is a potter and does not want it.
-reason | The people rose, and they were right, and somebody of the family ought to say so to their faces some day.
-reason | Has sold the dream of the coronation, the last piece that was worth anything.
-kin | Father, {man}, alive, still gives audiences, on the cart, from four to five. Mother, {woman}, alive, sells the fringes of the canopy one by one. A brother, {boy}, ten, is the army.
-kin | Father, {man}, died going back in for his sandals. Mother, {woman}, alive, has married the man who had the gate opened, and has asked for understanding in a long letter.
-kin | An old nurse, {woman}, alive, carried the child out in a laundry basket and has pretended ever since that it was all her idea. Father, mother and four sisters stayed for dinner.
+home | a shared ox cart on the Causeway with the family throne lashed to the back
+home | an inn by the third gate where fallen kings argue over who sits nearest the fire
+reason | Was driven out for opening the grain stores during a famine. Wants to return strong enough to open them every hungry season.
+reason | The new king promised a pardon to anyone wearing temple colours. Has a whole household waiting to travel home under that protection.
+reason | Sold the last ruby to buy passage here. A master at the temple can teach the royal salute that proves a claim to the throne.
+reason | Once laughed at servants taking the trial. Now shares their lodgings and wants to earn the same freedom they did.
+reason | Keeps seeing the lost palace in bowls of water. Needs to learn how to speak to the loyal guards still holding the gate.
+kin | Father, {man}, alive, insists on being addressed as Majesty. Mother, {woman}, alive, takes in washing and pays him a penny a day to carry it.
+kin | Aunt, {woman}, alive, smuggled the family jewels out in a sack of onions. Brother, {boy}, alive, sold the sack to a cook and has been hunting for her ever since.
+kin | Mother, {woman}, dead, lies beside the road out of the kingdom. Sister, {girl}, alive, plants flowers there each spring and leaves a little news written on a leaf.
 
 ## Furnace Laborer
-home | the brick kilns down the river, where it is evening all day
-home | the potters' street in Kumudi, by the fourth kiln, the one that is never opened
-reason | The temple needs forty bricks a night more than before, and the foreman has asked why, and has been replaced.
-reason | There was a hand in the clay, and it closed.
-reason | Opened the fourth kiln.
-reason | Has breathed in so much brick dust that the doctor knocked on the chest and somebody asked who was there.
-reason | A pot came out of the fire with a face on it, and the face has been recognised.
-kin | Father, {man}, alive, coughs red and says that it is good clay. Mother, {woman}, alive, treads clay and dances while doing so, so that it looks like something. A small brother, {boy}, paints eyes on bricks.
-kin | Mother, {woman}, alive, fires the pots for the ashes of half the city and knows everybody by size. Father, {man}, dead, a tall one.
-kin | Both parents are bricks, says the foreman, when he is drunk. An aunt, {woman}, alive, did the raising and has shown the child a certain place in the wall, low down, warm in the evening.
+home | the brick kilns below Navadvara, where smoke hides the sun even at noon
+home | a shed beside Kumudi's oldest kiln with warm bricks under the sleeping mats
+reason | Pulled a friend from a blazing kiln with bare hands. Wants to learn how to pass that gift to the rest of the crew.
+reason | The kiln owner docks wages for every cracked brick. Came to learn the trick that makes the temple walls last for centuries.
+reason | Hears somebody begging for air whenever the kiln is sealed. Needs a teacher who can see through fired clay.
+reason | Coughed blood after a double shift. Wants to earn a living where a deep breath feels good again.
+reason | Made a pot that keeps water cold in a furnace. Hopes to win a master's help making enough for every crew.
+kin | Father, {man}, alive, carries bricks for a living. Mother, {woman}, alive, rubs oil into his shoulders every night and counts the days until their tea stall opens.
+kin | Mother, {woman}, alive, fires the finest pots in Kumudi. Brother, {boy}, alive, sells her rejects as rare curiosities and keeps threatening to earn more than she does.
+kin | Uncle, {man}, alive, took over the raising after years alone at the kiln. His first attempt at a birthday cake came out hard enough to pave the yard.
 
 ## Herb-Gatherer
-home | a hut behind the last mango garden, with leaves drying on it, in it and instead of it
-home | a root sellers' lane behind the House of Oils, where one sneezes for a living
-reason | A flower was picked that had been somebody's, on a hill with no village near, and since then drums have been heard at the hut.
-reason | A cure from the hill villages has helped, and that is forbidden, and the healed man has reported it out of gratitude to the wrong person.
-reason | The root screamed. That is usual. It then said who had planted it.
-reason | The plant that keeps the family alive now grows in only one place, a garden on the seventh stair.
-reason | Has mixed up two leaves. The man is quite happy, but he no longer has a former life.
-kin | Mother, {woman}, alive, can find any plant with her eyes shut and has lost her child four times in the market. Father, {man}, alive, was one of the four who brought it back.
-kin | Grandmother, {woman}, alive, came down out of the clouds for a man and never told the neighbours. She tells the child, at night, in a language that has no word for "secret". Father, {man}, her son, is dead of being careful.
-kin | Father, {man}, alive, tries everything himself, and is blue on some days. Mother, {woman}, alive, writes down the day and the shade. An elder sister, {girl}, sells the ones on which he laughed.
+home | a hut beyond the mango orchards with bunches of mint drying above every bed
+home | the root stalls behind the House of Oils, where a sneeze can cost a day's pickings
+reason | Picked the last fever root on the hillside. Wants to learn how to grow a new crop from a single shaving.
+reason | A rich doctor claims the healing grove and charges the sick to enter. Needs temple backing to reopen the old path.
+reason | Followed a scent of fresh mint to a spring that healed an old scar. Wants to carry its power home in a flask.
+reason | Supplied herbs to a healer who took all the praise. Came to earn the right to treat patients directly.
+reason | Can hear plants scream when pulled up. Would give a year's harvest to learn a kinder way to gather roots.
+kin | Grandmother, {woman}, alive, knows a cure for every ache except her own. Grandfather, {man}, alive, brings her a different flower every day in case it helps.
+kin | Father, {man}, alive, knows herbs by smell alone. Sister, {girl}, alive, labels every jar for him when a cold puts the family trade in danger.
+kin | Mother, {woman}, dead, planted a little garden beside each inn on her route. Brother, {boy}, alive, still walks the whole way twice a year to weed them.
 
 ## Monastery Novice
-home | the Convent on the needle rock, as laundry child, going up in a net
-home | a small monastery in the salt country, where silence is kept and everybody cheats with their eyebrows
-reason | Laughed during the great silence, and it was catching, and three of the elders have not stopped yet.
-reason | The abbot has reached the end of the path, and he came back, and he will not say why.
-reason | Was asked for the sound of nothing, and gave it, and has been treated with caution since then.
-reason | The monastery has voted itself out of existence, as was only logical.
-reason | Has counted the monks at prayer, the bowls at table and the graves, and it does not come out.
-kin | An abbess, {woman}, alive, took in the child as an answer to a question and has not yet found out which. Mother brought it to the foot of the rock in the net and pulled the rope herself. No name was left.
-kin | Father, {man}, alive, became a monk on the day after the birth, for peace and quiet, in the same monastery to which his child was later given. They nod. Mother, {woman}, alive, is delighted with it.
-kin | Father, {man}, and mother, {woman}, both dead of the bad well. A brother, {boy}, was given to a different monastery, with a different truth, and they write each other angry letters about it.
+home | the Convent on the needle rock, where baskets of clean laundry swing high above the valley
+home | a salt country monastery where silent monks tell long jokes with their eyebrows
+reason | Broke a vow of silence to warn a traveller about a snake. Wants to study somewhere that counts that as a good deed.
+reason | Won every argument in the monastery until the cook asked what good it did anyone. Came to learn a useful art.
+reason | The abbot promised to retire when a novice could beat him at wrestling. The poor man is eighty and still waiting.
+reason | Spent a year copying prayers for rain. Wants to call up a cloud before the monastery well runs dry.
+reason | Fell in love with a pilgrim who climbs the hill each spring. Hopes to greet that pilgrim at the top next year.
+kin | Mother, {woman}, alive, sends a jar of pickle with every pilgrim heading uphill. Father, {man}, alive, hides a little money beneath the lid for sweets.
+kin | Elder sister, {girl}, alive, took vows first. She sends a letter each week describing the world outside as she imagines it from the convent roof.
+kin | Foster father, {man}, alive, cooks for sixty monks. He still lays out an extra bowl each night in case his favourite novice comes home hungry.
 
 ## River Child
-home | a houseboat on the Vetra that has never been fastened to anything for more than a week
-home | the ferry steps by the reeds, in water up to the knees from the first flood until the reeds turn brown
-reason | The river has given back a sister after nine years, and she has not aged, and does not dry. || The sister is {girl}, six, though she ought to be fifteen. Mother, {woman}, alive, changes her sheets. Father, {man}, alive, is afraid of the bath. || The sister is {girl}, who is older than anybody and still five. Mother, {woman}, dead of the joy of it. Father, {man}, alive, rows her about in the evening since she sleeps better so.
-reason | One of the turtles of the River Stair has called the child by a name that nobody in the family knows.
-reason | Things have started to float upstream, and all of them are household goods.
-reason | The big crocodile by the ferry is on the sixth Bench now and has remembered an old quarrel about a leg.
-reason | Took the coin from a dead man's mouth, in a hungry year. He has been asking about it, very patiently, at every landing.
-kin | Father, {man}, alive, ferries the dead by night and the living by day, and says that the first lot tip better. Mother, {woman}, alive, sells flowers to both. A younger brother, {boy}, swims alongside.
-kin | Mother, {woman}, alive, was fished out of the river with the child in her arms, both dry, and has never said how long they had been down there. No father.
-kin | Father, {man}, drowned, on dry land, in his bed. Mother, {woman}, alive, has moved up a hill since then and looks at the bucket with mistrust. An older sister, {girl}, has stayed on the boat.
+home | a wandering houseboat on the Vetra with a different view from the stove each morning
+home | the ferry steps where the first flood brings fish right up to the kitchen door
+reason | A sister came home after nine years in the river. She hasn't aged a day. Wants to learn how to give her those years back. || Sister, {girl}, alive, keeps looking for playmates who have grown up and married. Mother, {woman}, alive, has offered to teach her all the games she missed. || Sister, {girl}, alive, speaks only to fish now. Father, {man}, alive, takes her rowing each evening and listens hard for a word he knows.
+reason | Won a race against the current. Now the river wants a rematch in flood season and there's a whole boat riding on it.
+reason | The ferryman charges a silver piece to cross during the rains. Wants to learn to walk on water and carry passengers for a penny.
+reason | Knows where a wedding boat sank with the village savings aboard. Needs the trick of breathing underwater to bring them home.
+reason | Watched a temple pupil straighten a dangerous bend with one sweep of an oar. Has a list of bends to fix upriver.
+kin | Father, {man}, alive, steers by the stars. Mother, {woman}, alive, steers by the smell of cooking on the banks and always gets home first.
+kin | Grandmother, {woman}, alive, lives on a raft with three goats. Brother, {boy}, alive, swims out each morning to milk them and hear the latest river gossip.
+kin | Mother, {woman}, dead, asked for a song every time the boat passes her village. Father, {man}, alive, takes the long way round on days when singing hurts.
 
 ## Sect Servant
-home | the servants' rows behind the Nine Thousand Kitchen, up at two in the morning
-home | the washing place on the second stair, where nine thousand red cloths are beaten each week
-reason | Has carried stones up that hill for six years and would like for once to be asked a question.
-reason | Swept a teacher's room and read what was in the ash.
-reason | Can do the exercises of all nine halls, from watching with a bucket in each hand.
-reason | A pupil has drowned in a laundry tub, and the tubs are being counted, and so are those who wash.
-reason | On the night shift somebody handed down a stone, and said thank you.
-kin | Father, {man}, alive, has been stirring the same pot for thirty years and has never seen the bottom. Mother, {woman}, alive, washes for nine halls and knows what they preach and what they spill.
-kin | Mother, {woman}, alive, a lamp cleaner. Father is one of the pupils, a teacher by now, and nods to her as he does to everybody. A little sister, {girl}, has his ears.
-kin | Father, {man}, fell from the scaffold with a stone in his arms. They built the stone in, with his name on the underside. Mother, {woman}, alive, knows which one it is. A brother, {boy}, carries mortar.
+home | the servants' quarters behind the Nine Thousand Kitchen, awake long before the first rice boils
+home | the second stair, among washerwomen who can tell a master's rank from the weight of wet robes
+reason | Learnt every movement of the first lesson while sweeping the practice yard. Wants a turn in the middle.
+reason | A pupil took credit for a servant's cure. Has come to make the same medicine in front of the judges.
+reason | Carried an injured master down nine flights alone. The master promised a lesson in carrying that much weight without pain.
+reason | The kitchen hands pooled their rest days so one servant could try for a place. Has promised to teach them whatever works.
+reason | Was ordered to wash blood out of a robe in secret. Wants enough standing to ask what happened to its owner.
+kin | Mother, {woman}, alive, cooks the pupils' rice. Father, {man}, alive, serves it. Each thinks the other slips too much of the best crust to homesick newcomers.
+kin | Brother, {boy}, alive, cleans the practice hall. Sister, {girl}, alive, mends torn robes and can tell him which pupils are worth staying late to watch.
+kin | Aunt, {woman}, alive, has made beds for forty years. She bought a beautiful cotton quilt for the day someone in the family gets a bed here by right.
 
 ## Spirit Medium
-home | a room over the Yard of Dismissed Gods, where on wet nights somebody or other wants to be let in
-home | a tent at the Burning Ground, for last words that were forgotten
-reason | A god who had been dismissed moved in and has got used to it, and he snores.
-reason | Has said in a dead man's voice where the money was, and it was, and the widow would like to keep the voice.
-reason | The dead of the Quiet Ward were called by a rich man, for an evening's entertainment, and answered that they were alive.
-reason | For three days somebody else had the body. It has made friends, debts and a very good impression.
-reason | Speaks each night in the voice of a girl who has not been born yet and who is not looking forward to it.
-kin | Mother, {woman}, alive, is ridden by a goddess on every ninth day and has a bad back from it. Father, {man}, alive, is more afraid of the tenth. A younger brother, {boy}, collects at the door.
-kin | Grandmother, {woman}, dead, and still in the house, for she has not taught everything yet. Father, {man}, and mother, {woman}, both alive, have moved out.
-kin | Father, {man}, alive, collected the money, and drank it, and once spoke in tongues himself, and nobody believed him. Mother, {woman}, dead, says that it was true.
+home | a loft above the Yard of Dismissed Gods, where forgotten idols call upstairs for company
+home | a tent at the Burning Ground where mourners pay for one last conversation
+reason | Let a dead singer borrow a voice for one last song. Needs help getting it back before her next performance.
+reason | Heard a murdered cook name the killer. Wants to learn how to let the whole court hear that testimony.
+reason | Wakes up exhausted after nights spent settling quarrels between ghosts. Came to learn how to turn visitors away.
+reason | A lonely spirit offered a fortune for a living companion. Wants the power to visit safely and come back with the gold.
+reason | Called up the wrong husband at a funeral. The widow wants to know where the right one is hiding.
+kin | Mother, {woman}, alive, speaks for a goddess on feast days. Father, {man}, alive, keeps a list of questions for her and always starts by asking how much longer Mother needs to stand.
+kin | Grandfather, {man}, dead, still runs the household through a willing medium. Grandmother, {woman}, alive, pays extra to have the last word.
+kin | Sister, {girl}, alive, can see the dead and refuses to take payment. Brother, {boy}, alive, does a brisk trade selling tea to the queue outside.
 
 ## Talisman Apprentice
-home | a doorstep drawer's household in the Wet Ward, with flour in everything
-home | the leaf writers' row by the Ant Library, charms while you wait
-reason | Drew a tenth turn into the pattern, out of boredom. The door is still there. The house is not.
-reason | A love charm has worked on the wrong person, on everybody, that is, in the whole lane.
-reason | Can no longer draw a straight line since a certain morning at the wall, and the master has seen why.
-reason | The master's charms against the outside are being bought up by somebody who comes from the outside.
-reason | A rival has bought the same sign for his door, and since then the two houses change places at night.
-kin | Mother, {woman}, alive, draws for eleven houses that no longer have anybody who can, and takes nothing for it but thread. Father, {man}, alive, mixes the flour and may not hum. A sister, {girl}, draws better and says so.
-kin | Father, {man}, wrote a charm for himself against death. He is ninety-eight and looks it, and is asking for an eraser. Mother, {woman}, long dead.
-kin | A master, {man}, alive, took the child on because it could draw a circle with its eyes shut, and has kept them shut for it since, with a cloth, for practice. Mother, {woman}, alive, comes on rest days and takes the cloth off.
+home | a chalk drawer's shop in the Wet Ward where every new doorstep gets a blessing
+home | the lane beside the Ant Library where scribes paint lucky leaves for nervous students
+reason | Drew a charm to keep thieves out. Now the shopkeeper can't get in. Needs to learn how to undo an honest spell.
+reason | Sold a charm that brought a farmer rain for thirty straight days. Has come for the lesson on making it stop.
+reason | A friend sails tomorrow with a paper charm for safety. Wants to learn how to make the blessing last when the paper gets wet.
+reason | Discovered a cheap way to keep fever out of whole streets. Only a master can give permission to paint the first gate.
+reason | Copied a sign from a ruined shrine and woke the god inside. Has agreed to find him a proper home among the temple charms.
+kin | Father, {man}, alive, paints signs to protect marriages. Mother, {woman}, alive, says the one above their bed works wonders whenever he remembers to apologise.
+kin | Grandmother, {woman}, alive, sells good luck at the races. Sister, {girl}, alive, has started keeping count of the winners and wants to discuss refunds.
+kin | Mother, {woman}, dead, left a protective charm on every door. Brother, {boy}, alive, touches up the faded strokes each morning so her hand still shows beneath his.
 
 ## Wandering Healer
-home | a doctor's booth in Banyan Market, with a picture of a man from whom everything hangs out
-home | the third bed from the door in the House of Oils, where the family stayed on after the cure
-reason | Has cured a birth-reader of a tumour, and he has not known since then who anybody was, including saints.
-reason | In a village nobody has been able to die since the visit. They were pleased at first.
-reason | Took a sickness out of a child with the bare hands, and has had it in a jar since then and must feed it.
-reason | People who have been treated by Doctor Nila all dream of the same drum, and somebody asks who recommended her.
-reason | The remedy is running out. It was one bowl of oil, it came from the hill, and forty people live on it.
-kin | Mother, {woman}, alive, a bone setter, says at the front door that it will hurt and at the back door what it costs. Father, {man}, alive, came with a broken arm and has stayed for nineteen years.
-kin | Father, {man}, alive, treats only former lives, by letter, and is very well off. Mother, {woman}, dead, of this one. A younger brother, {boy}, coughs.
-kin | An old doctor, {man}, dead, bought the child to try things on and then could not bring himself to it. His wife, {woman}, alive, still tastes everything first.
+home | a stall in Banyan Market with a painted belly that opens to show the organs
+home | a spare cot in the House of Oils, between the hot baths and the herb jars
+reason | Saved a traveller's leg with a borrowed spell. Wants to learn it properly before luck runs out on the road.
+reason | A village paid in advance for a cure that failed. Has come to study the fever and go back with something worth their money.
+reason | Can take pain away by touch and feels every bit of it afterwards. Needs a way to let it go.
+reason | Lost a patient while waiting for the city gates to open. Wants the temple badge that lets a healer through at night.
+reason | Met a woman who could feel two heartbeats under one wrist. Wants to study with her before the next call to a difficult birth.
+kin | Mother, {woman}, alive, sets broken bones. Father, {man}, alive, tells outrageous stories to keep patients laughing until the bone slips back into place.
+kin | Uncle, {man}, alive, carries the medicine chest from village to village. He claims his knees are sound and keeps choosing roads with more resting places.
+kin | Sister, {girl}, alive, keeps the accounts in a little book. Half the patients owe a chicken and the other half have promised to build her a henhouse.
 
 ## War Refugee
-home | the third field behind the last milestone, sticks and cloths, two thousand people, no doorstep
-home | the empty elephant sheds of Elephant Quay, by kindness of the elephants
-reason | Two small kings have shared out the village between them, and the border goes through the well.
-reason | After dark nobody is let in who has no house, and each morning there are fewer in the field.
-reason | Carried out the village god on the back. He is heavy, and he gives directions.
-reason | Knows which of the generals gave the order. He is a benefactor of the temple, on the fifth bench from the left.
-reason | Has lied to the birth clerk about the village, for people from that one are not registered any more.
-reason | Would like to eat every day. Nine thousand people do it up there, one hears.
-kin | Father, {man}, alive, still has the key to a door that he himself saw burn. Mother, {woman}, alive, draws a doorstep on the ground in front of the blanket every morning. A brother, {boy}, five, wipes his feet on it.
-kin | Mother, {woman}, dead on the road, on the ninth day, in the shade. Father, {man}, alive, was taken along by the soldiers to show them the way, and has been showing it ever since.
-kin | An old neighbour, {man}, alive, whom nobody at home could stand, has got eleven of the children through. A girl, {girl}, was one of them and counts as a sister. Parents dead, both, in the well.
+home | a camp beyond the last milestone where two thousand people queue for water at dawn
+home | the sheds on Elephant Quay where the elephants moved over to make room for fleeing families
+reason | Two kings drew a border through the village well. Wants the power to dig a new spring on each side.
+reason | The city bars homeless people after dark. Came to win a gate guard's sash and open a way in for the camp.
+reason | Carried the village god out on aching shoulders. He says a trained pupil can give him a new shrine anywhere there's shade.
+reason | Recognised the general who ordered the village burnt among the temple donors. Wants the right to question him in public.
+reason | Gave a false birthplace to get past the soldiers. Needs a temple witness to reclaim the family name in safety.
+reason | Has lived on thin gruel since the flight. Came for the pupils' meals and plans to send every spare copper back to camp.
+kin | Father, {man}, alive, carries the key to a burnt house. Mother, {woman}, alive, draws a doorway in the dust each morning. Brother, {boy}, alive, wipes his feet before stepping through.
+kin | Mother, {woman}, dead, lies under a shady tree beside the road. Father, {man}, alive, guides other families to safety and stops there with fresh flowers on each journey.
+kin | Foster father, {man}, alive, used to complain about every sound in the village. Foster sister, {girl}, alive, says he counted all eleven children aloud at every turn on the road out.
 
 ## Workshop Apprentice
-home | the lamp makers' lane in Navadvara, where the temple has its little lamps made, nine hundred a year
-home | a mask carver's shop by the Yard of Dismissed Gods, first faces, second-hand faces
-reason | Made a lamp that will not go out, and nobody can sleep in the shop any more.
-reason | Carved a new god for a street, and he has got the apprentice's face, and that has been noticed.
-reason | The master has got somebody else's hands since the spring, better ones, and they have come to be claimed.
-reason | Is to finish the master's piece, a door without a frame, and he will not say who ordered it.
-reason | There are nine hundred pupils, and this year eleven hundred lamps have been ordered.
-kin | Father, {man}, alive, sold the child to the shop for seven years and comes by every day to see whether it has been worth it. Mother, {woman}, alive, brings lunch for the whole workshop.
-kin | A master, {woman}, alive, has never praised anything and has kept everything, down to the first crooked spoon. Father and mother dead of the fire next door. A brother, {boy}, alive, works for the competition.
-kin | Mother, {woman}, alive, turns wheels. Father, {man}, ran away with a customer's statue. An elder sister, {girl}, carves noses, in that shape only.
+home | the lamp makers' lane in Navadvara, bright as noon on the eve of a festival
+home | a mask shop by the Yard of Dismissed Gods where actors try on forgotten faces
+reason | Made a lamp that burns without oil. Wants to learn how to make it safely after the first one burnt through the bench.
+reason | A master stamps a family seal on every apprentice's work. Came to earn the right to sign a piece in full.
+reason | Carved a mask that let a shy friend sing like a bird. Now the friend can't take it off.
+reason | The workshop lost its temple order to a rival who shapes brass with bare hands. Wants to learn the trick and win back the work.
+reason | An old craftsman's hands have begun to shake. Promised to learn how to steady them for one last masterpiece.
+kin | Father, {man}, alive, makes tiny silver lamps. Mother, {woman}, alive, sells them as gifts for brides and keeps the crooked first one he made her beside the bed.
+kin | Sister, {girl}, alive, paints the eyes on masks. Brother, {boy}, alive, turns every face to the wall at bedtime after catching one watching him undress for a bath.
+kin | Grandmother, {woman}, alive, took over the workshop when the master ran off. She's doubled the wages and still has enough left for a glass of palm wine at dusk.
 
 ## Village Child
-home | Kumudi, a village of potters and buffaloes, up the river
-home | a village of nine houses in the palm country, where everybody was related last time as well
-reason | The tax collector has explained that the village owes for its former lives too.
-reason | The well gives back what was thrown into it, starting with the oldest.
-reason | Drew the short leaf. Somebody has to go each time when that voice calls from the fields.
-reason | A stranger paid for a night's lodging with a seed, and it has come up, and nobody dares to walk past it.
-reason | Everybody at home put a thumb of oil into the jar for the journey, and they stood there and watched it get fuller.
-reason | An elephant stopped in the road, looked for a long time, and pointed up the hill.
-kin | Father, {man}, alive, has been in a lawsuit with a neighbour over a tree since before the child was born, and the two of them water it together. Mother, {woman}, alive, has never been asked. A younger sister, {girl}, climbs it.
-kin | Mother, {woman}, alive, talks to the buffalo, and the buffalo is a good listener and gives advice. Father, {man}, dead under the plough.
-kin | Father, {man}, and mother, {woman}, both alive, were married at six and have been laughing about it since. Four brothers. The oldest, {boy}, walked along to the first milestone and could not think of what to say.
+home | Kumudi, where children ride buffaloes down to the clay pits after lessons
+home | nine houses in the palm country with a single long table for wedding feasts
+reason | A collector demands taxes for the village's previous lives. Wants to learn how to read the old rolls before the oxen are seized.
+reason | The well has started giving back lost coins instead of water. Came to find a way to keep the coins and get a drink.
+reason | Drew the short straw when the elders asked for a volunteer to face the voice calling from the cane. Wants training first.
+reason | Planted a traveller's seed and grew a tree that shades half the fields. Needs to move it before the rice fails.
+reason | Everyone gave a spoonful of oil for the journey. Promised to come home able to light every lamp in the village with it.
+reason | A travelling pupil lifted a cart off a trapped bullock. Has dreamt ever since of being the one people run to for help.
+kin | Father, {man}, alive, has spent years in court over a mango tree. Sister, {girl}, alive, picks the fruit and shares it with the neighbour while the case drags on.
+kin | Mother, {woman}, alive, asks the buffalo for advice before every purchase. Father, {man}, alive, says the arrangement suits him fine apart from the cost of hay.
+kin | Brother, {boy}, alive, walked along to the first milestone without saying a word. Grandmother, {woman}, alive, found him there at dusk still waving towards the bend in the road.
 
 ## Criminal Runner
-home | the reeds, on a raft, among the Soft Hands' children, who sleep in shifts
-home | a room behind the Dice Porch in which one can hear every word that is said in front
-reason | Has carried a jar across the city for the Pillow, and it broke, and the dream in it was a judge's.
-reason | Owes forty silver on the Dice Porch, said aloud, and the wall has already begun to notice.
-reason | Stole a lamp, a small one of clay. Somewhere up there a pupil is very ill.
-reason | Knows by accident what is under the tiles of the ninth Bench, and it was only meant to be a burglary.
-reason | Is supposed to get in and to open a window from inside. The fee was paid in full, and that is what is worrying.
-kin | Father, {man}, alive, has never stolen anything from anybody who was awake. Mother, {woman}, alive, is honest, and it is a burden to the business. A brother, {boy}, is up at the temple and does not write.
-kin | An aunt, {woman}, alive, runs four children and a monkey through the market by whistling. The monkey, {boy}, counts as a brother and takes a larger share. Parents hanged, in the same week, for different things.
-kin | Mother, {woman}, alive, is in the debtors' house of the Court for what she did three lives ago. Father, {man}, alive, brings her soup, and on the way back always some of the spoons.
+home | a raft in the reeds where smugglers take turns sleeping and watching for lanterns
+home | a cupboard behind the Dice Porch with a fine view of the players' hidden hands
+reason | Ran a package to the wrong house and exposed a gang of thieves. Needs somewhere guarded to sleep tonight.
+reason | A magistrate offered a clean record for a place won honestly. The old gang has laid good money on failure.
+reason | Delivered a stolen purse to a widow and got a blessing in return. Would like to find out how far one blessing can go.
+reason | Can outrun the watch on any street in town. Came to learn how to outrun the thing the watch has started sending instead.
+reason | Hid a fortune under a temple flagstone. Needs a pupil's right to enter the courtyard before the masons start repairs.
+kin | Mother, {woman}, alive, runs a dice game. Father, {man}, alive, works for the watch and coughs loudly outside before every raid.
+kin | Aunt, {woman}, alive, gave up stealing when she took in a runaway. She still practises on friends at weddings and hands everything back before supper.
+kin | Brother, {boy}, alive, went straight and opened a fruit stall. Sister, {girl}, alive, keeps slipping stolen mangoes into his stock to help him get started.
 
 ## Artisan's Child
-home | a goldsmith's house on the inner side of the sixth gate, windows barred, floor swept twice and the sweepings weighed
-home | the carvers' yard at the foot of the hill, where the temple has its nine hundred years of door frames made
-reason | Father carved the same face into every pillar for thirty years, and lately one of the pupils up there has it.
-reason | A stone from the family's yard has turned up in a market three weeks away, and it had been built in, up there, last month.
-reason | The gold for a god's eyes has disappeared, and he looks straight at the house.
-reason | Has made a bell that nobody can hear. Dogs come, and old people, and one of the nine teachers.
-reason | The family is to carve the last door frame. The order is nine hundred years old and has a date on it.
-kin | Father, {man}, alive, has gone blind over tiny elephants and carves them better since. Mother, {woman}, alive, tells him that they are ugly, so that he will go on. A brother, {boy}, sells them.
-kin | Mother, {woman}, alive, inlays shell, and has cut her fingers so often that she signs with them. Father, {man}, dead of a statue.
-kin | Father, {man}, alive, builds a small tomb for a client, and it has been getting larger for twenty years, and the client lives in it by now. Mother, {woman}, alive, sends the bills there. A sister, {girl}, engaged to the client.
+home | a goldsmith's house by the sixth gate where apprentices sift the floor dust for gold
+home | a yard below the temple hill where carvers teach sparrows to perch on stone fingers
+reason | Carved a stone bride so lifelike that her intended refuses to marry anyone else. Wants to give her a say in the matter.
+reason | Found false gold in a royal order. Needs a master's eye to prove where the metal was switched.
+reason | Was told that only saints can make statues smile. Has spent six years on one mouth and is ready to try sainthood.
+reason | Promised a dancer a pair of silver bells that could never fall silent. Came to learn how to bind a song into metal.
+reason | The family shop faces ruin unless someone wins the temple commission. The judges will only consider work made by pupils.
+kin | Mother, {woman}, alive, carves temple doors. Father, {man}, alive, poses for the gods and has started charging visitors to see the famous chin in person.
+kin | Father, {man}, dead, left a wedding ring unfinished. Mother, {woman}, alive, wears it with the gap still open and won't let anyone near it with tools.
+kin | Grandfather, {man}, alive, teaches gold work by touch since losing his sight. Sister, {girl}, alive, guides his hands over every finished piece and waits for the little nod.
 
 ## Border Scout
-home | a watch platform where the last field ends, with a ladder that is pulled up at night
-home | a guide's hut on the pilgrims' way, between the third river and the first tiger
-reason | Has gone round the city at night, outside, for a bet, and was not alone after the fourth gate.
-reason | The bamboo has moved up by a day's march since the rains, and in it everything is standing in rows.
-reason | Led nineteen pilgrims over the hills and arrived with twenty.
-reason | The maps show nine gates. The one from the old chest shows something else.
-reason | Has seen the people in yellow burying something behind the last field, at regular distances.
-kin | Father, {man}, alive, can tell by the grass who has passed and in what mood. At home he looks at the floor in that way. Mother, {woman}, alive, jumps over certain boards. A sister, {girl}, walks on her hands.
-kin | Mother, {woman}, went to look at a light. Father, {man}, alive, went to look for her, and came back with one of her answers.
-kin | A guide, {man}, alive, found the child in a tiger's den, washed and fed, and has never been able to prove it. The tigress, {woman}, alive, comes by, and lies down across the door, and looks at him.
+home | a lookout above the last rice field with a rope ladder rolled up after sunset
+home | a guide's hut on the pilgrim road where the first tiger tracks cross the river sand
+reason | Led nineteen pilgrims out and came back with twenty. Needs to see through disguises before trusting any of them with the way home.
+reason | Found an old road that crosses the border without passing a guard. Wants to seal it before the raiders find it too.
+reason | Saw soldiers bury jars of fire beside the last field. Has come to learn how to lift them without burning the crop.
+reason | Can follow tracks over bare rock and loses them in water. A friend vanished at a ford three days ago.
+reason | The watch gives double pay to scouts who can see at night. Has spent enough evenings mistaking goats for cavalry.
+kin | Father, {man}, alive, reads tracks for the border guard. Sister, {girl}, alive, walks backwards out of the house whenever she wants him to think she's come home early.
+kin | Mother, {woman}, alive, guides pilgrims across the hills. Father, {man}, alive, lights a lamp in the highest window each night so she can pick out home among the fires.
+kin | Foster father, {man}, alive, found a baby sleeping beside a tigress. Foster mother, {woman}, alive, is the tigress. She still sprawls across his doorway when he forgets her share of supper.
 
 ## Ancestral Shrine Keeper
-home | a hall of ancestors in the palm country, four hundred tablets and one bucket
-home | the Birth Office, in the cellar, where the families' files are dusted and fed
-reason | Has to tell four hundred ancestors that all of them have been born again and nobody is at home.
-reason | Two families have the same grandfather in the shrine, and both have fed him, and he has let them.
-reason | One tablet turns itself to the wall whenever a certain cousin comes in.
-reason | A form has come from the Court. Ancestors who were not saints are to be cleared out by the end of the year.
-reason | Someone has been writing answers under the prayers, in the family's own hand, and in fresh ink.
-kin | Grandfather, {man}, alive, dusts the dead by rank and the living by age. Father, {man}, alive, wanted to be a dancer. Mother, {woman}, alive, has seen him, once, among the tablets, at night.
-kin | Mother, {woman}, alive, sits with four hundred of her husband's relatives and knows the scandals of all of them. Father, {man}, dead, is the newest and complains of the draught. A brother, {boy}, dusts him.
-kin | A great-uncle, {man}, alive, did the raising and has already put up his own tablet and tries it out on feast days. Father and mother are the third and the fourth from the left.
+home | a palm country hall where four hundred ancestors share one brass bowl of rice
+home | the cellar of the Birth Office, where clerks leave flowers beside the oldest family records
+reason | Four hundred ancestors demand supper every night. Wants to learn which have been born again before the food runs out.
+reason | Two families feed the same grandfather at rival shrines. Came to summon him before witnesses and let him explain both marriages.
+reason | An ancestor turns his face to the wall whenever his favourite grandson enters. Needs to ask what the lad has done.
+reason | The court plans to clear out every shrine without a saint. Has a year to become the first in the family.
+reason | Found answers to prayers in fresh ink beneath the offerings. Wants to catch whoever keeps promising the poor a fortune in the family name.
+kin | Grandfather, {man}, alive, insists on perfect silence in the shrine. Mother, {woman}, alive, caught him dancing among the tablets and now brings a drum when she visits.
+kin | Mother, {woman}, alive, knows every scandal in the shrine. Father, {man}, dead, joined the ancestors last week and has already begged her to keep one story quiet.
+kin | Great uncle, {man}, alive, raised the family on temple wages. He put up his own memorial early so he could enjoy the nice things people say about him.
 
 ## Traveling Performer
-home | a rope between two poles, and under it a cart with four beds and a bear who is a citizen
-home | the back yard of an inn near Banyan Market that rents to acrobats by the week, ceiling included
-reason | Did the trick with the basket and the swords, and the basket was empty afterwards, and still is. || It was a brother, {boy}, nine, in the basket. Father, {man}, alive, goes on performing, and asks into it every evening. Mother, {woman}, alive, has kept his supper. || It was a sister, {girl}, eleven. Mother, {woman}, alive, did the swords. She says that somebody in there took the child by the hand. No father.
-reason | Made the ninth Bench laugh, at a private showing, and it had several voices.
-reason | The rope trick worked. The rope stood upright, and there was something on the end of it, and it is still up there, over the temple.
-reason | The bear has got an engagement at the Beast Court, and he will only go if somebody comes with him.
-reason | Sang a verse in the wrong street. It was a lullaby, and four grown people have not woken since.
-kin | Father, {man}, alive, swallows swords and is delicate about food. Mother, {woman}, alive, throws knives at him, for a living, and at home as well. A sister, {girl}, stands in between.
-kin | The bear, {man}, alive, a citizen, did the raising along with a widow, {woman}, alive, who danced with him. He cannot count, and has never lost a child. Parents not known.
-kin | Mother, {woman}, alive, walked the rope until she looked down once, and since then she walks along walls. Father, {man}, dead, was what she had been looking at.
+home | a cart beneath the high rope with four bunks and a hammock for the dancing bear
+home | an inn yard beside Banyan Market where acrobats practise above the diners' heads
+reason | Made an older sibling disappear in a stage trick. Letters keep arriving from inside the mirror. Needs a way to step through. || Brother, {boy}, alive, writes that the crowds inside pay in silver. Father, {man}, alive, is trying to persuade him to come home before signing another season. || Sister, {girl}, alive, sees home whenever someone lifts the cloth off the mirror. Mother, {woman}, alive, props it up at supper so they can still eat together.
+reason | Made the whole council laugh at a greedy judge. He wants revenge. A temple stage would put the show beyond his reach.
+reason | Sent a rope up into the clouds and felt somebody tug twice. Wants to learn to fly before climbing up to meet them.
+reason | A talking bear won a place at court and needs a partner with a temple education. They have danced together since their first fair.
+reason | Sang a lullaby so sweetly that four grown men have slept for a week. Came to learn the waking verse.
+kin | Father, {man}, alive, swallows swords on stage and fusses over every fish bone at supper. Mother, {woman}, alive, lets the audience pay to watch him eat.
+kin | Foster father, {man}, alive, is a dancing bear. Foster mother, {woman}, alive, plays the pipes. They spent their first good season buying shoes for every orphan in the troupe.
+kin | Mother, {woman}, alive, lost her nerve on the high rope when Father, {man}, dead, fell during a show. She now teaches the act a hand's breadth above the grass.
 
 ## Canal Hauler
-home | the tow path of the old king's canal, from lock to lock, with a rope over the shoulder
-home | a lock keeper's house on the canal to Uttarmath, where one is woken at any hour by shouting
-reason | The canal was dug by a king for his own next life. He has come, he says, and he is four years old and wants it back.
-reason | They hauled a barge for nine days and were not told that there was a sleeper on it, and that one may not sing.
-reason | The water in the last lock does not rise any longer. Something is drinking.
-reason | Has pulled a rope for a night, and in the morning there was nobody else on it and no boat, and it was still pulling.
-reason | The rope song has got a new verse. Nobody made it up, and it gives a date.
-kin | Father, {man}, alive, walks bent even in bed. Mother, {woman}, alive, straightens him out on feast days. A younger brother, {boy}, pulls his weight, which is not much.
-kin | Mother, {woman}, alive, keeps the lock, and lets the poor through at night. Father, {man}, alive, keeps the book, and has noticed how much water is lost at night, and has said nothing for fifteen years.
-kin | Father, {man}, went into the water with the rope around him, and the others kept on pulling, since nobody may stop. Mother, {woman}, alive, has hauled in his place since then. A sister, {girl}, sings the time.
+home | the old king's canal, in a string of bunkhouses a day's pull apart
+home | a lock keeper's cottage on the Uttarmath canal where boatmen shout for passage all night
+reason | A little boy remembers digging the canal as king and wants his tolls back. Came to learn how to challenge a claim from another life.
+reason | Sang a hauling song that woke a sleeping god aboard a barge. Needs to lull him back to sleep before he demands another feast.
+reason | Something drinks the last lock dry each night. Wants to see beneath the mud before the stranded crews lose another week's wages.
+reason | Hauled a lost barge out of thick fog alone. Would like to call up that strength again without being scared half to death.
+reason | The crew's song has grown a verse naming the day the banks will burst. Wants to learn how to hold them together.
+kin | Father, {man}, alive, walks bent under the weight of years on the rope. Brother, {boy}, alive, has been saving for a mule to take his place.
+kin | Mother, {woman}, alive, lets poor boats through free at night. Father, {man}, alive, keeps the toll book and quietly makes up the difference from his pay.
+kin | Father, {man}, dead, drowned when the rope caught round his waist. Mother, {woman}, alive, now leads the crew and makes everyone carry a sharp knife.
 
 ## Registry Debtor
-home | the debtors' house of the Court of Former Lives, three to a mat, for things that nobody there can remember
-home | a rented corner in the Wet Ward, paid until the next hearing
-reason | Owes for a flood, eleven lives ago. It was a small flood, but interest has been added.
-reason | Has been confused with somebody. The clerk admits it and is sorry, and it is more trouble to change than to pay.
-reason | Has bought a better former life on credit, and the seller wants it back or the money.
-reason | The creditor is a boy of five, who is really very fond of his debtor and has been told not to be.
-reason | Whoever is taken in up there has their file closed. It has been read aloud, so it holds.
-kin | Father, {man}, alive, has been paying since his birth and calls it rent. Mother, {woman}, alive, was struck off by mistake and lives in fear of honesty. A little brother, {boy}, has asked what they did.
-kin | Mother, {woman}, alive, took over the file for her husband, aloud, before witnesses, out of love. Father, {man}, alive, was free, and left.
-kin | An aunt, {woman}, alive, has already bought off four of the family, one after the other, with sewing. The fifth is this one. Parents dead of the first instalment.
+home | the debtors' hall where three strangers share a mat over bills from lives they barely remember
+home | a corner of the Wet Ward rented one court hearing at a time
+reason | Owes for a flood eleven lives ago. Wants to master water well enough to repay the village with a canal.
+reason | Shares a name with a notorious debtor. The clerk admits the mistake and will only change the record for a temple witness.
+reason | Bought a glorious past life on credit. Needs to earn a little real glory before the seller comes to collect.
+reason | A young creditor wants to forgive the debt. His guardians refuse. Came to learn how to make a spoken pardon hold in court.
+reason | Heard the court promise to clear every pupil's debts. Brought three witnesses along in case the clerk forgets.
+kin | Father, {man}, alive, has paid since birth. Mother, {woman}, alive, slipped off the list by mistake and ducks behind the rice sacks whenever a clerk walks past.
+kin | Mother, {woman}, alive, took on her husband's debt in front of witnesses. Father, {man}, alive, walked away free that morning and hasn't sent word since.
+kin | Aunt, {woman}, alive, has sewn enough wedding clothes to buy four relatives out of debt. She needs two more brides to free the last one.
 
 ## Executioner's Child
-home | the red house at the seventh gate, which has a well of its own because nobody would share
-home | the elephant yard of the Court, where there is one elephant who is always spoken to very gently
-reason | Is to take over the sword at the next new moon, and the first one on the list is known to them.
-reason | Father apologised to a condemned man, aloud, before the whole square, and he has been waiting since then to be asked what for.
-reason | The Court has the executioners read as well, and it always comes out that they were the victims.
-reason | Struck, and it was clean, and the head said "thank you", and then the address.
-reason | In the family everybody has done it in the dream first. This time the dream had a different ending.
-kin | Father, {man}, alive, grows roses and gives none away, for nobody would take them. Mother, {woman}, alive, comes from another such family, as there is no other choice. A younger sister, {girl}, is to be betrothed to the one in Uttarmath.
-kin | Father, {man}, alive, leads the elephant. The elephant, {woman}, alive, has not wanted to for years and does it for his sake, and he does it for hers. No mother.
-kin | Mother, {woman}, alive, braids the rope, and has put a weak spot into one of them once. Father, {man}, dead, never found out why it broke. A brother, {boy}, whom they do not mention, was the reason.
+home | the red house at the seventh gate with a private well because neighbours refuse to share
+home | the court elephant yard where the biggest animal hides when the guards bring out the chains
+reason | Must take up the executioner's sword at the new moon. The first prisoner is an old friend. Temple service offers a way out.
+reason | Heard a condemned man forgive the executioner and name the real killer. Wants enough standing to reopen the case.
+reason | The court says every executioner returns as a victim in another life. Came to learn how to break the cycle.
+reason | A severed head gave directions to buried treasure. Needs a teacher brave enough to ask it which bank of the river.
+reason | Dreams of tomorrow's executions and saw a pardon arrive too late. Wants to learn how to stop a falling blade.
+kin | Father, {man}, alive, grows roses nobody will accept from an executioner. Sister, {girl}, alive, sells them in another town and spends the money on new varieties for him.
+kin | Father, {man}, alive, leads the court elephant. His oldest friend, {woman}, alive, is the elephant herself. Each has offered to work another year to pay for the other's retirement.
+kin | Mother, {woman}, alive, wove a weak spot into a hanging rope. Brother, {boy}, alive, owes her his freedom and sends a silk scarf every year from a different port.
 
 ## Corpse Carrier
-home | the bearers' huts at the Burning Ground, downwind
-home | a boat on the Vetra that takes the poor ones out as far as the current
-reason | The one on the bier has been getting lighter with each street, and at the fire there was only the sheet.
-reason | Carries by night for the temple as well, and once looked under the cloth. It was a stone. It was breathing.
-reason | Has carried the same man four times this year, and each time the widow was a different one.
-reason | Whoever touches the dead may touch nothing else in this city. Up there, they say, one eats out of the same pot.
-reason | One of them sat up and offered to swap.
-kin | Father, {man}, alive, walks in front and mother, {woman}, alive, behind, and they have had all their conversations across somebody. A younger brother, {boy}, goes ahead with the bell.
-kin | Mother, {woman}, alive, washes the women, and tells them the news so that they do not arrive with old stories. Father, {man}, dead, was carried by his friends, and they dropped him, and she laughed.
-kin | A bearer, {man}, alive, heard the crying on the pyre in time. Whose child it was, he did not ask. His sister, {woman}, alive, burned all the same what had been lying next to it.
+home | the bearers' huts at the Burning Ground where smoke gives every meal the same taste
+home | a funeral boat on the Vetra where poor families ride with their dead for free
+reason | Carried a full bier to the fire and found only a sheet. Needs to find the missing body before the widow brings charges.
+reason | Looked under a temple shroud and found a man turned to stone, still breathing. Came to learn how to turn him back.
+reason | Has carried the same man to four funerals. Wants to catch him alive before another grieving widow hands over her savings.
+reason | May touch nothing in the market after carrying the dead. Came for the power to heal and the chance to share a meal.
+reason | A corpse sat up and offered ten years of extra life for a favour. Wants to consult a master before agreeing to swap names.
+kin | Father, {man}, alive, carries the front of the bier. Mother, {woman}, alive, carries the back. They fell in love on the long walk home from a funeral in the hills.
+kin | Mother, {woman}, alive, washes the dead and tells them the latest news. Father, {man}, dead, got a full account of who cried hardest at his funeral.
+kin | Foster father, {man}, alive, found a baby in an empty funeral basket. His sister, {woman}, alive, wove a proper cradle that evening and lined it with her best sari.
 
 ## Sumo Stable Novice
-home | the island wrestlers' guest house behind the Oiled Pit, extra beams under the floor
-home | a rice ship from the islands that has been let go without them
-reason | Came from the islands for one bout with Uncle Malla, and has been sitting under him since, in a manner of speaking.
-reason | Has eaten the guest house empty, and the temple has the biggest pot in the world.
-reason | The ring here is oiled. It was a matter of holding on to something, and it was the ambassador.
-reason | Threw a man who had been a mountain last time, by the papers, and his whole street has gone into mourning for a mountain.
-reason | The stable has bet its house on this trial, and it was the stable next door that took the bet.
-kin | A stable master, {man}, alive, hits everybody with the same stick and has carved a notch into it for each one he is proud of. Real father, {man}, alive, delivers the rice. Mother, {woman}, alive, thinks that they are not feeding the child.
-kin | Mother, {woman}, alive, was an oil wrestler of Navadvara and has never been put on her back except by an islander. Father, {man}, alive, is the islander.
-kin | Father, {man}, dead after a wager about dumplings. Mother, {woman}, alive, has kept the last one. A younger brother, {boy}, is as thin as a rake, and it is thought that something has got into him.
+home | the island wrestlers' lodgings behind the Oiled Pit where extra pillars hold up the dining room
+home | a rice ship from the islands where young wrestlers trained between the sacks
+reason | Crossed the sea for one bout with Uncle Malla. Lost in one breath and came to learn how to last a second.
+reason | Ate through the stable's rice allowance in a week. Wants to earn a pupil's meals before the other wrestlers vote on expulsion.
+reason | Slipped in the oiled ring and dragged the ambassador down too. Promised a victory at the temple to restore island pride.
+reason | Threw a champion said to weigh as much as a hill. Now wants to learn how to land gently enough to spare the floor.
+reason | The stable master bet the training hall on this trial. Every wrestler back home has a bed to lose.
+kin | Foster father, {man}, alive, runs the stable and carves each winner's name above the door. Mother, {woman}, alive, delivers rice and always looks up on her way in.
+kin | Mother, {woman}, alive, won every wrestling match in Navadvara until an island visitor put her flat on her back. Father, {man}, alive, agreed to a rematch at their wedding and lost.
+kin | Father, {man}, dead, left a book of recipes for building champions. Brother, {boy}, alive, has tried every dumpling in it and still slips through the stable fence sideways.
 
 ## Ronin's Child
-home | the island swordsmen's rooms at the third gate, hired by the month to walk behind rich saints
-home | a toll post on the Causeway, taken over by one man with a sword who has since become popular
-reason | Father owed his lord one death, crossed the sea with it, and now owes it to somebody here.
-reason | In the islands one carries one's debts on the arm. Here nobody can read them, and that is no relief.
-reason | The sword has been pawned to a dream seller, and has been having a bad influence on the shop.
-reason | Father was hired to guard a door in the Quiet Ward, on this side of it. He has gone in to ask something.
-reason | The rich saint was murdered while the whole family was walking behind him.
-kin | Father, {man}, alive, sleeps in front of other people's doors, and at home lies down before his own. Mother, {woman}, alive, steps over him. A younger sister, {girl}, holds the sword during supper.
-kin | Father, {man}, dead in a duel over the right side of the road. Here everyone walks on both. Mother, {woman}, alive, from the Vetra, has married the other one, who was so sorry.
-kin | Mother, {woman}, alive, is the swordsman of the family. Father, {man}, alive, sharpens and cooks and is asked now and then whether he is not ashamed, and answers with what there is for supper.
+home | the island guards' lodging by the third gate where swordsmen wait for rich pilgrims to hire them
+home | a deserted toll post on the Causeway where a wandering swordsman shelters travellers for a song
+reason | Inherited a sworn duty to avenge a lord who died overseas. Wants to summon him and ask for release.
+reason | Bears a family debt tattooed on one arm in island writing. Needs a scholar to read the price of freedom.
+reason | Pawned the family sword to a dream seller. His customers now wake up challenging strangers to duels. Came to earn the sword back.
+reason | Guarded a door all night while thieves walked through the wall. Wants to learn how to follow them and recover a client's jewels.
+reason | Failed to save a rich saint from an assassin. Has come to study under the only guard who saw the blade move.
+kin | Father, {man}, alive, sleeps across his clients' doorways for pay. Mother, {woman}, alive, bought him a fine bed and still finds him curled up on the threshold each morning.
+kin | Father, {man}, dead, fell in a duel over who should give way on a narrow road. Mother, {woman}, alive, spent his savings widening the path.
+kin | Mother, {woman}, alive, guards caravans with a sword. Father, {man}, alive, cooks for the guards and tells anyone who mocks him that she proposed after one bowl of his soup.
 
 ## Tide Diver
-home | the pearl divers' beach south of the river mouth, where the women talk loudly because of their ears
-home | a stilt village in the tidal mud, reached by a plank and good manners
-reason | Brought up a shell with a tooth in it, and since then somebody has been knocking from below at low tide.
-reason | There is a street down there, off the river mouth, with doorsteps on it, and they were freshly drawn.
-reason | A sister went down on one breath and is still down there, and the rope is taut. || The sister is {girl}, twelve, who pulls twice on the rope every evening, which means that all is well. Mother, {woman}, alive, holds it. Father, {man}, alive, has been wanting to cut it for a year. || The sister is {girl}, nineteen, who was the best. Father, {man}, dead, had taught her. Mother, {woman}, alive, has tied the rope to the house, and the house has moved.
-reason | The black pearl has been sold four times, and each time it lies in the shoe again the next morning, a little larger.
-reason | Can hold a breath for so long that the others have begun to look at the neck for gills.
-kin | Mother, {woman}, alive, dives with a stone and a knife and comes up when she feels like it. Father, {man}, alive, counts in the boat and has gone grey at two hundred.
-kin | Father, {man}, dead of a shell that shut. Mother, {woman}, alive, has let the arm be buried and has kept on looking for the shell. A brother, {boy}, dives where she has forbidden it.
-kin | Grandmother, {woman}, alive, ninety, still goes down, for it is only up here that something hurts. Father, {man}, alive, is afraid of water and keeps it to himself. Mother left with a pearl.
+home | the pearl beach south of the river mouth where divers shout to hear each other over the surf
+home | a village on stilts above the mud where high tide brings boats to the bedroom windows
+reason | Brought up a shell containing a human tooth. A voice beneath the boat keeps asking for the rest of its body. Needs help searching.
+reason | Found a drowned street with fresh chalk on every doorstep. Wants to breathe underwater long enough to meet the people who live there.
+reason | An older sister dived a year ago and still tugs her rope each evening. Came to learn how to follow her down. || Sister, {girl}, alive, sends up a pearl each week. Mother, {woman}, alive, keeps them all in a jar for the day her daughter comes home to spend them. || Sister, {girl}, alive, pulls twice for company. Father, {man}, alive, has learnt to tap out the family news along the rope and waits for her answering knocks.
+reason | Sold a black pearl four times. It returns each morning a little bigger. Needs to break the spell before the buyers catch up.
+reason | Can stay under long enough to make the crew fear for the worst. Wants to train as a rescuer for wrecks beyond the reef.
+kin | Mother, {woman}, alive, dives with a stone to carry her down fast. Father, {man}, alive, counts each breath she misses and cheers when her head breaks the surface.
+kin | Father, {man}, dead, never came up from the pearl beds. Brother, {boy}, alive, searches there for the little gold ring he promised to wear at his wedding.
+kin | Grandmother, {woman}, alive, still dives at ninety because her joints only ache on land. Father, {man}, alive, built her a pool beside the house for rough days.
 
 ## Elephant Keeper
-home | the elephants' side of Elephant Quay, straw, dung and the best conversation in the city
-home | the king of Kosal's stables, twenty-two places, with name plates, some of them very old
-reason | Mother Kunjari has had a word with the family. She thinks that the child would be wasted on carrying buckets.
-reason | An elephant has died and left everything to them, and it is one sentence, and it is not to be told down here.
-reason | Overheard forty of them at night, standing in a ring, and they had come to the family's own name.
-reason | The war elephants of Kosal have asked for somebody who will write a letter and not be found.
-reason | One of them has run wild, after sixty peaceful years, on hearing a particular bell from the hill.
-kin | Father, {man}, alive, has belonged for thirty years to an elephant, {woman}, alive, who raised his child along with him. A mother there was too, and she was jealous, and she was right.
-kin | Mother, {woman}, alive, scrubs, and is told everything. Father, {man}, stood in the wrong place, and the one who trod on him has not eaten since, and is being fed by the widow. A sister, {girl}, sings to her.
-kin | Grandfather, {man}, alive, still carries the hook. The one he used it on, {woman}, alive, still walks beside him, and nobody dares to ask which of them cannot let go. Parents gone off to the coast.
+home | the straw beds on Elephant Quay where old elephants tell stories long after the lamps go out
+home | the royal stables of Kosal where each war elephant has a name carved above the door
+reason | Mother Kunjari, the oldest elephant on the quay, offered to pay for lessons after seeing a bucket of water lifted by thought alone.
+reason | An elephant left a fortune to the stable hands. Needs to learn enough of the old elephant tongue to read her will in court.
+reason | Overheard forty elephants planning to leave the city. Wants to speak for them before the council while there's still time to bargain.
+reason | The war elephants of Kosal want to retire to the hills. Promised to earn the seal that would make their petition binding.
+reason | A gentle elephant ran wild when the hill bell rang. Came to learn what she heard before the priests ring it again.
+kin | Father, {man}, alive, shares a house with an elephant, {woman}, alive, who helped raise the family. She taught everyone to swim and still insists on coming along to the river.
+kin | Father, {man}, dead, was crushed in a stampede. Mother, {woman}, alive, feeds the elephant who stepped on him by hand because the poor creature refuses food from anyone else.
+kin | Grandfather, {man}, alive, once drove an elephant with a hook. His old companion, {woman}, alive, now guides him through crowded streets with her trunk resting gently on his shoulder.
 
 ## Formation Mason
-home | the wall masters' row under the eighth gate, with chalk on the walls up to the height of a child
-home | a camp of masons at the Causeway, who have been mending the same nine arches for four generations
-reason | Has found a line in the city's pattern that does not belong to any house, and it is the thickest.
-reason | The wall was humming on the day of the birth, says mother, and has never since then been quite in tune.
-reason | Father had the drawings of the Quiet Ward and was bricked up with them. He had done the bricks himself.
-reason | Each year the masters let out one turn of the pattern and hope. The child worked out which one comes next.
-reason | On the scaffold it is always the same stones that go missing. When they are laid side by side they are a map.
-kin | Father, {man}, alive, checks the wall with his ear every evening and does not hear when he is spoken to. Mother, {woman}, alive, speaks to the wall. A brother, {boy}, knocks from the other side and has been beaten for it.
-kin | Mother, {woman}, alive, a wall master, can say by the crack who has lied to whom, and it was not easy to be her child. Father, {man}, alive, has moved to a house of straw.
-kin | Father, {man}, dead since the flood, stood in a breach until it was closed. One can see him, if the light comes from the side. Mother, {woman}, alive, draws her doorstep in front of that place.
+home | the masons' row below the eighth gate where children practise protective patterns in coloured chalk
+home | a stone camp on the Causeway where four generations have worked on the same nine arches
+reason | Found a gap in the pattern that guards the city. Wants to learn how to close it before the next siege.
+reason | Hears the wall hum a sour note whenever a stone works loose. Came to learn which note means everyone should run.
+reason | A master sealed himself inside the wall with the plans. Needs to learn how to open a passage while he can still knock back.
+reason | Worked out how to turn the city gates with one small change to the stonework. Wants a master to check before trying it.
+reason | Found a map carved across the backs of loose bricks. Needs help reaching the workers trapped in the tunnels it shows.
+kin | Father, {man}, alive, listens for cracks in the wall each evening. Brother, {boy}, alive, taps a greeting from the other side and waits for the answer before going to bed.
+kin | Mother, {woman}, alive, builds walls that crack whenever anyone lies nearby. Father, {man}, alive, moved his dice games into a tent after the third costly repair.
+kin | Father, {man}, dead, held the breach until the flood passed. Mother, {woman}, alive, carved his face above the gate so everyone coming home safe would see who kept them dry.
 
 ## Fire-Temple Tender
-home | a hall with one fire in it, near Banyan Market, brought from another country in a pot, by people who then stayed
-home | the towers of fire on the coast, that are kept for ships and for something else
-reason | The fire has gone out for one breath, and it is known to everybody who was in the hall that they will never mention it.
-reason | It leans towards the hill, against the wind, a little more each day.
-reason | Only wood that nobody has sat under may be burned. There is one such tree left, and it is on the ninth stair.
-reason | One of the ash lines at the Burning Ground was lit from the holy fire. By somebody. From curiosity. It does not go out any more.
-reason | Has seen a face in it, and it was upside down, and it was shouting.
-kin | Father, {man}, alive, wears a cloth before his mouth so that he does not breathe on it, and in the evening forgets to take it off. Mother, {woman}, alive, has got used to nodding.
-kin | Mother, {woman}, alive, keeps the wood, and married outside, and may not go into the hall any longer, and passes it in through the hatch. Father, {man}, alive, is outside. A sister, {girl}, reaches out for the wood.
-kin | An uncle, {man}, alive, sits up at night with a pair of tongs and talks to it like a sick calf. Father and mother went back to the old country to fetch another one, in case. A brother, {boy}, was to follow.
+home | a hall near Banyan Market where travellers from overseas tend a flame brought across the sea
+home | the coastal fire towers where keepers sing across the water to guide boats through fog
+reason | Let the sacred flame die for a single breath. Wants to learn how to tell if the same god returned when it caught again.
+reason | The temple fire leans uphill against the wind. Came to find out who is calling it away before the hall goes cold.
+reason | The holy fire needs wood from trees that have never given shade. Wants the secret of growing a grove in a single night.
+reason | Lit a funeral pyre from the sacred flame. It still burns weeks later and the neighbours need help keeping it from their homes.
+reason | Saw a woman calling for help through the flames. Needs to learn how to reach into fire and pull her through.
+kin | Father, {man}, alive, covers his mouth to keep his breath off the holy flame. Mother, {woman}, alive, embroidered a smile on the cloth so visitors would stop taking him for a cross man.
+kin | Mother, {woman}, alive, lost the right to enter the hall when she married outside the faith. Sister, {girl}, alive, opens the shutters wide so she can see the flame from home.
+kin | Uncle, {man}, alive, nurses the fire through every night storm. Brother, {boy}, alive, sits up beside him with a pot of tea and a new ghost story.
 
 ## Blood-Debt Hostage
-home | the guest wing of a rich saint's house by the sixth gate, comfortable, locked from outside
-home | the king of Kosal's palace, room forty-one, with a cousin's name still on the door
-reason | Was given for a murder three lives ago, to live in the house of the murdered man, and be hated, and they have grown fond of each other.
-reason | Two families have exchanged children so that nobody will begin. One of the two has died, of a cold.
-reason | In the host's house nobody has ever raised a hand. They only read out the file every evening after supper.
-reason | Is free from the day on which the debt is spoken for by a temple.
-reason | The real one ran away on the first night. This one was in the kitchen and had the right height.
-kin | Father, {man}, alive, writes every week that it will not be for much longer. The first letters are coming apart at the folds. Mother, {woman}, alive, has stopped signing them. A small brother, {boy}, is being kept back in case another is needed.
-kin | The host, {man}, alive, lost a son, in a life he cannot remember, and calls the hostage by that name. His wife, {woman}, alive, corrects him, later and later each time. Real parents alive, and very relieved.
-kin | Father, {man}, and mother, {woman}, both alive, have had two more since then, {boy} and {girl}, and the letters are full of them.
+home | a saint's guest quarters beside the sixth gate with silk sheets and a lock on the outside
+home | a palace room in Kosal with the names of earlier hostages scratched into the bedpost
+reason | Was handed over to settle an old murder. Has grown fond of the hosts and wants to visit them as a free guest.
+reason | Two families exchanged hostages to keep the peace. The other hostage escaped. Needs authority to settle the feud before anyone takes revenge.
+reason | Has listened to the family crimes read aloud every evening for years. Came to learn how to argue the other side.
+reason | Can walk free once a temple agrees to answer for the debt. Has one chance to impress the masters.
+reason | Was dragged out of the kitchens to replace a runaway hostage of the same height. Wants a temple reader to prove the mistake.
+kin | Father, {man}, alive, writes every week promising another payment soon. Mother, {woman}, alive, sold her loom to help and now borrows it back for an hour each evening.
+kin | Host, {man}, alive, calls the hostage by the name of his lost son. His wife, {woman}, alive, has begun setting out the boy's favourite dishes on feast days again.
+kin | Brother, {boy}, alive, and sister, {girl}, alive, know the family hostage only through letters. They've drawn a map of the new house with a big bed marked out for the homecoming.
 
 ## Storm-Struck
-home | a village in the palm country with one tree less and a new shrine beside the stump
-home | the mast house at the river mouth, where they hoist the baskets for wind
-reason | Was hit in the middle of a lie. The other part of it has not been said to this day.
-reason | A storm has followed for three years, a small one, rather shy, and it is getting harder to find a room.
-reason | The street wanted a new god just then, and there was somebody lying on the pedestal, smoking.
-reason | Since the stroke, things are heard before they are said, and it does not make one popular.
-reason | It was the dry season, and there was no cloud but the one on the hill.
-kin | Father, {man}, alive, was holding the child's hand and has a white mark in the shape of it. Mother, {woman}, alive, puts out bowls when it rumbles. A little brother, {boy}, holds up spoons.
-kin | Mother, {woman}, dead of the same stroke, stands since then in every flash, for as long as it lasts, a little nearer. Hers is the only name that survives.
-kin | Father, {man}, alive, has nailed iron to the roof, in the hope that it will strike him, too, and that he will understand. Mother, {woman}, alive, takes it down each night. A sister, {girl}, sells the iron.
+home | a palm village where people leave flowers on the blackened stump that took the lightning
+home | the mast house at the river mouth where sailors hoist baskets to test the wind
+reason | Was struck by lightning halfway through a lie. Now thunder drowns out every little fib. Needs a cure before the next family supper.
+reason | Has been followed by a private rain cloud for three years. Wants to steer it towards thirsty fields and finally sleep in dry sheets.
+reason | Survived a lightning strike on an empty shrine. The neighbours now expect miracles and somebody has already asked for a cure.
+reason | Hears words just before people speak them whenever a storm gathers. Wants to learn to listen further ahead and warn sailors of danger.
+reason | Took a bolt from the only cloud in a clear sky. It hung over the temple. Came to ask which pupil missed the target.
+kin | Father, {man}, alive, has a white handprint where the lightning passed between two clasped hands. Mother, {woman}, alive, kisses the mark each time thunder reminds her how close she came to losing both.
+kin | Mother, {woman}, dead, appears in each flash of lightning a little closer to home. Grandmother, {girl}, alive, opens the door at the first rumble and puts the kettle on.
+kin | Father, {man}, alive, wants lightning to choose him too and keeps putting iron rods on the roof. Mother, {woman}, alive, takes them down. Sister, {girl}, alive, sells them before he wakes.

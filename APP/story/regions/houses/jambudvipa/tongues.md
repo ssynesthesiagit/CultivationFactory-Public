@@ -2,10 +2,10 @@
 name: Sand Tongues
 order: temple
 size: middling
-line: Sell a boatload of fish with your left hand. Keep the right for the voice coming in off the sea.
-creed: A god may take the whole dry season to say who owns a beach. An interpreter can sell it in the pause before the last word. We learn to hear him through the surf and to keep our hand up until he has finished. The families who sleep on that beach can see our hands from their beds.
-law: Keep one hand free for a god's last word until the gong has sounded.
-trial: Run a fish auction with one hand and tell the gong striker with the other whether the sea god has named a boat or ordered it ashore. Earn a blue wrap, a mat and a turn on the wall.
+line: You'll hear the sea god settle a dispute over a beach. Keep your hand up or somebody might sell it halfway through.
+creed: We tell the families on the beach what the sea god says about their homes. You'll learn to pick his voice out of the surf while you're selling fish by the boatload. He can take a whole dry season to finish a sentence. An interpreter could sell the beach in a pause. Keep one hand up where those families can see it from their beds.
+law: Keep one hand free for a god's last word until the gong sounds.
+trial: Run a fish auction with one hand. With the other, signal to the gong striker whether the sea god just named a boat or ordered it ashore. You'll earn a blue wrap, a mat and a turn on the wall.
 host: a thickset woman with a white eyebrow and a gold thumbnail
 wears: a short blue cotton wrap with a hooded clay lamp at the hip
 gives: a hot rice ball in a twist of leaf, and they ate it with the left hand
@@ -49,7 +49,7 @@ wants: books relics
 ## First Listener Iravatti
 Keeper of the Noon Gong | 12 | The Hall of Two Shores
 At noon the boat captains bring their quarrels up to the hall. Often the losing side has brought along half a street to shout down the other. Iravatti comes in from the sea in a length of indigo cotton, her long grey hair wet to the waist. She is fifty-nine. She turns her ear towards one of the speakers. Everybody else goes on shouting for a little while before they realise that the only sound reaching anybody in the hall is that one voice. Even a man on the back stair can hear the speaker swallow. A captain who has paid good money to be heard will sometimes go down on his knees to beg her to listen to somebody else.
-At nineteen she sold the little fish that fall through the wicker of the big baskets. One morning she heard the sea god say precisely when the water would come over the wall. She ran along the shore showing the hour on her fingers. The first crew to believe her cut their own boat loose to lend her the rollers for the sick. By the time the wave came, everyone on the shore was high enough to see the roofs go. The bakers of Ilanji took the families in. When they came home the elders gave Iravatti the gong and the right to say when the gods have finished for the day.
+At nineteen Iravatti made a living selling fish small enough to slip through the big wicker baskets. One morning she heard the sea god say exactly when the water would come over the wall. She ran down the beach showing the hour on her fingers. The first crew to believe her cut their boat loose so she could use its rollers to move the sick. Everyone was high enough to watch the wave take the roofs. The bakers of Ilanji took them in. When they returned, the elders gave Iravatti the gong and the right to say when the gods were done speaking each day.
 Speaks: Before noon she signs slowly for strangers and thanks them for watching her hands. After noon she has a fish seller's carrying voice and a great pleasure in finding out how a man earns his bread. She asks a liar to teach her his trade until they come to the thing he says he did that cannot be done. She lets a frightened speaker choose whose voice to hear next. Anybody who corrects her gets a hearing as long as her own. She never interrupts a price, even when it is for her services.
 Wants: The shore families promised the sea god a strip of sand for his warning. Her mother built the fish market on it. Since spring he has been naming the families, a few each morning. Ezhil writes them down. Iravatti alone knows that the god will take forty years of rents from whoever is still on his sand when he finishes. She pays the striker to sound the gong at the first lawful instant, cutting the god short each day while she moves the stalls inland. Her mother refused to leave hers. Iravatti sent men to pull it down with her mother in it. The old woman has learnt to shop in another city.
 - "You were sent to find out how low he would go, dear. You told him how high we would go."

@@ -105,7 +105,7 @@ What these arts are: {used}
 
 {end})"""
 BY = " while {name} stood by and watched"
-ORDER = """Now tell that fight as {name} {saw}, {words} words, in three or four paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you"{part}. It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No round is ever mentioned, and nothing happens that is not written there."""
+ORDER = """Now tell that fight as {name} {saw}, {words} words, in short paragraphs of full sentences: who did what, with which art, what it looked like and what it did to a body. {name} is "you"{part}. It starts with the first blow of ROUND 1 and ends as it says under "How it ended"; whatever hung in the air before it is over. No round is ever mentioned, and nothing happens that is not written there."""
 OVER = "{beaten} {are} down, beaten and breathing, and the bout is over. Everybody has seen it."
 MERCY = "{beaten} {are} down, bleeding and helpless, and alive. What becomes of them is for {name} to decide{when}."
 HELPLESS = " {name} lies there beaten and helpless: they can speak, and nothing else that they try comes to anything. What becomes of them is for whoever still stands to decide, and nobody decides it in this passage."

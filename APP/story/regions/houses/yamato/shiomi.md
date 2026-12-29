@@ -2,10 +2,10 @@
 name: House of Shiomi
 order: clan
 size: great
-line: House Shiomi commands sixty ships. Send its lord a burning one and he must send one back by high water.
-creed: What goes out on the ebb comes back on the flood. We teach a fighter to bend one knee under a charge and drive back just as hard. We teach our children the same care with gifts. Give too little and a friend feels cheated. Give too much and you have put them in your debt.
-law: Every gift and every blow must be returned before the next full tide.
-trial: Stand forty in a row across the tide race from low water to high. Those still on their feet get a blue jacket, a sling for their bedding and a place among the runners of the return boats.
+line: Their admiral has sixty ships. Set one alight and send it his way, and you'll get a burning ship back by high tide.
+creed: Charge us with a spear and we'll send you back as fast as you came. Down on the shore you'll learn to bend one knee and let the tide come surging up through your legs. The hard part is judging how hard to push. We practise over presents too. Give a friend too much and you've made them owe you.
+law: Return every gift and every blow before the next high tide.
+trial: Line up with thirty-nine others across the channel where the tide runs fastest. Stay upright from low water to high and you'll earn a blue jacket, a bedding sling and a runner's place on the boats that carry our replies.
 host: a smiling woman with two blue fans tucked into her grey hair
 wears: a short blue jacket with white cuffs, split shoes and a nest of little lacquer boxes
 gives: a silver pin with a pearl at the head, and they took it and gave back the best thing they had on them
@@ -55,7 +55,7 @@ At the seaward end of Shiomi Bay a street of gift wrappers faces the ships comin
 ## Shiomi Kiyomune
 The Admiral of Sixty Ships | 22 | The Long Courtesy
 The sea comes up through the boards to meet him. Wherever Kiyomune sets his foot the water stands level with the sole of his shoe, even when the bridge is tossing hard enough to throw a sailor against the rail. He walks down the middle in a long coat the blue of deep water. He is forty-nine, with the open, delighted face of a man greeting a ship he had given up for lost. When he looks at a visitor the water steadies under their feet too. Captains who have crossed the winter straits reach for his hand when he looks away.
-He was the younger son who kept the tide tables. When the House of Ash blockaded the bay he sent the fishing families home and took their boats out empty. The enemy chased them across the white rock at the turn of the tide. By morning thirty warships lay on their sides. He fed the stranded crews and gave each captain his ship back in exchange for a vow to leave fishing boats alone. The fishermen elected him admiral. Last year he sent his daughter to Sabiura and took Haikage Yorifusa in her place to keep that vow binding on both houses.
+Kiyomune was the younger son who kept track of the tides. When the House of Ash sealed off the bay, he sent the fishing families home. He led their empty boats over the white rock just as the tide turned. Thirty warships followed. By morning all thirty lay on their sides. Kiyomune fed the crews and returned each ship once its captain swore to spare fishing boats. The fishermen chose him as admiral. Last year he sent his daughter to Sabiura and took Haikage Yorifusa in exchange so both houses would keep that promise.
 Speaks: He speaks quickly and with great pleasure, lingering over the name of a boat or the sum a runner earned. He asks a frightened visitor to take his arm and tell him which way the water is going. He lets a liar finish before asking the youngest sailor present to give the distance by sea. When somebody contradicts him he calls for a chart and makes room beside him at the desk. He never gives an order he would be ashamed to have read to the families on the quay.
 Wants: He wants safe passage for every unarmed vessel in Yamato. He will take a hostage from each port and give one of his own blood in return. His daughter asked to go first. Her last letter begged him to let her come home. Only he knows that the House of Ash offered to release both hostages last winter. He refused because the smaller ports would never give up their heirs if he had his own safe at home.
 - "Please take my arm. You have been watching that boat since you came in. Who is aboard?"

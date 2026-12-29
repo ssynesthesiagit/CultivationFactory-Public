@@ -2,10 +2,10 @@
 name: Caravanserai of Honest Thieves
 order: sect
 size: middling
-line: They write to say what they mean to steal tomorrow. For a little extra they will see it safely home today.
-creed: If a man can keep a thing after we have told him exactly what we want and given him a day to make provision, it belongs to him. We bow and go away. Otherwise it was ours. A thief who can do this in the middle of a crowded inn can take the strength out of an upraised arm.
-law: Whatever is to be stolen must be announced to its owner in writing a day beforehand.
-trial: Give the house your sandals and a day's written notice. Steal them back from under the eyes of the whole household before sunrise for a coat with inside pockets, a mat and a share in the day's correspondence.
+line: They'll tell you in writing what they'll steal tomorrow. For a little extra they'll escort it home safely today.
+creed: We give our victims a full day to catch us. If they can hang on to the goods after that, we bow and leave empty-handed. You'll practise in the inn at supper when everyone there knows which purse you're after. Get good enough and you can steal the strength out of the arm that's about to hit you.
+law: Tell the owner in writing exactly what you'll steal a day before you steal it.
+trial: Hand over your sandals and give the house a day's written notice. Steal them back before sunrise with the whole household watching. You'll earn a coat with inside pockets, a mat and a share of the day's letter writing.
 host: a pink bald gentleman in a coat buttoned down the back
 wears: a dun travelling coat full of inside pockets and a little brass padlock on a bow
 gives: a padlock in a nest of paper and they tried it on the flap of their purse
@@ -55,7 +55,7 @@ Caravans from Huangjing pay the first price for water and the second for a guard
 ## Bao Jinzhen
 The Mistress of the Western Road | 18 | The Porch of Thanks
 By the time Bao Jinzhen's caravan comes in, every robber chief along the road has ridden out to meet it. They walk behind her mule through the gate, leading their own horses. She dismounts in a shower of red silk and takes the arm of the oldest chief for the steps. She is a broad, handsome woman of fifty with a grey streak through her hair. Yesterday she wrote to each man for the strength of his sword arm. Today she has only to look at him to take it. When she lays a hand on his shoulder to give it back, his knees bend under the weight.
-She drove the water cart on a road where a laden caravan could be robbed seven times between wells. On her first journey alone she bought a day from each gang by promising them a share of the next load. Then she went to Huangjing and sold the merchants one robbery for the price of seven guards. They sent out a hundred wagons. Every chief who kept the bargain got enough to feed his people for a winter. She took the hands of the two who broke it. A woman with a string of pearls can walk the whole road alone today if she has her receipt.
+Bao Jinzhen drove a water cart where merchants got robbed seven times between wells. On her first solo trip she bought a day's peace from each gang with a promise to split the next load. In Huangjing she offered merchants a single robbery for the price of seven guards. They sent a hundred wagons. Every chief who kept the bargain earned a winter's food for his people. Bao cut the hands off the two who cheated. Today a woman wearing pearls can walk that road alone. She just needs to keep her receipt.
 Speaks: She greets a driver by asking after the oldest beast on his team. She likes exact sums, and thanks a servant who corrects her arithmetic in front of guests. She asks a frightened visitor to sit beside her so they can see the same faces she sees. She gives a liar a clean sheet of paper and a chance to write down what he meant. She never raises the price once a bargain is struck. She has let friends go hungry over that.
 Wants: She intends to buy the wells outright and give water freely to everyone who travels under her seal. Those who refuse her protection will have to carry their own water from Huangjing. Her elder sister refused the seal because she had spent her life keeping a free well. Bao bought the land from under her. Only Bao knows her sister still walks out at night to leave full skins by the road. She sends a guard along behind her.
 - "Thank you for coming in person. I had begun to think your eldest son owned you."

@@ -2,10 +2,10 @@
 name: Court of Final Weights
 order: court
 size: great
-line: When a killer escapes, his victim's family carries the weight of the murder. Here a judge can lift it off them.
-creed: A wrong has weight. Until somebody answers for it, the people who suffered it feel that load on their backs every morning. A judge can take it on their shoulders, hear the case and pass it to whoever ought to carry it. We train executioners who can lift a murder and judges strong enough to admit a mistake.
-law: Nobody is struck before the charge has been read out to them.
-trial: Judge three cases in one night. The third charge is against you. If you can stand up under the weight of your decisions at dawn, you earn a hemp coat, a mat and a chain to tend.
+line: When a killer goes free, these judges lift the weight of murder off the family's backs and carry it themselves.
+creed: We take the weight of a crime off the people who suffered it. You'll learn to lift a murder onto your shoulders and feel a whole family straighten up at once. Then you sit down to hear the case. Once you're sure who's guilty, you can put the weight on them. Get it wrong and you'll have to lift it all over again.
+law: Read the charge aloud to the accused before anyone strikes them.
+trial: Hear three cases and give your verdicts in a single night. In the third case you're the accused. Stand up at dawn under the weight of all three decisions and you'll earn a hemp coat, a mat and a chain to look after.
 host: a deep-chested man with a white beard tucked into a red bib
 wears: a coat of striped hemp and a short chain wrapped in lambskin round the middle
 gives: the weight of a small theft in a twist of lambskin, and they took it in both hands
@@ -55,7 +55,7 @@ On the wet land outside Jade Law City ropemakers twist hemp along half a mile of
 ## Xun Renzhao
 The Judge Who Lifted the Crown | 22 | The Open Bench
 People waiting on the steps know when Xun Renzhao has taken her seat because for the first time in years their backs are straight. She has lifted the weight of every unsettled wrong in the queue. From the road one can see the granite sag beneath her. She is a woman of fifty-six in a black silk coat, her hair drawn up under a narrow band of gold. When she looks at a petitioner she gives them back just enough of the load to recognise it. A general who came to complain of a stolen horse fell on his face and began to name the men he had left behind.
-She grew up on the rope walks and learnt her letters reading pardons aloud to riders who could barely see after a night in the rain. When the Crown diverted the river to save the capital gardens, the lower cells flooded. The magistrates refused to hear a charge against the emperor. Xun carried the weight of the drowned up the palace steps herself. At the top she laid it on the Throne. The emperor stood for nine days while his engineers put the river back. Since then every subject in six counties has had the right to summon the Crown to this bench.
+The Crown diverted a river to save the capital's gardens and flooded the lower prison cells. Xun Renzhao couldn't find a single magistrate willing to hear a charge against the emperor. So she took the weight of everyone who'd drowned onto her own back and climbed the palace steps. At the top she put the whole load on the Throne. The emperor spent nine days on his feet while his engineers put the river back. Now anyone in six counties can call the Crown before Xun's court.
 Speaks: She has a low, clear voice that carries to the foot of the steps. She asks the newest clerk to read first and thanks them for every correction, including a correction to her own sentence. She asks a liar how many people had to agree to his story. With a frightened witness she begins with the journey here and lets them choose where to stop. She never asks a prisoner to forgive her. She tells them exactly what she can give back and how long the rest will take.
 Wants: She means to outlaw the hiring of other people's backs to take punishment. She will call in every sentence bought in the last thirty years and make the buyers serve them in person. Her mother took six strokes for a rich woman and never walked again. Only Xun knows the woman paid for her schooling. Every winter she still sends that woman the first judgement she writes. This winter she sent a summons with it.
 - "Please sit down. I know what it cost you to stand up just now."

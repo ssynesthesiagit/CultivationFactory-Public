@@ -2,10 +2,10 @@
 name: White Ewe Mothers
 order: council
 size: small
-line: The women of Ewes' Lee can put a whole wedding into the felt of a roof. They can cut somebody out of it.
-creed: When the grass is under ice every fool knows where the next good grazing lies. At the thaw we ask the woman who brought the flock through winter. She chooses the road and we go with her. We take in everybody on the way. A shepherd who can find a warm place for one more guest can keep a thousand lambs alive.
-law: Give the warm hollow in your bedding to the last guest through the door.
-trial: Run beside the camels as they draw out the great roll of felt. Cut a bride's tent by ear so her song meets at the door. Earn a white coat, a bed by the flap and a flock to tend.
+line: They sew your whole wedding into the roof of your tent. Want somebody cut out? They can do that too.
+creed: We'll teach you to keep a thousand lambs warm through winter. You'll spend your evenings sewing songs into felt so a bride can hear her wedding again whenever she likes. Expect to give up your warm bed to a stranger most nights. Come spring, if you got the flock through alive, we'll follow you wherever you choose to go.
+law: Give the last guest to come in the warm spot in your bed.
+trial: Camels pull a great roll of felt open as you run alongside. Listen for the bride's song. Cut her tent so the two ends of the tune join at the door. You'll get a white coat, a bed by the entrance and your own flock to tend.
 host: a heavy woman with a long plait the colour of new cream
 wears: a white felt coat with a pocket against the ribs for warming a pair of shears
 gives: a piece of the bride's felt, and they tucked it into the toes of their boots
@@ -49,7 +49,7 @@ wants: beasts plants
 ## Grandmother-Khan Tsetseg
 The Mother of Sixty Thousand | 9 | The Long Sheepskin
 The first to stand up for Tsetseg are the women who kept the winter watch. They stand in their wet boots until the little old woman on the great sheepskin has looked each of them in the face. Then they lie down wherever they happen to be and sleep till evening. She has drawn the whole night's cold out of them on the thread that goes in and out under her fingers. At eighty she sews from the moment she wakes. When she turns those kind, interested eyes on a petitioner the cold comes out of him too. He can see it gathering in a great weight of ice on the thread. On the day the horse thieves drove off the winter guard she drew that cold back through a man and froze him in the saddle.
-She used to go from tent to tent putting new soles on the felt boots of the poor. In the winter of the iron snow a hard crust froze over all the grass. Ewes broke their teeth on it. Tsetseg pushed her needle through the ice and pulled up a strip of the crust the length of a day's grazing. She went on cutting lanes till sixty thousand sheep had their noses in the grass. By then a great many people had come out on foot from other camps. She took them in too. Before the thaw the women of the White Ewes gave her the choice of the road for the rest of her life.
+Tsetseg made her rounds mending felt boots for people too poor to buy a pair. Then came the winter of the iron snow. Ice covered the grass and the ewes broke their teeth trying to bite through. She slipped her needle under the ice and peeled back enough to feed the flock for a day. She kept cutting till sixty thousand sheep were grazing. People walked in from other camps and she found room for them too. Before the ice melted, the White Ewe women chose her to lead them for life.
 Speaks: She speaks across the full breadth of the tent in the clear, cheerful voice in which she used to ask a customer to put a foot down flat. She asks a young shepherd's leave to use their name when she repeats good advice. She lets a liar finish and then tells him how much he needs and whom he meant to spend it on. When a person is afraid she says just what she can do to them and for how long. She loves an argument with a good ending and often goes to supper with the woman who won it.
 Wants: Five generations ago the men lost their say in council on a throw of the dice. She has found the dice. They are loaded against the men. For a week she has laughed at the thought of all the grand speeches made each year in praise of that lucky throw. Her husband died in the snow bringing the flock back from a hollow he had begged her to avoid. She had the guard put him out of council for speaking. Now she pays her oldest cook to find out what the men would ask if the throw were void. She means to give them the choice of winter grazing before her granddaughters hear of the dice and demand a fresh throw.
 - "Put your foot on my knee, please. I can feel where it lets the snow in."

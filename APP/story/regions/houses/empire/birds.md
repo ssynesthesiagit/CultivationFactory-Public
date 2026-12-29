@@ -2,10 +2,10 @@
 name: Table of the Kind Birds
 order: sect
 size: small
-line: These undertakers lay the dead out for vultures on the hillside. Mourners pay for a fine funeral speech. The birds won't eat until they hear a true one.
-creed: We bury our dead by giving their bodies to the vultures on the hillside. The birds know a lie and will circle until the speaker takes it back. So we learn to tell from a stranger's hands how they earned their bread and from their teeth how often they went without it. Even a beggar brought in alone gets an honest account of his life.
-law: Nothing that can be eaten is thrown away, whoever it was.
-trial: Read the body of a stranger and speak truly for them before the vultures. If the birds come down to eat you get a washable smock, a mat and a place among the bearers.
+line: These undertakers feed the dead to vultures. Tell a lie in the funeral speech and the birds won't land.
+creed: We speak for the dead, even when nobody knows their name. You'll learn to read a whole working life in a pair of hands and count the hungry years in the teeth. Up on the hill you'll understand what the vultures are telling you as they circle. Take back that lovely thing the widow paid you to say. They're hungry.
+law: Waste nothing fit to eat, whoever it used to be.
+trial: Examine a stranger's body. Tell the vultures on the hill what you've learnt about that person's life. They'll know if you lie. If they land to feed, you get a washable smock, a mat and a place carrying the dead.
 host: a tall sandy man with very clean nails and a sympathetic stoop
 wears: a white hemp smock buttoned up the side and a broad comb in a leather case
 gives: a warm egg with a dent in the shell and they took it in both hands
@@ -55,7 +55,7 @@ Above the last sheep runs of Iron Gate, the inns of Clean Plate stand under the 
 ## Semba Norbu
 The First Bearer | 16 | The Upper Cloth
 By the time the First Bearer reaches the turn of the ramp every vulture on the rock has folded its wings. He walks at the head of the litter, a lean man in his middle years with a clean white smock reaching to his ankles. Even the general takes the other pole when offered it. Semba looks into each mourner's face in turn. Under his eye a person feels the last breath of somebody they loved come gently out through their own lips. People who missed the deathbed climb the rock for that moment. Those who stood by and watched somebody die have been known to flee down the ramp.
-His mother carried the unclaimed dead out of Iron Gate for a copper a head. After the war the garrison paid her to bury six hundred men in one pit. Semba was sixteen. He spent the summer taking a print of every hand and walking from camp to camp to learn the names. When he read them out on the rock the birds came down for all but forty. Those forty had been listed as deserters to save the army paying their widows. He kept the general on the rock until he signed the orders for their pay. Every soldier on the pass now leaves a handprint before marching.
+The garrison paid Semba Norbu's mother to bury six hundred soldiers in one pit after the war. Semba was sixteen. He took a print of every hand and spent the summer walking between camps asking for names. He read them all aloud on the funeral rock. The vultures left forty bodies untouched. The army had called those forty men deserters to cheat their widows out of their pay. Semba kept the general up on that rock until he signed the orders to pay them. Now every soldier on the pass leaves a handprint before marching out.
 Speaks: He speaks slowly enough for a bereaved person to follow him without effort. He asks what name the dead answered to at home. He gives a frightened speaker the first few words and waits beside them. When he hears a lie he asks who stands to lose money by the truth. He thanks the youngest bearer for correcting a date and begins the speech again. He never calls a death a kindness, even when the family begs him to.
 Wants: He means to name every man who gave the order to leave prisoners on the pass to freeze. The first was his elder brother, who paid for Semba's training and took him in when their mother went away with the army. Since Semba ordered the list read at the next muster his brother has barred him from the family home. He alone knows his brother brought him the list and asked him to wait until his daughters had married.
 - "Please tell me what she called you. I can see how much you miss hearing it."

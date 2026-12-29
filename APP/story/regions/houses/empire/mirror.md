@@ -2,10 +2,10 @@
 name: Boiling Mirror
 order: bathhouse
 size: small
-line: Enemies share a pool at this bathhouse. The heat leaves them too limp to fight. A general and the woman sent to kill him sit rubbing their bad knees.
-creed: A general in a bath robe needs the same help getting up as the man who carried his chair. Here they pay the same copper and each must speak every secret into a copper trumpet before bathing. The steam turns the words to ash. The house sells the ash by weight to keep the baths cheap.
-law: Nobody carries a secret into the water.
-trial: Sit in the hottest pool with five others. Stay until all six have confessed their worst secret aloud. Earn a striped robe, a bed over the pipes and the work of carrying fresh towels.
+line: Their hot baths leave enemies too limp to fight. There's a general soaking his knees beside the woman sent to kill him.
+creed: We give a general and the man who carries his chair the same hot bath for the same copper. First they have to tell a copper trumpet every secret they've got. You'll learn to turn their words to ash in the steam. We sell the ash by weight. On a good day one general pays for a lot of baths.
+law: Tell all your secrets before you get into the water.
+trial: Get into the hottest pool with five other people. You can't leave until all six of you have said your worst secret aloud. You'll earn a striped robe, a bed above the pipes and the job of bringing fresh towels.
 host: a broad woman with black iron thumbs and a very pink face
 wears: a loose white robe with blue stripes, wooden clogs and a roll of towels on a shoulder pole
 gives: a hot cloth in the shape of a rabbit and they put it on their head
@@ -55,7 +55,7 @@ One long flight of wet steps climbs the lip of a crater south of Luzhen. A line 
 ## Hu Pang
 Baths Mistress Hu Pang | 16 | The Big Squeeze
 Hu Pang comes in at the heavy end of a stretcher. She sets it down and waits for the bearer at the other end to straighten his back before she straightens hers. She is fifty-six, broad and very pink, in a robe with the same blue stripes the towel hands wear. An iron sleeve covers each thumb. When she looks at someone she can feel exactly where they hurt. For that moment she takes the pain into her own body. A general once stood up in her presence for the first time in nine years and watched her go down on one knee.
-She used to carry hot stones down to the men who quarried the red hills. When a hillside fell in, the owners sealed the entrance to keep the rest from coming down on Luzhen. She could feel the men breathing under her feet. She learnt where to press the mountain by the places where it hurt. In a day and a night she lifted the whole face of the quarry high enough for the men to crawl out. They built her the baths with the stone. Since then the owners must come up in person to ask her leave before they cut a new road in the hills.
+Hu Pang used to bring hot stones to the quarrymen in the red hills. When the hillside collapsed, the owners sealed the entrance before the rest could fall on Luzhen. Hu could still feel men breathing under her feet. She felt along the mountainside for sore spots, the way she'd feel along a man's back. For a day and a night she pressed those spots until the whole quarry face lifted. The men crawled out and built her baths with the stone. Now the owners come in person to ask before cutting a road through those hills.
 Speaks: She has a loud, cheerful voice and speaks particularly clearly to anyone with water in their ears. She asks a new hand to show her where to put her weight and thanks them by name. A frightened person gets to say when to begin. She asks a liar which part of the story they would like her to check first. If contradicted she calls for a demonstration and gives one in return. She never makes a joke about anybody's pain.
 Wants: She means to close the quarries for good before the next fall buries Luzhen. The baths can support the quarry families if she sells every confession, including those she promised to keep for life. Her husband was the first man whose secret she sold. He has lived in exile ever since. Only she knows he sends part of his wages home every season to buy the secrets of the men who went down with him.
 - "Please let him stand up first. He has had to look at your boots for quite long enough."

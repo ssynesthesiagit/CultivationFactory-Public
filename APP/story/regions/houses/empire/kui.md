@@ -2,10 +2,10 @@
 name: Kui of the Deep Purse
 order: clan
 size: great
-line: The Kui pay a miner on the day he works and ask his leave to dig long after he dies.
-creed: Below our feet lie the salt that keeps meat sweet and the copper that pays an army. The men who won them lie a little deeper still. We have found that a dead man left in possession of his ground will name a better price for the next load than his sons would dare ask of us.
-law: Nobody of the house brings up more than they can name a use for.
-trial: Go down to the dead miners and bargain for one stone. Bring it up on the terms agreed and swear for a quilted coat, a bunk below the mint and a place on the pay rounds.
+line: The Kui pay their miners at the pit mouth. Even the dead ones get to set a price for digging on their land.
+creed: We pay the men coming off shift before they go home for supper. Then we go below to bargain with the dead. They still own the ground, and you'll never get cheap copper out of them. We'll teach you to make a handful of coins weigh as much as a cartload. Mind whose hand they're in.
+law: Only bring up as much as you can name a use for.
+trial: Go down the mine and persuade the dead miners to let you take one stone. Keep your bargain as you bring it up. Swear in for a quilted coat, a bunk below the mint and a place on the pay rounds.
 host: a spare woman in plum silk with salt in her eyebrows
 wears: a coat quilted with raw silk and a bronze lamp on a belt
 gives: a coin still warm from the mould and they pressed it into the wax beside their oath
@@ -55,7 +55,7 @@ West of Huangjing a flight of broad stairs leads down into Lamp Tax. Families ad
 ## Kui Dezong
 The Weight | 22 | The Court of the Balance
 There is a broad road of dressed granite through the middle of the palace. It crosses the courtyards and continues through the rooms, laid on piers sunk to the rock, for the use of one man. Kui Dezong is of middling size, very neat in plum silk, with a small fine beard gone white at the chin. As he comes along the road the great merchants of Huangjing step down into the gravel. When he looks at a man, each coin in that man's purse weighs as much as the ore it came from. A beggar once stood up before him quite easily. It took six men to get the governor out of his chair.
-At two hundred and three he has held every coin in the west in the palm of his hand. He began at the mouth of a salt pit, paying the men as they came up. In the year the western garrisons went unpaid, a rebel city seized the mint and prepared to march on Huangjing. He climbed the gate and sat down. The gate sank to its lintel. He stayed there for eleven days while the city thought it over. Each evening he paid another company on the battlements its full arrears out of his own purse. On the twelfth morning they dug him out and gave him the mint. Soldiers all over the west have drawn their pay at a mine ever since.
+Kui Dezong learnt to count out wages at a salt pit. When the western garrisons went unpaid, one city seized the mint and got ready to march on Huangjing. He sat on the city gate and made himself so heavy it sank up to the lintel. For eleven days he sat there. Each evening he paid another company on the wall every penny it was owed, out of his own purse. On the twelfth morning they dug him out and handed him the mint. That's why soldiers across the west go to a mine for their pay.
 Speaks: He speaks slowly enough for a clerk to take down the whole of a conversation. When he owes money he pays at once, even in the middle of a sentence. He asks a petitioner what they expect to have left when the bargain is done. He gives a frightened person an exact account of what he can take from them. A liar gets the same courtesy. He hears a correction down to the last copper and thanks the youngest lamp boy for it. He never rounds a sum in his own favour.
 Wants: He wants every miner to own the ground he dies in, so that the dead can refuse the living leave to dig. He began with the pit in which his wife was buried by a fall of salt. When he gave her the ground she told him the river would break through into the town unless he closed it. His brother and forty men were still alive below. He obeyed. He alone knows how long they went on knocking. Tomorrow he will give another hundred pits to their dead, and his children have begun to take their own people out.
 - "You have eaten the money for your journey home. Please let me buy your place on the cart."

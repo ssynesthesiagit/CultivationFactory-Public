@@ -2,10 +2,10 @@
 name: Academy of the Ninth Draft
 order: academy
 size: vast
-line: Here the Empire teaches its officials to turn a river with a brush. They get eight tries on waste paper.
-creed: Heaven is an office. Send in a proper order to move a river and the river moves. Most scholars go wrong in the square for the name. Whoever signs is answerable for the damage, and Heaven knows a borrowed name. We burn eight drafts because we have seen what one careless line can do to a town.
-law: Nobody acts on an order that has not been written down.
-trial: Sit a night in an examination cell with three questions and one brush. Burn the first eight drafts. The ninth may earn a blue gown, a mat and a share of the Empire's copying.
+line: Give a river its orders in writing and it'll change course. Get the spelling wrong and there goes somebody's town.
+creed: We teach you to move a river with a brush. Heaven will carry out your order to the letter, so we spend most mornings burning waste paper. Before you sign the good copy, look down the valley. See those houses? If the water gets in, those people are coming to live with you. And Heaven knows your handwriting.
+law: Only act on orders that have been put in writing.
+trial: You get one brush and a night in an examination cell to answer three questions. Burn your first eight drafts. If the ninth passes, you get a blue gown, a mat and your share of the Empire's copying.
 host: a plump woman with a high forehead and black teeth at the back
 wears: a short indigo gown with white paper cuffs, and a writing case of split bamboo
 gives: a little cake of the ashes of their eight attempts in honey, and they ate it to the last gritty bite
@@ -55,7 +55,7 @@ A mile of tutors' houses stands on piles along a canal above Baizha. In the fron
 ## Cen Baoyi
 Grand Chancellor of the Nine Squares | 27 | Hall of Fair Copies
 A boatwoman in a wet jacket leads him in by the arm. For half a lifetime he has been blind. His gown is the indigo of the lowest copyists, cut from silk so heavy that the folds scarcely stir as he walks. He turns his face towards a speaker and every order bearing that person's name stands up on edge, wherever it lies in the Empire. A country clerk once heard a single page rustle in his breast. When the minister who ordered the western levies came to greet the Chancellor, the sound from the shelves drowned him out. The boatwoman waits until it dies away before she names the next petitioner.
-Cen Baoyi began as a copyist on a grain boat. In the year of the great breach he found an order to drown six parishes to save the capital. It bore the names of men dead a hundred years. He took a boat up the palace steps in the rising water and asked the ministers to sign in their own names instead. All refused. One wrote a new order. Cen signed beside her and together they turned the flood into the imperial gardens. For thirty years every order to move water has carried the address of the official who must house the people it displaces.
+When the river broke its banks, Cen Baoyi was copying orders aboard a grain boat. One said to flood six parishes to save the capital. The men who'd signed it had been dead a hundred years. Cen rowed up the palace steps and asked the ministers to sign it themselves. Nobody would. One minister wrote an order to flood the imperial gardens instead. Cen signed beside her and in went the river. For thirty years every order to move water has given the address where the official responsible must take in anyone who loses a home.
 Speaks: He has the resonant, measured voice of a man reading to a crowded quay. He asks the bearer of an order to explain it before he hears its author. To somebody afraid of reading badly he offers his arm and asks them to describe the way home. He thanks a liar for the part he can verify and waits for the rest. When corrected he dictates the amendment at once and names the person who caught the error. He never asks a clerk to sign for him.
 Wants: He wants every person in the Empire entitled to write one binding order in their own name. His younger sister taught the boat crews to write and died in prison for issuing grain to them without leave. Only he knows she asked him to stop the lessons before her arrest. A man in her class had learnt to order his wife to come home every time she fled him. Cen has kept the classes open.
 - "You asked for a boat because you were ashamed to say you had no house left. Where shall we take you?"

@@ -2,10 +2,10 @@
 name: League of Straw Coats
 order: league
 size: vast
-line: They threw their lord out and got the rice in. He has been down twice since to ask about joining.
-creed: In a hungry year you can boil a castle gate all day and be just as hungry at the end of it. We train the backs that carry seed up the terraces. When the soldiers come looking for the one who opened the grain store they see a thousand people in the same straw coat.
-law: Whatever is signed is signed in a circle, so that nobody can say who was first.
-trial: Bring in a field in one night with people you have never met, ahead of the tax boat. Come in with the last sheaf and get a straw coat, a mat over the threshing floor and a ditch to keep open.
+line: They drove out their lord and brought in the rice. He's come back twice to ask if he can join.
+creed: We get the seed rice back to the people who grew it. You'll haul sacks uphill with us till you can carry an ox's load up the terraces and still have breath to call a thousand reapers to arms. Suppose the soldiers come for the one who broke the lock. Think they can pick you out among a thousand straw coats?
+law: Sign everything in a circle so nobody can tell who signed first.
+trial: Meet your fellow reapers for the first time at nightfall. Harvest a whole field together before the tax boat arrives. Come in with the last sheaf for a straw coat, a mat above the threshing floor and a ditch to keep clear.
 host: a square woman with a shaved head and a white patch on either knee
 wears: a cape of knotted rice straw, a wooden grain scoop and a pair of corded leggings
 gives: a spoonful of the rice kept back for sowing and they chewed it until it went sweet
@@ -56,7 +56,7 @@ Between here and Kamisaki the villagers took down the fences and joined their fa
 ## Reaper Masaho
 The Woman Who Opened the Rivers | 27 | The Argument
 A shout comes up from the lowest benches. A woman in a rain cape has put her shoulder under the work pot and lifted it clear of the floor. The people who were standing on it step down. Masaho is sixty-three, tall and spare, with the deep brown face of a woman who has spent forty harvests on the water. She looks round the hall and every back straightens under its load. In her sight even an exhausted porter can carry the weight they took up fresh at dawn. Men who command ten thousand soldiers stand very still when she turns towards the door.
-She drove a grain punt for the old lord. In the hungry spring she saw his men load the last seed rice for sale in Kamisaki. While Sister Tazuko opened the store, Masaho took the boats. By daylight she had pulled every toll gate out of three rivers. The soldiers sent to put them back took their pay in rice and went home to sow it. A hundred villages threw out their collectors that year. Each harvest the villages choose who may call them out together to fight or reap. They have chosen her twenty times and she still has one vote at the Argument.
+Masaho worked a grain boat for the old lord. One hungry spring his men loaded the last seed rice to sell in Kamisaki. Sister Tazuko opened the store and Masaho seized the boats. By dawn she'd torn every toll gate out of three rivers. The soldiers sent to replace them accepted rice as wages and went home to plant it. A hundred villages chased out their tax collectors that year. Every harvest they elect someone to lead them into battle or into the fields. Masaho's won twenty times. At the gathering they call the Argument she still gets one vote.
 Speaks: She has a strong carrying voice and speaks slowly enough for a whole bank of people to pass her words along. She asks what the work will take and whose field will go uncut while it is done. She gives a nervous speaker the floor beside her. She asks a liar to take her to the field in question. When a new hand contradicts her she makes the hall hear every word. She never lets anybody call a vote until the people on the water watch have had their say.
 Wants: She wants the last private grain stores on the rivers opened to any village that goes hungry. The villages upstream have refused. She means to close their gates against the current until they surrender the keys, even if the water takes their houses. Her husband went upriver to warn them and has stayed to build a bank against her. Only she knows he taught her where to break it.
 - "Please stand where they can see you. Half the people who voted against you thought you were your brother."

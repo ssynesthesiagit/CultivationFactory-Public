@@ -2,10 +2,10 @@
 name: Qiao of the Leaking Roof
 order: clan
 size: small
-line: Eleven names stand in the newest noble register in the Empire. One belongs to a ghost and one to a goat.
-creed: When the fever comes on again in the small hours you soon find out who your family are. They have to get up. We write their names down while they are still here, because the moment you can stand up again your rich relations will come to tell you who ought to inherit.
-law: Nobody of the house eats alone or is buried alone.
-trial: Find something the house lacks and be it for a day and a night. Persuade the people you served to keep you and swear for a blue apron, a mat and a share of the night calls.
+line: Nurse a Qiao through a fever and you might join the nobility. A ghost and a goat already have.
+creed: We take turns sitting up with the sick. You'll learn to bring a failing heart back to a steady beat with two fingers on a wrist. While you're there, write down who got out of bed to help. When the rich cousins arrive to talk about the inheritance, we'll have the names of the family handy.
+law: Make sure everyone in our house has company at meals and at burial.
+trial: Spend a day and a night doing a job the family needs somebody to do. Convince the people you helped to keep you. Take the oath and you'll get a blue apron, a mat and your turn at answering night calls.
 host: a stout young woman with rolled sleeves and a streak of grey
 wears: a blue apron over a cotton coat with a roll of clean linen in the pocket
 gives: half a hot cake and they ate it with her on the step
@@ -55,7 +55,7 @@ On the wet side of the red hills above Luzhen the potters of Buckets fire great 
 ## Lady Qiao Sanniang
 The Midwife | 8 | The Lying-in Hall
 In the houses of the Empire there is one name at which all the other heads of families stand up. In her own house people rise to give her somewhere dry to sit. She is the least powerful of them all. At fifty-two she is a big woman with splendid black eyes and strong brown arms bare to the elbow. She comes in carrying her shoes by the heels for fear of waking anybody. When she takes a person's wrist, everybody near enough to touch her can feel that person's heart beating in their own breast. A man who has spent the morning explaining how little his wife has to complain of generally asks her to lie down. Sometimes he has to lie down himself.
-Three years ago a duke's wife went into labour in a town under siege. The bombardment had brought down the roof of the governor's house. Sanniang went up on the broken wall and told both armies to be quiet. In thirty years of walking the hill roads out of Luzhen she had delivered most of the men within earshot. The captains passed her order down the lines. By the time the Duke had his heir she had got the wounded out through both gates. She kept the armies quiet for six more days by sending for the fathers of the babies born in the town. On the seventh the men went home. The Duke gave her a title and a house with half a roof.
+A duke's wife went into labour under siege three years ago. When the roof fell in, Sanniang climbed the broken wall and told both armies to quieten down. She'd spent thirty years delivering babies in the hills around Luzhen. Most of the soldiers recognised their midwife. The captains passed the order along. Before the heir arrived she'd got the wounded out through both gates. For six more days she kept the peace by calling in fathers to meet their new babies. On the seventh the armies went home. The Duke gave her a title and half a roof over her head.
 Speaks: Her voice carries down a crowded stair without any effort. She asks who will be there tonight. She waits for a name, then asks to see the person. A frightened guest gets a full account of what is going to hurt and for how long. When a lord lies about the care of a dependant she sends him to fetch the bedding for her inspection. A kitchen hand who corrects her gets the case to manage and her own hands to help. She never calls a grown woman anybody's girl.
 Wants: She means to make every noble house take back the servants who grew old in its service. She can bring half the dukes in the Empire to a bedside by naming the woman who nursed them. If they refuse she tells the woman how to claim maintenance in open court and gives her the duke's letters to read aloud. Her own mother died in a ward for paupers while Sanniang was away at the siege. The last letter she wrote her mother promised she would be home before dark. It came back unopened.
 - "Please bring your chair over here. She has been turning her head to see you all morning."

@@ -148,7 +148,8 @@ class Bodies:
     def drawn(self, one: dict) -> tuple[Path, str] | None:
         """The picture that the player has of their character on the sheet, and how they look in it."""
         try:
-            return self.table.picture_path(one["data"].get("project")), portraits.described(self._sheet(one["data"]["project"]))
+            project = one["data"].get("project")
+            return self.table.picture_path(project), self.table.buttons.get(project).get("token_look") or portraits.described(self._sheet(project))
         except TabletopError:
             return None  # none yet
 

@@ -2,10 +2,10 @@
 name: Pavilion of the Cut String
 order: sect
 size: small
-line: The Pavilion flies spies over the northern wall on silk kites. They'll draw you anything you can pay for.
-creed: Our founder cut his line forty years ago and is still up there. Cut too soon and the wind will put you through somebody's roof. Hold on too long and the reel will drag you down. We learn to feel through half a mile of wet hemp the moment the wind will carry us wherever we wish.
-law: Nobody ties a knot that cannot be undone with one hand.
-trial: Go up on a man-carrying kite over Long Tether and bring it down inside the white furrow. There is a blue coat for whoever walks out of it, a mat among the reels and a share in the hauling.
+line: Pay them to draw the fort beyond the northern wall. Their spies can see right into it from a silk kite.
+creed: We fly over the wall to draw what the guards won't let you see. First you'll spend your mornings hauling us back. Soon you'll feel a change of wind through half a mile of wet rope. Then you can cut loose and steer the wind yourself. Cut too soon and you'll go through a roof. Our founder got it right forty years ago. He's still up there.
+law: Every knot you tie must come undone with one hand.
+trial: Ride a kite high over Long Tether. Bring it down inside the white furrow, however hard the wind pulls. Walk out and you get a blue coat, a mat among the reels and your share of the hauling.
 host: a delighted little woman with white plaits sticking straight out behind her
 wears: a blue cotton coat split up the back, with a horn knife and leather palms
 gives: a bobbin of silk with the last few turns still on it, and they slipped it on a finger
@@ -55,7 +55,7 @@ The road from the Iron Gate comes to a mile of turf between two streets. Crews s
 ## Zuo Hengzhi
 The Captain of the Long Flight | 16 | The Floor Map
 The doors at the end of the shed open on a sheer drop. Zuo Hengzhi steps in through them from a kite that hardly dips under his departing foot. His men go on hauling until he thanks them each by name. He is a broad man of sixty with a seaman's roll to his walk and a blue coat faded almost white across the shoulders. When he fixes his eyes on somebody across the map the distance closes. A captain standing at the far wall finds himself near enough to see the salt dried on Zuo's lashes. Men who came prepared to bargain over a village generally ask him to sit down.
-He hauled wool out of the north until the winter the garrison shut the Iron Gate against a retreating army. Six villages full of people were left outside with the horsemen a day behind. Zuo cut the covers off the wool carts and made wings. For a day and a night he flew families across the wall while the garrison shot at him. On the last journey the archers laid their bows down and took the lines. The six villages stand on this side now. Every spring their eldest sons and daughters come to haul for him.
+Zuo Hengzhi was bringing wool south when the garrison shut the Iron Gate against a retreating army. Six villages were stranded outside the wall. The horsemen would catch them in a day. Zuo cut the covers off his carts and made wings big enough to carry a family. The archers on the wall shot at him all day and all night as he flew people over. On his last trip they put down their bows and helped haul him in. All six villages are on this side now. Every spring they send their eldest sons and daughters to pull the ropes.
 Speaks: He speaks with the carrying ease of a man used to being heard in a high wind. He asks where a person stood and what they could see from there. He will turn the map round for a kitchen boy. He gives a frightened witness his arm to lean on. When a man lies he takes him up to see the place again. He welcomes correction, especially about distance, and never blames a crew for obeying a bad order of his own.
 Wants: He wants to cut a passage through the wall wide enough for loaded carts, so nobody need beg the garrison to open a gate again. Both armies could use it. His wife commands the archers who guard the stretch he has chosen. She left him when he told her the plan. He alone knows that the men digging under her post have reached the foundations.
 - "Please move your heel. There are people living on that patch of ground."

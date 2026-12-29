@@ -2,10 +2,10 @@
 name: Pit Listeners
 order: clan
 size: middling
-line: The bats who rule Ghantapura can tell you which man coughed over your temple bell before the bronze went in.
-creed: Four hundred men below ground heard the water too late. One bat at the north gate heard it in time. We put our prince where he can hear the whole hill, and send our kin down every working shaft. When the prince calls the turn even the men with picks worth more than their lives leave them behind.
-law: Keep a finger on the rim of your cup whenever you put it down.
-trial: Catch the first note of a falling ladle in a fold of your coat before the open clay of a temple bell takes it. Earn a felt coat, a sleeping sling and duty at the north gate.
+line: When the bats of Ghantapura tell you to leave your pick and run downhill in a flood, do it.
+creed: We listen for the first trickle of water in the mines. You'll spend your watch in the dark with a bat for company. Soon you'll hear a pick strike water half a hill away. You'll even hear a man's cough in a bronze bell cast while he was ill. When our prince calls out which way to run, drop everything. Yes, even that lovely pick.
+law: Whenever you set your cup down, keep a finger on its rim.
+trial: A ladle's about to fall. Catch the first note it makes in a fold of your coat before the damp clay mould for a temple bell absorbs it. Win a felt coat, a sleeping sling and duty at the north gate.
 host: a russet bat with pale ears long enough to overlap under her chin
 wears: a loose felt coat with a covered temple lamp and a strip of felt for every buckle
 gives: a sling of twisted cotton, and they tied it beside hers with their own hands
@@ -49,7 +49,7 @@ wants: relics
 ## Prince Saravan
 The Prince Who Brought Them Up | 12 | The Rocking Beam
 The old miners bare their heads when the long ears rise over the edge of the pit. One takes off his wooden leg and lays it flat so the pin will keep still. At sixty-eight Saravan still comes up on the wing, a grey bat with a white breast and a reach of six feet from tip to tip. He hangs by one foot over the assembled founders. When he turns an ear towards a man, everybody present can hear what Saravan hears inside him. The founders who judge bronze by ear know exactly what a sound heart ought to do. Their best swordsman learnt that he had a year to live at a hearing about the price of a cracked ox bell.
-He was listening for flaws in the north gate hinge when he heard a pick strike water half a hill away. He flew down the shaft. The men were already climbing the winding stair and he could hear the water coming down it to meet them. He bit the first man hard enough to turn him round. Then he led four hundred miners down into the dark and up through a seam of dry clay, calling the turns until the last man came out. The founders elected him prince for life. Every man who came up that way will still go down a hole at his word.
+Saravan was listening for cracks in a gate hinge when he heard a pick break through to water half a hill away. He flew down the mine shaft. The miners were racing up the winding stair and he could hear the flood rushing down to meet them. He bit the man in front until he turned round. Four hundred miners followed one bat down into the dark. He found a way up through dry clay and called out every turn until the last man was clear. The metalworkers made him prince for life.
 Speaks: He speaks low enough for the bats nearest him to keep their ears open. A human can follow easily if they bite the bronze rail. He asks what happened just before the noise. A liar generally describes the noise again. Saravan thanks them and asks for the youngest person on the shift. When someone disputes his hearing he invites them up beside him and listens again, for hours if need be. He can tell a frightened man exactly how far he has to crawl before he can stand up. He never says that he would be easy in the man's place.
 Wants: His father went into the earth with the right to name the next prince. Now both north gate alarms answer a buried bell and Saravan knows his father's voice in it. He pays Mani to ring them in turns to guide the diggers. He wants a name before the water reaches the bell. He alone can hear how close it is. His sister went deaf calling the turns beside him in the flood. She leads the diggers now and has to see a light to come out. He has twice sent the lamp bearer back to buy another hour.
 - "It was your last good tooth. I can hear the gap. The clan will pay for another."

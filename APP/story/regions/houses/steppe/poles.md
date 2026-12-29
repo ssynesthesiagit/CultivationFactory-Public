@@ -2,10 +2,10 @@
 name: Chestnut Pole Kin
 order: kin
 size: middling
-line: Sell a mare for forty bricks of tea. Spend the next ten years riding after everyone who steals her.
-creed: A man can sell a horse across half the grass if his word will bring the horse back. We keep a hair from every tail we sell. Two hairs of the same tail will twist together of their own accord on a warm palm. Pay us to find the match and we ride for you until your horse comes home.
-law: Take the tail hair for the family hank in the buyer's sight.
-trial: Buy a stolen mare by bidding with your fingers inside a dealer's sleeve. Get him to name his seller before he feels the night riders behind him. Earn a chestnut coat, a bed beside the ropes and a comb for the hanks.
+line: Sell a horse here and you may spend ten years chasing thieves to get her back for the buyer.
+creed: We recover stolen horses for a fee. You'll comb a hair from every tail we sell and keep it safe. Lay two hairs from the same horse on your warm palm and you can make them wind round each other. That's how you'll know her even after ten years. Pack well. Once we're paid, we ride till she's home.
+law: Let the buyer see you take the tail hair for the family bundle.
+trial: Bid with your fingers inside a dealer's sleeve to buy a stolen mare. Get him to name his seller before he notices the night riders behind him. You'll earn a chestnut coat, a bed by the ropes and a comb for the hair bundles.
 host: a handsome old dealer with a broken nose and very long cuffs
 wears: a chestnut felt coat and a bone comb on a thong round the wrist
 gives: a hank of wet tail hairs, and they tucked it inside their coat to dry
@@ -49,7 +49,7 @@ wants: beasts
 ## Fair Khan Boruldai
 The Boy at the Head of the Herd | 12 | The Long Rein
 The first to greet Boruldai at a hearing is the horse. Everybody leaves a passage for her between the petitioners. She walks the length of it alone and puts her head down beside a young man of twenty-two sitting on the grass. He has the smooth cheeks of a boy and wears the deep brown silk of a rich dealer's son. When he raises his eyes to a rider, the rider feels for a few breaths what the horse feels carrying that rider all day. Every stroke of a spur comes home. Some go down on their hands. A great many of the best horsemen in the south stand before him with their spurs already off, holding them behind their backs.
-Three summers ago the horse lines broke on the fair hill. Eleven thousand frightened horses came down towards the tents. Boruldai was nineteen and had been sent to fetch his father's mare for sale. He rode her across the noses of the herd, close enough for the first horses to take the turn with her. They turned uphill a tent rope short of the first fire. By evening the pole families had chosen him to lead the fair. His father pledged that mare, the last one they had to breed from, to pay for the feast. Whenever the fair breaks camp now, the young khan rides out on a horse somebody has lent him.
+Three summers ago Boruldai went to fetch his father's mare for sale. He was nineteen. The ropes on the fair hill broke and eleven thousand horses bolted straight for the tents. He rode the mare across the front of the herd so close the leaders turned with her. They swung uphill a tent rope short of the first fire. By evening the families had put him in charge of the fair. His father pledged their last breeding mare to pay for the feast. Now when the fair moves on, the khan has to borrow a horse.
 Speaks: His voice is light and quick and goes a long way in the open. He talks to a horse first and asks permission to speak to its owner. He likes a plain refusal. He will sit down beside a frightened seller and let them put the whole trouble to him in finger signs inside his sleeve. When a dealer lies he asks the youngest hand who washes the horses to tell him what marks came to light under the mud. He thanks that person in front of the dealer. He never lets anybody call a price aloud, even in jest.
 Wants: After three years without a horse to sell, a family's pole on the summer hill is sung out of the ground and they lose their place in the fair. His own pole is due. He has paid Horse-Judge Dolgorma to find his mare's first foal. He will make the creditor show him where the pledge says anything about foals. If he wins, every poor family that has pledged a mare can claim her young. His sister has given up her home to stand surety at Tea Gate for the health of the fair's horses. She alone knows how many of those foals have already been sold to the forts.
 - "Please let the old man finish. He is telling me exactly when I became a thief."

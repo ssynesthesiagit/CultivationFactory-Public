@@ -2,10 +2,10 @@
 name: Red Anvil
 order: sect
 size: great
-line: At the Red Anvil, teams of six smiths forge iron over the crater of a volcano. It could bury Heshan. They feed it coal.
-creed: We beat the slag out of hot iron and fold it over and beat it again until it will hold an edge. A smith gets stronger the same way. We give the weakest arm the first turn with the hammer, and whoever makes a bad wheel walks behind the cart until it runs true.
-law: What somebody breaks they mend, bones and marriages included.
-trial: Work a day and a night in a team of six above the crater of a volcano. Ride the bellows together to heat an iron bar, then take turns hammering it into a sound tyre for a cart wheel. Earn a hide apron, a warm mat and a shift on the vents.
+line: Six smiths at a time lean over a volcano to forge iron. It could bury Heshan and they're shovelling coal in.
+creed: We make cart wheels up here. Give us a few years and you'll be strong enough to bend a bar of iron round the wheel with your bare hands. Meanwhile you'll take the hammer first if you've got the weakest arm. Made a wheel that wobbles? Pack a lunch. You're walking behind that cart till you've got it running straight.
+law: Mend whatever you break, including bones and marriages.
+trial: Spend a day and a night above the crater with five other smiths. Ride the bellows together till the iron bar glows. Take turns beating it into a sound cart tyre. You'll get a hide apron, a warm mat and a shift on the vents.
 host: a red-faced giant with a little black beard in two bunches
 wears: a russet coat under a split hide apron, with a cold chisel in the breast
 gives: a cake baked on his hammer, and they ate it while it was hot
@@ -55,7 +55,7 @@ Clinker sells charcoal uphill and shovels what comes down into carts for the tem
 ## Duan Chenglu
 The Master of the Mountain | 21 | The Hall of Returns
 The firing crews know when Duan Chenglu has come down to hear complaints. The iron turns soft in their tongs. In the hall he takes his place among the families waiting for repairs, a great old man in a coat of deep red wool, his white hair bound high for work. When he gives a petitioner his full attention the iron about them yields to the least pressure of a hand. A woman once left the print of her fingers in her husband's sword. Officers who have come to demand weapons for the frontier lay theirs carefully on the floor before they address him.
-He was a carter on the charcoal road when the mountain opened above Heshan. The governor sent the carts to fetch his family. Duan turned them round and drove them through the arsenal gates instead. By sundown the smiths had beaten the province's stock of spears into lengths of chain. He took one end round the crater himself and held it while the crews drew the split rim together. They replaced the chain with hoops and built the forges that now heat half the town. The governor had Duan's brother hanged for opening the gates. Each year the carters bring his widow the first load of charcoal.
+When the mountain split open above Heshan, the governor sent the charcoal carts to rescue his family. Duan Chenglu turned the carts round. His brother opened the arsenal and Duan drove straight in. By sunset the smiths had turned every spear in the province into chain. Duan hauled one end round the crater and held on while the crews pulled the split shut. Iron hoops now hold the rim together and the forges heat half the town. The governor hanged Duan's brother for opening those gates. Every year the carters deliver the first load of charcoal to his widow.
 Speaks: He gives a petitioner the same close attention he gives a difficult weld. He asks where the trouble began and who was standing nearest. He thanks the youngest blower for correcting him and asks them to stay for the rest of the hearing. To a frightened person he describes exactly what he can do for them. He lets a liar finish, then asks the nearest witness to begin. He never speaks over the sound of work. Entire crews lay down their hammers to hear him.
 Wants: He means to melt down every weapon in the southern forts and use the iron to bind the mountain all the way to its foot. He alone has felt the ground part under the lowest houses of Heshan. His brother's widow commands the last pass. She has told him what will happen to her garrison if he takes their spears. He has already sent the carts.
 - "Please take your hand off the blade. I should like you to keep those fingers."

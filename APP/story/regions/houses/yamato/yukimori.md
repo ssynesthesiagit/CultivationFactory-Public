@@ -2,10 +2,10 @@
 name: House of Yukimori
 order: clan
 size: middling
-line: Murderers and the people hunting them share our hearth until the thaw. Then we give everybody their swords back.
-creed: Winter is the only lord up here. It takes the use of a hand long before a man has done making up his mind about a knock at the door. They train to get a frozen bar up with the back of the neck and to carry a guest to the fire with both hands full of wood. Winter takes no excuses.
-law: Open the door to whoever knocks in the snow and never ask who they are.
-trial: Forty walk out alone onto the snow field. Find somebody to shelter with overnight. At first light the dogs lead pairs home to a quilted coat, a pallet and a turn answering the door.
+line: They shelter killers and the people hunting them at the same fire. Everyone gets their swords back when the snow melts.
+creed: We bring travellers in before the cold takes their fingers. You'll practise opening a frozen door with both arms full of firewood. Get your neck under the bar and make the ice let go at a touch. Now get your guest to the fire. If you stop to put the wood down you may have to carry them.
+law: When anyone knocks in the snow, open up and never ask who they are.
+trial: Forty of you set out separately across the snowfield. Find someone to share shelter with for the night. At first light the dogs lead you home in pairs. Each of you gets a quilted coat, a pallet and a turn at the door.
 host: a wide woman in a brown hood with frost on the lashes
 wears: a quilted brown coat with a tail flap, a short spade and a pair of spare socks
 gives: a hot stone inside a knitted bag, and they took it and put it next to the heart
@@ -56,7 +56,7 @@ The village lies under a drift on the post road from Yukinaka. Each family digs 
 ## Yukimori Chihose
 The Mother of the North Road | 18 | The Winter Bench
 The outer bar goes up and a breadth of daylight falls across the benches. A woman in a black coat backs in drawing a sled that ordinarily takes eight dogs. She is seventy and as broad through the shoulders as the door. Men who have waited half a winter for a word with her make room for the people she has brought in. When she takes a frozen hand in hers and looks into the owner's eyes, the cold travels out of their body into her own. One can see the ice forming under her nails. She can hold enough winter in her hands to kill a man with a touch.
-She drove a post sled out of Yukinaka when every house on the north road had a list of people to be turned away. During the great fall of snow she found her husband dead against a warm door. The keeper had gone to fetch his list. Chihose brought the body to the castle and spent the winter visiting every house between the pass and the sea. By spring she had bought the wood rights on both sides of the road. Every family that wanted fuel from those forests had to promise to open at a knock. In the next hard winter the whole road lost only one traveller.
+Chihose drove a mail sled from Yukinaka. Each house on the north road kept a list of travellers to refuse. During the great snowfall she found her husband dead against a warm door. The keeper had gone to check his list. Chihose took her husband to the castle. That winter she visited every house from the pass to the sea. By spring she owned the right to cut wood on both sides of the road. Anyone wanting firewood had to swear to open at the first knock. Only one traveller died on that road the next hard winter.
 Speaks: She lets the other person get warm before she speaks. She asks where they came off the road and how many were walking behind them. She never asks a name in snow. With a liar she goes back over the journey a mile at a time until they reach the place the speaker is afraid of. She asks the lowest watch hand for an opinion before giving hers. A good objection will get a person a seat beside her on the next journey. Somebody shaking with fear can hold her arm while they talk.
 Wants: She wants shelter to last through the thaw for anyone still hunted on the road. The families of murdered travellers have already begun to cut their own timber rather than submit. Her only son leads them. He knows she took in the keeper who left his father outside. What she has never told him is that she sat with the man until he died and gave him the same funeral she gave her husband.
 - "You have kept one mitten dry all this way. Please tell me where you left the person it belongs to."

@@ -2,10 +2,10 @@
 name: Isle of Unclaimed Souls
 order: sect
 size: middling
-line: An island of rented rooms for the dead. Join the sect and find out which side of the bed is yours.
-creed: A homeless ghost will try to live inside a person. Give it a dry shelf and a cup of its own and it will guard that person's health for fifty years. Here each disciple shares a room with one of the dead. By agreement they can share their senses too. A drowned sailor can taste tea again and a living girl can see the seabed.
-law: Every ghost is greeted by name.
-trial: Take a room for a night with an unclaimed ghost and agree terms by dawn. A good agreement gets you a cotton wrapper, a mat in the house and a share of the rent collecting.
+line: Give a homeless ghost half your room and it'll look after your health for fifty years.
+creed: We find lodgings for ghosts before they move into somebody's body. You'll share your room with one. Clear a shelf for them and give them a cup of their own. Once you're friends we'll teach you to share your senses if you both agree. Let a drowned sailor taste your morning tea and you could spend breakfast exploring the bottom of the sea.
+law: Greet every ghost by name.
+trial: Spend tonight in a room with a ghost nobody's claimed. You have until dawn to agree on how you'll live together. A good bargain earns you a cotton wrapper, a mat in the house and a turn collecting rent.
 host: a brisk woman with a handsome double chin and wet skirts
 wears: a striped cotton wrapper with two pockets and a folding fan of name slips
 gives: a pair of wooden keys on a ring and they took one and left the other hanging in the air
@@ -55,7 +55,7 @@ A tongue of sand at the island landing, two days out of Danpu. The shops stand o
 ## Qiao Yanshu
 The First Ferryman | 18 | The Common Verandah
 There is an empty place on the rail where the old captains sit. At the turn of the tide a wet hand comes up over the edge and the captains make room. Qiao Yanshu has been dead for eighty years. He comes aboard in the prime of life, broad across the chest, his black hair bound high in the style their fathers wore. When he looks at a living visitor they hear every dead person who still remembers them call them by name. He gives them time to answer. A famous admiral once stood there until nightfall greeting his crew.
-He took the last ferry out of a harbour struck by fever. The governor had ordered the sick put out to sea, so Qiao took them to the island and went back until the fever took him too. That winter the dead came home in the bodies of the men who had cast them off. Qiao went from door to door offering the dead a room on the hill in return for the freedom of the living. Three thousand people walked home in their own bodies. Every port along the coast now keeps a list of the dead for his boats.
+When fever hit the harbour, the governor ordered the sick cast out to sea. Qiao Yanshu took them to the island instead. He kept going back for more until he died of the fever himself. That winter the dead came home inside the men who'd sent them away. Qiao knocked on door after door with an offer for his fellow ghosts. Let the living go and he'd give each ghost a room on the hill. Three thousand people walked home in their own bodies. Now every port on the coast keeps a list of the dead for Qiao's boats.
 Speaks: His voice carries from one end of the gallery to the other without effort. He gives a deck hand the same formal greeting he gives the owner of a fleet. He asks who waited on the shore and listens closely to the answer. He offers a frightened caller a hand to hold. When somebody lies he asks leave to call the dead by name. He enjoys being corrected on a point of seamanship. He never speaks over a farewell.
 Wants: He wants a living companion for every soul the sea takes. Voluntary places ran out last winter. He means to take one person from every household he saved, for life. His daughter refused the first summons and went inland with her family. He alone knows how many of the voices a visitor hears belong to people who would sooner be left to sleep.
 - "Thank you for coming back for the cook. He has been asking after you."

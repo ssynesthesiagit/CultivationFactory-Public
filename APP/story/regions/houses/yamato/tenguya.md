@@ -2,10 +2,10 @@
 name: House of Tenguya
 order: clan
 size: small
-line: Barefoot beggars with shell horns who can get into Hoshigura over the battlements and generally do, on account of the toll.
-creed: The mountain gives a lesson once. A ledge that held a climber on the way up may give way on the way down. We learn a fresh descent on every climb because one day we shall have to find a way off a crumbling cliff with somebody else's weight on our backs.
-law: Nobody comes down by the way they went up.
-trial: Go barefoot round the peak over the chains and the one log before the fog comes in. Come out at the lower lamp for a patched coat, a mat in the dovecot and a bowl to beg with.
+line: These barefoot beggars can carry you over the walls of Hoshigura. They usually go that way to save the toll.
+creed: We bring stranded climbers home. Every morning you pick a route up the mountain and find a different one down. That ledge you liked may already be gone. Learn to catch the wind under your bare feet and you can step across the gap. Save a little wind for the fellow clinging to your back.
+law: Always come down by a different route from the one you climbed.
+trial: Circle the peak barefoot before the fog catches you. You'll have to cross on chains and a single log. Reach the lower lamp and claim a patched coat, a mat in the dovecot and your own begging bowl.
 host: a red man with a white fringe of hair under his chin
 wears: a coat pieced from pilgrims' cast-offs, a little shell horn and a lacquered begging bowl
 gives: a pinch of gritty salt in a twist of bark and they licked the bark clean
@@ -55,7 +55,7 @@ The last six houses up the gorge from Hoshigura are let out by the floor. Pilgri
 ## Tenguya Sadanori
 The Lord of the Second Road | 16 | The Lord's Landing
 From the valley one can hear the shell that closes the mountain. Up on the landing one sees the old lord fill his chest. For the length of that single breath he can stand on air. He steps out over the gorge in a patched travelling coat, the white hair loose about his shoulders, and looks down the face of the mountain for anybody still climbing. The proudest guides in Hoshigura wait on their knees for him to come back. When his eyes settle on a climber he holds out his hand. There is time to take it if one steps straight out to meet him.
-He used to carry lime down to the city. In those days one bridge served the whole gorge and its owner took the first load of every day. When a flood carried off the bridge the owner left the valley to starve until the burners promised him half their earnings. Sadanori went up the chimney of the great kiln and came down the far side of the ridge with a sack of rice. All winter he taught the burners to make the crossing. By spring there were seven roads out of the gorge. The rebuilt bridge stands open at both ends. Its owner begs there now.
+Sadanori carried lime into town. Every day the owner of the only bridge out of the gorge took his first load. A flood swept the bridge away. The owner refused to rebuild until the starving lime burners promised him half their earnings. Sadanori climbed the chimney of the great kiln and came down across the ridge carrying a sack of rice. He spent the winter teaching the burners how to cross. By spring they had seven roads out. Both ends of the new bridge stand open now. Its owner sits there begging.
 Speaks: He saves his breath for the mountain and speaks in a low carrying voice. He asks a porter to show him where a load rubs and thanks the porter for the lesson. He lets a liar choose the road on which they will go together to settle the matter. For a frightened person he names the next foothold and waits. A contradiction pleases him most when the speaker can draw the better route in the dust. He never calls a climb easy in the hearing of a beginner.
 Wants: He means to open a second road to every village that lives at the mercy of a toll keeper. The roads will take soldiers as easily as sacks of rice. His son went to court to beg the Shogun to spare the hidden settlements and has refused to come home. Sadanori alone knows that the army paid for the first road beyond the gorge. He has already spent the money feeding the men who cut it.
 - "You took your father's load before he could ask. I have been watching you since the lime kilns."

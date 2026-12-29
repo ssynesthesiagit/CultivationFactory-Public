@@ -2,10 +2,10 @@
 name: Bitter Leaf Terraces
 order: sect
 size: middling
-line: Two armies have been sitting down to tea here since spring. There is still a little warmth in the kettle.
-creed: Pour, wait, drink. Most of the trouble in the world comes of leaving out the second of these. A leaf takes its own time to open. So does a fist. Our pickers can keep a kettle warm through a winter. Sometimes that is how long it takes two enemies to hear each other out.
-law: As long as the water in the kettle is warm nobody lifts a hand against anybody.
-trial: Serve six guests who each want something other than tea. Get all six to drink willingly before the kettle cools. Earn a rush cape, a mat in the picking shed and the lowest part in the morning song.
+line: They've kept two armies from fighting since spring. All they have to do is keep one kettle warm.
+creed: We get enemies to sit down together over tea. While the water stays warm they're bound to keep the peace. You'll pick leaves with us at dawn and learn to keep a kettle warm all winter with your hands. That sounds a long time until you've heard two captains argue over who ought to apologise first.
+law: While the water in the kettle stays warm, no one may strike anyone.
+trial: You have six guests. None of them wants tea. Persuade all six to drink of their own accord before the kettle cools. You'll earn a rush cape, a mat in the picking shed and the lowest part in the morning song.
 host: a spare grey man with a tea stain shaped like a bib
 wears: a rush cape over a short brown gown, with a picking basket and a porcelain tasting cup
 gives: a pale leaf folded in two and they tucked it behind an ear
@@ -55,7 +55,7 @@ A narrow saddle twelve days west of Qianjie, a tea shop at either end and the pi
 ## He Lianzhou
 The Host of Two Armies | 18 | The Hall of the Kettle
 He Lianzhou comes up the terraces among the last of the pickers. The people on the upper benches see the heads of both armies turn to follow a slight young man in a rain cape carrying his share of the harvest on his back. He takes the lowest place at the table. When he looks at a guest the water in that guest's cup holds still. A man can turn the cup right over and the tea will stay where it was until he has found the words he needs. Men who have ridden here with an answer learnt by heart sometimes sit till morning working out what they meant to say.
-At nineteen he took his father's place carrying water to the men digging graves on the saddle. The two armies used to meet there every spring over the rights to the river. One evening he asked the captains for time to bury the dead before the fighting began again. They gave him until his kettle cooled. He kept it warm for nine days. The grave diggers went down to fetch their families and planted tea on the battlefield. In the twelve years since, the armies have had to ask the pickers for leave to cross the hill.
+Every spring two armies fought over the river on the same hill. At nineteen He Lianzhou took over his father's job bringing water to the gravediggers there. One evening he begged the captains to let the men finish burying the dead before they started fighting again. They gave him until the water in his kettle went cold. He kept it warm for nine days. By then the gravediggers had fetched their families and planted tea all over the battlefield. For twelve years now both armies have had to ask the tea pickers for permission to cross.
 Speaks: He has a low pleasant voice that carries very little way. Generals draw their benches up to hear him. He asks the person who carried a message to stay and correct him if he gets it wrong. He gives the frightened time to find their words and a liar the exact words they used last time. He thanks anyone who disputes his figures and sends for the people who counted. He never puts a question to somebody who has just drunk truth tea.
 Wants: He means to give the entire river bank to the families who buried the dead, so that neither army can collect tolls to pay for another war. His elder brother once owned the ferries. He sold his boats to meet the cost of the first talks and died rowing a hired one through a flood. Only Lianzhou knows that his brother's widow must sign the deed first. She still lives on those tolls.
 - "Please finish your dinner. The men who kept you waiting have eaten."

@@ -2,10 +2,10 @@
 name: Borrowed Coats
 order: temple
 size: small
-line: Sew a good enough face on a straw man and a farmer can keep his own for another year.
-creed: The face a god borrows at sowing tells you whose rent he will ask at harvest. A man who eats well and owns six fields can afford to lend his looks. Most of us work on somebody else's land. We make the straw faces handsome and put the oldest coats we have on them.
-law: Unpick your name from a collar before lending a coat.
-trial: Use only what a farmer left in his pockets to persuade the Field Tenant to take a straw face instead of his. Win a patched coat, a mat under the eaves and wages for sewing smiles.
+line: The field spirits want a farmer's face for their scarecrow. Can you sew them a smile they'd like better?
+creed: When a god borrows your face at sowing time, you're the one he'll come to for rent at harvest. Perhaps you've got six fields and can afford it. Most of us rent the ground we work. So come and sit with us. We'll teach you to make a man of straw handsome enough to catch a god's eye.
+law: Before lending a coat, pick every stitch of your name out of its collar.
+trial: The Field Tenant wants a farmer's face. Persuade the spirit to take a straw one instead. All you can use is what the farmer left in his pockets. You'll earn a patched coat, a mat under the eaves and paid work sewing smiles.
 host: a stout young man with two brass buttons for earrings
 wears: a patched cotton coat with a temple lamp at the waist and a bone needle in the lapel
 gives: a twist of paper full of puffed millet, and they ate it sitting on the boundary
@@ -106,7 +106,7 @@ Whoever finds a carrier for the oldest letter on the pile is one of them, and th
 ## Field Warden Kaveri
 The Woman Who Walked the Boundary | 11 | The Shrine of the Tenant
 The first sign that Kaveri is coming is a stir in the empty coats hanging from the rafters. By the time she comes through the door they are all on their feet. A man sees his own coat stand as he stands when he is alone. One sleeve comes up to nurse the elbow he hurt at the plough. Kaveri can make it go through every movement he made in it from the day he put it on. Men who moved a boundary peg in the dark take their coats down and hold them very tight. She is forty-seven, tall and brown in her patches, with a black crow flying a little way ahead. At her look the richest landowner in the room begins to unbutton.
-She used to go from farm to farm sewing pockets into coats. One year the spirits that keep the birds off the grain took forty farmers' faces for their straw men and kept them after harvest. The farmers came home with blank linen where their faces had been. Even their dogs went out to the fields to sleep. Kaveri walked the whole boundary in one night. At each stone she made an empty coat show how its owner had worked for his crop. Before each man's morning meal she had his face back in its place. Forty families brought her the keys of the shrine. Since then the poorest tenant can have a coat heard in a suit for land.
+Kaveri made her living sewing pockets into farmers' coats. One harvest the spirits that kept birds off the grain refused to give back forty faces they'd borrowed for their scarecrows. The farmers came home with blank linen for faces. Even their dogs slept out by the scarecrows. That night Kaveri walked the entire boundary. At each stone she made an empty coat act out the work its owner had done for his crop. All forty men had their faces back by breakfast. Their families gave her the shrine keys. Today even the poorest tenant can call a coat to testify in court.
 Speaks: She likes a long account of the work, down to which hand held the sickle and who brought the water out. She thanks the water carrier by name. She asks a liar to put the coat on and show her how he did it. To someone afraid of the stone she offers her arm for the whole walk. If a hired woman contradicts her she asks what the woman would charge to put the matter right. She never asks for a second day's work on the strength of a first day's kindness.
 Wants: Last year the stone asked for her husband's face as well as the grain. She buried the rent money under the shrine instead of paying. Every straw man in her fields has turned to look at it. She has paid a widow who recognised her dead husband above a neighbour's millet to sue for his share. If she wins, Kaveri will charge every spirit wearing a married face and pay off the whole city's rent. Her husband has gone to live with his brother. Only Kaveri knows he offered the stone his face himself to keep it from taking hers.
 - "Please leave the mud on. I want to see how far up your legs his water came."

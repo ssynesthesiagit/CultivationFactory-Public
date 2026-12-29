@@ -2,10 +2,10 @@
 name: House of Oiwa
 order: clan
 size: middling
-line: The wrestlers of Rice Belly weigh every guest because the lightest decides when supper ends. One more dumpling can keep the whole castle at table till dawn.
-creed: A landlord can swear that his tenants have plenty to eat. Let him weigh them before and after the harvest and we shall see. Our wrestlers learn to feel the weight of a meal in a man's step. When the lightest at our table says there has been enough, we know we can get up.
-law: Nobody leaves the table before the smallest has had enough.
-trial: Move the clan stone the breadth of a hand before breakfast, in company with whoever turns up. All who put their weight to it get a padded belt, a mat by the pot and a share in the stirring.
+line: The wrestlers can tell by your walk if you've eaten. The lightest guest can keep the castle at supper till dawn.
+creed: We catch landlords who starve their tenants. Come round the farms with us before harvest and again afterwards. Soon you'll feel a footfall through the earth and know how much rice that fellow had for breakfast. Then you'll wrestle him. If he feels a bit light, bring him in to supper. He's the one who'll decide when we can go home.
+law: Everyone stays at the table until the smallest person has eaten enough.
+trial: You've got until breakfast to shift the clan stone a hand's breadth. Push with whoever shows up. Everyone who lends their weight gets a padded belt, a mat beside the cooking pot and a turn stirring it.
 host: a very large woman in a pink coat with exquisitely little ears
 wears: a short pink coat, a broad padded belt and a little salt box tied above the hip
 gives: a cup of tea small enough to lose in the hand and they drank it in two sips
@@ -55,7 +55,7 @@ Rice Belly fattens geese and puts up the pilgrims who prefer to go the last mile
 ## Oiwa Tadatsune
 The Lord Who Carried Ise | 17 | The Table of the Least
 At the first cry from the gate the carriers get up from their rest and stand along the green. Tadatsune comes between them on foot. The white coat drawn across his great chest is the only one in Rice Belly without a spot of broth on it. He is seventy-six. He gives his arm to the lightest guest and leads the way to dinner. Under his eye a person can feel the full weight of their body settle into the soles of their feet. A champion once tried to take a step towards him without leave. His footprints are still in the elm.
-He carried pilgrims for copper until the year the river took the bridge at Ise. With the water already at the upper windows he stood in the ford and held one end of a fallen tree across his shoulders. For two days the people of the lower town crossed on his back. When the lord who owned the bridge came to collect the toll, Tadatsune threw him into the empty toll house. The carriers chose him to speak for them. He married the Oiwa heir and made every bridge into Ise free. The old toll houses serve hot meals to travellers.
+Tadatsune earned coppers carrying pilgrims across the river. When the bridge at Ise washed away, the water rose to the upstairs windows. He waded into the ford and took one end of a fallen tree on his shoulders. For two days the whole lower town walked across his back. The bridge lord came for his toll. Tadatsune threw him straight into the empty toll house. The carriers made him their spokesman. He married the Oiwa heir and abolished tolls on every bridge into Ise. Stop at any old toll house now and they'll give you a hot meal.
 Speaks: He speaks with the elaborate courtesy of a porter offering a great lady a choice of shoulders. He addresses a kitchen hand first when the question is food. He asks what each person carried home at the end of the day. When a man lies about his wages he asks to see the man's hands. He lends his arm to anyone too frightened to stand. He enjoys a sound objection and will repeat it to the whole table if it came from the far end. He never interrupts a meal.
 Wants: He wants every carrier who wears out a knee to eat at the expense of the inns for life. He will close the road into Ise until they agree. His daughter keeps the smallest inn on the road. She has already sold her house to feed three retired men and sent her father the key. He alone knows how little the great inns pay her to put up the guests they turn away.
 - "You have been rubbing that shoulder since you came in. Please let me take the bag."

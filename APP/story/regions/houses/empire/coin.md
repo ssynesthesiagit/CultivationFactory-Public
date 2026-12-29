@@ -2,10 +2,10 @@
 name: House of the Round Coin
 order: house
 size: great
-line: Join the bank that buys a roofer's sure footing and lends it to a soldier crossing a field under fire.
-creed: A roofer goes forty years without a fall. A general needs all forty years on one wet afternoon. Luck can change hands like money, so we pay the roofer for his and lend it to the general at interest. Our pupils learn to walk through a flight of arrows. Our first expense is a good thick bed of straw under the eaves.
-law: Nobody gives anything for nothing, down to a word of advice or a good morning.
-trial: Take one copper cash at dawn and trade it into something worth keeping by the next dawn. The house buys it from you for a plum robe, a mat and a place at the small change counter.
+line: This bank buys forty years of good luck from a roofer and lends it to a general for one afternoon.
+creed: We pay roofers good money for the luck that's kept them on their feet. You'll learn to lend it out at interest to soldiers who'd like to walk through a hail of arrows. Your first job each morning is to spread a thick bed of straw under the eaves. Remember, that poor fellow's still up there.
+law: Charge something for everything, even advice or a friendly greeting.
+trial: Start at dawn with one copper coin. Trade until you've got something worth keeping by the following dawn. The house will buy it from you for a plum robe, a mat and a seat at the small change counter.
 host: a handsome bald woman with a dimple deep enough to lose a pea in
 wears: a plum cotton robe with a price sewn inside the collar and a brass scoop
 gives: a little purse containing their first day's pay, and they tipped the coins into their palm and counted them
@@ -55,7 +55,7 @@ Counting Street runs along the rim of the cloud that carries the Celestial Capit
 ## Wen Jichuan
 The First Partner | 22 | The Long Sum
 When Wen Jichuan comes down the hall, the admirals rise first. He knows most of them from the days when they drew an oar for a living. He is a big man of seventy in a plum silk coat, with a breadth of shoulder that age has scarcely touched. He takes the place at the counter where the poorest customers queue. By the Way of Fate he can let a borrower feel what would have happened without the luck he lent them. When he looks up at an admiral, the man gets a mouthful of cold salt water. Wen waits for him to get his breath back. Then he asks how many hands came home with him.
-Wen used to row out to wrecks below the Celestial Capital. During a famine the grain fleet lay offshore for nine days because no pilot could get through the rocks. Wen went up the harbour steps and bought a day's sure footing from everyone who would sell. He paid with shares in his salvage boat. He knew how to turn a man's luck at keeping his feet into a ship's luck at keeping clear of rocks. He brought the fleet in for a measure of rice from every sack. The city ate that night. The new owners of the boat founded the House of the Round Coin and elected Wen to rule it. In forty years they have never elected anybody else.
+Wen Jichuan made his living salvaging wrecks below the Celestial Capital. During a famine the grain fleet spent nine days offshore because no pilot dared try the rocks. Wen offered shares in his boat to anyone who'd sell him a day's sure footing. He gave the ships the same luck dodging rocks that kept people from slipping on the harbour steps. His fee was a measure of rice from each sack. The city ate that night. The boat's new owners founded the bank and elected Wen to run it. In forty years they've never chosen anyone else.
 Speaks: He gives a visitor his full attention, even when the tide is turning. He asks a deckhand how much came home in wages before he asks the captain what the voyage earned. If a man lies he asks him, very courteously, to let his crew answer for him. He thanks anyone who corrects his figures and pays for the correction. When somebody is afraid he tells them exactly what he can do to help and lets them name a price. He never tells anybody that a risk is small.
 Wants: He means to make the harbour safe in every weather. For that he needs the right to buy one day of sure footing each year from every household in the capital, even those that refuse his silver. His wife sold him hers the day he saved the grain fleet. Before she set out for home she came to buy it back. Only Wen knows he had enough left to see her down the harbour steps. He kept it for the last ship. She fell on those steps and died that evening.
 - "You have asked me four times what a widow gets. Please tell me how long your husband has been missing."

@@ -2,10 +2,10 @@
 name: Last Ember Line
 order: line
 size: middling
-line: Lead salt yaks over the roof of the world and bring back the coats of the people who stayed up there.
-creed: A lost driver's sons may have seen him go over the edge. His yak knows six ways down that they have never heard of. While the beast can walk we give it the chance to bring him home. We keep his share of the salt for him even if his sons are having to sell their boots.
-law: Shake every returned coat over the keeper's felt before you hang it on the rope.
-trial: A packer has dyed a yak to keep a missing man's sons from their salt. Learn the calls from his wife and make the beast kneel for the wrong load. Earn a coat, a bed among the bags and kitchen duty.
+line: They go up the pass to find lost salt drivers long after their own families have given them up.
+creed: We'll go looking for your father even if you saw him fall. His yak knows six ways down that cliff. You'll follow it every day it can still walk. We'll teach you to keep a fire alive in your bare hands through a blizzard. And if you need money for boots, ask us. His salt stays his till we know.
+law: Shake each coat that comes back over the keeper's felt before hanging it on the rope.
+trial: A packer has dyed a yak to cheat a missing driver's sons of their salt. Learn the calls from the driver's wife. Show up the trick by making the yak kneel for the wrong load. You get a coat, a bed among the bags and kitchen duty.
 host: a tall woman with white streaks in her hair and a packer's bent shoulders
 wears: a long coat of brown yak wool with a coal pan in a sling at the hip
 gives: a lump of hard cheese rolled in salt, and they bit a corner off it
@@ -49,7 +49,7 @@ wants: beasts plants
 ## Pass Khan Erkhudai
 The Man with the Two Fires | 12 | The Walking Ground
 There are men on both sides of the mountains who will bare their hands in any weather to greet Erkhudai. Most have all their fingers. He comes down the long line of them with his palms out, a spare man of sixty-eight in a black lambskin coat, setting his feet wide apart as he does on the steep descents. When he looks at somebody who is cold he can draw the cold out of them. A man comes in off the grass with his jaw set hard enough to crack a tooth and finds he can speak. On the black lambskin the frost begins to grow. The captains who have come to press for an early crossing wait to see how white he gets.
-He was a keeper of the last fire below the pass when a hundred drivers went up ahead of a storm. At noon the first yak came back with ice over its eyes. Erkhudai took a coal in each hand and went up into the white. All night the drivers came to warm themselves at his hands. He put the strongest in front to tread the snow down for the rest and brought all hundred through. The last man over lit his pipe at the left palm. The salt families gave Erkhudai charge of the climb. Years later he carried the eagle perches out of a valley as it fell in. The hunters of Sky Eagle have flown for his missing drivers ever since.
+Erkhudai tended the last fire below the pass. A hundred drivers went up before a storm and at noon a yak stumbled back with its eyes frozen shut. He picked up two coals and climbed into the storm. All night men found him by the glow and warmed themselves at his hands. He sent the strongest ahead to stamp a path for the rest. All hundred made it through. The last one lit his pipe on Erkhudai's left palm. The salt families put him in charge of the pass.
 Speaks: He talks readily to a stranger about the first time he was afraid on the pass. By the time he gets to the descent they have usually told him what frightens them. He asks a driver for the weight on either side of each beast and lets a liar go and weigh it again. A packer who differs with him about the road gets to lead the first ten. He greets a missing man's wife by her own name even when she has come for the hundredth time to ask about her husband. He never tells her to give up hope.
 Wants: His wife went up with a salt train twenty years ago. Her yak still walks, so by his own law she lives. Last year a yak came back without its driver. Load-Master Shonkhor showed him in private what he found in the harness. It was Shonkhor's own braid, tied with the very knot Erkhudai means to tie when he makes him khan. He has told nobody how to tie it. If a braid can come home before it leaves, his wife's may yet come back with news of her. He has paid the keeper to put his own coat on the next driver. He will watch whose braid comes back in it.
 - "You have told me how much salt you can carry. Now tell me how much you can afford to throw away."

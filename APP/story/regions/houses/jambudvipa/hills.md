@@ -2,10 +2,10 @@
 name: Five Granary Abbots
 order: monastery
 size: vast
-line: Defeat a general in argument at Rajagriha and he carries your books. Lose to his son and you follow him to school.
-creed: The surest way to keep a conquered man is to make him want the next lesson. We give a hostage the best bed on the hill and teach him how we beat his father. By the time he can show us where his father went wrong he has friends on every roof he would have to take.
-law: Whoever loses an argument carries the winner's books until the next debate.
-trial: Defend your hill's toll before the five garrisons. Change roofs with your opponent and win the grain back for the villages below. Earn a yellow robe, a bed beside an heir and a turn on the grain scales.
+line: Win a debate and a general might carry your books. His son gets a chance to win them back.
+creed: We save the best bed on the hill for a hostage. If that's you, get some sleep. Tomorrow we'll show you how we beat your father's army. Soon you'll be able to point out every mistake he made. By then you'll have a friend on every roof you'd have to storm to take the hill back.
+law: Lose an argument and you carry the winner's books until the next debate.
+trial: Convince all five garrisons that your hill has a right to charge its toll. Now swap roofs with your opponent and win the grain back for the villages below. You'll get a yellow robe, a bed beside an heir and a turn weighing grain.
 host: a spare old soldier with a white plait down the back of her robe
 wears: a short yellow robe with a temple lamp at the belt and a string of blunt arrowheads
 gives: a square of cotton and they stitched the outline of their hill on it
@@ -49,7 +49,7 @@ wants: books beasts
 ## Abbot-Captain Dridhamati
 The Teacher of the Five | 17 | The Roof of Appeals
 Five abbots come up the stair carrying his books. On the flat roof each puts a bundle down at the feet of their teacher and takes a place among the pupils. Dridhamati is forty-seven, a soldier in a washed yellow robe, with a broken nose and a rosary of arrowheads. He rolls his sleeves above the elbow to hear an appeal. He can give a speaker command of all five hills simply by turning his full attention on them. Across the valley a thousand men stand up to hear a mule driver describe the beating he had from an officer. He says, "I wish he had to stand where I stood." Two men in the front rank go to fetch the officer.
-He carried grain up from the Lower Steps when the five abbots each kept an army against the other four. In a year of dearth each abbot swore to have bought enough grain to feed the city and blamed the others for the hunger below. Dridhamati challenged all five at once. He called on each abbot to produce the sellers and name the barns where the grain lay. Five times the same twelve men came up and named the same barns. By sundown he had won all five abbots as pupils. He put their armies under one command and sent them down the roads to bring in what the dealers owed. The porters still sing the five sets of prices on the climb.
+Dridhamati carried grain up the hill when the five abbots each kept an army to fight the other four. The city was starving. Each abbot claimed he'd bought enough grain to feed everyone. The porter challenged all five to bring their sellers forward and say where the grain was stored. Five times the same twelve men walked up and named the same barns. By sunset all five abbots had agreed to study under him. He united their armies and sent them to collect what the dealers owed. Porters still sing all five sets of prices on the way up.
 Speaks: He gives a good speaker the pleasure of a hard fight. With a bad one he takes the weaker side himself and draws them out until they beat him. When someone is afraid he asks them to tell him how they came up the hill and listens for the place where the fear began. A liar has to muster the people who can vouch for him. He thanks the last man up by name. He accepts defeat on his feet and will carry a novice's books down all five hills. He never makes light of what a prisoner misses at home.
 Wants: He once let a hostage go home to bury his father. The young man came back at the head of an army and killed Dridhamati's brother at Mule Gate. Now Dridhamati means to keep every neighbouring army quiet by teaching its heir. One hostage has escaped. The Matchmakers paid a stable guide to admit two cousins in his place, one from each branch of his family. Dridhamati will put them on opposite roofs at the debate. By the visiting captains' salutes he will know whose men he still commands. He will keep both cousins until their own heirs can take their places.
 - "You can put your arm down. I have heard enough to give you back your command."

@@ -2,10 +2,10 @@
 name: House of Nanatsuse
 order: clan
 size: middling
-line: The pirates of the inner sea give receipts. Show yours at the chain and even your worst enemy must let you through.
-creed: The sea belongs to nobody. Keeping it that way takes a chain across the strait and good men at both ends of it. They train the muscles between the shoulders until one crew can draw the chain tight against a ship under sail. Everybody who goes through pays a share. People who would like to own the sea pay considerably more.
-law: Show the flag before the first arrow leaves the bow.
-trial: Cross a moving chain to board a ship under sail. Take her flag without spilling the captain's tea. Win a striped coat, a bunk under the slip and a share of the next haul after expenses.
+line: Pay these pirates once and keep the receipt. Even your worst enemy has to let you sail through.
+creed: We keep the inner sea open to anyone who pays for passage. You'll spend mornings hauling chain until your shoulders ache. Soon you and your crew will be able to pull a chain tight across the strait and stop a ship under full sail. Ask the captain what he's after. If he wants the whole sea for himself we charge extra.
+law: Show your flag before you loose the first arrow.
+trial: Run along a moving chain to board a ship under sail. Steal the flag without spilling the captain's tea. You'll get a striped coat, a bunk under the slip and a share of the next haul once expenses are paid.
 host: a brown man with a yellow beard and one large gold earring
 wears: a striped hemp coat with a hook at the belt and a little red flag inside the breast
 gives: a fried fish on a skewer, and they took it and ate it down to the stick
@@ -56,7 +56,7 @@ A narrow channel cuts through Toll Rock on the approach from Susaki. The village
 ## Nanatsuse Takane
 The Admiral of the Seven Currents | 18 | The Division Shed
 The captains hear her coming up through the rock. At her command the great chain draws taut from keep to keep and every ship in the narrows comes to a stand. Then a woman in a red sea coat steps in off the chain, her black hair streaming down her back. She is forty-six and stands a head above her brothers. When she fixes her attention on a captain she can feel through the iron every movement of his ship. She tells him how many men are coming up from below. Once she told a lord to send his men back down, and waited until he did.
-She was a ferry pilot when seven lords divided the inner sea between them. A fisherman paid seven times to bring his catch to Susaki. One winter the price of a crossing went above the price of a boat. Takane brought the ferry crews together and took the toll ships one at a time, starting with the one that carried their wages. She stretched the captured anchor chains across the narrows and made each lord come in person to buy passage. A single receipt has carried a boat from one end of the inner sea to the other ever since.
+Nanatsuse Takane ran a ferry when seven lords carved up the inner sea. Fishermen paid seven tolls to sell their catch in Susaki. One winter it cost more to cross than to buy a boat. Takane gathered the ferry crews and captured the toll ships one by one. She started with the ship carrying the wages. She strung their anchor chains across the narrows and made all seven lords come down in person to buy passage. Ever since, one receipt has taken you the whole length of the sea.
 Speaks: She speaks across a room with the ease of calling to another deck. She asks a merchant what a cargo cost at the other end and knows the price of fish in every port. She thanks a deckhand for correcting her before she makes a bad bargain. A liar gets a fair hearing while his crew are brought ashore to give theirs. She lets a frightened sailor keep hold of the rail and goes outside to hear him there. She never asks a crew to forgive a captain.
 Wants: She means to buy the freedom of every pilot held in service by the seven lords. She will take every grain ship that passes until she has the price. Her younger brother died in a grain riot the last time she held the fleet. She alone has seen the lords' new terms. They will take her daughter as surety for the pilots and let the grain through tonight. She has sent for her daughter.
 - "You have been to sea since you were twelve. Please tell the gentlemen how long a man can swim in winter."

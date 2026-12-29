@@ -2,10 +2,10 @@
 name: Crooked Step Winery
 order: winery
 size: small
-line: These winemakers fight like drunks. Marry into the family or carry a full jar across nine stepping stones. Either way you meet the aunts.
-creed: A straight line is the shortest way to somebody's fist. We teach our cousins to sway out of reach, and our wine helps them learn. Drink a cup and your feet repeat the steps of whoever trod the grapes. We always drink in pairs so that when the dancing starts there is somebody to catch us.
-law: Nobody drinks alone, even at the spring.
-trial: Carry a full open jar across nine stones. On each, share a separate flask with a cousin. Arrive without spilling a drop for wide trousers, a mat among the cousins and a turn treading grapes.
+line: Try to hit one of these winemakers and she'll stumble. By the time she finds her feet you've lost yours.
+creed: We teach you to dodge a punch over a cup of wine. Your feet will do exactly what the woman who trod those grapes did in the vat. See how neatly you slipped past my fist? Tomorrow we'll try wine your aunt trod the day she learnt to throw a man over her shoulder. I'll land on the mat if you don't mind.
+law: Always have someone to drink with, even at the spring.
+trial: Take a full jar across nine stepping stones. Leave the lid off. On each stone you share a fresh flask with a cousin. Get across without spilling a drop and you get wide trousers, a mat among the cousins and a turn treading grapes.
 host: a handsome grey-haired woman with a purple foot and a white one
 wears: a pair of wide black trousers, a crosswise sash and two little wooden cups that nest together
 gives: a pair of cups with a wedding date burnt into the bottoms, and they slipped one inside the other
@@ -55,7 +55,7 @@ A stream out of the vine hills runs across the main street of Lean-To on its way
 ## Feng Yanshu
 The Mistress of the Nine Stones | 16 | The Wedding Floor
 Visitors first see her from the road, coming across the water with both arms open to welcome them. The nine stones turn under her feet. By the time she reaches the bank every man in the escort has taken a step to one side. When she looks at somebody she can move their weight from one foot to the other, however firmly they plant themselves. A champion once asked her how far she could move him. She walked him backwards all the way to Shuangta. She is a beautiful woman of sixty in dark plum silk. She gives the oldest traveller her arm and leads the company in to dinner.
-Her father hired out the family as bearers on the vineyard road. In the year of the great levy the governor took every able bearer to carry supplies over the mountains and left their families the tax to pay. Yanshu taught the women who stayed behind to wrestle. When the governor came to collect, his men went into the stream in their armour. The women pulled them out and sent them home. Three times he came. On the fourth journey he brought the bearers back. The valley has raised its own guard ever since, and every family sends a daughter here to learn.
+The governor took every bearer in the valley to haul supplies over the mountains. Feng Yanshu's father used to hire the family out for that work. Now the families had no wages and still owed tax. Yanshu taught the women to wrestle. When the governor came for his money they tipped his men into the stream. Then they hauled them out by their armour and sent them home. Three times he tried it. The fourth time he brought the bearers home. Now the valley supplies its own guard. Every family sends a daughter to learn from Yanshu.
 Speaks: She sounds delighted to have company and takes particular care to introduce a poor guest to somebody who can employ them. She asks what a person would be earning at home today. If they lie she pays them that much and asks them to stay and do the work. She lets a frightened speaker take her arm. A person who disagrees with her gets the floor for as long as they want it. She never allows a husband to answer for his wife.
 Wants: She means to take over the carrying trade all the way to Shuangta so that nobody can ever send the bearers away again. To do it she is buying the debts of every little carrier on the road. Her daughter refused to surrender her own cart and went north to work for the governor. Only Yanshu knows that the governor has offered her daughter command of the next levy.
 - "Please give my seat to the woman who walked here. I have been sitting down all day."

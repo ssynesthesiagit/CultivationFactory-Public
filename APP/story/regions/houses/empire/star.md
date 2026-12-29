@@ -2,10 +2,10 @@
 name: Assembly of the Fallen Star
 order: sect
 size: middling
-line: Nine days out on the grass, the Assembly is learning to throw a fallen star back into the sky.
-creed: Heaven let go of a lump of iron and left a hole a mile across. Down in that hole things can fall upwards. We measure the pull every morning and practise lifting a nail until we can send it clear of the sky. Once we know how Heaven let go we can make it happen again.
-law: Between dusk and dawn nobody lies face down or turns their back on the sky for longer than a breath.
-trial: Carry a lump of star iron down into the crater and up again. Every regret adds to the weight. Bring it over the lip for a felt mantle, a chair to sleep in and a turn at the measuring cord.
+line: They saved the herds from a falling star. Now they're learning to throw it back.
+creed: We can slow a falling star. You'll start by making a nail fall upwards. That comes easily down in the mile-wide hole the star left in the grass. Every morning we measure how hard the earth pulls before we let you try. One day you'll send that nail clear out of the sky. Then we'll try the star.
+law: From dusk till dawn, never lie face down or turn your back on the sky for over a breath.
+trial: Take a lump of iron from the star down into the crater. Climb back out with it. Each regret makes it heavier. Get it over the rim and you'll have a felt mantle, a sleeping chair and a turn with the measuring cord.
 host: a lean man with burnt cheeks and little mirrors on his boots
 wears: a mantle of russet felt with a high rolled collar and a star iron plummet in a pouch
 gives: a spoonful of cold mare's milk with an iron shaving afloat in it, and they swallowed the lot
@@ -56,7 +56,7 @@ At the end of the track from the Iron Gate, riders trade horses for star iron. A
 ## Huro Red Plain
 The Man Who Held the Sky | 18 | The High Side
 The horses know when Huro Red Plain is coming. They stop pulling at their ropes and turn their noses up to the wind. Then the great stone in the middle of the fighting ground lifts clear of the turf and a young man in a russet mantle steps out from under it. He is twenty-seven, with the broad face and windburnt lips of a rider who sleeps out all year. When he looks at somebody the whole weight of their body leaves them. The first thing the strongest wrestler on the grass does in his presence is reach for his hand.
-Seven years ago he was riding for the post when a second piece of the fallen star broke loose high above the grass. The watchers warned the Iron Gate. Nine days was too little time to move the herds. Huro rode under the iron and took the fall out of it a little at a time, changing horses at every camp. On the ninth morning it settled on the turf at Rimside. The Assembly fights on the ground it holds down. All the families who still live between the red hills brought a horse to his election.
+Seven years ago the watchers spotted a second piece of star iron falling towards the herds. Huro Red Plain was carrying post when the warning reached the Iron Gate. They had nine days to move the animals. They'd never make it. Huro rode straight under the iron and began to slow its fall. He changed horses at every camp. On the ninth morning the iron came to rest on the grass at Rimside. When the Assembly came to elect its leader, every family still living between the red hills brought Huro a horse.
 Speaks: He speaks in the easy voice of a rider keeping another awake on a long journey. He thanks a groom before he asks the price of a mount. He asks a liar to take him to the place where it happened and starts saddling up. He will give a frightened visitor his hand for as long as they need it. When an elder corrects him he tries the advice out there and then. He never makes a joke about falling.
 Wants: He means to lift the whole peg clear and return it to the sky before the crater swallows Rimside. The first time he tried, he sent his older brother up with it. The peg fell back alone. Only Huro can still feel him pulling on the cord. He means to send a rider after him at every thaw until one brings him home, however many horses the families have to lead back empty.
 - "You knew the ground was going. You sent your good mare round the long way."

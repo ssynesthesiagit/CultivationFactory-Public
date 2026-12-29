@@ -157,10 +157,10 @@ async function quickAnima() {
 }
 
 // ------------------------------------------------------------------ the dialog
-export async function openPictureDialog({ projectId, info = null, start = null, onSaved = null } = {}) {
+export async function openPictureDialog({ projectId, keeps = null, info = null, start = null, onSaved = null } = {}) {
   injectStyle();
   $("pic-dialog")?.close();
-  if (!info) {
+  if (!info && !keeps) {
     try { info = await fetchJson(`/api/tabletop/characters/${encodeURIComponent(projectId)}/sheet`); } catch { info = {}; }
   }
   const dialog = h("dialog", { class: "pic-dialog frame", id: "pic-dialog", "aria-labelledby": "pic-title" },
@@ -178,7 +178,7 @@ export async function openPictureDialog({ projectId, info = null, start = null, 
               h("button", { type: "button", id: "pic-bigger", title: "Bigger circle (more shown)", "aria-label": "Bigger circle" }, "+"))),
           h("canvas", { id: "pic-preview", width: "96", height: "96", title: "The token as it will look", "aria-label": "Token preview" }))),
       h("div", { class: "pic-side" },
-        h("p", { class: "pic-note" }, "The words come from their Dao, Path and Background: change them, or empty the box to get them back. Make the picture with Anima Studio until you like one, or upload, drop or paste your own. Put the circle over the head: that is the token."),
+        h("p", { class: "pic-note" }, (keeps ? "" : "The words come from their Dao, Path and Background: change them, or empty the box to get them back. ") + "Make the picture with Anima Studio until you like one, or upload, drop or paste your own. Put the circle over the head: that is the token."),
         h("label", { for: "pic-look" }, "How they look"),
         h("textarea", { id: "pic-look", rows: "5", maxlength: "500" }, info?.token_look || ""),
         h("div", { class: "pic-row" },
@@ -194,7 +194,7 @@ export async function openPictureDialog({ projectId, info = null, start = null, 
       h("button", { type: "button", id: "pic-cancel" }, "Close"),
       h("button", { type: "button", id: "pic-save", class: "pic-primary", disabled: true }, "Save picture and token")));
   document.body.append(dialog);
-  view = { projectId, info, pic: null, circle: null, drag: null, dialog, onSaved };
+  view = { projectId, keeps, info, pic: null, circle: null, drag: null, dialog, onSaved };
   dialog.addEventListener("close", () => { dialog.remove(); view = null; });
   $("pic-cancel").addEventListener("click", () => dialog.close());
   $("pic-anima").addEventListener("click", () => void makeWithAnima());
@@ -222,7 +222,7 @@ async function begin({ file, url }) {
 
 // Show a picture; ``fresh`` pictures (made or uploaded now) are saved with the token; ``spot`` is a remembered circle.
 async function show(src, fresh, framing, spot = null) {
-  const image = await loaded(fresh ? src : `${src.split("?")[0]}?v=${Date.now()}`);
+  const image = await loaded(fresh || src.startsWith("data:") ? src : `${src.split("?")[0]}?v=${Date.now()}`);
   if (!view) return;
   view.pic = { image, src, fresh };
   view.circle = spot && typeof spot.x === "number"
@@ -241,7 +241,8 @@ async function makeWithAnima() {
   const framing = $("pic-framing").value;
   status(`Anima is painting… ${TAKES}`);
   try {
-    const result = await call(view.projectId, "token/generate", { look: $("pic-look").value.trim() || null, framing });
+    const request = { look: $("pic-look").value.trim() || null, framing };
+    const result = await (view.keeps ? view.keeps.paint(request) : call(view.projectId, "token/generate", request));
     await show(result.image, true, result.framing || framing);
     status(`Made with Anima (seed ${result.seed}). Not it? Make another. Otherwise put the circle over the head and Save.`);
   } catch (error) {
@@ -342,7 +343,7 @@ function wireCanvas(canvas, size) {
 }
 
 // The picture as a PNG (an uploaded JPEG, WebP or large photo is redrawn), sent as the character's picture.
-async function savePicture(projectId, { src, image }) {
+function pictureData({ src, image }) {
   let data = src;
   const scale = Math.min(1, PICTURE / Math.max(image.naturalWidth, image.naturalHeight));
   if (scale < 1 || !/^data:image\/png/.test(src)) {
@@ -351,18 +352,27 @@ async function savePicture(projectId, { src, image }) {
     canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
     try { data = canvas.toDataURL("image/png"); } catch { throw new Error("That picture came from another site and can't be used directly; save it and drop the file instead."); }
   }
-  return call(projectId, "picture", { data_base64: data });
+  return data;
+}
+
+function savePicture(projectId, pic) {
+  return call(projectId, "picture", { data_base64: pictureData(pic) });
 }
 
 // The token: the circle cut from the picture at TOKEN pixels.
-async function saveToken(projectId, image, circle) {
+function tokenData(image, circle) {
   const out = document.createElement("canvas");
   out.width = TOKEN; out.height = TOKEN;
   cut(out.getContext("2d"), TOKEN, image, circle);
   let data;
   try { data = out.toDataURL("image/png"); } catch { throw new Error("That picture came from another site and can't be used directly; save it and drop the file instead."); }
   const w = image.naturalWidth;
-  return call(projectId, "token", { data_base64: data, circle: { x: circle.x / w, y: circle.y / w, r: circle.r / w } });
+  return { token: data, circle: { x: circle.x / w, y: circle.y / w, r: circle.r / w } };
+}
+
+function saveToken(projectId, image, spot) {
+  const { token, circle } = tokenData(image, spot);
+  return call(projectId, "token", { data_base64: token, circle });
 }
 
 async function save() {
@@ -370,8 +380,12 @@ async function save() {
   const button = $("pic-save");
   button.disabled = true;
   try {
-    if (view.pic.fresh) await savePicture(view.projectId, view.pic);
-    await saveToken(view.projectId, view.pic.image, view.circle);
+    if (view.keeps) {
+      await view.keeps.save({ picture: pictureData(view.pic), ...tokenData(view.pic.image, view.circle), look: $("pic-look").value.trim() });
+    } else {
+      if (view.pic.fresh) await savePicture(view.projectId, view.pic);
+      await saveToken(view.projectId, view.pic.image, view.circle);
+    }
     const done = view.onSaved;
     view.dialog.close();
     await done?.();
@@ -384,8 +398,11 @@ async function save() {
 
 async function remove() {
   try {
-    await call(view.projectId, "token", null, "DELETE");
-    await call(view.projectId, "picture", null, "DELETE");
+    if (view.keeps) await view.keeps.remove();
+    else {
+      await call(view.projectId, "token", null, "DELETE");
+      await call(view.projectId, "picture", null, "DELETE");
+    }
     const done = view.onSaved;
     view.dialog.close();
     await done?.();

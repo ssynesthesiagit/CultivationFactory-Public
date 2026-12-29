@@ -2,10 +2,10 @@
 name: Yellow Cellar
 order: sect
 size: great
-line: Eight thousand men kept their word to a dead prince. Every one of them was made of clay.
-creed: A prince promised each soldier a farm for guarding his tomb for ever. The living went home to farm. The eight thousand he had made of clay still stand guard. We give each disciple a clay double and copy every change in the living body onto it. When one of the pair has to leave a post, the other can keep their word.
-law: Nobody tells a lie before clay.
-trial: Lie still all night among the soldiers underground, coated in watery clay called slip. Wait until the officer counts you twice and gives leave to rise. Earn a quilted coat, a mat and a soldier to keep in your likeness.
+line: Take a post guarding a prince's tomb for ever. When you want to go home, your clay double takes over.
+creed: We still guard the prince who promised each of his soldiers a farm. The living went home to plough. All eight thousand clay men stayed. You'll learn to make your double walk and carry a spear in your place. Every evening we check the two of you against each other. Cut yourself shaving? Get out the clay. He needs that nick too.
+law: Never tell a lie in the presence of clay.
+trial: Cover yourself in thin wet clay and lie still all night among the soldiers underground. Wait for the officer to count you twice and give you leave to rise. You'll get a quilted coat, a mat and a clay soldier to keep looking just like you.
 host: a broad man with the blunt features of a thumb pressed into dough
 wears: a quilted jacket of yellow cotton and a wooden tool for cutting the corners of mouths
 gives: a lump of yellow clay and they pressed the ball of their thumb into it to begin the face
@@ -55,7 +55,7 @@ The houses at Kneading Yard are caves sunk in the yellow earth east of Huangjing
 ## Mu Shouzheng
 First Soldier of the Prince | 21 | The Eight Thousand
 The counting officer stops beside an ordinary file of spearmen. One steps out and the others close the gap. His hair is dressed in the fashion of a court that passed away nine reigns ago. The black lacquer of his armour is worn through where generations of recruits have put their hands to swear. When he looks at a living visitor the bones in their legs take on the weight of fired clay. A grown man needs both hands on a comrade's shoulders to turn round. The old soldiers stand within easy reach of anyone who has come to see him for the first time.
-Mu Shouzheng was the first man the prince's potters made. They taught him to hold a spear by moving his fingers one at a time. When the prince died his heir ordered the men who knew the way into the tomb buried inside it. Mu took the spear out of the potter's hands and held the passage for nine days while the workmen dug their way out beneath the fields. Their families settled over the holes. Even now the first thing a potter in Kneading Yard teaches a clay soldier is how to open a hand.
+Mu Shouzheng was the first clay man the prince's potters made. They curled his fingers round a spear one by one to teach him how to hold it. When the prince died his heir ordered everyone who knew the way into the tomb buried there. Mu took the spear from his maker and guarded the passage for nine days. The workmen dug their way out under the fields. Their families built homes over the holes. These days the first thing a potter in Kneading Yard teaches a soldier is how to open his hand.
 Speaks: He speaks with the courtesy of the old court, taking care to explain any word that has gone out of use. He asks petitioners what they were promised and by whom. He thanks the last recruit in a file for speaking up when the leader is mistaken. When the clay repeats a lie he lets the speaker hear it through, then asks whom they feared. He never questions a person while they are struggling to stand. He sits down beside them on the earth.
 Wants: He means to end service for life, even for men made of clay. Each soldier must find a willing substitute before he can go. Only Mu knows how many of the first volunteers were bought from their creditors. The potter who taught him to hold a spear sold himself to release his wife. When his hands failed Mu gave him a body of clay. He has kept him at his post through nine reigns because nobody else knows how to mend him.
 - "You asked what became of your mother. She was the best archer I ever had."

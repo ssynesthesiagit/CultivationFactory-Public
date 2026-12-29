@@ -2,10 +2,10 @@
 name: Order of the Bare Knee
 order: monastery
 size: great
-line: Wrestle on the spear stair. Swear to bring a stranger through the pass and hear the storm repeat your word.
-creed: You can tell what a man swore by watching him get up. Give him something soft to kneel on and all the time he needs. If he swore falsely the edge inside his bones will cut him when he bends. If he swore to bring somebody home he will get up with that person on his back.
-law: Offer your cushion to anyone about to give evidence, even against you.
-trial: Bring a brother to his knee on the spear stair while the storm repeats his promise of safe passage. Keep his hand on his traveller throughout. Earn a black wrap, a mat under the stair and a turn on escort.
+line: Swear you'll get a stranger over the pass. If you try to leave him behind, your own bones will cut you.
+creed: We bring travellers through the pass in any weather. You'll wrestle on the steps until you can throw a man twice your size with one arm. The other arm belongs to your traveller. You'll hear the storm repeat every promise you make up there. Mind what you swear. A false oath puts a blade inside your bones and you'll feel it every time you bend.
+law: Offer your cushion to anyone about to testify, even against you.
+trial: Wrestle a brother on the spear stair as the storm echoes his promise to get a traveller through safely. Force him to one knee without letting his hand leave the traveller. You get a black wrap, a mat under the stair and a turn on escort.
 host: a thickset woman with a wrestler's ears and white cropped hair
 wears: a black wrap cut clear of the knees, a belt lamp and a round cushion stuffed with wool
 gives: a handful of cold iron filings, and they rubbed them into the callus below their knee
@@ -49,7 +49,7 @@ wants: relics
 ## Abbot Jinu
 The Last Man Up the Stair | 14 | The Hall of Bent Spears
 The officers waiting for Jinu sit with a space between each two of them. These are the places of men they left on the field. It is a courtesy they learnt on their first visit. When the young abbot gives a man his whole attention, the man can feel on his back the exact weight of somebody he could have carried to safety. Sometimes he has to get down on all fours. Jinu comes over then and gets a shoulder under the weight. One sees the dent across his nose where a spear shaft broke, and the soft cheeks of a man of twenty-eight who has never had to shave. The two of them walk the length of the hall together.
-He was bringing up rice when the beaten army came down the spear stair. At the first turn he laid down his sacks and called to the men to come up for their wounded. A captain struck him across the face. Then the captain bent double and began to climb. By the time Jinu reached the head of the column two thousand men were going back up the stair. They came down in good order with nine hundred wounded, some in the rice sacks slit up the sides. The brothers elected him abbot before the last litter came through. To this day the pass is held by men who came down it twice.
+Jinu was hauling rice up the spear stair when a beaten army came pouring down. At the first bend he dropped his sacks and called for help fetching the wounded. A captain hit him in the face. Then he doubled over in pain, turned round and started back up. By the time Jinu caught the men in front, two thousand were climbing back with him. They carried nine hundred wounded down, some in rice sacks slit up the sides. The brothers made Jinu abbot while the last few were still coming in. Those men still guard the pass.
 Speaks: He speaks with great affection of the men under his orders, even in their hearing. He asks a frightened person where they would like him to stand. He gives a carter the same account of a battle he would give the king who paid for it. If contradicted he asks for the ground to be drawn in the sand and walks it with his critic. He lets a liar finish and offers to help him up. He never gives a man an order in the hearing of his wife until he has told her the chances of his coming home.
 Wants: A captive god of war under the bell yard gives the brothers' vows the power to cut a perjurer inside his bones. The elders sell that power to kings. Jinu's own teacher sold it to a king who made his starving troops swear they had eaten. Jinu has turned his teacher out into the huts below the wall. He pays carters to bring valley stone for new pillars. When he lifts the first old pillar he will take the god's word to spare the brothers and let him up. He alone has heard what share the god wants from the elders. He wants a year of their waking lives for every year they kept him awake.
 - "Please leave him his command. He knows exactly how far a hungry man can march."

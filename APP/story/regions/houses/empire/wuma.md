@@ -2,10 +2,10 @@
 name: Wuma of the Left Hand
 order: clan
 size: middling
-line: On the day a Wuma child is born, another family gets a second child to stand between its own and death.
-creed: A great person carries a lamp high enough to light a whole country. Somebody has to stand close behind them where the light falls short. We grow up beside the people we guard. By the time we are old enough to die for them most of us would do it even if we had never sworn.
-law: Nobody of the house eats anything they have not kept their charge from eating.
-trial: Follow a stranger through a feast at arm's length. Save their life three times without their noticing once. Swear for a quilted coat, a bed inside the wall and a place on the night watch.
+line: The Wuma grow up alongside the people they guard. When the time comes they can even die in their place.
+creed: We keep you close enough to the person you guard to catch a knife meant for them. You'll practise at every meal until you can catch it with your shadow. You'll know what makes them laugh and what keeps them awake at night. One day you'll step in front of a blade without even thinking. We all swear we will. That's the easy part.
+law: Eat only food you've kept the person you guard from eating.
+trial: Stay an arm's length behind a stranger at a feast. You must save their life three times without them catching you at it once. Then swear your oath for a quilted coat, a bed inside the wall and a place on the night watch.
 host: a small grey woman with a fur collar up to her ears
 wears: a quilted coat of smoke blue with soft boots and a silver tasting spoon
 gives: the register of shadows and they signed away their family name in the left column
@@ -55,7 +55,7 @@ The road north from Hanwan ends in a double row of houses. On the lake side live
 ## Wuma Jing
 The Left Hand | 18 | The Room Beside the Queen's
 On the lakes they say with considerable pride that no two strangers have ever given the same description of Wuma Jing. Her own people know her coming by the way their shadows get up off the floor. Each stands between its owner and the person in the room most likely to kill them. Once, at a meeting of the heads of nine houses, every shadow in the room stood facing the same young man. Jing gave him her seat and heard him out. When she looks at somebody their shadow turns to face her too. The captains of the lake fleet come here once before they take command, to see whom their men will have to fear.
-She was eighteen when she went to stand at the left hand of Cen Wuyou, the Queen Under the Ice. She is a hundred and thirty-eight now. During the rising of the fishing towns the rebels took the Queen's winter quarters and hanged the woman they took for her in sight of both armies. At breakfast the Queen came to hear their grievances with the woman they had hanged standing beside her. Jing had worn her mistress's face and let her own shadow take the weight of the fall. She had spent the night going from boat to boat finding out what the fishermen paid in rent. Before the ice broke the Queen had given them the beds of the lakes they fished.
+When the fishing towns rose up, the rebels hanged the Queen Under the Ice in front of both armies. At breakfast she came to hear their complaints with Wuma Jing, the woman they'd hanged, at her side. Jing had taken the face of Cen Wuyou, her queen. Her shadow took the strain when the rope went tight. She spent the night visiting the boats to find out what the fishermen paid in rent. Before the ice broke the Queen gave them the lake beds. Jing was eighteen when she took her place beside the Queen. She's a hundred and thirty-eight now.
 Speaks: She addresses a roomful of people from close beside the one who is afraid. She tells them first how to get out. With a liar she goes over the danger to each person they have left out of the story. A servant who contradicts an officer gets her place at the officer's side for the rest of the hearing. She asks permission before touching anybody, even to set a broken bone. She never gives an order in another person's voice. When she has finished with a visitor she walks them to safety herself.
 Wants: She wants every shadow to be free on the death of the person they guard. At present the heirs inherit the service and can send an inconvenient witness to die on the ice. Her own mother lasted three days under her second master. Jing has the assent of every house except the Cen. She knows what it would cost to get it. The Queen wants her promise to live on after her and hunt down every man and woman who ever had a hand in a plot against her. Jing helped plan the rising of the fishing towns.
 - "You have been watching the door since your husband came in. We can leave by the other one."

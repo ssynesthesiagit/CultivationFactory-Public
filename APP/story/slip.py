@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from creation.mind import TEMPERS
 
-from . import gm, models, mortal, peoples, treasures
+from . import gm, models, mortal, peoples, pictures, treasures
 
 CLERK = "You fill in a slip from what a player says about a character. You write down what the words say and make nothing up."
 FORM = """A player says who they want to play, somebody who {comes}:
@@ -25,7 +25,7 @@ SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAG
 cell ::= [^|\\n]+""" + gm.ONE
 WHO = """A player is making the character they will play: somebody who {comes}. On their slip stands: {name}, {sex} of {age}, {trade}, from {home}. {born}{reason} Their family, and there is nobody else: {kin} They carry: {carries}.
 {said}
-Write who this is, in {length}, for the player to read and change. First what one sees of them, and one thing that one sees only from close by. Then how they are with people, and something they always do that comes from their trade or their home. Then what happened to them: the one day that changed their life, and who or what they left behind.{tells} Say {they} from the first word on, and never {name}. Every sentence states one plain fact that could be drawn or acted. They are a person with work, habits and people, and nobody special yet. Dice for what is still open, to be shown and never named: {temper}."""
+Write who this is, in {length}, for the player to read and change. Tell it like the back of a book that one wants to open, in everyday words, each sentence growing out of the one before: how they got through a day of their life, with what little there was and whom they had to be careful of, then the day they lost it and who had a hand in that, then what came along and gives them one chance, what they want from it and what it will cost them if it fails. Nobody speaks in it. One thing that one sees of them is enough, and it says something about them.{tells} Say {they} from the first word on, and never {name}. They are a person with work, habits and people, and nobody special yet. Whatever on the slip is odd or hard to understand you put plainly, or leave it out; what they carry is only named if it matters. Dice for what is still open, to be shown and never named: {temper}."""
 SAID = """
 THE PLAYER SAYS ABOUT THEM: "{text}"
 All of this is true and all of it is in what you write, in the player's own words wherever they are good.
@@ -35,7 +35,8 @@ All of this is true and all of it is in what you write, in the player's own word
 def drawn(world, region: str, background: str | None = None) -> dict:
     """A mortal drawn at random, with the odd thing that they bring from home."""
     taken = [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
-    return {**mortal.draw(region, background, taken), "keepsake": treasures.keepsake(world), "start": "trial", "signs": peoples.signs(mortal.chance, mortal.region(region)["key"])}
+    life = mortal.draw(region, background, taken)
+    return {**life, "wears": pictures.wears(life["background"]), "keepsake": treasures.keepsake(world), "start": "trial", "signs": peoples.signs(mortal.chance, mortal.region(region)["key"])}
 
 
 def _comes(life: dict) -> str:

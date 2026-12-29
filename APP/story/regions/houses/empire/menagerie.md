@@ -2,10 +2,10 @@
 name: Menagerie of Patient Teeth
 order: menagerie
 size: great
-line: A tiger has a seat on the council here. New hands learn to count the votes on what fingers they have left.
-creed: A beast is a neighbour with a clear conscience. It knows the smell of the family next door and how far into their yard it can put a paw. Here the first work of cultivation is to learn as much. In time a keeper grows a hide to match the neighbour's, and often the appetite goes with it.
-law: Nobody puts a leash on anything.
-trial: Spend a night in an open cage where any beast may join you. Earn the council tiger's trust by breakfast for a spotted jacket, a straw mattress and a place on the meat cart.
+line: Here the beasts decide for themselves whether they'll stay. A tiger sits on the council.
+creed: We give beasts a place to live where they can come and go as they please. Your first job on the meat cart is to learn whose yard you're in and how far you're welcome to step inside. Then we'll teach you to grow a hide like your neighbour's. If you get his appetite too, leave some meat for him.
+law: Never put a leash on anything at all.
+trial: Spend the night in a cage with the door open. Any beast can walk in. Win the council tiger's trust by breakfast and you'll get a spotted jacket, a straw mattress and a place on the meat cart.
 host: a grey woman with whiskers and very large round yellow eyes
 wears: a short spotted jacket with padded elbows and a horn spoon on a belt of plaited grass
 gives: a warm knuckle bone, and they took it from her palm without using their hands
@@ -56,7 +56,7 @@ Gristle stood here when the road from Huangjing still ran straight through. Now 
 ## Lu Cattail
 The Elder Brother | 22 | The Sitting Tree
 The council rises branch by branch as the tiger climbs the fig. At sixty-eight he is white about the mouth. The only thing he wears is the black stripe down his spine, wide enough to take a man's hand. He settles on the sunny fork beside his human twin and looks down into the face of the speaker. For as long as he attends to them every creature under the tree understands their speech. A field mouse can make a duke hear exactly what it was like when the water came down the burrows. The duke must answer in front of the mice.
-He and his sister were born in a travelling cage. Their mother earned their food by turning from a woman into a tigress twice a day for paying guests. When the twins were grown they went to every pleasure garden in Huangjing and asked the beasts which ones wanted to leave. In one afternoon the city lost six thousand animals. The imperial huntsmen followed them to Gristle. At the fig the tiger let the horses speak. By evening the huntsmen were walking home. The gardens have paid for willing guests ever since and every guest has the right to come back.
+Lu Cattail and his twin sister were born in a travelling cage. Twice a day their mother turned into a tigress to earn their supper. When the twins grew up they visited every pleasure garden in Huangjing and asked the beasts who wanted to leave. Six thousand animals walked out that afternoon. The imperial huntsmen caught up with them at Gristle. Under the fig tree the tiger gave the horses a chance to speak. By evening the huntsmen were walking home. The gardens now pay animals willing to visit, and every one is free to come back to Gristle.
 Speaks: His sister gives his words a human voice when they travel beyond the tree. Here he speaks for himself, slowly and with pleasure in the whole business of being heard. He thanks a small creature for coming out into the open. He lets a frightened speaker address him from a hole. When contradicted he asks who else was there. A liar gets a chance to tell the same story from the other side. He never calls a beast by the name a buyer gave it.
 Wants: He wants all the stockyards of Huangjing opened for one day so every animal bred for meat can choose where to live. He knows how many will leave. He has counted the winter grain and quietly bought enough to feed the people of Gristle alone. His sister has left his table over it. He has never eaten a meal without her before and still puts the better half aside.
 - "Please come up here. The people who flooded your home are finding it very easy to look over your head."

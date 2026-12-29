@@ -2,10 +2,10 @@
 name: School of the Supper Bowl
 order: school
 size: great
-line: Bar the gate against an army. Sit up with a stranger till they can remember the way home.
-creed: So long as a man sleeps facing the gate he belongs to the man who chased him here. We take his bundle and make him a bed. We teach him the road back, for the day he dares to take it. When he turns over in his sleep we begin to teach him how to guard another man.
-law: Never point out a resident to a caller, even by a look.
-trial: Learn the road home from a fugitive and put it into a rhyme they can follow after the names of the places are gone. Win a monk's cloth, a mat of plaited string and a turn at the roots.
+line: They'll hide you from an army and walk you home in your dreams until you're brave enough to take the road yourself.
+creed: We take in people on the run. You'll carry their bundles, make up beds and sit beside anyone who sleeps facing the gate. We'll teach you to enter a stranger's dreams and walk the road home together as often as it takes. The first night your guest turns over and sleeps with his back to the gate, you can start teaching him to guard somebody else.
+law: Never point a resident out to a visitor, even with your eyes.
+trial: Ask a fugitive to teach you the way home. Turn it into a rhyme they can follow even after they've forgotten every place name. You win a monk's cloth, a mat of plaited string and a turn at the roots.
 host: a grey nun with a shaved head and a deep cleft in her chin
 wears: a wrap of saffron cotton with a clay temple lamp and a bone shuttle
 gives: a handful of toasted rice, and they shared it with the person who taught them the road
@@ -50,7 +50,7 @@ wants: books plants
 ## Abbot Orruvan
 Father of the Beaten Army | 16 | The Porch of Departures
 At the foot of the porch a man who has walked backwards all the way up the street turns round at last. He has come within sight of Orruvan. Whoever the abbot sees is under his shield. A spear thrown at that man's back will come to rest in the abbot's hand, however far off he sits. So will a hand laid on his shoulder to take him home. There are men in the service of the Bazaar who have had to kneel on this porch and ask for the use of their hands again. The abbot sits in the sun in a great fall of saffron cloth. At a hundred and twenty-one he can still make out a face at the gate.
-His school sent him as cook to an army that broke on the western road. He ran with the first and reached the gate while the families inside were letting it down. Then he heard the wounded calling for him by the name they used at meals. He got one arm under the gate and stood there till the last of them crawled in. What came along the road behind them ate the victorious army where it stood. That evening the families gave his school the keys. Today a dozen cities pay him to take their fugitives for life. He has turned down the price of a kingdom for the return of one family.
+Orruvan cooked for the army that broke on the western road. He was among the first to run. The families were lowering the gate behind him when he heard the wounded calling the name they used for him at supper. He stuck one arm under the gate and held it up until the last man crawled in. Whatever came down the road behind them ate the victorious army where it stood. That evening the families gave his school the keys. A dozen cities now pay him to shelter fugitives for life. He once refused a kingdom for one family's return.
 Speaks: He talks to a roomful of people as easily as two friends talk over the washing up. He knows by the way a person sits how long it has been since they slept. If they are afraid he tells them how he ran. He lets a liar finish and then asks how much they were offered to say it. When somebody interrupts him he makes room beside him so the people at the back can hear the objection too. He never gives a visitor news of a resident, even news of a death.
 Wants: The wall lives on the memories people tell into the supper bowl. When it comes back light the roots draw the rest through the thumb marks in the hunger book. His elder brother went looking for home and died walking round the same field. Now even Vata, keeper of the book, scarcely knows his name. Orruvan pays the collectors to ask each arriving soldier for one whole battle so the old can keep their roads. He has tried it on his own men. Several have since hired on with the officer who left them to die.
 - "You have looked behind you eight times since you sat down. Would you like my seat?"

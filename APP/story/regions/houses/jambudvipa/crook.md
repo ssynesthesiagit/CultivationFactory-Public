@@ -2,10 +2,10 @@
 name: Crutch Company
 order: company
 size: small
-line: In Vetragrama the soldiers who grew too old to march took command. They teach you where to catch a falling man.
-creed: The hand that steadies you at a kerb can put you in the ditch. An old officer can feel through a cane just when the man on the other end has given it his whole weight. We spend our first year learning to feel that instant and the rest of our service answering in court for what we did with it.
-law: Give up your stick to anyone who can show two soles worn through.
-trial: From your bank of the ditch hook a veteran clear of a sweep at her ankles while her partner tries to hook you in. Earn a green sash, a bunk by the gate and a stretch of bank to patrol.
+line: Take an old soldier's stick to steady yourself. She'll know the exact moment she could tip you into the ditch.
+creed: Here, lean on my stick. A little more. There! For one instant I had all your weight in my hand. We spend a year teaching you to feel that through the wood. Then we let you patrol the bank. If anyone ends up in the water, you'll explain yourself in court.
+law: Hand over your stick to anyone who shows you two soles worn right through.
+trial: Stay on your bank of the ditch. Hook a veteran out of reach as a blow sweeps towards her ankles. Her partner will try to drag you in. Pass and you get a green sash, a bunk by the gate and your own stretch of bank to patrol.
 host: a grey woman with a wrestler's shoulders and two bare shins of polished teak
 wears: a green cotton sash with a clay temple lamp and a shoulder-high crook of yellow cane
 gives: a pair of her old leather knee guards and they buckled them on
@@ -49,7 +49,7 @@ wants: plants
 ## First Crook Jalaveni
 Grandmother of the Watch | 11 | The Discipline Courts
 When the First Crook comes down the avenue the old officers get up. Some of them have to be lifted into their chairs in the morning. Now they walk out to meet her, arm in arm, with the delight of men on their first day of leave. Jalaveni is ninety-four, very straight, with silver hair dressed high above a long brown face. She has taken the weight off their legs. She can lift anyone in her sight so long as the foot of her own stick rests on the ground. When she looks at you the pain goes first, then you find you can lift both feet at once. The captain who tried to sell the gate hung there for two days while they heard the case.
-She went into the militia to earn a pair of shoes. At eighty she had charge of the last watch before the cutting. That night the tall walkers came over the cane on stilts and fished the sentries up by their belts. Jalaveni took the weight of the captives on her own staff and told them to hold on to their captors. Then she went down the line breaking stilts with her free hand. When the last walker fell she let the men down into the water. Every sentry came home. The wards gave the gate to the retired officers of her company. Their pupils now command every ditch in Vetragrama and hear every claim for injury.
+Jalaveni joined the militia for a pair of shoes. At eighty she led the last watch before the cane harvest. That night the tall walkers came over the cane on stilts and hooked the sentries by their belts. She slid her staff under the dangling men and took their weight. Hold tight to whoever caught you, she told them. With her spare hand she snapped the stilts one by one. Once the last walker fell, she lowered the sentries into the water. Every man came home. The wards put her company's retired officers in charge of the gate.
 Speaks: She speaks with the ease of an old soldier who knows everybody's people. She calls the newest recruit by name and asks after whoever saw them off. If they are frightened she tells them how long the danger will last, in breaths if she can. She enjoys an interruption that saves her time. She asks a liar to take her arm and walk the length of the court with her, giving the account again. She never lets a subordinate take the blame for carrying out an order of hers.
 Wants: She sold the next cutting to the school to pay her veterans their pensions. Her husband gave up his seat among the elders rather than announce the sale and went back to his village. Today the elders issued the last free stick. A stick in the school order has beaten the master. Jalaveni has paid Nellu to collect the whole lot for trial. If she can prove they fought as a company she can sentence them all to public service and put a stick in every waiting hand. She knows what that judgement will cost the next company in which one man goes wrong.
 - "You have come to ask me to stop your father going on patrol. He was here at dawn to ask me to stop you."

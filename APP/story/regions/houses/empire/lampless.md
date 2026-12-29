@@ -2,10 +2,10 @@
 name: Lampless Order
 order: order
 size: middling
-line: In the black wood above the ford, blind teachers train you to feel a blow coming through the floor.
-creed: Light shows a man what is in front of him. Anything coming for him has a wide choice of other directions. Take the light away for a year and a blow on its way through the air stirs every hair on his back. Give him another year and he can feel it coming in his sleep.
-law: Nobody makes a light indoors.
-trial: Take one end of a cord and lead a stranger the length of the house in the dark. Come out together for a soft suit, a plaited mat and a turn guiding guests.
+line: Their blind teachers can feel a punch coming through the floor. Give them two years and you'll dodge it in your sleep.
+creed: We teach you to spot an attack from behind. Walk down the hall to breakfast and somebody will take a swing at you. It's pitch dark in here, so you'll have to feel their feet on the boards. After a year you'll feel the air move against your back as the fist comes round. After two you can sleep through practice.
+law: Never make a light anywhere indoors.
+trial: Take one end of a cord and give the other to a stranger. Lead them from one end of the dark house to the other. Come out together and claim a soft suit, a plaited mat and a turn guiding guests.
 host: a long-faced blind man with silver hoops in his ears
 wears: a suit of brushed cotton and a short length of knotted cord wound round one wrist
 gives: a little lump of warm beeswax and they took the print of a thumb in it
@@ -55,7 +55,7 @@ Steam off the ford hides a dozen little houses on the forest road to Luzhen. Eac
 ## Pei Yanshu
 The Watcher at the Ford | 18 | The Ear Garden
 At the ford the boatmen stop their poles a hand above the water. They can feel Pei Yanshu crossing the moss high up in the Ear Garden. Each footfall travels down through the roots of the black wood and comes up clear under the bare feet of every man on the river. In the garden itself she walks without a sound. She is a handsome woman of fifty in black silk, her hair still wet from the spring. When she turns her blind eyes on a visitor the visitor feels, through the soles of both feet, the exact rhythm of their own heart. Even the judge waits for hers to settle before speaking.
-She was the last guide to come out of the wood the night a flood took the bridge at Luzhen. Hundreds of people had gone up among the trees to escape the river. In the dark the searchers walked past men too cold to answer a call. Pei Yanshu put her feet to the roots and found the first man by his heartbeat. By morning she had taught the other guides to listen. They brought out eleven hundred people. Now every village in the valley keeps a path of living roots clear from its doors to the Order.
+The night the flood swept away Luzhen bridge, Pei Yanshu went into the woods after hundreds of people who'd fled uphill. The guides kept calling out. In the dark they walked straight past people too cold to speak. Pei stood on a tree root and felt a man's heart beating through the wood. She followed the beat until she found him. By dawn she'd taught the other guides how to do it. They brought out eleven hundred people. Pei came out last. Every village in the valley now keeps a path of living roots clear all the way to her door.
 Speaks: She has a rich contralto and likes to hear a voice she knows join hers in a song. She asks a frightened person to sing the part they remember. She thanks the youngest guide for every name supplied and uses it at once. A liar gets a chance to speak again with everyone else out of hearing. She asks those who contradict her to take her to the place where they learnt better. She never claims to know why a heart beats fast.
 Wants: She wants to hear every heart in Luzhen from the garden. She could find a woman buried alive in a landslip or a prisoner hidden in a cellar. The magistrates want her to find runaways for them. Her husband led the men who cut the roots beneath the prison to give the fugitives a chance. He died in gaol. Only she knows where the new roots have reached, under the bench where he slept.
 - "Please take off your shoes. I want you to hear how many are still alive."

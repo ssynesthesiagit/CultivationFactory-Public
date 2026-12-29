@@ -2,10 +2,10 @@
 name: Reed Halter House
 order: convent
 size: small
-line: The sisters of Shiqiao can teach a mule to pull you out of a gorge. You get one morning to learn how.
-creed: The man who sets the weight a mule may carry sets the price of bread a thousand rungs up. Put on one more sack of flour and the poor eat well tonight. Break the mule's back and they go hungry all winter. We breed the mules here. We mean to have the last word about the sack.
-law: At the first backward step take a parcel off the mule and carry it yourself.
-trial: Teach a green mule the rescue pull by noon, then go over the gorge in a sling and let it haul you up. Come home together for a reed belt, a mat in the hay and an old mule to keep.
+line: You'll teach a mule to rescue people from a gorge. At noon you're going over the edge to see if it can pull you up.
+creed: We decide how much flour goes up the mountain on each mule. Another sack means cheaper bread tonight. Ruin her back and people go hungry all winter. You'll help us breed the mules and learn to lift a full-grown mare onto your shoulders. When a driver insists on that extra sack, you get the last word.
+law: The first time your mule steps backwards, take off one parcel and carry it yourself.
+trial: You have till noon to teach an untrained mule how to haul someone to safety. Then climb into a sling over the gorge and trust it to pull you up. Come back together for a reed belt, a mat in the hay and an old mule to keep.
 host: a square woman with short red hair and a deep cleft in her chin
 wears: a sleeveless flax coat with a belt of plaited reeds and a hoof pick
 gives: a winter apple, and they bit it in two and shared it with their mule
@@ -49,7 +49,7 @@ wants: beasts plants
 ## Abbess Pei Shuyun
 The Mother of the Stud | 10 | The Long Manger
 When Pei comes in from the meadow the old drivers get up without their sticks. With a look she can take the whole weight of a person upon herself. Men bent double by forty years on the pack road straighten to their full height and look about the hall for their wives to see them. She is a fine big woman of seventy-four with silver hair cut level with her chin. Even with a hall full of people standing at her expense she moves easily among them. The mule dealers from the south keep very close to their seats. At a hearing last winter she took the weight off a lying witness and let the draught carry him up to the rafters. He gave the rest of his evidence from there.
-Pei used to wade the brook with a basket of hot food for the girls who looked after the mares. The day the gorge flooded she found the girls on the stable roof. She carried them to high ground, went back with the water up to her chin and came out with a breeding mare across her shoulders. By nightfall she had carried out every mare in the stud. For nine years afterwards every mule born at the foot of the Ladder was out of one of those mares. Both banks gave her the bridge toll. Today a driver as far away as the western pass will take a sack off a sore back at the word of a girl in a reed belt.
+Pei Shuyun waded across the brook every day with a hot meal for the stable girls. When the gorge flooded she found them on the roof. She carried them uphill, waded back in up to her chin and came out with a breeding mare on her shoulders. By dark she'd saved every mare. For nine years every mule born at the foot of the Ladder came from that herd. Both banks gave her the bridge toll. Even out at the western pass, a girl in a reed belt can make a driver take a sack off a sore mule.
 Speaks: She has a low carrying voice and likes to talk on the walk home. She thanks a groom for pointing out a limp she missed and turns the whole drove round to have another look. With somebody frightened she shortens her stride. She asks a dealer how long he has had the beast, then asks the lad holding it how often he has seen the dealer. When she catches a man lying she tells him exactly how much money he hoped to make. She never asks him to be sorry. She wants to know who was going to lose it.
 Wants: The owner of the east meadow promised it to the convent on his death, then took up cultivation. Pei pays his cook for news of his health. He has recovered again. She means to give him a seat among the sisters who judge claims to stock if the old mules can have the grass today. Her own sister left the convent rather than sit beside a man she suspects of selling pensioners to the pits. Pei has proof. On his orders the steward has just sold the mule that carried her for twenty years. She has learnt the price and is still going to offer him the seat.
 - "Stand up, please. Your wife has come all the way from the pass to see how well you are getting on."

@@ -2,10 +2,10 @@
 name: Hall of Nine Strikes
 order: sect
 size: great
-line: When lightning threatens a barn, the farmer hires one of us to stand on the roof and catch it.
-creed: Lightning leaves a scar like a fern on anyone who catches it. Each branch shows where the bolt would have gone. After nine strikes a good reader can tell which roof the next storm will take. That is why we stand out in all weathers. A family can grow another field of barley if it still has seed in the barn.
-law: Nobody takes shelter from the weather.
-trial: Stand on the roof of the Hall with a copper pole while the storm comes in off the sea. Stay up through the last thunder for a striped smock, a pallet in the wind and a round of farms.
+line: Farmers pay them to catch lightning on the barn roof before it sets next year's seed alight.
+creed: We save farms from fire by catching lightning in our fists. Look at the scars on my arm. Each little fork shows where the bolt would have gone if I'd let it through. You'll spend wet mornings tracing those forks with a finger. By your ninth strike you should be able to tell which roof to climb before the storm breaks.
+law: Never take shelter from the weather.
+trial: A storm's blowing in from the sea. Take a copper pole up on the Hall roof and stand there till the last rumble dies away. You'll get a striped smock, a windswept pallet and a round of farms to protect.
 host: a cheerful bald man with a black fern across his scalp
 wears: a smock striped like an awning, hemp shoes and a copper rod in a sling
 gives: a pickled plum on a little copper fork, and they took it between their teeth
@@ -56,7 +56,7 @@ At the very tip of the cape east of Hanwan a ship's burnt mast sticks up through
 ## Pang Shulan
 The Shield of Hanwan | 22 | The Crow's Perch
 On a day when the sea comes over the wall, Pang Shulan walks up the wet tiles from the village with the men and women who have come to hire a sitter. It is easy to pick her out among them. Every fork of lightning on the cape bends towards her as she climbs. She wears the striped smock of a beginner, open at the neck where the black ferns meet. She is fifty and has been deaf since she was nineteen. When she turns to read a visitor's lips the great officers of the Hall step out of the way to give her a clear view.
-Her mother dried fish on the wall at Hanwan. In those days the Hall sold the first nine places on the ridge to merchants whose warehouses stood above the port. The fishermen took their chances. One evening Pang took all nine strikes on the wall whilst eight hundred boats came in through the storm. She lost her hearing that night. The crews carried her up to the Hall and stayed on the roof until the elders agreed to keep the harbour mouth clear for every boat. Sailors from the far end of the Empire know her by sight.
+The merchants of Hanwan bought the first nine places on the ridge to keep lightning off their warehouses. Pang Shulan's mother dried fish on the harbour wall, where the fishermen had to fend for themselves. One evening eight hundred boats were trying to get home through a storm. Pang stood on the wall and caught all nine bolts. She never heard another sound. The crews carried her up to the Hall. They sat on its roof until the elders promised to keep the harbour entrance safe for every boat. Sailors across the Empire know her face.
 Speaks: She asks for a speaker to stand where she can see their mouth and thanks them by name. She speaks in a firm, level voice. A frightened beginner may take her hand and spell out an answer in the palm. She asks a liar to face the person who will pay for the lie. She likes an argument and will fetch her own stool for a long one. She never lets an officer answer for a sailor.
 Wants: She wants the whole coast to have the same protection as the harbour. She means to bind every disciple who can hold a ninth strike to a stretch of shore for life. Her wife was the first to take a post and died on it last winter. Only Pang has read the last request she sent home, asking for a single night away to see her mother.
 - "Please turn the lamp towards your face. I have been waiting all day to hear your side."
