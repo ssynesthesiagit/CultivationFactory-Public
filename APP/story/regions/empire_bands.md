@@ -2689,3 +2689,171 @@ The winner wants to take the pill beside a spring two days away. Hire three sepa
 - The three drivers are brothers who share one tent at night.
 - The spring owner has sold the same hour to a sect elder.
 - The box rattles twice whenever the bearer steps off hard ground.
+
+## The Fur Lid Clan
+ice gatherers | word | Hanwan | sea | 0 6 | 13 body
+Boss: Ye Shuangcan | A short woman of 63 wears two fur pads tied above her eyebrows. | She has found her father's sleeve in the ice and means to bring him home before her mother dies.
+Second: Ye Donglu | A man of 38 with a crooked neck carries a mat wide enough for six. | His grandmother begged him to leave her husband in the sea because she has married again.
+They: Three people in sealskin coats practise walking abreast under a rush mat with their eyes shut.
+Camp: The Low Drying House | Children who have never seen Hanwan draw its walls on stretched hides. Their grandparents sing the pace for blind walking from a fleet songbook with salt holes through the names of the drowned.
+Known: The Throne struck the admiral's shore party off the rolls for desertion. Their grandchildren still bring back every body they can reach under cover of a mat.
+Road: A sledge has broken through beside the fish track. {who} asks {name} to face inland and hold out a pole for the driver. A dry coat goes to the helper. Another look at the water will put the driver under again.
+In: Under a roof of hides {name} must carry a bowl of hot seal oil across six loose planks blindfold. A single splash on the hands means another winter on shore.
+Law: Each mat crew keeps half the lettuce money. The other half feeds the house. Cover every gap before stepping out and bring the dead home first. Anyone who breaks either rule sews mats ashore until the next thaw.
+Now: Hanwan's ice merchants want the drying beach and offer a house in town to every family that leaves. Shuangcan needs six walkers to lift her father. Donglu has taken three to see the houses.
+### The Gull Feeders
+above the black floats | 3 | 1
+The merchants have put fish guts on our roof to draw gulls. A bird looking under the eaves opens the sea beneath us. Scrape the roof clean before the gatherers go out and take a whole salted cod home.
+- The fish seller saw who paid for the guts and wants a place on the next crew.
+- A gull has swallowed a brass hook and will fight anyone who comes near its mate.
+- Two roof poles have split under the weight and the walkers are already underneath.
+### Fetch the Long Cuff
+beside the outer fish shed | 5 | 3
+My father's embroidered cuff came up beside the shed. Slide a shutter under his arm while I look down through a slit. Bring him up with the tide and I'll give you his share of our first sale.
+- The cuff is sewn to a net full of stones and a merchant watches from the shed.
+- Grandmother recognises the embroidery as her younger brother's and insists on looking for herself.
+- The man has both hands round a second man's throat and both start breathing in daylight.
+### A Verse for Turning
+the sledge track to Hanwan | 4 | 1
+Our youngest crew learnt the turning song from a torn page. They turn inland one beat late and lose the shelter of the mat. Catch the old fleet drummer before his cart leaves and learn the missing bar for a pair of fur boots.
+- The drummer can only remember the tune with somebody marching across boards behind him.
+- A dealer has bought his drum and wants to hear where the turning place lies.
+- The old man taught two crews different turns because they started on opposite shores.
+### The Milk Run
+the cow seal's ledge | 6 | 2
+An ice cutter lost his hand this morning. His mates have it packed in snow. Take a warm cup to the hollow where the cow feeds and catch the milk that spills. His mates offer a fortnight's pay if the hand takes.
+- The cup has a hairline crack and the first milk runs down inside the gatherer's sleeve.
+- A bull has learnt to wait under the ledge for the sound of pottery on ice.
+- The cutter's mates have brought two left hands and need somebody to fetch the right one.
+### Rooms Above the Brine
+the merchants' model house | 7 | 2
+Three families will surrender their beach rights tonight for rooms in town. Find out who sleeps in those rooms already and bring them to the signing. We'll give you the use of our best sledge all winter if you save the beach.
+- The tenants are salt thieves who will come out only after the patrol goes home.
+- Donglu has measured the rooms and knows the merchants have shown one house to all three families.
+- The tenants have paid a year's rent to a clerk who is leaving on the evening boat.
+
+## The Single Plait House
+soot burners | word | Heiquan | wood | 0 7 | 15 qi
+Boss: Ren Xiumao | A thickset man of 56 wears a silk hood stitched to his collar. | He grew from a strip of a condemned man's scalp and still knows where the executioner buried the other strips.
+Second: Ren Yezhi | A tall woman of 29 with one grey plait smells of burnt hair. | She has kept her mother's last living finger wet for the journey back from the county gaol.
+They: Two hooded walkers take turns brushing each other's coats over a travelling brazier at every halt.
+Camp: The Silk Lined Bank | Silk sheets slope down from the sleeping shelves into ash pits. Children who have never visited a town sing the names of burnt kin from an ink maker's manual older than Heiquan's walls.
+Known: The county recognises one living member of this family. The rest are legally his clippings. Their soot makes the finest funeral portraits in the southern woods.
+Road: A gust has carried a barber’s bloodied scraps of scalp towards the wood. {who} offers {name} a silver hairpin to spread a cloak across the ditch before the next gust. The barber will lose his shop if another copy of the prefect turns up.
+In: Before sunrise {name} must gather a black shoot and come back with every scrap of a pasted paper coat. The burners fit the scraps together on a board and look for holes.
+Law: Soot money goes equally to every hearth, however many share a face there. Burn combings before bed. Let each new arrival choose a name. Whoever burns living flesh or denies a name loses a place by the fire for life.
+Now: The county ink guild wants the coppice for a plantation and offers papers to anyone who proves descent from a registered mother. Yezhi has a finger to plant. Xiumao's eldest sisters have begun heating the ash pits.
+### Silk Across the Thorns
+the soot burners' hedge | 3 | 1
+A thorn caught my sister's cheek and she left blood on it. Stretch silk under that branch and cut it into the cloth before dawn. Bring it in for burning and she'll mend your travelling clothes for a year.
+- A grey shear has woven the bloodied twig into its nest above the lane.
+- The sister has tied red thread to three branches because she ran through in the dark.
+- A guild apprentice wants the blood to grow a witness against the burners.
+### The Widow's Two Sitters
+the portrait stall outside Heiquan | 5 | 2
+A widow paid us for soot and says her husband's portrait has grown a beard since his burial. Find the man who sat for it before she calls the guild. Our share of the painter's fee will buy you a mule.
+- The painter grew a sitter from the dying man's ear and keeps him in the loft.
+- The husband sold his own coffin twice and now works as a pallbearer across the river.
+- The widow recognises her husband's twin in the picture and wants him to support her household.
+### Cool the Box
+the gaol porters' resting stone | 4 | 2
+My mother's finger is in a bamboo box under the stone. It needs fresh wet hair round it before noon. Get it past the guild dogs and I'll show you how to keep a cut shoot alive for ten days.
+- The porter has taken the box home because he heard a rat working under the stone.
+- Xiumao has offered the dog handler twice his wages to fetch the box unopened.
+- The hair seller gave Yezhi a dead woman's plait and the dogs know the scent.
+### The Black Crop
+the first row of forks | 6 | 3
+The guild planted a hedge across our way out last night. By morning we'll be carrying soot three miles round it. Get boiling water into the planting trench before daylight and take the black shoots from every third basket for yourself.
+- The guild has put its night watch on stilts to see over the steam.
+- The trench drains into the sleeping pit of a party of unlicensed woodcutters.
+- A burner has hidden living toes among the twigs and will fight to save them.
+### The Common Face
+the county boundary shelter | 8 | 1
+The census painter will draw one of us today and every other face goes on the gaol list. Get all our sisters behind his screen in turn while he paints. We'll teach you to mix the soot that ages with a sitter.
+- The painter knows the sisters by their voices and is asking each to sing.
+- One sister wants a portrait of her own so her son can enter the examinations.
+- The guild has supplied ordinary soot and plans to challenge the likeness in a year's time.
+
+## The Felt Tongues
+army outcasts | word | Jiubao | open | 0 8 | 16 spirit
+Boss: Luo Yansui | A broad woman of 71 signs with both hands even when speaking. | She remembers the order that killed her company and has found the retired captain who gave it living on her son's farm.
+Second: Luo Jichang | A stooped man of 46 wears a strip of blue officer's cloth over one ear. | He earns enough from the captain's pension to keep the farm and has hidden the old man's boots.
+They: Three walkers with yellow felt in their ears exchange hand signs over a map drawn on a millet sack.
+Camp: The Interpreters' Bank | Families sleep in dugouts facing away from the plain. Children who have never seen a town learn Court speech from a torn drill book and sing the roll of their dead with their hands.
+Known: The army outlawed these interpreters for leaving an order untranslated. Their descendants can bring a recruit out of the red millet with both ears full and his hands clean.
+Road: A recruit has one ear uncovered and keeps trying to crawl through the wall. {who} writes in the dust asking {name} to lift a loose stone so he can finish obeying. His mother offers a sheepskin. The stone above is slipping.
+In: With ears stopped {name} must guide two masked reapers round a patch of saddle hare nests by pulling on their sleeve cords. If either steps into a hole the whole party turns back.
+Law: Divide millet money by mouths in camp and set aside a soldier's share for each missing walker. Give directions by hand beyond the wall. Never sell a captain's address. Offenders carry meals to the missing until one comes home.
+Now: The garrison wants the bank for a training ground. Yansui will bring the retired captain to release the diggers still bound to trench it. Jichang's brothers have saddled horses to take him away before she arrives.
+### The Grease Test
+the breach at Jiubao | 2 | 1
+Our new felt shrinks when it gets wet. Stand outside the breach and play a reed pipe while each walker dips a head in a pail inside. Mark the ones who turn towards you. Take the good felt for a winter coat.
+- A sergeant follows the pipe with a shouted order to report for levy duty.
+- The felt seller has taught his nephews to keep still even when they hear the pipe.
+- A walker signals that somebody under the bank is playing the same tune.
+### A Hare for the Drum
+the reapers' turning strip | 4 | 2
+The fort drummer will leave our dugouts off the patrol route for a dry drumskin. Draw a saddle hare into a grain sack with red millet and bring it back alive so he can choose the hide. His spare drum is yours.
+- The hare has young in the sack already and comes in kicking.
+- Two deaf archers have laid claim to every hare within range of the wall.
+- The drummer's replacement wants the patrol to find his brother hiding in our camp.
+### A Mile of Trench
+the outer ditch | 7 | 3
+Father's company was told to dig a mile. They still have a few yards to go and the last marker is buried. Stretch our knotted cord along the ditch and show them the distance. I’ll give you my winter quarters when they come home.
+- A garrison surveyor has cut out every tenth knot to keep the diggers working.
+- The last stretch goes under a bank that has started to slide in the rain.
+- One digger remembers the captain saying a straight mile and refuses to lay his spade down.
+### Fetch the Pensioner
+the farm beside the wall | 5 | 2
+The captain who sent our men to dig is at my son's house. Bring him here in a closed cart so nobody on the plain hears him speak. I'll give you my mare once he's written down the words he used.
+- The captain offers his whole pension to visit the trench before the family sees him.
+- Jichang has sent two identical carts out with his farmhands dressed in army blue.
+- A widow recognises the old man's cough and follows with a hook for pulling riders down.
+### The Sign for Home
+the millet buyers' shelter | 6 | 1
+The fort is buying our bank from a magistrate who thinks we all died in service. Teach six widows to give their husbands' regimental signs at the sale. If the clerk recognises our claim you'll have a share of next year's crop.
+- Two husbands served under borrowed names and their signs belong to men attending the sale.
+- The clerk lost three fingers in the charge and needs somebody to return the salute for him.
+- The buyer offers the widows permanent rations if they give the sign for surrender instead.
+
+## The Pitch Palm Family
+skin menders | word | Huangjing | sand | 0 5 | 11 qi
+Boss: Tu Shoubei | A lean man of 58 has black pitch in the folds of both palms. | He drained a public well to save the family's spring and has begun carrying water back there alone at night.
+Second: Tu Mingzao | A round woman of 34 tests every seam with the tip of her tongue. | She has promised the caravan guild her father's measuring rope in return for a permanent share of the town well.
+They: Two women roll a waxed hide over a trough while a man measures the distance to a puddle.
+Camp: The Folded Courtyard | The family unrolls a courtyard of stitched hides each evening. Children who have never seen a town practise the well song with cups on a cord. The old route book marks their drowned grandparents' graves in blue.
+Known: The Throne banished the well thieves and their descendants beyond the last stage. A skin with their palm on it still fetches twice the price of one sewn inside Huangjing.
+Road: A mule has rolled on a skin beside the flower troughs. {who} offers {name} a full day's water to hold a cloak over the leak until noon passes. The muleteer wants the cloak pulled away so the water flies into his open tub.
+In: Before noon {name} must cross the first bed of cup thistles with two open bowls under one hide. The menders weigh both bowls afterwards and refuse anyone who has lost a spoonful.
+Law: Every traveller gets one drink. Divide the rest by days to the next well. Keep the measuring rope in family hands and uncover water only with a lookout posted. Anyone who breaks faith hauls water for the whole camp until rain falls.
+Now: The guild wants the family off the troughs so it can charge for every drink. Mingzao's cousins want town water enough to sell the rope. Shoubei has unpicked the first ten knots and needs time to move the camp.
+### The Wet Saddle
+the first flower bank | 3 | 1
+An otter has bitten through a saddle bag full of our best pitch. Follow the black tracks to its hole and trade it a fish for the bag before the sun melts the lot. I'll sole your sandals for the crossing.
+- The tracks lead under the trough and somebody has taken away its cover.
+- A trader has already caught the otter and wants his ruined blanket paid for.
+- The pitch has stuck two pups together and their mother will follow whoever carries them.
+### The Stolen Span
+the abandoned southern stage | 4 | 2
+The guild is paying men to pace out the distance between our cups. Move every other cup two strides inland while the men eat. Bring me their new measurements and I'll fill your skins from our own spring for a season.
+- A surveyor has drawn circles round the cups in flour to catch anyone moving them.
+- One of our cousins is pacing backwards to leave prints that point the wrong way.
+- The men have laid bets on the distance and a loser means to draw steel.
+### Water for the Accused
+the dry public well | 8 | 2
+The well watch will hang a guard at dusk for selling water that I took. Help me run a covered gutter from our spring to the well before the judge arrives. My two pack camels are yours if the guard goes free.
+- The guard has confessed to a smaller theft and wants enough water to hide that too.
+- The judge has brought a taster who can tell the two springs apart by the salt.
+- The last section of gutter crosses a burial ground where the families are keeping vigil.
+### The Closed Flower
+the sand otters' beds | 5 | 3
+A caravan has lost its pack animals and needs a bud that fills itself at night. Cut one below the lowest leaf while I keep the otters in their holes. The caravan master offers a bolt of silk and passage south.
+- The buds are opening early and only those in the deepest shade are still shut.
+- The master abandoned his drivers and they have followed his tracks to the bed.
+- An otter has dug a second way out under the basket where we keep the shears.
+### A Well Share in Ink
+the shade tent outside Huangjing | 6 | 1
+The guild offers us water in town for our rope. Go in as a skin buyer and try to draw the promised share using this sample grant. Find out what the keeper charges before we sign and take a dozen skins to sell.
+- The keeper accepts the grant only from a household on the town roll.
+- A thirsty pilgrim snatches the sample because it bears the seal of the well judge.
+- The guild has paid the keeper to waive the fee until the family hands over the rope.

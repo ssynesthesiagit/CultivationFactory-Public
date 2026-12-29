@@ -12,7 +12,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import book, dao, houses, mortal, scars
+from . import book, courses, dao, houses, mortal, scars
 from .world import DAY, clock_label, counted, named
 
 MONTH, OWED = 30, 3  # days, and how many services a disciple owes in them
@@ -69,7 +69,7 @@ def texts(key: str) -> dict:
     masters, (court, how, *steps) = [], rows("Called to account")[0]
     for name, where, about, *lines in rows("Masters"):
         place, way, level = where.split(" | ")
-        masters.append({"name": name, "place": place, "way": way, "level": int(level), "about": about, **{key.lower(): text for key, text in said(lines).items()}})
+        masters.append({"name": name, "place": place, "way": way, "level": int(level), "about": about, "course": courses.read(key).get(name), **{key.lower(): text for key, text in said(lines).items()}})
     turns = []
     for title, where, about, good, bad in rows("Turns"):
         place, hours, skill = where.split(" | ")
@@ -90,7 +90,7 @@ def gates() -> list[dict]:
 
 def enters(world) -> dict:
     """The place that somebody has in the house from the day on which it takes them in."""
-    return {"court": 0, "services": 0, "month": [world.now // DAY + MONTH, 0], "turns": [0, []], "faults": [], "judged": 0, "called": 0, "tested": 0, "asked": 0, "reads": 0, "eased": 0, "master": None, "refused": {}}
+    return {"joined": world.now // DAY, "court": 0, "services": 0, "month": [world.now // DAY + MONTH, 0], "turns": [0, []], "faults": [], "judged": 0, "called": 0, "tested": 0, "asked": 0, "reads": 0, "eased": 0, "master": None, "refused": {}}
 
 
 def of(one: dict) -> dict | None:
@@ -512,6 +512,8 @@ def page(scene) -> str:
     out = [PAGE.format(name=name, sect=scene.land["sect"], rank=rank(one)["name"], rights=rank(one)["rights"])]
     if master := _master(scene.world, one):
         out.append(f"Their master is {master['name']}, who works at {_own(one, master['name'])['place']} and forbids a pupil this: {_own(one, master['name'])['forbids']}")
+    if teacher := courses.afternoon(scene):
+        out.append(f"This afternoon {teacher} teaches at {_own(one, teacher)['place']}.")
     for this in (tests(scene) | asks(scene)).values():
         out.append(f"{'Whenever they like, they may be tried for the next rank' if this['own'] == 'rank' else this['what'] + ' has asked something of them'}: {this['title']}, at {this['place']}.")
     if has["called"]:
@@ -534,6 +536,7 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
     one, today = scene.actor, scene.world.now // DAY
     has = of(one)
     out = {turn["title"]: ("chore", f"{turn['title']} {turn['place']} turn duty chore work", f"pays {_pays(turn)} merit") for turn in roster(scene)}
+    out |= {row["about"]: ("homework", f"{row['name']} {row['about']} homework assignment", f"work set by {row['name']}") for row in courses.due(one) if not row["done"]}
     out |= {title: ("errand", f"{title} {test['place']} test rank raised {test['what']}", f"the test for {test['what']}") for title, test in tests(scene).items()}
     out |= {title: ("errand", f"{title} {ask['place']} {ask['what']} asks", f"for {ask['what']}") for title, ask in asks(scene).items()}
     out |= {f"Ask {master['name']} to take you as a pupil": ("pupil", f"{master['name']} pupil master teach apprentice", "a roll") for master in masters(scene) if _free(scene, master)}
@@ -561,5 +564,6 @@ def view(scene) -> dict | None:
             "called": bool(has["called"]) and {"days": max(1, has["called"] - today), "judge": _judge(scene, one), "at": land["standing"]["disciple"]["at"], "ends": [STEPS[max(1, _step(has) - 1)], STEPS[max(1, _step(has))]],
                                                     "rolls": {how: {"skill": skill, "dc": dc + 2 * weight} for how, (skill, dc) in HARD.items()}},
             "master": mine and {**shown({**_own(one, mine["name"]), "id": mine["id"]}), "forbids": _own(one, mine["name"])["forbids"], "days": max(1, has["master"]["until"] - today), "ask": next(map(errand, asks(scene).values()), None)},
+            "courses": courses.cards(one, _texts(one)["masters"]), "afternoon": courses.afternoon(scene),
             "masters": [] if mine else [shown(master) | {"free": _free(scene, master), "wait": max(0, has["refused"].get(str(master["id"]), 0) - today), "likes": world.bond(master["id"], one["id"]), **dict(zip(("dc", "skill", "edge"), _asking(one, master, world.bond(master["id"], one["id"]))))} for master in masters(scene)],
             "petition": {"wait": max(0, has["asked"] - today), "die": DIE[has["court"]]}, "eased": has["eased"], "reads": has["reads"]}

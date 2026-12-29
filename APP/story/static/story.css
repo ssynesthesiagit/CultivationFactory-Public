@@ -294,6 +294,7 @@ button.row:hover strong { color: var(--cf-link-hover); }
 .stamp.above { --face: var(--cf-gold-text); --edge: var(--face); color: var(--cf-panel); }
 .stamp.over { --face: var(--cf-danger-text); --edge: var(--face); color: var(--cf-panel); }
 .stamp.hall, .stamp.hall:is(:hover, :active):not(:disabled) { min-height: 30px; padding-top: 3px; border-top: 5px solid var(--cf-text); border-radius: 0; }
+.stamp.forbidden { --edge: var(--cf-danger-text); color: var(--edge); min-width: 36px; min-height: 36px; font-size: 22px; }
 .stamp.wild { --edge: var(--cf-ok-text); color: var(--cf-ok-text); border-radius: 50%; }
 .stamp.herb { --face: var(--cf-ok-bg); --edge: var(--cf-ok-text); border-radius: 60% 0; color: var(--cf-ok-text); }
 .city { position: relative; }

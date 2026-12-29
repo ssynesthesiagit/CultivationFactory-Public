@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, bands, book, cities, danger, dao, days, fight, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
+from . import atlas, bands, book, cities, danger, dao, days, fight, forbidden, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
 from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -149,7 +149,7 @@ def seeks(friend: dict, words: str, ask) -> bool:
 
 def meditates(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words are hours of cultivation, and how many: two if they do not say. They turn over what their words are about, or else whatever they were at."""
-    if not scene.leads and standing.left(scene.actor) > 0 and SITS.search(words) and ask(MEDITATES, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+    if (not scene.leads or forbidden.inside(scene)) and standing.left(scene.actor) > 0 and SITS.search(words) and ask(MEDITATES, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         said = re.search(rf"\b(\d+|{'|'.join(COUNT)}) hours?\b", words.lower())
         about, mulls = {*re.findall(r"\w{4,}", words.lower())}, scene.actor["data"].get("mulls", [])
         turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
@@ -162,11 +162,10 @@ def talk(scene, words: str, ask) -> dict:
     return other and {"order": BESIDE.format(name=scene.actor["name"], other=other["name"]), "left": scene.party["data"].get("scene", 0), "next": other["id"]} or {}
 
 
-def beat(scene, words: str, ask, away: bool = False) -> dict:
-    """What this passage is to its scene: what the game master is asked for, the moves that are left after it, and whether the matter ends with it and the story goes ``onward``.
-    ``away`` if they have turned away from it for certain."""
+def beat(scene, words: str, ask) -> dict:
+    """What this passage is to its scene: what the game master is asked for, the moves that are left after it, and whether the matter ends with it and the story goes ``onward``."""
     left, name = scene.party["data"].get("scene", 0), scene.actor["name"]
-    if away or left and (scene.offered().get("ways", {}).get(words) == "AWAY" or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
+    if left and (scene.offered().get("ways", {}).get(words) == "AWAY" or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
         end = {"order": SETTLED.format(name=name) + signs.end(scene), "ends": True}

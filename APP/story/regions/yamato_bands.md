@@ -1345,3 +1345,171 @@ Michi wants her money and Jun wants the market heard. Fit a plug of moss the kit
 - The prince has dismissed his cook for letting creditors in through the kitchen.
 - The plug swells in the rain until only Michi can lift it.
 - The prince's brother waits outside with armed men to claim the compound for unpaid loans.
+
+## The Squinting Kin
+half-spirits | word | Funazu | sea | 0 6 | 12 body
+Boss: Isohama Nagi | A stout woman of 58 draws a clear second lid over each eye to thread her needle. | She sank the flag collectors' ship after they took her brother for fishing without a flag. He was still aboard.
+Second: Isohama Ritsu | A young man of 20 wears his hair down over his left eye. | He has found his father's knife in a wreck and wants the family to raise the ship.
+They: Three fishers walk abreast with a black hoop held over a bucket between them.
+Camp: The Shaded Rafts | Black awnings cover six rafts. Children who have never seen a street steer between the kitchens by ear. At supper an aunt reads the day's catch beside catches brushed on sailcloth 300 years ago.
+Known: The pirates sell flags to every boat except theirs. The Kin have brought home every diver they lost in the Staring Sea except one. They sing his rowing song on the last pull home.
+Road: A bucket starts knocking against its hoop. {who} asks {name} to hold a cloak over it while they mend a tear in the lid. They offer a place at supper. If daylight gets in the sole will break its back trying to rise.
+In: From a rocking punt {name} must lift three live sole out of a hood by touch and slip each into a separate covered pot without losing a scale.
+Law: Each raft gets a sixth of the sale. Keep every catch covered and go back for anyone who misses the supper song. Whoever fails either duty rows the search boat alone until the next great tide.
+Now: The flag collectors have offered Ritsu a lifting barge in return for a raft to house their guards. Nagi has ordered the moorings cut tonight. Half the rowers have gone to fetch their fathers' diving weights.
+### The Cook's Live Fish
+the nearest hood on the Saucer Grounds | 3 | 1
+The cook at Funazu has a wedding supper to save. His apprentice cut the wrong part of a fugu. Bring him a live sole under a hood before the guests sit down and keep the wedding silver. We want his custom next season.
+- The apprentice has stolen the only sound hood to catch a fish for himself.
+- A gull has learnt to follow the cook's punt and lift the skirts of the hoods.
+- The bride knows what happened and offers twice the silver to bring the fish straight to her.
+### A Sail for Reading
+the drying poles above the rafts | 2 | 1
+Our oldest catch list gives the places where the sole lay eggs. The rain has got through the chest. Dry the cloth in the shade and copy the fishing marks before the ink runs. You can keep a copy to fish by.
+- An aunt has turned the cloth face down because it also records a sale of eggs to pirates.
+- The poles belong to a sail maker who needs them back before the tide turns.
+- A collector offers an unmarked boat for a copy with the spawning grounds left out.
+### The Gull's Dinner
+the bait steps off Funazu | 5 | 2
+The gulls have begun to follow our funeral boats. Yesterday a coffin stuck halfway down. Find out who is feeding the birds along our course and move the feeding ground before we bury my aunt tonight. Take her good steering oar for the work.
+- A grieving husband wants to see his wife at the surface each morning.
+- Pirate archers have laid a trail of guts to give them a hard path to the rafts.
+- A blind bait seller feeds the birds by ear and has mistaken the funeral song for the fishing song.
+### What Lies Below Her
+the wreck beside the outermost hoop | 7 | 3
+My father died on the collectors' ship. Before I give them a raft for the loan of their barge I want to know if the hull will stand lifting. Go down after dark with a sounding mallet. Bring back the answer for a share of the cargo.
+- The first knock wakes a ship's mallet that has been waiting a century to answer its mate.
+- The collectors have sent a diver with a saw to make sure the keel splits on the way up.
+- Nagi has tied a sack of her brother's belongings over the hole where his body lies.
+### An Eye on Each Bow
+the narrows between the six rafts | 4 | 2
+The collectors mean to board us when we cut loose tonight. Sit in the bows looking at the water ahead of their rudders so they cannot steer. Get all six rafts clear and the last raft will make you a place under its awning.
+- The last raft has a torn awning and six people looking over the stern at their own rudder.
+- Ritsu comes out in a punt to tow the collectors round the hard water.
+- The collectors have put out every lamp and a bank of cloud is crossing the moon.
+
+## The Bare Ridge Household
+outlaw hunters | word | Yukinaka | snow | 1 8 | 15 body
+Boss: Mineoka Toshin | A slight man of 74 wears a stack of bark soles tied to his belt. | He let a lord march over the farms in return for the release of twelve hunters sentenced to freeze.
+Second: Mineoka Yachi | A woman of 36 with broad shoulders carries a live pea vine in a pot. | Her wife died under a white spear. She recognises the lord's drill from the holes in the ground.
+They: Two hunters lift their feet together while a third slips strips of bark under their soles.
+Camp: The Antler Fence | Every antler round the barley shed bears the name of a hunter buried up the mountain. Children born here learn the streets of Yukinaka from a song their grandmothers brought into exile. None has seen the barn where lords hold court.
+Known: Their forebears hunted the Shogun's deer and kept the horns. They can walk the Falling Herd without raising a finger of snow. Even the poorest has seed to spare in spring.
+Road: A hunter kneels to put a strip of bark over a drift. {who} shows {name} the roofs a hundred paces below and offers a pair of spare soles for help laying a safe path before the next party of exiles arrives.
+In: With a pot of hot broth in each hand {name} must cross the first snowfield on loose bark and serve the watch while the fat still runs clear. A white footprint below spoils the trial.
+Law: Each hunter keeps one horn and the kitchen takes the meat. Leave seed in every row. Never walk on snow above a roof. A culprit must feed the households below from their own stores until the next harvest.
+Now: Yachi has found an order for the march among the hunting rolls. Toshin wants to burn it before the lord arrives to claim the farms. The twelve men he saved are building a stand for witnesses beside the fence.
+### A Floor for Spring
+the lower end of the Swept Bean Rows | 4 | 1
+Our bark path has curled up in the frost. Steam it flat over the cooking pots and peg it down before the women go up to sow. A slip could bring the kitchen down. Take the sound offcuts for soles of your own.
+- The cook needs every pot to feed a party of starving exiles at the gate.
+- The ground under the path has thawed and the pegs sink out of sight.
+- A hunter has hidden a broken spear under the bark and wants it left there until the hearing.
+### A Lord's First Crop
+the seed beds by the court barn | 6 | 1
+The new lord ate his seed peas boiled with salt. His servants will go hungry all winter unless somebody sets out young vines today. Take six from our lower beds and show the servants how to plant them. Bring home a bolt of silk for each and keep one.
+- The lord insists that his servants plant in order of rank and the head groom is missing.
+- A stag has followed the scent of the vines down to the barn.
+- The cook has saved a sack of seed and wants the silk for keeping quiet about it.
+### The Drill in Snow
+the level ground above the ruined farms | 5 | 2
+My wife died here when the spearmen marched overhead. Copy the drill in this old hunting roll with a walking stick on the snow above. If the holes match I can name the lord in court. I'll teach you his guard against a spear.
+- The lord's steward has moved a family back into the ruins overnight.
+- The roll shows the drill as seen by the enemy facing the spears.
+- A farmhand who saw the march will give evidence if the hunters take in his widowed mother.
+### Drive the Yearling Back
+the pine strip above the pea vines | 3 | 3
+A young stag has come down with a snare on its leg. Each kick tears another row out of our winter crop. Get above it on bare rock and cut the cord before it reaches the shed. Its first velvet is yours if you save the leg.
+- A wolf has the other end of the snare in its teeth.
+- The watch have orders to shoot anything that moves above the shed after dusk.
+- The stag goes still at the sound of a flute. Its owner is playing for the lord tonight.
+### Twelve Places at Court
+the antler fence facing Yukinaka | 8 | 2
+The twelve want to tell the court what their lives cost. The lord will arrest them if they cross his boundary. Set the stand on our side and bring the judges out to hear them before the snow covers the stones. We will give you a field here.
+- The boundary stones were moved uphill when the lord received his grant. His steward kept the first map.
+- Three witnesses have gone to the barn to offer the lord their silence for their families' safety.
+- The oldest judge cannot walk. His bearers refuse to climb without bark soles for the whole party.
+
+## The Wax Finger Family
+exiled gardeners | word | Minashio | wood | 0 5 | 10 body
+Boss: Tachino Fusahiro | A round man of 62 tests the heat of wax with a little finger that bears two leaves. | He removed the mark of a Mizuchi heir who fled before the drowning trial and still tends the marked tree.
+Second: Tachino Kiyori | A tall woman of 29 carries a pruning knife in a sheath of wet moss. | The heir is her brother by adoption. She wants to put his mark back before the clan tries another heir.
+They: Two gardeners carry a potted orange tree between them and a third fans flies off its fingers.
+Camp: The Shade of Pilgrim Coats | White pilgrim coats stretch overhead to shade the new fingers. A grandmother teaches children who have never been to town to read a surgeon's scroll by matching painted hands to the hands on the trees.
+Known: The temples cast them out for giving a condemned thief his sword hand back. They can fit a finger so well that a blind reader can follow an old cut straight across the joint.
+Road: A gardener sits astride the orchard wall holding two ends of a snapped branch together. {who} offers {name} a jar of bud wax to climb up and bind it before the weight of the fingers pulls the new seam apart.
+In: A gardener cuts a thumb from a stock and hands it to {name} to fit back on the same branch before the cut dries. By sunset the nail must be pink again and face the sun.
+Law: The grower takes half the fee and the rest buys rice for patients. Keep every cut covered between fittings. Ask the owner before taking a living part. Whoever breaks either rule nurses the injured through a whole growing season without pay.
+Now: The Mizuchi want the orchard cleared for a new trial pool. Fusahiro means to burn the marked tree first. Kiyori has set the patients round it singing the pruning song for kin who took root beyond the wall.
+### A Pot for a Potter
+the first white buds beyond the wall | 3 | 1
+A potter cut his thumb off trimming a bowl. The next ferry will bring him here with the thumb in wet cloth. Gather a pot of flakes to keep it fresh while we clean the wound. He offers a set of nesting bowls if we save it.
+- A macaque has learnt to shake the branch when a bowl comes underneath.
+- The potter's apprentice has brought the thumb ahead in a jar stoppered with a living twig.
+- The only ripe buds stand above a pilgrim whose coat has caught on a thorn.
+### The Bell for Both Hands
+the path from the last temple | 5 | 1
+Our patients ring a bell to call us over the wall. The temple has taken it back for the pilgrims. Fit a new one low enough for a person with no hands to strike with a knee. I'll pay in pulse cane before dark.
+- The temple keeper claims every bell heard from the temple belongs to the shrine.
+- A rower has hung his own bell there to draw customers to a private ferry.
+- The old post bears a face under the ivy and cries out when a nail goes in.
+### A Branch at Supper
+the outer orange stocks | 4 | 2
+My mother grew into the first tree on the left. Every year we bring her a bowl of broth and sing the names of her sisters. This year her branch reaches a wasps' nest. Clear a place for us before supper and take her oranges home.
+- A sister has already sat down beneath the branch and refuses to shift until the song is over.
+- The branch has grown through the nest and the gardener's mother can feel the saw.
+- Pilgrims have tied written prayers round the nest and will fight to keep them there until dusk.
+### The Pool Stakes
+the survey line beside the orchard ditch | 6 | 2
+The Mizuchi have marked out a pool that will drown our oldest stocks. Take their surveyor down the ditch and show her where the bank leaks before the diggers start tomorrow. Save the stocks and I'll fit your next lost finger for nothing.
+- The surveyor knows about the leak. She plans to drain the pool into the nursery after each trial.
+- The ditch runs through a macaque feeding ground and the surveyor has an open cut across her cheek.
+- A patient has plugged the leak with his cloak to hide a tunnel under the wall.
+### The Heir's Cutting
+the bed behind the wax pans | 8 | 3
+My brother wants his wrist mark back before another heir goes under water. Father means to burn the tree tonight. Take a cutting with the whole mark on it to my brother at the ferry. He will pay enough to buy a boat.
+- The mark crosses a fork and one half has grown into a patient's new wrist.
+- The heir has changed his mind since seeing how deep the trial pool will be.
+- A clan reader waits on the ferry to arrest whoever brings proof that the family can move a mark.
+
+## The Quiet Escort
+deserters | word | Saihate | open | 0 7 | 16 spirit
+Boss: Kayahara Sumiho | A woman of 81 with a bent spine turns her whole body to listen. | The dead general speaks through her in sleep. She has had her bed carried beyond earshot of the road.
+Second: Kayahara Tobei | A heavy man of 45 makes paper windmills as he walks and gives them away at every turning. | His wife is among the bearers on the plain. He thinks the general can tell him how to release her.
+They: Three escorts walk on the left in single file with their hands linked by loops of funeral flax.
+Camp: The Low Voices | Turf banks enclose a row of kitchens. Children who have never seen Saihate play at leading mourners between them. At dusk each cook sings a verse naming the family's dead on the plain and the work each died doing.
+Known: Their forebears ran when the general closed ranks. No clan will take them. They have led nine hundred mourners through the files without once having to call for help.
+Road: A woman in mourning has stopped to catch her breath. {who} puts a loop of flax into the hand of {name} and asks for help leading her round the next file. She offers a silver hairpin if she reaches her husband's grave by dusk.
+In: Between two passing files {name} must guide a blindfolded escort to a marked patch of flax and back by pressure on the fingers alone. One foot on the bearers' track ends the trial.
+Law: Mourners pay what they can and every kitchen takes an equal share. Give directions by hand and sleep behind the banks. Anyone heard giving orders on the plain must stay to call off every last worker before eating with the others again.
+Now: Tobei has found the general's camp orders in a roll of funeral songs. He wants Sumiho to read them aloud to bring the general out. She has packed to leave. The cooks are taking turns sitting on her luggage.
+### The Longest Thread
+the first bend on the Plain of Orders | 3 | 1
+A widow wants her husband laid out with the face he had at their wedding. Spin a single thread from the fresh prints behind the bearers before the hares strip them clean. She pays a year's wages and asks us to keep only the loose ends.
+- The widow remembers two weddings and has brought the coat of her first husband by mistake.
+- The spinner has a cut thumb and needs somebody to keep the thread taut while she works.
+- A hare has nested in the basket and bites through the thread each time the lid shuts.
+### The Hand Lesson
+the turf banks by the yellow hills | 2 | 1
+Six mourners from the south are leaving at dusk. They keep shouting for each other to wait. Take them round the kitchens on a loop until they can all turn and stop by touch. You may keep the loop for your own journeys.
+- Two mourners are feuding over a grave and each means to lead the others to a different hillside.
+- A swordswoman has lost the feeling in her fingers and is ashamed to ask for a loop round her elbow.
+- The last man has orders from the general's family to find out where Sumiho sleeps.
+### A Voice in the Bank
+the sleeping hollow above the first file | 5 | 2
+Last night the dead began piling turf against my bed. Somebody has been giving them orders after dark. Sit up beside me and write down every word you hear so we can find the speaker. I'll teach you to hear through a hare's ear.
+- Sumiho gives the order herself in a general's voice and begins to choke when the turf reaches her chin.
+- A cook has ordered a higher bank to keep the general's voice from reaching the road.
+- A mourner called for a soft bed for her father and pointed towards the hollow before going home.
+### The Sleeves of Earth
+the crossing beside the flax beds | 7 | 3
+My wife carries earth past the crossing at noon. Her sleeves are worn through and she goes back for another load each time it spills. Sew fresh sleeves on while I walk beside her. Take my winter coat in payment if she gets a full load through.
+- The wife has been picking out her own stitches to stay near the crossing.
+- A yellow hare has caught its foot in a sleeve and kicks at anyone who comes close.
+- A lord's guards recognise the crest on the coat and mean to take the wearer for desertion.
+### A Reading for the Captain
+the last windmills on the funeral road | 6 | 2
+A castle captain means to read the general's orders aloud at the windmills to honour his dead. Bring him here to read behind the banks before the files arrive. I'll let him see the original roll and give you the silver he offered for it.
+- The captain wants a company of dead soldiers to escort him back to his castle.
+- The roll has been sewn into a funeral coat and the funeral party has just crossed the first bend.
+- Tobei has promised the captain a living mouth for the general if he waits until Sumiho falls asleep.

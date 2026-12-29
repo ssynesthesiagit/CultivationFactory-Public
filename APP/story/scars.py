@@ -117,6 +117,8 @@ def treat(scene, marks: list[dict], name: str) -> tuple[dict, str]:
 def eases(one: dict, mark: dict) -> list[dict]:
     """It is one grade lighter now. Returns what the player should be told, how it stands last."""
     data, marks = one["data"], []
+    if mark.get("permanent") and mark["weight"] == 1:
+        return [{"type": "rest", "text": f"{mark['name']}: The last trace stays."}]
     mark["weight"] -= 1
     if not mark["weight"]:
         data["marks"].remove(mark)
@@ -151,4 +153,4 @@ def view(scene) -> dict:
 
     return {"worn": 2 * data.get("worn", 0), "shuts": shuts(scene.actor), "gifts": [{key: gift[key] for key in ("name", "text", "touches")} | {"used": bool(gift.get("used"))} for gift in data.get("boons", [])],
             "marks": [{"name": mark["name"], "grade": mark["kind"] if mark["kind"] == "scar" else GRADES[mark["weight"]][0], "feels": mark["feels"], "takes": takes(mark), "flares": mark["flares"], "holds": "holds" in mark,
-                       **({} if mark["kind"] == "scar" else {"days": GRADES[mark["weight"]][1], "dc": GRADES[mark["weight"]][2], "ready": mark.get("after", 0) <= scene.world.now, "treats": mark["treats"]})} for mark in data.get("marks", [])]}
+                       **({} if mark["kind"] == "scar" or mark.get("permanent") and mark["weight"] == 1 else {"days": GRADES[mark["weight"]][1], "dc": GRADES[mark["weight"]][2], "ready": mark.get("after", 0) <= scene.world.now, "treats": mark["treats"]})} for mark in data.get("marks", [])]}

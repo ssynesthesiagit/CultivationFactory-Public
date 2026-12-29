@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cities, cores, families, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
+from . import afar, beasts, book, cities, cores, courses, families, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -109,6 +109,7 @@ def go_on(world: World, land: dict, embed) -> None:
         for one in world.things("kind='person' AND state='' AND json_extract(data,'$.wares')"):  # who deals in odd things has a full counter again in the morning, and always the maps
             stock(world, one)
         signs = world.things("kind='player'")  # what is secretly true waits for somebody to see it
+        courses.year(world, land, signs, SEASON * len(land["year"]))
         for day in since:
             if signs:
                 _signs(world, land, day)

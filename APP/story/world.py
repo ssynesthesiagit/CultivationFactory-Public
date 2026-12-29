@@ -25,7 +25,10 @@ COUNT = {word: number for number, word in enumerate("one two three four five six
 
 
 def counted(number: int) -> str:
-    """Thirty-four for 34, up to a hundred."""
+    """Thirty-four for 34. A shut gate can keep somebody away for hundreds of months."""
+    if number > 100:
+        hundreds, rest = divmod(number, 100)
+        return f"{counted(hundreds)} hundred" + (f" and {counted(rest)}" if rest else "")
     names = {number: word for word, number in reversed(COUNT.items())}
     return names.get(number) or f"{names[number - number % 10]}-{names[number % 10]}"
 
