@@ -5,6 +5,7 @@ combat/immortal.py. Non-level Insights never award the level-selection +1.
 """
 from __future__ import annotations
 
+from collections import Counter
 import copy
 import json
 from functools import lru_cache
@@ -12,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from app.core import FoundryError
-from stage2.insight_authority import compile_insight_stage2_authority, insight_resources
+from stage2.insight_authority import compile_insight_stage2_authority, insight_resources, need_met
 from stage2.formulas import evaluate_formula
 from . import immortal, table_advance as ta
 
@@ -44,7 +45,12 @@ def choice_rules() -> dict[str, Any]:
     return json.loads((ROOT / "combat/rules/table_growth_choices.json").read_text())
 
 
-def insight_choice(record_id: str, sheet: dict[str, Any], choice: str) -> dict[str, Any]:
+def active_resources(sheet: dict[str, Any]) -> set[str]:
+    resource = (sheet.get("ability_scores_and_statistics") or {}).get("primary_resource") or {}
+    return {str(row.get("name") or "").lower() for row in [resource, *(resource.get("definitions") or [])]} & {"qi", "stamina", "resonance"}
+
+
+def insight_choice(record_id: str, active: set[str], choice: str) -> dict[str, Any]:
     """Resolve a typed choice using character-owned options, never a client
     parameter dictionary. A sole legal pool is unambiguous; multiple pools
     require an explicit player choice."""
@@ -53,10 +59,6 @@ def insight_choice(record_id: str, sheet: dict[str, Any], choice: str) -> dict[s
         return {"parameters": {}, "reasons": [], "needs_choice": False}
     if rule["kind"] != "active_path_resource":
         reject("The rules for this Insight's choice are unavailable.")
-    resource = (sheet.get("ability_scores_and_statistics") or {}).get("primary_resource") or {}
-    active = {str(row.get("name") or "").lower() for row in resource.get("definitions") or []}
-    active.add(str(resource.get("name") or "").lower())
-    active &= {"qi", "stamina", "resonance"}
     selected = choice.strip().lower()
     if not selected and len(active) == 1:
         selected = next(iter(active))
@@ -77,70 +79,60 @@ def insight_rule(record: dict[str, Any]) -> dict[str, Any]:
     return _INSIGHT_RULES[key]
 
 
-def insight_status(record: dict[str, Any], sheet: dict[str, Any], *, choice: str = "") -> dict[str, Any]:
-    """CAT3 minimum, typed prerequisites, repeat maximum and explicit GM boundary.
+@lru_cache(maxsize=1)
+def requirement_names() -> dict[str, str]:
+    from canonical_catalog.service import AUTHORITY_RELATIVE_PATH
+    from rule_files import rule_json
+    from stage2.ability_changes import published_path_records
+    from .table_levelup import source
+    from .typed_numbers import authority_mechanics
 
-    CAT3 preserves untyped story prerequisites. They require a recorded GM
-    confirmation, never an implicit success. Alternative groups supersede
-    duplicate flat relations to their members in the legacy catalogue.
-    """
-    have = ta.known(sheet)
-    raw = record.get("raw_source_record") or {}
-    rule = insight_rule(record)
-    picked = insight_choice(record["canonical_insight_id"], sheet, choice)
-    reasons, manual = list(picked["reasons"]), []
-    if not record.get("selectable"):
-        reasons.append("This Insight is reference-only, not a selectable Insight.")
-    if have["cl"] < rule["minimum_cl"]:
+    catalog = rule_json(ROOT / AUTHORITY_RELATIVE_PATH)
+    names = {key: row["name"] for key, row in authority_mechanics().items()}
+    for kind in ("aspect", "talent", "insight"):
+        names.update({row[f"canonical_{kind}_id"]: row["display_name"] for row in catalog[kind + "s"]})
+    for records in (published_path_records(), source().subpaths):
+        names.update({key: row["display_name"] for key, row in records.items()})
+    return names
+
+
+def need_reason(need: dict[str, Any]) -> str:
+    """The requirement in words. An option that stands in the list once for each place it fills is enough by itself."""
+    names, count = requirement_names(), need.get("count", 1)
+    options = Counter(names[row] if isinstance(row, str) else "{} {}".format(*next(iter(row.items()))).capitalize() for row in need["any_of"])
+    some = [name for name, places in options.items() if places < count]
+    words = [name for name in options if name not in some]
+    if some:
+        words.append(f"{count} × {some[0]}" if len(some) == 1 else f"{count} of " + ", ".join(some))
+    return "Needs " + " or ".join(words) + "."
+
+
+def standing(sheet: dict[str, Any]) -> dict[str, Any]:
+    """What a character brings to the list of Insights: level, scores, resources, and how often it owns each record."""
+    from character_creation.feature_choices import picked_components, pool
+
+    have, paths, block = ta.known(sheet), sheet.get("path_and_subpath") or {}, sheet.get("aspects_and_talents") or {}
+    talents = have["talents"] - set(block.get("automatic_aspect_component_record_ids") or [])
+    owned = Counter({*have["paths"], *have["aspects"], *talents, *picked_components(block)})
+    for field in ("subpath_record_ids", "path_feature_record_ids"):
+        owned.update(paths.get(field) or [])
+    owned.update(f"{pool(key)}#{pick['choice']}" for key, pick in (paths.get("feature_build_choices") or {}).items())
+    owned.update(insight_ids(sheet))
+    return {"cl": have["cl"], "scores": ta.current_scores(sheet), "resources": active_resources(sheet), "owned": owned}
+
+
+def insight_status(record: dict[str, Any], stands: dict[str, Any], *, choice: str = "") -> dict[str, Any]:
+    """Whether a character that stands there may take this Insight now, and what it lacks."""
+    rule, key = insight_rule(record), record["canonical_insight_id"]
+    picked = insight_choice(key, stands["resources"], choice)
+    reasons = picked["reasons"]
+    if stands["cl"] < rule["minimum_cl"]:
         reasons.append(f"Needs cultivation level {rule['minimum_cl']}.")
-    present = set(insight_ids(sheet)) | have["aspects"] | have["talents"] | set(have["paths"])
-    paths = sheet.get("path_and_subpath") or {}
-    present.update(paths.get("subpath_record_ids") or [])
-    for key in ("subpath_record_id", "tradition_record_id"):
-        if paths.get(key):
-            present.add(paths[key])
-    relations = rule["typed_prerequisites"]
-    grouped = {key for row in relations if row.get("kind") == "any_of" for key in row.get("value") or []}
-    for row in relations:
-        target, kind = row.get("target_id"), row.get("kind")
-        if kind != "any_of" and target in grouped:
-            continue
-        if kind == "any_of":
-            if not present.intersection(row.get("value") or []):
-                reasons.append("Needs one of: " + ", ".join(str(v).split(".")[-1].replace("_", " ") for v in row.get("value") or []))
-        elif kind in {"aspect", "path", "talent", "insight", "subpath_or_tradition"}:
-            if target not in present:
-                reasons.append("Needs " + str(row.get("display_name") or target).split(".")[-1].replace("_", " ").replace("-", " ") + ".")
-        else:
-            manual.append(str(row.get("raw_text") or row.get("value") or raw.get("prerequisites") or "the printed story prerequisite"))
-    # A typed relation list may cover only part of the printed prerequisites.
-    # Keep unrepresented clauses behind GM confirmation even in mixed records.
-    if raw.get("prerequisites"):
-        from character_creation.insight_build_policy import unverified_prerequisites
-        manual.extend(unverified_prerequisites({"full_rules_text": raw.get("full_rules_text")}, present))
-    count = insight_ids(sheet).count(record["canonical_insight_id"])
+    reasons += [need_reason(need) for need in record["prerequisites"] if not need_met(need, stands["owned"], stands["scores"])]
     maximum = rule["repeatability"]["maximum"]
-    if maximum is not None and count >= maximum:
+    if maximum is not None and stands["owned"][key] >= maximum:
         reasons.append("Already known; this Insight cannot be taken again." if maximum == 1 else f"This Insight can be taken only {maximum} times.")
-    # CAT3 has no typed vocabulary for these authored selections. Require an
-    # explicit choice plus GM confirmation of its printed eligibility.
-    repeat_text = str(raw.get("repeatable") or "")
-    if "choose" in repeat_text.lower():
-        if not choice.strip():
-            reasons.append("Record the choice required by this Insight: " + repeat_text)
-        manual.append("Confirm this choice follows the Insight's printed rule: " + repeat_text)
-        previous = (sheet.get("aspects_and_talents") or {}).get("cultivation_insight_occurrences") or []
-        # Re-choosing is not itself a distinctness rule: only the printed
-        # requirement to choose a different option forbids a duplicate.
-        if "choose a different" in repeat_text.casefold() and choice.strip() and any(
-            row.get("insight_id") == record["canonical_insight_id"]
-            and row.get("choice", "").strip().casefold() == choice.strip().casefold()
-            for row in previous
-        ):
-            reasons.append("Choose a different option for this repeated Insight.")
-    return {"legal": not reasons and not manual, "gm": bool(manual) and not reasons,
-            "needs_choice": picked["needs_choice"], "parameters": picked["parameters"],
-            "reasons": reasons + [f"GM confirmation needed: {v}" for v in manual]}
+    return {"legal": not reasons, "needs_choice": picked["needs_choice"], "parameters": picked["parameters"], "reasons": reasons}
 
 
 def widen_pools(sheet: dict[str, Any], insight_id: str) -> None:

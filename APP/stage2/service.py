@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import uuid
+from collections import Counter
 from copy import deepcopy
 from typing import Any
 
@@ -24,7 +25,7 @@ from stage2.authority_contract import (
 )
 from stage2 import ability_changes
 from stage2.formulas import FormulaError, evaluate_formula
-from stage2.insight_authority import insight_occurrence_index, insight_resources
+from stage2.insight_authority import insight_occurrence_index, insight_resources, need_met
 from aspect_component_authority import attach_aspect_automatic_component_receipt, normalize_aspect_automatic_components
 from creation_training_authority import (
     CREATION_TRAINING_MAX_PER_CL,
@@ -787,6 +788,8 @@ class RulesCausalStage2Service:
             cl = adv["target_cl"]
             state["current_cl"] = cl
             state["completed_levels"].append(cl)
+            for key in outputs.get("automatic_feature_record_ids", []):
+                state["record_event_ids"][key] = eid
             state["pb"] = outputs["pb"]
             state["hp"] = deepcopy(outputs["hp_after"])
             state["resources"] = deepcopy(outputs["resources_after"])
@@ -1035,6 +1038,20 @@ class RulesCausalStage2Service:
         legality = record.get("legality", {})
         for index, relation in enumerate(legality.get("prerequisites", [])):
             rel_pointer = f"{pointer}/record/legality/prerequisites/{index}"
+            if "any_of" in relation:
+                components = {row["component_id"]: row["parent_aspect_id"] for row in state["automatic_aspect_components"]}
+                owned = Counter(state["record_event_ids"].keys()) | Counter(state["cultivation_insights"])
+                owned.update(components.keys())
+                matches = need_met(relation, owned, state["ability_scores"])
+                if not matches:
+                    blockers.append(_block("PUBLISHED_PREREQUISITE_UNMET", rel_pointer, "An Insight requirement is not met in the prior causal state.", record_id=record["record_id"], prerequisite=relation))
+                    continue
+                for key in dict.fromkeys(components.get(key, key) for key in matches if isinstance(key, str)):
+                    prerequisite, issues = self._record(conn, project_id, key, rel_pointer + "/any_of", record_cache=record_cache)
+                    blockers.extend(issues)
+                    if prerequisite:
+                        bindings.append(_binding(prerequisite, "published_prerequisite", state["record_event_ids"][key]))
+                continue
             operator = relation.get("operator")
             target_id = relation.get("target_id")
             present = isinstance(target_id, str) and self._record_in_final_state(state, target_id)

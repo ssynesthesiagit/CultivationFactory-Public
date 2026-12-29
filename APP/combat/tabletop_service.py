@@ -2757,8 +2757,9 @@ class TabletopService:
         talents = self._catalog_talents()
         by_id = {row.get("canonical_talent_id"): row for row in talents}
         from . import table_growth
+        stands = table_growth.standing(sheet)
         insights = [{"id": row["canonical_insight_id"], "name": row["display_name"],
-                     "text": row["full_description"], **table_growth.insight_status(row, sheet)}
+                     "text": row["full_description"], **table_growth.insight_status(row, stands)}
                     for row in self._catalog_insights()]
         scores = table_advance.current_scores(sheet)
         key_ability = path_keys.sheet_key(sheet)
@@ -3022,24 +3023,20 @@ class TabletopService:
         self.buttons.save_advancement(project_id, saved)
 
     @serialized_write
-    def add_insight(self, project_id: str, record_id: str, *, note: str, choice: str = "",
-                    gm: bool = False) -> dict[str, Any]:
+    def add_insight(self, project_id: str, record_id: str, *, note: str, choice: str = "") -> dict[str, Any]:
         from . import table_advance, table_growth
         note = table_growth.source_note(note)
         record = next((row for row in self._catalog_insights() if row["canonical_insight_id"] == record_id), None)
         if record is None:
             raise TabletopError("TABLETOP_INSIGHT_UNKNOWN", "Choose an Insight from the rules catalog.", 400)
         sheet = self.combat._factory_owner_sheet(project_id)
-        status = table_growth.insight_status(record, sheet, choice=choice)
-        # A GM can confirm a story prerequisite/choice, not erase a hard
-        # prerequisite, uniqueness rule, or reference-only classification.
-        if not status["legal"] and not (gm and status["gm"]):
+        status = table_growth.insight_status(record, table_growth.standing(sheet), choice=choice)
+        if not status["legal"]:
             raise TabletopError("TABLETOP_ADVANCE_NOT_LEGAL", "; ".join(status["reasons"]), 409)
         saved = table_advance.normalized(self.buttons.get(project_id).get("advancement"))
         saved["insights"].append({"id": record_id, "name": record["display_name"], "text": record["full_description"],
                                   "cl": table_advance.known(sheet)["cl"], "note": note, "choice": choice.strip(),
-                                  "parameters": status["parameters"],
-                                  "gm": bool(status["gm"]), "at": table_advance.now()})
+                                  "parameters": status["parameters"], "at": table_advance.now()})
         self._save_campaign_growth(project_id, saved)
         return self.advancement(project_id)
 

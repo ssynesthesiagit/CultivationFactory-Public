@@ -127,16 +127,16 @@ def test_insight_minimum_prerequisites_uniqueness_and_repeat_limits(tmp_path):
     install(tmp_path, source=sheet(cl=1))
     s = service(tmp_path)
     with pytest.raises(TabletopError, match="level"):
-        s.add_insight(PID, INSIGHT, note="From play", gm=True)
+        s.add_insight(PID, INSIGHT, note="From play")
     with pytest.raises(TabletopError, match="Needs"):
-        s.add_insight(PID, "insight.alloy-sense-disciple", note="From play", gm=True)
+        s.add_insight(PID, "insight.alloy-sense-disciple", note="From play")
     with pytest.raises(TabletopError, match="catalog"):
         s.add_insight(PID, "insight.not-real", note="From play")
     install(tmp_path)
     s.add_insight(PID, INSIGHT, note="Mentor")
     s.add_insight(PID, INSIGHT, note="Tribulation")
     with pytest.raises(TabletopError, match="only 2"):
-        s.add_insight(PID, INSIGHT, note="Third", gm=True)
+        s.add_insight(PID, INSIGHT, note="Third")
 
 
 # Gone with STRIPALL (reference/addons/combat/ext/insights_four.py owned the
@@ -158,26 +158,35 @@ def test_insight_choice_records_owned_pool_and_refuses_unowned_pool(tmp_path):
     pool = next(row for row in bundle["actor_template"]["resources"] if row["resource_id"] == "resource:core.qi")
     assert pool["maximum"] == 30
     with pytest.raises(TabletopError, match="active Path resource"):
-        s.add_insight(PID, key, note="Another lesson", choice="Stamina", gm=True)
+        s.add_insight(PID, key, note="Another lesson", choice="Stamina")
     multi = sheet()
     multi["ability_scores_and_statistics"]["primary_resource"]["definitions"] = [{"name": "Stamina", "max": 20}]
     record = next(row for row in s.canonical_catalog.list_insights()["records"] if row["canonical_insight_id"] == key)
-    assert growth.insight_status(record, multi)["needs_choice"]
-    assert growth.insight_status(record, multi, choice="Stamina")["parameters"] == {"resource_pool": "stamina"}
+    assert growth.insight_status(record, growth.standing(multi))["needs_choice"]
+    assert growth.insight_status(record, growth.standing(multi), choice="Stamina")["parameters"] == {"resource_pool": "stamina"}
 
 
-def test_nonrepeatable_and_story_prerequisites_fail_closed():
+def test_nonrepeatable_insight_cannot_be_taken_twice():
     record = {"canonical_insight_id": "insight.synthetic-lesson", "selectable": True,
-              "raw_source_record": {"minimum_cl": 1, "repeatable": "No"}}
+              "raw_source_record": {"minimum_cl": 1, "repeatable": "No"}, "prerequisites": []}
     original = sheet()
-    assert growth.insight_status(record, original)["legal"]
+    assert growth.insight_status(record, growth.standing(original))["legal"]
     original["aspects_and_talents"]["cultivation_insight_record_ids"] = [record["canonical_insight_id"]]
-    assert not growth.insight_status(record, original)["legal"]
-    record = {**record, "canonical_insight_id": "insight.synthetic-story",
-              "prerequisites": [{"kind": "narrative_condition", "value": "a willing bonded companion"}]}
-    status = growth.insight_status(record, sheet())
-    assert not status["legal"] and status["gm"]
-    assert "GM confirmation" in status["reasons"][0]
+    assert not growth.insight_status(record, growth.standing(original))["legal"]
+
+
+def test_insight_accepts_either_path_or_score_and_names_the_missing_aspect(tmp_path):
+    catalog = service(tmp_path).canonical_catalog.list_insights()["records"]
+    record = next(row for row in catalog if row["canonical_insight_id"] == "insight.winter-tempered-body")
+    hero = sheet()
+    assert growth.insight_status(record, growth.standing(hero))["reasons"] == ["Needs Way of Ice.", "Needs Body Refining or Constitution 13."]
+    hero["aspects_and_talents"]["aspect_record_ids"] = ["tianxia.aspect.ice"]
+    constitution = next(row for row in hero["ability_scores_and_statistics"]["abilities"] if row["ability"] == "CON")
+    constitution["score"] = 13
+    assert growth.insight_status(record, growth.standing(hero))["legal"]
+    constitution["score"] = 12
+    hero["identity"]["path_ids"] = ["tianxia.path.body_refining"]
+    assert growth.insight_status(record, growth.standing(hero))["legal"]
 
 
 def test_real_http_growth_and_factory_sheet(tmp_path, monkeypatch):

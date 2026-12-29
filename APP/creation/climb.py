@@ -94,6 +94,7 @@ class Climb(Walk):
         self.stood = table_advance.path_levels(sheet)
         self.schools = entered_subpaths(sheet)
         self.subpaths, self.insights = list(self.schools.values()), list(table_growth.insight_ids(sheet))
+        self.features = list(sheet["path_and_subpath"]["path_feature_record_ids"])
         self.built = dict((sheet.get("path_and_subpath") or {}).get("feature_build_choices") or {})
         fields = {contract["acquisition"]["field"] for contract in feature_choices.contracts().values() if contract.get("acquisition")}
         self.taught = {field: list(block.get(field) or []) for field in fields}

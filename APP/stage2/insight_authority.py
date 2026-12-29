@@ -7,6 +7,7 @@ Stage 2 acquisition contract; it never extracts mechanics from rules prose.
 
 from __future__ import annotations
 
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -110,15 +111,6 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
             "source_value": deepcopy(typed.get("ability_options")),
         }
     source_authority = deepcopy(raw.get("source_authority") or typed.get("source_authority") or {})
-    prerequisite_values = raw.get("prerequisites")
-    if not isinstance(prerequisite_values, list):
-        prerequisite_ledger = typed.get("compiled_prerequisite_ledger")
-        prerequisite_values = ((prerequisite_ledger if isinstance(prerequisite_ledger, dict) else {}).get("resolved_relations") or [])
-    prerequisites = [
-        deepcopy(row)
-        for row in prerequisite_values
-        if isinstance(row, dict)
-    ]
     return {
         "authority_complete": True,
         "allowed_kinds": ["cultivation_insight_acquisition"],
@@ -127,7 +119,6 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
         "insight_authority_type": typed.get("insight_authority_type"),
         "insight_group": deepcopy(typed.get("insight_group") or {}),
         "owning_canonical_aspect_ids": deepcopy(typed.get("owning_canonical_aspect_ids") or []),
-        "typed_prerequisites": prerequisites,
         "ability_change": ability_change,
         # Kept as an explicit compatibility name for older read models.  The
         # Stage 2 runtime consumes ``ability_change`` above.
@@ -146,6 +137,18 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
     }
 
 
+def need_met(need: dict[str, Any], owned: Counter[str], scores: dict[str, int]) -> list[Any]:
+    """What meets one requirement of an Insight: each owned option as often as it is owned, each score that is high enough. Empty: not met."""
+    met, count = [], need.get("count", 1)
+    for option in need["any_of"]:
+        if isinstance(option, str):
+            met += [option] * owned[option]
+        else:
+            (name, least), = option.items()
+            met += [option] * (scores[ABILITY_NAME_TO_ID[name]] >= least)
+    return met[:count] if len(met) >= count else []
+
+
 def insight_occurrence_index(details: dict[str, Any], prior_occurrences: list[dict[str, Any]]) -> int:
     """Resolve the explicit one-based index used by repeatable Insights."""
     value = details.get("repeat_index")
@@ -158,4 +161,5 @@ __all__ = [
     "ABILITY_NAME_TO_ID",
     "compile_insight_stage2_authority",
     "insight_occurrence_index",
+    "need_met",
 ]

@@ -2021,14 +2021,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.ash",
-     "display_name": "Ash"
+     "any_of": [
+      "tianxia.aspect.ash"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2064,14 +2064,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.flowers",
-     "display_name": "Flowers"
+     "any_of": [
+      "tianxia.aspect.flowers"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2107,14 +2107,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.force",
-     "display_name": "Force"
+     "any_of": [
+      "tianxia.aspect.force"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2150,14 +2150,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.fire",
-     "display_name": "Fire"
+     "any_of": [
+      "tianxia.aspect.fire"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2193,14 +2193,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.verdant_growth",
-     "display_name": "Verdant Growth"
+     "any_of": [
+      "tianxia.aspect.verdant_growth"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2236,14 +2236,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.monkey_style",
-     "display_name": "Monkey Style"
+     "any_of": [
+      "tianxia.aspect.monkey_style"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2279,14 +2279,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.blood",
-     "display_name": "Blood"
+     "any_of": [
+      "tianxia.aspect.blood"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2322,14 +2322,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.protection",
-     "display_name": "Protection"
+     "any_of": [
+      "tianxia.aspect.protection"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2365,14 +2365,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.dreams",
-     "display_name": "Dreams"
+     "any_of": [
+      "tianxia.aspect.dreams"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2408,14 +2408,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.illusion",
-     "display_name": "Illusion"
+     "any_of": [
+      "tianxia.aspect.illusion"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2451,14 +2451,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.dark",
-     "display_name": "Dark"
+     "any_of": [
+      "tianxia.aspect.dark"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2494,14 +2494,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.yang",
-     "display_name": "Yang"
+     "any_of": [
+      "tianxia.aspect.yang"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2537,14 +2537,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.shadow",
-     "display_name": "Shadow"
+     "any_of": [
+      "tianxia.aspect.shadow"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2580,14 +2580,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.yin",
-     "display_name": "Yin"
+     "any_of": [
+      "tianxia.aspect.yin"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2623,20 +2623,21 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.source",
-     "display_name": "Source"
+     "any_of": [
+      "tianxia.aspect.source"
+     ]
     },
     {
-     "kind": "narrative_condition",
-     "operator": "requires",
-     "target_id": "tianxia.condition.unverifiable.constitution_15",
-     "value": "Constitution 15+"
+     "any_of": [
+      {
+       "constitution": 15
+      }
+     ]
     }
    ],
    "raw_source_record": {
@@ -2672,14 +2673,14 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     },
     {
-     "kind": "aspect",
-     "target_id": "tianxia.aspect.sword",
-     "display_name": "Sword"
+     "any_of": [
+      "tianxia.aspect.sword"
+     ]
     }
    ],
    "raw_source_record": {
@@ -2715,9 +2716,9 @@
    },
    "prerequisites": [
     {
-     "kind": "path",
-     "target_id": "tianxia.path.body_refining",
-     "display_name": "Body Refining"
+     "any_of": [
+      "tianxia.path.body_refining"
+     ]
     }
    ],
    "raw_source_record": {

@@ -764,7 +764,6 @@ class CoreCatalogImporter:
                 "record_id": insight["canonical_insight_id"],
                 "canonical_id": insight["canonical_insight_id"],
                 "display_name": insight["display_name"],
-                "source_prerequisites_text": raw.get("prerequisites"),
                 "prerequisites": insight.get("prerequisites") or [],
                 "insight_authority_type": insight["insight_authority_type"],
                 "insight_group": insight["insight_group"],
@@ -789,8 +788,7 @@ class CoreCatalogImporter:
                 raw=raw,
                 summary=_summary(raw),
                 dependencies=_string_list(insight.get("owning_canonical_aspect_ids") or []) + [
-                    relation["target_id"] for relation in insight.get("prerequisites") or []
-                    if isinstance(relation, dict) and isinstance(relation.get("target_id"), str)
+                    key for need in insight["prerequisites"] for key in need["any_of"] if isinstance(key, str)
                 ],
                 acquisition_channels=["cultivation-insight-selection"] if selectable else ["reference-only"],
                 unresolved_notes=[] if selectable else ["This retained source concept is not selectable."],

@@ -1016,7 +1016,7 @@ def create_app(
 
     @app.post("/api/tabletop/characters/{project_id}/advancement/insight")
     def tabletop_advance_insight(project_id: str, body: TabletopInsightRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.add_insight(project_id, body.record_id, note=body.note, choice=body.choice, gm=body.gm))
+        return _tabletop(lambda: tabletop.add_insight(project_id, body.record_id, note=body.note, choice=body.choice))
 
     @app.post("/api/tabletop/characters/{project_id}/advancement/immortal-art")
     def tabletop_advance_immortal_art(project_id: str, body: TabletopImmortalArtRequest) -> dict[str, Any]:

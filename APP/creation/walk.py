@@ -83,6 +83,7 @@ class Walk:
         self.have: dict[str, Any] = {"cl": 1, "pb": 2, "paths": [], "aspects": set(), "talents": set()}
         self.insights: list[str] = []
         self.subpaths: list[str] = []
+        self.features: list[str] = []  # what its Paths and Subpaths have taught it
         self.stood: dict[str, int] = {}  # the level of each Path
         self.scores = numbers(self.wanted.get("scores", []))
         self.built: dict[str, dict[str, str]] = {}
@@ -272,6 +273,7 @@ class Walk:
             for level in passed:
                 self.stood[path_id] = level
                 for row in level_features(self.rules, [path_id], schools, level):
+                    self.features.append(row["canonical_id"])
                     self.pick_feature("path", row, cl)
 
     def subpath(self, path_id: str, cl: int) -> None:
@@ -302,12 +304,12 @@ class Walk:
             self.slot("path", "foundation", "Foundation", self.menus.foundations(), level=cl, why=lambda key: None if verdicts[key]["legal"] else sentence(verdicts[key]["reasons"]))
 
     def advance(self, cl: int) -> None:
-        sheet = self.insight_sheet()
+        stands = self.standing()
         verdicts: dict[str, str | None] = {}
 
         def why(record_id: str) -> str | None:
             if record_id not in verdicts:
-                verdicts[record_id] = self.why_insight(record_id, sheet) if record_id in self.menus.insights else self.why_inheritance(record_id)
+                verdicts[record_id] = self.why_insight(record_id, stands) if record_id in self.menus.insights else self.why_inheritance(record_id)
             return verdicts[record_id]
 
         others = [*self.insights_at(cl, why), *(self.menus.inheritances if cl > 20 else ())]
@@ -556,23 +558,26 @@ class Walk:
         refused = path_access.blocked(record_id, self.have["paths"], owned_ids=self.have["talents"])
         return sentence([refused]) if refused else None
 
-    def why_insight(self, record_id: str, sheet: dict[str, Any]) -> str | None:
+    def why_insight(self, record_id: str, stands: dict[str, Any]) -> str | None:
         record = self.menus.insights[record_id]["record"]
         if (record.get("minimum_cl") or 1) > self.have["cl"]:
             return f"Needs level {record['minimum_cl']}."
-        status = table_growth.insight_status(record, sheet)
+        status = table_growth.insight_status(record, stands)
         return None if status["legal"] else sentence(status["reasons"])
 
-    def insight_sheet(self) -> dict[str, Any]:
+    def standing(self) -> dict[str, Any]:
+        """What the character brings to the list of Insights at this point of the walk."""
         names = [{"name": resource_name(resource["resource_id"])} for path_id in self.have["paths"]
                  for resource in published_path_records()[path_id]["compatibility"]["factory"]["stage2_authority"]["resources"]]
-        return {
+        return table_growth.standing({
             "identity": {"cultivation_level": self.have["cl"], "path_ids": self.have["paths"], "proficiency_bonus": self.have["pb"]},
             "aspects_and_talents": {"aspect_record_ids": sorted(self.have["aspects"]), "learned_talent_record_ids": sorted(self.have["talents"]),
-                                    "cultivation_insight_record_ids": list(self.insights), "cultivation_insight_occurrences": [{"insight_id": key} for key in self.insights]},
-            "path_and_subpath": {"subpath_record_ids": self.subpaths},
-            "ability_scores_and_statistics": {"primary_resource": {"name": names[0]["name"] if names else "", "definitions": names}},
-        }
+                                    "cultivation_insight_record_ids": list(self.insights), "cultivation_insight_occurrences": [{"insight_id": key} for key in self.insights], **self.taught,
+                                    "automatic_aspect_component_record_ids": [key for aspect_id in sorted(self.have["aspects"]) for key in table_advance.base_ability_index().get(aspect_id, []) if key in self.have["talents"]]},
+            "path_and_subpath": {"subpath_record_ids": self.subpaths, "path_feature_record_ids": self.features, "feature_build_choices": self.built},
+            "ability_scores_and_statistics": {"primary_resource": {"name": names[0]["name"] if names else "", "definitions": names},
+                                              "abilities": [{"ability": key, "score": score} for key, score in self.scores.items()]},
+        })
 
     def learn_aspect(self, aspect_id: str) -> None:
         if aspect_id in self.have["aspects"]:
@@ -623,8 +628,8 @@ class Walk:
             "talents": {key: state(key, self.why_talent) for key in self.near()},
         }
         if self.have["paths"] and self.level >= RISE_LEVELS[0]:
-            sheet = self.insight_sheet()
-            lists["insights"] = {**{key: state(key, lambda key: self.why_insight(key, sheet)) for key in self.menus.insights},
+            stands = self.standing()
+            lists["insights"] = {**{key: state(key, lambda key: self.why_insight(key, stands)) for key in self.menus.insights},
                                  **{row["id"]: state(row["id"], self.why_inheritance) for row in self.menus.inheritances}}
         if self.have["paths"]:
             self.suggest(lists)

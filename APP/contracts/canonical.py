@@ -165,7 +165,10 @@ def core_catalog_record(projection: dict[str, Any], *, pack_hash: str) -> dict[s
     authority = str(projection.get("authority") or "unresolved")
     selected_authority = bool(projection.get("selected_authority", True))
     notes = list(projection.get("unresolved_normalization_notes") or [])
-    prereqs, retained_prereqs = _normalise_prerequisites(projection.get("prerequisites"))
+    if content_type == "cultivation_insight":
+        prereqs, retained_prereqs = projection["prerequisites"], []
+    else:
+        prereqs, retained_prereqs = _normalise_prerequisites(projection.get("prerequisites"))
     grants, retained_grants = _normalise_grants(projection.get("grants"))
     execution = _normalise_execution(projection.get("execution_records"), record_id)
     channels = _unique_strings(projection.get("acquisition_channels") or [])
