@@ -1,4 +1,5 @@
 """Synthetic equipment and table helpers shared by sheet and armour tests."""
+from tests.table_act_support import menu_aim
 from pathlib import Path
 from combat.factory_compiler import compile_character
 from combat.gate2_runtime_models import ActionIntent
@@ -94,7 +95,7 @@ def _table_match(tmp_path, bundle):
     state = table.state(mid)
     if state["menu"]["actor_id"] != ME:
         menu = state["menu"]
-        assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"])["status"] == "COMMITTED"
+        assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], source='system:combat.turn')["status"] == "COMMITTED"
     return combat, table, mid
 
 
@@ -103,6 +104,6 @@ def _table_do(table, mid, name):
     option = next(o for g in state["menu"]["actions"] for o in g["options"]
                   if o["label"] == name)
     return table.act(mid, option["candidate_id"], state["menu"]["decision_id"],
-                     state["menu"]["state_version"], state["last_sequence"])
+                     state["menu"]["state_version"], state["last_sequence"], **menu_aim(state['menu'], option['candidate_id']))
 
 

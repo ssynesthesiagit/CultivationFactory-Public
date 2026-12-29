@@ -26,7 +26,7 @@ def test_80ft_table_sight_clears_building_and_object_after_commit_reload(tmp_pat
     assert target_id in initial['fog_perception'][viewer_id]['creatures']
     menu = initial['menu']
     assert table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'],
-                     initial['last_sequence'])['status'] == 'COMMITTED'
+                     initial['last_sequence'], source='system:combat.turn')['status'] == 'COMMITTED'
     cold = CombatService(APP, tmp_path)
     engine = cold._load_session(mid).engine
     viewer, target = (engine.state.actors[a] for a in (viewer_id, target_id))
@@ -84,7 +84,7 @@ def test_table_roof_binds_on_commit_and_cold_reload_without_revealing_interior(t
         assert state['fog_geometry']['roofs']==[{'x':x,'y':3,'top_ft':23} for x in (4,5)]
         menu=state['menu']
         assert current.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],
-                           state['last_sequence'])['status']=='COMMITTED'
+                           state['last_sequence'], source='system:combat.turn')['status']=='COMMITTED'
 
 
 def test_80ft_viewer_sees_tall_object_top_but_not_near_ground_behind_it(tmp_path):

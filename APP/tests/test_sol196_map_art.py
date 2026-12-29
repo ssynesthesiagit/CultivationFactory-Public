@@ -57,7 +57,7 @@ def test_props_do_their_rule_in_the_fight_and_survive_a_cold_reload(tmp_path):
     assert _moves(state["menu"]) == _moves(other["menu"]) and _moves(state["menu"])
     assert state["fog_perception"] == other["fog_perception"]
     menu = state["menu"]
-    assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], [])["status"] == "COMMITTED"
+    assert table.act(mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], [], source='system:combat.turn')["status"] == "COMMITTED"
     cold = CombatService(ROOT, tmp_path / "props")
     assert replays(cold._load_session(mid))
     assert TabletopService(cold, tmp_path / "props").state(mid, fog=True)["map"]["props"] == state["map"]["props"]

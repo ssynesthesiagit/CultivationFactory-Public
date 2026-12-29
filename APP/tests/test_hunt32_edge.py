@@ -1,4 +1,5 @@
 """Spatial Edge's printed level table through table commit, reload and replay."""
+from tests.table_act_support import menu_aim
 import pytest
 
 from combat.factory_compiler import compile_character
@@ -105,7 +106,7 @@ def act(table, mid, label=None, target=None, answers=()):
         cid = option["candidate_id"]
     else:
         cid = menu["end_turn"]
-    return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers))
+    return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers), **menu_aim(menu, cid))
 
 
 def reload(combat, tmp_path, mid):

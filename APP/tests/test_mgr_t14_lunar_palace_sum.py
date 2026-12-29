@@ -35,7 +35,7 @@ def setup(tmp_path, cl=5, key_score=8, hold_temp_hp=False):
 
 
 def use(combat, table, mid, name, target=None):
-    settle(table, mid, candidate(combat, mid, name, target=target).candidate_id)
+    settle(table, mid, candidate(combat, mid, name, target=target))
 
 
 def grants(engine, actor=OWNER):

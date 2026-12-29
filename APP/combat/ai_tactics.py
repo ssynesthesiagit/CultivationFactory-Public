@@ -89,6 +89,29 @@ def _found(engine, actor, action, rows, foes):
     return list(found)
 
 
+def _jumps(engine, actor, action, rows, foes, aimed):
+    """Damage to other known enemies, measured from the foe aimed at."""
+    from .extra_targets import _chain, _pick
+    from .factory_compiler import _expected_damage, _other_targets
+    from .typed_executor import Context
+
+    typed = action.parameters["typed"]
+    pool = [engine.state.actors[foe.entity_id] for foe in foes]
+    found = {}
+    for row in rows:
+        if not _other_targets(row, typed["numbers"]):
+            continue
+        damage = _expected_damage(row.get("effects") or [], typed["numbers"])
+        if not damage:
+            continue
+        for first in pool:
+            if first.entity_id in aimed:
+                ctx = Context(engine, actor, action, None, typed, [first], first)
+                others = (_chain if row.get("chain") else _pick)(ctx, row, preview=pool)
+                found.setdefault(first.entity_id, {}).update((other.entity_id, damage) for other in others)
+    return found
+
+
 def _one_hostile(value):
     """Scoring-only recipient projection for one perceived hostile in an area.
 
@@ -483,6 +506,11 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 **({"harms_friend": True} if aid in friendly and action.target_kind != "SELF" and not typed.get("area") and (
                     _works_against(typed["effects"]) if effects else strike) else {}),
             }
+            if aid in offered and "extra_targets" in kinds and action.target_kind == "HOSTILE_ENTITY" and damage:
+                aimed = {key for c in candidates if c.source_definition_id == aid for key in c.target_ids}
+                if jumps := _jumps(engine, actor, action, effects, foes, aimed):
+                    actions[aid]["jumps"] = jumps
+                    actions[aid].pop("pulses", None)
             if actions[aid].get("uses") and weapon_allowed(engine, actor, action) is True:
                 # Both weapons are in hand. The matching lead attack still
                 # has to set the turn flag before the reply can be selected.

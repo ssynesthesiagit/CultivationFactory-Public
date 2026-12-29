@@ -259,6 +259,8 @@ APP/tests/test_retired_maps.py	Retired maps unpickable for new fights; sealed fi
 APP/tests/test_review_sw-chains.py	Printed Chains corrections resolve in isolated fights	APP/authority/bible/02_aspects_of_the_dao/13_chains.md:96
 APP/tests/test_review_sw-death.py	Death, Destruction and Disease abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/16_death.md:93
 APP/tests/test_review_sw-dreams.py	Dreams, Drunken Style and Dual Wielding abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/19_dreams.md:102
+APP/tests/test_review_sw-lightning.py	A line only triples its damage against a construct	APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:98
+APP/tests/test_review_sw-lightning.py	The bolt counts each foe once, including a third reached only from the second	APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:68
 APP/tests/test_review_sw-lightning.py	Lightning, Magma and Metal abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/44_lightning.md:81
 APP/tests/test_review_sw-water.py	Water, Wax and Weapons abilities follow printed text	APP/authority/bible/02_aspects_of_the_dao/79_water.md:84
 APP/tests/test_rider_utility_ai_choices.py	Published rider hints change real AI choices in saved fights	APP/combat/factory_compiler.py:_with_rider_utility
@@ -278,7 +280,7 @@ APP/tests/test_sheet_qa.py	Owner sheet shows grants and rules plainly, no intern
 APP/tests/test_sheet_worn_armour_matches_fight.py	Sheet armour class and speed match the fight numbers	APP/combat/armour.py:sheet_facts
 APP/tests/test_shield_possession_and_armor.py	Dropped, broken or taken shields stop granting armour class	APP/combat/armour.py:shield_bonus_held
 APP/tests/test_silenced.py	Silenced fighters lose voiced abilities and concentration suffers	APP/combat/speech.py:silenced
-APP/tests/test_single_intent_check.py	Single table click validates against the full legal menu	APP/combat/gate5_service.py:_candidate_for_click
+APP/tests/test_single_intent_check.py	A cold press rebuilds only its source and matches the full legal menu	APP/combat/gate5_service.py:_candidate_for_click
 APP/tests/test_sky_sovereign_flight.py	Sky-Sovereign grants fly speed eighty with hover, not walking speed	APP/authority/bible/02_aspects_of_the_dao/01_air.md:189
 APP/tests/test_sol117_modifier_choices.py	Free ask on hit riders do not gate composed attacks	APP/combat/tabletop_service.py:preview_composition
 APP/tests/test_sol132r1_table_regressions.py	Concealment resolves before paid fate choices at the table	APP/combat/targeting.py:concealment_percent
@@ -572,3 +574,4 @@ APP/tests/test_words5_b.py	A bend does not hit the corner twice; Distance, decla
 APP/tests/test_words5_c.py	Terrain follows the full union of aimed lines	APP/combat/extra_targets.py:_aimed_shape; APP/combat/granted_movement.py:reposition; APP/combat/typed_executor.py:block_healing; APP/combat/typed_executor.py:stated_expiry; APP/combat/typed_reactions.py:_qualified_ac; APP/combat/typed_executor.py:_bore_mark; APP/combat/zones.py:wall_cells_for
 APP/tests/test_words5_e.py	A passenger lands only on the remaining route	APP/combat/granted_movement.py:_take_step and set_down; split_step shares one movement allowance; effect_choose_from.return_choices ends exact grants; mark_limits.needs_enough counts released reserves only; typed_executor shared_event reuses only this event’s save; motion.parallel_routes restricts companion edges; kept_kinds.use original preserves the other owner; joined_areas.inside_ring excludes edges; item_uses.attune grants power only while borne and restores suppression on expiry
 APP/tests/test_words5_n.py	Path bonuses and treasures: Sunder bonus, multi-weapon bind, paid Aspect reach/magic, Focus alternative price, spirit defense bypass, split damage and music through silence	APP/combat/effect_endings.py:by_damage_margin; APP/combat/effect_kinds.py:chosen_weapon; APP/combat/attack_reach.py:maximum; APP/combat/factory_compiler.py:upgraded; APP/combat/typed_reactions.py:_defenses; APP/combat/typed_executor.py:_split_type; APP/combat/speech.py:_through_silence
+APP/tests/test_single_intent_check.py	A self hop lands once on the same legal map cells	APP/combat/paid_relocation.py:chooses_landing

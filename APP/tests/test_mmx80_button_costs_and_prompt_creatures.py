@@ -23,6 +23,7 @@ Display only throughout: no cost, gate, candidate id or state hash is touched, s
 replays are unchanged.
 """
 
+from tests.table_act_support import menu_aim
 import re
 from pathlib import Path
 
@@ -382,7 +383,7 @@ def test_the_button_cost_survives_a_table_commit_and_reload(tmp_path):
     candidate_id = group["options"][0]["candidate_id"]
     answers: list[dict] = []
     for _ in range(20):
-        result = table.act(match_id, candidate_id, menu["decision_id"], menu["state_version"], 0, answers)
+        result = table.act(match_id, candidate_id, menu["decision_id"], menu["state_version"], 0, answers, **menu_aim(menu, candidate_id))
         if result["status"] == "COMMITTED":
             break
         assert result["status"] == "REACTION_REQUIRED", result

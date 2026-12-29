@@ -1,4 +1,5 @@
 """Small persisted table fixtures for hunt 28; no owner data or browsers."""
+from tests.table_act_support import menu_aim
 import json
 
 from tests.persistence_support import replays
@@ -83,7 +84,7 @@ def fixture(tmp_path, talents, *, cp=30, borrowed=False, foe_kit=False, legacy_p
 def act(table, mid, cid, answers=()):
     state = table.state(mid)
     menu = state['menu']
-    return table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], list(answers))
+    return table.act(mid, cid, menu['decision_id'], menu['state_version'], state['last_sequence'], list(answers), **menu_aim(menu, cid))
 
 
 def owner_turn(table, mid, *, next_turn=False):

@@ -148,7 +148,7 @@ def candidate_menu(table, engine, candidates, actor_id):
     names = {a.entity_id: a.display_name for a in engine.state.actors.values()}
     definitions = {source: action.display_name for source, action in engine.action_catalog.items()}
     menu = table._menu({"context": context, "control_mode": "MANUAL"}, names, definitions, engine=engine)
-    table._menu_descriptions(menu, engine)
+    table._menu_descriptions(menu, engine, choosing=True)
     table._round_areas(menu, engine)
     return menu
 
@@ -181,7 +181,7 @@ def check(table, match_id, payload, candidate_id, option_ids, after=0, reactions
     return table._prepare_action(match_id, intent, after, reactions, session=session, projected_engine=probe)
 
 
-def commit(table, match_id, payload, candidate_id, after, reactions, option_ids):
+def commit(table, match_id, payload, candidate_id, after, reactions, option_ids, *, source, destination):
     """One HTTP submission: validate the draft, journal settings, submit combat.
 
     The free standing settings and combat action retain separate durable journal
@@ -198,10 +198,12 @@ def commit(table, match_id, payload, candidate_id, after, reactions, option_ids)
     previous = next((r for r in session.mechanical._records if r["record_type"] == "PREPARE"
                      and r["intent"]["intent_id"] == intent_id), None)
     if previous is None:
-        resolve_draft(table, match_id, payload, candidate_id, option_ids)
+        _, chosen = resolve_draft(table, match_id, payload, candidate_id, option_ids)
+        source = chosen.source_definition_id
+        destination = chosen.destination.model_dump(mode="json") if chosen.destination else None
     receipt = match_batch(table, match_id, payload["actor_id"], payload["sources"], request_id, kind=COMPOSITION_KIND)
     session = table.combat._load_session(match_id)
     engine = session.engine
     decision_id = f"decision:{engine.state.state_version}:{payload['actor_id']}:{engine.state.event_sequence}"
     return table._act_locked(match_id, candidate_id, decision_id, receipt["state_version"], after, reactions,
-                     option_ids=option_ids, defer_menu=True)
+                     source=source, destination=destination, option_ids=option_ids, defer_menu=True)

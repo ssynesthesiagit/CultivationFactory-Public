@@ -1,4 +1,5 @@
 """One saved session and one square choice per table action (SPEEDSEAM1)."""
+from tests.table_act_support import row_aim
 import inspect
 
 
@@ -63,7 +64,7 @@ def test_area_picker_answer_then_commit_does_not_rechoose(tmp_path, monkeypatch)
     menu = table.state(mid)['menu']
     root = next(c for c in combat._legal_candidates(table.fights.session(mid))
                 if c.metadata.get('placement_picker') and 'Gather Current: Press' in c.display_name)
-    first = table.act(mid, root.candidate_id, menu['decision_id'], menu['state_version'], 0)
+    first = table.act(mid, root.candidate_id, menu['decision_id'], menu['state_version'], 0, **row_aim(root))
     assert first['status'] == 'REACTION_REQUIRED'
     prompt = first['reaction']
     assert prompt['context']['reaction_source_id'] == placement_menu.CHOICE
@@ -81,7 +82,7 @@ def test_area_picker_answer_then_commit_does_not_rechoose(tmp_path, monkeypatch)
         return selected
 
     monkeypatch.setattr(needle, 'ask', capture_ask)
-    result = table.act(mid, root.candidate_id, menu['decision_id'], menu['state_version'], 0, [answer])
+    result = table.act(mid, root.candidate_id, menu['decision_id'], menu['state_version'], 0, [answer], **row_aim(root))
     assert result['status'] == 'COMMITTED'
     # The square is already bound into the intent, so the continuation does
     # not ask the picker again; the supplied option is the chosen square.

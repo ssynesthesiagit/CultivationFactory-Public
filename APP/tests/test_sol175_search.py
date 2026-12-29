@@ -1,4 +1,5 @@
 """Search uses the real table journal and never an unseen enemy location."""
+from tests.table_act_support import row_aim
 import pytest
 
 from combat import ai_search, target_knowledge
@@ -56,7 +57,7 @@ def test_search_commits_and_reloads_then_normal_combat_resumes(tmp_path):
         assert choice.record.scored_alternatives[0].components[0].component == 'search_unknown_opponent'
         state = table.state(mid)
         assert table.act(mid, choice.intent.candidate_id, c.decision_id, c.state_version,
-                         state['last_sequence'])['status'] == 'COMMITTED'
+                         state['last_sequence'], **row_aim(next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)))['status'] == 'COMMITTED'
         moved += 1
         e = combat._load_session(mid).engine
         assert ai_search.saved_policy(e.events) == 1
@@ -189,7 +190,7 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     c = context(e)
     state = table.state(mid)
     assert table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version,
-                     state['last_sequence'])['status'] == 'COMMITTED'
+                     state['last_sequence'], **row_aim(next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)))['status'] == 'COMMITTED'
     e = combat._load_session(mid).engine
     assert e.state.actors[LEFT].position == Position(x=15, y=11)
     assert not target_knowledge.located(e, e.state.actors[LEFT], e.state.actors[RIGHT])
@@ -202,7 +203,7 @@ def test_later_sighting_renews_previously_travelled_goal_after_table_reload(tmp_
     assert max(abs(widened.destination.x - 15), abs(widened.destination.y - 11)) > 0
     state = table.state(mid)
     assert table.act(mid, c.search_move_candidate_id, c.decision_id, c.state_version,
-                     state['last_sequence'])['status'] == 'COMMITTED'
+                     state['last_sequence'], **row_aim(next(row for row in c.legal_candidates if row.candidate_id == c.search_move_candidate_id)))['status'] == 'COMMITTED'
     assert act(table, mid, 'end')['status'] == 'COMMITTED'
     turn(table, mid, LEFT)
     combat, table, e = reload()

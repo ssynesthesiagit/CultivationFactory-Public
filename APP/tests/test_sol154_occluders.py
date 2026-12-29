@@ -204,7 +204,7 @@ def test_bamboo_road_table_perception_commit_reload_and_policy(tmp_path):
             assert (b.entity_id in answer['creatures'])==target_knowledge.can_see(e,a,b)
     # A real table transaction, then cold reload and mechanical replay.
     menu=state['menu']
-    assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],state['last_sequence'],[])['status']=='COMMITTED'
+    assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],state['last_sequence'],[], source='system:combat.turn')['status']=='COMMITTED'
     loaded=CombatService(ROOT,tmp_path)._load_session(mid)
     assert loaded.engine.grid.occluder_policy==CROSS_POLICY
     assert loaded.engine.grid.centerline_cells==e.grid.centerline_cells

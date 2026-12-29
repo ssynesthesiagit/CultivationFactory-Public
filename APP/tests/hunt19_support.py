@@ -1,4 +1,5 @@
 """Synthetic portable characters for hunt19 table commit/reload regressions."""
+from tests.table_act_support import menu_aim
 import json
 
 from combat.gate5_service import CombatService
@@ -43,7 +44,7 @@ def send(table, mid, label, *, target=None):
     group = next(g for g in menu['actions'] if g['label'] == label)
     option = next(o for o in group['options'] if target is None or o['target_ids'] == [target])
     return lambda answers: table.act(mid, option['candidate_id'], menu['decision_id'], menu['state_version'],
-                                    state['last_sequence'], answers)
+                                    state['last_sequence'], answers, **menu_aim(menu, option['candidate_id']))
 
 
 def reload(combat, tmp_path, mid):

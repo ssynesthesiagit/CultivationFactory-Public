@@ -113,8 +113,6 @@ def hops(ctx: Any, row: dict[str, Any]) -> None:
 
 
 def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
-    from .event_filters import _in_state
-
     if mark := row.get("split_attack"):  # an answer to technique_used; only double its strikes, not payment or benefits
         from .typed_executor import bears_mark, run_effects
 
@@ -149,14 +147,21 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
                 cast.targets[:] = _area_targets(ctx.engine, cast.actor, aim, cast.typed["area"], typed=cast.typed)
             cast.target = cast.targets[0] if len(cast.targets) == 1 else None
         return
+    _chain(ctx, row)
+
+
+def _chain(ctx, row, preview=None):
+    from .event_filters import _in_state
+
     reached = [ctx.target]
     for _ in range(_count(ctx, row, len(ctx.engine.state.actors))):
-        chosen = _pick(replace(ctx, target=reached[-1], targets=[reached[-1]]), {**row, "count": 1}, reached)
+        chosen = _pick(replace(ctx, target=reached[-1], targets=[reached[-1]]), {**row, "count": 1}, reached, preview=preview)
         if not chosen:
-            return
+            break
         reached += chosen
         if row.get("stops_unless") and not _in_state(ctx.engine, ctx.actor, chosen[0], row["stops_unless"]):
-            return
+            break
+    return reached[1:]
 
 
 def _burst_center(ctx: Any, burst: dict[str, Any], inside=None) -> Any:
@@ -371,7 +376,7 @@ def fits(engine: Any, actor: Any, other: Any, row: dict[str, Any]) -> bool:
     return not asked or any(_in_state(engine, actor, other, state) for state in ([asked] if isinstance(asked, str) else asked))
 
 
-def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> list[Any]:
+def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None, preview=None) -> list[Any]:
     """``each: true`` resolves the effects separately for each chosen target, e.g. one area per bearer."""
     from . import needle, stealth
     from .event_filters import walked_routes
@@ -508,6 +513,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
     if row.get("held"):  # whoever the user holds in a space of its own
         ctx.damage_cache["_reaches_held"] = True
     pool = list(ctx.targets) if row.get("area_only") else list(engine.state.actors.values())
+    if preview is not None:
+        pool = preview
     if row.get("captive"):
         from .object_interaction import bound
 
@@ -564,6 +571,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         count = min(count, len(mine) - pair.get("leave", 0))
     if count <= 0 or not options:
         return []
+    if preview is not None:
+        return others[:count]
     preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if opposed(other, actor)][:1]
     default_count = None
     automatic = True

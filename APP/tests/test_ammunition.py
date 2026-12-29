@@ -1,5 +1,6 @@
 """Ammunition stock is paid per actual weapon strike and survives table reload."""
 
+from tests.table_act_support import menu_aim
 from types import SimpleNamespace
 
 import pytest
@@ -155,7 +156,7 @@ def test_dropped_arrows_do_not_supply_attacks_or_ceaseless(tmp_path, talents):
     drop_id = next(group["options"][0]["candidate_id"] for group in before["menu"]["actions"]
                    if ".item_drop." in group["source_definition_id"] and "arrows" in group["label"].lower())
     assert table.act(match_id, drop_id, before["menu"]["decision_id"], before["menu"]["state_version"],
-                     before["last_sequence"], [])["status"] == "COMMITTED"
+                     before["last_sequence"], [], **menu_aim(before['menu'], drop_id))["status"] == "COMMITTED"
     loaded = combat._load_session(match_id)
     actor = loaded.engine.state.actors[LEFT]
     assert _stock(loaded.engine, actor, {"item_id": ARROWS, "tracked": True}) == 0
@@ -267,7 +268,7 @@ def test_dropping_spent_stack_between_turns_keeps_fresh_stack_available(tmp_path
     menu_group = next(group for group in state["menu"]["actions"]
                       if group["source_definition_id"] == drop_action.source_definition_id)
     result = table.act(match_id, menu_group["options"][0]["candidate_id"], state["menu"]["decision_id"],
-                       state["menu"]["state_version"], state["last_sequence"], [])
+                       state["menu"]["state_version"], state["last_sequence"], [], source=menu_group['source_definition_id'], destination=menu_group['options'][0].get('destination'))
     assert result["status"] == "COMMITTED"
     loaded = combat._load_session(match_id)
     assert _stock(loaded.engine, loaded.engine.state.actors[LEFT], {"item_id": ARROWS, "tracked": True}) == 1

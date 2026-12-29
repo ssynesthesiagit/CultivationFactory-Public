@@ -4,6 +4,7 @@ The printed clause "You gain temporary Hit Points equal to your Cultivation Leve
 Path key ability modifier" is one signed aggregate (CL5 with a -1 key modifier gives 4),
 granted once per activation -- not one grant per typed row.
 """
+from tests.table_act_support import menu_aim
 import pytest
 from combat.factory_compiler import compile_character
 from tests.h1_support import ROOT, sheet
@@ -28,7 +29,7 @@ def setup(tmp_path, cl=5, key_score=8):
 
 
 def use(combat, table, mid, name, target=None):
-    settle(table, mid, candidate(combat, mid, name, target=target).candidate_id)
+    settle(table, mid, candidate(combat, mid, name, target=target))
 
 
 def grants(engine, actor=OWNER):
@@ -116,7 +117,7 @@ def garden_match(tmp_path, *, maximum_rounds=10, seed="MGR-T14-GARDEN-CLOCK"):
         answers = []
         for _ in range(16):
             menu = table.state(mid)["menu"]
-            result = table.act(mid, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers))
+            result = table.act(mid, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers), **menu_aim(menu, candidate_id))
             if result["status"] == "COMMITTED":
                 return result
             assert result["status"] == "REACTION_REQUIRED", result

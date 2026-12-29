@@ -224,7 +224,7 @@ def technique(turn, c):
     prices = tuple(tuple(p) for p in facts.get("compiled_costs") or info.get("costs") or ())
     result = Offer("FREE" if info.get("free") else c.kind, source, prices)
     parts, log, dao = result.parts, turn.log, turn.dao
-    possible = facts.get("hostile_damage_by_id") or {}
+    possible = facts.get("hostile_damage_by_id") or (info["jumps"].get(c.target_ids[0], {}) if "jumps" in info and c.target_ids else {})
     targets = [i for i in turn.foes if i in c.target_ids or i in possible or i in info.get("finds", ())]
     weights = recipients(turn, info, c, targets)
     targets = list(weights)

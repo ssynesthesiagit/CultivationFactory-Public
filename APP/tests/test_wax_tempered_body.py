@@ -21,7 +21,7 @@ def _setup(tmp_path, insights=(INSIGHT,)):
 
 
 def _save(combat, table, mid, name, answer='USE', target=OWNER):
-    return settle(table, mid, candidate(combat, mid, name, target=target).candidate_id, choices={YIELD: answer})
+    return settle(table, mid, candidate(combat, mid, name, target=target), choices={YIELD: answer})
 
 
 def _modes(tmp_path, mid, who=OWNER):
@@ -54,14 +54,14 @@ def test_without_the_insight_there_is_no_advantage(tmp_path):
 
 def test_an_enemy_saving_against_the_owners_grapple_is_not_shaped_by_the_owners_wax(tmp_path):
     combat, table, mid = _setup(tmp_path)
-    prompts = settle(table, mid, candidate(combat, mid, 'Owner grapple', target=FOE).candidate_id, choices={YIELD: 'USE'})
+    prompts = settle(table, mid, candidate(combat, mid, 'Owner grapple', target=FOE), choices={YIELD: 'USE'})
     assert YIELD not in [p['context']['reaction_source_id'] for p in prompts], 'the owner was offered Yielding Wax for an enemy\'s save'
     assert _modes(tmp_path, mid, FOE) == ['NORMAL'], 'the enemy rolled with Disadvantage from the owner\'s Wax'
     # Same fight: a save against something else is not helped, nor is an ally's grapple save, and the use is kept.
     turn(table, mid, FOE)
     _save(combat, table, mid, 'Fright pressure')
     assert _modes(tmp_path, mid) == ['NORMAL']
-    prompts = settle(table, mid, candidate(combat, mid, 'Grapple anyone', target=ALLY).candidate_id, choices={YIELD: 'USE'})
+    prompts = settle(table, mid, candidate(combat, mid, 'Grapple anyone', target=ALLY), choices={YIELD: 'USE'})
     assert YIELD not in [p['context']['reaction_source_id'] for p in prompts], 'the owner was offered Yielding Wax for an ally\'s save'
     assert _modes(tmp_path, mid, ALLY) == ['NORMAL']
     _save(combat, table, mid, 'Grapple pressure')

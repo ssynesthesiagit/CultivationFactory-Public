@@ -1,5 +1,6 @@
 """Small persisted-table fixture shared by Hunt 48 regressions."""
 
+from tests.table_act_support import menu_aim
 import json
 
 from combat.factory_compiler import compile_character
@@ -49,7 +50,7 @@ def fixture(tmp_path, talents, *, seed, extra_foe=False, bundle_transform=None, 
 
     def send(candidate_id, answers=()):
         menu = table.state(match_id)["menu"]
-        return table.act(match_id, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers))
+        return table.act(match_id, candidate_id, menu["decision_id"], menu["state_version"], 0, list(answers), **menu_aim(menu, candidate_id))
 
     def commit(candidate_id):
         answers = []

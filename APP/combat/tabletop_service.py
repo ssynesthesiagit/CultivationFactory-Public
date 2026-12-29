@@ -1147,7 +1147,7 @@ class TabletopService:
         menu = self._menu({'control_mode': mode, 'context': {
             'decision_id': decision_id, 'state_version': state_version, 'active_actor_id': actor.entity_id,
             'legal_candidates': [c.model_dump(mode='json') for c in candidates]}}, actors, definitions, engine)
-        self._menu_descriptions(menu, engine)
+        self._menu_descriptions(menu, engine, choosing=True)
         self._round_areas(menu, engine)
         refusal = None if candidates else self._source_refusal(engine, actor, engine.action_catalog.get(source))
         result = {'decision_id': decision_id, 'state_version': state_version,
@@ -1371,7 +1371,7 @@ class TabletopService:
         return {**presentation, "zones": labelled}
 
     @staticmethod
-    def _menu_descriptions(menu: dict[str, Any] | None, engine: Any) -> None:
+    def _menu_descriptions(menu: dict[str, Any] | None, engine: Any, *, choosing=False) -> None:
         """Give every fight menu row the cost the compiled definition actually charges, for the button's cost tag.
 
         The row's ``kind`` only says which slot a candidate resolves in, and a free setting (an augment toggle, a
@@ -1401,9 +1401,12 @@ class TabletopService:
                     group["cost_label"] = _press_cost_label(action, _cost_text) + (" · text only" if text_only(row) else "")
                     if (action.parameters or {}).get("menu_parent"):
                         group["parent"] = action.parameters["menu_parent"]
-                    from .paid_relocation import action_destination_choice
-                    if action_destination_choice(engine, action) is True:
-                        group["destination_choice"] = True
+                    from .paid_relocation import chooses_landing, player_controls, self_teleport_action
+                    from .typed_executor import teleport_reach
+                    actor = engine.state.actors.get(action.owner_id)
+                    if (actor and player_controls(engine, actor) and self_teleport_action(action)
+                            and teleport_reach(engine, actor, action) is not None):
+                        group["destination_choice"] = not choosing or not chooses_landing(action)
                     # The same description laid out once by the shared formatter
                     # (combat/hover_text.py), so an ability, a Path or a Foundation
                     # reaches the table as one labelled line per printed field
@@ -1878,10 +1881,11 @@ class TabletopService:
     @_notify_driver
     @_one_at_a_time
     @_pending_writer
-    def commit_composition(self, match_id, payload, candidate_id, after, reactions=None, option_ids=None):
+    def commit_composition(self, match_id, payload, candidate_id, after, reactions=None, option_ids=None, *, source, destination=None):
         from .option_composition import commit
         try:
-            return commit(self, match_id, payload, candidate_id, after, reactions or [], option_ids)
+            return commit(self, match_id, payload, candidate_id, after, reactions or [], option_ids,
+                          source=source, destination=destination)
         except ValueError as exc:
             raise TabletopError("TABLETOP_OPTION_INVALID", str(exc), 422) from exc
 
@@ -1950,16 +1954,16 @@ class TabletopService:
     def act(self, match_id: str, candidate_id: str, decision_id: str, state_version: int, after: int,
             reactions: list[dict[str, Any]] | None = None, *, movement_path=None, movement_mode='walk', actor_id=None,
             option_ids=None, defer_menu: bool = False, menu_read: dict[str, Any] | None = None,
-            gather: bool = False, _receipt=False) -> dict[str, Any]:
+            gather: bool = False, _receipt=False, source, destination=None) -> dict[str, Any]:
         with self.combat._timed("table_action", threshold_ms=3000):
             return self._act_locked(match_id, candidate_id, decision_id, state_version, after, reactions,
                 movement_path=movement_path, movement_mode=movement_mode, actor_id=actor_id,
                 option_ids=option_ids, defer_menu=defer_menu, menu_read=menu_read, gather=gather,
-                _receipt=_receipt)
+                _receipt=_receipt, source=source, destination=destination)
 
     def _act_locked(self, match_id, candidate_id, decision_id, state_version, after, reactions=None, *,
                     movement_path=None, movement_mode='walk', actor_id=None, option_ids=None, defer_menu=False,
-                    menu_read=None, gather=False, _receipt=False):
+                    menu_read=None, gather=False, _receipt=False, source, destination=None):
         """Commit a current candidate, optionally selecting its typed choice options.
 
         Caller holds both table locks. Composition uses this after its validated
@@ -1997,6 +2001,8 @@ class TabletopService:
         if context["decision_id"] != decision_id or int(context["state_version"]) != int(state_version):
             raise TabletopError("TABLETOP_STALE", "The fight moved on; the table has refreshed.", 409)
         request = {"candidate_id": candidate_id, "decision_id": decision_id, "state_version": int(state_version), "after": int(after)}
+        if source is not None:
+            request.update(source=source, destination=destination)
         if option_ids is not None:
             request["option_ids"] = list(option_ids)
         if movement_path is not None:
@@ -2025,16 +2031,14 @@ class TabletopService:
         if route is None or route.candidate_id != candidate_id:
             clicked = self.combat._candidate_for_click(
                 session, candidate_id, decision_id=decision_id,
-                state_version=int(state_version))
+                state_version=int(state_version), source="system:combat.movement" if route else source,
+                destination=route.destination if route else destination)
             candidate = clicked.model_dump(mode='json') if clicked is not None else None
             if route is not None:
                 # Native endpoint IDs omit the path. Accept one only for the
                 # exact path and mode it currently quotes, then use the
                 # route-bound ID throughout preview, commit and replay.
-                native = clicked if (clicked is not None and clicked.kind == 'MOVE') else \
-                    self.combat._native_candidate_for_click(
-                        session.engine, candidate_id, decision_id=decision_id,
-                        state_version=int(state_version))
+                native = clicked if clicked and clicked.kind == 'MOVE' else None
                 if (native is None or native.canonical_path != route.canonical_path
                         or native.metadata.get('movement_mode', 'walk') != movement_mode):
                     raise TabletopError('TABLETOP_ROUTE_INVALID',
@@ -2182,7 +2186,7 @@ class TabletopService:
                          waypoints, after=0, movement_mode='walk', reactions=None, *, defer_menu=False, menu_read=None):
         """Normal table commit/reaction continuation for this exact waypoint route."""
         return self.act(match_id, candidate_id, decision_id, state_version, after, reactions,
-                        movement_path=waypoints, movement_mode=movement_mode, actor_id=actor_id, defer_menu=defer_menu, menu_read=menu_read)
+                        source=None, movement_path=waypoints, movement_mode=movement_mode, actor_id=actor_id, defer_menu=defer_menu, menu_read=menu_read)
 
     @_one_at_a_time
     @_pending_writer

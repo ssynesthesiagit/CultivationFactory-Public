@@ -659,7 +659,7 @@ def test_the_table_state_lists_placed_objects_with_their_facts(tmp_path):
     menu = state["menu"]
     # Objects are placed in the fight's own record by the first thing that happens in it (combat/ext/objects.py seed): the
     # human's first move does it, and the table then lists them.
-    table.act(view["match_id"], menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after)
+    table.act(view["match_id"], menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], after, source='system:combat.movement', destination=menu['moves'][0]['destination'])
     state = table.state(view["match_id"])
     shown = {row["name"]: row for row in state["objects"]}
     assert {"Wooden door", "Stone wall section"} <= set(shown)

@@ -7,6 +7,7 @@ reload leaves in the saved fight. Nothing here reaches into a plug-in's private 
 """
 from __future__ import annotations
 
+from tests.table_act_support import act
 import json
 from pathlib import Path
 
@@ -86,12 +87,6 @@ def fight(tmp_path, talents, *, victim_kit=PACK, thief_kit=PACK, seed="AUTO11F1-
     if thief_size is not None:
         play(table, mid, candidate(table, mid, "Prepare thief footprint"))
     return combat, table, mid
-
-
-def act(table, mid, candidate_id, answers=()):
-    menu = table.state(mid)["menu"]
-    return table.act(mid, candidate_id, menu["decision_id"], menu["state_version"],
-                     table.state(mid)["last_sequence"], list(answers))
 
 
 def answer_for(prompt, answer=None):

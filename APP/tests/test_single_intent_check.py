@@ -60,7 +60,7 @@ def test_stowed_weapon_grip_is_refused_by_the_single_check(tmp_path):
     with observe(engine) as observations:
         assert combat._candidate_for_click(
             session, weapon.candidate_id, decision_id=weapon.decision_id,
-            state_version=weapon.state_version) is None
+            state_version=weapon.state_version, source=source) is None
     refusal = observations[weapon.source_definition_id].get('result') or {}
     assert refusal.get('available') is False
     assert refusal.get('code') == 'CANDIDATE_UNAVAILABILITY'
@@ -72,18 +72,18 @@ def test_table_refuses_made_up_and_stale_clicks(tmp_path):
     menu = table.state(mid)['menu']
     with pytest.raises(TabletopError) as made_up:
         table.act(mid, 'candidate:000000000000000000000000', menu['decision_id'],
-                  menu['state_version'], 0, defer_menu=True)
+                  menu['state_version'], 0, defer_menu=True, source='system:combat.turn')
     assert made_up.value.code == 'TABLETOP_STALE'
     with pytest.raises(TabletopError) as stale:
         table.act(mid, menu['end_turn'], menu['decision_id'],
-                  menu['state_version'] - 1, 0, defer_menu=True)
+                  menu['state_version'] - 1, 0, defer_menu=True, source='system:combat.turn')
     assert stale.value.code == 'TABLETOP_STALE'
     # The fight is untouched by either refusal.
     assert table.state(mid)['menu']['decision_id'] == menu['decision_id']
     # A legal click with no cached menu commits.
     combat._derived.clear()
     assert table.act(mid, menu['end_turn'], menu['decision_id'],
-                     menu['state_version'], 0, defer_menu=True)['status'] == 'COMMITTED'
+                     menu['state_version'], 0, defer_menu=True, source='system:combat.turn')['status'] == 'COMMITTED'
 
 
 def test_cold_click_accepts_the_empty_menu_recovery_row(tmp_path, monkeypatch):
@@ -106,17 +106,17 @@ def test_cold_click_accepts_the_empty_menu_recovery_row(tmp_path, monkeypatch):
     menu = warm_table.state(warm_mid)['menu']
     assert menu['end_turn']
     warm = warm_table.act(warm_mid, menu['end_turn'], menu['decision_id'],
-                          menu['state_version'], 0, defer_menu=True)
+                          menu['state_version'], 0, defer_menu=True, source='system:combat.turn')
     assert warm['status'] == 'COMMITTED'
     # No cached menu for this state: the cold click must reach the same rescue.
     menu = cold_table.state(cold_mid)['menu']
     _cold(cold_combat, cold_mid)
     cold = cold_table.act(cold_mid, menu['end_turn'], menu['decision_id'],
-                          menu['state_version'], 0, defer_menu=True)
+                          menu['state_version'], 0, defer_menu=True, source='system:combat.turn')
     assert cold['status'] == 'COMMITTED'
 
 
-def test_candidate_for_click_matches_a_native_row_of_every_kind_including_composed_cells(tmp_path):
+def test_candidate_for_click_matches_a_native_row_of_every_kind_including_composed_cells(tmp_path, monkeypatch):
     """One row of every kind, with and without a cell, matches candidate_for_click field for field.
 
     Covers both the composition draft fixture after its three settings are saved
@@ -179,9 +179,35 @@ def test_candidate_for_click_matches_a_native_row_of_every_kind_including_compos
                     row.candidate_id, decision_id=row.decision_id, state_version=row.state_version)
             assert under_query is not None, (label, 'placement_query', row.candidate_id, row.source_definition_id)
             assert under_query.model_dump(mode='json') == expected, (label, 'placement_query', row.candidate_id)
-            cold = combat._candidate_for_click(
-                session, row.candidate_id, decision_id=row.decision_id, state_version=row.state_version)
+            with monkeypatch.context() as guard:
+                guard.setattr(engine, 'candidate_for_click', lambda *a, **kw: pytest.fail('searched unrelated actions'))
+                cold = combat._candidate_for_click(
+                    session, row.candidate_id, decision_id=row.decision_id, state_version=row.state_version,
+                    source=row.source_definition_id, destination=row.destination)
             assert cold is not None, (label, 'cold_service', row.candidate_id, row.source_definition_id)
             assert cold.model_dump(mode='json') == expected, (label, 'cold_service', row.candidate_id)
         # Every row hit directly without building or caching the full menu.
         assert key is None or combat._derived_get(key, 'candidates') is None
+
+
+def test_landing_menu_matches_the_picker_and_commits_once(tmp_path):
+    from combat.paid_relocation import destinations
+    from combat.typed_executor import teleport_reach
+    from tests.test_mmx108_teleport_map_pick import EMPTY_STEP
+
+    combat, table, mid = fixture(tmp_path, [EMPTY_STEP], ask=False)
+    menu = table.state(mid)['menu']
+    group = next(g for g in menu['actions'] if g['source_definition_id'].endswith(EMPTY_STEP))
+    source = group['source_definition_id']
+    group = table.expand_action(mid, source, menu['decision_id'], menu['state_version'])['actions'][0]
+    assert not group['destination_choice']
+    engine = _cold(combat, mid).engine
+    actor, action = engine.state.actors[OWNER], engine.action_catalog[source]
+    cells = destinations(engine, actor, teleport_reach(engine, actor, action), action=action)
+    assert {tuple(sorted(c.model_dump(mode='json').items())) for c in cells} == {
+        tuple(sorted(o['destination'].items())) for o in group['options']}
+    chosen = group['options'][-1]
+    result = table.act(mid, chosen['candidate_id'], menu['decision_id'], menu['state_version'], 0,
+                       source=source, destination=chosen['destination'], gather=True, defer_menu=True)
+    assert result['status'] == 'COMMITTED'
+    assert _cold(combat, mid).engine.state.actors[OWNER].position.model_dump(mode='json') == chosen['destination']

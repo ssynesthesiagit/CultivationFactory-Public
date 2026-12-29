@@ -2,6 +2,7 @@
 
 No browser, service restart, private owner fight or live model is used.
 """
+from tests.table_act_support import row_aim
 import json
 from pathlib import Path
 import subprocess
@@ -127,7 +128,7 @@ def test_map_wall_object_tree_and_raised_terrain_share_exported_geometry(tmp_pat
     assert any(r['kind']=='BLOCKED' and r['segments'] for r in geometry['lines'])
     assert not any(r['mode']=='cell' for r in geometry['volumes'])
     menu=initial['menu']
-    assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],initial['last_sequence'])['status']=='COMMITTED'
+    assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],initial['last_sequence'], source='system:combat.turn')['status']=='COMMITTED'
     after=TabletopService(CombatService(APP,tmp_path),tmp_path).state(mid,fog=True)
     assert after['fog_geometry']==geometry
     document=normalize_map({'display_name':'Lines','width_squares':12,'height_squares':12,
@@ -157,12 +158,12 @@ def test_talisman_wall_maple_shrine_copy_commit_reload_and_fog(tmp_path):
         menu = state['menu']
         if menu['actor_id'] == ids[0]:
             break
-        assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],state['last_sequence'])['status']=='COMMITTED'
+        assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],state['last_sequence'], source='system:combat.turn')['status']=='COMMITTED'
     engine = combat._load_session(mid).engine
     candidate = next(c for c in engine.legal_candidates() if c.display_name.startswith('Scripture Wall')
                      and c.destination == Position(x=4,y=6))
     state = table.state(mid)
-    assert table.act(mid,candidate.candidate_id,candidate.decision_id,candidate.state_version,state['last_sequence'])['status']=='COMMITTED'
+    assert table.act(mid,candidate.candidate_id,candidate.decision_id,candidate.state_version,state['last_sequence'], **row_aim(candidate))['status']=='COMMITTED'
     initial = table.state(mid,fog=True)
     wall = next(row for row in initial['fog_geometry']['lines'] if row['name']=='Scripture Wall')
     assert len(wall['cells']) == 4
@@ -181,6 +182,6 @@ console.log(JSON.stringify({near:fogPointVisible(4.25,6.5,12,12,[],polygons),
     assert result['near'] and not result['far']
     assert set(result['names']) == {'Scripture Wall'}
     menu = initial['menu']
-    assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],initial['last_sequence'])['status']=='COMMITTED'
+    assert table.act(mid,menu['end_turn'],menu['decision_id'],menu['state_version'],initial['last_sequence'], source='system:combat.turn')['status']=='COMMITTED'
     cold = TabletopService(CombatService(APP,tmp_path),tmp_path).state(mid,fog=True)
     assert wall in cold['fog_geometry']['lines']

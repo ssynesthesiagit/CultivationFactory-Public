@@ -1,4 +1,5 @@
 """Public synthetic FD-10 regressions: reach, real hands, and no silent buttons."""
+from tests.table_act_support import menu_aim
 import pytest
 
 from combat.factory_compiler import compile_character
@@ -39,7 +40,7 @@ def send(table, mid, source):
     menu = state["menu"]
     group = next(g for g in menu["actions"] if g["source_definition_id"] == source)
     cid = group["options"][0]["candidate_id"]
-    return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"])
+    return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], **menu_aim(menu, cid))
 
 
 def weapon_id(combat, mid):

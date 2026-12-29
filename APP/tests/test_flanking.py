@@ -54,7 +54,7 @@ def places(attacker=(4, 5), partner=(6, 5), target=(5, 5)):
 
 def attack(combat, table, mid, target, name="Unarmed Strike"):
     choice = candidate(combat, mid, name, target=target)
-    settle(table, mid, choice.candidate_id)
+    settle(table, mid, choice)
     return choice.source_definition_id
 
 
@@ -145,7 +145,7 @@ def test_a_knocked_away_reach_weapon_does_not_flank_until_it_is_picked_up(tmp_pa
     turn(table, mid, ALLY)
     pick_up = next(c for c in combat._load_session(mid).engine.legal_candidates()
                    if c.source_definition_id == weapon + ".pickup")
-    settle(table, mid, pick_up.candidate_id)
+    settle(table, mid, pick_up)
     turn(table, mid, OWNER)
     engine, mode = strike()
     assert all(c.data.get("disables_action") != weapon for c in engine.state.actors[ALLY].conditions.values())
@@ -254,7 +254,7 @@ def test_an_area_rule_removes_only_flanking_from_hostile_attacks_against_its_sid
                                  battlefield=yard(), bundle_transform=field)
     engine = reload(tmp_path, mid)
     assert flanks(engine, engine.state.actors[FOE], engine.state.actors[OWNER])
-    settle(table, mid, candidate(combat, mid, "Test footing field").candidate_id)
+    settle(table, mid, candidate(combat, mid, "Test footing field"))
     turn(table, mid, FOE)
     source = attack(combat, table, mid, OWNER)
     engine = reload(tmp_path, mid)
@@ -303,7 +303,7 @@ def test_a_typed_ranged_crossing_zone_penalizes_only_long_shots_through_it(tmp_p
 
     combat, table, mid = fixture(tmp_path, [], positions=places((6, 5), ally_at, foe_at),
                                  battlefield=yard(), bundle_transform=thicket)
-    settle(table, mid, candidate(combat, mid, "Test thicket field").candidate_id)
+    settle(table, mid, candidate(combat, mid, "Test thicket field"))
     turn(table, mid, FOE)
     source = attack(combat, table, mid, ALLY, "Practice Bow")
     engine = reload(tmp_path, mid)

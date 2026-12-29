@@ -35,7 +35,7 @@ def setup(tmp_path, cl=5, key_score=8, hold_temp_hp=False):
 
 
 def use(combat, table, mid, name, target=None):
-    settle(table, mid, candidate(combat, mid, name, target=target).candidate_id)
+    settle(table, mid, candidate(combat, mid, name, target=target))
 
 
 def grants(engine, actor=OWNER):
@@ -61,7 +61,7 @@ def test_mandala_activation_grants_signed_aggregate_once(tmp_path, cl, key_score
     assert action.economy == "BONUS_ACTION"
     assert action.resolution_kind == "TYPED"
     assert [cost for cost in action.costs if str(cost[0]).startswith("resource:uses.")]
-    settle(table, mid, row.candidate_id)
+    settle(table, mid, row)
     engine = reload(tmp_path, mid)  # commit and cold replay
     actor = engine.state.actors[OWNER]
     assert actor.temporary_hp == expected

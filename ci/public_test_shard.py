@@ -197,6 +197,8 @@ def main():
         not_run = False
         print()     # a killed pytest leaves its dots without a line break; the pipe reads names at the start of a line
         for row in result['files']:
+            if row['seconds'] is not None:      # the pipe packs the next run by these
+                print('SECONDS', row['file'].removeprefix('APP/'), row['seconds'])
             if row['status'] == 'NOT_RUN':
                 not_run = True
                 print('NOT_RUN', row['file'].removeprefix('APP/'), flush=True)

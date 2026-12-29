@@ -1326,6 +1326,8 @@ class SeatRunner:
             chosen = first["candidate_id"]
             self._plans[mid] = (identity, plan, automatic, follow_up, previous_actions)
             response = self.table.act(mid, chosen, menu["decision_id"], menu["state_version"], state["last_sequence"], [],
+                                      source={"Move": "system:combat.movement", "End turn": "system:combat.turn"}.get(
+                                          first["description"]["source"], first["description"]["source"]), destination=first["description"]["destination"],
                                       option_ids=first["description"]["options"], defer_menu=True, _receipt=True)
             self._log(mid, {"kind": "STEP", "actor_id": actor_id, "provider_id": rows[owner]["provider_id"],
                 "decision_id": menu["decision_id"], "state_version": menu["state_version"],

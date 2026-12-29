@@ -58,7 +58,7 @@ def soaked(actor):
 def test_water_whip_is_its_own_paid_bonus_action_and_moves_only_on_a_failed_save(tmp_path,case):
     # "Water Whip (Bonus Action, 30 ft, 1 CP)" (79_water.md:65): the CP is the button's own cost.
     combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=lambda b:prepare(b,save=100 if case=='save' else -100,attack=100))
-    settle(table,mid,candidate(combat,mid,'Water Whip',target=FOE).candidate_id,{'choice:needle.water_whip':'pull'})
+    settle(table,mid,candidate(combat,mid,'Water Whip',target=FOE),{'choice:needle.water_whip':'pull'})
     e=reload(tmp_path,mid); foe,owner=e.state.actors[FOE],e.state.actors[OWNER]
     # The 15-foot pull stops beside the ally at (4,6).
     assert (foe.position.x,foe.position.y)==(5 if case=='pull' else 6,6)
@@ -70,7 +70,7 @@ def test_water_whip_is_its_own_paid_bonus_action_and_moves_only_on_a_failed_save
 
 def test_water_whip_knocks_prone_and_never_grapples(tmp_path):
     combat,table,mid=fixture(tmp_path,[WHIP],bundle_transform=prepare)
-    settle(table,mid,candidate(combat,mid,'Water Whip',target=FOE).candidate_id,{'choice:needle.water_whip':'prone'})
+    settle(table,mid,candidate(combat,mid,'Water Whip',target=FOE),{'choice:needle.water_whip':'prone'})
     held={c.condition_id for c in reload(tmp_path,mid).state.actors[FOE].conditions.values()}
     assert 'condition:typed.prone' in held and 'condition:typed.grappled' not in held
 
@@ -83,7 +83,7 @@ def test_wave_burst_is_its_own_action_and_pushes_once_away_from_you(tmp_path,suc
     before=reload(tmp_path,mid)
     assert not any('Flowing Current + Wave Burst' in a.display_name for a in before.action_catalog.values())
     qi=before.state.actors[OWNER].resources['resource:core.qi']
-    prompts=settle(table,mid,candidate(combat,mid,'Wave Burst: 15-Foot Cone',at=(6,6)).candidate_id)
+    prompts=settle(table,mid,candidate(combat,mid,'Wave Burst: 15-Foot Cone',at=(6,6)))
     assert not any(p['context']['reaction_source_id']=='choice:needle.area_recipients' for p in prompts)
     e=reload(tmp_path,mid); foe,owner=e.state.actors[FOE],e.state.actors[OWNER]
     assert soaked(foe)==(not success) and foe.current_hp<foe.maximum_hp
@@ -106,7 +106,7 @@ def test_wave_burst_is_its_own_action_and_pushes_once_away_from_you(tmp_path,suc
 def test_water_shield_is_inert_without_its_compiled_owned_row(tmp_path):
     combat,table,mid=fixture(tmp_path,[],foe_position={'x':3,'y':5},foe_kit={'starting_kit':{'items':[KIT['items'][-1]]}},bundle_transform=prepare)
     turn(table,mid,FOE)
-    prompts=settle(table,mid,candidate(combat,mid,'Bi Shou (Dagger) attack',target=OWNER).candidate_id)
+    prompts=settle(table,mid,candidate(combat,mid,'Bi Shou (Dagger) attack',target=OWNER))
     assert not any(p['context']['reaction_source_id'].startswith(REACTION) for p in prompts)
     e=reload(tmp_path,mid)
     assert not any(v.source_definition_id==SHIELD for v in e.events)

@@ -24,7 +24,7 @@ def test_automatic_seat_can_choose_vanishing_without_a_model(tmp_path):
 
     combat.controller = SelectedController()
     try:
-        settle(table, mid, chosen.candidate_id, auto=True)
+        settle(table, mid, chosen, auto=True)
     finally:
         combat.controller = real
     assert held(reload(tmp_path, mid).state.actors[OWNER], "invisible")

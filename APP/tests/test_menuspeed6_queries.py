@@ -58,5 +58,5 @@ def test_table_cached_and_fresh_options_equal_across_committed_states(tmp_path):
              m['cost_ft'], m['movement_mode'], bool(m.get('can_jump_down')),
              bool(m.get('hazard_exposure'))) for m in native['moves']}
         result = table.act(mid, compact['end_turn'], compact['decision_id'], compact['state_version'],
-                           cached['last_sequence'], defer_menu=True)
+                           cached['last_sequence'], defer_menu=True, source='system:combat.turn')
         assert result['status'] == 'COMMITTED'

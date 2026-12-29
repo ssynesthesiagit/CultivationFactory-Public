@@ -1,4 +1,5 @@
 """Synthetic persisted tables for Hidden Strike and Nullifying Strike regressions."""
+from tests.table_act_support import menu_aim
 import copy
 import json
 
@@ -97,7 +98,7 @@ def send(combat, table, mid, cid, *, ai=False, pick=None, decline=None, reload_a
     for _ in range(12):
         state = table.state(mid)
         menu = state["menu"]
-        result = table.auto_step(mid, state["last_sequence"], answers) if ai else table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        result = table.auto_step(mid, state["last_sequence"], answers) if ai else table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **menu_aim(menu, cid))
         if result["status"] == "COMMITTED":
             engine = reload(combat, mid) if reload_after else None
             return (prompts, engine) if return_engine else prompts

@@ -1,5 +1,6 @@
 """Typed abilities run through the Gate 2 engine from data alone (owner 2026-09-24: combat is modular)."""
 
+from tests.table_act_support import menu_aim, row_aim
 import json
 import re
 from pathlib import Path
@@ -4141,7 +4142,7 @@ def test_choice_with_one_useful_answer_is_taken_without_a_question(tmp_path):
 
     combat, table, mid = fixture(tmp_path, ["tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus"])
     cast = candidate(combat, mid, "Rallying Song")
-    prompts = settle(table, mid, cast.candidate_id, {"choice:needle.beauty_targets": [ALLY]})
+    prompts = settle(table, mid, cast, {"choice:needle.beauty_targets": [ALLY]})
     assert [asked["context"]["reaction_source_id"] for asked in prompts] == ["choice:needle.beauty_targets"]
     assert combat._load_session(mid).engine.state.actors[ALLY].temporary_hp > 0
 
@@ -5186,7 +5187,7 @@ def test_staggering_blow_pair_cost_prompts_commits_and_replays(tmp_path):
         state = table.state(match_id)
         menu = state["menu"]
         return table.act(match_id, candidate_id, menu["decision_id"], menu["state_version"],
-                         state["last_sequence"], list(answers))
+                         state["last_sequence"], list(answers), **menu_aim(menu, candidate_id))
 
     while table.state(match_id)["menu"]["actor_id"] != IDS[0]:
         assert send(table.state(match_id)["menu"]["end_turn"])["status"] == "COMMITTED"
@@ -5276,7 +5277,7 @@ def test_needle_modifier_once_after_table_commit_reload(tmp_path, monkeypatch, c
     candidate = next(c for c in session.engine.legal_candidates()
                      if c.display_name == 'Needle Flick' and c.target_ids == (_R22_FOE,))
     assert table.act(mid, candidate.candidate_id, state['menu']['decision_id'], state['menu']['state_version'],
-                     state['last_sequence'], [])['status'] == 'COMMITTED'
+                     state['last_sequence'], [], **row_aim(candidate))['status'] == 'COMMITTED'
     fresh = CombatService(ROOT, tmp_path)
     events = last_events(fresh.persistence, mid)
     rolls = [e['payload'] for e in events if e['event_type'] == 'DAMAGE_ROLLED']
@@ -5397,7 +5398,7 @@ def test_table_and_seat_writes_after_delete_are_not_found_and_leave_no_folder(tm
     assert not session.store.match_dir.exists()
 
     with pytest.raises(TabletopError) as act_error:
-        table.act(session.match_id, "candidate", "decision", 1, 0)
+        table.act(session.match_id, "candidate", "decision", 1, 0, source='system:combat.turn')
     assert act_error.value.code == "TABLETOP_MATCH_NOT_FOUND"
     with pytest.raises(TabletopError) as cancel_error:
         table.cancel_placement(session.match_id, "candidate", "decision", 1)
@@ -6913,7 +6914,7 @@ def _probe_sd37_night_flight(tmp_path):
         combat, table, mid = fixture(tmp_path, [TALENT] if owned else [], seed='AUTO32', owner_speed=45)
         if owned:
             cast = candidate(combat, mid, 'One With The Night')
-            assert act(table, mid, cast.candidate_id)['status'] == 'COMMITTED'
+            assert act(table, mid, cast)['status'] == 'COMMITTED'
         loaded = CombatService(W2_ROOT, tmp_path)._load_session(mid)
         actor = loaded.engine.state.actors[OWNER]
         assert loaded.engine._effective_speed(actor) == 45
@@ -6926,7 +6927,7 @@ def _probe_sd37_night_flight(tmp_path):
             start = actor.position
             move = next(c for c in loaded.engine.legal_candidates() if c.destination and c.destination.z == 1
                         and (c.destination.x, c.destination.y) == (start.x, start.y))
-            assert act(table, mid, move.candidate_id)['status'] == 'COMMITTED'
+            assert act(table, mid, move)['status'] == 'COMMITTED'
             loaded = CombatService(W2_ROOT, tmp_path)._load_session(mid)
             actor = loaded.engine.state.actors[OWNER]
             assert actor.position.z == 1
@@ -6967,7 +6968,7 @@ def _probe_sd37_beast_echo_inert(tmp_path):
                 and e.source_definition_id == "passive:" + GENERATE]
 
     def hit(combat, table, mid, name="Control hit"):
-        settle(table, mid, candidate(combat, mid, name, target=FOE).candidate_id)
+        settle(table, mid, candidate(combat, mid, name, target=FOE))
 
     # Printed trigger lists beast-aspected/predator/monstrosity/spirit/demon beast, not plain Beast.
     combat, table, mid = setup(tmp_path, label="Beast")
@@ -7096,7 +7097,7 @@ def _probe_sdmerge42_damage_priority(tmp_path, monkeypatch):
 
     combat, table, mid = fixture(tmp_path, [], ask=False, bundle_transform=prepare)
     turn(table, mid, FOE)
-    settle(table, mid, candidate(combat, mid, 'Attack probe', target=OWNER).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Attack probe', target=OWNER))
     engine = reload(tmp_path, mid)
     assert any(event.event_type == 'REACTION_RESOLVED'
                and event.source_definition_id == 'test:early_guard'
@@ -7550,7 +7551,7 @@ def _sd44_sg_move(table, mid, destination):
     menu = state["menu"]
     choice = next(c for c in menu["moves"] if c["destination"] == destination)
     assert table.act(mid, choice["candidate_id"], menu["decision_id"],
-                     menu["state_version"], state["last_sequence"], [])["status"] == "COMMITTED"
+                     menu["state_version"], state["last_sequence"], [], **menu_aim(menu, choice['candidate_id']))["status"] == "COMMITTED"
 
 
 def _sd44_sg_mark_and_return(combat, table, mid, marker, ai):

@@ -7,7 +7,7 @@ SKY_SOVEREIGN = 'TAL_AIR_SKY_SOVEREIGN_INCARNATION'
 
 def test_sky_sovereign_incarnation_grants_fly_speed_and_hover_not_walking_speed(tmp_path):
     combat, table, mid = fixture(tmp_path, [SKY_SOVEREIGN], cl=17, owner_speed=30)
-    settle(table, mid, candidate(combat, mid, 'Sky-Sovereign Incarnation').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Sky-Sovereign Incarnation'))
     e = reload(tmp_path, mid)
     actor = e.state.actors[OWNER]
     assert profile(e, actor).speed_ft == 80 and profile(e, actor).hover is True

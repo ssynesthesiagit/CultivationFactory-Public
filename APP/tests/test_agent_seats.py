@@ -1,4 +1,5 @@
 """Offline model seats exercised through the real persisted table transport."""
+from tests.table_act_support import menu_aim
 import json
 import threading
 import time
@@ -155,15 +156,8 @@ def test_prompt_and_renderer_use_only_actor_fog_view(tmp_path):
     from tests.r1i_service_support import OWNER, FOE as ENEMY, SECOND, fixture as team_fixture
     combat, table, mid, send, commit = team_fixture(tmp_path, ["DARK_BASE_DARKNESS"], allies=(SECOND,), wide=True,
         positions={OWNER: {"x": 3, "y": 6}, ENEMY: {"x": 8, "y": 6}, SECOND: {"x": 21, "y": 6}})  # too far to hear it in the dark
-    # Stage the identical native square directly; the table now presents the
-    # ability's placement as a second-stage picker rather than eager rows.
-    engine = combat._load_session(mid).engine
-    darkness = next(c for c in engine.legal_candidates()
-                    if engine.action_catalog.get(c.source_definition_id)
-                    and engine.action_catalog[c.source_definition_id].display_name == 'Darkness'
-                    and c.destination is not None
-                    and (c.destination.x, c.destination.y, c.destination.z) == (6, 6, 0))
-    commit(darkness.candidate_id)
+    from tests.r1i_service_support import place
+    place(table, mid, 'Darkness', {'x': 6, 'y': 6})
     for _ in range(3):
         state = table.state(mid, fog=True)
         if state["menu"]["actor_id"] == SECOND:
@@ -269,7 +263,7 @@ def test_writer_guard_checks_seat_change_after_early_check(tmp_path):
         from combat.tabletop import TabletopError
         with pytest.raises(TabletopError, match="control changed"):
             table.act(mid, decision["context"]["legal_candidates"][0]["candidate_id"],
-                      decision["context"]["decision_id"], decision["context"]["state_version"], 0)
+                      decision["context"]["decision_id"], decision["context"]["state_version"], 0, source=decision['context']['legal_candidates'][0]['source_definition_id'], destination=decision['context']['legal_candidates'][0].get('destination'))
     finally:
         runner._local.active = False
         runner._local.expected_seats = None
@@ -389,7 +383,7 @@ def test_model_owner_answers_stamina_guard_amount_reaction(tmp_path):
     cid = next(o["candidate_id"] for o in group["options"] if ME in o["target_ids"])
     answers, prompt = [], None
     for _ in range(20):
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], table.state(mid)["last_sequence"], answers)
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], table.state(mid)["last_sequence"], answers, **menu_aim(menu, cid))
         assert result["status"] == "REACTION_REQUIRED", result
         prompt = result["reaction"]
         if prompt["context"]["reaction_source_id"] == IRON_FIST_DAMAGE_TYPE:
@@ -426,7 +420,7 @@ def test_invalid_model_amount_answer_falls_back_and_resolves(tmp_path):
     cid = next(o["candidate_id"] for o in group["options"] if ME in o["target_ids"])
     answers = []
     for _ in range(20):
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], table.state(mid)["last_sequence"], answers)
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], table.state(mid)["last_sequence"], answers, **menu_aim(menu, cid))
         assert result["status"] == "REACTION_REQUIRED", result
         if result["reaction"]["context"]["reaction_source_id"] == IRON_FIST_DAMAGE_TYPE:
             answers.append(automatic_answer(result["reaction"]))
@@ -458,7 +452,7 @@ def test_a_commit_while_the_model_thinks_is_never_overwritten_the_model_decides_
 
     def writer():                                       # a move commits and the turn stays with the model's seat
         menu = other.state(mid)["menu"]
-        raced.append(other.act(mid, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], 0)["status"])
+        raced.append(other.act(mid, menu["moves"][0]["candidate_id"], menu["decision_id"], menu["state_version"], 0, source='system:combat.movement', destination=menu['moves'][0]['destination'])["status"])
 
     def racing(provider, prompt, png):
         versions.append(combat._load_session(mid).engine.state.state_version)

@@ -1,4 +1,5 @@
 """Repeated table decisions must not walk a movement segment in circles."""
+from tests.table_act_support import row_aim
 import json
 
 from combat.gate5_service import CombatService
@@ -116,7 +117,7 @@ def move_candidate(engine, x):
 
 
 def commit_move(table, mid, candidate):
-    result = table.act(mid, candidate.candidate_id, candidate.decision_id, candidate.state_version, 0, [])
+    result = table.act(mid, candidate.candidate_id, candidate.decision_id, candidate.state_version, 0, [], **row_aim(candidate))
     assert result['status'] == 'COMMITTED', result
 
 

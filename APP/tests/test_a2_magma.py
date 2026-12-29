@@ -1,4 +1,5 @@
 """Printed Magma through table/session execution and fresh service reload."""
+from tests.table_act_support import row_aim
 import pytest
 from combat import zones
 from combat.gate5_service import CombatService
@@ -72,9 +73,9 @@ def test_ground_scaling_save_and_one_trigger_per_actual_turn(tmp_path,cl,count,s
     assert e.state.actors[RIGHT].current_hp==1000-(roll.payload['total']//2 if success else roll.payload['total'])
     assert (4,6) in zones.difficult_cells(e,e.state.actors[RIGHT])
     state=t.state(m)
-    cid=next(v.candidate_id for v in c._load_session(m).engine.legal_candidates()
+    chosen=next(v for v in c._load_session(m).engine.legal_candidates()
              if v.kind.value=='MOVE' and v.destination and (v.destination.x,v.destination.y)==(5,6))
-    settle(lambda a:t.act(m,cid,state['menu']['decision_id'],state['menu']['state_version'],state['last_sequence'],a))
+    settle(lambda a:t.act(m,chosen.candidate_id,state['menu']['decision_id'],state['menu']['state_version'],state['last_sequence'],a, **row_aim(chosen)))
     c,t,e=cold(c,m)
     assert len(events(e,'SAVE_ROLLED'))==1
     assert e.state.actors[RIGHT].movement_remaining_ft==20

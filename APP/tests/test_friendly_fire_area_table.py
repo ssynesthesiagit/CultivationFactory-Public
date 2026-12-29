@@ -30,8 +30,9 @@ def _commit_area_action(table, mid, group_name, destination, reactions=()):
                          and (c.destination.x, c.destination.y, c.destination.z)
                          == (destination["x"], destination["y"], destination.get("z", 0)))
         option = {**candidate.model_dump(mode="json"), "label": candidate.display_name}
+    option = {**option, "source_definition_id": group["source_definition_id"]}
     result = table.act(mid, option["candidate_id"], menu["decision_id"], menu["state_version"],
-                       state["last_sequence"], list(reactions))
+                       state["last_sequence"], list(reactions), source=option["source_definition_id"], destination=option.get("destination"))
     return result, option
 
 
@@ -96,7 +97,7 @@ def test_chosen_area_can_select_nobody_and_commits_no_saves(tmp_path):
         answers.append({**asked, "selection": "USE", "option_ids": []} if aim else {**asked, "selection": "DECLINE"})
         state = table.state(mid)
         result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"],
-                           state["menu"]["state_version"], state["last_sequence"], answers)
+                           state["menu"]["state_version"], state["last_sequence"], answers, source=option["source_definition_id"], destination=option.get("destination"))
         if result["status"] == "COMMITTED":
             break
     assert result["status"] == "COMMITTED", result
@@ -138,7 +139,7 @@ def test_effect_recipient_scope_commits_reloads_and_replays(tmp_path, monkeypatc
         assert result["status"] == "REACTION_REQUIRED", result
         answers.append({**result["reaction"]["context"], "selection": "DECLINE"})
         state = table.state(mid)
-        result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], answers)
+        result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"], answers, source=option["source_definition_id"], destination=option.get("destination"))
     assert result["status"] == "COMMITTED", result
     if ability.endswith(("sandstorm_field", "world_of_revealed_morning")):
         # Creatures already inside have not entered; the zone triggers on the
@@ -183,7 +184,7 @@ def test_collapsing_gap_allows_any_creature_but_automatically_chooses_enemies(tm
         assert {row["id"] for row in prompt["choice"]["options"]} == {LEFT, ALLY, RIGHT}
         state = table.state(mid)
         result = table.act(mid, option["candidate_id"], state["menu"]["decision_id"], state["menu"]["state_version"], state["last_sequence"],
-                           [{**prompt["context"], "selection": "USE", "option_ids": [ALLY]}])
+                           [{**prompt["context"], "selection": "USE", "option_ids": [ALLY]}], source=option["source_definition_id"], destination=option.get("destination"))
     assert result["status"] == "COMMITTED", result
     loaded = CombatService(ROOT, combat.userdata_root)._load_session(mid)
     saves = [event.actor_id for event in loaded.engine.events if event.event_type == "SAVE_ROLLED" and ability in event.source_definition_id]

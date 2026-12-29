@@ -76,7 +76,7 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
         if menu["actor_id"] == AI_ACTOR:
             break
         assert table.act(
-            mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"]
+            mid, menu["end_turn"], menu["decision_id"], menu["state_version"], state["last_sequence"], source='system:combat.turn'
         )["status"] == "COMMITTED"
     else:
         raise AssertionError("AI actor never received its turn")
@@ -84,7 +84,7 @@ def _setup_unseen_ally_search_state(tmp_path, monkeypatch):
     # Spend the AI's Action so its turn is open with no action left to take.
     dodge = next(group for group in menu["actions"] if group["source_definition_id"] == "system:combat.dodge")
     assert table.act(
-        mid, dodge["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], state["last_sequence"]
+        mid, dodge["options"][0]["candidate_id"], menu["decision_id"], menu["state_version"], state["last_sequence"], source=dodge['source_definition_id'], destination=dodge['options'][0].get('destination')
     )["status"] == "COMMITTED"
 
     combat.set_controller_mode(mid, actor_id=AI_ACTOR, controller_mode="LOCAL_AUTO")

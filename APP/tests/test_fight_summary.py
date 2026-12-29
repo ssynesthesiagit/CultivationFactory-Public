@@ -6,6 +6,7 @@ untouched. It replaces the deleted combat.ext event hook (combat/ext/__init__.py
 now); the fighters come from tests.h1_support.sheet, compiled from the shipped authority, and the
 table is driven through its menu exactly as a player's click would be.
 """
+from tests.table_act_support import menu_aim
 import json
 from copy import deepcopy
 from types import SimpleNamespace as NS
@@ -67,7 +68,7 @@ def act(table, mid, source):
     menu = state["menu"]
     cid = menu["end_turn"] if source == "end" else action_group(menu, source)["options"][0]["candidate_id"]
     return answering_iron_fist(lambda answers: table.act(mid, cid, menu["decision_id"], menu["state_version"],
-                                                         state["last_sequence"], answers))()
+                                                         state["last_sequence"], answers, **menu_aim(menu, cid)))()
 
 
 def answer_action(table, mid, source, pick=None):
@@ -76,7 +77,7 @@ def answer_action(table, mid, source, pick=None):
     cid = next(g["options"][0]["candidate_id"] for g in menu["actions"] if source in g["source_definition_id"])
     answers = []
     for _ in range(12):
-        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+        result = table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **menu_aim(menu, cid))
         if result["status"] == "COMMITTED":
             return result
         prompt = result["reaction"]

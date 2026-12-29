@@ -1,4 +1,5 @@
 """Synthetic Anchor/Wind Lash table fixtures; no owner sheets or engine patches."""
+from tests.table_act_support import row_aim
 import json
 
 from combat.gate5_service import CombatService, FACTORY_ACTOR_PREFIX
@@ -97,7 +98,7 @@ def push(service, table, mid, target, *, ai=False, monkeypatch=None):
     before = service._load_session(mid).engine.state.model_dump(mode="json")
     for _ in range(10):
         result = table.auto_step(mid, state["last_sequence"], answers) if ai else table.act(
-            mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers)
+            mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], answers, **row_aim(candidate))
         if result["status"] == "COMMITTED":
             loaded = CombatService(ROOT, service.userdata_root)._load_session(mid)
             assert replays(loaded)

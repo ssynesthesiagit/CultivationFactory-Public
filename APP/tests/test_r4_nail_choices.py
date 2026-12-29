@@ -1,4 +1,5 @@
 """Nail save-result choices through transactional table previews and reload."""
+from tests.table_act_support import menu_aim
 import json
 
 import pytest
@@ -40,7 +41,7 @@ def fixture(tmp_path, mids, *, seed, foe_score, configure):
 
 def send(table, mid, cid, answers=()):
     menu = table.state(mid)["menu"]
-    return table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, list(answers))
+    return table.act(mid, cid, menu["decision_id"], menu["state_version"], 0, list(answers), **menu_aim(menu, cid))
 
 def reach(table, mid, actor):
     for _ in range(8):

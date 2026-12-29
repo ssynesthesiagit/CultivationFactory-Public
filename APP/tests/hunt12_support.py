@@ -1,4 +1,5 @@
 """Synthetic Hunt 12 fights through table preview, commit and disk reload."""
+from tests.table_act_support import row_aim
 from combat.factory_compiler import compile_character
 from combat.gate4_adapters import ManualControllerAdapter
 from combat.gate5_service import CombatService
@@ -58,7 +59,7 @@ def send(combat, table, mid, chosen, answers=(), *, auto=False):
     state = table.state(mid)
     menu = state["menu"]
     return answering_iron_fist(lambda given: table.act(mid, chosen.candidate_id, menu["decision_id"], menu["state_version"],
-                                                       state["last_sequence"], given))(list(answers))
+                                                       state["last_sequence"], given, **row_aim(chosen)))(list(answers))
 
 
 def reload(tmp_path, mid):

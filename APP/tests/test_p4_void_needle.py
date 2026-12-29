@@ -70,7 +70,7 @@ def cast(tmp_path, monkeypatch, pressure, *, failed=True, hidden=False, cl=10, c
     expected_pool = "resource:core.stamina" if payment == "Stamina" else "resource:core.qi"
     from tests.iron_fist_support import answering_iron_fist
     strike = answering_iron_fist(lambda answers: table.commit_composition(
-        mid, payload, candidate_id, state["last_sequence"], answers))
+        mid, payload, candidate_id, state["last_sequence"], answers, source=base))
     result = strike([])
     answers = []
     seen_choices = set()

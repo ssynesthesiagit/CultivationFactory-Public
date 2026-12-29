@@ -6276,12 +6276,23 @@ def _with_rider_utility(action: ActionDefinition) -> ActionDefinition:
     return action.model_copy(update={"parameters": parameters}) if parameters != action.parameters else action
 
 
+def _other_targets(row, numbers):
+    """The first creature cannot be picked again for a chain or a jump to its neighbours."""
+    if row.get("type") != "extra_targets":
+        return False
+    from .typed_amounts import by_cl
+    near = by_cl(row.get("within_ft_of_first_by_cl"), numbers, row.get("within_ft_of_first"))
+    return row.get("chain") or row.get("exclude_first", near)
+
+
 def _gated_damage(effects: Any, numbers: dict[str, int]) -> list[list[Any]]:
     """[gate, average damage] for each part of the damage that only some targets take (rider_value.damage_against reads it)."""
     from .rider_value import DAMAGE_GATES
 
     parts = []
     for row in effects or ():
+        if _other_targets(row, numbers):
+            continue
         if row.get("type") in DAMAGE_GATES and row.get("applies_to") in (None, "target"):
             if amount := _expected_damage(row.get("effects") or [], numbers):
                 parts.append([{key: value for key, value in row.items() if key not in ("effects", "else")}, amount])
@@ -6292,7 +6303,7 @@ def _gated_damage(effects: Any, numbers: dict[str, int]) -> list[list[Any]]:
 
 
 def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, weapon: dict[str, Any] | None = None,
-                     source: str = "<unattributed>") -> int:
+                     source: str = "<unattributed>", others=None) -> int:
     """Average damage of the typed effects, for the combat AI's scoring.
 
     This is a damage estimate and nothing else: a rider that deals no damage (a mark, a check penalty)
@@ -6302,6 +6313,7 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
     compiled row (see ``RELIABLE_RIDER_VALUE`` and ``_replacement_summary``).
     """
     total = 0
+    secondary = [] if others is None else others
     for effect in effects:
         if not isinstance(effect, dict):
             continue
@@ -6309,6 +6321,9 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
             continue  # what it costs its user in life is no harm to anybody else
         if effect.get("deferred") and not (effect.get("type") == "extra_damage" and require_on_hit(effect, source) is not None):
             continue  # a later trigger deals nothing on use; a "when you hit" bonus counts as one use (owner 2026-09-26)
+        if _other_targets(effect, numbers):
+            secondary.append(_expected_damage(effect.get("effects") or [], numbers, weapon=weapon, source=source))
+            continue
         dice = dice_for_cl(effect.get("dice_by_cl"), numbers.get("cl")) or effect.get("dice")
         if effect.get("type") in {"damage", "extra_damage"} and isinstance(dice, dict):
             count = dice.get("count") if dice.get("count") is not None else numbers.get("pb", 0)
@@ -6323,8 +6338,9 @@ def _expected_damage(effects: list[dict[str, Any]], numbers: dict[str, int], *, 
                                                      "attack_ability_modifier": attack_mod,
                                                      "cl": int(numbers.get("cl") or 0)}.get(str(effect.get("formula") or ""), 0)
         for key in ("on_fail", "on_hit", "effects"):  # "effects" is if_marked's nested branch (owner 2026-09-26)
-            total += _expected_damage(effect.get(key) or [], numbers, weapon=weapon, source=source)
-    return total
+            total += _expected_damage(effect.get(key) or [], numbers, weapon=weapon, source=source, others=secondary)
+    # Some actions find all their victims themselves. Only then is that their damage estimate.
+    return sum(secondary) if others is None and not total else total
 
 
 # ------------------------------------------------------------------ modifiers (owner 2026-09-25)

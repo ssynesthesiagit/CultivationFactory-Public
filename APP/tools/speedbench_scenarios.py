@@ -144,13 +144,14 @@ def operation(data, mid, name, *, table=None):
             candidate = next((c for c in candidates if matches(c)), None)
             if candidate:
                 break
-        result = table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'], 0)
+        result = table.act(mid, menu['end_turn'], menu['decision_id'], menu['state_version'], 0, source='system:combat.turn')
         assert result['status'] == 'COMMITTED', result
     else:
         raise AssertionError(f'No legal {name} boundary in 16 turns')
     def act():
         args = (mid, candidate.candidate_id, menu['decision_id'], menu['state_version'], 0)
-        result = table.act(*args)
+        aim = dict(source=candidate.source_definition_id, destination=candidate.destination)
+        result = table.act(*args, **aim)
         answers = []
         for _ in range(64):
             if result['status'] != 'REACTION_REQUIRED':
@@ -160,7 +161,7 @@ def operation(data, mid, name, *, table=None):
             if prompt.get('choice'):
                 answer['option_ids'] = [prompt['choice']['options'][0]['id']]
             answers.append(answer)
-            result = table.act(*args, reactions=answers)
+            result = table.act(*args, reactions=answers, **aim)
         assert result['status'] == 'COMMITTED', result
         return {'act': result}
     return act

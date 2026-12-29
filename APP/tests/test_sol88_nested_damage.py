@@ -4,6 +4,7 @@ The fixture action installs afflictions' ordinary periodic condition without a
 menu, so bounded damage isolates dispatch rather than ability choices.
 """
 
+from tests.table_act_support import menu_aim
 import copy
 
 import pytest
@@ -54,7 +55,7 @@ def _table(tmp_path, initial_damage, periodic_damage):
 def _send(table, mid, candidate):
     state = table.state(mid)
     menu = state["menu"]
-    result = table.act(mid, candidate, menu["decision_id"], menu["state_version"], state["last_sequence"], [])
+    result = table.act(mid, candidate, menu["decision_id"], menu["state_version"], state["last_sequence"], [], **menu_aim(menu, candidate))
     assert result["status"] == "COMMITTED", result
 
 

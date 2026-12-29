@@ -1,4 +1,5 @@
 """Movement quotes survive real table commits and cold reloads."""
+from tests.table_act_support import menu_aim
 import random
 
 import pytest
@@ -20,7 +21,7 @@ def commit(table, mid, cid, move=None):
     answers = []
     for _ in range(20):
         if move is None:
-            result = table.act(mid, cid, menu['decision_id'], menu['state_version'], 0, answers)
+            result = table.act(mid, cid, menu['decision_id'], menu['state_version'], 0, answers, **menu_aim(menu, cid))
         else:
             result = table.commit_move_path(mid, cid, menu['decision_id'], menu['state_version'],
                 menu['actor_id'], move['path'], 0, move.get('movement_mode', 'walk'), answers)

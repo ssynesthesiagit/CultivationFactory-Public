@@ -64,7 +64,7 @@ def test_tsunami_sweeps_and_fells_only_on_a_failed_save(tmp_path, fails):
     combat, table, mid = fixture(tmp_path, [TSUNAMI], foe_position=FOE_START,
                                  bundle_transform=forced_save(fails))
     before = reload(tmp_path, mid).state.actors[FOE]
-    settle(table, mid, area_candidate(combat, mid, 'Heaven-Falling Tsunami').candidate_id)
+    settle(table, mid, area_candidate(combat, mid, 'Heaven-Falling Tsunami'))
     engine = reload(tmp_path, mid)
     foe = engine.state.actors[FOE]
 
@@ -83,9 +83,9 @@ def test_flood_sweeps_every_enemy_that_fails_and_leaves_the_rest(tmp_path, fails
         for bundle in bundles:
             bundle['actor_template']['maximum_hp'] = 500
     combat, table, mid = fixture(tmp_path, [COURT, FLOOD], foe_position=FOE_START, bundle_transform=prepare)
-    settle(table, mid, candidate(combat, mid, 'Court of the Endless Tide').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Court of the Endless Tide'))
     before = reload(tmp_path, mid).state.actors[FOE]
-    settle(table, mid, area_candidate(combat, mid, 'Flood the Battlefield').candidate_id)
+    settle(table, mid, area_candidate(combat, mid, 'Flood the Battlefield'))
     turn(table, mid, FOE)
     engine = reload(tmp_path, mid)
     foe = engine.state.actors[FOE]

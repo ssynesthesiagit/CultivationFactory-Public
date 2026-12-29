@@ -66,7 +66,7 @@ def test_off_turn_modifier_provider_expires_on_reactors_next_start_after_reload(
     before = reload(tmp_path, mid)
     assert before.state.current_actor_id == FOE
     next_start = before.state.actors[OWNER].turns_started + 1
-    prompts = settle(table, mid, candidate(combat, mid, 'Test double damage', target=OWNER).candidate_id,
+    prompts = settle(table, mid, candidate(combat, mid, 'Test double damage', target=OWNER),
                      choices={'reaction:typed.' + feature: 'first'})
     prompt = next(p for p in prompts if p['context']['reaction_source_id'] == 'reaction:typed.' + feature)
     assert prompt['context']['reactor_id'] == OWNER

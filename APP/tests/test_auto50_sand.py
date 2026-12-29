@@ -30,9 +30,9 @@ def test_sand_coffin_applies_only_the_printed_save_outcome_and_expiry(tmp_path, 
         bundles[2]['actor_template']['saving_throws'].update(STR=100 if success else -100, CON=100 if success else -100)
         seal(bundles[2])
     combat, table, mid = fixture(tmp_path, [P], bundle_transform=prepare)
-    settle(table, mid, candidate(combat, mid, 'Prepare Sand Terrain').candidate_id)
-    settle(table, mid, candidate(combat, mid, 'Prepare Burial', target=FOE).candidate_id)
-    settle(table, mid, candidate(combat, mid, 'Sand Coffin', target=FOE).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Prepare Sand Terrain'))
+    settle(table, mid, candidate(combat, mid, 'Prepare Burial', target=FOE))
+    settle(table, mid, candidate(combat, mid, 'Sand Coffin', target=FOE))
     e = reload(tmp_path, mid)
     names = {c.condition_id for c in e.state.actors[FOE].conditions.values()}
     assert ('condition:typed.restrained' in names) != success

@@ -41,7 +41,7 @@ def method_hit(combat, table, mid, tmp_path):
             return typed.get("range_ft", "missing") is None and action.display_name.startswith("Dao")
         hit = next(c for c in engine.legal_candidates() if matches(c))
         action = engine.action_catalog[hit.source_definition_id]
-        settle(table, mid, hit.candidate_id)
+        settle(table, mid, hit)
         engine = reload(tmp_path, mid)
         after = engine.events[before:]
         attacks = [e for e in after if e.event_type == "ATTACK_ROLLED"
@@ -61,13 +61,13 @@ def test_mantle_first_qualifying_hit_each_turn_survives_reload(tmp_path, strike)
     combat, table, mid = fixture(tmp_path, [BODY, MANTLE, CONDUCTIVE], owner_kit={"starting_kit": {
         "items": [{"item_id": "tianxia.mortal.weapon.dao"}]}},
         bundle_transform=prepare, foe_position={"x": 4, "y": 7}, seed="H212-MANTLE-" + strike)
-    settle(table, mid, candidate(combat, mid, "True Lightning-God Mantle").candidate_id)
+    settle(table, mid, candidate(combat, mid, "True Lightning-God Mantle"))
     engine = combat._load_session(mid).engine
     assert not mantle_rolls(engine), "Mantle never rolls targetless damage on activation"
     assert any(m.target_field == "typed_on_hit" for m in engine.state.actors[OWNER].modifiers.values())
     turn(table, mid, FOE)
     turn(table, mid, OWNER)
-    settle(table, mid, candidate(combat, mid, "Lightning Lash", target=FOE).candidate_id)
+    settle(table, mid, candidate(combat, mid, "Lightning Lash", target=FOE))
     assert len(mantle_rolls(combat._load_session(mid).engine)) == 1, "a Lightning Lash hit carries the Mantle bonus"
     turn(table, mid, FOE)
     turn(table, mid, OWNER)

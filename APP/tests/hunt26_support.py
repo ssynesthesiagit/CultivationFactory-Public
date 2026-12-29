@@ -1,4 +1,5 @@
 """Hunt 26: real table requests, transactional choices and fresh-service reloads."""
+from tests.table_act_support import menu_aim
 import json
 
 import pytest
@@ -66,7 +67,7 @@ def submit(combat, table, mid, cid, *, auto=False, answers=()):
     state = table.state(mid)
     menu = state["menu"]
     if not auto:
-        return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers))
+        return table.act(mid, cid, menu["decision_id"], menu["state_version"], state["last_sequence"], list(answers), **menu_aim(menu, cid))
     real = combat.controller
 
     class SelectedAction:

@@ -24,10 +24,10 @@ def test_storm_does_not_penalize_a_ranged_cultivation_attack(tmp_path):
                     action['parameters']['typed']['effects'][0]['attack_kind'] = 'cultivation'
             seal(bundle)
     combat,table,mid=fixture(tmp_path,[STORM],owner_dc=-100,bundle_transform=spells)
-    settle(table,mid,candidate(combat,mid,'Thousand-Mile Sandstorm Body').candidate_id,
+    settle(table,mid,candidate(combat,mid,'Thousand-Mile Sandstorm Body'),
            {'choice:needle.sandstorm_designated':None})
     turn(table,mid,ALLY)
-    settle(table,mid,candidate(combat,mid,'Sand Test Bow',target=FOE).candidate_id)
+    settle(table,mid,candidate(combat,mid,'Sand Test Bow',target=FOE))
     e=reload(tmp_path,mid)
     roll=next(x for x in reversed(e.events) if x.event_type=='ATTACK_ROLLED' and x.actor_id==ALLY)
     assert roll.payload['mode']=='NORMAL'
@@ -35,9 +35,9 @@ def test_storm_does_not_penalize_a_ranged_cultivation_attack(tmp_path):
 
 def test_glass_grains_respect_printed_construction_level(tmp_path):
     combat,table,mid=fixture(tmp_path,[EDGE],cl=4,owner_dc=100,bundle_transform=prepare)
-    settle(table,mid,candidate(combat,mid,'Prepare Sand Terrain').candidate_id)
-    settle(table,mid,candidate(combat,mid,'Prepare Burial',target=FOE).candidate_id)
-    prompts=settle(table,mid,candidate(combat,mid,"Scouring Hand: Attack roll: reduce the target's Speed by 5 feet",target=FOE).candidate_id,
+    settle(table,mid,candidate(combat,mid,'Prepare Sand Terrain'))
+    settle(table,mid,candidate(combat,mid,'Prepare Burial',target=FOE))
+    prompts=settle(table,mid,candidate(combat,mid,"Scouring Hand: Attack roll: reduce the target's Speed by 5 feet",target=FOE),
                    {'choice:needle.glass_edge_cling':'cling'})
     e=reload(tmp_path,mid)
     assert any(x.event_type=='DAMAGE_COMMITTED' and FOE in x.target_ids and x.payload['hp_damage']>0 for x in e.events)

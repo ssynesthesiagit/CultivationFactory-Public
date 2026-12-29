@@ -33,7 +33,7 @@ from app.models import (
     TabletopSeatRequest,
     TabletopSideRequest,
     TabletopPlaybackRequest,
-    TabletopActRequest,
+    TabletopActRequest, TabletopCancelRequest,
     TabletopSettingsRequest,
     TabletopCompositionRequest,
     TabletopRoutePreviewRequest,
@@ -207,11 +207,11 @@ def match_routes(seats, *, route_class=APIRoute):
     def tabletop_act(match_id: str, body: TabletopActRequest) -> dict[str, Any]:
         if body.composition is not None:
             return _tabletop(lambda: tabletop.commit_composition(match_id, body.composition.model_dump(),
-                body.candidate_id, body.after, body.reactions, body.option_ids))
+                body.candidate_id, body.after, body.reactions, body.option_ids, source=body.source, destination=body.destination))
         read = body.menu_read.model_dump() if body.menu_read is not None else None
         def run():
             result = tabletop.act(match_id, body.candidate_id, body.decision_id, body.state_version, body.after, body.reactions,
-                                  option_ids=body.option_ids, defer_menu=True, menu_read=read, gather=body.gather)
+                                  source=body.source, destination=body.destination, option_ids=body.option_ids, defer_menu=True, menu_read=read, gather=body.gather)
             state = result.get("state") if isinstance(result, dict) else None
             if read and read["compact"] and isinstance(state, dict) and state.get("menu"):
                 # Encoded like the compact state read; the browser expands the response's table_texts.
@@ -223,7 +223,7 @@ def match_routes(seats, *, route_class=APIRoute):
         return _tabletop(run)
 
     @app.post('/api/tabletop/matches/{match_id}/placement/cancel')
-    def tabletop_cancel_placement(match_id: str, body: TabletopActRequest) -> dict[str, Any]:
+    def tabletop_cancel_placement(match_id: str, body: TabletopCancelRequest) -> dict[str, Any]:
         return _tabletop(lambda: tabletop.cancel_placement(match_id, body.candidate_id,
                                                           body.decision_id, body.state_version,
                                                           body.pending_id))

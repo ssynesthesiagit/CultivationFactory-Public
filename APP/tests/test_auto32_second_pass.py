@@ -26,14 +26,14 @@ def test_night_resistance_covers_everything_but_radiant_and_force(tmp_path, case
         add_action(bundles[2], 'Break concentration', [{'type': 'condition', 'condition': 'incapacitated',
             'applies_to': 'target', 'expires_on': 'END_OF_HOLDER_NEXT_TURN'}])
     combat, table, mid = fixture(tmp_path, [NIGHT], bundle_transform=prepare)
-    settle(table, mid, candidate(combat, mid, 'One With The Night').candidate_id)
+    settle(table, mid, candidate(combat, mid, 'One With The Night'))
     reload(tmp_path, mid)
     turn(table, mid, FOE)
     if case == 'expired':
-        settle(table, mid, candidate(combat, mid, 'Break concentration', target=OWNER).candidate_id)
+        settle(table, mid, candidate(combat, mid, 'Break concentration', target=OWNER))
         assert not any(c.condition_id.endswith('state.one_with_the_night')
                        for c in reload(tmp_path, mid).state.actors[OWNER].conditions.values())
-    settle(table, mid, candidate(combat, mid, 'Deal packet', target=OWNER).candidate_id)
+    settle(table, mid, candidate(combat, mid, 'Deal packet', target=OWNER))
     engine = reload(tmp_path, mid)
     damage = next(e for e in reversed(engine.events) if e.event_type == 'DAMAGE_COMMITTED')
     assert damage.target_ids == (OWNER,)
@@ -55,8 +55,8 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
         talents.append('tianxia.talent.dark.eternal_darkness_shadow_walker')
     combat, table, mid = fixture(tmp_path, talents, bundle_transform=prepare)
     if eternal:
-        settle(table, mid, candidate(combat, mid, 'Augment Darkness: Eternal Darkness').candidate_id)
-    settle(table, mid, candidate(combat, mid, 'Darkness' + (' + Eternal Darkness' if eternal else ''), at=(3, 6)).candidate_id)
+        settle(table, mid, candidate(combat, mid, 'Augment Darkness: Eternal Darkness'))
+    settle(table, mid, candidate(combat, mid, 'Darkness' + (' + Eternal Darkness' if eternal else ''), at=(3, 6)))
     engine = reload(tmp_path, mid)
     zone = next(z for z in engine.state.zones.values() if z.active)
     assert zone.duration_rounds == (None if eternal else 10)
@@ -66,7 +66,7 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
     if eternal:
         assert zone.trigger_profile['source_profile']['mundane'] == 0
     if eternal:
-        settle(table, mid, candidate(combat, mid, 'Suppress magical area', at=(3, 6)).candidate_id)
+        settle(table, mid, candidate(combat, mid, 'Suppress magical area', at=(3, 6)))
         zone = next(z for z in reload(tmp_path, mid).state.zones.values() if z.active)
         assert zone.trigger_profile.get('suppressed')
         assert not zone.affected_cells
@@ -75,7 +75,7 @@ def test_eternal_darkness_native_stationary_clock_and_payment_reload(tmp_path, e
 def test_night_flight_table_commit_reload_and_concentration_binding(tmp_path):
     combat, table, mid = fixture(tmp_path, [NIGHT], seed='AUTO32', owner_speed=45)
     cast = candidate(combat, mid, 'One With The Night')
-    assert act(table, mid, cast.candidate_id)['status'] == 'COMMITTED'
+    assert act(table, mid, cast)['status'] == 'COMMITTED'
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     actor = loaded.engine.state.actors[OWNER]
     assert loaded.engine._effective_speed(actor) == 45
@@ -87,7 +87,7 @@ def test_night_flight_table_commit_reload_and_concentration_binding(tmp_path):
     start = actor.position
     move = next(c for c in loaded.engine.legal_candidates() if c.destination and c.destination.z == 1
                 and (c.destination.x, c.destination.y) == (start.x, start.y))
-    assert act(table, mid, move.candidate_id)['status'] == 'COMMITTED'
+    assert act(table, mid, move)['status'] == 'COMMITTED'
     loaded = CombatService(ROOT, tmp_path)._load_session(mid)
     actor = loaded.engine.state.actors[OWNER]
     assert actor.position.z == 1

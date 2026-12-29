@@ -10,6 +10,7 @@ What the printed card says, and what each test pins:
   and a barely lethal blow (the one a 960-damage fixture cannot see) leaves exactly 50 HP, not half of it.
 * The in-trigger Choose One menu is the three printed options, checked at the bottom.
 """
+from tests.table_act_support import menu_aim
 import json
 
 import pytest
@@ -86,7 +87,7 @@ def strike(table, match, label='Probe'):
                    if g["label"] == label for o in g["options"]
                    if LEFT in o.get("target_ids", []))
         return table.act(match, cid, state["menu"]["decision_id"], state["menu"]["state_version"],
-                         state["last_sequence"], list(answers))
+                         state["last_sequence"], list(answers), **menu_aim(state['menu'], cid))
     return send
 
 

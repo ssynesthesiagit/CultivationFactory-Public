@@ -781,13 +781,15 @@ def self_teleport_action(action: Any) -> bool:
                for row in typed.get("effects") or [])
 
 
-def action_destination_choice(engine: Any, action: Any) -> bool | None:
-    """Ordinary player self teleports choose in resolution, once, on the map."""
-    actor = engine.state.actors.get(action.owner_id)
-    if actor is None or not player_controls(engine, actor) or not self_teleport_action(action):
-        return None
-    from .typed_executor import teleport_reach
-    return True if teleport_reach(engine, actor, action) is not None else None
+def chooses_landing(action: Any) -> bool:
+    """A first, unconditional self hop can be aimed before the action starts."""
+    effects = (action.parameters.get("typed") or {}).get("effects") or []
+    if not effects:
+        return False
+    first = effects[0]
+    return (first.get("type") == "teleport" and first.get("applies_to") in (None, "self")
+            and not any(first.get(k) for k in ("on", "optional", "within_ft_of_target", "to"))
+            and first.get("sight") is not False)
 
 
 def hop_reach(ctx: Any, row: dict[str, Any], reach: int) -> int:
