@@ -555,6 +555,12 @@ def create_app(
 
         return {"kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": combat.creatures_made(), "credit": beast.FAUNA["attribution"]}
 
+    @app.get("/api/combat/creatures/forms")
+    def combat_creature_forms(animal: str, adult: bool = False) -> list[dict[str, Any]]:
+        from combat.creatures import forms
+
+        return forms(animal, adult)
+
     @app.post("/api/combat/creatures")
     def combat_creature_add(body: CombatCreatureRequest) -> dict[str, Any]:
         project_id = combat.add_creature(body.model_dump())

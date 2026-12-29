@@ -40,7 +40,7 @@ import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLa
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
-import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=beasts1";
+import {applyPick, creatureName, fighterPicker} from "./fighter-picker.js?v=templates1";
 import {openNewMap} from "./new-map.js";
 import {blockerSegments, visibilityPolygons} from "./fog_polygon.js?v=loslines3f5";
 import {altitudeVisibilityPolygons, viewerEye} from './fog-altitude.js?v=loslines3f8';
@@ -4243,7 +4243,8 @@ async function buildFightBuilder() {
     const choose = (entry, added) => {
       let target = entry;
       fighterPicker.open({
-        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, bodies: bestiary.bodies, divinities: bestiary.divinities, credit: bestiary.credit, makeCreature, teamName: title, mode: splitSetupControl(entry.control.value).mode,
+        characters: characters.filter(row => !row.creature), creatures: bestiary.kinds, divinities: bestiary.divinities, credit: bestiary.credit, makeCreature,
+        formsOf: kind => api(`/api/combat/creatures/forms?animal=${kind.animal}&adult=${kind.adult}`), teamName: title, mode: splitSetupControl(entry.control.value).mode,
         taken: new Set(sides.flatMap(other => other.slots)
           .filter(other => other !== entry && other.who.value).map(other => other.who.value)),
         onPick: pick => {

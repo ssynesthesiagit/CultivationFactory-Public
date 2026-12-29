@@ -18,6 +18,7 @@ its divine stroke, "$another_stroke" for one more at any enemy in range, "$openi
 """
 from __future__ import annotations
 
+from bisect import bisect
 from fractions import Fraction
 from functools import lru_cache
 import json
@@ -50,11 +51,35 @@ DICE = r"(\d+)d(\d+)(?: ?([+−–-]) ?(\d+))?"
 HURT = re.compile(rf"(?:(?:\d+ \()?{DICE}\)?|(\d+)(?= \w+ damage)) ({TYPES})\b(?: damage)?")  # "7 (1d8 + 3) Slashing", "11d8 Bludgeoning", "1 Piercing damage"
 
 
+CR = ["0", "1/8", "1/4", "1/2", *map(str, range(1, 61))]
+CR_HP = [3.5, 21, 42.5, 60, *(78 + 15 * n for n in range(19)), *(378 + 45 * n for n in range(41))]  # the middle of each rating's Hit Points
+CR_DAMAGE = [.5, 2.5, 4.5, 7, *(11.5 + 6 * n for n in range(19)), *(131.5 + 18 * n for n in range(41))]  # and of its damage in a round
+
+
+def _place(row: list[float], value: float) -> float:
+    """Where a number stands in a row of the ratings, between two of them as well."""
+    at = max(1, min(bisect(row, value), len(row) - 1))
+    return at - 1 + (value - row[at - 1]) / (row[at] - row[at - 1])
+
+
+def _strength(body: dict[str, Any], template: dict[str, Any] | None) -> tuple[int, str]:
+    """The Cultivation Level a creature is a match for, and its strength in words. The bodies of the first pages have a Challenge Rating, the
+    others the strength of a Cultivation Level. A template moves it by the mean of what it adds in defence (Hit Points, 2 Armor Class a step) and in damage."""
+    level = 4 * body["pb"] - 7 if body["cr"] == "—" else 0
+    at = CR.index(str(level) if level else body["cr"])
+    if template:
+        count, sides = map(int, template["extra_damage"].split("d"))
+        tougher = _place(CR_HP, body["hp"]) - _place(CR_HP, body["hp"] - template["extra_hp"]) + template["ac"] / 2
+        harder = _place(CR_DAMAGE, CR_DAMAGE[at] + count * (sides + 1) / 2) - at
+        at += max(1, round((tougher + harder) / 2))
+    least = max(1, int(Fraction(CR[at])))
+    return least, f"CL {least}–{least + 3}" if level else f"CR {CR[at]}"
+
+
 def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any] | None = None, template: dict[str, Any] | None = None) -> dict[str, Any]:
-    """What the fighter picker shows of a creature. The bodies of the first pages have a Challenge Rating, the others the strength of a Cultivation Level."""
+    """What the fighter picker shows of a creature."""
     group = "Dragon" if animal in beast.DRAGONS else "Spirit Beast" if animal in beast.SPIRITS else "People" if animal in beast.PEOPLES else "Animal"
-    least = 4 * body["pb"] - 7 if body["cr"] == "—" else max(1, int(Fraction(body["cr"])))
-    strength = f"CL {least}–{least + 3}" if body["cr"] == "—" else f"CR {body['cr']}"
+    least, strength = _strength(body, template)
     if divine:
         group, least, strength = f"Divine beast of {divine['aspect']}", divine["source_cl"], f"CL {divine['source_cl']}"
     return {"path": group, "paths": [group], "cultivation_level": max(cl, least),
@@ -88,6 +113,14 @@ def kinds() -> list[dict[str, Any]]:
 def bodies() -> dict[str, str]:
     """The stronger bodies any creature can have, for the fighter picker."""
     return {key: row["name"] for key, row in beast.TEMPLATES.items()}
+
+
+def forms(animal: str, adult: bool) -> list[dict[str, Any]]:
+    """What each stronger body makes of this animal, for the fighter picker."""
+    grown = {key: beast.build(animal, adult=adult, core="base", template=key) for key in (None, *beast.TEMPLATES)}
+    return [{"template": key, "name": age["name"], "strength": _strength(made["body"], made.get("template"))[1], "hp": made["body"]["hp"], "ac": made["body"]["ac"], "damage": age.get("extra_damage"),
+             "power": age.get("trait"), "text": age.get("rule"), "story": bool(key) and bool((rows()["template"].get(age["trait"]) or {}).get("story"))}
+            for key, made in grown.items() for age in [made.get("template") or {"name": "Ordinary"}]]
 
 
 def divinities() -> dict[str, str]:
