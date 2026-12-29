@@ -5,7 +5,7 @@
 // A multi-Path character has more than one cultivation pool (Qi, Stamina, ...) and the player
 // picks which pool powers each choosable ability. The pool is baked into the ability's printed
 // cost at compile time, so a saved choice takes effect for fights started after it is saved; a
-// fight already under way keeps the bundle it began with.
+// fight already under way keeps its pools.
 //
 // The picker owns the per-action pool choice (action_id -> pool display name, e.g. "Qi") for one
 // character. It is inert until `seed` (or `adopt`) has given it the current choices.
@@ -25,14 +25,11 @@
 
 export const POWERING_DEBOUNCE_MS = 300;
 
-const DEFAULT_CLOCK = { setTimeout, clearTimeout };
-
 export class PoweringPicker {
-  constructor({ choices = null, post, debounceMs = POWERING_DEBOUNCE_MS, clock = null, onSaved, onRollback, toast } = {}) {
+  constructor({ choices = null, post, debounceMs = POWERING_DEBOUNCE_MS, onSaved, onRollback, toast } = {}) {
     if (typeof post !== "function") throw new Error("PoweringPicker requires a `post` function");
     this.post = post;                       // async (choices: {action_id: pool}) => ackChoices | throws
     this.debounceMs = debounceMs;
-    this.clock = clock || DEFAULT_CLOCK;
     this.onSaved = onSaved || (() => {});    // (saved) called after a successful request
     this.onRollback = onRollback || (() => {}); // () called after a rejected request
     this.toast = toast || (() => {});       // (message, ms) called only on rejection
@@ -104,7 +101,7 @@ export class PoweringPicker {
 
   _schedule() {
     this._cancelTimer();
-    this.timer = this.clock.setTimeout(() => {
+    this.timer = setTimeout(() => {
       this.timer = null;
       this._drain();
     }, this.debounceMs);
@@ -112,7 +109,7 @@ export class PoweringPicker {
 
   _cancelTimer() {
     if (this.timer != null) {
-      this.clock.clearTimeout(this.timer);
+      clearTimeout(this.timer);
       this.timer = null;
     }
   }
