@@ -219,9 +219,11 @@ def test_an_areas_light_tells_the_hidden_from_the_seen():
 def test_only_the_named_terrain_buries():
     """"Buried if ending in Deep Sand": not on other ground."""
     for deep in (False, True):
-        f = fight(DRAG, DUNE)
+        f = fight(DRAG, DUNE, "SAND_BASE_GATHER_SAND")
         if deep:
             cast(f, "Devouring Dune Mouth", 20, 20, at=(5, 6))
+        else:
+            cast(f, "Gather Sand: Action, conjured", at=(4, 6))
         cast(f, "Sand Drag", 1, 1)
         assert bool(bears(f.foe, "buried")) is deep
 

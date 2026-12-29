@@ -112,7 +112,7 @@ To earn the driver's apron, bring two laden mules past each other on the market 
 
 ## The first night on grass
 The Rest Field | 7 | 2
-To win the meadow keys, find a night's grazing for a drove driven down by snow. By dark the mules must be feeding and every patient lying out to cure mountain sickness must still have room to turn over.
+Snow has driven a herd of mules down to the meadow where people lie out to recover from mountain sickness. Find the mules grazing for tonight. To earn the meadow keys, have them feeding by dark with room for every patient to turn over.
 - The sick have come down in such numbers that the only clear strip is the bank the brook claims at night. Its landlady will let it for a song until she falls asleep.
 - One mule has a running sore in its mouth. The breeder knows how quickly it spreads and begs for a separate field before anybody sees it.
 - A patient has got up and is heading back to the mountain in his delirium. The drove knows its driver and follows him.
@@ -184,7 +184,7 @@ The bridge ostlers collect a scoop of oats for each crossing. Today they collect
 
 ## Find the pensioner's blanket
 The Bran House | 3 | 1
-A pensioner's owner comes every autumn to see him put into the quilt she stitched for him. The quilt went to the kitchen to dry. Find it before she arrives or she will take him home to her unheated shed.
+An old mule's owner comes every autumn to see him wrapped in the quilt she made him. It went to the kitchen to dry. Find it before she arrives or she'll take him home to her unheated shed.
 - The cook cut it into four lap rugs for the sick on the meadow. She has just enough wool to sew them together again.
 - A runaway sleeps in it behind the copper. The owner is his mother and he begs to go out by the stable door.
 - The quilt is hanging by the fire with a new name stitched over the old one. A second family has paid for the same mule's keep.
@@ -198,7 +198,7 @@ Two mules must learn to stand while the basket lift goes by before they can carr
 
 ## Bring the ash sellers to court
 The Passing Plank | 6 | 2
-The Grey Muzzles sell pensioners to pit buyers with wet ash rubbed over the white hairs. A breeder has recognised her old pair. Bring the sellers and the beasts before Mother Geng while the ash still comes off on a hand.
+A breeder has spotted two of her retired mules for sale to the pits. The Grey Muzzles rub wet ash over the white hairs to make the beasts look younger. Bring the sellers and mules before Mother Geng while the ash still rubs off.
 - The steward has paid the breeder to accuse two rivals. They have a receipt for a pair of young mules and will insist on washing both animals in court.
 - The sellers are two stable hands. The east meadow steward has locked their families in the hay barn until they bring him the sale money.
 - The buyers saw through the ash at once. They mean to push the breeder off the plank and take the pair away in the confusion.

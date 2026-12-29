@@ -109,7 +109,7 @@ Leaves: He cooks breakfast in their iron cap and takes it to the new pupil in be
 # Tests
 ## The second mouth
 The Pipe Walk | 5 | 2
-To become a Gatherer, blow two wedding cups joined at the lip with a Washer working the other pipe. Part them while hot. Each partner must bring away a whole cup without touching the other's glass uninvited.
+To become a Gatherer, blow a pair of wedding cups with a glassworker called a Washer. Use a pipe each and join the cups at the rim. Part them while hot so each of you gets a whole cup. Ask before touching your partner's glass.
 - The partner has fainted against the rail. Their cup is collapsing and the keeper holds out shears to save the other one.
 - The bride asks for the cups to stay joined until the vows. The groom has already promised his cup to his dying father.
 - The partner's bead has fallen into the hot glass. The only way to save it is to cut both cups open.
@@ -117,7 +117,7 @@ To become a Gatherer, blow two wedding cups joined at the lip with a Washer work
 
 ## The day's cooling
 The Belly Scaffold | 8 | 3
-To become a Keeper, remove one brick from the casing round the cooling dragon this winter. Choose a spot cool enough to lay white silk against without scorching it. Expose hot glass to cold air and the whole belly may crack.
+The glass dragon is still cooling inside its brick casing. To become a Keeper, remove one brick this winter where you can lay white silk against the casing without scorching it. Let cold air reach hot glass and the dragon's whole belly could crack.
 - A workman trapped behind the bricks since yesterday is pounding for help. The nearest brick is still too hot to touch.
 - The coolest brick bears the dragon maker's thumbprint. A collector offers a purse of silver to pass off a copy at the inspection.
 - Uncle Red Pan begs for a season to put the foot right. The brick that supports his repairs is the only cool one left.
@@ -160,14 +160,14 @@ Each party gets a clay copy of the disputed piece. They show Old Father Gleam wh
 # Asks
 ## A breath for the gout
 The Last Oven | 4 | 1
-The salt left on a cultivator's lip after a night in the Last Oven eases the gout. Before the pain stops {master} walking, bring back a pinch in a sealed glass thimble with the sitter's leave.
+Gout may soon leave {master} unable to walk. The salt on a cultivator's lips after a night in the Last Oven eases the pain. Ask someone who spent the night there for a pinch and bring it back in a sealed glass thimble before walking becomes impossible.
 - The sitter fell asleep with her glass thimble in her hand. She gave leave to take the salt alone and waking her costs a night's work.
 - A dealer offers six pills for the salt. The sitter wants them for her sick father and asks {name} to bring ordinary salt back instead.
 - The sitter offers the salt for a promise to carry him home. His feet are so swollen that he cannot stand.
 
 ## The blue slip at the back
 The Boxes of Colour | 3 | 1
-A crack has opened in the dragon's eye. To learn how the makers fired it, {master} wants {name} to read their account through the blue glass slip that reveals the ingredients. Ask its maker before she leaves this afternoon.
+The dragon's glass eye has cracked and {master} needs to know how it was made. Ask the woman who made the blue strip of glass for permission before she leaves this afternoon. {master} wants {name} to read the makers' account through it to see the ingredients they used.
 - The maker has gone blind. She asks {name} to read her the names of the men who took credit for her work before she agrees.
 - The maker wants the record changed to give her credit for the eyes. Her sister made them and still lives on the fee.
 - She will lend it only if {name} blows a replacement. The last reader chipped it and the new glass needs a night to cool.
@@ -182,14 +182,14 @@ A dealer claims his flawed glass shows the faces of the dead. A widow means to s
 # Duties
 ## Get leave to wash up
 The Cold End | 3 | 1
-A keeper gave each cook a piece of the glass dinner service. Ask each new owner for leave to wash their piece before pudding. The kitchen has no other dishes.
+The cooks need dishes for pudding and every piece of the only glass dinner service now belongs to a different cook. A keeper gave them away. Get each cook's permission to wash their piece before it's time to serve pudding.
 - The keeper kept one saucer for himself and left for Huangjing. The cook put all the pickled fruit on it before he heard.
 - A cook dismissed after dinner has locked up his dishes. He wants his last wages before anyone touches his bowls.
 - A guest offers to wash up for free. A maid saw him pour powder into a cup and wants the wash water kept for the judge.
 
 ## Price a field of bubbles
 The Fault Fair | 4 | 1
-A Washer needs the price of a new pipe before the furnace opens tomorrow. Sell one bubble from her first pane to the highest bidder. She has given leave to cut out just one.
+A glassworker called a Washer needs money for a new blowing pipe before the furnace opens tomorrow. She's given you permission to cut just one bubble out of the first pane of glass she made. Sell it to the highest bidder.
 - In sunlight the bubbles spell the name of a wanted man. He will pay to cut out the first stroke before the guard arrives.
 - Two dealers each want the same bubble and one has a knife thin enough to split it. The washer owes both for sand.
 - A widow heard her husband's voice in one bubble. She asks to listen to each in turn while the other buyers are leaving.
@@ -203,7 +203,7 @@ Sifter Moqiu has set a dune of clean sand walking towards the furnaces. Guide it
 
 ## Free the wedding party
 The Pipe Walk | 5 | 2
-A bridal pair ordered a canopy blown over their heads for the vows. Cut them out of it. They have been inside since yesterday and the little air hole is closing.
+A couple had a glass canopy blown over their heads for their wedding vows. They've been trapped inside it since yesterday. Cut them free before the little hole they breathe through closes up.
 - The bride gave the canopy to her father in the middle of the quarrel. He wants an apology through the hole before he gives leave.
 - The bride has fainted. The groom begs for a cut over his head where the falling glass will land on him.
 - A dealer who wants the canopy whole has bought the only cutting wheel. He offers to lend it for the price of a year's charcoal.

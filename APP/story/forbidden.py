@@ -64,7 +64,7 @@ def gate(one, world):
 
 def calendar(one, world):
     left = gate(one, world)
-    when = f"Open for {atlas.label(left)} more" if left > 0 else f"Opens on day {world.now // DAY + 1 - left}, in {atlas.label(-left)}, for {atlas.label(one['length'])}"
+    when = f"Open for {atlas.label(left)} more" if left > 0 else f"Opens on day {world.now // DAY + 1 - left}, in {atlas.label(-left) if -left < 2 * YEAR else f'{round(-left / YEAR)} years'}, for {atlas.label(one['length'])}"
     return f"{when}. Nobody above level {one['limit']} can go in."
 
 

@@ -1295,16 +1295,27 @@
     ]
    },
    {
+    "type": "damage_modifier",
+    "applies_to": "ally",
+    "formula": "pb",
+    "protected_if": {
+     "state": {
+      "in_my_zone": "ash terrain|smoke veil|fire terrain"
+     }
+    }
+   },
+   {
     "type": "if_target_state",
+    "of": "attacker",
     "states": [
-     "near ash terrain|near smoke veil|near fire terrain"
+     "within 30"
     ],
+    "protected_if": {
+     "state": {
+      "in_my_zone": "ash terrain|smoke veil|fire terrain"
+     }
+    },
     "effects": [
-     {
-      "type": "damage_modifier",
-      "applies_to": "ally",
-      "formula": "pb"
-     },
      {
       "type": "terrain_patch",
       "applies_to": "attacker",
@@ -1369,7 +1380,7 @@
     },
     "activation": {
      "economy": "bonus_action",
-     "needs": "near ash terrain|near smoke veil|near fire terrain"
+     "needs": "inside ash terrain|inside smoke veil|near fire terrain"
     },
     "effects": [
      {
@@ -2257,7 +2268,7 @@
     "type": "on_event",
     "event": "damaged",
     "by": "self",
-    "on": "enemy",
+    "on": "any",
     "aspects": [
      "tianxia.aspect.ash"
     ],

@@ -503,8 +503,8 @@ def test_estimate_only_the_executable_choice_and_only_the_extra_shield(tmp_path)
         before = session.engine.state.model_dump_json()
         ctx = context_for(combat, session)
         assert before == session.engine.state.model_dump_json()
-        return {c.metadata["choice_recovery"][0]["temporary_hp"] for c in ctx.legal_candidates
-                if talent in c.source_definition_id and c.metadata.get("choice_recovery")}
+        return {c.metadata["useful_recovery"][0]["temporary_hp"] for c in ctx.legal_candidates
+                if talent in c.source_definition_id and c.metadata.get("useful_recovery")}
 
     assert shields() == {6}
     actor.temporary_hp = 4

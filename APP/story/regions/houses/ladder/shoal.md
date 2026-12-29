@@ -105,7 +105,7 @@ Leaves: He calls the line to a halt and has the pupil walk down it between two r
 # Tests
 ## A hundred paces for sale
 The Wet Market | 4 | 2
-To win a reach, lay a hundred paces of road past the morning market before the timber comes down. Move the white stakes wherever the water has deepened. A stall left off the road gets its rent back from the Keeper.
+The white stakes mark the shallow road through the river. To earn a stretch of river of your own, mark a hundred paces past the morning market before the timber floats down. Move stakes out of deep water. The Keeper owes a refund to every stall the road misses.
 - A widow has sold her boat to pay for a season beside the first stake. She offers to stand in a hole all day to keep people out of it.
 - The fish sellers have dug a channel overnight to bring fresh water to their tanks. They will fill it in if the guard buys the catch.
 - The spirit who owns the shallows has moved his bed across the road. He charges a silver piece a head for stepping over him.
@@ -113,7 +113,7 @@ To win a reach, lay a hundred paces of road past the morning market before the t
 
 ## The price of a drover
 The Toll Table | 5 | 2
-To earn the silver clasp, hear a claim for a drover lost between the stakes. His sisters want the money for his funeral. The Keeper must pay if the road was unsafe. Give a finding before his watch goes out again.
+A drover died between the stakes marking the ford, and his sisters need money to bury him. The Keeper must pay if the crossing was unsafe. Hear their claim and decide before the Keeper sends his watch out again to earn the silver clasp.
 - The drover sold his place to a man in a hurry. Two families claim the same body and the dead man's face is past knowing.
 - The Keeper warned the man to wait. A witness heard the captain order him in and wants a guard to stand by her stall before she speaks.
 - The sisters have the pole the drover used. It is a hand too short. The island innkeeper offers twice the funeral money to burn it now.
@@ -153,7 +153,7 @@ The judge walks beside the accused from the bank to the table. Each time they re
 # Asks
 ## A man's last foothold
 The Book of the Dead Reach | 3 | 1
-A retired stake carries the name of the man who taught {master} to wade. His sons will burn it tonight to warm their father's grave. Before they do, {master} wants {name} to copy the finding on the back for his widow.
+The man who taught {master} to wade has his name on an old stake taken from the ford. His sons will burn it tonight to warm his grave. His widow needs a copy of the ruling carved on the back, so {master} asks {name} to make one first.
 - The finding names the widow as the guard who sent him out. Her eldest son offers to read her a kinder version.
 - The stake still belongs to the river landlord. He will let it burn only if the sons plant one bearing their own names.
 - The finding awards the widow a boat. The guard sold it years ago and the buyer will lose his livelihood if she sees the words.
@@ -167,7 +167,7 @@ A friend of {master} is getting married tonight. She and her groom met bringing 
 
 ## The pole boy's wages
 The Underford | 4 | 2
-A pole boy of nineteen took silver from {master} to watch a suspected thief's feet through the ceiling under the ford. He has missed two meals. Bring him out before the evening breath shuts the fold for the night.
+A boy of nineteen who works the ford has missed two meals. He took silver from {master} to go underneath and watch a suspected thief's feet through the ceiling. Bring him out before the evening wind closes the way in for the night.
 - He has spotted the thief slipping rings off the drowned. He begs for time to follow those boots to the stall where the rings change hands.
 - The thief took his boots off and left them at the stair. The boy knows where he went from there. Someone must mind the boots in case another customer puts them on.
 - The boy is up to his chin in sand. The faster he digs the faster it pours through a hole under the weight of a stranded cart.
@@ -182,14 +182,14 @@ Each autumn Haiwei sends a barrel of herring to every ford widow for the six boa
 
 ## Test the short poles
 The Boots Aloft | 3 | 1
-Strangers are paying half a sack of grain for a raft after men at the inn find the cart road too deep. Compare their poles with the guard's before the next flour train hires all six rafts.
+Men at the inn measure the ford with poles and tell strangers the cart road is too deep. A raft then costs half a sack of grain. Compare those poles with the guard's before the next caravan of flour carts hires all six rafts.
 - The men have sawn a hand's breadth off each foot. The innkeeper pays them in grain and their families are waiting outside with bowls.
 - The men have traded poles with the guard. The first driver to spot a short one is about to accuse an honest guard of taking bribes.
 - The men have hidden the short poles among the boots on the chimney. The boot boys offer to bring them down if the guard finds them new work.
 
 ## Take the first mast through
 The Changing Ford | 4 | 2
-The first crossing belongs to Linbian's timber. A mast is jammed across the cart road and three more are coming down fast. Free the head before the next trunk strikes or the whole raft will break up among the waiting teams.
+The carts must wait at the ford while Linbian's timber goes through first. One mast has jammed across the road and three more are coming fast. Free its leading end before the next trunk hits or the raft will break apart among the waiting teams.
 - A man is wedged under the head. The current will take him through the stakes the moment the mast lifts.
 - The spirit inside the mast has taken hold of the bank. He smelt the shipwright's fire and wants a promise that the offcuts will come home.
 - A trader has chained the mast to his stall for payment of a timber debt. His sons are standing on it with axes.
@@ -203,7 +203,7 @@ A farmer from Shuangjing went out to plant turnips between the toll stakes last 
 
 ## Close the road behind Jiang
 The Toll Table | 8 | 3
-Jiang has taken the next crossing out early, before the guards can count the travellers. The river takes one traveller in nine hundred and Zuo fears the next is due. Turn the crowd back before the first ranks reach deep water beyond the table.
+Jiang has led a crowd onto the ford before the guards could count them. The river takes one traveller in nine hundred and Zuo fears it's time for another. Turn them back before the leaders reach deep water beyond the toll table.
 - A row of hired men is pressing the crowd forward with poles. The Lady's brother wants a drowning to close the ford so he can sell his hoarded grain.
 - The travellers are tied together against the current. The first row has gone over a bank of sand. Turn the line now and they will be dragged under it.
 - A sick woman has paid Jiang to let her go in the fatal place. Her family gets free passage for life if she dies and they are holding the road open.

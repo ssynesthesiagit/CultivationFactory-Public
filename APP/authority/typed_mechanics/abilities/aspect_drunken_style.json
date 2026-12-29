@@ -538,13 +538,15 @@
    "trigger_reading": [
     {
      "kind": "attacked",
-     "requires_mark": "Off-Rhythm"
+     "requires_mark": "Off-Rhythm",
+     "requires_sight": true
     },
     {
      "kind": "attacked",
      "where": {
       "walked_ft": 5
-     }
+     },
+     "requires_sight": true
     }
    ],
    "trigger_events": [
@@ -685,7 +687,8 @@
    "modifies": null,
    "trigger_reading": {
     "kind": "missed",
-    "melee_only": true
+    "melee_only": true,
+    "source_within_reach": true
    }
   },
   "cost": [],
@@ -2254,7 +2257,8 @@
      "trigger": "A creature within 30 feet misses",
      "trigger_reading": {
       "kind": "missed",
-      "range_ft": 30
+      "range_ft": 30,
+      "requires_sight": true
      },
      "modifies": null
     },
@@ -2326,7 +2330,8 @@
      "trigger": "A creature within 30 feet misses",
      "trigger_reading": {
       "kind": "ally_missed",
-      "range_ft": 30
+      "range_ft": 30,
+      "requires_sight": true
      },
      "modifies": null
     },
@@ -2722,13 +2727,15 @@
       "trigger_reading": [
        {
         "kind": "attacked",
-        "requires_mark": "Off-Rhythm"
+        "requires_mark": "Off-Rhythm",
+        "requires_sight": true
        },
        {
         "kind": "attacked",
         "where": {
          "walked_ft": 5
-        }
+        },
+        "requires_sight": true
        },
        {
         "kind": "ally_attacked",

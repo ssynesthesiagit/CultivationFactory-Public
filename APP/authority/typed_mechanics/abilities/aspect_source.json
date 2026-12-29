@@ -25,7 +25,7 @@
   "target": {
    "text": "One creature touching a mineral surface, or one unattended mineral object",
    "requires_state": [
-    "grounded"
+    "mineral_surface"
    ]
   },
   "effects": [
@@ -294,7 +294,10 @@
  "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#dragon_vein_mantle": {
   "activation": {
    "economy": "bonus_action",
-   "trigger": null
+   "trigger": null,
+   "needs": [
+    "mineral_surface"
+   ]
   },
   "cost": [
    [
@@ -665,7 +668,12 @@
      }
     ]
    }
-  ]
+  ],
+  "target": {
+   "requires_state": [
+    "mineral_surface"
+   ]
+  }
  },
  "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#pulse_through_the_seam": {
   "activation": {
@@ -853,7 +861,10 @@
   "activation": {
    "economy": "bonus_action",
    "trigger": null,
-   "requirement": null
+   "requirement": null,
+   "needs": [
+    "mineral_surface"
+   ]
   },
   "cost": [
    [
@@ -1096,7 +1107,10 @@
  "tianxia.talent.source.grounded_guard_reaction_when_taking_b_p_s_damage_on_a_mineral_surface_1_cp": {
   "activation": {
    "economy": "reaction",
-   "trigger": "When you take bludgeoning, piercing, or slashing damage while you are touching a mineral surface"
+   "trigger": "When you take bludgeoning, piercing, or slashing damage while you are touching a mineral surface",
+   "needs": [
+    "mineral_surface"
+   ]
   },
   "cost": [
    [
@@ -1215,7 +1229,9 @@
           "system:combat.falling",
           "system:battlefield.object",
           "system:object_contact"
-         ]
+         ],
+         "subject": "mineral_surface",
+         "self": "mineral_surface"
         }
        }
       },
@@ -1518,7 +1534,10 @@
    "amount": 1
   },
   "target": {
-   "kind": "enemy"
+   "kind": "enemy",
+   "requires_state": [
+    "not unseen"
+   ]
   },
   "effects": [
    {
@@ -1757,7 +1776,10 @@
       "system:object_contact"
      ]
     }
-   }
+   },
+   "needs": [
+    "mineral_surface"
+   ]
   },
   "cost": [
    [
@@ -1851,7 +1873,10 @@
  "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#source_circuit": {
   "activation": {
    "economy": "bonus_action",
-   "trigger": null
+   "trigger": null,
+   "needs": [
+    "mineral_surface"
+   ]
   },
   "cost": [
    [
@@ -1897,7 +1922,8 @@
       "formula": "none",
       "duration": "until_start_of_next_turn"
      }
-    ]
+    ],
+    "self": "mineral_surface"
    }
   ]
  },

@@ -109,7 +109,7 @@ Leaves: She lays a peach between them, cuts it in equal halves and waits until t
 # Tests
 ## A dish for each hand
 The Nine Geese | 4 | 2
-To earn a Hide Captain's coat, lead twelve Heels dancing up the narrow stairs with dinner. Keep the goose turning on the spit and the hot oil in the pan. The dancers below are coming up barefoot.
+Twelve dancers must take dinner up a narrow staircase. Lead them up in step to earn a Hide Captain's coat, keeping the goose turning on the spit as you go. Don't spill any hot oil from the pan because the dancers behind you are barefoot.
 - The drummers have struck up the dance for a funeral in the middle of the turn. The next figure calls for everybody to lie down.
 - A dead company cook blocks the landing. His men have marched all night without a meal and he has brought plates for every one.
 - A Heel has lost a tooth in the oil. His father at the high table offers a silver for its return before the gravy goes out.
@@ -117,7 +117,7 @@ To earn a Hide Captain's coat, lead twelve Heels dancing up the narrow stairs wi
 
 ## Take the left road
 The Empty Pace | 7 | 3
-To become Keeper of the Gap, drum the dead left at the new fork before they trample the village market tonight. The last drummer turned the officers but lost their men in the alleys.
+A marching army of the dead will trample the village market tonight unless you beat the drum to lead them left at the new fork. Guide the whole army to become Keeper of the Gap. The last drummer turned the officers and lost their men in the alleys.
 - The villagers have laid tables on the right to see their own regiment again. They are beating the old regimental drum to call their men home.
 - Fresh graves line the left bank. The dead there march a pace too fast and drive the leading soldiers back into the village.
 - A cart of cavalry hides blocks the left road. The horses that draw it know the sound of a charge and refuse to move.
@@ -160,7 +160,7 @@ The colonel seats the two parties beside him and serves them equal helpings. The
 # Asks
 ## One tooth for a grace note
 Skinner's Row | 3 | 1
-A tooth rattling in a drum can copy its owner's beat. {master} needs {name} to borrow the last back tooth of a drummer from Black Bell before tonight's march. His company has stopped following anyone else's lead.
+A company will only march to the beat of a drummer from Black Bell. A drum can copy his beat if one of his teeth rattles inside it. {master} needs {name} to borrow his last back tooth before tonight's march.
 - The barber strung it on a bride's necklace. It plays her dead father's step and she wants him at her wedding tonight.
 - The tooth is still in the old man's mouth. He will part with it for an ox tongue cooked soft enough for his supper.
 - The drummer's widow has it. She will lend it only if his company passes her door so she can say goodbye.
@@ -174,7 +174,7 @@ A Keeper has given a dead cook leave to dine with his widow tonight. {master} as
 
 ## The price of a skin
 The Forty Skins | 4 | 1
-A drum repeats the last sounds its beast heard. {master} wants {name} to learn what a skinner left out of a white ox's history before the tower buys its hide. A call to charge could send the dead through town.
+{master} needs {name} to find out what the skinner left out of his tale about a white ox before the tower buys its hide. A drum repeats the last sounds the animal heard, and a call to charge could send the dead through town.
 - The slaughterman beat a wedding dance to soothe the animal. The skinner wants the higher price paid for a marching hide.
 - The white is flour. A cavalry brand underneath will show which officer sold the skinner a stolen warhorse.
 - The ox heard a landlord order the murder of a tenant. The skinner will strike the hide only before witnesses who can protect him.
@@ -182,7 +182,7 @@ A drum repeats the last sounds its beast heard. {master} wants {name} to learn w
 # Duties
 ## Get the barber through
 Skinner's Row | 3 | 1
-A levy captain wants his whole head shaved before he rides out. When the great drum makes everyone dance, keep a hand under the barber's elbow. Each nick costs the house a silver.
+A captain wants his head shaved before he rides out with his troops. The great drum makes everyone dance, even the man with the razor. Steady the barber's elbow with your hand while he shaves or the house pays a silver coin for every nick.
 - The barber's son has just been taken in the levy. His father refuses to finish the shave until the captain sends him home.
 - The barber uncovers a scar the captain claims he got at Black Bell. A veteran recognises the cut he gave a deserter.
 - A keeper upstairs has a grudge against this captain. He plays the step for mounting in haste every time the barber comes near an ear.
@@ -196,21 +196,21 @@ Two guests danced out of the victory dinner carrying a spit of quail between the
 
 ## Put down the red run
 The Stretching Green | 5 | 2
-A tub of ox blood has begun to dance to the great drum. Catch it in smaller bowls before it reaches the drying hides and spoils a season's wages. The skinners offer a pig to whoever brings it back.
+The skinners stand to lose a season's wages because a whole tub of ox blood is dancing to the great drum. Catch the blood in smaller bowls before it stains the drying hides. The skinners offer a pig to whoever brings it back.
 - The blood follows a wounded fighter being carried across the green. His wife begs the bearers to stop before they draw it into the house.
 - A black dog drinks from the front of the stream. It grows a hand taller at each swallow and now stands over the whole tub, defending it.
 - A buyer has led it into his own skins. He wants them lively enough to walk over the hills and refuses to pay for the others.
 
 ## Bring the rear up
 The Empty Pace | 7 | 2
-The wounded dead have fallen a whole watch behind. Take light drums out and bring the last litter level with the baggage before dawn. Anyone left behind will turn back through the houses looking for their regiment.
+The wounded dead are hours behind their regiment. Take light drums out and beat time for the bearers until the last litter catches up with the baggage before dawn. Anyone left behind will go looking for the regiment through people's homes.
 - A wife has sat down on the end of the last litter and begs for an hour to finish telling her husband what the harvest fetched.
 - The bearers hid stolen pay under the blanket. They dare not catch up with the men who are still searching for it.
 - A wounded man taps his crutch in the silent beat to help himself breathe. Each tap draws his company back towards the tower.
 
 ## Carry the Red across
 The Big Red | 8 | 3
-The tower must be straightened tonight. Carry the Big Red across the roofs on poles and keep the step going while the builders work. A break in the march will bring both armies down on the houses below.
+The builders need the great drum called Big Red out of the tower so they can straighten it tonight. Carry it across the rooftops on poles and keep beating time while they work. If the march falters, both armies will come down on the houses below.
 - The leading company follows the drum onto the roofs. One bearer can beat the step below instead if the others take his share of the weight.
 - The drum skin remembers the ox's last walk to slaughter. It is pulling the front bearers off the roof towards the butcher's yard.
 - The builders have to dance with the levers under their arms. They beg for a pause long enough to drive the wedges in straight.

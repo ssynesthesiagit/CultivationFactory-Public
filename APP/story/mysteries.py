@@ -66,7 +66,8 @@ def begins(world, land: dict, place: int, at: int) -> int:
     for key, (does, *known, why) in one["who"].items():
         name, words = mortal.stranger(mortal.chance, land, taken, mortal.chance.choice((34, 39, 46, 54, 61)), world.thing(world.town(place))["name"])
         taken.append(name)
-        who[key] = {"name": name, "about": f"{does[0].upper()}{does[1:]}, a {' '.join(words.split(', ')[:2])}. {name} {' and '.join(known)}. {why}"}  # nothing more, or it would look like a trace
+        looks = " ".join(words.split(", ")[:2])
+        who[key] = {"name": name, "about": f"{does[0].upper()}{does[1:]}, {'an' if looks[0] in 'AEIOUaeiou' else 'a'} {looks}. {name} {known[0]}. {'She' if 'woman' in looks else 'He'} {known[1]}. {why}"}  # nothing more, or it would look like a trace
     said = lambda text: text.format(**{key: each["name"] for key, each in who.items()})
     level = mortal.chance.choices(*danger.FORCED)[0]
     mystery = world.add("mystery", one["title"], one["about"], hidden=said(one["truth"]), place=place, region=land["key"])

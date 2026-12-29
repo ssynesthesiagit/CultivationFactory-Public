@@ -109,7 +109,7 @@ Leaves: He opens the sack of spent gravel and picks out every miss for them to t
 # Tests
 ## Bring her alongside
 The Boarding School | 5 | 2
-To become a Sounding Lead, take six new hands in a leaking cutter and board the nearest ship with breakfast for twelve. If anyone goes overboard, get them back before the cook calls for his pot.
+Six new sailors have to deliver breakfast for twelve to the nearest ship, and their little boat leaks. To earn the title of Sounding Lead, take them across and board the ship. Rescue anyone who falls in before the cook calls for his pot.
 - The defenders throw themselves in, one at each oar, with orders to climb in over the same side when offered help.
 - A prisoner begs for a place in the cutter. His guards will throw breakfast over the side if he gets one.
 - The pot plugs the leak exactly. The man steering offers to sit on the hole while the others board, although he cannot swim.
@@ -167,14 +167,14 @@ A wounded diver knows where a navy pay boat sank. He can barely speak. Before he
 
 ## A flag for the wrong sea
 The Low Water Fair | 2 | 1
-The navy still hunts the Fleet in the northern sea. To keep it there, {master} wants {name} to sew a strip of this season's pennant into a northern fisherman's net before he sails home.
+The navy is hunting the Fleet in the northern sea. {master} wants {name} to leave a false trail to keep the hunt there. Sew a strip of this season's flag into a northern fisherman's net before he sails home.
 - He wants a written promise that the Fleet will feed his family if the navy catches him lying.
 - He has already told the southern admiral where the Fleet lies. He will change his story for a berth aboard.
 - His creditors have seized the net. They will give it up if he leaves his eldest son to work the debt off.
 
 ## A bad place for a vote
 The Voters' Net | 3 | 2
-A captain may be stealing votes for her removal. Before the count, {master} wants {name} to swim under the net and see whether a hidden chain tips the black shells out of their basket.
+The crew use black shells to vote a captain out, and their captain may be making those votes disappear. Before the count, {master} asks {name} to swim under the net and see whether a hidden chain tips the shells out of the basket.
 - The chain leads to a prisoner locked under the stern. The captain swore he was free. He begs to be hauled up where everyone can see him.
 - It holds up the net itself. A dozen hands are preparing to throw the loser over a hole someone has cut in the mesh.
 - Three divers are taking black shells out through the wicker. They offer a share of the captain's bribe for silence.
@@ -182,35 +182,35 @@ A captain may be stealing votes for her removal. Before the count, {master} want
 # Duties
 ## Portion out the red silk
 The Prize Deck | 2 | 1
-The crew vote on shares while the blood is still wet. Divide this morning's red silk before it dries, allowing half a share per Line Hand. Some latecomers say they helped take the ship.
+The crew vote on their shares before the blood from a fight dries. Divide the red silk taken this morning while the blood is still wet. Give each Line Hand half a share. Some who came late claim they helped capture the ship.
 - The latecomers are widows. Their men died taking the silk and the divers who recovered them have claimed their shares.
 - The last six are enemy swimmers taken on between the boarding and the division. Their rescuers have already cut their own lengths.
 - A wounded weaver has sewn her wages into the hem. She asks for it whole and the first man has his knife in it.
 
 ## Fetch the captain's teeth
 The Paying Out Steps | 3 | 1
-The crew threw their old captain overboard this morning and he lost eight false teeth. Find the little bone bridge under the steps before his wedding party lands. He wants to sing to his bride.
+The crew threw their old captain overboard this morning and all eight of his false teeth fell out together. Look under the steps for the little strip of bone that holds them. He wants them back before his wedding party lands so he can sing to his bride.
 - A mussel seller found the teeth. The captain still owes her for the wedding supper and she wants paying first.
 - A rival candidate caught them in his net. He wants the captain to admit in public that he bought votes.
 - The tide has carried them into a bed of biting shells. The bride offers a pair from her previous husband in return for silence.
 
 ## Take supper down hot
 The Fat Gull | 4 | 2
-Swim two skins of broth down to the lookouts on the sunken masts. Have them blow up the empty skins. If either cannot spare the breath, bring both home before their air runs out.
+The two lookouts on the sunken masts may be running short of air. Swim down with two skins of hot broth for supper and ask them to blow up the empty skins. If either can't spare the breath, bring them both home before their air runs out.
 - Both lookouts breathe through the same reed. One wants to be relieved and the other stands to lose his diving allowance if it comes out.
 - A hungry ray has settled over the hatch. It follows the smell of hot fish closely enough to strip the skin off a knuckle.
 - The lookouts have given their air to a shipwrecked spy. They beg for another skin to keep him alive on the way up.
 
 ## Close up the lashings
 The Boarding School | 6 | 2
-Two hulls are knocking together on the ebb. Pass a new cable under both before they beat the air out of the cabins below. There is a cry from the gap at every stroke.
+Two ships are banging together as the tide goes out. Every time they hit, someone cries out from the gap between them. Run a new rope under both ships and lash them together before they knock all the air out of the cabins below.
 - A deserter has wedged himself there on a plank. The very men he fled are leaning over the rail with hooks to help him aboard.
 - The sound comes from a split seam in a lower ship. Driving the cable tight will open it wide enough for the trapped air to escape.
 - A navy diver has cut the lashings to free his imprisoned shipmates below. He will help tie up again if they come out first.
 
 ## Bring off the boarding party
 The Bent Lady | 7 | 3
-A navy boat followed a supply boat from Keel Up and sank over the Bent Lady. Bring everyone up with the long hooks before the next patrol sees the rescue and finds the Fleet.
+A navy boat followed a supply boat from Keel Up and sank over the Bent Lady. Use the long hooks to bring everyone to the surface. Finish before the next patrol comes past or they'll see the rescue and know where the Fleet is hiding.
 - The officer has chained his men to the benches to keep them from deserting. He will surrender the key only for a promise of freedom.
 - One man's belt has caught on the pin that holds the wreck to the reef. Pull hard and the bow will roll over the others.
 - The marines sank their own boat to get aboard the Fleet. Each has a sword behind his back and orders to take the first ship that rescues him.

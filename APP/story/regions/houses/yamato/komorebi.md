@@ -160,7 +160,7 @@ Until the last breakfast bowl reaches the wash tub nobody may lie. Shigeno gives
 # Asks
 ## A favour of the other aunt
 Auntie's Walk | 3 | 1
-Shigeno's fox cousin makes the ears on her shadow by standing behind her at sunset. {master} suspects the cousin saw who stole the judge's purse. Keep Shigeno facing the pond while {name} asks the fox, or the judge will dismiss her maid tonight.
+The judge will dismiss her maid tonight over a stolen purse. At sunset Shigeno's fox cousin stands behind her to give her shadow ears. {master} thinks the fox saw the thief. Keep Shigeno facing the pond while {name} questions the fox.
 - The fox took the money to feed her litter. She will return what remains if the house takes them in.
 - The maid is innocent. Shigeno sold the purse to pay a debt and will see the whole conversation reflected in the water.
 - The cousin saw the maid's husband steal it. The maid begs {name} to let her lose her place because he faces hanging for a second theft.
@@ -196,7 +196,7 @@ A neighbouring lord mistakes the badger under the bath for the head of the clan.
 
 ## Take back the fine afternoon
 The Room of Late Sunshine | 6 | 2
-A guest borrowed the screen that holds the last sunshine of the day for a picnic. Bring it back to the Room of Late Sunshine before the evening pupils arrive or the clan owes them each twenty merit.
+A guest took the screen that traps the day's last sunshine out on a picnic. The evening pupils need it for their lesson in the Room of Late Sunshine. Bring it back before they arrive or the clan owes each pupil twenty merit.
 - The guest sold seats in the sunshine to a party of old friends. They want their money back and have surrounded the only bridge home.
 - The guest has sworn to finish his bride's portrait in this light. He bars the way to the screen with drawn swords.
 - The sunlight has ripened the barley on the far bank. The owners beg for time to get it in before the cold comes back.

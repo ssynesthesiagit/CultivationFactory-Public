@@ -104,7 +104,7 @@ Leaves: She takes the pupil's place under the load and sends them down to warn t
 # Tests
 ## Passage for a fever bed
 The Eleventh Landing | 5 | 2
-To win the gold braid, get a fever patient down to the cool cellar ward in her own bed before the day grows hot. Win passage through four private floor doors and call the weight at each one.
+A fever patient needs the cool cellar ward before the day heats up. To win the gold braid, take her down in her own bed. Get permission to pass through four private doors in the floors and call out the weight you're lowering at each one.
 - The first house has been divided between heirs since the bed went up. Each brother will lift his half of the door after the other.
 - Someone has sewn silver coins into the mattress. Calling the true weight will tell a bailiff at the third door where the patient's savings went.
 - A priest barred the second door against sickness when his wife fell ill. He will open it if she gets the cellar bed instead.
@@ -159,14 +159,14 @@ A guide taught {master} the stair and has begun to lose his sight. His guild wil
 
 ## Open the carpet
 The Scroll Drop | 4 | 1
-The mother of {master} wove a copy of the first terms of free passage into a carpet. A merchant now claims the right to charge for the fifth floor. Get the carpet down for the hearing before the first toll falls due tonight.
+A merchant means to start charging people to cross the fifth floor tonight. The mother of {master} wove the original promise of free passage into a carpet. Take it down and bring it to the hearing to prove the way is free before the first toll falls due.
 - The merchant bought it for his wedding and his bride is sitting underneath it. Her family takes the lowering of a carpet as a refusal.
 - The fifth floor was free only to people carrying water. The merchant will let everyone through if the clan gives him one end of a rope.
 - A clerk cut the fifth floor out to patch his mother's bed. He will bring her in on it rather than lose his post.
 
 ## A meal under the bell
 The Cellar Doors | 5 | 2
-A voice below the cellar door has asked for the dumplings that {master} used to make for a missing brother. Lower a hot skewer at supper and find out who takes it before the watch bars the door.
+Someone below the cellar door has asked for the very dumplings {master} used to make for a brother who went missing. At supper, lower a skewer of hot dumplings and see who takes them before the watch bars the door.
 - The brother lives below and has married there. He wants his wife brought up for the meal without his old creditors seeing him.
 - Chinna the porter has fallen down the shaft carrying letters. He knows the family by their cooking and needs a longer rope.
 - The voice comes from above through a speaking tube. The watch captain wants to catch {master} feeding people he has orders to keep out.
@@ -188,7 +188,7 @@ An elephant of Kosal pulled up a rail to free a visiting prince. The rail came b
 
 ## Let the roofers draw
 The Rain Apron | 5 | 2
-The roofers of Parnashala own the rain off the stair they covered. The water porters have tied the apron shut. Open it before the storm puts the whole weight of the water through the roof of the ward below.
+The roofers of Parnashala own the rain that falls on the stair they covered. Water porters have tied shut the flap that lets it drain. Open it before the weight of the storm water breaks through the roof of the ward below.
 - The porters have diverted the overflow into the fever beds' empty tank. The nurses need another hour of rain to fill it.
 - One roofer went out to undo the knot in the dark. His hand is still in it and the apron is pulling him over the edge.
 - A family on the roof has paid for a share. They have brought hooks to rip the apron if the first jar goes to Parnashala.

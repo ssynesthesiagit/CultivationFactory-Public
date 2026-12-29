@@ -109,7 +109,7 @@ Leaves: He sends the pupil a parasol with a large hole and waits on the quay unt
 # Tests
 ## The answer to a wedding
 The Pavilion of Odds | 4 | 1
-To earn a Second Oar's jacket, answer a bride's gift of her weight in oranges to the fleet. Choose a present of equal worth that one crew can deliver before high water covers her father's steps.
+A bride gave the fleet her own weight in oranges and now the fleet owes her a gift worth just as much. Earn a Second Oar's jacket by choosing something one crew can deliver before high water covers her father's steps.
 - She weighed herself in armour. Her father insists on its value in steel as well or he will cancel the wedding.
 - The groom returns his half of the fruit. He wants the runners to tell her he has broken the engagement before they deliver the present.
 - The oranges come from a grove seized by the bride's family yesterday. Its owner stands at the steps with an empty basket.
@@ -174,7 +174,7 @@ An old teacher once gave {master} an hour under the strongest jet in the bath to
 
 ## Send the scent back
 The Two Front Doors | 2 | 1
-A homesick sailor sent {master} a box of herbs that smells exactly like home. He sails at high water. Ask him what scent he misses and bring it to him before he leaves or the debt will follow him to sea.
+A homesick sailor gave {master} a box of herbs that smells just like home. He deserves a reminder of his own home in return. Ask which smell he misses and bring it before he sails at high water or the debt goes to sea with him.
 - He wants wood smoke from the first ship they saved together. Its last beam holds up the roof of the lord's chapel.
 - He wants the smell of Sabiura after rain. The hostage keeps a little ash from home to renew the mountain on his wrist.
 - He wants the perfume his wife wore. Sodeha has a bottle left at the inn by a woman who said she was his widow.
@@ -182,7 +182,7 @@ A homesick sailor sent {master} a box of herbs that smells exactly like home. He
 # Duties
 ## Dress the spare ship
 The Pavilion of Odds | 5 | 1
-A rich uncle is rounding the point with what looks like a gift ship in tow. Rig the spare ship under silk before he lands or the lord will have to give him a ship from the fighting fleet.
+A rich uncle is rounding the point towing what looks like a ship to give the lord. The lord must match his gift. Rig the spare ship and dress it in silk before he lands or the lord will have to give up a fighting ship.
 - The spare sails cover a funeral tent. The mourners ask for another hour to finish burying the uncle's wife before he comes ashore.
 - He brings only a mast. It is the very one missing from the spare ship and bears the name of the sailor who sold it.
 - A family has lived in the hold on a promise of free passage for so long they have planted onions. They refuse to go ashore.

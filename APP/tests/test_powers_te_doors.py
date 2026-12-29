@@ -79,7 +79,11 @@ def test_overheat_burns_its_user(monkeypatch, name):
         me = f.me.current_hp
         press(f, button, dice=ONES, target=None, at=(6, 6))
         lost.append((f.foe.maximum_hp - f.foe.current_hp, me - f.me.current_hp))
-    assert lost[1] == (lost[0][0] + 2, 2 * f.me.proficiency_bonus) and lost[0][1] == 0
+    assert lost[1][0] == lost[0][0] + 2
+    # The caster is inside the Fireball, but not in their own line.
+    for overheat, (foe, caster) in enumerate(lost):
+        blast = foe if name == "Fireball Art" else 0
+        assert caster == blast + overheat * 2 * f.me.proficiency_bonus
 
 
 # A button that strikes everyone inside the user's own area, by the area's ability.

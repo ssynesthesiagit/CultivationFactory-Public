@@ -294,6 +294,51 @@
     ],
     "once_group": "standard_hit",
     "subject": "marked Marked Objective"
+   },
+   {
+    "type": "on_event",
+    "event": "own_action",
+    "by": "team",
+    "by_within_ft": 30,
+    "wider": [
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      [
+       "ten_thousand_banners",
+       "focused"
+      ],
+      120
+     ]
+    ],
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "flat": 1,
+      "resource_id": "resource:named.momentum_mark"
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "names": [
+       "court_of_moving_banners"
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "applies_to": "self",
+        "flat": 1,
+        "resource_id": "resource:named.momentum_mark"
+       }
+      ]
+     }
+    ],
+    "once_group": "standard_hit",
+    "action": "help"
    }
   ]
  },
@@ -2824,6 +2869,28 @@
        }
       ]
      }
+    ],
+    "wider": [
+     [
+      "displaying",
+      40
+     ],
+     [
+      "court_of_moving_banners",
+      60
+     ],
+     [
+      "ten_thousand_banners",
+      120
+     ]
+    ],
+    "sight": false,
+    "requires_state": [
+     [
+      "not down",
+      "not unconscious",
+      "hears|not unsighted"
+     ]
     ]
    }
   ],

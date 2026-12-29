@@ -104,7 +104,7 @@ Leaves: She calls the bakers to their doors and asks them to open every oven for
 # Tests
 ## Who first asked for a wage
 The Court of First Sale | 3 | 1
-To become an Ear of an Oven, settle a claim before the picking carts leave. Two women each say they first earned a cake by proposing that pickers be paid for climbing a vine even when the bunches are bare.
+Two women claim the same reward for suggesting that pickers should be paid even when they climb a vine and find no fruit. To become an Ear of an Oven, decide who earned the cake first before the picking carts leave.
 - The younger woman spoke first. The baker gave her a crust on credit and paid the older woman's whole cake before settling with her.
 - One woman spoke for both while the other kept their place on the cart. The speaker has just been offered a foreman's wage to deny it.
 - The first cake went to a crow mimicking the women on their way to work. He will give it back if they let him glean.
@@ -112,7 +112,7 @@ To become an Ear of an Oven, settle a claim before the picking carts leave. Two 
 
 ## The loaf for sowing
 The Siege Loft | 5 | 2
-To take a seat on the steps, divide the last dry barley between the mills and the sowers before the rain comes in. Win a vote of the flock for the division while both parties can still object.
+The millers need barley for bread and the sowers need it for seed. To earn a seat on the steps, divide the last dry barley before it rains. Get the flock to approve your division by vote while both sides can still object.
 - The sowers have counted a sack that the millers took last night to feed the people mending the loft roof.
 - An island scholar recognises a mark on the sacks. Muktadwipa kept the right to call this grain home in a year of hunger.
 - The grain on the top boards has been heated to kill weevils. It will bake well and never put out a shoot.
@@ -155,21 +155,21 @@ Upper Beak hears the complaint on one rail and the answer on the other. The part
 # Asks
 ## A lesson for a hungry man
 The Last Slice | 2 | 1
-A stranger has spent his last copper on a used opinion dressed up as new. The oven crow will know it by the third word. Before supper {master} asks {name} to get him his money back from the Second Crust.
+A stranger spent his last copper on an opinion he could trade for bread. The Second Crust sold him one that's been used before and the oven crow will know by the third word. {master} asks {name} to get his money back before supper.
 - The seller with flour on one sleeve is his daughter. She gave him the family price and has spent it on her own supper.
 - The seller will refund the copper if the man repeats his purchase in the queue first. Every repetition helps drive up the picking wage.
 - The stranger has already sold the opinion to two other lodgers as his own. They are waiting for him by the door.
 
 ## The right to a voice
 The Rafter School | 3 | 1
-The taster who taught {master} the bread calls has died. Her family forbids anyone to use her voice. Find out who inherited it before the bakers call the mourners in to eat or they face a fine for every loaf.
+The taster who taught {master} how to call people to bread has died. Her family forbids the bakers to use her voice. Find out who can give permission before they call the mourners in to eat, or they'll pay a fine on every loaf.
 - She left the calls to her apprentices. They refuse to sing for a family that will make them eat outside with the hired mourners.
 - The family sold her voice to a merchant for funeral wood. He means to have her call short weight on his rival's bread.
 - She gave her voice to a young crow in payment for singing to her at night. He will give up the calls if he can keep her songs.
 
 ## The nest above the god
 The Steps of the Crust Eater | 4 | 2
-The brick mouth of the street god has begun spitting hot crumbs into a nest. For the sake of the two old birds sitting there, {master} wants {name} to settle his complaint before the evening firing.
+Two old birds are sitting in a nest above the street god's brick mouth, and he's spitting hot crumbs at them. {master} wants {name} to find out what's angered him and put it right before the evening firing burns the birds.
 - The bakers feed him yesterday's crusts and sell his fresh loaf. He will cool down for the price of a cake a day.
 - The old birds built across the chimney to warm their eggs. Smoke is choking the god and the eggs will chill if moved.
 - A rival street wants the god dismissed and pays a baker to stoke his oven with pepper stems. The baker's sons guard the fuel.
@@ -177,28 +177,28 @@ The brick mouth of the street god has begun spitting hot crumbs into a nest. For
 # Duties
 ## Feed the island scholars
 The Warm End | 2 | 1
-Muktadwipa lent seed during the siege. Each pledge scholar from the island gets a whole cake on arrival. Six have arrived together and the baker has two cakes left. Honour the debt before they leave for the gardens.
+Muktadwipa lent seed during the siege, so the baker owes each island scholar who comes under the pledge a whole cake. Six have arrived together and only two cakes remain. Find four more before the scholars leave for the gardens.
 - The baker sold four cakes to buy medicine. His neighbours will lend him four if he admits the sale on the steps.
 - Four scholars came through the yard already and took their cakes to the boatmen. The youngest will admit it if the boatmen can keep them.
 - A creditor seized the reserved dough for a debt from the baker's former life. He will trade it for the name of his former wife.
 
 ## Follow the white sleeve
 The Pepper Queue | 3 | 1
-The Second Crust sells old opinions with one word changed. Hungry buyers get a crust for the price of a meal. Follow a seller with flour on one sleeve and find who pays the gang before tomorrow's queue forms.
+Hungry people pay the Second Crust for opinions they can trade for a meal. The gang changes one word in an old opinion so buyers get only a crust. Follow the seller with flour on one sleeve and find who pays the gang before tomorrow's queue forms.
 - Kodimaran the porter pays them for the pickers. They want every mouth in the queue asking for a higher wage before the merchants hear today's jars.
 - A baker has hired this seller to keep strangers from earning whole cakes. He offers a free breakfast for life to be left out of the report.
 - The seller has gone into business alone. Her old companions have come for their share and offer to give her up in exchange for her earnings.
 
 ## Settle the morning bread bill
 The Court of First Sale | 5 | 2
-Ilanji bakers took opinions before the noon gong in Manalur, when the gods there still have the floor. The gods claimed the receipts. Settle the bakers' claim for unpaid bread before Manalur's sailors take their impounded gong back by force.
+Ilanji bakers took opinions in payment for bread before the noon gong in Manalur. Those hours belong to the gods, who took all the proceeds. Settle what the bakers are owed before Manalur's sailors use force to reclaim their seized gong.
 - A baker kept one jar hidden and sold the gods' opinions to a shipowner. The sailors have brought his cook to prove it.
 - The gods offer to pay in warnings of bad weather. The last baker to accept one lost a whole boatload of flour.
 - The captain has orders to smash the gong and blame the bakers. His sailors will testify if the flock can find them another ship.
 
 ## Guard the pickers' jar
 The Picking Porch | 6 | 2
-The pickers sold their opinions of this season's wage for bread. They want their jar back before a grower hears who urged them to stop work. Keep the jar safe while the pickers and the baker agree a price.
+The pickers paid for bread with a jar of their spoken opinions on this season's wages. They need it back before a grower listens and hears who called for a strike. Guard the jar while they agree a price with the baker.
 - The grower has sent men with sticks for the jar. His daughter offers to pay for a substitute with the same baker's mark.
 - A picker wants the grower to hear his wife's voice and dismiss her. She earns more than he does and has bought a house.
 - The baker wants the price of a new oven. Her apprentice started the stoppage and is trying to break the jar before anybody recognises him.

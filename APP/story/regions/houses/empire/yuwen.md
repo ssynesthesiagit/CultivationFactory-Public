@@ -106,14 +106,14 @@ Leaves: She unpicks the pupil's initials from the spare gloves and gives them th
 # Tests
 ## The empty place at breakfast
 The Breakfast Terrace | 4 | 2
-To become a First Friend, settle a challenge for a pilot who cannot leave his boat. A noble passenger called him a thief. Get his good name back before noon or meet the passenger's champion yourself.
+A noble passenger called his pilot a thief and now the pilot has a duel to settle but can't leave his boat. To become a First Friend, clear the pilot's name before noon or fight the passenger's champion yourself.
 - The pilot took a purse to buy a coffin for a deckhand. The passenger had refused to pay the dead man's wages.
 - The passenger will withdraw the charge if the pilot gives up his place on the river to the passenger's son.
 - The champion is the pilot's wife. She took the fee to keep their boat and begs for a way to lose with honour.
 - The pilot has sailed away with the passenger's goods. His mate offers to bring him back at the price of a half share.
 ## Two seats at the same table
 The Kitchen of the Pardon | 5 | 2
-To win a sword at table, bring the kitchen maid and the brother of Yuwen Que to breakfast together. Get them to agree what the boatmen are still owed before the Sun boats take him back at noon.
+The boatmen need the kitchen maid and Yuwen Que's brother to agree how much they're still owed. Earn a sword at the family table by getting the two of them to breakfast together and settling the sum before the Sun boats take him back at noon.
 - She wants the interest paid to the widows. He offers his own house if his wife can stay there until she dies.
 - He admits to a second theft at the fort. She will sit down only when the captain of the Sun boats comes in to hear it.
 - The boatmen gave the maid their claim to the interest. She sold it to pay for her champion's burial. The buyer is waiting with an armed escort for the brother to come out.
@@ -159,13 +159,13 @@ Tomorrow the household will stand to hear the story of Que's apology to the kitc
 - The maid never wrote a letter. The judge wrote down her words after the bout and will swear to them if the maid stands beside her.
 ## An hour for a wedding
 The Street of Fine Hands | 2 | 2
-A glovemaker has challenged the bridegroom of a cousin of {master}. The wedding is at noon. Learn what he will take in settlement before the bride has to walk down the stairs between drawn blades.
+A cousin of {master} is getting married at noon and a glovemaker has challenged the groom to a duel. Find out what the glovemaker will accept to call it off before the bride has to walk downstairs between drawn blades.
 - He made the groom's gloves from the last hide his father tanned. He wants to see his father's name sewn inside them.
 - He was promised the bridegroom's hand himself. He has brought the contract and asks for wages for the years he spent keeping the man's house.
 - He will settle for one stroke at the groom's bare hand. His daughter lost a finger making armour for the same man.
 ## A sword for a grave
 The Garden of Returned Swords | 4 | 2
-A woman who died after first blood lies under an empty hook. Her second was {master}. Recover her sword from the man who killed her before her sons come tonight to demand a life for the insult.
+A woman died after the first blood was drawn in a duel and the man who killed her still has her sword. {master} stood beside her as her second. Get the sword back on its hook before her sons arrive tonight and demand a life for the insult.
 - He gave it to her husband in settlement. The husband pawned it to pay for the grave and fears to tell his sons.
 - He carries it because she made him promise to teach her sons. He will hang it up when one of them can take it from him.
 - The sword is still in his side. The surgeon will draw it only with a skilled hand ready to close the wound.
@@ -179,7 +179,7 @@ A cousin has sent his breakfast back untouched for nine days. The cook has calle
 - He found a letter threatening poison under his first plate. The cook recognises her own daughter's hand and begs for time to find her.
 ## Deliver the challenge unopened
 The Inn of the Near Stair | 2 | 1
-A retired second has challenged whoever wrote the account of his last fight. Deliver the sealed letter to the writer before noon. Three people at the inn claim the honour of having written it.
+A man who used to assist others in duels wants to fight whoever wrote about his last fight. Deliver his sealed challenge to the writer before noon. Three people at the inn claim they wrote it.
 - The writer dictated it to his wife. She signed it and cannot fight. Her brothers claim the work to keep her name out of it.
 - They wrote one sentence each. Only the last accuses the second of taking silver and the other two are trying to learn his price.
 - The innkeeper wrote it himself. His guests owe him a winter's board and he has promised to forgive the first to accept the letter.
@@ -191,13 +191,13 @@ A poor branch has sold its gold balcony rail to pay the debts of its dead. Lower
 - The buyer brings a gang to pull down the whole balcony. He claims the clerk promised him a seat in the family with the gold.
 ## Keep the pilot alive
 The Reach of Red Boats | 5 | 2
-A pilot has named the Sun officer who sold his crew's salt. The officer has challenged him on deck. Stand second for the pilot and bring him ashore alive to give evidence when the salt boats arrive.
+A pilot has named the Sun officer who sold his crew's salt and now the officer wants to fight him on deck. Assist the pilot in the duel and get him ashore alive so he can give evidence when the salt boats arrive.
 - The officer has lined the deck with his own men. They mean to swear that the pilot drew first and the officer killed him in defence of his life.
 - The pilot has taken money to lose. He asks for a shallow wound that will look deep enough from the next boat.
 - The pilot's crew have swum under the boat to scuttle it. They want the officer drowned before he names the men who helped him.
 ## Stand between the brothers
 The Lane of Pairs | 3 | 3
-Two brothers of the main line have drawn over which of them must go to war for the Suns. Get between them and have one ready to sail before noon or the Red Lady's captain will take both.
+Two brothers from the senior branch of the family have drawn swords over who must go to war for the Suns. Get between them and have one ready to sail before noon or the Red Lady's captain will take both.
 - Each wants to go so the other can marry. Their mother has locked both sets of armour in her chamber.
 - One has already deserted the fort. The captain has brought a rope for him and his brother is trying to keep him ashore by wounding him.
 - They agreed last night to kill the captain together. The quarrel is meant to draw him down the lane between them.

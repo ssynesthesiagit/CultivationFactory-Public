@@ -167,7 +167,7 @@ A soldier must choose tonight whether to march tomorrow with his injured knee. T
 
 ## A handful of good weight
 The Weighing of Ash | 4 | 1
-A rubbing bench rocks on a short leg. {master} wants {name} to wedge a sealed cake of ash beneath it before a heavy customer arrives. Find one that fits. A broken seal costs the hand a week's wages.
+A heavy customer is due and the bench for rubbing down bathers rocks on one short leg. {master} wants {name} to find a sealed cake of ash just thick enough to wedge underneath. Whoever breaks a seal loses a week's wages.
 - The only cake that fits holds the customer's confession. He has brought a hammer to destroy it before his wife bids.
 - The price ticket would fill the last gap. Its owner needs it to claim the cake and threatens to turn the bench over to get it.
 - A widow promised to bury that secret with her husband. She will wait for the next customer to leave if somebody helps her dig the grave tonight.
@@ -182,21 +182,21 @@ An old attendant is losing the use of his legs. {master} promised him one last s
 # Duties
 ## Fold the right animal
 The Last Dry Step | 2 | 1
-Officers and condemned men have mixed up their towel animals. Guards take the rabbits to prison after the bath and let the tortoises go. Check the roll and fold fresh towels before anyone puts one on.
+The guards know whom to take back to prison after the bath by the way their towels are folded. Rabbits go to prison and tortoises go free. The officers and condemned men have mixed theirs up, so read the list and fold fresh towels before anyone gets dressed.
 - A prisoner has a pardon written on the hem of his tortoise. The officer who wants it back says the ink is still wet.
 - The roll lists a man hanged last spring. A guard wants to send his twin to the quarry in his place to make the count come out right.
 - A guard offers a silver for every extra rabbit. The prison quarry has lost half its workers to fever this winter.
 
 ## Bring up the warm rain
 The Weather Lines | 4 | 1
-Drive a warm shower along the washing line to the upper laundry. The shirts must be rinsed before the officers march at noon or the laundresses will have to return their wages.
+The laundresses will lose their wages if the officers' shirts still need rinsing when they march at noon. Steer a shower of warm rain along the washing line all the way to the upper laundry.
 - A line of mourning clothes hangs across the way. The owners want the last traces of a dead man's smell to stay in them.
 - The shower has picked up a flight of little fish. A dealer in lucky carp holds out a net of silk too fine for rain to pass.
 - A deserter's name is sewn into one shirt. His mother begs to cut it out before the officer who searches the laundry comes to collect his own.
 
 ## Ease the iron thumbs
 The Big Squeeze | 5 | 2
-Three bone setters have worked all morning. Their iron thumbs have locked at the second joint with the last customer pinned beneath them. Ease the sleeves off before the man loses the feeling in his arms.
+The last customer of the morning is pinned under the hands of three bone setters. The iron sleeves they wear over their thumbs have locked at the second joint. Ease them off before the man loses all feeling in his arms.
 - Every touch to the iron makes the customer describe a place where money is buried. Ding has a map nearly finished and wants another ten minutes.
 - The customer has learnt to grip the iron with his back muscles. He wants his confession returned before he lets any of the three go.
 - The maker admits she used cheap iron. She can cut it free, but the setters must promise to spare her apprentice the blame.

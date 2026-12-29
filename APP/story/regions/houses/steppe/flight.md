@@ -104,7 +104,7 @@ Leaves: She paints the pupil's steps on a fresh skin and gives it to them to fin
 # Tests
 ## One paying pupil
 The Stirrup Line | 5 | 1
-To become a Teacher of the Bone, give one lesson to a shepherd who has paid for a dozen misses. Get him to hit his bone in the dark tonight before his father sells another ewe to pay for lessons.
+A shepherd has paid for twelve shots and missed the bone target every time. Give him one lesson and get him to hit it in the dark tonight before his father sells another ewe for lessons. That will make you a Teacher of the Bone.
 - The shepherd owns the bone. He has been pocketing his father's money for every miss and saving up for a tent of his own.
 - He can hear two bones. His father is knocking a spare against a ring behind him to keep his son from joining the battle flight.
 - His sister took her bow when she fled to the Splinters. The captain of the second flight wants to seize his in place of hers.
@@ -112,7 +112,7 @@ To become a Teacher of the Bone, give one lesson to a shepherd who has paid for 
 
 ## Nine white backs
 The Crossing Wings | 6 | 2
-To lead a ten, take nine mounted archers through a mock retreat without calling an order. On the last turn loose a volley of blunts behind you. A second ten is coming up fast to take your spare horses.
+Lead nine mounted archers in a pretend retreat without shouting a single order. Another ten riders are closing fast to take your spare horses. On the last turn shoot a volley of blunt arrows behind you together to earn command of ten riders.
 - One of the nine rode behind the opposing leader for twenty years. He still turns every time his old leader raises a sleeve.
 - A buyer from the forts offers to hire all ten if they change horses before his eyes. The pursuing ten are two lengths behind.
 - The front rider of the pursuing ten falls. Both sides know she went down in the last battle dance. Her friends beg for a halt before anybody shoots.
@@ -162,14 +162,14 @@ A man from Reed Landing pulled {master} out of the flood. He has come to ask for
 
 ## The first man to turn
 The Dance Skins | 4 | 1
-Tonight a singer will name the father of {master} as the first man to turn and run in a lost battle. Before the guests arrive, {master} asks {name} to find his steps on the skin and learn why he turned.
+Tonight a singer will say the father of {master} was the first to run when his side lost a battle. The steps of the battle dance are marked on a hide. Before the guests arrive, {master} asks {name} to trace his steps and learn why he turned.
 - He turned to get a wounded enemy out from under the horses. The singer lost a brother to that man's bow the next year.
 - He ran. The woman who painted the footprints put her own in his place because she loved him. She begs to leave them there until she dies.
 - The order came from the singer, then the Leader of Ten. She has come to fetch the skin and offers a horse for it.
 
 ## The bow in the bundle
 The Six Pegs | 4 | 2
-A cousin of {master} fled to the Splinters to escape the battle dance. Her captain has promised to forgive her if her bow comes back tonight. A rider brings a long bundle. Hang her bow on its peg before morning.
+A cousin of {master} ran away to the Splinters to avoid the battle dance. Her captain will forgive her if her bow comes back tonight. A rider is bringing a long bundle. Look for her bow inside and hang it on her peg before morning.
 - The Splinters have sent her arrows first, as they promised. Their messenger offers the bow in exchange for the white arrows shot into their tents.
 - The bow is there. A friend recognises the messenger as the man who swore to bring the cousin home dead and demands to see his saddlebags.
 - The messenger wrapped up his own bow to get close to the captain. He says the captain has his wife under guard among the white tents.
@@ -177,21 +177,21 @@ A cousin of {master} fled to the Splinters to escape the battle dance. Her capta
 # Duties
 ## Feed the unexpected guests
 The Shepherds' Supper | 3 | 1
-Six strangers have arrived for a feast with white arrows from a host who denies inviting them. Find a sheep for their supper before word goes round that a Crane has turned guests away.
+Six strangers have turned up for supper carrying white arrows as invitations, but the host swears he never invited them. Find a sheep to feed them before word spreads that a Crane turned guests away.
 - The White Quills sold the invitations for a sheep apiece at a ford. Their men are driving the six sheep towards the supper fire of the second flight.
 - The host's father issued the invitations before he died. His son will kill the only ram his father left him if the guests will speak of the old man.
 - The strangers brought a sheep of their own as a gift. The host recognises the ewe he lost in the last raid and calls for his sons.
 
 ## Give the bow its turn
 The Six Pegs | 2 | 1
-An archer died before his first battle. His mother wants his bow carried round the ring before she lays him out on the grass. Find somebody to take his step with it while the family still has light.
+An archer died before his first battle. His mother wants someone to dance his part round the ring carrying his bow before she lays him out on the grass. Find a dancer while the family still has daylight.
 - His lover knows the step. She is promised to another man and asks {name} to keep his family at the far end of the ring.
 - He learnt his step from an archer now with the Splinters. The only other person who knows it is that archer's father, who needs two sticks to walk.
 - The mother means to give the bow to whoever takes it round. The dead man's brothers are waiting to challenge the new owner.
 
 ## Catch the second invitation
 The Invitation Rack | 4 | 2
-Two brothers share a tent. A woman shot a marriage offer into their pole yesterday and another today without pulling out the first. Each brother got one. Get them to the judge before they fight for her.
+A woman sent a marriage offer by shooting an arrow into the tent pole of two brothers. Today she shot another without removing the first, so each brother has an offer. Take them to the judge before they fight over her.
 - She shot only the first. The second feather runs grey when wet. A White Quill wants a horse to name the woman who hired him.
 - Both men helped kill her brother. She wants them to fight and means to shoot the survivor when he comes for her answer.
 - The brothers are already married. Their wives want the judge to name the woman before the brothers have a chance to warn her.
@@ -205,7 +205,7 @@ A visiting captain paid for ten archers to guard his herds. Only nine have come 
 
 ## Ride between the flights
 The Crossing Wings | 7 | 3
-Two captains have hired Crane archers for the same stretch of grazing. They turn out to be enemies. Ride between the two flights and get both to lower their bows before the first captain gives the turn for a volley.
+Two captains hired groups of Crane archers to guard the same pasture. Now it turns out the captains are enemies. Ride between the archers and get both groups to lower their bows before the first captain signals them to shoot.
 - One captain has paid in advance with sheep stolen from the other. His archers have eaten them and cannot afford to break the hire.
 - A woman in the front row fell in the battle dance. She wants to die here, in sight of her sister, and has just begun the turn herself.
 - The second flight has been promised the spare horses of the first. Its leader has sent nine men out to drive those horses between the two lines.

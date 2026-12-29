@@ -156,7 +156,7 @@ Brother Unnumbered sets the accused on a stool facing the people waiting to leav
 # Asks
 ## Which side he fought on
 The Thumb Table | 3 | 1
-A soldier will give the wall the memory of a battle if somebody first tells him which side he was on. Before the supper bowl comes back, {master} asks {name} to find a survivor who recognises his coat.
+A soldier remembers a battle so clearly he can give the memory to the wall, yet he can't recall which side he fought on. He won't give it up until he knows. {master} wants {name} to find a survivor who recognises his coat before the supper bowl comes back.
 - He wore a coat taken from a dead officer to get away. The officer's widow knows the darn and wants the coat for her son.
 - The seamstress knows his coat. She sewed it for her missing husband and demands to know where the soldier got it.
 - He fought for the losing side. The victor has paid the witnesses to call him a deserter from their ranks and wants him sent out tonight.
@@ -170,7 +170,7 @@ The princes of Suvarnapura paid for the kitchens and their sick clerks stay free
 
 ## The house with the green door
 The Road in the Yard | 6 | 2
-A widow has built her street in the practice yard every day for a year. Today she left out her own house. Before the roots take the rest, {master} asks {name} to walk the road with her in sleep.
+A widow has rebuilt her street in the practice yard every day for a year. Today she left out her own house. {master} wants {name} to walk beside her in a dream and help her find the way home before the roots swallow the rest.
 - The house is burning in the dream. Her husband went back inside and she will take any hand held out to her for his.
 - She has sold the house to a Home Seller for a way out of the ward. He guards the turning with two dogs that bite dreamers awake.
 - The road ends at the ward itself. The widow recognises the roots under her doorstep and starts pulling them up to find her kitchen.
@@ -199,7 +199,7 @@ The Home Sellers stole a family's memory of the way home. They have bought back 
 
 ## Keep the old men sleeping
 The Hundred Knots | 6 | 2
-Tonight the supper bowl came back light. The wall is feeding on the old men's memories through their thumb marks. Cut back the roots under the beds and keep the sleepers reciting their roads till the collectors return with more.
+The supper bowl came back too light tonight, so the wall has started eating the old men's memories through their thumb marks. Cut the roots under their beds and keep them saying the way home in their sleep until the collectors bring more food.
 - The strongest root has gone through the steward's hand. He asks for a knife so he can free himself without waking his father beside him.
 - The men all know the same road because they served together. It leads to a battlefield and at the last turn they begin fighting in their sleep.
 - The collectors have been selling the fullest bowls. One has come to pull down the beds before the judge can see how far the roots reached.

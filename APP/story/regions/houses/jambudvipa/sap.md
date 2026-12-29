@@ -104,7 +104,7 @@ Leaves: She calls out every favour the pupil has done her and repays each in fro
 # Tests
 ## Get the same ears back
 The Price Trees | 4 | 1
-To earn the second cup, bring a seller and the three witnesses to her morning promise back to the palm that heard it. She must repeat her price for a wedding pot before the bride's party arrives at dusk.
+A bride's party is coming at dusk and the seller must repeat the price she promised for a wedding pot this morning. To earn the second cup, bring her back to the same palm tree with all three witnesses. The tree heard her too.
 - One witness has gone out on a cart to the salt road. He will come back only if the gate lets his wine through.
 - The palm heard the price with an ear on a strip of bark since cut away. The groom is wearing it for luck.
 - The seller named a price of one copper to help a poor bride. The groom has ordered the same bargain for two hundred guests.
@@ -112,7 +112,7 @@ To earn the second cup, bring a seller and the three witnesses to her morning pr
 
 ## The last voice at the gate
 The Salt Road Gate | 6 | 2
-To take the bench, judge a grain dealer's claim to send a wine cart across the closed salt causeway. Hear both sides over full rounds and give your order standing before the carters take axes to the gate.
+A grain dealer wants to take a wine cart over the salt causeway while it's closed. To earn a judge's seat, hear both sides through full rounds of drinks. You must still be standing to give your ruling, and the carters are ready to axe the gate.
 - The cart holds grain under a layer of corked pots. The salt workers will take the grain but refuse the pots even as a gift.
 - The dealer's daughter is to marry a salt worker tonight. Her father promised the wine aloud and her new kin have sworn to burn the cart.
 - A pot boy is pouring sweet sap for the candidate. He will name the dealer who paid him if the court takes his family in.
@@ -155,7 +155,7 @@ The accuser tells the story over sweet sap at dawn. The accused has the day to f
 # Asks
 ## A stool for the old man
 The Tavern of the Standing Cup | 3 | 1
-An old tapper must hear the ruling on his wages tonight. A seat near enough for his bad ears costs an extra pot. He taught {master} to climb. Find him a seat before the first round or his foreman collects in his absence.
+The old man who taught {master} to climb palms needs to hear tonight's ruling on his wages. He's nearly deaf and a seat close enough costs another pot of wine. Find him one before the first round or his foreman collects the money.
 - His foreman has bought every near stool. He will yield one if the tapper agrees to hear the ruling without speaking.
 - The tapper gave his seat to the widow of a man who fell on his watch. She has come to claim half his wages.
 - The judge offers her own stool. An opponent says the instant it leaves the row the judge must be counted out of the hearing.
@@ -169,7 +169,7 @@ The late chief of Kadalivana married a tapper's daughter. Her family still sends
 
 ## The taste below the beam
 The Steward's Well | 5 | 2
-A judge has stood through nine rounds against the salt workers without slurring a word. The Sweet Bench sells fresh sap in place of wine to keep a friendly judge upright. Before the tenth round {master} wants {name} to catch the pourer.
+The salt workers face a judge who still speaks clearly after nine rounds of wine. The Sweet Bench takes money to serve friendly judges fresh sap instead. {master} wants {name} to catch whoever's filling his cup before the tenth round.
 - Vallithi, the steward's widow, keeps the sap cool below. She offers to name the grain dealers who pay her if her son keeps his measuring post.
 - The judge has sunk a feeding root into the well. The man pouring honest wine will cut it if somebody shows him where.
 - The salt workers hired the pourer themselves to get the hearing thrown out. Their foreman waits behind the well with a weighted climbing rope.
@@ -177,7 +177,7 @@ A judge has stood through nine rounds against the salt workers without slurring 
 # Duties
 ## Walk the price to the gate
 The Price Trees | 2 | 1
-A storm has stripped the leaves from the palms along the wall. Carry the morning price to each little ear under the cuts before the gate opens. The sellers cannot uncork a pot until its tree has heard.
+The sellers can't open a pot until the palm that gave the sap has heard the morning price. A storm stripped the palms along the wall bare. Before the gate opens, tell the price to each little ear just below the cuts.
 - The clerk has called a whole cart's price for each pot by mistake. The first tree refuses to hear a lower offer.
 - The last tree has drawn bark over its ears. The tapper asks for a knife to open them before his buyer goes.
 - A monkey merchant has paid for every pot on the strength of yesterday's call. He has three witnesses ready to swear it was today's.

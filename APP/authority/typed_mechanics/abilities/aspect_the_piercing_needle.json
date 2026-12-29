@@ -1742,7 +1742,8 @@
       ]
      }
     ],
-    "on_success": []
+    "on_success": [],
+    "target_choice": true
    }
   ]
  },

@@ -110,7 +110,7 @@ Leaves: He brings their boat up to the steps on a wave and leaves them to get it
 # Tests
 ## The white eel
 The Feeding Ground | 6 | 2
-To win a creek of your own, spear the white eel as it comes out at ebb. Only a patch the size of a copper on its back is soft enough. Miss once and the eel is safe from you for life.
+The white eel comes out as the tide falls, and you can win a creek of your own by spearing it. Aim for the only soft spot on its back, a patch the size of a copper coin. Miss once and you'll never be able to spear it again.
 - An old fork mark crosses the patch. The middle prong left a little name burnt into the flesh, very like {name}'s own.
 - A Wader who missed it yesterday has lost his temper. His fork is coming down and will meet the spear at the patch.
 - A fisherman glued a copper over the soft spot. He earns a living showing visitors the eel that no Wader can take.
@@ -118,7 +118,7 @@ To win a creek of your own, spear the white eel as it comes out at ebb. Only a p
 
 ## A passage for the salt boat
 The Single Plank | 7 | 3
-To earn the white coat of a Far Bank, steer a salt boat under the plank at high tide. The guard above has one thrust at the steersman. Bring the crew through alive with the cargo dry.
+The crew of a salt boat need you to steer them under the plank at high tide. The guard standing on it gets one chance to stab you with his spear. Keep everyone alive and the salt dry to earn the white coat of a Far Bank.
 - The guard already struck at the boat years ago. He claims a new hull makes it a new target. The owner kept the plank with the hole.
 - The crew are prisoners going back to the salt prison. They would rather risk the spear than let the boat through.
 - The boat rides a hand too high. In place of the salt stands a locked chest with air holes. Someone inside is begging for water.
@@ -161,14 +161,14 @@ Elder Ge spreads wet clay on a bench. Each witness marks where the first blow fe
 # Asks
 ## Two shells of silt
 The Still Well | 4 | 2
-The drinking water tastes of salt. Before the next tide spoils the well, {master} asks {name} to bring up two shells of silt, one from each side of the spring, to find where the sea has broken through.
+Salt is getting into the drinking water. To find where the sea has broken through, {master} asks {name} to scoop up a shellful of mud from each side of the spring. Bring both samples back before the next tide ruins the well.
 - The shells close on the skin of a great flat fish blocking the spring. First Spear Jin calls for the cords to be cut before it rises.
 - A salt dealer has plugged the spring to sell water from his boat. His son is hiding the plug under fresh mud.
 - A woman tending her sick husband has diverted the spring to his bed. She begs for one more day of clean water.
 
 ## The hat in the gap
 The End of the Walk | 3 | 2
-The hat between the duellists belonged to a missing salt officer. His daughter needs the warrant sewn inside to claim his pension. At ebb {master} wants {name} to crawl under the boards and fetch it without disturbing either spear.
+A missing salt officer's daughter needs the document sewn inside his hat to claim his pension. The hat lies between two men fighting a duel with spears. As the tide goes out, {master} asks {name} to crawl under the boards and fetch it without disturbing either spear.
 - The officer is alive and hiding in the reeds. He will give up the warrant if his daughter agrees to join him in hiding.
 - A pair of reed hens have eggs in it. The birds will stay quiet for as long as a warm hand takes the place of the lining.
 - A fine black thread ties the lining to both spears. Pull it and each master will think the other has struck.
@@ -190,21 +190,21 @@ Cut the new reeds poking through the walk before someone trips. Leave the old re
 
 ## Take the eel census
 The Water That Got Away | 5 | 1
-Count the retired eels by their scars for a visitor from the Vermilion Audit. The house draws a small salt allowance for each eel every spear has missed. An error could cost the kitchen its winter supply.
+The kitchen gets a little salt for every eel that all the spearmen have missed. A visitor from the Vermilion Audit needs a count of those eels. Tell them apart by their scars and count carefully or the kitchen could lose its winter supply.
 - A fisherman is passing one eel back under the fence with a fresh mark each time. He offers to put {name} down for a share.
 - The last count included a nest of young eels. The keeper sold them and wants to borrow replacements from a fishmonger before the audit.
 - The auditor recognises the mark of his own fork on an eel. His family paid to hide the year he served here as a Wader.
 
 ## Stand in for the bird
 The Feeding Ground | 6 | 2
-A heron has spent the morning eating every fish that came within reach of the kitchen island. Get it off the only dry foothold and spear supper before the flood covers the ground.
+A heron has taken the only dry spot on the kitchen island and eaten every fish within reach all morning. Chase the bird off its perch and stand there to spear enough fish for supper before the flood covers the island.
 - A fisherman is stuck in the mud under the bird. He grabs the first ankle he can reach and begs to be pulled free.
 - It has the narrow gold ring of an Imperial fishing bird. A keeper on the bank has orders to put an arrow through anything that troubles it.
 - The bird has a broken wing. The cook wants it for the pot and a Wader offers his own supper to keep it alive.
 
 ## Punt the witnesses home
 Stilt End | 5 | 2
-Two witnesses to a killing refused to speak at the hearing. Take them home to opposite ends of Stilt End before the tide leaves the punt stranded. Someone has put a spear through the seat where they were meant to sit.
+Two witnesses who kept silent at a hearing about a killing need a boat home. Take them to opposite ends of Stilt End before the falling tide strands your flat boat. Someone has driven a spear through the seat meant for them.
 - Each witness thinks the other struck the blow. They stand at opposite ends of the punt with spears levelled at each other.
 - The victim was their brother. They have agreed to keep quiet until they can get close enough to the killer to strike together.
 - Both witnesses are blind. They ask to stop where the killing happened so they can identify the sound of the killer's oars.

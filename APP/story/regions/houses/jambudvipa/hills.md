@@ -155,14 +155,14 @@ The Abbess asks the accused to take command of the men and women who obeyed the 
 # Asks
 ## The lesson on the tiles
 The Roof of Challenges | 3 | 1
-The family of a wall mender gave {master} shelter during a revolt. Tonight the old man must prove he can still work or lose his place. Help him cross the tiled ridge with a hod of bricks before muster.
+An old wall mender's family sheltered {master} during a revolt. Now he'll lose his post unless he proves tonight that he can still work. Help him carry a load of bricks along the tiled roof ridge before the men assemble.
 - His daughter has carried his loads for years. She asks for a chance to make the crossing herself so she can claim his pay openly.
 - He helped the rebels over this roof. A veteran watching from the gutter has recognised the way he limps and calls for the watch.
 - The new tiles come from Kattari of the Lower Steps. They crumble under a load. The old man wants to show the abbots what their money bought.
 
 ## The well above the clouds
 The Harvest Gate | 5 | 2
-Meghagrama gets grain from the hills whenever its well ropes come back dry. The last rope came down wet. A family related to {master} needs the next load tonight. Find where the rope got wet before the gates shut.
+A family related to {master} is counting on grain from the hills tonight. Meghagrama gets grain only when the ropes from its well come back dry, and the last one came down wet. Trace where it picked up water before the gates shut.
 - A young carrier dipped it in the horse trough to cool a rope burn. He is afraid his father will lose the carrying contract if he speaks.
 - The well has filled. The family wants the grain to feed the armed men it has hired to keep the next village away from the water.
 - A hill buyer poured water over the rope to keep the price of grain down here. He will pay for a fresh rope if the carrier names another buyer.
@@ -177,7 +177,7 @@ A captain lost a debate to {master} and carried the books away as the law requir
 # Duties
 ## Find the officer's grandson
 The Market of the Lower Steps | 3 | 1
-A dead officer left his school place to his grandson. Six men have come with twice-drilled arrowheads and the same account of the old man's last meal. Find his kin before the school closes for the rains.
+Six men want the school place a dead officer left his grandson. Each has arrowheads with two holes drilled in them and tells the same story about the old man's last meal. Find the real grandson before the school closes for the rains.
 - The old man had six daughters. Each sent a son to nurse him, and the six bought their beads together to mark the year they spent at his bedside.
 - The grandson is in the stables on half pay. He will come forward if somebody finds another post for the blind guide whose work he does.
 - The officer's widow hired all six to shame the school into admitting her granddaughter. The girl has beaten the best of them in open debate.
@@ -191,7 +191,7 @@ A lender chose today for a debate and every village buyer is stuck behind the cr
 
 ## Count the harvests aloud
 The Harvest Gate | 6 | 2
-Vajragrama holds back two gate stones until Elder Kiruvai's niece comes home. She owes three harvests. The abbots dispute the first of four. Read out the measures before the herd takes the stones away for good.
+Vajragrama is holding two gate stones until Elder Kiruvai's niece comes home. She owes three harvests, though the abbots dispute whether to count the first of four. Read out the size of each harvest before the herd carries the stones away for good.
 - The first crop failed and the second burnt in store. The girl who weighed it saw an officer set the fire and wants an escort before she names him.
 - The niece paid for the first year's grain herself to spare the hill farmers. The herd will count it as a harvest if the abbots say where the money went.
 - Rats have eaten the list of weights for the first year. The soldiers at the gap offer to swear to any weight required.
@@ -205,7 +205,7 @@ A forest scout taught the officers to carry a hurt man and has been charged with
 
 ## Clear the five roofs
 The Roof of Challenges | 8 | 3
-Somebody answered a shout from outside the gate. Loose stone is closing over the packed roofs. Lead the crowd down to the valley without letting another shout go up or the wall will close on them.
+A crowd is trapped on five roofs. When somebody answered a shout from outside the gate, loose stones began closing over their heads. Lead everyone down to the valley in silence or one more shout will bring the wall down on them.
 - The drummers know a call for retreat. Their captain has sworn to use it only on the order of the abbot trapped under the first fall.
 - A visiting army is waiting for the shout that tells them their heir has reached safety. Its archers have begun to range on the gate.
 - The shortest way crosses a granary floor. A dealer who lent the abbot money has barred it until someone promises to make good the grain lost underfoot.

@@ -359,6 +359,12 @@
   },
   "effects": [
    {
+    "type": "spend_resource",
+    "applies_to": "self",
+    "resource_id": "resource:named.bond_strain",
+    "flat": 1
+   },
+   {
     "type": "healing",
     "applies_to": "target",
     "dice": {

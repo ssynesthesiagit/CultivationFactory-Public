@@ -2356,18 +2356,13 @@
   },
   "effects": [
    {
-    "type": "rider_choose_area_recipients",
-    "label": "Irritating Dust",
-    "applies_to": "area"
-   },
-   {
     "type": "save",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
      {
       "type": "reaction_denied",
-      "applies_to": "creatures_in_area",
+      "applies_to": "target",
       "flat": 0,
       "formula": "none",
       "damage_types": [],
@@ -2389,7 +2384,7 @@
        }
       },
       "type": "disadvantage",
-      "applies_to": "creatures_in_area",
+      "applies_to": "target",
       "flat": 0,
       "formula": "none",
       "damage_types": [],

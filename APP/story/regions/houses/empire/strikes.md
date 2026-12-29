@@ -110,7 +110,7 @@ Leaves: He takes the crab off his knuckle and shows the pupil how far their last
 # Tests
 ## A dry hen
 Scorched Mast | 5 | 2
-To become a Fork Reader, take a barn roof at the first thunder. Keep the rain off a white hen on the ridge without taking shelter yourself. The farmer's mother will count the drops when the bird shakes its wings.
+A farmer's mother wants to see how well you can keep a white hen dry in a storm. To become a Fork Reader, climb onto the barn roof at the first thunder and shield the hen on the ridge without taking shelter yourself. She'll count the drops it shakes off.
 - The hen has crawled under the thatch. To reach her by hand the sitter must put a head under cover.
 - A hole in the roof lets warm steam up from the cows. Drops are already forming on the underside of the bird's wings.
 - A neighbour has tied his hayrick to the pole with wet fishing line. Cut it and the hen loses the perch she clings to.
@@ -118,7 +118,7 @@ To become a Fork Reader, take a barn roof at the first thunder. Keep the rain of
 
 ## Spare the barley
 The Missed Acre | 6 | 3
-To become a Point of the Cape, stand in the unburnt footprint between nine charred circles and call lightning down on yourself. Spare enough barley to cut a sheaf for every household. This field holds next year's seed.
+The whole village needs seed barley from this field for next year. Earn the title of Point of the Cape by standing in the unburnt footprint between nine scorched circles and drawing the lightning onto yourself. Save enough barley for each household to cut a sheaf.
 - Shan Never has come along to watch. Each time the air thickens a bolt goes round him and into the ripe heads behind.
 - A farmer has sown his last grain in the footprint because he thought it safe. He stands over it and refuses to move.
 - Farmers have laid wire under the barley to draw the lightning into their empty poles. They plan to sell the charge in Hanwan.
@@ -161,7 +161,7 @@ The company stands in the open gable in whatever weather comes in. Chao hears th
 # Asks
 ## A word in the right ear
 The Afternoon Catch | 3 | 1
-A caller shouted the name of a farm needing help just as thunder broke over the fish stalls. Only two women heard. Before the next bolt falls {master} asks {name} to find out where to send the last free sitter.
+A farm needs someone to draw off the lightning, but thunder drowned out its name at the fish stalls. Only two women heard the call. {master} asks {name} to learn from them where to send the last available sitter before lightning strikes again.
 - One woman took money to name a rich man's farm. The other will give the right name if somebody escorts her home past his men.
 - Both heard the same name. Two brothers divided that farm in spring and each wife insists the call came from her own barn.
 - The caller named a boat. Its owner put a barn roof on deck to carry his harvest and is drifting out of the harbour.
@@ -175,7 +175,7 @@ A fair wind has carried a wedding boat beyond the harbour. A ribbon tied to the 
 
 ## A good likeness of the back
 The Fernery | 5 | 2
-A retired sitter has a scar that shows which farm will be hit tonight. Before the light fails {master} wants {name} to trace it onto linen. The old man sits in an armchair under the sea wall and refuses to move.
+An old man who used to draw lightning onto himself has a scar that shows which farm it will strike tonight. {master} wants {name} to trace it onto linen before dark. He's in an armchair under the sea wall and refuses to move.
 - His chair stands under an awning. He will come out if somebody guards his daughter's roof for nothing through the next storm.
 - The old man fears another bill. The last sitter in stripes took his barn money twice and he wants it back first.
 - The last branch disappears under a bandage. His daughter says he will bleed again if anyone takes it off before morning.
@@ -183,35 +183,35 @@ A retired sitter has a scar that shows which farm will be hit tonight. Before th
 # Duties
 ## Settle the barn claims
 The Open Gable | 3 | 1
-A bolt leaves the same pattern on burnt straw and on the sitter's arm. Match one straw from each farmer to yesterday's scars and pay for the lost hay before the dealers close. Otherwise the cattle go hungry tonight.
+The farmers need money to replace burnt hay before the dealers close or their cattle go hungry tonight. Lightning leaves matching marks on straw and on the arms of the people who draw it down. Match each farmer's straw to yesterday's scars and pay for the hay they lost.
 - Three brothers have divided a single straw lengthways. Their farms touch at the barn and each paid the full fee.
 - The sitter has a clear arm. He admits he took shelter and offers his year's pay if the widow can have her hay without a hearing.
 - One woman brings a whole sheaf still burning. The straw is all the evidence she has and the wind is turning inland.
 
 ## Take the heights again
 The Mast Steps | 2 | 1
-Measure each sitter with their hair standing up and cut a pole a foot longer. Farmers choose the tallest for their haystacks this afternoon. A sitter whose pole falls short must give back the fee.
+Farmers hiring people to draw lightning away from haystacks this afternoon want the tallest they can get. Measure each sitter with their hair standing on end and cut them a pole a foot taller. If the pole is too short the sitter must return the fee.
 - A short sitter has put a nest of wire in her fringe. A farmer with a very high stack has put down a deposit on her.
 - The tallest man's hair lies flat. His wife paid Gong for a dry day to bring in the hay and begs the clerk to leave the storm alone.
 - A farm boy brings his mother's height marked on a stick. She means to guard her own roof because she cannot afford a sitter.
 
 ## Find the first drop
 The Rain Pipe | 4 | 2
-The first drop off the Hall in a storm will start a dry well running again. Climb the rain pipe with a flask and catch it for a farmer before the sitter above drinks it. His cattle have gone thirsty all day.
+A farmer's cattle have been thirsty all day. The first drop of rain to run off the Hall in a storm will fill his dry well again. Climb the rain pipe with a flask and catch that drop before the person sitting above drinks it.
 - The first drop hangs halfway down and holds the rest up behind it. A whole day's rain is waiting for the stopper to come out.
 - The sitter has paid for the night to put out a burning in her chest. She needs the first drop just as badly as the well.
 - The farmer sold the drop twice. Two neighbours wait at the foot of the pipe with empty flasks and a single receipt.
 
 ## Carry the storm inland
 Scorched Mast | 6 | 2
-Walk a small squall inland on the end of a copper pole. The farm that bought it will lose the crop if the field stays dry tonight. Get the farmer's thumb mark for payment when the dust turns to mud.
+A farmer has bought a small rainstorm because his crop will die if the field stays dry tonight. Lead the storm inland on the end of a copper pole. Once the dust turns to mud, get the farmer's thumbprint so you can collect payment.
 - The path goes through a covered gate. The owner will take the roof off it for the same amount of rain on his onions.
 - The buyer has died of thirst. His family have strewn the yard with white paper and want the squall held over until the funeral is past.
 - A taller pole comes into view over the hedge. The next farm has hired a man on stilts to take the weather off the road.
 
 ## Hold the ninth down
 The Crow's Perch | 8 | 3
-Eight strikes have hit the ridge. Catch the ninth on the Perch and hold it until the sea drains out of the street. If the charge reaches the flood it will strike every boat tied to the mast. Families are still aboard.
+Families are still aboard the boats tied to the mast and lightning has struck the ridge eight times. Catch the ninth bolt on the Perch and hold it until the sea drains out of the street. If it touches the floodwater it'll strike every boat.
 - The crow has stolen the pin that holds the pole upright. It will trade only for the bright clasp of the sitter's safety belt.
 - Fan will cut the boats loose but needs a crew to steer them through the street. The only trained hands are holding the pole.
 - The first eight strikes marked a path through the nets. One man is still asleep there and the ninth bolt will follow it.

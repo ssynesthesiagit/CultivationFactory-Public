@@ -112,7 +112,7 @@ To earn a Second's pair of sticks, take six pensioners from the gate to the pay 
 
 ## The relief of the cutters
 The Duck Sluice | 6 | 3
-To command a cut, bring the night cutters in across the sluice before the gate shuts. A walker on stilts has been seen among the canes. The last file must bring in the bridge planks behind it.
+The night cutters need to cross the sluice before the gate shuts. To win command of a cutting crew, bring them over and have the last row lift the bridge planks behind them. Somebody has seen a figure on stilts among the canes.
 - The foreman has sold a second cutting in secret. He will keep his crew outside for another hour to fill the buyer's cart.
 - A walker has taken the rear sentry up alive. It offers to put him down in exchange for the two longest planks.
 - The leading file has pulled up the planks already. Their officer says every cutter behind him answered to the same name.
@@ -184,14 +184,14 @@ The elders issued their last stick to a pilgrim too bent to use it. Cut it to fi
 
 ## Bring the six into mess
 The Pepper Mess | 3 | 1
-For an old debt the company takes six cane apprentices from Ikshuvana each year. Seven have come. Seat the six entitled to supper before the cart leaves or the extra hand must walk home alone after dark.
+To repay an old debt, the company takes six cane apprentices from Ikshuvana each year. Seven arrived today. Find the six who are owed places and seat them for supper before the cart leaves, or the seventh will have to walk home alone after dark.
 - Twins have worked half days since their father died. Each can do half the job and both have come for one place.
 - A former apprentice came back to eat with the company that took him in. He has given his old number to the clerk and taken a hungry newcomer's seat.
 - The seventh brought the free splints that keep the courts supplied. She will take them home if made to eat outside.
 
 ## Recover the widow's punt
 The Duck Sluice | 5 | 2
-Padmavati drew a widow's pension for twenty years after she died and refused to surrender her body. The company seized two hospital punts. One has slipped its mooring. Bring it back before the current drives it under the sluice with the watchman aboard.
+The company seized two hospital boats because Padmavati kept drawing her widow's pension for twenty years after death and refused to surrender her body. One boat has broken loose with the watchman aboard. Catch it before the current sweeps it under the sluice.
 - The watchman cut the line. His mother is on the second punt and he wants the guards off it long enough to get her out.
 - A turtle surgeon has caught the punt on his shell. He demands a hearing for the widow's family before he will swim clear.
 - The pole to steer with is pinned through the watchman's tunic. He dares not pull it loose because it plugs the bottom.

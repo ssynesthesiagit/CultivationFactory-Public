@@ -109,7 +109,7 @@ Leaves: She makes tea for two at their last lesson and drinks both cups while th
 # Tests
 ## The empty stirrup
 The Long Drum | 5 | 2
-To become a Hook Tender, bring five miners up from the practice pit after one slips from the chain. The examiners ring for dinner halfway through. The whole shift must wait until the last miner is on the boards.
+Five miners need hauling out of the practice pit and one will slip off the chain. Bring all five safely up onto the boards to become a Hook Tender. The examiners ring for dinner halfway through, but nobody on the shift eats until you finish.
 - The loose one has got a foot through the chain. A turn backwards would free it and put the other four under water.
 - The examiners have sent down five sacks of salt instead. A winder lies trapped under them. Cutting sacks that bear the Throne's seal carries a fine.
 - A striker has padlocked the drum. She wants a public promise to join her tomorrow before she will let the five come up.
@@ -117,7 +117,7 @@ To become a Hook Tender, bring five miners up from the practice pit after one sl
 
 ## The order to come up
 The Singer's Landing | 7 | 3
-To become Caller Below, take the speaking tube for a shift at Nine. At the first sign of bad air call everyone up. A false alarm costs a day's salt and the callers vote afterwards on who pays.
+The miners in shaft Nine need someone to warn them if the air turns foul. To become Caller Below, spend a shift at the speaking tube and call them up at the first sign. A false alarm costs a day's salt and the callers vote on who pays.
 - The canary falls off its perch whenever a particular miner approaches. He offers to stay alone to prove the air is good.
 - Gas makes the crew sing the lowering song instead of the lifting song. The winders will obey whichever tune they hear most clearly.
 - The only way to stop gas spreading through the shaft is to close a door. Two pipe setters are still on the far side.
@@ -160,7 +160,7 @@ Mo seats the accused on one bench and the complainant on the other. Each tells w
 # Asks
 ## A verse for the widows
 The Singer's Landing | 4 | 2
-When widows draw relief the voice at the bottom of Nine sings the names of the dead. The clerk missed one. {master} asks {name} to learn the missing name before the last coins go to the wrong family.
+The clerk paying the miners' widows missed one name when the voice at the bottom of shaft Nine sang out the names of the dead. {master} asks {name} to learn whose name he missed before the last coins go to the wrong family.
 - The extra name belongs to a living man. His wife has sent her brother down to kill him before he can claim his wages.
 - The singer stops after each name until somebody drops a copper down the drain. There are sixty names and the first widow has only one copper.
 - The singer names the miner buried behind a new prop. His widow needs proof of death and moving the prop could bring down the roof.
@@ -174,7 +174,7 @@ A dealer claims his salt will cure the sores on the miners' hands. A little red 
 
 ## Find a pair for supper
 The Last Loaf | 2 | 1
-Every miner gets one numbered spoon at supper. {master} has two and asks {name} to find the other owner before the cook counts places. An empty seat means a search below while the whole shift goes hungry.
+Each miner gets one numbered spoon at supper, so somebody is missing theirs. {master} has two and asks {name} to find the other owner before the cook counts everyone. If a seat is empty, the whole shift goes hungry while the mine is searched.
 - A visitor borrowed the spoon and stayed below to help with a leak. The winders refuse to go back for a man outside the roll.
 - It belongs to a prisoner at the next well. His friends want it laid here so the guards will search the Hollow while he escapes.
 - The cook's assistant slipped into the flour bin after a rat. The others think he went below and have stacked sacks on the lid.
@@ -182,35 +182,35 @@ Every miner gets one numbered spoon at supper. {master} has two and asks {name} 
 # Duties
 ## Buy flour for the stoppage
 The Dry Weight | 4 | 1
-Buy enough barley flour to feed the hands through a strike of six days. Fine flour won the vote by one hand. The baker has lit his ovens and will charge for another firing if the carts arrive late.
+The miners need enough barley flour for a six day strike. Buy fine flour because it won the vote by a single hand. The baker has already lit his ovens, so get the carts there before he has to charge for lighting them again.
 - The fine flour is waiting under a paper seal. Breaking it accepts the miller's terms, including a daily list of everybody who eats.
 - The only sacks of fine flour are on a cart bound for the next well. Its men walked out this morning too.
 - The baker put up both hands. His sister sells fine flour and will throw in a sack if he keeps his vote.
 
 ## Make seats for the widows
 The Two Benches | 3 | 1
-Until the last body comes up from the roof fall at shaft Six each widow has a vote. Cut a bench with one cubit per widow before the strike vote. Anyone left standing loses her say.
+The widows of the miners killed when the roof fell in at shaft Six can vote until the last body comes up. Make them a bench before the strike vote, allowing a cubit for each widow. Any woman left standing loses her say.
 - Two women married the same fellow in different towns. They are quite willing to share the seat and differ on the strike.
 - The last missing miner's widow brings his jaw in a bag. If it counts as a body all the widows lose their votes today.
 - A widow asks for a seat for the wife of a hired man. His gang broke the last strike and now guards the timber.
 
 ## Cross the pans with clay
 The Pan Walk | 5 | 2
-A gas leak threatens the near row of boiling pans. Carry clay along the narrow dividing wall and seal their pipe before it catches fire. The far crew voted to keep boiling and will lose a day's salt if cut off.
+A gas leak could set the nearest row of salt pans alight. Walk along the narrow wall between the rows and plug the leaking pipe with clay. Leave the far crew's supply alone because they voted to keep boiling and stand to lose a day's salt.
 - Both rows share a cracked joint. Somebody must hold the hot halves apart while the far crew finish raking out their salt.
 - A raker has fallen between the pans. The only dry way down to him runs beneath the leaking pipe.
 - The far crew are warming a half-drowned man under a pan. His breathing started again only when the fires came up.
 
 ## Wake the hands at Eight
 Derrick Hollow | 6 | 2
-An oily chain is slipping at shaft Eight. The morning winders can barely hold it still. Wake the spare crew and bring them to the drum before the loaded chain runs back into the well.
+The morning crew at shaft Eight can barely hold the oily chain on the winding drum. Wake the spare crew and bring them to help before the chain slips free and drops its load back down the well.
 - The spares have taken money to let the chain drop once. A thief waits in a side tunnel to hook the pay chest off the load.
 - The spare crew have slept for two days in a room full of gas. A man carrying a lit lantern is opening the door.
 - They refuse to work until a dismissed woman gets her hook back. She went down Eight to fetch it and is on that chain.
 
 ## Fetch the shift on a door
 The Singer's Landing | 8 | 3
-The roof has sagged over the dinner shift at Nine. The cook has sent his door to use as a sledge. Slide it under the lowest beam and bring the miners out one at a time before the beam breaks.
+The miners on the dinner shift at Nine are trapped under a sagging roof. The cook has sent his door to use as a sledge. Slide it under the lowest beam and pull the miners out one by one before the beam breaks.
 - A trapped hand is holding up the salt with his back. He can trade places with somebody of his own height while the others crawl past.
 - Rising brine floats the door towards a lower tunnel. The voice below sings last year's rescue song and three miners insist their lost friends are still there.
 - The trapped crew dug through to a prison well. Its guards demand a prisoner for each miner they let out and will take volunteers.

@@ -109,7 +109,7 @@ Leaves: He sends them the cushion with the stuffing taken out and a note to say 
 # Tests
 ## The bottle that went to bed
 The Bad Stair | 4 | 2
-To become Kinsman of the Jar, deliver a jar upstairs to a sleepy uncle and bring back his thumbprint before the accounts close. Help him up the crooked stairs. A broken jar costs a month's wages.
+A sleepy uncle needs help getting up the crooked stairs. To become Kinsman of the Jar, help him up, deliver his jar upstairs and bring back his thumbprint before the accounts close. Break the jar and you lose a month's wages.
 - Halfway up he demands a toast to his banished brother. His mother is watching from below and has sworn to disown anyone who drinks to him.
 - He has put his thumb through the handle and cannot pull it free. He begs for the jar to be broken before his hand goes numb.
 - A tax man on the landing spots the missing duty mark. He will let the jar through if the uncle names the seller.
@@ -117,7 +117,7 @@ To become Kinsman of the Jar, deliver a jar upstairs to a sleepy uncle and bring
 
 ## Settle a vintage
 The Row of Big Relations | 6 | 2
-To earn the cellar key, blend the wines of two brothers who refuse to dance together. Both must recognise their own steps in the blend at dinner or they will divide the vineyard tomorrow.
+Two brothers refuse to dance together, but their wines still carry the steps they danced while treading the grapes. Blend the wines for dinner to earn the cellar key. Unless each brother recognises his own steps in the blend they'll divide the vineyard tomorrow.
 - The elder paid a servant to tread for him. He will admit it only if the servant gets his share of the sale.
 - The younger brother has a broken hip. His wife begs for a weak blend because one turn of his old dance could cripple him.
 - The wine gives both men the limp of their missing father. Their mother knows he came home in secret and begs them to keep his creditors away.
@@ -182,21 +182,21 @@ A hoop has split on the biggest cask of wedding wine. If it bursts it will crush
 # Duties
 ## Find a pair for the spring
 The Near Bank | 3 | 1
-The first pair to drink from the new spring will share the right to water their vines all summer. Bring one grower from each bank before the water reaches the washing trough or the town takes it all.
+Growers on both banks stand to lose a whole summer's water to the town. The first two people to drink from the new spring share the right to water their vines. Bring one grower from each bank before the water reaches the washing trough.
 - The two growers were once engaged. Their families still consider a shared cup at the spring a marriage and are bringing wedding clothes.
 - The grower on the far bank sold her vines for medicine. She begs to drink before the buyer hears of the spring.
 - Both growers refuse to drink until the washerwomen get their share. The town has sent men to dig a ditch straight to the trough.
 
 ## Put the steps back wrong
 The Bad Stair | 4 | 1
-A joiner from Shuangta has mended the stair while the family were out picking. Put the faults back in before the first heavy load comes home on feet trained to the old arrangement.
+A joiner from Shuangta fixed the stairs while the family were out picking grapes. They know every crooked step by heart and they'll trip on the repairs when they come home carrying heavy loads. Put the faults back before the first load arrives.
 - He has sold the short step to a boxer who needs to learn the family fall. The boxer has got as far as landing on his neck.
 - A grandmother paid to have the steps levelled so she could come down to dinner again. She asks to keep one straight flight.
 - The old boards went into the joiner's cart to pay for the work. Without them he will have nothing to show for four days here.
 
 ## Turn the row towards home
 The Treading House | 6 | 2
-The hired treaders are marching to a soldier's drum. Anyone drinking this wine will march straight ahead until they fall. Get the row turning together before the skins split or lose the whole day's picking.
+People who drink this wine will copy the steps of the people treading the grapes. The hired hands are marching to a soldier's drum, so the drinkers will march straight ahead until they drop. Get the whole row turning together before the skins split or lose today's harvest.
 - Their leader learnt this march in captivity. She will turn only when somebody takes the drum from her old gaoler at the gate.
 - A lame veteran can manage the march. He needs the day's pay and asks to be carried through the turns on somebody's back.
 - A captain has paid the gang double to make marching wine for his recruits. His guards stand beside the vats with drawn clubs.

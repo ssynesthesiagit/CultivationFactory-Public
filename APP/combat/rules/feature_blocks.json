@@ -301,7 +301,7 @@
         "prone"
        ],
        "op": "advantage",
-       "self": "focused"
+       "self": ["focused", "not heavy_armor"]
       }
      ]
     }

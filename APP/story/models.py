@@ -1,8 +1,8 @@
 """The game master models: local servers first, an account of one's own as an option for playing alone.
 
 The list can be changed in ``story/models.json`` in the data folder. A row has ``url`` (an OpenAI-style server, which is a
-local one if it needs no ``key``, a file in that folder; it is sent the ``options``, and the ``prose`` ones with every passage), ``chatgpt`` (a model of a ChatGPT plan, whose sign-in is the ``key``) or ``argv``
-(an official command-line login, run unmodified on this computer).
+local one if it needs no ``key``, a file in that folder; it is sent the ``options``, and the ``prose`` ones with every passage), ``chatgpt`` (a model of a ChatGPT plan, whose sign-in is the ``key``,
+with the ``effort`` it thinks with) or ``argv`` (an official command-line login, run unmodified on this computer).
 """
 from __future__ import annotations
 
@@ -31,6 +31,8 @@ DEFAULTS = [
     {"id": "claude", "name": "Claude", "about": "Your own account, for playing alone", "account": "claude"},
     *({"id": name.lower(), "name": name, "about": "Your own ChatGPT plan, for playing alone" + more, "chatgpt": model, "key": "codex/auth.json"} for name, model, more in (
         ("Luna", "gpt-6-luna", ""), ("Terra", "gpt-6.1-terra", ". Uses up more of it than Luna"), ("Astra", "gpt-6.3-astra", ". The best writer and the slowest, and it uses up the most"))),
+    {"id": "astra-other", "name": "Astra (other account)", "about": "Your other ChatGPT plan, for playing alone. The best writer and the slowest", "chatgpt": "gpt-6.3-astra", "key": "codex-2/auth.json"},
+    {"id": "sol", "name": "Sol", "about": "Your other ChatGPT plan, for playing alone. Thinks longer before it writes", "chatgpt": "gpt-6.2-sol", "effort": "medium", "key": "codex-2/auth.json"},
 ]
 
 
@@ -109,7 +111,7 @@ def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, l
     """The model's answer to ``talk`` (what was asked, its answer, what is asked now). ``on_text`` gets the answer so far
     as it arrives, and stops it by returning True. ``shape`` is a grammar that a local model cannot write outside of. ``tells`` if it is a passage of the story."""
     if "chatgpt" in row:
-        return chatgpt.ask(row["key"].parent, row["chatgpt"], system, talk, on_text)
+        return chatgpt.ask(row["key"].parent, row["chatgpt"], row.get("effort", "low"), system, talk, on_text)
     if "url" not in row:
         from provider_transport import cli_completion
         text = cli_completion(_argv(row), "\n\n".join([system, *talk]), timeout=240)

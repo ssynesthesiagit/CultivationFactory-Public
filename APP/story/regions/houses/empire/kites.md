@@ -109,7 +109,7 @@ Leaves: She cuts their stitches out of her coat and sends back the thread wound 
 # Tests
 ## The passenger's brush
 The Mile of Knives | 5 | 2
-To earn a Rib's coat, fly a village writer in the second seat. Hold steady while he copies a laundry bill in letters the size of beans. If the washerwoman cannot read it he loses his fee.
+A village writer has to copy a laundry bill in letters the size of beans while flying in the second seat of your kite. To earn a Rib's coat, hold the kite steady as he writes. If the washerwoman can't read the copy, he won't get paid.
 - The writer has tied his brush to his wrist with a knot that needs two hands. He says it keeps the shaking down.
 - The washerwoman has painted a much longer bill on her roof below and is taking down the landing cloth until the figures agree.
 - The writer has been sick over the bill. He offers his whole fee for another circuit so he can copy the prices off the laundry roof.
@@ -117,7 +117,7 @@ To earn a Rib's coat, fly a village writer in the second seat. Hold steady while
 
 ## The last yard
 The Founder's Peg | 6 | 3
-To become a Free End, fly the red centipede with six Tails aboard across the ravine. Its line falls one yard short of spanning the gap. Cut loose and get the free end to the crew at the new peg.
+Six crew members called Tails must cross the ravine aboard the red centipede kite. Its line is a yard too short to reach the other side. To become a Free End, fly them across, cut loose and deliver the end of the line to the crew at the new peg.
 - The last Tail has hooked a boot into the old line for courage. He will go down with it when the line is cut.
 - A rival kite maker offers to catch the short line from his bridge. He wants the secret of how the Pavilion fastens six seats to one wing.
 - Mistress Bu recognises the founder's signal high above the ravine. She begs the crew to climb after him while the landing party below packs up to leave.
@@ -160,14 +160,14 @@ Accuser and accused hold opposite ends of a cord. Tether Aunt Qu makes a loop fo
 # Asks
 ## The underside of a cloud
 The Breast Pocket | 4 | 2
-The dawn flight vanished in low cloud. {master} wants {name} to open the top seam of the Breast Pocket and catch enough cloud to test the wind inside it before sending another crew out to search.
+The crew who flew out at dawn vanished in low cloud. Before another crew flies out to search, {master} needs to know how the wind blows inside that cloud. {master} asks {name} to open the top seam of the Breast Pocket and catch enough cloud to test.
 - A sick man has paid to breathe dry air inside. He will give up the hour if the house takes him in for the night.
 - Smoke pours in from a burning fort. Somebody above the silk calls for a rope and the missing crew answer from much further off.
 - The missing kite strikes the seam. Opening it will bring the crew in safely and tear the silk that keeps the chamber inflated.
 
 ## A family measurement
 The Sky Fair | 3 | 1
-A widow wants her husband's seat on tomorrow's flight to scatter his ashes. Before the sailmaker cuts the wing, {master} needs her weight. The last person to ask got a pot of glue over the head.
+A widow wants to scatter her husband's ashes from his seat on tomorrow's flight. Find out how much she weighs for {master} before the sailmaker cuts the kite's wing to fit her. The last person who asked got a pot of glue over the head.
 - She is carrying her husband's armour under her coat. She wants to drop it on the officer who sent him to his death.
 - She will stand on a scale if {name} stands beside her and calls out their own weight before the whole street.
 - The sailmaker has already sold her a wing too small to carry her. He offers new leather palms if {name} will put down a lower weight.
@@ -182,14 +182,14 @@ A missing scout sent home half a map on a little swallow kite. Before the south 
 # Duties
 ## Sell the morning view
 The Sky Fair | 3 | 1
-Sell the dawn crew's drawings by the yard before the wool carts leave. Cut between households and pay each crew for what it saw. A wrong cut costs the artist a day's pay.
+The crews who flew at dawn need paying for the views they drew from the air. Sell the drawings by the yard before the wool carts leave and pay each crew for its own view. Cut between households or the artist loses a day's pay.
 - A mother thinks she sees her missing son among the levy. She needs an inch of the next yard to recognise his ears.
 - An officer has paid for the whole strip uncut. He means to trace the escape route of a family the crew flew to safety.
 - The women at the well are signalling for help. Every crew denies flying there because the well stands over the border.
 
 ## Let out a wedding
 The Running Plough | 4 | 1
-Fly the newlyweds' names high enough for the bride's father to read from his post on the wall. His wave gives them leave to enter his house together. Bring both names down when he waves his cap.
+The newlyweds need the bride's father to wave them into his house together. He's on duty on the wall, so fly their names on a kite high enough for him to read. Bring both names down when he waves his cap.
 - He hangs his cap on a pike and leaves it to the wind. The groom calls that a blessing. The bride wants to see her father's hand.
 - A rival suitor flies his own name on a line edged with glass. To save the groom's name the bride must let hers fall.
 - The groom's name appears on a list of deserters nailed to the plough. A soldier asks {name} to keep him at the reel till reinforcements come.

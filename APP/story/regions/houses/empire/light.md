@@ -110,7 +110,7 @@ Leaves: He comes down between them and the sea for the last time and stays till 
 # Tests
 ## The two ends of the watch
 The Warm Exchange | 6 | 2
-To earn the wick, get twelve sleepers through three changes of watch. Each must sleep a full two hours and reach the lamp on time. Half the sand glasses have got wet and stopped.
+Twelve keepers need two full hours of sleep apiece and someone to wake them in time to reach the lamp. Get them through three changes of watch to earn your wick. Half the glasses that measure the hours have stopped because the sand got wet.
 - Two keepers refuse to turn in until their missing boat comes back. Their relief has already been up all night.
 - The first six have finished their sleep and pretend to be deaf to the call. The second six threaten to throw them out onto the stone.
 - A keeper has died with a hand tucked under his cheek. His mate offers to do both watches if allowed to leave him there till morning.
@@ -118,7 +118,7 @@ To earn the wick, get twelve sleepers through three changes of watch. Each must 
 
 ## A name on the sea
 The Great Lamp | 5 | 3
-To become a Landfall, pick out the one ship in trouble off Oil Landing and light her way past the reefs. The mooring crew will only put out when she signals her name.
+One ship off Oil Landing is in trouble. To earn the title of Landfall, pick her out and guide her past the reefs with your light. The crew who bring ships in to moor will stay ashore until she signals her name.
 - Wreckers have stolen the ship's name board and are signalling from the reef. They mean to capture the mooring crew for ransom.
 - Two ships signal the same name. The captain sold his old ship with her name still on her. Only the old one has a broken mast.
 - The ship is a little fishing boat with a blind man at the oars. He holds up a wet licence for somebody to read.
@@ -183,14 +183,14 @@ Ding Never Better once kept six freezing sailors awake till rescue with a long j
 # Duties
 ## Put out the coats
 Oil Landing | 3 | 1
-Go down the row of houses at dusk and see that each coat on its peg has the sleeves out and a little dry bread in the pocket. Six men are coming off a broken ship.
+Six men coming off a broken ship will need dry coats and something to eat. At dusk go along the row of houses and make sure every coat hangs ready on its peg with the sleeves turned out and a little dry bread in the pocket.
 - The six are prisoners. Their guard wants to keep them in their wet clothes so they will be too cold to run.
 - The families have used every spare coat to wrap a neighbour's body for burial. Her husband has just finished sewing the shroud.
 - An old sailor recognises the men who robbed his sinking ship. He will take down every coat unless the judge comes to meet them.
 
 ## Fetch the sand back
 The Pocket Sail | 4 | 1
-The new glasses give a keeper ten breaths too much sleep. Get a bag of the fine black sand from the dealer and watch it go through a good glass before paying.
+The keepers are waking ten breaths late because the sand runs too slowly through their new hourglasses. Fetch a bag of fine black sand from the dealer and see how it runs through a good glass before you pay.
 - The last bag belongs to a widow who makes glasses for a living. She needs it to finish an order or lose her shop.
 - The dealer's sand runs true only when dry. He knows the first spray will stop it and insists on testing indoors.
 - A keeper offers free sand if one slow glass goes to his wife's bunk. She is still weak after a fever.
@@ -204,7 +204,7 @@ The beam stops short of the next island. Wreckers board ships in the darkness. T
 
 ## Get the jar off the stair
 The Oil Steps at Oil Landing | 4 | 2
-An Oil Hand has stopped halfway up with a jar on his head. His knees are shaking and he says he cannot go on. Get the oil up while there is still a finger left in the pan.
+A man carrying lamp oil on his head is stuck halfway up the stairs. His knees are shaking and he says he cannot go on. Take the jar up for him while there's still a finger's depth of oil in the lamp pan.
 - He has been walking in his sleep. He wakes at a touch and reaches for the rail with both hands, letting go of the jar.
 - He slipped and hurt his back. The oil is spilling down the steps and he begs to be carried up with it so he can keep his job.
 - The wreckers have nailed boards across the stair above him. They are waiting on the far side with axes.

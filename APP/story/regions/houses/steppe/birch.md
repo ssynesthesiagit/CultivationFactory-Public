@@ -104,7 +104,7 @@ Leaves: She brings back all the cups left in the pupil's dreams and stacks them 
 # Tests
 ## The breath between two camps
 The Forty Pairs | 6 | 2
-To become a Keeper, breathe for a drummer from the striking of the tents until the first fire at the next pitch. Walk beside the moving bed. A missed breath lets the drummer drift further from the body.
+A drummer needs someone to breathe for them while the camp moves. Walk beside the bed and breathe for the drummer from the moment the tents come down until the first fire at the new camp. Every missed breath lets their soul drift further away. Success makes you a Keeper.
 - The drummer is sliding off the bed. The only horseman close enough to help is singing loudly to hold his own soul in against the terror of the ride.
 - The drummer's daughter walks alongside singing him home. His chest rises at her pace now and she is running short of wind.
 - Another Keeper has fainted on the road. Two sleepers are drawing on the same breath and the second bed is falling behind.
@@ -112,7 +112,7 @@ To become a Keeper, breathe for a drummer from the striking of the tents until t
 
 ## A first ride alone
 The Bark Rolls | 7 | 3
-To win a drum, take the route drawn on a strip of bark and fetch the shoulder soul of a sleeping bride before her family takes her away tonight. Her husband has offered a sheep. The drummers will watch the body.
+A sleeping bride has lost the soul that sits on her shoulder. Follow the route drawn on bark and bring it back before her family takes her away tonight. The drummers will watch her body. Her husband offers a sheep and you can earn your own drum.
 - The bride sent her soul away herself. It will return if the husband releases her from a marriage he won at knucklebones.
 - The bark shows a way through a dead man's dream. He wants to wake in the bride's place for one last meal with his sons.
 - Two souls in identical wedding coats claim the same shoulder. One can name the husband and one knows why she chose him.
@@ -155,7 +155,7 @@ The judge puts the accused at the foot of the bed and the accuser at the head. H
 # Asks
 ## A pot of the right mud
 The Scent Sellers | 3 | 1
-A fisherman has been away from his body so long that even the eel oil has lost its hold on him. Before his wife takes the bed home tonight, {master} asks {name} to buy the smell of the landing where they married.
+A fisherman's soul has been gone so long that even eel oil can't draw him back. The smell of the landing where he married might do it. Before his wife takes his bed home tonight, {master} asks {name} to buy a pot of mud from that landing.
 - His wife remembers the place by the smell of a fish stew. The only woman who made it is his first wife.
 - A seller has a pot from the right shore. He wants the fisherman's share of a boat in payment and the wife is tempted.
 - The landing sank years ago. A diver brought up one bucket of mud and has just mixed it into the plaster for a cooking hearth.
@@ -177,28 +177,28 @@ A young drummer went out to fetch a shepherd and came back in the shepherd's bod
 # Duties
 ## Recover the burial coat
 The Place under the Sleeper | 3 | 1
-A dead woman's sons want her travelling coat laid out with her at sunset. A minder put it under a sleeper who lost his soul when she died. Get the coat back in time without leaving the soul to lose its way.
+A dead woman's sons want her travelling coat laid beside her at sunset. A minder slipped it under a man who lost his soul when she died so the soul could find its way back. Retrieve the coat in time and make sure the soul can still find him.
 - The minder heard the woman ask the sleeper to carry her coat home. The sons want a silver purse sewn into the cuff.
 - A frightened shoulder soul has crawled into the lining. The minder will give up the coat when somebody finds another smell it trusts.
 - The minder is the dead woman's youngest son. The sleeper is the outlaw who killed her. His brothers are carrying knives and the minder has promised the man a fair hearing.
 
 ## Take the bride her drummer
 The Forty Pairs | 4 | 1
-The Long Reins once led Altai to a lost wedding party. Their brides get a drummer free. Two brides have come to collect the last rider for feasts in opposite directions. Get both a drummer before the parties set off.
+The Long Reins led Altai to a lost wedding party once, so every bride of theirs gets a drummer free. Two brides need our last mounted drummer for feasts in opposite directions. Find a drummer for each before the wedding parties leave.
 - A retired drummer will go if somebody can carry her on a litter. The horses have been promised to a man paying two sheep.
 - The two parties are going round opposite sides of the same hill to meet one groom. The guides have known since breakfast.
 - One bride offers to bring her feast here. She wants the sick to see a wedding. Her mother fears the groom will recognise a sleeper he once promised to marry.
 
 ## Keep the green drums quiet
 The Twelve Gaps | 5 | 2
-Fresh sap has come through the bindings of a drum sold as a year old. A young hoop knows only the woods and will take a rider straight back there. Find the others before the apprentices ride out after the sick tonight.
+Apprentices will ride their drums tonight to find the souls of the sick. One drum sold as a year old is leaking fresh sap through its bindings. A fresh hoop takes its rider straight back to the woods it came from. Find the others before the apprentices leave.
 - The birch keeper ordered the early cutting for the Green Hoops, who sell young drums at the full price. His men are replacing the bindings and have barred the cart with their spears.
 - The birch keeper cut early for a senior healer who pledged twelve drums and has only four ready. The healer orders his apprentices to ride before anyone can test the bindings.
 - A buyer has left on a green drum already. Her drum is beating the sound of an axe and the woodcutters in the dream are coming closer.
 
 ## Collect the year's hire
 The Twelve Gaps | 6 | 2
-Reindeer drivers took twelve drums from the birches to warn their herd off thin ice. The skins split. Meet the drivers at the hoop cart and collect a year's hire for each empty hook before they take their ivory south.
+Reindeer drivers hired twelve drums from the birches to warn their herd off thin ice and split the skins. Meet them at the cart that carries the drum hoops before they take their ivory south. Collect a year's hire for every empty drum hook.
 - The drivers heard no warning and refuse to pay. One offers to lie down and show a drummer his dream of what happened on the ice.
 - A carver offers twelve sound hoops instead of silver. The merchant who took them in pledge for a debt has sent bowmen to reclaim them.
 - The drivers brought the split drums back under sealskin. One beats by itself whenever the driver who first struck it comes near and his brothers want it burnt.

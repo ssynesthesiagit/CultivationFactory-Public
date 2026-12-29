@@ -112,7 +112,7 @@ Leaves: He returns the full weight to everything the pupil owns and pays a porte
 # Tests
 ## The ship outside the chain
 The Chain Towers | 5 | 2
-To earn a Pilot's coat, save the crew of a leaking pepper ship before the ebb leaves her on the reef. The chain must stay up because something has been pulling at it from within all night.
+A pepper ship is leaking outside the harbour chain. Rescue the crew before the falling tide leaves the ship on the reef and you'll earn a Pilot's coat. Keep the chain raised. Something inside the harbour has been tugging on it all night.
 - Her crew can get over the chain in the boats. The captain refuses to abandon the pepper because his crew put their wages into the cargo.
 - The weight against the chain is a fishing boat dragged under on the last tide. Its men are alive in a pocket of air beneath the hull.
 - The ship will clear the chain if she loses her ballast. Her captain took on bronze statues from an island graveyard and the islanders have come to claim them.
@@ -120,7 +120,7 @@ To earn a Pilot's coat, save the crew of a leaking pepper ship before the ebb le
 
 ## The last boat inland
 The Hall of Home Ports | 7 | 2
-For a seat at the Bride's table, rehearse the flight inland. Get the oldest inhabitants of the lower streets up the river before the tide turns, using only the boats left after the family takes its share.
+The oldest people in the lower streets need to practise escaping a flood. To earn a seat at the Bride's table, get them upriver before the tide turns. The family takes its pick of the boats first, so you'll have to manage with what's left.
 - One street was settled by people who fled the islands. They think the boats are taking them back and have barred their doors.
 - The main line has filled the last three boats with silver. The eldest aunt will let the boatmen unload it if a sworn retainer stays to guard it.
 - The boatmen want the wages still owing from last year's rehearsal. Their wives stand across the slipway with the oars in their hands.
@@ -167,7 +167,7 @@ An old friend of {master} has died in exile. His daughter is bringing his body t
 
 ## The verse for a missing man
 The Hall of the Long Catch | 3 | 1
-Tonight the mothers will sing the wedding song once for the whole year. Help {master} win a verse for a missing sailor before the singing starts or his wife must wait another year to have him declared lost.
+A sailor's wife needs the mothers to sing a verse for her missing husband before she can have him declared lost. Help {master} secure his verse before tonight's wedding song begins. The mothers only sing it once a year.
 - The wife needs the declaration to marry again. Her husband's mother has a letter from him and refuses to show the date.
 - The sailor was taken by pirates. His sister wants a ransom raised and has promised the mothers her pearls to leave him out.
 - The sailor is home in secret. He will come to the hall if the family promises to hear why he abandoned his captain.
@@ -189,14 +189,14 @@ Two partners in a fishing boat have drowned. Their mothers inherit their shares.
 
 ## Read the drowned street
 The Library of Soundings | 2 | 1
-A family driven from an island by the sea may claim as much ground inland as it lost. Match an old woman's house to the chart before her cousins divide the new land at noon.
+An old woman lost her island home to the sea and is owed just as much land inland. Find her house on the old chart to prove how much she lost before her cousins divide the new land at noon.
 - She lived in the upper rooms of her brother's house. He claims the whole plot because his feet touched the ground.
 - Her street is marked as a deep channel on every chart. A retired pilot offers to dive for the roof tiles if she pays his sons.
 - She sold the place before the flood to pay for a wedding. The buyer is at the door with the deed and a child asleep in his arms.
 
 ## Free the funeral nets
 The Landing of Names | 4 | 2
-The nets laid to catch the bodies from a wreck have caught a homecoming boat by the rudder. Free her before the ebb turns her broadside and sweeps the waiting mourners off the steps.
+A boat coming home has caught its rudder in the nets set out to catch bodies from a wreck. Free it before the falling tide swings it sideways. The boat could sweep the mourners off the landing steps.
 - The boat is carrying the captain who left the wreck in the only sound tender. The mourners want him handed over before anyone cuts a rope.
 - A diver has gone under to free the rudder. His signal cord is knotted into the net and his wife begs the cutters to wait.
 - The boatmen have been stripping rings from the bodies. One threatens to cut the whole net loose if the watch comes aboard.
@@ -210,7 +210,7 @@ The judge gave her son to the islanders to keep the peace. His term ends tonight
 
 ## Hold the inner chain
 The Chain Towers | 8 | 3
-On the Bride's night below, something in the harbour has snapped the outer chains. Hold the last one until she comes up or it will follow her down the stairs into open water.
+The Bride has gone down the stairs into the sea for the night. Something inside the harbour has broken through the outer chains. Hold the last chain until she comes back up or it will follow her down into open water.
 - The men on the opposite bank are paying out chain. They hear their drowned wives calling from beyond it and mean to go to them.
 - The tower is tipping into the harbour. A builder can brace it with the mast of the dowry ship if the cousins let him cut it down.
 - A hand the size of a sail closes on the links. It is holding the chain together where the iron has parted and slides further under with every pull.

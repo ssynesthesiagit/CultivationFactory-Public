@@ -109,7 +109,7 @@ Leaves: She turns down the corner of the page and lets them take their time waki
 # Tests
 ## The short row
 The Hall of the Living | 6 | 2
-To earn a Keeper's coat, guard nine candles while their owners cross the orchard carrying tapers lit from them. The flames lean together in a draught. Call the walkers home at the first bend or a gust may put both lights out.
+Nine people are crossing the orchard with tapers lit from their own candles. Guard the candles to earn a Keeper's coat. Each flame bends with its twin in a draught, so call the walkers back as soon as the flames lean or one gust could put both out.
 - The first walker cups his taper inside his coat to win a wager on the distance. Smoke is curling out of his collar.
 - A nurse in the orchard needs all nine walkers to lift a tomb slab off her patient. Calling them back will leave him trapped.
 - The oldest walker begs for two more steps to get his wife out of the rain. The flame above his name is bending already.
@@ -117,7 +117,7 @@ To earn a Keeper's coat, guard nine candles while their owners cross the orchard
 
 ## Through the third course
 The Trying Table | 5 | 3
-To earn a Bearer's cloak, take the examiner's candle and his wax double to dinner while he keeps watch. Get the wardens to agree by the third course to open a tomb where a living man lies sealed inside.
+A man lies sealed alive in a tomb and the examiner must keep watch. Take his candle and his wax likeness to dinner in his place. To earn a Bearer's cloak, persuade the wardens to open the tomb by the third course.
 - The chief warden demands a sworn statement with the examiner's hand in the flame. The wax hand will melt and expose the deception.
 - The wardens sent wax doubles too. Only the serving man can open the tomb and he fears losing his post.
 - The examiner rushes in from his watch to arrest a guest whose breath put out a table candle. The guest has the only key and threatens to swallow it.
@@ -160,14 +160,14 @@ Dai asks each witness to stand where they stood when the light faltered. The acc
 # Asks
 ## A night on the tray
 The Reading Beds | 4 | 1
-Last night {master} dreamt of a friend who died before they could make peace. A drop on the wax tray holds the last hour of the dream. {master} asks {name} to bring it to bed before the morning heat melts it away.
+Last night {master} dreamt of a friend who died before they could make peace. The last hour of that dream still lies in a drop of wax on the tray. {master} asks {name} to bring the drop to bed before the morning heat melts it.
 - The drop sticks to a book borrowed from a dying man. He wants to finish it tonight and the page will tear if lifted.
 - A moth has stepped in the wax and fallen asleep. Moving the tray will wake it and end the dream for both sleepers.
 - A woman on the next bed claims the dream. She recognises her husband's voice and offers a week's wages to hear him again.
 
 ## A mouth for a quiet man
 The Moth Stalls | 3 | 1
-{master} must send a wax double to the reading of a will. Silence counts as consent to disinheriting the youngest son. Fit a wax mouth to the double and have it repeat {name}'s objection before paying.
+{master} must send a wax likeness to the reading of a will. If it stays silent, the family can take that as agreement to cut the youngest son out. Fit it with a wax mouth and make sure it can repeat {name}'s objection before paying.
 - The dealer has only a copy of the dead man's mouth. The widow has sworn to break it if she ever hears his voice again.
 - A cheap mouth will speak once and set hard. The clerk always asks every guest to give their name before the reading.
 - The widow paid to have every mouth say yes when asked whether the will should stand. The dealer offers to change one for double.
@@ -182,28 +182,28 @@ At midnight a hand reaches through a crack behind the candle that has burnt uncl
 # Duties
 ## Bring back the dinner guests
 The Trying Table | 3 | 1
-Bring six wax doubles home from a tomb warden's dinner. Return their borrowed jewellery before the shop opens or the court must buy every piece, at the cost of a winter's wax.
+The court has borrowed jewellery for six wax figures attending a tomb warden's dinner. Bring all six home and return the jewels before the shop opens or the court must buy the lot with the money for a winter's wax.
 - The warden promised his daughter to a wax guest. He bars the gate until the man who sent it comes to settle the engagement.
 - One guest has swallowed a pearl. The owner wants the wax melted down and the woman who lent her likeness wants to hear the gossip first.
 - Five guests wear a single chain through their ears. The sixth has carried the key to another dinner across town.
 
 ## Carry a light for the copyist
 The Reading Beds | 2 | 1
-A copyist needs his sister's candle to prove she still lives before the family register closes tonight. Carry it in a horn lantern and watch him enter her name or her share of the house goes to her brothers.
+A copyist can prove his sister is alive if he can show that her candle still burns. Carry it in a horn lantern and see him enter her name in the family register before it closes tonight. Otherwise her brothers get her share of the house.
 - He means to enter her death and take her rooms. He asks {name} to leave the light outside where the clerk cannot see it.
 - His sister has come in person to ask that her name be left out. She fled a violent husband who checks the register each year.
 - Bookworms have eaten the page listing the heirs. The copyist offers half his fee for the names of those who still have candles.
 
 ## Catch the east draught
 The Hall of the Living | 4 | 2
-A draught reaches six candles through the east wall. Six keepers kneel with their hands cupped round the flames. Find the opening and catch the wind in a sleeve to show Dai before the keepers have to let go.
+Six keepers are shielding candles with their hands because a draught through the east wall could blow them out. Find the hole and catch the wind in a sleeve so you can show Dai where it comes from before the keepers have to let go.
 - Only the sleeve of the examiner's wax double is broad enough. It wants a permanent seat at dinner before it will lend its coat.
 - The air comes through a tomb where a nurse is keeping a sick man cool. Stopping the draught will leave him in stifling heat.
 - A keeper sealed every other crack. The six flames begin to die for want of air the moment the sleeve closes round the draught.
 
 ## Sit the fever out
 The Warm Wall | 7 | 2
-A feverish keeper's candle is burning down in minutes. Sleep on his pallet and draw the fever into a dream of cold water while the nurse carries him home. Wake too soon and the fever passes to the dreamer.
+A keeper is so ill that his candle is burning away in minutes. While the nurse takes him home, sleep in his bed and dream of cold water to draw his fever into the dream. If you wake too soon you'll catch it yourself.
 - The keeper dreams of the river where his wife drowned. He clings to the bank and begs the dreamer to find another way.
 - The keeper's wax double is in the dream too. It offers to take the fever if given the keeper's place in the waking world.
 - The nurse calls from the doorway. She cannot lift the keeper alone. If the dreamer wakes to help, the fever will pass to them.

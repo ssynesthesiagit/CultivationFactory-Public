@@ -2327,8 +2327,7 @@
     "without": [
      "heavy",
      "two-handed"
-    ],
-    "limit": "once_per_turn"
+    ]
    }
   ],
   "while_active": [
@@ -3492,7 +3491,8 @@
    },
    {
     "of": [
-     "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road"
+     "tianxia.talent.sabers.sovereign_saber_arts#thousand_saber_infantry_road",
+     "tianxia.talent.sabers.the_crescent_comes_home"
     ],
     "set": {
      "area": {

@@ -224,6 +224,16 @@
      "where": {
       "area": true
      }
+    },
+    {
+     "kind": "creature_save_failed",
+     "includes_self": true,
+     "where": {
+      "subject": "self",
+      "abilities": [
+       "DEX"
+      ]
+     }
     }
    ]
   },
@@ -250,7 +260,8 @@
    {
     "type": "reaction_teleport",
     "applies_to": "self",
-    "distance_ft": 15
+    "distance_ft": 15,
+    "this_save": "leave_area"
    }
   ],
   "answers": [
@@ -269,6 +280,17 @@
        "where": {
         "area": true,
         "self": "safe_return_mark"
+       }
+      },
+      {
+       "kind": "creature_save_failed",
+       "includes_self": true,
+       "where": {
+        "self": "safe_return_mark",
+        "subject": "self",
+        "abilities": [
+         "DEX"
+        ]
        }
       }
      ]
@@ -290,7 +312,8 @@
       "applies_to": "self",
       "distance_ft": 120,
       "where": "safe return mark",
-      "name": "Blink Guard to the Safe Return Mark"
+      "name": "Blink Guard to the Safe Return Mark",
+      "this_save": "leave_area"
      },
      {
       "type": "remove_condition",

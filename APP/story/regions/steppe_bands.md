@@ -15,13 +15,13 @@ Law: Each rider draws a foal by lot and keeps it at weaning. Leave the dealer a 
 Now: Orli recognises a white nose among the mares for the third time. Tugan wants to move west tonight. The other five have put his saddle up on a pole until he explains.
 ### A Drink for Rust
 red clay hollow | 2 | 1
-Rust has taken to sucking the end of my coat since his nurse dried up. Take him down to the clay lick and try him under the lame grey there. You can have my spare coat if he feeds.
+Rust is a hungry foal and he's sucking my coat now that his nurse has no milk. Lead him down to the clay lick and see if the lame grey mare will let him suckle. If he feeds, you can have my spare coat.
 - The grey's owner has put bitter root on her teats to wean her yearling.
 - Rust has a sore mouth and will take warm milk only through felt.
 - A wild stallion has gathered the strays and charges anyone carrying rope.
 ### Pick the Milky Ones
 west of the dun herd | 4 | 2
-The dealers leave at moonrise. Ride in among their horses before the dust settles and daub clay on the rumps of six mares running milk. We'll take those six in the dark. Pick well and keep the best saddle.
+We're taking six mares in the dark and we need ones that still give milk. The dealers leave at moonrise, so ride into their herd under cover of the dust and mark six milking mares on the rump with clay. Pick well and keep the best saddle.
 - A dealer saw the clay pot and has smeared all his geldings.
 - The herd turns at the sound of a whistle and the night guard has two whistles.
 - One of the mares belongs to the khan's cook who has come to milk her.
@@ -33,7 +33,7 @@ Our youngest rider got caught last night. By custom he gets soup after his beati
 - The cook is his mother and has already beaten two men with her ladle.
 ### Borrow a Thunderclap
 bare ridge above the fair | 6 | 3
-The fair guards sleep through thunder. Our mares bolt at the first crack. Find the drummer who keeps thunder in a skin and hire her to teach them to stand before tonight's storm. Keep whatever she leaves of this tea.
+Our mares bolt at the first crack of thunder, though the fair guards sleep right through it. Hire the woman whose drum sounds like thunder to teach the mares to stand still before tonight's storm. Pay her in tea and keep what's left.
 - The drummer lost her hearing and judges the noise by how far the sheep run.
 - A storm lancer is practising overhead and draws lightning at every pass.
 - The skin split yesterday and the drummer needs a fresh bull hide.
@@ -99,13 +99,13 @@ Law: Each bed gets one slab a crossing. Spare slabs go to the dead men's tents. 
 Now: Ulchir's widow led 60 yaks along the lower path yesterday. Delsu has sent men down to block it. Half the beds stand empty because the climbers went down to hire on as guides.
 ### The Widow's Footprints
 scree below the high road | 6 | 2
-I need to see where those yaks got through before we move the beds. Follow the white chips downhill and bring back a sketch on a scrap of hide. Mark every place a ladder fits. You'll get first pick of beds.
+Before we move our beds I need to know how the yaks got down the slope below the high road. Follow the trail of white stone chips downhill and draw the route on hide, marking every spot we could put a ladder. You get first pick of beds.
 - The widow has scattered chips along a ledge used by mountain goats.
 - A salt spring has washed the same white stripe down every gully.
 - Three climbers are already selling passage and throw stones at anybody looking up.
 ### Feed the Bottom Man
 foot of the rope drop | 3 | 1
-Our catcher has stood below for two days and the cook keeps missing him with the bread. Carry him hot broth in a skin and stay till he's eaten. He'll show you how to fall a horse's height onto stone.
+Our man at the foot of the rope has gone hungry for two days because every loaf the cook throws down misses him. Carry hot broth down to him in a skin and stay till he's eaten. He'll teach you to fall a horse's height onto stone.
 - The catcher has a split lip and needs a reed to suck through.
 - A pair of choughs follow the bread and have learnt to undo the stopper.
 - The catcher is asleep under a slab and the next load is coming over.
@@ -147,7 +147,7 @@ Two brothers have come to divide a camel and now their mother claims the hump. B
 - A carter recognises his lost camel by the scar below its hump.
 ### The Fee Runs East
 briar flats | 5 | 2
-Yesterday's fees have joined a flock bound east. Find our eight sheep by the burrs pressed into their briskets and cut them out before the flock crosses the grazing road. You'll have the fleece off the heaviest.
+We took eight sheep in payment yesterday and they've wandered into a flock heading east. Look for burrs pressed into the wool on their chests and separate them before the flock crosses the grazing road. You get the fleece of the heaviest sheep.
 - The shepherd brushed every sheep this morning and kept the burrs for kindling.
 - A wolf demon has paid for the stragglers and follows them on foot.
 - The flock belongs to a judge we fined and she wants another hearing.
@@ -159,13 +159,13 @@ That stone repeats every plea it hears at twice the volume. It's started a feud 
 - A widow needs the stone to repeat her husband's last instructions before it hears anything else.
 ### A Clean Pair
 advocates' spring halt | 4 | 1
-Our last two witnesses turned out to be husband and wife. Go to the advocates and hire two strangers to watch the next division of horses. Check their marriage beads first. Keep enough from the purse for dinner.
+We need two independent witnesses for the next division of horses. The last pair turned out to be married to each other. Hire two strangers at the advocates' camp and look at their marriage beads first. Keep enough of the money for dinner.
 - The advocates are celebrating a mass wedding and the knots go in at sunset.
 - One applicant has taken his wife's hair to the knot reader for repairs.
 - The only strangers are Empire clerks who insist on registering every horse.
 ### Try the Judge
 dry stream below the carts | 6 | 2
-A walking judge took our thorn hedge for firewood. Catch up with his cart and get him to sit opposite our cook before he burns the last branch. Win us fresh fuel and you're excused gathering dung all winter.
+A travelling judge took our thorn hedge for firewood and our cook wants him to answer for it. Catch his cart and bring him to face the cook before he burns the last branch. Get him to replace our fuel and you're free of dung gathering all winter.
 - The cook sold him the hedge and spent the price on drink.
 - The judge's cart has lost a wheel and the branches hold it upright.
 - The thorn bushes have taken root in the cart and caught the judge by his sleeves.
@@ -183,13 +183,13 @@ Law: Dinner goes round the boats and each seam earns its maker a share of the si
 Now: Agtan has cut the flight feathers on half the brood. Yumji has begun sewing wings from silk. The swimmers want the feather dealer's money to replace their rotten towing ropes.
 ### A Roof for Rain
 the duck pool | 3 | 1
-Rain goes straight through the down on the little ones and we've lost three already. Weave a reed roof and float it over the pool before that black cloud reaches us. Pick a laying duck for yourself.
+We've lost three ducklings because rain soaks right through their down. Weave a roof of reeds and float it over the pool before that black cloud reaches us. Pick a laying duck for yourself.
 - A nesting swan has claimed the best reeds and goes for fingers.
 - The pool moves with the waves when the last stitch gives way.
 - A fisherman has stretched hooks across the reeds to catch night birds.
 ### Smoke Under Water
 the long fishing boats | 5 | 2
-A family's new hearth has burnt through the top hide. Smoke comes out by the steering oar. Crawl between the bottoms with wet clay and stop the fire reaching the lower skin. They pay in smoked pike.
+A family's cooking fire has burnt through the inner layer of their boat and smoke is coming out by the steering oar. Crawl between the two layers of hide and pack wet clay round the fire before it burns through the bottom. They'll pay you in smoked pike.
 - The family has packed the space with dry grass for warmth.
 - The steersman keeps pouring fish oil down the hole to free his oar.
 - A water spirit took the smoke for a meal offering and wants more.
@@ -225,7 +225,7 @@ Law: Half the hire feeds the rear guard's mounts and the rest goes by nights wal
 Now: Galdur has matched Sechi's boot to a robber's print. She offers to teach the trick to every guard. The drivers want their fees back and have stopped the water camels a mile ahead.
 ### A Deaf Man's Watch
 little chalk rise | 4 | 1
-Our oldest listener has lost his hearing and the drivers want him off the pay rope. Stretch a cord from his wrist to the last bell and let him try a watch by feel. I'll pay you both if it works.
+Our oldest watchman has gone deaf and the drivers want to stop paying him. Tie a cord from the last bell to his wrist so he can feel it ring. Give him one watch to try it and I'll pay you both if it works.
 - The last camel stops every few steps to scratch against the cord.
 - His daughter keeps tugging the line herself to save his place.
 - The driver changes the order at noon without telling the rear guard.
@@ -237,7 +237,7 @@ A bale rings after the camels kneel. Somebody's packed a second set of bells to 
 - The wool came from sheep that repeat the last sound they heard before shearing.
 ### Ride Out the Dust
 red wind hollow | 7 | 3
-The dust has swallowed the back ten camels. Ride across the wind with this big bell and keep striking till the drivers follow you clear. Bring back the tea camel and the merchant pays a brick a head.
+Our last ten camels have vanished in the dust. Ride across the wind and ring this big bell until the drivers can follow the sound to safety. Bring back the camel carrying tea and the merchant will pay a brick of tea for each camel you save.
 - The drivers have tied themselves together and one has fallen under a pack.
 - A rival guard rings an identical bell on the far side of a ravine.
 - Sand has packed the mouths of the bells and the camels are scattering.
@@ -249,7 +249,7 @@ That old bull with one black lip is back in harness. I paid to have him put out 
 - The milk herd has moved and a wolf pack sleeps in the hollow.
 ### A Bell for Snow
 winter bell tent | 2 | 1
-Leather clappers freeze stiff in sleet. Get the bell maker to try bone wrapped in horsehair before the high crossing. Shake it in a skin of snow first. If it still rings we'll buy twenty and you get one.
+We need bells we can hear on the high crossing, and the leather tongues freeze stiff in sleet. Ask the bell maker to fit one with bone wrapped in horsehair and shake it in a bag of snow. If it rings we'll buy twenty and give you one.
 - The maker has promised all his bone to a player of knucklebones.
 - A horsehair knot catches inside the bell every third stroke.
 - The only snow left near camp lies over a spring full of red mud.
@@ -267,19 +267,19 @@ Law: The hiring herd gives one ewe in a hundred. Feed the burnt first and draw l
 Now: Chimekei sent her daughters towards red sand and nearly buried them on grey rock. Nurbel wants to lead the next flight. Two daughters have seen his chest and are taking his saddle apart.
 ### Mark the Bare Patch
 sand tongue below the gap | 3 | 2
-Mother needs a landing place for tonight's hail. Walk the edge of the bare sand dragging a strip of black felt so she can see the shape from above. The glass cutters pay a bag of chips for a clean fall.
+Mother needs to see from above just where to drop tonight's hail. Drag a strip of black felt all the way round the bare sand below the gap to mark the edges for her. The glass cutters pay a bag of glass chips if the hail lands squarely inside.
 - A herd of pale goats lies so still the scouts took them for stones.
 - The wind buries each length of felt as soon as it touches sand.
 - A glass cutter has shifted the end to bring the fall nearer his cart.
 ### Milk the Fork
 lightning bed | 5 | 3
-The bolt we planted yesterday has put out a side branch towards the beds. Catch the tip in a hollow lance and pour it into deep sand before anyone sleeps. The new glass will buy you a good horse.
+The lightning we planted yesterday is growing a branch towards our beds. Before anyone lies down, catch the tip in a hollow lance and pour the lightning into deep sand. It'll turn the sand into enough glass to buy you a good horse.
 - The branch forks again whenever iron comes near it.
 - A lancer is drawing strength from the buried end and refuses to let go.
 - Rain has wet the sand all the way to the sleeping tents.
 ### Cold Enough for Mutton
 meat carts on the eastern track | 4 | 1
-Our buyers want to see a leg of mutton frozen through before they order ice. Pack one in fresh hail and split it for them at noon. Take the half with the most meat and get their thumb marks.
+Our buyers won't order ice until they see it can freeze a leg of mutton solid. Bury one in fresh hail and split it open for them at noon. Get their thumb marks on the order and take the meatier half home.
 - The leg belongs to a ram that could sleep in fire and stays hot after death.
 - The buyers have brought a wooden axe for the trial.
 - A hungry carter has traded the meat for a sack of turnips.
@@ -309,25 +309,25 @@ Law: Every spoon gets an equal heap after the sick take theirs. Leave standing t
 Now: Bislei wants to take the old man south before the grave fills. Keltur has laid out his best shoes for tomorrow's walk. The other six are hiding every spoon he could feed his wife with.
 ### The Pear Pot
 fur buyers' halt | 3 | 1
-The fur buyers spat out our first boiling and sent the pot back. Fetch clean snow and boil the same moss again in front of them. If they buy a sack we'll eat hare and you get both legs.
+The fur buyers spat out the first pot of moss we brewed for them. Fetch clean snow and let them watch you boil the same moss again in it. If they buy a sack we'll have hare for supper and you get both legs.
 - The pot was used to cure hides and the rim still tastes of urine.
 - A buyer has bet his winter cap that moss never tastes sweet.
 - The fresh snow has fallen through branches full of nesting crows.
 ### Wake the Sleeper
 birch fall by the stream | 4 | 2
-A bear has gone to bed on the best patch of dressing moss we've seen in years. Drag a leaking bag of fish guts upstream to draw him off before the frost. Keep the trout in the bottom.
+We need moss to dress wounds and a bear is sleeping on the best patch we've seen in years. Lure him away before the frost by dragging a leaking bag of fish guts upstream. Keep the trout at the bottom.
 - The bear is deaf and has buried its nose under a paw.
 - A hungry wolf comes down the fish trail from the other end.
 - The bear wears a wood family's collar and they want him left asleep.
 ### Slip Between the Runners
 north sledge track | 5 | 2
-The tooth diggers sent for dressings after a tusk rolled over a man's legs. Slide two cakes under each binding before the sledge reaches rough ground. His mates offer a carved spoon for each leg he keeps.
+A tusk rolled over a digger's legs and they're taking him away by sledge. Catch up before they reach rough ground and slip two pads of moss under each bandage. His mates offer a carved spoon for each leg he keeps.
 - A splinter of ivory sticks through the bottom of the sledge.
 - The driver is racing a thaw and refuses to stop on the ice.
 - The digger's mates tied the bindings with a cord that tightens when wet.
 ### Save the White Threads
 spruce shade | 2 | 1
-Our drying rack tipped into the fire and the moss roots have gone brown. Find a fallen spruce and bring living threads to lay under the cakes before they crumble. I'll teach you to grow a patch in a mitten.
+Our drying rack fell into the fire and burnt the roots of the moss we use for dressings. Bring fresh white roots from under a fallen spruce and lay them under the moss pads before they crumble. I'll teach you to grow moss in a mitten.
 - A resin gatherer has stripped the fallen spruce down to bare wood.
 - The threads knot themselves round the spoon and drag it under the trunk.
 - The only fresh fall lies across a path used by rutting elk.
@@ -351,31 +351,31 @@ Law: Each pair keeps the tea its stone earns after feeding the new arrivals. Giv
 Now: Pan Shunliang found a stitched apron on a sentry. Duluun says the whole night watch wants out. The cooks have enough flour for nine and can see 40 men taking off their boots above them.
 ### A Batch for Bare Feet
 foot of the west tower | 3 | 1
-The men coming down have left their boots for the morning inspection. Bake the last of the bran into thick soles and tie them on with apron strings before the frost bites. Take their spare socks for yourself.
+The men coming down the west tower are barefoot because they left their boots behind for morning inspection. Bake thick soles from our last bran and tie them to the men's feet with apron strings before their toes freeze. You can have their spare socks.
 - The fort dogs have followed the smell and are eating the first pair.
 - The quartermaster has ordered a parade in boots before dawn.
 - A soldier has feet so broad that each sole takes a whole loaf.
 ### Count the Kitchen Knives
 the market chalk line | 4 | 2
-The fort cook says he'll let our friends go if he gets his twelve knives back before inspection. Lay them out on our side of the chalk and wait for twelve cooks opposite. You'll get my folding knife for the exchange.
+The fort cook is holding our friends until we return his twelve knives. We have until inspection. Lay the knives on our side of the chalk line and wait for twelve cooks to line up opposite before you make the exchange. I'll give you my folding knife.
 - The cook has counted a cleaver twice and wants thirteen blades.
 - A sentry has taken a place among the cooks to find our camp.
 - The interpreters demand a knife apiece before they'll pass the offer across.
 ### Turn the Windward Loaf
 high wall bend | 2 | 1
-The sentries know our smoke now. Try baking over the hot air that comes out of the fort bath drain while the men wash. Bring me one dry loaf from there and you'll have a stone of your own.
+The sentries can spot our cooking fires by the smoke now. While the men wash, try baking a loaf in the hot air from the fort's bath drain. Bring me one dry loaf baked that way and I'll give you a baking stone of your own.
 - The bath keeper has poured pine oil into the drain to kill fleas.
 - A patrol has hung its small clothes over the outlet to dry.
 - The first loaf swells until it blocks the drain and water backs into the bath.
 ### The Flour Mule's Shadow
 ravine behind the gate | 6 | 3
-Our flour mule came home with an empty saddle and a man's shadow. The fort sorcerer sees through any shadow he lends out. Lead the mule under the wall at noon and lose him among the soldiers. Keep the saddle.
+Our flour mule came home carrying nothing but a man's shadow. The fort sorcerer can spy on us through any shadow he lends out. Lead the mule under the wall at noon and lose him in the crowd of soldiers. Keep the saddle.
 - The shadow grips the reins when the mule steps into shade.
 - The soldiers are all lying down for an inspection of their backs.
 - The mule knows the sorcerer's whistle and heads straight for his stable.
 ### Buy the Burnt Edges
 tea catchers' fires | 5 | 1
-The catchers save tea crumbs for us and we give them burnt bread for their soup. Our new baker turns every loaf in time. Trade these perfect rounds for yesterday's crusts before the catchers move. Keep a fist of crumbs.
+We pay for our tea crumbs with burnt bread for the catchers' soup, and our new baker hasn't burnt a single loaf. Trade these perfect rounds for yesterday's burnt crusts before the catchers move on. Keep a handful of tea crumbs.
 - The catchers have learnt to burn their own bread and want butter now.
 - Yesterday's crusts went into a wedding pudding that feeds 30 guests.
 - The baker follows with a pan to see who complains about his bread.
@@ -393,25 +393,25 @@ Law: The bowls pay for bruises first and the rest goes ten ways. Honour a tap on
 Now: Batulkhei has stopped laughing even at breakfast. Oyunchira wants a new husband for the final fall. Three wrestlers have offered their services and the milk seller has begun taking wedding bets.
 ### A Laugh for Batulkhei
 cart ring at noon | 3 | 1
-Go down to the ox drivers and buy a joke my husband hasn't heard. Try it on him while he's drinking milk. If any comes out of his nose you can have the evening's front row takings.
+I need a fresh joke for my husband Batulkhei's show. Buy one he's never heard from the ox drivers and tell it while he's drinking milk. If milk comes out of his nose you get everything the front row pays tonight.
 - The drivers know only stories about Batulkhei's first marriage and he tells them better.
 - Batulkhei has stuffed both nostrils with wool against the dust.
 - The best joke needs a live ox and a driver willing to get underneath.
 ### Dress the Two Uncles
 feast ground outside the rings | 5 | 2
-The feuding uncles wear the same cut of beard. Last time we played their quarrel the wrong side cheered. Borrow a coat from each before the show and pin the names inside. Keep the brass pins afterwards.
+Our audience couldn't tell which feuding uncle was which in our last show because their beards look alike. Borrow a coat from each uncle before we play their quarrel again and pin his name inside. Keep the brass pins afterwards.
 - One uncle wears a coat he took from the other in the original fight.
 - The families have made peace and want the whole show turned into a wedding.
 - Both coats carry fleas and the wrestlers refuse to dress.
 ### Throw the Cart Wheel
 the wheelwrights' slope | 4 | 2
-A wheelwright bets that a wheel on edge can throw any man we send. Get it down flat inside the circle before it rolls past the crowd. We'll win a new axle and you get the old one.
+A wheelwright has bet us a new axle that none of us can wrestle a rolling wheel to the ground. Tip it flat inside the circle before it rolls past the crowd. If we win, the old axle is yours.
 - The wheel still has an ox tied to the end of its drag rope.
 - The slope ends at a row of hot grease pans.
 - A cultivator inside the rim runs faster every time somebody touches it.
 ### Rescue the Tenth Man
 low ground behind the milk tents | 6 | 3
-A visitor threw our best man and sank knee deep in the turf doing it. He's still sinking. Get a jacket round his chest and pull with the whole troupe before dark. His prize mare is yours if he comes free.
+The visitor who beat our best wrestler sank to his knees in the turf when he threw him. He's still sinking. Wrap a jacket round the visitor's chest and help the whole troupe pull him out before dark. If he comes free you get his prize mare.
 - The visitor has sworn to stand his ground against ten men.
 - The ground is the folded mouth of a pasture bag and sheep are pushing out.
 - Our best man has hold of his ankle underground and wants another fall.
@@ -435,7 +435,7 @@ Law: A bed costs a sheep divided among its attendants. Keep blades outside the b
 Now: Shuldai's mother can mount from a stool. Erenbu has moved the stool into the sick tent and put his father on it. The nurses are arguing over whether a stool counts as a bed.
 ### A Sleeve Between Cousins
 red door track | 3 | 2
-Two cousins each claim the same severed sleeve as proof of first blood. We need it to find how deep the blade went. Borrow it till the wound is dressed and I'll give you the silver cuff buttons.
+Two cousins both say they drew blood first and both claim the same torn sleeve proves it. We need to see the cut in the cloth to judge how deep the blade went. Borrow the sleeve until we've dressed the wound and I'll give you the silver cuff buttons.
 - One cousin has already sewn it onto his own coat for the hearing.
 - The cut goes through two sleeves and the second wounded man is hiding.
 - The cloth stiffens like iron when a member of the other family touches it.
@@ -459,7 +459,7 @@ An arrow in that rider's shoulder pulls towards its archer whenever he moves. Br
 - The rider has tied a knife under the bedding for the archer's visit.
 ### Make the Beds Even
 horsehair merchants' halt | 5 | 1
-One family says our beds on their side are a finger lower and their dead go downhill sooner. Buy hair to stuff six mattresses and have both grandmothers test them before dusk. You get the trimmings for a pillow.
+One family claims their beds are a finger lower than the others and that's why their wounded die sooner. Buy enough horsehair to stuff six mattresses level and get both grandmothers to try them before dusk. Keep the trimmings for a pillow.
 - The grandmothers differ in weight by as much as a small horse.
 - The merchants have mixed thorn clippings into the middle of each bundle.
 - A patient has been taking stuffing out to plait an escape rope.
@@ -489,7 +489,7 @@ A pilgrim freed his mare with our supper still on her back. Walk up beside her w
 - The ribbons have tangled in a thorn bush full of nesting shrikes.
 ### The Upper Splinter
 third rafter above camp | 6 | 3
-A splinter up there catches every belt going past. Yesterday it held 20 people by the neck till the wood bent. Climb underneath with a scraper and smooth it before the next ascent. Keep the shavings for flying arrows.
+People climbing above camp keep catching their belts on a splinter in the third beam. Yesterday twenty hung by their necks until the wood bent. Climb under the beam and scrape it smooth before the next climb. Keep the shavings for flying arrows.
 - The splinter is a claw and the rest of the foot grips the cloud.
 - The shavings fly upwards through the rafter and come out as fresh splinters.
 - A stranded guide has tied his safety cord to the splinter.
@@ -501,7 +501,7 @@ There's a man wearing my scalp up there. Stand behind him with this mirror so I 
 - The upper guides charge a year of life for standing still on their stair.
 ### A Pole for Sitting
 winter drummer halt | 4 | 1
-An old pilgrim's knees have set straight and he wants to see what the drummers see. Get a saddle fitted sideways to a spare pole and test it close to the ground. His sons will shoe your horse for the climb.
+An old pilgrim wants to go up and see the view the drummers get, but his knees won't bend. Have a saddle fitted sideways on a spare pole so he can ride up sitting down. Test it near the ground. His sons will shoe your horse for the climb.
 - The old man insists on bringing his own saddle with a high iron back.
 - The pole has spent a year in the wood and bends towards any drumbeat.
 - His sons have brought shoes for a pony and left their forge behind.
@@ -519,13 +519,13 @@ Law: Each coat earns a hide cut into equal strips. Return all grave goods and ne
 Now: Bairchu has offered his last mule for the right jaw. Suldanai's sister saw her take it out to clean. The cradle hands want the mule to haul a season's worth of coats uphill.
 ### A Tooth for Comparison
 flint knappers' hollow | 3 | 1
-Father lost a tooth biting a bow case shut. The knapper who made the clasp kept it for luck. Borrow it before the carts roll and try it against today's jaws. I'll give you his best pair of climbing soles.
+Father lost a tooth biting a bow case shut. The man who made the flint clasp kept it for luck. Borrow it before the carts leave and see if it fits any of today's jaws. I'll give you his best climbing soles.
 - The knapper has set the tooth into a buckle now worn by his khan.
 - His lucky teeth fill a cup and he remembers only the year.
 - The tooth bites into any hand that holds it near the right jaw.
 ### Hold the Burial Coat
 wind notch | 4 | 2
-A gust carried a green coat up the notch with a dead woman's finger sewn inside for comparison. Catch it on a hooked pole before the eagles take an interest. Her family offers a whole winter fleece.
+A dead woman's family needs the finger sewn into her green burial coat to help identify her. The wind has blown the coat up the pass. Catch it with a hooked pole before the eagles notice it and her family will give you a whole winter fleece.
 - An eagle already has the sleeve and its keeper wants a trade.
 - Three green coats fly from poles above the notch to mark a wedding.
 - The finger points straight down at a crack where somebody is calling for help.
@@ -543,7 +543,7 @@ The woman who lent us the painted cradle has had twins a fortnight early. Trade 
 - The husband has already come to fetch a cradle for his exhausted wife to rock with her foot.
 ### Weigh the Old Archer
 arrow makers' scales | 6 | 2
-An archer's family says we've kept his silver quiver. We found one lump of flint the right shape. Have the makers weigh it against a sound quiver and split it along the seam. His daughter pays in finished arrows.
+An archer's family accuses us of keeping his silver quiver. All we found was a lump of flint shaped just like one. Ask the arrow makers to weigh it against an intact quiver, then split the flint along the seam. His daughter pays in finished arrows.
 - The flint has grown round a loaded spring bow with the string still taut.
 - The daughter knows the weight because she sold the silver before the funeral.
 - The scales belong to the archer's enemy who wants the family accused of lying.
@@ -561,7 +561,7 @@ Law: The first gift feeds the horses and the scouts divide the second. Hear each
 Now: Yegu has hired his own aunts to investigate the singer. Ulsai wants him sent home on foot. Four scouts have already spent his betrothal sheep on a new tent for the couple.
 ### The Missing Mother's Verse
 long grass wedding halt | 3 | 1
-The groom goes straight from his father to his grandmother every time he sings. Get his mother away from the butter churn and learn her verse before the bride's party leaves. She'll fill your travelling pot if you help churn.
+The groom keeps leaving his mother out of the song about his family. Get her away from the butter churn and learn the missing verse before the bride's party leaves. Help her churn and she'll fill your travelling pot.
 - His mother wrote a verse of 80 lines and insists on every one.
 - The bride's mother recognises the tune as a complaint against her own family.
 - The groom has a stammer on his mother's name and sings it perfectly riding backwards.
@@ -573,7 +573,7 @@ A bride wants to hear her own thoughts before she agrees. Ride her out beyond ea
 - The bride wants to try joining the scouts before she gives an answer.
 ### Find the Borrowed Grandfather
 westward marriage road | 6 | 2
-Three families have hired the same old man to fill a gap in their ancestry. Catch him between weddings and buy his list of engagements before we rule out half the west as cousins. Keep the last of the silver.
+Three families hired the same man to pose as a grandfather at their weddings. Soon half the west will seem too closely related to marry. Catch him between weddings and buy his list of engagements. Keep the silver left over.
 - The old man has learnt every part and now believes them all.
 - One family has tied a blue friendship bead into his hair to secure his silence.
 - His bookings are cut into the underside of a saddle on a runaway horse.
@@ -585,7 +585,7 @@ Our best listening mare has a burr down one ear and shakes her head through ever
 - A swarm of grass seeds comes over the ridge on the next gust.
 ### Cross the Singing Road
 junction of two grazing roads | 8 | 3
-The bride's herd crossed another clan's road lengthways and the ground has learnt their song. Now the horses turn back at the chorus. Ride across at right angles beating time to a different tune. Her family offers three yearlings.
+The ground learnt another clan's song when the bride's herd went along their road. Now our horses turn back whenever the chorus starts. Ride straight across the road beating time to a different tune to break the habit. Her family offers three yearlings.
 - The second road sings the same tune a beat behind the first.
 - A thousand cattle are coming along the crossing at a run.
 - The local guides want a winter's fodder for the grass the bride's herd ate.
@@ -609,7 +609,7 @@ A young wolf paid for his first sheep today and the family still won't pass him 
 - His sister has brought another sheep to dinner with the owner's rope still attached.
 ### Copy the Ear Cuts
 old dipping hollow | 3 | 1
-I need the shape of those six cuts before the winter wool hides them. Press each ear into soft clay and bring the prints to the shepherd's tent. I'll shear your whole flock next spring for nothing.
+I need a record of the six marks cut into the sheep's ears before their winter wool grows over them. Press each ear into soft clay and bring the prints to the shepherd's tent. I'll shear your whole flock free next spring.
 - The shepherd has cut his own mark into the clay while it dries.
 - A ram takes every crouching visitor for a rival and charges from behind.
 - The ewes lost the tips of their ears together in one hard frost.
@@ -651,13 +651,13 @@ We hid 40 good quills in the wrong mattress. Get the couple out for a dance and 
 - The bride is a Crane archer and has already picked out the straightest dozen.
 ### A Nest on Wheels
 the reed cutters' causeway | 5 | 2
-A pair of cranes built on a cart while the axle was off. Now every arrow we sell turns after the cart. Get the driver to leave the nest on a reed platform before the next practice. Take his freight money.
+Two cranes nested on a cart while its axle was off. Now every arrow we sell swerves to follow the cart. Get the driver to move the nest onto a reed platform before the archers practise again. Take the money for his load.
 - The birds attack anyone who climbs higher than the wheel hub.
 - The driver earns good money guiding arrows into targets for beginners.
 - The platform has drifted into a channel too deep for horses.
 ### Call Off the Volley
 archers' winter hollow | 6 | 3
-Both families have shot our feathers into the same bank for practice. At sundown the birds fly home and those arrows will pull free behind them. Cut the bindings before the flock lifts. Keep every shaft you strip.
+Both families have been shooting practice arrows into the same bank. The feathers we sold them will follow their birds home at sundown, pulling the arrows along. Cut the feathers loose before the flock takes flight and keep every shaft you strip.
 - A watchman has orders to shoot anyone touching his family's arrows.
 - The bank is hollow and gives way under the weight of a boot.
 - An eagle scatters the flock an hour before the sun goes down.
@@ -669,7 +669,7 @@ Tuliya needs soot fine enough to blacken white down without weighing it down. Ho
 - The island keeper charges a bowl of clean water for every bowl of soot.
 ### A Balance for Wind
 high bank above the rushes | 2 | 2
-A buyer says our scales favour us in a crosswind. Hang two matching wing tips from a bowstring on the high bank and let him swap the pans himself. Prove the weight and I'll pay you his deposit.
+A buyer says the wind tips our scales in our favour. Take him up to the high bank, hang two identical wing tips from a bowstring and let him swap the weighing pans himself. Show him the weights come out even and I'll pay you his deposit.
 - The wing tips come from birds nesting on opposite banks and pull apart.
 - The buyer has a wind half-spirit in his family and brought her along.
 - A Crane patrol recognises the bowstring by the white knot at each end.
@@ -687,19 +687,19 @@ Law: The oldest sleepers get cover first. Sell the scraps and divide the money b
 Now: Mendelchin has called for a raid on the family she blamed for the fire. Urtan has laid out the tinder box. Three widows have brought their husbands' bows to hear him speak.
 ### The Wide Grey Roll
 at the shearing ford | 4 | 2
-Our last bare cart takes a roof two arms wider than the rest. The shearers have sent one that size down to the ford. Float it over on their empty tubs while they eat and take the cart bed nearest the stove tonight.
+Our last uncovered cart needs a roof two arm lengths wider than the others. The shearers sent a roll of grey felt just that wide to the ford. Float it across on their empty tubs while they eat and sleep nearest the stove tonight in the cart.
 - The shearers eat in turns since they lost a load of wool to the current.
 - A sick shearer lies rolled in the grey felt. His wife will trade it for a lift to town.
 - A tub has a split below the rim and sinks under half the load.
 ### A Verse for Shelter
 by the singers' grazing ground | 3 | 1
-The roof we took yesterday sings the bride's name at every gust. Her brothers know the tune and they're out looking for us. Hire a seam singer to put our grandmother's name in before dark. Give her the white ram and keep the change.
+The roof we took yesterday sings the bride's name whenever the wind blows. Her brothers recognise the tune and they're hunting us. Before dark hire a singer who can sew our grandmother's name into the song instead. Pay her with the white ram and keep the change.
 - The singer grew up under our grandmother's roof and knows exactly where the brothers should look.
 - The bride put her name in every seam for luck. The singer needs six helpers.
 - Our grandmother sold her name for a season's grazing and the buyer hears every use of it.
 ### Smoke on the Flank
 along the burnt grazing road | 6 | 2
-The families behind us reckon our new roofs mean we've got money for the grass we burnt. Ride the whole black strip with their herders and mark where the green starts. I'll give you a fleece for every mile you save us.
+The families behind us saw our new roofs and reckon we can afford to pay for the grass we burnt. Ride the burnt stretch with their herders and mark exactly where the green grass starts. I'll pay a fleece for every mile you get taken off our bill.
 - Fresh soot covers good grass where a claimant dragged a bag of ashes behind his horse.
 - One herder lost her flock in the smoke and demands the price of the sheep as well.
 - A root fire still runs underground and the turf falls in under a horse.
@@ -711,7 +711,7 @@ Water runs off the new roofs straight into the beds under the carts. Raise the l
 - The only loose stones belong to a pass spirit who wants a ride back uphill.
 ### Kin at the Shears
 on the ridge above the shearing pens | 5 | 3
-My sister says the folk who burnt us out are shearing today. Take two widows up there and find the woman who kept their fire. Bring her down alive to face us and I'll give you my share of the autumn wool.
+Two widows can help us find the woman who tended the fire for the people who burnt us out. My sister says they're shearing today. Take the widows up to the pens and bring the woman back alive to face us. I'll give you my share of the autumn wool.
 - The fire keeper was delivering a lamb beside our cook when the tents caught. Both women remember the ewe.
 - The widows have agreed to shoot the first person who names one of our own.
 - The shearers have hired a body cultivator who can throw a full wool cart over the pens.
@@ -729,25 +729,25 @@ Law: Each soldier draws one share and each widow draws her husband's until his p
 Now: Buyankhel wants the ransomed men to forgo their shares. Orugtei refuses to name them. The widows have sent for the embassy clerk and the men have closed ranks across the cart road.
 ### The Tribute Bull
 at the tail of the embassy train | 5 | 2
-Our envoy has sent for a bull with gilded horns to put before the empty cushion. Get him clear of the cows before the train turns towards the guards. His calves will pay the widows long after the gold comes off. You get the first heifer.
+Our envoy wants to present the bull with gilded horns as tribute before the empty cushion. Separate him from the cows before the procession turns towards the guards. His calves will support the widows long after the gold wears off, and you get the first heifer.
 - The bull follows a cowherd who wants his own wages back from the envoy.
 - A goldsmith comes running with a hammer because he lent the horns for the procession.
 - A rival envoy has dressed a second bull the same way and both have scented each other.
 ### Calls in the Dust
 beyond the carpet beaters | 3 | 1
-Yesterday our last rank turned back at a charge because they heard the recall. Take our blind trumpeter downwind of the beaters while the rugs are out. Find the second horn for him and draw a captain's ration till he can pick it out himself.
+Our last rank turned back during yesterday's charge because a second horn sounded the retreat. Take our blind trumpeter downwind of the carpet beaters while the rugs are out and help him find that horn. You'll draw a captain's ration until he can recognise its call himself.
 - The embassy has hired his eldest pupil to give the calls from under a rug.
 - A split brass finial on the envoy's cart sounds the recall whenever the wind comes round.
 - The trumpeter called the recall himself because he recognised his son's horse in the opposing line.
 ### Bargain for the Living
 beside the horse dealers' fires | 6 | 2
-The man who sold us our prisoners back has come to buy horses. Get him to tell the widows how much silver he took before he spends it and goes home. Offer him a safe ride past our men. I'll give you his pick of our remounts.
+The man who took silver to free our prisoners is buying horses. Before he spends it and leaves, persuade him to tell the widows how much he took. Promise him safe passage past our men and I'll give you the horse he likes best among our fresh mounts.
 - He kept two men as grooms and both have come to the fair with him.
 - A widow recognises her husband's coat on his back and draws a bow.
 - He accepted a promise of pasture for half the price and wants to collect today.
 ### A Flag at Half Light
 on the western approach to the white tents | 4 | 3
-The old guards let us fly green because we once stood watch together. Tonight the envoy means to ride under our colours and take his bull back. Get our banner to the old guards first so they'll stop him. There's a silver clasp for the bearer.
+The old guards trust our green banner because we once stood watch together. Tonight the envoy plans to use our colours to slip past them and reclaim his bull. Take our banner to the guards first so they'll stop him. You'll get a silver clasp.
 - The old watch captain has died and his successor served under the envoy.
 - Six of our men have gone over for a promise of regular meals and know the bearer by sight.
 - The bull has broken loose among the white tents and every green coat is under arrest.
@@ -771,31 +771,31 @@ Law: Set aside a pelt for every bird through the winter and draw lots for the re
 Now: Sainbilig has learnt which lord employs her father and wants to blind him through his bird's eyes. Khalzan has told the feeders whose eyes she may actually reach. They have taken the hoods up the ladders.
 ### The Black Hen Eagle
 above the summer coursing ground | 6 | 3
-My father's lord has brought his black hen eagle out to hunt. Get above the first fox run and take her on the kill before the horses come up. I'll exchange three of our younger birds for her if you need to bargain.
+I want the black female eagle my father's lord has brought to the hunt. Wait above the first fox trail and catch her when she lands on her prey, before the riders arrive. If you have to bargain I'll trade three of our younger birds for her.
 - The fox is a demon who paid for his place at a family fire and calls his kin for help.
 - The eagle carries a little mirror that lets the lord see whoever bends over her.
 - The lord has sent his best groom ahead and she knows every approach to the run.
 ### A Fed Bird's Price
 along the marmot banks | 4 | 1
-Six birds came up this morning and the feeders stripped our last carcass clean. Drive the marmots towards the low nets before the birds start taking each other's toes. Skin what you catch and the winter linings are yours.
+Six more hunting birds arrived this morning and we've already fed them our last scrap of meat. Drive marmots into the low nets before the birds start eating each other's toes. Skin your catch and keep the fur to line your winter clothes.
 - A hungry eagle has slipped her tether and dives at every movement in the nets.
 - The bank shelters a whole family of trappers who have sunk pits round their winter store.
 - Marmots are dying in their holes and the old hunter refuses to touch the meat.
 ### The View Below
 on the lower spur | 3 | 2
-When I look out through the black bird I see a man's hands making up a bed. I need to know which tent he's in. Carry her along the spur and lift the hood facing each camp. There's a gold ear ring for the right fire.
+When I look through the black eagle's eyes I see a man's hands making a bed. I need to find his tent. Carry her along the ridge and lift her hood towards each camp in turn. I'll pay a gold earring if you find his fire.
 - The bird looks straight into the past and the bed belongs to a man now buried under the spur.
 - The groom has learnt to draw the bird's gaze with a flash of tin from a decoy tent.
 - The hands are Khalzan's and he recognises the blanket as soon as he hears the description.
 ### The Autumn Exchange
 at the fur buyers' hitching line | 5 | 2
-The buyers have cut our price since they heard we're feeding six extra mouths. Take the red pelts to the collar makers and let them bid against each other before you hand over a bird. Keep every skin above the old price.
+The fur buyers know we have six more mouths to feed, so they've cut what they'll pay us. Take the red pelts to the collar makers and set the buyers bidding against each other before you hand over a bird. Keep every skin above the old price.
 - The buyers have bought all the collar makers' winter work and can dismiss anyone who bids.
 - A pelt has the white ear patch of a lord's pet fox and his steward demands the hunter's name.
 - The birds recognise their old handlers in the crowd and start tearing at the hood seams.
 ### A Way Down Alive
 under the eastern ladder | 2 | 3
-Our old hunter saw the lord's men piling brush under the ladders. Lower the feeders on the spare perches while I keep the men looking up the other face. Get everyone down and you can have my climbing gear. I'm staying up here.
+Our old hunter saw the lord's men stacking brush under our ladders. While I draw their eyes to the other side of the cliff, lower the people who feed our birds on the spare perches. Get everyone down and keep my climbing gear. I'm staying here.
 - The lord's men have a bird trained to cut a hide rope on the wing.
 - The youngest feeder has gone back for the old hunter who cannot bend his knees.
 - A sudden change of wind sends the first smoke into the gap where the birds roost.
@@ -813,7 +813,7 @@ Law: The riders take turns choosing a mare and the people on foot have every thi
 Now: Bujir wants to take the recovered mares home to his mother. Nominjin claims their first foals for the use of her stallion. The drovers have heard that Bujir's brother is bidding on credit again.
 ### The Old Lead Mare
 downhill from the bidding sleeve | 4 | 2
-Mother's first mare has gone through the sale and the buyer's changing his boots. Lead her off by the little white pony she raised. If she comes quietly we'll get the rest at a walk and I'll give you her saddle.
+Someone just bought Mother's first mare and he's busy changing his boots. Lead away the little white pony she raised so she'll follow quietly. If she does we can walk the rest out too, and I'll give you her saddle.
 - The white pony has grown into a stallion and fights the one we brought.
 - The buyer has hired a trial rider so heavy that the mare lies down under him.
 - Mother sold the mare herself for a place in a warm tent and has come for the money.
@@ -825,7 +825,7 @@ The mares have licked a hole in the salt bank and there's a drop into the stream
 - A foal has squeezed into the hole and its mother drives everyone away.
 ### A Hand Under Felt
 by the last pair of bidding ponies | 2 | 2
-My brother only needs one more fool to shake hands under that sleeve and he'll buy a herd against our mother's winter grazing. Get his new partner aside and show him our old brand on the dealer's stock. I'll give you my best bridle.
+My brother means to pledge Mother's winter pasture to buy a herd. One handshake under the bidding sleeve will seal the deal. Take his new partner aside and show him our old brand on the dealer's horses before he agrees. I'll give you my best bridle.
 - The partner is buying the grazing for himself and knows exactly how the brother pays.
 - The dealer has burnt a larger brand over ours and will charge a sheep to lift the saddle cloth.
 - The brother offers to name the cousin who bought our stallion if the sale goes through.
@@ -837,7 +837,7 @@ The last of our bays stand inside two rings of guards tonight. Take a string of 
 - The buyers have brought a cultivator who can tie every rope within earshot with a clap.
 ### The Winter Cut
 on the south grazing track | 6 | 2
-The mares came back thin and the old road home has already fed two herds. Get our neighbours to take half the mares down their autumn road for a share of the foals. Save me four foals out of six and one is yours.
+Our mares came back thin and two herds have already grazed the road home bare. Offer our neighbours some foals to take half the mares along their autumn route. If you can keep four foals out of six for me, one is yours.
 - The neighbours want the stallion for the whole spring before they let a mare set foot on their road.
 - Their grass carries a burr that swells in a horse's mouth and the neighbours have stopped short themselves.
 - Two drovers have promised the same foals to the farrier for his winter work.
@@ -855,19 +855,19 @@ Law: The smiths get half the shoe money and the rest goes equally to the takers.
 Now: Khongorjai has ordered the best blades cut into blanks tonight. Tuvshinar has gathered his brother's ten round the grindstone. The young smiths want their share before anyone rides off with the iron.
 ### A Muster Disperses
 across the gravel fans | 5 | 3
-The red arrows have come home and the men are splitting up into tens. Catch the last ten between the gravel fans where they have to ride single file. Take the long blades before the next feud starts. You get first pick of the belts.
+The red arrows are back and our men are forming groups of ten for another feud. Head off the last ten where the gravel forces them to ride one behind another. Take their swords before the fighting starts and you'll have first choice of their belts.
 - The last ten are escorting a wounded captain and believe we've come to finish him.
 - A rider can draw his sword by the breath alone and keeps both hands above his head.
 - The ten carry the blades of their dead and offer their own in exchange for safe passage.
 ### The Blue Temper
 by the smiths' quenching trough | 3 | 1
-Three shoes from yesterday's blades snapped on the way to the fair. Heat a piece from each bundle and let it cool slowly in the ashes. Find which bundle goes brittle before the smiths start again and draw a day's forge pay.
+Three horseshoes we forged from old blades yesterday broke on the way to the fair. Heat a piece of metal from each bundle and cool it slowly in ashes. Find the brittle batch before the smiths start work again and earn a day's forge pay.
 - A young smith has mixed the bundles to conceal how many blades went missing on his watch.
 - The blue steel hardens whenever it hears a war cry and the drovers use one to move their cattle.
 - The cracks all start at a nail hole struck with the same chipped punch.
 ### The Captain's Cutler
 among the onion sellers | 4 | 2
-A cutler here took a nick out of the captain's sword the morning after my brother died. Buy him supper and get him to draw the hilt in the ashes. If I can pick it out among our takings you can have the silver off it.
+The morning after my brother died, a cutler here smoothed a nick out of the captain's sword. Buy him supper and have him draw the handle in the ashes. If I can recognise that sword among the ones we took, the silver on it is yours.
 - The cutler has lost his sight since the fight and wants to feel each hilt himself.
 - The captain's new wife sells onions and recognises the design as soon as the cutler starts.
 - The nick came from the buckle of a man the captain carried off the field alive.
@@ -879,7 +879,7 @@ We offered a set of shoes to every family that lost a rider in the last muster. 
 - The last families have walked here carrying halters and want the mounts that went out in them.
 ### The Drawn Circle
 on the scree above the forges | 2 | 3
-My brother's ten have drawn a circle round the swords they want for their raid. Get inside it and carry the blades down to the cutters before their captain arrives to lead them. You can take my place at the head of the next levy.
+My brother's band of ten have marked off a circle round the swords for their raid. Slip inside and take the swords down to be cut up before the captain comes to lead the raid. You can take my place leading the next men called up.
 - The youngest smith has joined the ten because the man they want killed her father too.
 - A touch on any blade carries through to its owner and the old owners are riding uphill.
 - The ten have loosened the scree and a rush from above will bury the forges.
@@ -897,31 +897,31 @@ Law: Riders and watchers split the purses equally after feed. Let a fallen rider
 Now: Dalantur has sold a clear run to every rival of the steward's favourite. Enkhsai has entered on the favourite. The old jockey has shown the hungry riders how much they stand to win by blocking everyone else.
 ### Dust Beyond the Seats
 at the end of the dry channel | 3 | 1
-The callers have put their seats higher this year. Ride out with a red cloth and find the first place along the channel where they lose sight of it. Mark our crossing there before the trials and take the first purse we collect.
+The men watching the race sit higher this year and we need to cross unseen. Ride along the dry channel waving a red cloth. Mark the first spot where they lose sight of it before the trials start and take the first prize money we collect.
 - A caller has sent her husband up on a cart with a polished plate to signal her.
 - The red cloth draws a dun out of the trials because its groom feeds it from a red bag.
 - The only blind stretch is a badger town with holes deep enough to break a leg.
 ### The Steward's Stakes
 at the betting felt | 4 | 2
-My old steward backs his own horse through other men. Follow the silver from his supper tent to the felt and learn how many horses he's pledged. I'll pay you a mare if we can make him lead the last one out himself.
+My old steward gets other men to bet on his horse for him. Follow his money from the supper tent to the betting ground and count how many horses he's staked. I'll give you a mare if we can make him lead the last one out himself.
 - One bettor carries the steward's money to a healer looking after his sick wife.
 - The steward has staked his master's horses without leave and sends two grooms to keep the felt clear.
 - His agents have backed every dun except his favourite and will profit if it loses.
 ### Weight for a Winner
 at the jockeys' scales | 2 | 1
-My sister has put on weight since they last weighed me in her name. Get her to the scales before the steward checks the old marks and make up the difference in my saddle. There's a share of the winnings for a neat fit.
+I ride under my sister's name and she's put on weight since they last weighed me. Get her weighed before the steward sees the old figures, then hide enough weight in my saddle to make us match. Do it neatly and you'll share the winnings.
 - The sister wants to ride herself and can prove her name by the scars on her rein hand.
 - The saddle maker has cut the padding away to leave room for a packet of the steward's silver.
 - A rival jockey has bought the right to swap saddles after weighing and comes to choose first.
 ### The Narrow Heat
 under the cut bank | 5 | 3
-Four riders paid us for the inside at the bend and there's room for two. Take the other two over the lip where the old course used to run. Bring them level at the join and you can keep both fees.
+Four riders paid us for the inside of the bend and only two will fit. Guide the other two over the bank along the old racecourse. If they draw level with the others where the courses meet, you can keep both their fees.
 - The old course crosses a grazing road in use today and the lead ox is already in sight.
 - A rider has paid twice to have his brother brought in behind him and pulls across at the join.
 - Last night's rain left a tongue of turf hanging over a drop where the two courses meet.
 ### After the Calling
 behind the bread carts | 3 | 2
-The steward says the winner took a shorter way and he's sending men to seize our ponies. Bring the oldest caller down the old course with a measuring cord before they get here. Prove it's longer and the riders will give you a pony outright.
+The steward claims the winner took a shortcut and his men are coming for our ponies. Before they arrive, take the oldest race caller along the old course with a measuring cord. Prove that route is longer and the riders will give you a pony of your own.
 - The caller fears losing her seat because she saw the turn and held her tongue.
 - A bread cart has driven over the join and the only hoof marks left belong to a stray.
 - The steward's men offer to leave the ponies if they can take Dalantur back for another flogging.
@@ -939,31 +939,31 @@ Law: Each shift eats an equal weight and the raiders eat what remains. Leave the
 Now: Surengal wants the miners out before the winter shift begins. Munkhdel has promised double rations below. The cooks have found his ore money in the lining of a flour sack and want to know who else draws wages.
 ### The Supper Ox
 at the captains' slaughter ground | 5 | 2
-There were no cattle on the road because the captains now slaughter beside their tents. Cut out the old ox with one horn before they bleed him. We'll walk him all the way down alive and you can keep his hide for a winter coat.
+We found no cattle on the road because the captains now kill them right beside their tents. Separate the old ox with one horn from the herd before they cut his throat. We need him alive for the walk down. Afterwards you can have his hide for a winter coat.
 - The ox belongs to the cooks and pulls the biggest kettle whenever the fires move.
 - A captain has set a bowman inside the slaughter screen with orders to hamstring the first thief.
 - The ox has learnt to charge at the smell of pit dust on a coat.
 ### The Untouched Supper Buckets
 inside the lower air passage | 4 | 3
-The supper buckets came back full from the far face. Go in singing so the men know you're coming and follow the rope to the last place they ate. Bring me word of them and draw the pit master's ration for a week.
+The miners at the far end of the pit haven't touched their supper. Follow the rope through the lower air passage to the spot where they last ate, singing so they hear you coming. Bring me news of them and eat as well as the pit master for a week.
 - The men have broken into a seam too hot to cross and lie beyond it with empty flasks.
 - Singing from below has drawn the shift down a side passage that the rope passes by.
 - The miners refuse the food until their families above receive an equal weight in meat.
 ### A Flask for Proof
 at the broth carriers' halt | 3 | 1
-Munkhdel says our broth feeds a man for a shift. The men say it's water by the time it gets there. Take a flask from the first filling and another at the vent. Show the cooks where the fat goes and keep a week's butter.
+Munkhdel says our broth will keep a miner going all shift. The miners say it arrives thin as water. Fill one flask when the broth leaves the pot and another at the air shaft to show the cooks where the fat disappears. Keep a week's butter.
 - A cold length of horn has trapped the fat in a lump as long as an arm.
 - The carriers skim the broth to grease the runners on the ore sledges at the pit master's orders.
 - The first cook fills a rich flask for every visitor from the surface and waters the rest himself.
 ### The Empty Shift
 on the rise above the pit | 6 | 2
-The pit master will have to let the men go if nobody brings fresh hands at dawn. Turn the incoming shift towards our fires and feed them while I get their mates out. I'll give you the first sound pair of boots off the mending bench.
+The pit master must let the miners go if no fresh workers turn up at dawn. Lead the next shift over to our fires and feed them while I get their mates out. I'll give you the first sound pair of boots we finish mending.
 - The incoming shift have wives below and refuse to wait while the pit master still holds them.
 - A captain has offered the first ten through the gate a place in his guard for winter.
 - The boot mender has promised to lead the men down herself because she can hear her son singing.
 ### The Price of Leaving
 beside the southbound ore sledges | 5 | 3
-The miners have come up and the pit master holds their winter pay in three iron boxes. Stop the sledges before they reach the captains and get the boxes onto our meat cart. The miners offer a thumb of soul iron for the work.
+The pit master is sending the miners' winter pay to the captains in three iron boxes. Stop the ore sledges heading south and move all three boxes onto our meat cart before they arrive. The miners offer a piece of soul iron the size of your thumb.
 - One box holds the contracts that bind the next shift and the miners want those burnt first.
 - The guards are hungry enough to trade a box for the ox that draws our cart.
 - Munkhdel's family ride on the lead sledge and the driver has orders to take them south if we interfere.
@@ -981,13 +981,13 @@ Law: One pack in four pays for timber and water. Divide the rest by heads. Never
 Now: Yesuntei has promised to open a second approach for winter raids. Gereljinai has brought the buyers to see the cracks in the roof. The older sentries have barred the gate against the carts their own families hired.
 ### The Heaviest Load
 on the upper hide road | 3 | 2
-The cutters have taken to putting stones in one pack to pay our toll. Stop them where the track narrows and weigh the beasts before and after unloading. Find the roll with the fine white calfskins and take one to line your boots.
+The cutters owe us hides for passage and they've been handing over a pack full of stones. Stop them on the narrow track and weigh the animals with and without their loads. Find the roll of fine white calfskins and keep one to line your boots.
 - The stones jump at thunder and a storm has broken over the high track.
 - The white skins wrap a dead cutter whose family paid for him to come home untouched.
 - The pack beasts are half spirit and grow lighter with every lie their driver tells.
 ### A Prop That Fits
 below the cleft roof | 4 | 2
-A crack has run from the onion pots to the place where we sleep. Fit the longest stolen tent poles underneath it before another train passes overhead. The mason will give you his good climbing irons if you can stop the grit falling.
+Our ceiling has cracked all the way from the onion pots to our beds. Brace it with the longest tent poles we stole before another caravan goes over our heads. The mason will give you his good climbing irons if you can stop the grit falling.
 - The glass splits at the pressure of a pole end unless somebody pads it with wet hide.
 - A sentry has sawn the poles short for firewood and hidden the ends beneath his bed.
 - Through the crack the mason sees daylight moving along a second cut directly above the beds.
@@ -999,7 +999,7 @@ The Splinters offer a cart for every room they can use. Show their buyers round 
 - A buyer has brought a testing hammer and insists on striking each wall before naming a price.
 ### A Line for Winter
 at the blind end of the ridge | 6 | 3
-Father wants a path to the winter road and he's asked me to lay the cutting cord. Take it round the ridge and find a line that misses the roof of the hold. I'll give you my mother's jade ring if you can show him one.
+Father wants me to mark where to cut a path to the winter road. I'm afraid we'll cut right through our own roof. Stretch the cord round the ridge and show him a safe route and I'll give you my mother's jade ring.
 - Every safe line runs straight through the winter hollow of a clan that shelters our families.
 - A fault under the ridge carries the slightest cut downhill to the water store.
 - Yesuntei has begun cutting from the other end and cannot hear a shout over the falling glass.
@@ -1023,7 +1023,7 @@ Law: The fort's tea goes by miles ridden and the ground hands draw the average. 
 Now: The fort wants the next fire turned away from its new haystacks into the ground where the fair sleeps. Arigun has accepted the tea. Shonkorai has brought the survivor round to show the riders her hands.
 ### A Rag Above Chalk
 on the rise behind the fair | 3 | 1
-The last sentry took our black rag for a trader's flag and let the carts unpack. Ride the line with an interpreter and find a signal every watch can see over the hats. The market pays two bricks once all the carts turn together.
+We need a signal to turn all the market carts together. The last sentry mistook our black rag for a trader's flag and let them unpack. Ride along with an interpreter and agree on a signal every watch can see above the crowd. Success earns two bricks from the market.
 - A dealer has bought the interpreter's first circuit to sell a string of mares before the fair moves.
 - The western sentry can see the rise only through a gap in the new haystacks.
 - The market khan wants the signal tried with a full load of loose tea in the air.
@@ -1041,13 +1041,13 @@ Our nearest pond went dry this morning and we need thirty skins kept full till d
 - The cattle have fouled the trough and the horses refuse the first load despite the heat.
 ### Wind Off the Hay
 between the fort stacks and the fair | 6 | 3
-The stacks have caught and the fair is still asleep. Wake the catchers and lay their wet felts across the gap between the carts while I turn the flame. Save the catching line and the market khan will pay a mare.
+The stacks at the fort are burning and the traders at the fair are still asleep. Wake the catchers and spread their wet felt across the gap between carts while I turn the flames aside. Save the row of catchers and the market khan will pay you a mare.
 - The catchers have rolled their savings into the felts and refuse to lay them down.
 - The survivor knows where Arigun has to ride and stands in her path with a loaded bow.
 - A wind spirit has taken shelter inside a stack and bolts towards the fair at the first shout.
 ### Tea for the Burnt
 at the end of the chalk line | 3 | 2
-The fort pays for every burnt coat we can show was worn on duty. Bring the herders who joined our line and show the paymaster the pole marks across their shoulders. Get them their winter tea and they'll put your sheep with theirs till spring.
+The herders who fought the fire beside us can claim winter tea from the fort for coats burnt on duty. Bring them to the paymaster and show him the marks the poles left across their shoulders. Get them paid and they'll tend your sheep till spring.
 - A soldier who slipped out to help needs his coat back before the watch changes.
 - The paymaster recognises a herder who deserted his fort and offers to forget him for the lot.
 - The marks on three coats run across the front because their owners carried the injured back in pairs.
@@ -1065,13 +1065,13 @@ Law: The eagle keeper and the runner take a quarter each. The rest goes to the l
 Now: Borolganai has called a second chase today to pay for the injured birds. Tsetselun has sent for the healer instead. The runners saw his last patient finish a race and drop dead against the winning post.
 ### The First White Coat
 above the fox runs | 5 | 2
-We need a hide white to the roots for the khan's winter lining. Watch the high forms at sunrise and mark the first buck whose shadow shows through both ears. That's when the last brown hair goes. You get his winter tail for a collar.
+We need hare fur white to the roots to line the khan's winter clothes. At sunrise watch the hollows where the hares sleep. Mark the first male whose shadow shows through both ears, because that's when he loses his last brown hair. You get his winter tail for a collar.
 - Two white ears rise from a hollow occupied by a nursing doe with a torn lip.
 - A fur buyer has dusted a brown buck with chalk to get the hunt away from his own ground.
 - The buck has learnt to lie under a ledge until the watcher walks directly over him.
 ### A Turn on the Wing
 at the long cliff lip | 3 | 3
-The buck runs straight to the drop and comes up again on a ledge our horses can't reach. Fly the old hen across his eyes before he jumps. Bring him round to the runners and take the first cut of the saddle meat.
+The hare keeps escaping us by jumping onto a cliff ledge our horses can't reach. Send our old hunting bird across his eyes before he jumps so he turns towards the runners. You'll get the first slice of meat from his back.
 - A wild cock eagle has claimed the ledge and stoops on the hen as she passes.
 - The ledge runs under the hunters' feet and the buck comes up behind the line.
 - The hen spots a familiar glove on a stranger below and goes straight down to feed.
@@ -1083,13 +1083,13 @@ The last hide went bald on the journey down because we rolled it warm. Spread th
 - The salt sacks came from a sweet maker and the first handful brings every wasp on the hill.
 ### The Runner's Mile
 along the high turf course | 2 | 2
-Borolganai reckons the high course is short enough for a second run. Pace it out with his old stride cord and plant a spear where his mile ends. I'll give you a trained tiercel if you can get him to stop there.
+Borolganai thinks he can run the high course twice. Measure it with the cord marked to his old stride and plant a spear where he'll have run a mile. If you can get him to stop there I'll give you a trained male falcon.
 - The cord was cut down to bind a broken wing and the keeper has the missing piece.
 - The healer waits by the spear with a draught that takes all feeling out of a runner's limbs.
 - Borolganai's mother runs beside him in hare shape and he has been trying to catch her for years.
 ### The Bird in Payment
 on the descent to the glove sellers | 6 | 2
-The healer took my hen this morning and now the other birds follow her whenever we fly them. Catch him before he sells her and offer him the winter lining in exchange. Bring her home and I'll teach you to fly a pair together.
+The healer took my female hunting bird this morning and the others fly after her whenever we let them loose. Catch him before he sells her and offer our winter lining in trade. Bring her home and I'll teach you to hunt with two birds together.
 - The healer wants the bird to hunt for his bedridden daughter and will take a season's meat instead.
 - The lining bears the khan's own cut and his servants are searching every saddle bag for it.
 - The hen has laid an egg in the healer's pannier and attacks anyone who touches the basket.
@@ -1107,31 +1107,31 @@ Law: Half the fee buys food for the beds and the rest goes by nights tended. Nev
 Now: Otgonel's husband has refused to wake again. Davajir has brought his sisters to cancel the debt if he wakes today. The oldest cook heard him refuse and has hidden the last root that smells of his home.
 ### A Supper of Dock
 in the damp grass below the beds | 3 | 1
-A shepherd's wife says the first meal they shared was dock leaves boiled in whey. Find young leaves under the long grass and make a pot before she leaves with the flock. If she knows the smell she'll give us cheese enough to pay you a wheel.
+A shepherd's wife wants to smell the first meal she shared with her husband again. Gather young dock leaves under the long grass and boil them in whey before she leaves with the flock. If she recognises the smell she'll give us enough cheese to pay you a whole wheel.
 - The wife remembers the meal before a quarrel and the shepherd remembers only the burnt pot afterwards.
 - The best leaves grow under a tethered bull that the wife alone can lead away.
 - The whey came from a flock grazing wild onions and the cooks have used the last of ours.
 ### Keep the Smoke Low
 on the exposed root beds | 4 | 2
-A crosswind is carrying the smell of roast lamb over six beds meant for a family that lives on fish. Bank the fires with turf and give each bed its own draught before the roots set. Save all six and take a smoked pike.
+Our sleep roots absorb smells as they grow. Smoke from roast lamb is blowing over six beds for a family who live on fish. Bank the fires with turf and give each bed its own draught before the roots set. Save all six and take a smoked pike.
 - One root already smells of lamb because the missing fisherman took a second wife among the herders.
 - The turf comes away full of roots from last year's beds and each smells of a different meal.
 - A hungry wind spirit keeps pulling the smoke through the gaps and wants a portion put aside.
 ### Two Equal Steps
 along the sleepers' trail | 5 | 2
-The poles under a sleeper's bed have worn unevenly and every jolt shakes hot root ash onto his coat. Walk beside the carrying horses and shorten the slings till the dish rides level. His family will give you the spare pack saddle.
+The horses carrying a sleeping man keep jolting hot root ash onto his coat because the poles under his bed have worn unevenly. Walk alongside and shorten the straps until the ash dish sits level. His family will give you their spare pack saddle.
 - One horse shortens its step only when the sleeper begins to move his feet.
 - The bed has two passengers because a wife climbed in to keep her husband warm after midnight.
 - A drummer ahead is trying to quicken the horses and cannot hear the carriers calling him back.
 ### What the Sleeper Owes
 by the creditors' summer herd | 6 | 1
-My sisters want to see the increase from the herd my father lent before they'll give up their claim. Count the beasts with a split in the right ear and find the old herdsman who made the cuts. I'll pay a day's wages in curds.
+My sisters won't give up their claim until they know how many young the herd Father lent out has produced. Count the animals marked with a split in the right ear and find the old herdsman who marked them. I'll pay a day's wages in curds.
 - The old man cut the same ear for three owners and remembers them by the order of milking.
 - A sister has fattened the missing stock on her husband's grass and fears a claim for feed.
 - The sleeper gave the first calves to the cooks who have fed his family for nine years.
 ### A Refusal in Sleep
 at the last bed downwind | 3 | 3
-My husband won't come home and tonight I want him to hear the debt is gone. Hold my wrist while I sleep beside him and pull me out when the root burns through. I'll show you how to find somebody by smell in a dream.
+My husband won't come home, so tonight I'll enter his dream to tell him the debt is gone. Hold my wrist while I sleep beside him and pull me out when the root burns through. I'll teach you to find someone by smell in a dream.
 - The root burns at both ends because the old cook wants the visit over before the sisters arrive.
 - Otgonel feels her husband's hand close over hers and begs for another hour after the ash falls.
 - The husband has gone looking for his dead father in the dream and his father answers in his place.
@@ -1149,7 +1149,7 @@ Law: The maker of a trap gets the first skin and the line shares the rest. Keep 
 Now: Jochiran has found a wedding cord on a trap in the warm channel. Altansel wants a day to get her cousin off the ice. The skinners have recognised their own traps among the rushes and want him turned over to the Flint.
 ### Studs for the Crossing
 on the first shelf of ice | 2 | 1
-The new cleats bite deep enough to crack the ice under a loaded man. Try them with a sack of rushes and knock the longest tips down till you can turn without a sound. The shoe sellers will pay a pair for the right length.
+The spikes on our new shoes crack the ice when we carry heavy loads. Test them carrying a sack of rushes and hammer down the longest spikes until you can turn silently. Find the right length and the shoe sellers will give you a pair.
 - A stone chip has lodged in the heel strap and clicks even when the wearer stands still.
 - The sack holds a sleeping otter that bites through the bottom at the first turn.
 - The shoe seller has sent her lightest daughter to try the cleats and disputes the weight of a full load.
@@ -1161,7 +1161,7 @@ Snow covered the air holes overnight and our markers went with the wind. Take a 
 - A fishing family has opened the holes already and tied their lines through the traps.
 ### The Cut Palm
 at the silent traders' halt | 3 | 1
-Somebody offered our missing traps for sale here yesterday. Show the traders how we sign a bent spring with a cut across the palm. Find who answered that sign and I'll put a new edge on every knife you carry.
+Somebody tried to sell our missing traps here yesterday. The traders speak with their hands, so show them our sign for a bent spring by drawing a cut across your palm. Find out who answered that sign and I'll sharpen every knife you carry.
 - The trader who saw the sale lost three fingers and needs a partner to finish the buyer's name.
 - A quarrel over an unpaid skin has left the traders under orders to keep their hands inside their coats.
 - The buyer used the same sign for a broken marriage promise and expects a family hearing today.
@@ -1209,13 +1209,13 @@ A widow wants the place where her husband fell marked before the herd goes over 
 - The bowl belonged to the widow's first husband and his family have come to claim it back.
 ### The Green Silk Trail
 along the run of discarded scales | 6 | 3
-My son's ten wore green silk under their iron. Follow the scales downwind until you find where they changed into plain coats. Bring me one thing that proves they walked away and I'll give you the horse I've kept for him.
+My son's group of ten wore green silk under their armour. Follow the trail of discarded iron plates downwind to where the men put on ordinary coats. Bring me anything that proves they walked away and I'll give you the horse I've kept for him.
 - The ten have joined a salt caravan and its master thinks the trackers have come to rob him.
 - The last scales lie round a common grave with fresh tracks leading out of it.
 - One man stayed behind to keep the story of their deaths safe and has a clear shot down the trail.
 ### Iron Against a Name
 at the autumn weighing carts | 2 | 2
-The captain who paid me to leave the banner has come for the silk. We need him to say in front of the smiths that the ten were free to go. Hold the weighing beam up till he answers and I'll give you my whole summer share.
+The captain paid me to leave the banner behind and now he's come for the silk. We need the smiths to hear him say all ten men had permission to leave. Hold up the weighing beam until he answers and I'll give you my whole summer share.
 - The captain has brought ten families who received death gifts and will have to repay them.
 - The smiths owe their best forge to the captain and walk away as soon as he arrives.
 - Erkhun's son steps onto the scale in his old armour and challenges the captain to name him.
@@ -1233,31 +1233,31 @@ Law: The first day's grazing pays the scouts and the cash goes to those holding 
 Now: Sukhentai has sold a smoky pasture to a dealer who means to cut it into two shares tonight. Oyulet has recognised her sister's cooking pot in a scout's sketch. The rope hands are refusing to let the dealer near the seams.
 ### A Heavy Trial
 inside the chestnut saddlebag | 4 | 2
-The dealer says the grass will hold forty horses through a thaw. Take the heaviest trial rider in on a broad pony and see how deep they sink near the spring. Bring up a square of turf and the buyer will pay a bolt of felt.
+A dealer claims the pasture inside his chestnut saddlebag can carry forty horses through a thaw. Take the heaviest test rider inside on a broad pony and see how far they sink near the spring. Bring out a square of turf and the buyer will pay a bolt of felt.
 - The turf floats on meltwater and moves away from the mouth every time a hoof comes down.
 - The rider has brought stones to make the ground fail because his family wants the bag cheap.
 - Forty horses already graze beyond the spring and their keeper has never seen the dealer.
 ### What Comes Out Wet
 on the drying line above the bags | 2 | 1
-One of the bags got wet and now the fair smells of snow. Hang them mouth down and catch what falls on a black blanket before the buyers arrive. Find the leaking valley and you can keep the first handful of summer ice for market.
+One of our bags holds a valley that's leaking snow since the bag got wet. The whole fair can smell it. Before the buyers arrive, hang the bags upside down over a black blanket to find the leak. Keep the first handful of summer ice to sell.
 - The snow carries soot from a cooking fire and melts into the shape of a boot print.
 - An owner has sewn a second bag into the lining and demands it back before it opens.
 - The cold has stiffened the rope boy's fingers and he has lost hold of one return line.
 ### The Price of Coming Back
 by the buckle merchants | 3 | 1
-A scout left his wedding belt inside in payment for coming out. His wife will know by supper and the belt has already turned up on a merchant's rug. Trade my silver buttons for it and keep the embroidered purse tied to the end.
+A scout paid his way out of a saddlebag with his wedding belt and his wife will find out by supper. The belt's already on a buckle merchant's rug. Trade my silver buttons for it and keep the embroidered purse tied to one end.
 - The merchant has the scout's wife beside him naming the price of every stitch.
 - A buckle on the belt opens a way into the smoky pasture and Oyulet bids against us.
 - The purse holds grass seed that takes root in leather and the merchant's whole stock is sprouting.
 ### Smoke Beyond the Spring
 inside the dealer's winter valley | 7 | 3
-My sister kept a copper pot with a patch shaped like a little hand. Go past the spring to the smoke and look for it. Bring her my braid so she'll know who sent you. I'll pay all six buckles for news before the sale.
+I need news of my sister before the dealer sells the winter valley inside his bag. Follow the smoke beyond the spring and look for her copper pot with a patch like a little hand. Show her my braid so she'll know I sent you. I'll pay all six buckles.
 - The guide has built a home with three other people left in payment and wants the entrance hidden.
 - A beast big enough to swallow the valley has its nose against the sky above the smoke.
 - The pot hangs over an empty fire and the return rope leads straight into the coals.
 ### A Seam Kept Whole
 on the open grass beyond the poles | 5 | 3
-A cut bag once let a whole hill out over a camp. The dealer has hired two cutters to divide his valley and the fair is still in reach. Get the bag beyond the last horse line and buy out one partner with our summer fees. Keep the change.
+A cut bag once spilled a whole hill over a camp. Now the dealer's hired two cutters to divide the valley in his bag close enough to bury the fair. Move it beyond the last horses and buy out one partner with our summer fees. Keep the change.
 - The partners have fallen out and each believes the other has hidden a better valley in the bottom.
 - The cutters have already opened a thumb's length and a stream is running out among the horses.
 - Sukhentai has gone in to fetch the guide and tied the return line to the cutting bench.
@@ -1275,7 +1275,7 @@ Law: The finder keeps the first splinter and the crew sell the rest for equal sh
 Now: Khurelai wants the great stone lifted tonight so she can ride up after her husband. Baatarchin has told the lance hands where his father landed. They have gone there to ask why he never came home.
 ### A Chip That Points
 on the stormward ridge | 4 | 2
-The sling jumped at noon under a clear sky. Carry one chip to each end of the ridge and mark where it lands after a clap of the hands. Where both jump together we'll find fresh stone. Take the smaller chip for your trouble.
+We're looking for stone that jumps at the sound of thunder. Our sling jumped at noon under a clear sky. Take a chip to each end of the ridge, clap and mark where they land. Where both jump together we'll dig for fresh stone, and you keep the smaller chip.
 - A rival party is beating a hide below the ridge to turn us away from their find.
 - The chips leap towards each other hard enough to punch through a leather mitten.
 - One chip points straight down at the roof of a hollow where a herder shelters from storms.
@@ -1299,7 +1299,7 @@ My father came down here with a piece of the sky road under his boots. Each time
 - A whole lost troop stands farther along the road and the first man to see the strip calls the others.
 ### Lower the Sky Road
 on the lip of the new pit | 8 | 3
-I can bring the road down to meet the grass if the lance hands can keep the star turning. Take the foot of my shaft and turn it with the horses until my husband walks clear. The whole stone is yours when he's down.
+My husband's stranded on the sky road. I can bring it down to the grass if we keep the star turning with our lances. Grab the bottom of mine and turn with the horses until he walks clear. Once he's down you can have the whole stone.
 - The road comes down across the summer track of a moving camp and the first carts have reached it.
 - The old lance dresser has tied himself to the shaft because he wants a last ride above the clouds.
 - Baatarchin sees the road pulling his father apart between two different falls and orders the hands to let go.
@@ -1317,31 +1317,31 @@ Law: A boat gets one jar in five for repairs and the workers divide the rest. Le
 Now: Tulgarun needs another thirty jars to keep the boats. Saikhara has taken the net weights to the spawning pool. The younger swimmers have offered to work for the grain buyers if they can keep their horses.
 ### A Push in the Reeds
 at the mouth of the shallows | 3 | 1
-The first run went past while we watched the wrong bank. Take the old horse boy up through the reeds and let him feel the current at each gap. Mark the strongest push with a tied reed and take a basket of perch for supper.
+We missed the first shoal because we watched the wrong bank. Take the old horse boy through the reeds to feel the current at each gap. Tie a reed where it runs fastest so we know where to watch. Take a basket of perch for supper.
 - The old man recognises the wake of a fishing boat towing a net below the surface.
 - A bank of cut reeds hides a new channel wide enough for the fish and too narrow for horses.
 - A wounded sturgeon circles the same gap and gives the old man the feel of a whole run.
 ### A Horse That Turns
 in the practice pool | 4 | 2
-Our youngest swimming mare turns for home at the first touch of a fin. Tie a wet hide to the stuffed practice horse and draw it past her till she'll hold a straight course. I'll give you the reed that calls her off the water.
+Our youngest mare swims home the moment a fish brushes against her. Tie a wet hide to the stuffed horse in the practice pool and brush it past her until she swims straight. I'll give you the reed we blow to call her out of the water.
 - The hide still carries the scent of the wolf that tore the mare's flank last winter.
 - A novice has paid for the stuffed horse and is clinging to its far side under the hide.
 - The mare turns because the same call comes from a reed bed where her old rider lies hurt.
 ### Brine for Thirty Jars
 beside the draining racks | 5 | 1
-The first buyers sent back a jar with white scum at the neck. Boil fresh brine and float a fish egg in every pan to see which needs more salt before we pack the next thirty. The buyers pay a sack of grain for the trial.
+Our first buyers found white scum in a jar of fish eggs. Before we fill thirty more jars, boil fresh salt water and see if an egg floats in each pan. Add salt where it sinks. The buyers will pay a sack of grain for the trial.
 - The pale scum comes from the fat the potter rubbed into every lid to keep it tight.
 - Rain has washed the salt down into the bottom sacks and the rack hands have used only the top ones.
 - A buyer has watered the first jar to fill two and plans to charge us for both.
 ### The Great Female
 at the deep pool entrance | 6 | 3
-There's a female coming up with a back as wide as a boat and enough roe to clear our pledge. Ride wide of her tail and draw the net behind her before she reaches the pool. I'll give you a boat of your own if we land her.
+A female fish as broad as a boat is heading for the deep pool. She's carrying enough eggs to pay off our debt. Ride well clear of her tail and pull the net behind her before she reaches the pool. If we land her I'll give you your own boat.
 - She is the first female through today and every swimmer on the far bank has seen her.
 - Saikhara has sunk her boat across the entrance and the broken ribs point upstream beneath the water.
 - The fish rolls under the lead horse and its bony plates catch in the girth.
 ### Winter Without Boats
 on the grain buyers' landing | 4 | 2
-The buyers are here for the boats and we still have a season's fish drying on the racks. Get them to take the racks and hire us to tow the grain home before the lake closes. I'll share the winter hire with you down to the last copper.
+The grain buyers have come to take our boats and we've only a season's fish drying on the racks to offer instead. Persuade them to take the racks and pay us to tow their grain home before the lake freezes. I'll share every copper of the winter wages with you.
 - The buyers need boats for a wedding crossing tomorrow and will accept a loan for the day.
 - The drying fish belong to the swimmers under an earlier bargain and their families have come to collect.
 - Ice has closed the buyers' home channel and the only open passage runs through the spawning pool.
@@ -1359,7 +1359,7 @@ Law: A third of the grass goes to the sick and the rest by turns to the tents. G
 Now: Army surgeons want the ditch for their wounded and have offered Chimeg her husband's killer in exchange. Torgun's tent has begun moving the sick away before she can agree.
 ### The Wrist Test
 the nettle patch beside the ditch | 2 | 1
-Our picker felt a nettle sting while she was still getting her boots off inside. Take a nettle in and answer on the other wrist. Find the other picker before our turn ends and have the day's wool.
+Our picker felt a nettle sting indoors before she'd even got her boots off. We think another picker is trying to reach her. Take a nettle inside and sting her other wrist in reply. Find the other picker before our turn ends and the day's wool is yours.
 - A shepherd answers from the far bank and wants a pair of tongs to pull a thorn.
 - The picker has fallen into a goose burrow and can only move her left hand.
 - A surgeon has sent a man in to sting strangers until they give up the ground.
@@ -1371,7 +1371,7 @@ The army wants to buy all the geese to guard its wounded. We need a breeding pai
 - A goose has swallowed a fish hook and the line runs round its mate's foot.
 ### The Blue Sash
 the surgeons' watering place | 5 | 2
-My sister needs seam grass before she can come out with her patient. Take her this bundle and bring back the blue sash she owes the army. Without it they'll hunt her down. You can keep her saddle.
+My sister can't leave with her patient until she has this grass for stitching wounds. Take it to her and bring back the blue sash she owes the army before they send men after her. You can keep her saddle.
 - The patient wears the sash as a bandage and will bleed if anybody pulls it off.
 - An army rider offers twice the saddle's worth to follow the bearer to the surgeon.
 - The sister has stitched a list of her patients inside the sash. The army hanged three as deserters last spring.
@@ -1383,7 +1383,7 @@ A dealer has driven white sheep into our brown flock inside the ditch. He means 
 - Three of our shepherds have sold their own brown sheep to the dealer and stand in the gap.
 ### The Place of the Cut
 the ditch below the army tents | 3 | 2
-My husband died here and the army says he drew first. His knife is still in its case under the collapsed bank. Get it out before the surgeons pitch there and I'll teach you to stitch a moving wound.
+The army says my husband drew his knife first the day he died. I can prove it's still in its sheath if you dig it out from under the fallen bank before the surgeons set up their tents. I'll teach you to stitch a moving wound.
 - A widow has built a dung stack over the spot and needs help shifting her winter fuel.
 - The case has a slit down the back through which a narrow knife can be drawn.
 - The army has sent a grave robber to put a bloody knife in place of the clean one.
@@ -1401,31 +1401,31 @@ Law: Every boat gives one basket in four to the tents without rowers. Cover wate
 Now: The fleet wants the shallows and will pardon the deserters for them. Yansan has the young rowers ready to sign. Oltor wants one more night to bring the dead ashore before the fleet nets them for proof of desertion.
 ### The Coat in the Reeds
 the highest reed bed | 4 | 2
-My wife went up wearing a coat with a red lining. Climb the bank before dusk and lower her in a net. The fleet cuts braids off corpses too. Take her grey pony for bringing her home whole.
+My wife went up to the highest reed bed in a coat lined with red. Climb the bank before dusk and lower her in a net before the fleet gets there. They'll cut the braids even off the dead. Bring her home whole and take her grey pony.
 - A live woman in the same coat begs to be lowered first while the reed stems are bending.
 - An eagle has woven the braid into its nest and dives at anyone who pulls it.
 - Two fleet men have a net below and intend to claim whatever falls into it.
 ### The Spoon Patrol
 the liftweed shallows | 3 | 1
-Somebody is pricking bladders before we can sell them. Take a spooned spear and watch our cutters at work. Show me what makes the holes before the buyers come and I'll give you a sound bladder.
+We sell the air sacs that keep liftweed afloat, and somebody's making holes in them. Take a spear with a scoop on the end and watch our cutters in the shallows. Show me what's piercing the sacs before the buyers arrive and I'll give you a sound one.
 - A cutter has lost a spoon and tied it back with wire that sticks through the bowl.
 - A buyer pays a fisher to prick the biggest bladders so the rest fetch twice the price.
 - Young perch are biting their way out of the bladders and the cutters want to keep them for breeding.
 ### A Moon for the Captain
 the fleet's trial pool | 2 | 1
-The captain wants to ban our bronze mirrors because he thinks they lift water. Shine the moon into his covered pool with one and win us leave to signal again. You get the first barrel of fish we land together.
+The captain thinks our bronze signalling mirrors can lift water and wants to ban them. Use one to shine moonlight into his covered pool so he can see for himself. Win us permission to signal again and you get the first barrel of fish we land together.
 - The captain has hung a glass lens among the mirrors and lets each challenger choose once.
 - A deckhand is lifting the bottom of the hide pool with his feet to please the captain.
 - The signal for a safe landing has changed and three boats are already rowing towards the rocks.
 ### The Dry Keel
 the mud below the nests | 5 | 3
-Our fish cart has sunk to the axle. Fasten full liftweed bladders beneath the bed and uncover them one by one at moonrise. Bring the catch in before it spoils and keep the cart for the summer.
+Our cart is stuck axle deep in mud and the fish are spoiling. The full air sacs of liftweed rise in moonlight, so tie them under the cart and uncover them one at a time at moonrise. Get the catch home fresh and keep the cart for summer.
 - The axle is caught in a buried boat and the first lift starts to split the bed.
 - A fish buyer has climbed aboard to keep his place and refuses to come down.
 - A cloud bank will cut off the moon halfway across the mud and the oxen are still yoked.
 ### The Terms in Hide
 the pony ford beside the shallows | 6 | 2
-The fleet captain has agreed to hear our rowing song before he takes the shallows. Bring the painted hide and sing him the verse about his grandfather abandoning our boats. Get our pardon written on the back and have my share of the fishing.
+The fleet captain will hear our rowing song before he takes the shallows. Bring the painted hide and sing the verse about his grandfather abandoning our boats. Get the captain to write our pardon on the back and take my share of the fishing.
 - His grandfather is still alive and offers the missing verse if carried across the ford.
 - The captain will pardon only the people whose boats are painted on the hide.
 - A rower has soaked the hide to wash away the picture of her father cutting the fleet's towline.
@@ -1443,7 +1443,7 @@ Law: Each climber keeps half the down and the goat keepers divide the rest. Look
 Now: The khan's hawk keepers have offered grazing rights for the ledge with the bodies on it. Suldana wants the bones brought down first. Belgutei has called his sons in from the herds to hold the track.
 ### The Evening Basket
 the foot of the brothers' ledge | 3 | 2
-The food I lowered last night is still there. Take a mirror and find out whether the rope has caught again. Get the basket down to my brothers and I'll give you the brown kid with the white feet.
+My brothers haven't touched the food I lowered last night. Use a mirror to look over the ledge and see if the rope's caught again. Get the basket down to them and I'll give you the young brown goat with white feet.
 - A nesting eagle has caught a claw in the rope and beats the basket against the cliff.
 - The basket rests on a dead man's knees and a hawk keeper is climbing up to steal his belt.
 - A starving climber has been taking the food for a week and now needs help lifting the lid.
@@ -1455,13 +1455,13 @@ Our lead goat has started following every white tail up the peaks. She'll have t
 - The wedding party has come for the strip and the groom is willing to run with it himself.
 ### The Borrowed Height
 the hawk keepers' lookout | 5 | 3
-The khan's men have hung a prize for whoever spots our down pickers first. String this sheet of grey felt across their lookout before the pickers climb. You'll get a hood lined with the first down they bring back.
+The khan's men are offering a prize to the first to spot our people gathering soft feathers from the nests. Block the view from their lookout with this sheet of grey felt before our pickers climb. You'll get a hood lined with the first down they bring home.
 - The lookout stands on a slab that tilts when the men below look up at it.
 - One picker has sold the men a drawing of the route and set out early to claim the prize.
 - A hawk keeper offers to shut the lookout if his wife can join the picking party.
 ### The Cracked Bronze
 the mirror sellers' saddle | 4 | 1
-Three mirrors split yesterday and the climbers had to come home on their knees. Take the pieces to the seller and try his replacements on a tethered goat inside the peaks. Bring back three sound ones and keep the fourth.
+Our climbers had to crawl home on their knees when three of their mirrors cracked yesterday. Take the pieces back to the mirror seller and test his replacements on a goat tied up among the peaks. Bring back three that hold and keep the fourth.
 - The seller has polished clear glass over silver foil and the foil slips when the glass gets warm.
 - The goat belongs to the seller and kneels for a whistle whether anybody is looking or not.
 - The climbers used the mirrors to hammer in pegs and the seller recognises the dents.
@@ -1485,13 +1485,13 @@ Law: Seed for next dawn comes out first and the rest goes by mouths in each tent
 Now: Glass traders want the harvest strip to grow packing straw. Mandur will sell it for winter feed and a pardon from the army. Eruul needs the strip for a fresh team to reach her father's furrow.
 ### The Sowing Race
 the first green strip | 2 | 1
-The glass men claim whatever they sow first and they're saddling now. Scatter our marked barley all along the snow line before they get there. Keep a tenth of the grain that comes up under your horse.
+The glass men are saddling up to claim the land by sowing it first. Ride along the edge of the snow scattering our marked barley before they get there. You can keep a tenth of the crop that grows where you rode.
 - The glass men have borrowed a flock of pigeons to eat the marked seed.
 - A split in the seed bag has left half the grain on the wrong side of the snow.
 - The mark is blue clay and a sudden shower washes it off both parties' grain.
 ### The Turn for Sleepers
 the outer ring of hoofprints | 4 | 2
-My father's mare used to take the outside turn when she tired. Try her granddaughter there with a sack of meal in the saddle. If she finds the old track we can send a relief party. Take the meal either way.
+We can't send help until we find the old track. Father's mare used to take the outside bend when she tired, so try her granddaughter there with a sack of meal in the saddle. See if she finds the way and keep the meal either way.
 - The mare smells other horses on the inner track and tries to jump the dividing ditch.
 - A human hand has tied fresh grass round the marker at the first turn.
 - The sack is heavier than a sleeper because Mandur has hidden a trader's silver in it.
@@ -1503,13 +1503,13 @@ A pack pony shed a load of glass in the green barley. We'll cut our horses to pi
 - The fleece freezes stiff in an early frost and starts scything the barley down.
 ### The Stolen Year
 the noon barley market | 3 | 1
-An army buyer says his son grew a beard waiting for our grain and wants a year of our harvest in payment. Find the man who watched his horse and settle how long he stood there. I'll pay your winter grazing.
+An army buyer claims his son waited so long for our barley that he grew a beard. He wants a year's harvest to make up for it. Find the man who minded his horse and establish how long the wait really was. I'll pay for your winter grazing.
 - The horse holder lent the buyer's son a false beard and now wants it back for a wedding play.
 - The witness tied the horse to a moving cart and never saw where the rider went.
 - A barber has the son's beard in a bag and a receipt for it from last winter.
 ### A Place Beside Me
 the first winter bend | 6 | 3
-My legs won't last another turn and the glass men want me to show them the harvest strip tonight. Take my place on the moving litter and hear their terms. Bring me a bargain that feeds every tent and have my spare team.
+The glass men want me to show them the barley we're harvesting tonight and my legs won't last another circuit. Ride in my place on the litter and hear what they offer as you go. Bargain for enough to feed every tent and I'll give you my spare team.
 - The traders bring an army officer who offers grain for the names of the deserters' grandchildren.
 - The litter bearers have been promised the spare team for dropping their passenger at the winter bend.
 - Eruul arrives with a counteroffer of seed and demands a race to decide who speaks for the tents.

@@ -158,7 +158,7 @@ The judge asks the accused to arrange the chairs in the order in which they wish
 # Asks
 ## A name in the margin
 The Marriage Galleries | 3 | 1
-The Second Lady gave her son's land to his valet. His first order turns out the old nurse who raised them both. Before he takes possession tonight, {master} asks {name} to find the promise of a home she remembers signing here.
+The Second Lady gave her son's land to his valet, who promptly ordered the nurse who raised both boys out of her home. The nurse remembers signing a promise of a home here. {master} asks {name} to find it before the valet takes possession tonight.
 - Her mark stands beside a promise to house her wherever the son lives. She fears that following him will cost him his new post.
 - The promise gives her the whole west court. The valet's mother has run a school there for the servants' daughters for twelve years.
 - The nurse gave up her rooms when she adopted the valet. He has never seen the deed that makes him her son.

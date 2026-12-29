@@ -118,7 +118,7 @@ To win command of six wagons, get six loads of fodder through the fair to the ar
 
 ## The last issue before snow
 The Winter Lists | 6 | 2
-To sit with the family, issue nine hundred winter coats to two companies claiming six hundred each. Before the wagons leave tonight show the Quartermistress how every soldier will get through the first snow alive.
+Two companies each claim six hundred winter coats and you have nine hundred between them. To earn a seat with the family, divide the coats and show the Quartermistress how every soldier will survive the first snow. The wagons leave tonight, so finish before then.
 - One captain has counted the dead to draw their pay for their wives. He will show the true roll if the wives keep the money.
 - A company holds a heated fort. Its commander plans to sell the coats to the people he put out of it.
 - Three hundred men serve in both companies on alternate days. Each captain wants a coat in his own colours on every back.
@@ -180,7 +180,7 @@ An old house sent back a Geng wedding invitation with a black border. That means
 # Duties
 ## Count the absent hands
 Sparks Lane | 3 | 1
-The winter allowance goes only to villages with a hand still on the Geng roll. Visit the homes of six missing drivers before the clerk cuts their names out tonight. One name saved keeps a whole village in grain.
+A village gets winter grain only if the Geng still list someone from there as a worker. Visit the homes of six missing drivers before the clerk crosses their names out tonight. Keep one name on the list and a whole village eats.
 - All six have gone to bring home a dead companion. His family beg for silence because he died in the pay of another house.
 - A driver has lost his memory. His two wives each insist he belongs to their village and both have brought witnesses from the wedding.
 - The drivers went home on leave granted by a dismissed officer. He will admit it if the judge gives him a chance to appeal.

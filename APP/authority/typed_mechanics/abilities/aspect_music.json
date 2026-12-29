@@ -492,7 +492,7 @@
      {
       "type": "extra_targets",
       "count": "pb",
-      "who": "hostile",
+      "who": "any",
       "prefer": "all_hostile",
       "effects": [
        {
@@ -526,7 +526,7 @@
      {
       "type": "extra_targets",
       "count": "pb",
-      "who": "hostile",
+      "who": "any",
       "prefer": "all_hostile",
       "effects": [
        {
@@ -556,7 +556,11 @@
      }
     ]
    }
-  ]
+  ],
+  "target": {
+   "kind": "any_creature",
+   "text": "Up to PB creatures"
+  }
  },
  "tianxia.talent.music.choruses_echoes_counter_harmonies": {
   "activation": {
@@ -1134,7 +1138,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1697,7 +1701,7 @@
    {
     "type": "save",
     "ability": "con",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -1888,11 +1892,7 @@
    "kind": "self",
    "feet": 0
   },
-  "area": {
-   "shape": "sphere",
-   "size_ft": 60,
-   "centered_on_self": true
-  },
+  "area": null,
   "duration": {
    "kind": "minutes",
    "amount": 10,
@@ -1900,27 +1900,39 @@
   },
   "effects": [
    {
-    "type": "speed",
-    "applies_to": "allies_in_area",
-    "flat": 20,
-    "duration": "concentration"
-   },
-   {
-    "type": "state",
-    "name": "immortal_march",
-    "label": "March of the Immortal Host",
-    "rule": {
-     "ignore_difficult": true
-    },
-    "applies_to": "allies_in_area",
-    "duration": "concentration"
-   },
-   {
-    "type": "temp_hp",
-    "applies_to": "allies_in_area",
-    "flat": 20
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 10,
+    "range_ft": 60,
+    "sight": false,
+    "prefer": "all",
+    "automatic_recipients": "allies_and_self",
+    "effects": [
+     {
+      "type": "speed",
+      "applies_to": "target",
+      "flat": 20,
+      "duration": "concentration"
+     },
+     {
+      "type": "state",
+      "name": "immortal_march",
+      "label": "March of the Immortal Host",
+      "rule": {
+       "ignore_difficult": true
+      },
+      "applies_to": "target",
+      "duration": "concentration"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "flat": 20
+     }
+    ]
    }
-  ]
+  ],
+  "target": null
  },
  "tianxia.talent.music.core_concertos_heart_sound_palace#soul_stirring_refrain": {
   "activation": {
@@ -2632,56 +2644,65 @@
    ]
   ],
   "range": {
-   "kind": "feet",
-   "feet": 30
+   "kind": "self",
+   "feet": 0
   },
   "duration": {
    "kind": "instant",
    "amount": null,
    "concentration": false
   },
-  "target": {
-   "kind": "creature",
-   "text": "Up to PB allies within 30 feet"
-  },
+  "target": null,
   "effects": [
    {
-    "type": "choose_effects",
-    "name": "Rallying Song",
-    "count": 1,
-    "options": [
+    "type": "extra_targets",
+    "who": "ally",
+    "count": "pb",
+    "range_ft": 30,
+    "sight": false,
+    "prefer": "all",
+    "automatic_recipients": "allies_and_self",
+    "effects": [
      {
-      "label": "End Frightened",
-      "effects": [
+      "type": "choose_effects",
+      "name": "Rallying Song",
+      "count": 1,
+      "options": [
        {
-        "type": "remove_condition",
-        "condition": "frightened",
-        "applies_to": "target"
-       }
-      ]
-     },
-     {
-      "label": "Temporary HP and stand from Prone",
-      "effects": [
-       {
-        "type": "temp_hp",
-        "applies_to": "target",
-        "dice": {
-         "count": 1,
-         "sides": 8
-        },
-        "formula": "key_ability_modifier"
+        "label": "End Frightened",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "condition": "frightened",
+          "applies_to": "target"
+         }
+        ]
        },
        {
-        "type": "remove_condition",
-        "condition": "prone",
-        "applies_to": "target"
+        "label": "Temporary HP and stand from Prone",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "formula": "key_ability_modifier"
+         },
+         {
+          "type": "remove_condition",
+          "condition": "prone",
+          "applies_to": "target"
+         }
+        ]
        }
       ]
      }
     ]
    }
-  ]
+  ],
+  "area": null
  },
  "tianxia.talent.music.rhythmic_guard_reaction_when_ally_within_30_ft_is_hit_1_cp_or_expend_focus": {
   "activation": {
@@ -2816,7 +2837,8 @@
       "applies_to": "target",
       "select": "beneficial",
       "count": "all",
-      "on_success": "end"
+      "on_success": "end",
+      "spares_secret": true
      },
      {
       "type": "ongoing",
@@ -2861,7 +2883,8 @@
       "applies_to": "target",
       "select": "beneficial",
       "count": "all",
-      "on_success": "end"
+      "on_success": "end",
+      "spares_secret": true
      },
      {
       "type": "reaction_denied",

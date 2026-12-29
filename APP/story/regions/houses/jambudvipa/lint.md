@@ -105,7 +105,7 @@ Leaves: He pulls his stakes up and gives the pupil till the next rain to take aw
 # Tests
 ## The stool by the door
 The Seed Floors | 4 | 1
-To win a stool, take the one by the door until noon. Earn a basket of seed for the last owner's pension while stopping the wheel every time the woman beside it coughs. She has had a bad winter.
+The last worker at the wheel by the door needs a basket of seed for a pension. Earn it by noon to win a stool of your own. Stop the wheel whenever the woman beside it coughs. She's had a bad winter.
 - She coughs only when her son comes in. He is trying to buy the stool cheap by proving nobody can earn a living there.
 - The pensioner sits beside the door lending the next woman her own clean veil. She starts coughing blood herself halfway through the morning.
 - The woman next door has sent her sister to work for her. Her sister has taken a sleeping draught to quiet the cough and keeps dropping forward onto the rollers.
@@ -113,7 +113,7 @@ To win a stool, take the one by the door until noon. Earn a basket of seed for t
 
 ## A floor of one's own
 The Court of the Last Word | 5 | 2
-To sit at noon, hear a dispute over a floor whose owner died owing her rollers six weeks' wages. Name a successor willing to pay them before the women carry the wheels away in pieces.
+The women who work the wheels are owed six weeks' wages and the workshop owner is dead. To win a seat at noon, hear the claims to her workshop and choose a successor who'll pay before the women dismantle the wheels and carry them off.
 - The owner's daughter will pay in lint. The dyers have a prior claim and their men are taking down the shutters for a better way in.
 - Her wife will pay in silver if the court recognises their marriage. The only living witness is the brother who stands to inherit.
 - The women have already chosen a roller to own the floor. The grower's widow offers to clear the debt if the new owner takes her son as husband.
@@ -156,21 +156,21 @@ The clerk reads the complaint to the woman who made it until she nods. Dhriti gi
 # Asks
 ## A nail's length
 Elbow Row | 3 | 1
-Vaishali has detained a boat because a thousand arms of cloth came up short at the locks. Before the crews sell the cargo tonight, {master} needs {name} to find the seller's exact measure on the wood of the stall.
+Vaishali has stopped a boat at the locks because a thousand arm lengths of cloth came up short. {master} needs {name} to find the marks on the seller's wooden stall that show how long an arm was there. Settle the measure before the crews sell the cargo tonight.
 - The seller measured to the tip of a long nail that broke on the third arm. She will show the nick if the court pays for the missing cloth.
 - The lock crew chose the arm themselves. Their foreman has bought the stall for firewood and offers {name} the price of a new roof to help chop it up.
 - A child has been marking her height up the same post. Her mother knows which mark counts and wants the clerk to stop charging her for spoiling evidence.
 
 ## The complaint against the fan
 The Room of Two Readings | 2 | 1
-A man who turns the court fan is to lose his post at noon for blowing lint into the witnesses' mouths. Find his wife's first complaint for {master}. She says she accused the owner of the floor above.
+The man who works the court fan will lose his job at noon for blowing lint into witnesses' mouths. His wife says she blamed the owner of the floor above. {master} needs her original complaint to prove whom she accused. Find it before noon.
 - The clerk wrote down only her husband's name. She needs someone to read the whole charge back while the owner is still in court.
 - The first leaf says the fan man took money to stop a witness speaking. His wife offers to say she was mistaken if he comes home tonight.
 - The leaves are still tied together. A sister has been reading out a charge against the last fan man and will pay to keep her mistake quiet.
 
 ## A fire in the washing yard
 The Washing Yard | 4 | 2
-Somebody has tried twice to burn the work coats kept as proof against the Long Cuffs. The gang sews seed into hems to get rollers arrested. Help {master} guard the coats tonight so the women can go free tomorrow.
+The Long Cuffs sew seeds into the hems of women's work coats to get them arrested for carrying seed. The coats could clear the women tomorrow, and someone has twice tried to burn them. Help {master} stand guard over the evidence tonight.
 - One roller has brought a lamp herself. The seed in her coat was stolen in earnest and her sister goes to court in her place.
 - The watch captain wants the coats moved into his store. Nilavu has paid him to put seed into the hems of the guards' coats too.
 - A seamstress can identify every stitch if the coats stay dry. A fire on the roof has brought the water carriers running with full buckets.
@@ -178,7 +178,7 @@ Somebody has tried twice to burn the work coats kept as proof against the Long C
 # Duties
 ## Hire the longest arm
 Elbow Row | 2 | 1
-The owners have agreed to clothe the night watch in exchange for ten baskets of seed. Find a seller with a long enough arm to cover every watcher before the market shuts or six must stand down tonight.
+The owners have ten baskets of seed to spend on cloth for the night watch. Find a seller who measures cloth by the length of a good long arm before the market shuts. If there isn't enough to clothe everyone, six must stand down tonight.
 - The tallest seller will measure only for those who sat up with her mother. The watch captain refused her leave on the night her mother died.
 - The coat cutter measures from elbow to wrist. She has promised all the spare cloth to a house of widows and they have come for it.
 - An old man has an arm a hand longer than any woman's. He wants the right to work at a wheel beside his wife in payment.

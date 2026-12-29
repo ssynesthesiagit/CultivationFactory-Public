@@ -159,14 +159,14 @@ A hunter has ridden in to ask {master} for the leg of mutton laid out when an ea
 
 ## A drawing of the pass
 The Wing Cloths | 3 | 1
-A salt driver has asked {master} to show him where his wife's yak train vanished in the landslip that nearly cost the hunters their perches. Find the cloth of that day's search before he sets out to look for her again.
+A salt driver's wife and her yaks vanished in the landslip that nearly swept away the hunters' perches. He's asked {master} to show him where it happened. Find the cloth showing where the hunters searched that day before he goes looking for her again.
 - A beater cut the cloth into strips for bandages. He remembers which hunter rode home with the last stretch of the pass round his ribs.
 - His wife drew the cloth herself. She has been living with a hunting family under another name and will pay for a fresh horse to leave tonight.
 - The bird's flight ended at the driver's own tent. He has moved it every fifteen days since and needs someone to help him work back to that evening.
 
 ## A glove with two owners
 The Fox Backs | 5 | 2
-A courier's purse has been taken by a bird wearing the colours of {master}. Her rider dropped a glove as he fled. Match it to a wrist before the courier's employers collect the loss from him at sunset.
+A bird wearing the colours of {master} stole a courier's purse. The man who flew the bird dropped a glove as he fled. Find the wrist it fits before sunset or the courier's employers will make him repay every coin.
 - The glove fits a man without a talon mark on his arm. He took the bird on hire and will name the lender if his wife gets the purse.
 - The courier planted the glove himself. He has already spent the money buying his way out of a marriage and has friends watching the buyer's tent.
 - The rider is a hunter who lost a hand last year. He has learnt to fly a bird off the stump and carries his old glove full of silver.
@@ -174,7 +174,7 @@ A courier's purse has been taken by a bird wearing the colours of {master}. Her 
 # Duties
 ## Mend the blue sleeve
 The Blue Rope | 2 | 1
-A courier company pays the hood makers to teach the birds which colour to spare. The sample sleeve has faded almost white. Get a fresh one onto the rope before the new birds fly or the couriers will demand their money back.
+A courier company pays the hood makers to teach young hunting birds to leave anyone in blue alone. The blue sleeve on the training rope has faded almost white. Hang a fresh one before the new birds fly or the couriers will want their money back.
 - The last fresh sleeve is on a man who can only get home safely in blue. A blood enemy has hired a hunter to watch the road.
 - The dyer has sent two shades. The couriers will pay for either, but the birds have been taught to go for the darker one by a rival firm.
 - A woman who has worked a year to earn the blue has made a wedding coat of it. The groom offers to lend one sleeve till the feast.
@@ -188,14 +188,14 @@ The pack saddles are coming off and one family has reached the new ground withou
 
 ## Follow the men without scars
 The Fox Backs | 5 | 2
-The Bare Wrists hire a trained bird for a single flight and take a courier's purse. The courier owes every coin. Find the rider without talon scars among the men buying gloves before the next runner leaves with silver for the winter skins.
+The Bare Wrists hire hunting birds for one flight to steal couriers' purses. The couriers must repay every coin. Look among the men buying gloves for a rider without talon scars before the next courier sets off with silver for the winter skins.
 - The ridge glove maker hires out the birds for the imperial fur buyer. He offers a year's gloves to let him empty one last rival's purse.
 - The courier has caught the man himself and is making him put a bare arm out to call the eagle back with the money.
 - Three men take turns with the glove. Two of them offer to give up the third if they can have his share of the stolen silver.
 
 ## Answer the salt men
 The Open Perch | 6 | 2
-The load families of Yak Stair saved the perches in a landslip, so they get a free search flight. A driver has lost a string of nine yaks in low cloud. Find them before the lead beast walks them over a drop.
+A driver has lost nine yaks in low cloud. The packers of Yak Stair saved the hunters' perches in a landslip, so they're owed a free search by eagle. Send up a bird and find the yaks before the leader walks them over a cliff.
 - The bird comes back with a bell cut from a harness. Men below are unloading the salt under drawn bows.
 - A second driver claims the string belongs to her father. She cut the lead rope herself to stop the first driver selling the load to pay his gambling debts.
 - The lead beast stops at the edge and kneels. Its missing rider is hanging just below by a strap that the eagle has begun to pick apart.

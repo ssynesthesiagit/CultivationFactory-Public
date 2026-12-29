@@ -5664,8 +5664,13 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                     continue  # step consumers may measure cumulative movement in accept; whole-move rows use moved_ft
                 if accept is not None and not accept(row, watcher):
                     continue  # the kind's own limit
-                if row.get("where") and not fits(engine, watcher, row["where"], event or {"actor": subject, "subject": target or subject}):
-                    continue
+                if where := row.get("where"):
+                    facts = event or {"actor": subject, "subject": target or subject}
+                    if not fits(engine, watcher, where, facts):
+                        continue
+                    # Auto may save an optional response for later without limiting the player's choices.
+                    if where.get("auto") and not _asking(engine, watcher, row) and not fits(engine, watcher, where["auto"], facts):
+                        continue
                 in_range = kind in ("enters_range", "leaves_reach", "moves_in_reach") or _generic_in_range(engine, watcher, subject, row)
                 if not in_range or not _subject_ok(engine, watcher, doer or subject, row):
                     continue
@@ -5690,8 +5695,8 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                         spend_reaction(engine, watcher, row)
                         reacted = True
                     effects = row.get("effects") or []
-                    if rescue and rescue["this_save"] == "escape_area":
-                        save["escape_area"] = True
+                    if rescue and rescue["this_save"] in ("escape_area", "leave_area"):
+                        save["escape_area"] = rescue["this_save"]
                     elif rescue:
                         bonus = _generic_amount(engine, watcher, row, rescue)
                         roll = save["roll"]

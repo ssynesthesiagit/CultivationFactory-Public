@@ -109,7 +109,7 @@ Leaves: He leans on their gate for the length of the last story and leaves his a
 # Tests
 ## The round way home
 The Patching Green | 6 | 2
-To earn a Second Hammer's cap, fit a hot iron tyre to the ash cart and bring up the sweepings before the shift changes. Unless the cart comes back full the next crew will have no ash to smother a fire.
+The next crew needs a full cart of ash to smother any fire in the forge. Fit a hot iron rim to the cartwheel and bring up a full load of sweepings before the shift changes to earn a Second Hammer's cap.
 - The carter has painted a crack on the sound wheel to get a second tyre free. He threatens to report both wheels faulty.
 - A wedding procession has hired the cart as a bed for the dowry. The bride wants a lift away from both families while they argue about the delay.
 - The tyre expands as it cools and will slip off on the climb. A smith can fix it if the careless blowers are named for punishment.
@@ -117,7 +117,7 @@ To earn a Second Hammer's cap, fit a hot iron tyre to the ash cart and bring up 
 
 ## Take the mountain off shift
 The Tooth Works | 8 | 3
-To become Heir to the Heat, bring every crew in for the yearly dinner. Seal each vent with its stone and keep it shut for one full meal or a jet of fire will sweep the empty forges.
+All the forge crews need to sit down together for their yearly dinner. To earn the title of Heir to the Heat, bring them all in and seal each vent with its stone. If one opens during the meal, fire will sweep through the empty forges.
 - The last stone has fallen in. A blower offers his iron apron as a cover if somebody will help him hold it down against the heat.
 - Pressure under the stones is splitting the floor. Sister Flowstone can let it out under the charcoal stacks, at the cost of Clinker's winter fuel.
 - Three smiths have tied themselves to the last stone. Their families will lose their homes unless a buyer gets his order hot at noon.
@@ -167,14 +167,14 @@ The Tooth Works | 3 | 2
 
 ## The measure of a thumb
 The Little Cradle | 4 | 1
-Each heating of the sword reveals more of its unborn buyer's hand. {master} needs {name} to take a clay impression before tonight's heat smooths the grip again. A sixth finger has appeared and the guard may need remaking.
+{master} is making a sword for someone yet to be born. Each heating leaves a clearer handprint on the grip, and now a sixth finger shows. {master} needs {name} to copy the print in clay before tonight's heat smooths it away, in case the guard needs remaking.
 - The grip takes the shape of the last hand to touch it. The smith who moved the sword yesterday has six fingers and fears dismissal.
 - The smith who made the guard has already been paid. He offers to teach {name} his trade if the clay shows five fingers.
 - A dying lord ordered his estate left to a six-fingered heir. His daughters will pay to have the impression destroyed before their cousins see it.
 
 ## Fetch the handle home
 The Soft Head | 2 | 1
-{master} has inherited a hammer whose handle Buckwheat Bi uses to roll dumplings. The last owner hurt a woman with it. Fetch it before the hearing tonight or {master} must accept whatever damages she claims.
+{master} needs the hammer they inherited for tonight's hearing because its last owner hurt a woman with it. Buckwheat Bi is rolling dumplings with the handle. Bring the hammer back in time or {master} must pay whatever the woman asks.
 - Bi saw the blow and fears the dead smith's sons. He will surrender the handle if {name} escorts him to the hearing.
 - A piece of the handle broke off in the wound. Bi swore the smith never struck her and now fears the pieces will fit.
 - The woman wants the handle to show how hard she was struck. She fears the heir will sand away the dent and offers to carry it herself.
@@ -182,7 +182,7 @@ The Soft Head | 2 | 1
 # Duties
 ## Set the wedding pot right
 The Patching Green | 3 | 1
-In Clinker a hole in the wedding pot cancels the match. A blower has knocked the bottom out of one by accident. Patch it before the matchmaker boils water for the wedding or the bride loses her dowry.
+A worker at the bellows accidentally knocked the bottom out of a wedding pot. In Clinker even a hole calls off the wedding, so the bride stands to lose her dowry. Mend the pot before the matchmaker comes to boil water in it.
 - The couple made the hole and blamed the blower. They offer silver earrings for a patch that comes off with the first bubble.
 - Thirteen patches have weakened the pot. The smith who made all thirteen begs for time to fetch his own wedding pot in exchange.
 - The bottom is a piece of the matchmaker's brass pan. She recognises it from across the Green and comes over with a ladle raised.
@@ -196,7 +196,7 @@ A smith broke a customer's leg while showing him a new stirrup. Deliver two crut
 
 ## Pack the mountain's tooth
 The Hot Joint | 5 | 2
-A crack in the Hot Joint lets strengthening dust out for free. Men have set up benches and charge the infirm to sit there. Move them and pack the crack with clay before the floor gives way beneath them.
+Sick people are paying men for seats beside a crack in the Hot Joint because the dust leaking out makes them stronger. Get everyone off the benches and seal the crack with clay before the floor gives way.
 - The benches are full of infirm smiths drawing their old strength back through their soles. One needs another hour to walk clear.
 - The dust has set hard inside the clay carriers' noses. They want a hole left open to pay for treatment out of the takings.
 - A rival forge has sunk a flue into the crack. Packing it at this end sends the heat back up through a floor full of sleepers.

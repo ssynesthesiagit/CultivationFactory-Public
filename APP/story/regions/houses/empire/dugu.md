@@ -159,7 +159,7 @@ The judge seats the accused at the narrow end of the table facing the person the
 # Asks
 ## The coat that came down
 The Wall of Coats | 3 | 1
-When a guest dies the steward gives his bed to his nearest kin. An old man's coat has come down from the wall today. {master} wants {name} to find his people before the bed goes to a stranger tonight.
+An old guest has died and his coat came down from the wall today. The steward gives a dead guest's bed to his nearest relation. {master} asks {name} to find the old man's family before a stranger gets the bed tonight.
 - He is alive in the fever room. His sons have taken the coat down to persuade the steward to release their inheritance.
 - He was the last of his line. The woman who mended the coat every winter wants to be named his widow before the bed goes.
 - His people have come for the lining alone. He stitched the names of the men who sold their village into the hem.
@@ -181,7 +181,7 @@ A dying road captain wants one night under the awning of the family he fought fo
 # Duties
 ## Feed the men in irons
 The First Mouthful | 2 | 1
-A magistrate has brought six prisoners up the road. His clerk wants their names checked at the stair before he will pay for their keep. Get them fed before he begins to read out the list.
+Six prisoners have come up the road in irons with a magistrate. His clerk won't pay for their food until he's gone through their names at the stairs. Get all six something to eat before he even starts reading the list.
 - The clerk has put his brother's name on the list to collect a seventh allowance. He needs one man to answer twice.
 - The prisoners are fasting until the magistrate tells them why they were taken. Their wives have brought the food themselves.
 - One man cannot eat with his hands bound behind him. The guard lost the key in a wager and wants the irons kept out of sight.

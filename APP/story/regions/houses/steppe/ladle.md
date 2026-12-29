@@ -104,7 +104,7 @@ Leaves: She rides with the pupil to the end of the smoke and says exactly where 
 # Tests
 ## Dinner for the godchildren
 The Forty Fires | 4 | 1
-To win a kettle, feed every one of its godchildren on the meat of one sheep. Dariima has called in those who live far away. If anybody goes hungry they will take the kettle to another cook tomorrow.
+Dariima has called in everyone who counts as a godchild of this kettle, even those who live far away. Feed them all with the meat of one sheep and the kettle is yours. If anyone goes hungry they'll give it to another cook tomorrow.
 - A widow arrives with all the sons her husband had by a first wife. The old keeper promised each a portion for life. Dariima knows nothing of them.
 - A creditor claims the sheep for a debt. He will give it up if the new keeper accepts the green bead that binds a debtor to him.
 - The butcher has taken the best joints home for his daughter's wedding. He invites the godchildren to come and turn the guests out of their places.
@@ -181,7 +181,7 @@ When a fire took their cattle the cart drivers of Sixty Wheels ate here for noth
 
 ## Divide the last dry fuel
 The Wood Counter's Tilt | 2 | 1
-Rain came through the tilt last night and only one sack of dung is dry. Take it round the cold hearths before the ponies leave. Without live coals the riders cannot carry the peace out to meet travellers.
+Rain came through the cover last night and there's only one dry sack of dung left for fuel. Share it among the cold hearths before the ponies leave. The riders need live coals to take the protection of our fires out to travellers.
 - A sick cook is lying on the sack. Her son will give up the fuel when somebody finds another way of keeping her warm.
 - The wood counter promised it to the bakers. Six families have paid for bread to see them through a long ride.
 - A stranger brought the sack from his own hearth. He asks for a smoke escort all the way home before he will untie it.
@@ -195,14 +195,14 @@ The Second Ladle skim fat from the miners' soup into hollow handles and sell it 
 
 ## Bring the white coats in
 The Pony Fire | 4 | 2
-A Red Door avenger killed a miner in sight of smoke. Naran, who keeps the blood accounts at Red Threshold, pleaded fog. Bring his two white-coated witnesses through the miners to the hearing before either side rides off to settle it by force.
+A Red Door avenger killed a miner where fighting is forbidden, within sight of smoke. Naran, who keeps the records of killings at Red Threshold, says fog hid it. Get his two witnesses in white coats through the miners to the hearing before either side rides out for revenge.
 - The witnesses are blind. They heard the dying man describe the smoke and will say so if they can stand behind a screen.
 - One witness is the avenger himself. The dead man's sister knows his voice and has brought a bow to the edge of the smoke.
 - Both witnesses offer nine horses to end the quarrel. They took the horses from the miners' wives on their way here.
 
 ## Part the two war bands
 The Ox Pot | 7 | 3
-Two war bands have come to the Ox Pot to exchange prisoners. One captain says he has recognised his son's killer among the men he must release. Disarm the captain and get both parties clear before a death under smoke ends the exchange.
+Two war bands have come to the Ox Pot to exchange prisoners. One captain thinks he's found his son's killer among the men he must release. Disarm him and get both sides away safely. A killing within sight of the cooking fires would end the exchange.
 - The captain holds his two-handed bowl quite still. He has ordered his archers to loose when the cook takes it away.
 - The killer has asked to stay and face judgement. His comrades will cut him down rather than let him name the man who gave the order.
 - The captain's son rode in alive this morning with the other side. His father will gladly take him back if he can kill the witnesses to his desertion.

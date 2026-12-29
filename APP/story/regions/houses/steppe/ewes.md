@@ -112,7 +112,7 @@ To earn a red sash, part two sisters' flocks before the evening milking. The wom
 
 ## The guest train
 The Crumb Kettle | 6 | 2
-To keep the winter bags, feed a hundred hungry drivers from Tea Gate before they go back on the road at dusk. Leave the Mothers enough tea for the same number of strangers tomorrow. A full chest serves two hundred. Half remains.
+A hundred hungry drivers from Tea Gate need feeding before they leave at dusk. To take charge of the winter stores you must also leave the Mothers tea for another hundred guests tomorrow. A full chest serves two hundred and you've only half a chest left.
 - Even the remaining tea is pressed from spent leaves. The driver who sold the good bricks offers a bribe to keep it quiet.
 - The drivers have walked for two nights. They need tea strong enough to keep them awake through a third or a fresh team to take their places.
 - The cook set half the supply aside for a wedding. The bride's mother commands the guard and has posted women round the bags.
@@ -155,7 +155,7 @@ The judge lends the accused her bed on the Long Sheepskin and invites the accuse
 # Asks
 ## The high part in the lining
 The Coats of Yak Stair | 3 | 1
-The wife of a missing salt driver heard her wedding song in a pass coat. Before the coat goes back tonight, {master} wants {name} to find out whether its lining came from one of forty stolen blankets.
+A missing salt driver's wife heard her wedding song coming from a coat worn in the pass. Wedding songs are sung into felt, and forty blankets have been stolen. Before the coat goes back tonight, {master} wants {name} to find out whether one of them lines it.
 - Her brother sold the blankets. He offers to show where they went if the wife will let him make good the loss in salt.
 - A second bride claims the same verse. The song names the missing driver as her husband too. She will tear the lining out before the two women meet.
 - The lining is new. The wife's husband sang the song while the felt was rolled and the visiting singer knows where to find him.
@@ -169,7 +169,7 @@ In the iron winter a guest pays for shelter by listening to a household's long s
 
 ## The watch on the wool
 The Singing Bales | 5 | 2
-The Second Rollers sell stolen wedding felt back to brides after rolling it again to dull the song. Tonight {master} wants {name} to follow their lame camel to the thieves and recover the price of one roof before they divide the money.
+Brides know their wedding felt by the song it sings. The Second Rollers steal it and roll it again to muffle the tune before selling it back. Tonight {master} wants {name} to follow their lame camel to the thieves and recover one roof's price before they split the money.
 - The chief camel hirer runs the thefts for Tsetseg's married granddaughter. She needs forty roofs for her own camp. His men have been told to bind anyone who follows in the wet roll.
 - The bride's husband is one of the thieves. He has her money and offers it back if the other men never hear of it.
 - The camel is lame from a stone under its pad. Its driver offers the money for help getting it back to the herd before her employer sees it.
@@ -177,21 +177,21 @@ The Second Rollers sell stolen wedding felt back to brides after rolling it agai
 # Duties
 ## Take the cook his count
 The Crumb Kettle | 2 | 1
-The cooks count the guests by the bowls that come back washed. Tonight the tally is twenty bowls over and the oldest cook has run out of meat. Find the new arrivals before he sends for a mother-in-law to slaughter it.
+The oldest cook is out of meat. The cooks count guests by the bowls returned clean, and tonight they've had twenty more than expected. Find the new arrivals and bring him the count before he calls for a mother-in-law to slaughter another beast.
 - A shepherd has washed his bowl twenty extra times to get a sheep killed. His hungry workmates are waiting for his signal.
 - The bowls belonged to a train that left at dawn. The washer held them back to get meat for the men who sing through supper.
 - Twenty women have walked here from a winter camp they mean to leave. They beg to eat out of sight of the husbands who followed them.
 
 ## Bring the two halves together
 The Mothers' Pillows | 4 | 1
-The guard will lay a dead Mother out on the grass at sunset. Her daughters have cut her roof in half to share. Get enough from each to wrap her pillow stone so both voices of her wedding can sing together.
+A dead Mother's daughters have cut her felt roof in half to share it. Each half holds one voice of her wedding song. Get enough from both to wrap the stone under her head so the voices can sing together when the guard lays her out at sunset.
 - The eldest has already made her half into a coat for her father. He offers the sleeve if somebody can replace it before the burial.
 - The youngest is in the sheep pens burning her half. It holds her mother's promise to give everything to the elder girl.
 - The daughters have agreed to give up the whole roof if their mother can lie by the tent of the man she sang with. He has a wife.
 
 ## Bring back the red line
 The Red Parting | 5 | 2
-Two families have brought knives to a hearing over thirty ewes. The women of the guard stretched a red thread between them to keep them apart. Somebody cut it. Ride the line again before either side starts driving sheep.
+Two families have brought knives to settle who owns thirty ewes. Somebody has cut the red thread the women of the guard stretched between them at the hearing. Ride between the families and put the line back before either side starts moving sheep.
 - The oldest woman present cut the thread to let her ram through. It puts its head down whenever it sees red.
 - One family has a second flock waiting out of sight. They mean to drive it through the hearing and take whatever comes out with it.
 - A guard has wound the thread round a man's wrist and is towing him behind her horse. She says she caught him changing ear marks.

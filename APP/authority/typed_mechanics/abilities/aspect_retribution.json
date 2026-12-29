@@ -408,7 +408,7 @@
      {
       "type": "extra_targets",
       "count": 1,
-      "range_ft": 5,
+      "range_ft": "reach",
       "who": "hostile",
       "allow_decline": true,
       "effects": [

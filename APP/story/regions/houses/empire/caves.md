@@ -109,7 +109,7 @@ Leaves: He rolls up the ford from his end and waits for the pupil to find their 
 # Tests
 ## The missing span
 Brushwater | 6 | 2
-To become Setter of Edges, join the two halves of the painted bridge across Brushwater's dry river bed. Leave the old river visible between the planks. A donkey laden with medicine must cross at sunset.
+A donkey carrying medicine has to cross Brushwater's dry river bed at sunset, and the painted bridge has a gap in the middle. To become Setter of Edges, paint in the missing span so the old river still shows between the planks.
 - A painted fisherman stands where the last plank must go. He will move if given a pool deep enough to fish in.
 - The donkey's owner has hidden stolen lapis under the medicine. The guards will tear up the bridge if he gets across.
 - A traveller offers the missing span from his sketch. It leads straight into his courtyard, where he means to charge a toll.
@@ -117,7 +117,7 @@ To become Setter of Edges, join the two halves of the painted bridge across Brus
 
 ## One more window
 Willow Ford | 8 | 2
-To become Keeper of a Prospect, house a painted family whose home peeled off the damp wall. They must eat together tonight on the north bank of Willow Ford. Every scrap of dry plaster there belongs to somebody.
+A family in the painting of Willow Ford lost their home when it peeled off a damp wall. To become Keeper of a Prospect, find them room to eat together tonight on the north bank. Somebody already owns every bit of dry plaster there.
 - The father owns the only vacant house. He turned out the old tenants for missing rent and now they are barring the door.
 - The family consists of seven portraits of one woman at different ages. The eldest refuses to live through her first marriage again.
 - A forger has written himself a deed to the last clear strip. He demands a lifetime at the inn to give it up.
@@ -167,7 +167,7 @@ Every night a family in the painted town covers its window with a sheet and draw
 
 ## A little more distance
 The Street of Good Copies | 3 | 1
-The road in a painting ends a yard short of a stranded caravan. {master} wants {name} to buy the last yard of a merchant's view of the western road before dark, when the travellers will freeze in the pass.
+A caravan will freeze in the pass after dark because the painted road stops a yard short of the travellers. {master} wants {name} to buy the missing stretch from a merchant who has a picture of the western road.
 - The merchant has promised to show all twelve of a drover's camels arriving together. A cut now will leave the last two behind.
 - The only tracks left by a missing woman cross that strip. Her husband wants a copy before anyone walks over them.
 - The strip includes a bandit camp. The seller knows the men will follow the road and offers a guard for twice the asking price.
@@ -189,14 +189,14 @@ A poor widow needs a picture of her wedding to claim her husband's house. Stand 
 
 ## Recover the melon course
 The Long Picnic | 4 | 1
-The guests painted at the Long Picnic cannot go home until the last course arrives. Their missing melon has turned up in a scroll. Carry it across on damp paper before the ink dries, every pip intact.
+The guests in the painting of the Long Picnic can't go home until they get their last course. Their melon turned up in another scroll. Lift it onto damp paper and carry it back to the painting before the ink dries, without losing a single pip.
 - An old gardener recognises the stripes of a fruit that died out in the Dust. He asks for two pips for the pool at Brushwater.
 - Somebody has written an unflattering verse on the rind. The guest of honour can read and the only clear place for it faces him.
 - The slices belong to another painted picnic. Its guests will surrender them only if invited to join their families at the first.
 
 ## Ease out a spear
 The Battle of the Pear Grove | 5 | 2
-A spear from the third branch has worked out into the seats. Get the point back into the battle before the bouts. A man in the front row has sat with it under his chin since dawn.
+A man in the front row has had a spear under his chin since dawn. It's sticking out of the painted battle by the third branch of a pear tree. Ease the point back into the picture before the bouts begin.
 - He is a deserter from the picture. The spearman will take the point back if the deserter goes in with it, feet first.
 - The spearman has orders to burn the grove if recalled. The trapped man begs to have the orders painted out before the spear moves.
 - The man paid to sit in the front row so he could challenge the spearman who killed his father. He refuses to move.

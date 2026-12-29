@@ -1024,6 +1024,7 @@
       "of": [
        "Dart Mechanism",
        "Tripwire",
+       "Activation Trap",
        "Net",
        "Noose",
        "Flash Trap",
@@ -1068,7 +1069,8 @@
      "tianxia.talent.trap.noose_snare": "ranged_weapon",
      "tianxia.talent.trap.flash_trap_snare": "ranged_weapon",
      "tianxia.talent.trap.terrain_trap_snare": "ranged_weapon",
-     "tianxia.talent.trap.alarm_trap_snare": "ranged_weapon"
+     "tianxia.talent.trap.alarm_trap_snare": "ranged_weapon",
+     "TRAP_BASE_ACTIVATION_TRAP": "ranged_weapon"
     }
    }
   ],
@@ -1304,33 +1306,26 @@
    "amount": null,
    "concentration": false
   },
-  "effects": [],
-  "upgrades": [
+  "effects": [
    {
-    "of": [
-     "tianxia.talent.trap.combat_rigging_launchers_chained_triggers#stop_drop_and_control"
-    ],
-    "effects": [
+    "type": "state",
+    "name": "drop_a_trap",
+    "declares_only": true,
+    "applies_to": "self",
+    "free_use": [
      {
-      "type": "state",
-      "name": "drop_a_trap",
-      "declares_only": true,
-      "applies_to": "self",
-      "free_use": [
-       {
-        "of": [
-         "Dart Mechanism",
-         "Tripwire",
-         "Net",
-         "Noose",
-         "Flash Trap",
-         "Terrain Trap",
-         "Alarm Trap"
-        ],
-        "once": "turn",
-        "costless": true
-       }
-      ]
+      "of": [
+       "Dart Mechanism",
+       "Tripwire",
+       "Activation Trap",
+       "Net",
+       "Noose",
+       "Flash Trap",
+       "Terrain Trap",
+       "Alarm Trap"
+      ],
+      "once": "turn",
+      "costless": true
      }
     ]
    }
@@ -1380,6 +1375,7 @@
       "of": [
        "Dart Mechanism",
        "Tripwire",
+       "Activation Trap",
        "Net",
        "Noose",
        "Flash Trap",
@@ -1395,7 +1391,8 @@
        "tianxia.talent.trap.noose_snare": 30,
        "tianxia.talent.trap.flash_trap_snare": 30,
        "tianxia.talent.trap.terrain_trap_snare": 30,
-       "tianxia.talent.trap.alarm_trap_snare": 30
+       "tianxia.talent.trap.alarm_trap_snare": 30,
+       "TRAP_BASE_ACTIVATION_TRAP": 30
       }
      }
     ]

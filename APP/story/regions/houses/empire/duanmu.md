@@ -110,7 +110,7 @@ Leaves: She gives the pupil her dry shoes and walks home in the water alone.
 # Tests
 ## The parting of the chairs
 The Meeting of the Roads | 4 | 1
-To become a Keeper, bring a bride's chair and her mother's funeral chair to the crossing together at noon. She must bow to her mother before she enters her husband's village or her brothers will break the match.
+A bride must bow to her dead mother before entering her husband's village or her brothers will call off the marriage. To become a Keeper, arrange for the men carrying the bridal chair and the mother's funeral chair to reach the crossing together at noon.
 - The bride has ordered the bearers to turn back. She wants to walk the full year of mourning before she marries.
 - One brother has put an empty chair on the road. He will say where the body lies when the bride gives him her orchard.
 - The funeral bearers have taken a short cut across the fields. Following them breaks house law and the proper road takes another hour.
@@ -118,7 +118,7 @@ To become a Keeper, bring a bride's chair and her mother's funeral chair to the 
 
 ## The choice of a grave
 The Ground of the Unplaced | 6 | 2
-To win the family table, settle which of two villages gets a dead Keeper's mile before the pavers close his grave tonight. Both villages sent their young men to die defending the road on his promise of a stone.
+Two villages each claim a dead Keeper's mile of road. He promised a stone to each, and both sent young men to die defending the road. Decide which village gets the mile before the pavers seal his grave tonight to earn a place at the family table.
 - His widow will let the pavers divide the grave if each village promises to take her in for half the year.
 - One village drove the other off its land during the war. Its elders have brought both sets of seals to claim the mile.
 - The Keeper is still breathing. He begs to be carried to the village he betrayed so he can beg forgiveness before he dies.
@@ -158,14 +158,14 @@ The judge lays out the road on which the wrong was done and walks back along it 
 # Asks
 ## A letter for the missing bearers
 The End of the Rain | 3 | 1
-Three bearers vanished when the Lord's daughter rolled up the road to her house. Their families want them declared dead for the pensions. Fetch the fourth man's account for {master} before the judge strikes them off the living roll tonight.
+Three bearers vanished when the Lord's daughter rolled up the road to her house like a carpet. Their families want the pensions due if they're dead. Get the fourth bearer's account for {master} before the judge takes their names off the list of the living tonight.
 - The fourth man collected their wages for eleven years. He will show where he buried them after a landslide if their families forgive the debt.
 - The other bearers are inside the roll. He can hear them knocking at night and wants the road opened before he gives evidence.
 - The three carried the daughter away from a marriage arranged by her father. They will come out of hiding if Heng pardons them in writing.
 
 ## The river over the grave
 The Ground of the Unplaced | 5 | 2
-A flood has laid bare the coffin of the woman who taught {master} to roll up a road. Move her to high ground before the next rise tonight. Her sons have given orders that she must never leave this slope.
+A flood has uncovered the coffin of the woman who taught {master} how to roll up a road like a carpet. Move her to higher ground before the water rises again tonight. Her sons insist that her coffin must stay on this slope.
 - The sons are holding the bank with spears because their mother begged them to keep her bones together when the Lord began dividing graves.
 - The coffin is empty. A paver took the bones to buy his village a road and offers to lie in her place.
 - The teacher's husband is buried beneath her. He holds the coffin fast from below and will let go if the two are moved together.
@@ -180,7 +180,7 @@ An old couple who carried {master} as a child want to go home to Xiazhou before 
 # Duties
 ## Take the news home
 Zero Stone | 2 | 1
-A soldier paid his toll with word that a company long given up for dead will reach the village tonight. Find their families before the evening rites or the wives will burn the papers that still bind them in marriage.
+A soldier paid his toll with news of a whole company of men believed dead for years. They're coming home tonight. Tell their families before the evening rites or their wives will burn the papers that keep them married.
 - The soldier knows only the company flag. A widow recognises his description of the captain as the man who defeated them.
 - One wife is to marry again tomorrow. She offers a house in Xiazhou to have the news delayed until the vows are spoken.
 - The men have been walking home for thirty years. The woman waiting in the captain's house is his granddaughter and nobody has told him.
@@ -194,21 +194,21 @@ A bride from Xiazhou had the road to her mother's door painted inside her umbrel
 
 ## Unroll the road to market
 The Yard of Rolled Roads | 5 | 2
-A town that refused the Lord water has been a year's walk from its neighbours ever since. He has relented. Lay its market road down again before the grain carts turn back tonight or the town will go hungry.
+Ever since a town refused the Lord a drink, its neighbours have been a year's walk away. Now he'll let you unroll the road to market again. Lay it out before the grain carts turn back tonight or the town will go hungry.
 - The town grew over the place where the road ended. The last turn will run straight through a house full of sick people.
 - The men who refused the water are waiting with torches. They sell grain from their own stores for ten times the market price.
 - A column of troops has waited on the far end of the roll for a year. The captain demands the first passage to collect arrears of tax.
 
 ## Carry the white stone
 The Ground of the Unplaced | 6 | 2
-A daughter of the poor branch died keeping a pass open in winter. Carry her stone to the pass before her rich cousins bury her beside their gate tonight to bring the capital nearer for their visits to court.
+A young woman from the poor branch of the family died keeping a mountain pass open in winter. Where she lies can shorten a road. Take her gravestone to the pass before her rich cousins bury her by their gate tonight to shorten their trips to court in the capital.
 - Her mother accepted a house from the cousins. They have men at the door ready to turn her out if the stone leaves.
 - The dead woman left instructions to be buried on the other side of the pass beside the man who fought her there.
 - The pavers refuse to go up in falling snow. The last man to come down reports six travellers stranded above the trees.
 
 ## Keep the road beneath them
 The Court of the First Mile | 8 | 3
-A city has broken its treaty with the Duanmu. The judge has begun rolling up the road to its gates. Hold down the near end until the refugees on the last mile reach safety or they will be shut inside the roll.
+Refugees are still on the last mile of road outside a city that broke its treaty with the Duanmu. The judge is already rolling the road up like a carpet. Hold the near end down until they're clear or they'll be trapped inside.
 - The city's cavalry are riding among the refugees in stolen clothes. A woman points out the officer who burnt her street.
 - The refugees have turned back to fetch a litter of sick men. The judge will wait if someone puts their hand between the folds beside hers.
 - The far end has caught fire. The pavers can cut away the burning stretch if the last families abandon their carts and run.

@@ -113,7 +113,7 @@ To earn a Mender's patch, turn a torn boat from Reed Landing into a sound roof f
 
 ## A fire for the newcomers
 The Long Bench of the Splinters | 6 | 2
-To earn a kettle, find work for six runaways from the wall before their third night here ends. At dawn they lose the protection of guests. Their pursuers offer a horse for each one the cooks turn away.
+Six runaways from the wall lose their protection as guests at dawn after their third night here. Find them all work before then and earn your own kettle. The men following them offer the cooks a horse for every runaway they turn away.
 - The men from the wall have bought every hide in camp. The only work the runaways know is how to turn a hide into a boat.
 - One runaway used to weigh the others for sale. They want him sent back. He is the only one who knows which fort bought their families.
 - The oldest woman offers a cook her marriage braid in pledge for her work. Her husband rides with the pursuers and will challenge the cook.
@@ -178,14 +178,14 @@ A friend of {master} has promised to stand last in the practice line and take th
 # Duties
 ## Count the chips in the bowls
 The Birch Steam | 3 | 1
-A whole kettle of supper goes missing every evening. The cooks suspect the Spare Bowls, who offer a second helping for a false name. Count the matching chips on the rims before the bowls go back into the wash.
+The cooks lose a whole kettle of supper every evening. They suspect the Spare Bowls are handing out second helpings to people who give false names. Count how many bowls have matching chips in the rims before anyone washes them.
 - The head cook sends the names to a clerk who gets a stove for every family he reports settled. The cook keeps one in six and offers {name} a warm bed for silence.
 - A girl with two chipped bowls feeds an old man who lost his teeth on dried fish. He can still swallow the glue cook's broth.
 - A helper has rubbed the chips smooth to save her friends from a beating. She offers to name the man who gives out the bowls if the others can go free.
 
 ## Find a spoon for supper
 The Hiring Pot | 2 | 1
-A guest lent his only spoon to a hungry arrival and took a blue friendship braid as surety. Get the spoon back so the two can keep their friendship free of debt before the cook calls them to court.
+A guest lent his only spoon to a hungry newcomer, who left a blue braid of friendship as a pledge to return it. Recover the spoon before supper so the two can stay friends without a debt between them or the cook taking them to court.
 - The lender has been here three days and wants to be somebody's friend on the fourth. He will give away the spoon to keep the braid.
 - The spoon went into the glue pot. The boiler will stop the work to fish it out if somebody pays him for the spoiled batch.
 - The borrower has gone. A friend says he needed the braid to show the men hunting him that he has somebody here to avenge him.
@@ -206,7 +206,7 @@ Six archers fled the Cranes rather than dance before battle. White arrows have a
 
 ## Pass the white fire on
 The Sand Sledges | 7 | 3
-A charge has jumped from the practice line to the iron tyres of a kettle cart. Join hands and carry the fire to the sand before the driver loses his grip on the shafts and the whole ring takes the charge.
+Lightning has jumped from the line of people practising together to the iron rims of a kettle cart's wheels. Join hands and pass the charge down into the sand before the driver lets go of the shafts and everyone in the ring gets struck.
 - A Mender lies under the cart holding a cracked axle together. Pass the charge through the iron and he will take the full force.
 - The nearest sledge is already full of hot glass. The last person in line must run to the next one without letting go of a hand.
 - The driver recognises the man who sold him at the wall. He wants the man next to him in the line and refuses every other hand.

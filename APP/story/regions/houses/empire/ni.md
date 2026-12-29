@@ -166,7 +166,7 @@ The duke who helped build the second dyke was promised land for every year he wo
 
 ## A last wash
 The Drovers' Rest | 2 | 1
-An old hand is dying with clay on his face. He promised to roof his daughter's house and the Ni forbid washing until the work is done. Help {master} get him washed before his daughter arrives tonight.
+A dying worker still has clay on his face because he promised to roof his daughter's house and the Ni forbid washing until the job is done. Help {master} finish the roof and wash him before his daughter comes tonight.
 - The roof is sound. He meant the promise to include a home for her husband, whom the family cast out.
 - The daughter took off the last tile herself. She believes her father will stay alive as long as he has work to do.
 - His crew finished the roof this morning. He has been waiting for somebody to wash him who will see the bruises his foreman left.
@@ -181,7 +181,7 @@ A Ni bride says she has given her husband the bank her brothers defend. They hav
 # Duties
 ## Carry the figures home
 The Hill of Small Faces | 3 | 1
-Six soldiers have come back to Wallow after twenty years away. Match each to the clay figure made when they left as children and carry it to their parents before the welcome feast.
+Six soldiers have returned to Wallow after twenty years away. Their parents are waiting for the clay figures made of them when they left as children. Work out which child grew into which soldier and deliver the figures before the welcome feast.
 - One mother has come for twins. Her only surviving son begs {name} to bring both figures so he can break the news at home.
 - A soldier refuses to go home because her parents sold her place in the family to a rich orphan. Both daughters want the figure.
 - A father broke the clay face when his son deserted. The son won his pardon in battle and wants his father to make it good.
@@ -209,7 +209,7 @@ A boat carrying the bones of the younger Ni line to higher ground has sunk off t
 
 ## Break the duke's dyke
 The Grandmother's Ford | 8 | 3
-The upper dyke has burst. Cut through the second one at the old spillway before the flood reaches Wallow. The duke's heirs have brought armoured men to save their fields on the far side.
+Wallow will flood unless you cut through the second dyke at the old spillway before the water from the burst upper dyke reaches town. That will flood the fields on the far side instead, and the duke's heirs have brought armoured men to save them.
 - The heirs have opened their own sluice to take the flood. Their men need help holding it against tenants who will lose everything.
 - The old duke himself stands in the cut. He built it with Ni Popo and forbids the cut until his grandsons get clear of the flood.
 - A hundred villagers have taken refuge in the dry spillway. The captain offers his horses to carry them out if the Ni surrender the bank to him.

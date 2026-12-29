@@ -104,7 +104,7 @@ Leaves: He teaches the pupil to take his mark off their breastplate and listens 
 # Tests
 ## The last climb
 The Old Rope | 6 | 2
-To earn a hammer, fit four smooth plates to a retiring horse on the summer ride to the hill. Lead it up to its own pasture without a stumble while the rider makes a speech about their years together.
+A horse is retiring to its own hillside pasture on the summer ride. Fit it with four smooth iron shoes and lead it up without a stumble while its rider gives a speech about their years together. That earns you a smith's hammer.
 - The old rider has learnt a speech that takes a whole day. The horse can stand for an hour at most before the heat gets to her.
 - A dealer has paid the rider to turn the horse aside halfway up. He has six mares ready to go down disguised as working ponies.
 - A young smith has put a call into one of the plates as a joke. He can draw the mare down the hill but cannot get her to stop.
@@ -169,7 +169,7 @@ The company laid a rider out on his right side in the grass this morning. His ol
 
 ## A plate for the wedding coat
 The Low Forges | 5 | 2
-The wedding of Temurbek's heir settled a blood claim with Red Threshold. Now a plate has fallen from his wedding coat, showing a fresh challenge stitched underneath. Find the embroiderer for {master} before the bride's brothers come to dine.
+The marriage of Temurbek's heir settled a feud over a killing with Red Threshold. Now a plate has fallen off his wedding coat and there's a fresh challenge to fight stitched underneath. Find whoever did the stitching for {master} before the bride's brothers come to dinner.
 - The heir sewed it himself to keep his father from seeing it until the wedding was over. He asks for a hammer and two witnesses.
 - The bride has stitched the challenge that killed her first brother into both their coats. She wants the couple to wear it in memory of him.
 - The embroiderer was paid to start a new quarrel. She will name the buyer if the armoured riders bring her sister out of his tent first.
@@ -177,7 +177,7 @@ The wedding of Temurbek's heir settled a blood claim with Red Threshold. Now a p
 # Duties
 ## Set the six shoes out
 The Six Gaps | 3 | 1
-Horse dealers at Thousand Poles seized six anvil carts when a smith reclaimed his retired mare. At every move their six owners find Temurbek's challenges outside their tents. Give the courier six shoes before he leaves or the dealers can claim he withdrew.
+Dealers at Thousand Poles seized six anvil carts when a smith took back his retired mare. At every stop the six owners find horseshoes outside their tents challenging them to fight. Give the courier six shoes before he leaves or the dealers can say Temurbek withdrew his challenges.
 - One owner has died. His widow says the challenge passes to her and the courier will have to fetch a shoe she can lift.
 - The dealers have sent a cart back as a wedding gift. Its old owner will take it as payment if nobody tells the bride.
 - The courier has worn out his own horse making the journey. He asks for four of the six shoes to get her there.
@@ -191,14 +191,14 @@ Six old riders have come to practise speeches for their horses' last climb. Thei
 
 ## Follow the sound nails
 The Iron Blanket | 5 | 2
-A guard came back on foot after the Soft Nail Men changed his new shoe nails for ones that bend. The judge will take his smith's hammer at sunset unless somebody finds the sound nails. Follow the rattle of the thieves' bags.
+A guard had to walk home because the Soft Nail Men swapped his horse's new shoe nails for ones that bend. The judge will take away the smith's hammer at sunset unless you recover the good nails. Listen for them rattling in the thieves' bags.
 - The keeper of the retirement hill supplies the soft iron. He sells the good nails for oats because the smiths have sent twice as many horses as they paid for.
 - The guard sold the nails himself to pay for a night at knucklebones. He has hired two friends to lead the search into a tent full of sleeping archers.
 - The smith used soft nails from the start to bring the rider back for a second set. He is calling the good ones out of the thieves' bags to hide the count.
 
 ## Get the challenge answered
 The Great Anvil | 4 | 2
-A captain laid a shoe open side out before the bride from Red Threshold for calling him a liar. She has accepted. Bring them to the judge before either draws a weapon or the wedding peace between the two camps will end tonight.
+The bride from Red Threshold called a captain a liar, so he laid a horseshoe open side out before her to challenge her to a fight. She's accepted. Get them to the judge before either draws a weapon or the wedding peace between the camps ends tonight.
 - The bride named him in a letter to her brother, the keeper of blood claims. The captain will withdraw the challenge if he gets the letter back unopened.
 - The bride has asked her husband to take her place. The captain will not strike his khan's heir and wants to be given a way to lose with honour.
 - A smith has called the shoe round with a tug of his hand. The captain laid it down for repair and is too proud to say so now.

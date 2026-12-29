@@ -109,7 +109,7 @@ Leaves: She shuts her right eye while they pack and tells them where they left t
 # Tests
 ## One camel twice
 The Guest's Strong Room | 6 | 2
-To become a Welcome Guest, steal a dealer's finest riding camel under yesterday's notice and sell it back before he leaves. He must be pleased enough to recommend a second visit in writing.
+A dealer had notice yesterday that his finest riding camel would be stolen. To earn the title of Welcome Guest, steal it and sell it back before he leaves. He must be pleased enough to put in writing that he'd recommend another visit.
 - The dealer has bought a finer beast since the notice came. It belongs to his wife until he makes the last payment and she is looking forward to a ride.
 - He wants the beast taken very badly. A collector is waiting at the gate for the tax on the gold in the saddle.
 - The camel will go anywhere with a certain mare. Her owner offers to lead the way in exchange for a little private time among the bales.
@@ -117,7 +117,7 @@ To become a Welcome Guest, steal a dealer's finest riding camel under yesterday'
 
 ## A civil road
 Well of Three Prices | 8 | 3
-To become a Friend of the Family, name the one thing to take from a caravan of eighty beasts. Serve notice today and get every rival thief to withdraw in writing by evening or the house must cover tomorrow's losses.
+The house must pay for tomorrow's losses if rival thieves rob a caravan of eighty beasts. To become a Friend of the Family, choose just one thing to steal, give the caravan notice today and get every other thief to promise in writing by evening to stay away.
 - Hungry guards ate the grain they meant to steal tomorrow. The cook will conceal the loss if the candidate pays for their supper.
 - The rival thieves joined as passengers. They will withdraw if the lead driver gives them his shadow. Without it he cannot prove his identity at the border.
 - A gang has served notice on the driver for his wedding ring. He refuses to part with it and has sent for his brothers with bows.
@@ -167,7 +167,7 @@ An admirer has put a padlock up for sale with a love letter from {master} caught
 
 ## Obtain a reference
 The Divided Kid | 3 | 1
-A thief stole the cook's appetite yesterday. Now he cannot taste the roast for tonight's feast. Get a written introduction to the thief for {master} before the cook loses his post. He refuses to write on an empty stomach.
+A thief stole the cook's appetite yesterday and now he can't taste the roast for tonight's feast. {master} needs a written introduction to the thief before the cook loses his job. Get one somehow, because the cook refuses to write on an empty stomach.
 - The cook gave his appetite to a sick relative. He wants the gift entered as a theft so his wife will forgive him.
 - The thief sits at the head of the table. He offers the appetite back for the cook's job and will take the letter as his reference.
 - The cook lost his appetite after tasting spoiled meat. The butcher invented the theft and will pay to keep the cook away from the guests.
@@ -182,35 +182,35 @@ Someone is selling a stolen shadow at sunset. Master Bu lost his years ago. Meas
 # Duties
 ## Deliver a grateful refusal
 The Unmolested Guest | 2 | 1
-A guest has offered his entire fortune for tomorrow's robbery. The house refuses to leave anyone penniless. Get his mark on the refusal before dinner or his family will hold the house responsible for anything missing tonight.
+A guest wants the house to rob him of everything he owns tomorrow. The house won't leave him penniless. Get him to put his mark on the written refusal before dinner or his family will blame the house for anything that goes missing tonight.
 - The fortune is a debt of eighty gold. The guest has written a transfer on the back and the bearer will owe it once he signs.
 - He is a mourner by trade. He calls his memories of funerals his fortune and wants them gone before he has to bury his wife.
 - His relatives have gathered to see what he still has. They offer to double the fee for a reading before he puts his mark down.
 
 ## Return the extra hump
 Well of Three Prices | 4 | 1
-Yesterday's notice named a camel with one hump. Today a Caller took a beast with two. Find its owner before the caravan leaves or the Caller must pay for a trained riding camel.
+A Caller gave notice yesterday that a camel with one hump would be stolen. Today a Caller took one with two humps instead. Find the owner of the wrong camel before the caravan leaves or the Caller must pay for a trained riding camel.
 - The owner has had to carry his passenger on a baggage mule. He refuses to sign for the camel until the Caller refunds the fare.
 - Twins claim the same camel. Their mother says it will go to its owner if released. Both have filled their pockets with dates.
 - A travelling player hid his costumes under the saddle. He begs for time to remove them before the owner finds his missing wedding coat among them.
 
 ## Guard the second price
 The Guest's Strong Room | 6 | 2
-A merchant paid the second price for a night watch and received nine notices for his one good rug. Guard it until dawn or the house must buy him another. He offers an extra fee for every hour of singing.
+A merchant paid the second price for a night guard and now has nine warnings that thieves mean to take his one good rug. Guard it till dawn or the house owes him a new one. He'll pay extra for every hour you sing.
 - The rug begins to roll up from the far end. A weaver has served notice for the one mistake in the pattern and is pulling the thread.
 - The merchant offers silver for each thief let inside. He wants a thief to open his brother's strongbox and has brought a chest of snakes to test their nerve.
 - All nine notices bear the same seal. The merchant's sons want him watching the rug while they empty his warehouse across the road.
 
 ## Serve the wind its letter
 The Stolen Breeze | 5 | 2
-A village in the northern pass needs its stolen wind to carry funeral ashes tomorrow. Serve notice today on its present owner or the mourners must wait another year. The names of the first twelve owners are on the wall.
+A village in the northern pass needs its stolen wind back to carry funeral ashes tomorrow. The first twelve owners' names are on the wall. Find out who owns it now and give them notice today that it's being taken back or the mourners must wait another year.
 - The last owner died in the chamber. His widow will accept the letter if someone braves the wind to bring his body out.
 - The wind bought its freedom with a cargo of snow. It will accept the letter outside if the guards open all four gates in a sandstorm.
 - The twelve owners sold their shares to a man whose wife died crossing the windless pass. He has sworn to kill the next Caller.
 
 ## Stop the second robbery
 Well of Three Prices | 9 | 3
-A caravan paid the third price for protection after one agreed robbery. Now a rider brings its receipt tied to a severed rein. Catch the caravan before the salt flats and recover the second haul or the Friend who signed stays hostage.
+A caravan paid the third price to be robbed just once. Now a rider has brought back the receipt tied to a severed rein. Catch the caravan before the salt flats and recover what the second thieves took or the Friend who signed the receipt stays hostage.
 - Riders have taken the water skins. They need water for their wounded and offer gold that will buy nothing on the salt flats.
 - A disciple stole the guards' wages after taking the agreed silk. The guards have caught him and will hang him unless the silver turns up.
 - The second haul was a line of men sold to a labour broker. The driver cut them loose. The broker brings a deed and a cart of iron collars.

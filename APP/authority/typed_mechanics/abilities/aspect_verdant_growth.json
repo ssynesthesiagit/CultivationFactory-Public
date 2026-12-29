@@ -385,10 +385,14 @@
       "label": "Half Cover",
       "effects": [
        {
-        "type": "ac_bonus",
+        "type": "ongoing",
+        "condition": "sheltered",
+        "condition_label": "Shelter: Half Cover",
         "applies_to": "target",
-        "flat": 2,
-        "duration": "until_start_of_your_next_turn"
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+         "cover": 2
+        }
        }
       ]
      },
@@ -398,7 +402,8 @@
        {
         "type": "temp_hp",
         "applies_to": "target",
-        "formula": "pb"
+        "formula": "pb",
+        "duration": "until_start_of_your_next_turn"
        }
       ]
      },
@@ -1562,7 +1567,10 @@
          }
         ]
        }
-      ]
+      ],
+      "choose": true,
+      "count": 1,
+      "within_ft": 60
      }
     ]
    }
@@ -2123,7 +2131,11 @@
     "type": "if_target_state",
     "states": [
      "near sow living claim",
-     "inside grove domain: court of root and branch"
+     "near living medium",
+     "outdoors",
+     "natural wood",
+     "wielding staff,bow,spear,fan",
+     "verdant_incarnation"
     ],
     "effects": [
      {
@@ -2221,7 +2233,7 @@
     "event": "creature_turn_start",
     "by": "enemy",
     "subject": [
-     "marked",
+     "marked Growth Mark",
      "near sow living claim"
     ],
     "effects": [
@@ -2299,10 +2311,14 @@
          "label": "Half Cover",
          "effects": [
           {
-           "type": "ac_bonus",
+           "type": "ongoing",
+           "condition": "sheltered",
+           "condition_label": "Shelter: Half Cover",
            "applies_to": "target",
-           "flat": 2,
-           "duration": "until_start_of_your_next_turn"
+           "duration": "until_start_of_your_next_turn",
+           "rule": {
+            "cover": 2
+           }
           }
          ]
         },
@@ -2312,7 +2328,8 @@
           {
            "type": "temp_hp",
            "applies_to": "target",
-           "formula": "pb"
+           "formula": "pb",
+           "duration": "until_start_of_your_next_turn"
           }
          ]
         },

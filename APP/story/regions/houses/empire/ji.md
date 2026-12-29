@@ -110,7 +110,7 @@ Leaves: He rows the pupil to the far bank and tells them in his ordinary voice h
 # Tests
 ## The widow's correction
 The Lives in Silk | 4 | 1
-To become a Keeper, settle which account of a dead man's last journey his family may play at the burial. His widow says he came home. His brother says he took the boat and fled instead. Both claim to remember the crossing.
+A widow remembers her husband coming home on his last journey. His brother remembers him taking a boat and running away. Both say they remember the crossing. To become a Keeper, decide which memory the family may play at his burial.
 - The widow mistook another wife's memory of a homecoming for her own. The boatman has the unused return fare and fears what its return will do to her.
 - The brother pushed him into the river and rowed away. A ferryman pulled him out alive and took him home by a back channel.
 - He stopped at home long enough to take his uniform off. His widow wants to keep his pension and begs the Keeper to end the account there.
@@ -118,7 +118,7 @@ To become a Keeper, settle which account of a dead man's last journey his family
 
 ## A commission from the army
 The Hall of the Rest | 6 | 3
-Earn a seat at the family table by hearing a general's request for the last night of the lost city. Decide who may hear it before his troops sail and stand beside the player if they perform.
+A general wants a musician to play the memory of the lost city's last night. To earn a seat at the family table, hear his request and decide who may listen before his troops sail. If the musician plays, stand beside them.
 - He wants his officers to feel what their own families will suffer in a siege. One captain has orders to kill the player at the first note.
 - His men are survivors of the city. They want the names of the neighbours who opened the gates so they can take revenge on their children.
 - His daughter is the player. She has refused him twice and his guards have brought a warrant for her arrest if she refuses again.
@@ -158,14 +158,14 @@ The judge asks the accused to tell the court what they remember. He calls a pers
 # Asks
 ## The borrowed lullaby
 The Kitchen of Hands | 3 | 1
-A visiting lord claims the lullaby a cook signs to her grandson belongs to his family. Before he takes the boy away as kin, {master} asks {name} to find who taught her the words.
+A visiting lord claims the lullaby a cook teaches her grandson in signs belongs to his family. He means to take the boy away as a relative. {master} asks {name} to find out who taught the cook the words before he takes the child.
 - The lord's mother worked beside her in the siege. The cook will show the words they invented together if he admits his mother worked for wages.
 - She learnt it with her hands on a string at his wife's funeral. The player kept the silk and will bring it for the price of a new one.
 - The boy taught her. He ran away from the lord's household and will explain why only after the kitchen doors are barred.
 
 ## A last crossing together
 The Listening Landing | 4 | 2
-Two old boatmen want to share the memory of the crossing on which they fell in love. One has begun to forget the other's face. Help {master} get them both to the string before the last ferry leaves for winter.
+Two old boatmen want to relive the ferry crossing where they fell in love while one can still remember the other's face. Help {master} get them both to the string that plays the memory before the last ferry leaves for winter.
 - Their sons have taken away the oars because they fear losing the ferry if the old men marry. They watch both banks.
 - One boatman has borrowed the memory from his dead twin. He begs {name} to let him keep it until his companion dies.
 - The boat in which they met is breaking up against the landing. Neither man will come ashore until the other's name is cut free of the prow.
@@ -180,21 +180,21 @@ A page naming the people who gave the prince his victory has been cut from the s
 # Duties
 ## Carry the right book home
 The Lives in Silk | 3 | 1
-Two brides of the same name married on the same day. Their grandchildren have requested different wedding memories for tonight's rites. Match each reel to its household before the last boat leaves.
+Two women with the same name married on the same day. Their grandchildren need the memories of those weddings for tonight's rites, and each wedding is recorded on a separate reel. Work out which reel belongs to which family before the last boat leaves.
 - Both brides wore the same hired gown. The seamstress remembers which one asked for the sleeves to be shortened to show her bracelets.
 - One bride fled before the vows. Her sister stood in for her and wants the reel destroyed before the husband hears it.
 - The women married each other. Their sons quarrelled over the estate and each wants the whole wedding for his branch alone.
 
 ## Find the missing name
 The Court of the Lost City | 2 | 1
-A family has brought its grandmother home for burial. Her old street is missing from the pebble plan. Find where she lived before the mourners scatter her ashes in the river and lose their claim to a grave.
+A family has brought their grandmother home for burial, but the map made of pebbles leaves out her old street. Find where she lived before the mourners give up and scatter her ashes in the river. Once they do, they'll lose their claim to a grave.
 - She lived on a houseboat. Her neighbours will give her the old riverbank if the family brings the boat's name board.
 - The elders took up the street because the prince's soldiers lodged there. Its last resident wants every house put back before she speaks.
 - She used to collect rent for a family that escaped early. The tenants laid their street under a new name to keep her from finding them.
 
 ## Stop the hands in time
 The Night Pavilion | 4 | 2
-A hundred soldiers have come to honour the woman who played them home from war. They mean to applaud together when she finishes. Stop them before the noise startles the listeners still living through the battle.
+A hundred soldiers plan to clap together to thank the woman who played them home from war. Some listeners will still be reliving the battle when the music stops. Keep the soldiers from applauding or the sudden noise will frighten those listeners.
 - The captain has made the first clap a signal to arrest the player for desertion. His men believe they are giving thanks.
 - A soldier's mother promised to clap so her blind son could find her in the crowd. She needs another way to call him.
 - The player asked for applause to drown the words of an officer begging for his life. His widow has waited ten years to hear them.
@@ -208,7 +208,7 @@ A line of drying silk has caught round a passing boat's mast. Each pull is teari
 
 ## Guard the player on the bridge
 The Bridge of Bows | 8 | 3
-Two armies have agreed to hear the memory of a village they fought over. Guard the player in the middle of the bridge until both commanders have heard the villagers name the men who set fire to their homes.
+Two armies have agreed to listen as a musician plays the memories of a village they fought over. Guard the musician on the bridge between them until both commanders hear the villagers name the men who burnt their homes.
 - Both commanders gave the order. Their archers will shoot together when the first villager speaks unless the bowmen hear their own families among the voices.
 - The villagers fired their own houses to drive out the troops. Their sons are under the bridge with axes to stop the account reaching the tax collector.
 - The player recognises her brother's voice giving the order and stops. The two armies begin to advance to seize the silk for themselves.

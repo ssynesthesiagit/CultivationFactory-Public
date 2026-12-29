@@ -69,10 +69,10 @@
     "self": "focused",
     "effects": [
      {
-      "type": "movement",
+      "type": "rider_step",
       "applies_to": "self",
       "distance_ft": "half_speed",
-      "no_opportunity_attacks": true
+      "no_oa_from_target": true
      }
     ]
    }
@@ -885,11 +885,16 @@
    "modifies": null,
    "trigger_reading": {
     "kind": "creature_acts",
-    "range_ft": 60,
+    "range_ft": 30,
     "where": {
      "item": true,
      "by": "enemy"
-    }
+    },
+    "economies": [
+     "ACTION",
+     "BONUS_ACTION",
+     "REACTION"
+    ]
    }
   },
   "cost": [
@@ -902,7 +907,7 @@
   ],
   "range": {
    "kind": "feet",
-   "feet": 60
+   "feet": 30
   },
   "duration": {
    "kind": "instant",
@@ -947,6 +952,39 @@
      }
     ],
     "on_fail": []
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.scoundrel.core_conceptual_robberies#grand_switcheroo"
+    ],
+    "from_cl": 12,
+    "set": {
+     "activation": {
+      "economy": "reaction",
+      "trigger": "A creature within Empty-Sleeve range uses an item",
+      "requirement": null,
+      "modifies": null,
+      "trigger_reading": {
+       "kind": "creature_acts",
+       "range_ft": 60,
+       "where": {
+        "item": true,
+        "by": "enemy"
+       },
+       "economies": [
+        "ACTION",
+        "BONUS_ACTION",
+        "REACTION"
+       ]
+      }
+     },
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     }
+    }
    }
   ]
  },
@@ -2980,7 +3018,12 @@
      "where": {
       "by": "enemy",
       "item": true
-     }
+     },
+     "economies": [
+      "ACTION",
+      "BONUS_ACTION",
+      "REACTION"
+     ]
     }
    ],
    "trigger_events": null

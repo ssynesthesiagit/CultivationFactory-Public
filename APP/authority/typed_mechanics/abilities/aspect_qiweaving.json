@@ -2154,7 +2154,6 @@
     "type": "unweave_patterns",
     "radius_ft": 120,
     "creatures": true,
-    "hostile": true,
     "count": "pb",
     "check": {
      "name": "Qiweaving Check",

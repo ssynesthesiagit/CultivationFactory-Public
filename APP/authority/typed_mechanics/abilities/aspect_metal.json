@@ -718,7 +718,11 @@
       ]
      }
     ],
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "obscured": "light",
+    "visual": {
+     "obscured": "light"
+    }
    }
   ]
  },
@@ -1460,10 +1464,6 @@
   },
   "effects": [
    {
-    "type": "rider_choose_area_recipients",
-    "applies_to": "area"
-   },
-   {
     "type": "save",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -1497,7 +1497,17 @@
       "duration": "instant"
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
+   },
+   {
+    "type": "zone",
+    "applies_to": "area",
+    "name": "Razor-metal",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "difficult": "all"
    }
   ]
  },
@@ -3824,7 +3834,8 @@
   },
   "target": {
    "text": "One Bloodied enemy",
-   "kind": "any_creature"
+   "kind": "enemy",
+   "requires_state": "bloodied"
   },
   "effects": [
    {

@@ -110,7 +110,7 @@ Leaves: He sets a small white stone at the last place where they put a heel wron
 # Tests
 ## Company for the hour
 The Headache Pavilion | 4 | 2
-To become a Second Mouth, drink for a sick merchant through six formal calls. After each host drinks, decide how much the merchant can bear. He must walk to his chair this evening or his partners will replace him.
+A sick merchant must make six formal visits. After each host drinks, judge how much the merchant can manage and drink the rest for him to earn the title of Second Mouth. If he can't walk to his chair tonight his partners will replace him.
 - He clutches his left temple in pain. Friends take it for a summons and crowd in to offer him still more wine.
 - The first caller insists on drinking the whole cup himself. His daughter says another swallow will kill him, and he knows it.
 - The merchant can walk. His partners owe him the rents of a village for each day of illness and he wants another day.
@@ -175,7 +175,7 @@ A pink lily grew where a court taster died saving {master}. His widow wants its 
 
 ## A meeting at the bench
 The Kitchen of Two Doors | 4 | 1
-A cook and a taster accused of poisoning their guest must stay apart until the hearing. At the taster's request {master} sends their wedding ring back under the kitchen bench. Get it to the cook before the guards return.
+A married cook and taster stand accused of poisoning a guest. The guards must keep them apart until the hearing. The taster has asked {master} to return their wedding ring to the cook. Pass it under the kitchen bench before the guards return.
 - The cook thinks the engagement is over. She will confess to save her intended unless somebody tells her the ring was sent for safekeeping.
 - The taster pawned the real ring. The cook knows the copy by its weight and will demand the name of the pawnbroker.
 - The cook has already sworn they never met. A guard who saw the exchange offers to forget it for the ring itself.
@@ -204,14 +204,14 @@ Two chairs have met at the bend between poisonous lilies. One passenger is going
 
 ## Take delivery of a will
 The Testament Pantry | 6 | 2
-The court cook died on the road. His eldest daughter inherits his tasting fee if she witnessed his last supper. Before his creditors arrive, take his last recipe and check her account of where the host sat against the seating plan.
+The court cook died on the road. His eldest daughter gets his tasting fee if she saw his last supper. Take his last recipe and ask where the host sat. Compare her answer with the seating plan before the creditors arrive.
 - She points to the kitchen stool. The man who sat at the high table was paid to drink first and has come for his wages.
 - She was there, but she sat in her sick father's place. A creditor saw her and will claim her wages against her father's debts.
 - The cook staged his death to escape his debts. His daughter will show where he hides if the house protects her from him.
 
 ## Accept the twelfth invitation
 The Hall of Acceptances | 8 | 3
-The Shogun has offered safe passage to the supper at Hoshigura if his envoy drinks with us today. Open the box with two lids and drink first for the house. Without his seal our cooks travel as prisoners.
+Our cooks must travel to supper at Hoshigura as prisoners unless we get the envoy's seal. The Shogun promises safe passage if his envoy drinks with us today. Open the box with two lids and take the first drink on behalf of the house.
 - One lid conceals a written order to poison the host. The envoy begs for a signed account of his obedience to take home.
 - The Shogun himself is dressed as a chair bearer. The envoy points him out because the treaty will fail if his lord is served last.
 - The envoy has lost his seal to the captain charged with arresting the cooks. The captain offers it back for a drink from the host's cup.

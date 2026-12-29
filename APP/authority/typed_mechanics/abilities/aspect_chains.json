@@ -2292,7 +2292,8 @@
   "activation": {
    "economy": "action",
    "trigger": null,
-   "requirement": null
+   "requirement": null,
+   "needs_target": "flying"
   },
   "cost": [
    [

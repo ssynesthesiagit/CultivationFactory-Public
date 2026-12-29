@@ -119,7 +119,7 @@ To win a Keeper's hood, find an oak willing to give a beam for the roof of the t
 
 ## The division of a stag
 The Table for Two | 6 | 2
-To sit beside the woods, divide a stag killed on the last day of a feud. The chiefs of two clans each want the head for a father's grave. Get them to eat together before their armed sons come home.
+Two clan chiefs each want the head of a stag for their father's grave. It was killed on the last day of their feud. Earn your place beside the woods by dividing the stag and getting the chiefs to eat together before their armed sons return.
 - The fathers were brothers. Their sister will take both heads of household to the same grave if they acknowledge her share of the land.
 - One clan sold its right to the head to buy rice. Its chief will fight to keep his sons from hearing how poor they are.
 - The stag was the companion of a dead hunter. His widow has brought his will asking that the pair be buried together.
@@ -159,7 +159,7 @@ The judge seats the accused and the injured party on either side of the same roo
 # Asks
 ## A place in the high branches
 The High Graveyard | 4 | 2
-The bough carrying the mother of {master} has split. Before the wind rises, {master} asks {name} to persuade one of her living brothers to give her the fork he reserved for his own burial.
+The branch where the mother of {master} lies buried has split. Before the wind rises, {master} wants {name} to persuade one of her living brothers to give her the fork in the tree he's been saving for his own burial.
 - Her eldest brother will give up his fork if the house restores the orchard she took from him to pay for it.
 - Her youngest brother will agree if he can be brought up once to take back the letter he put into her sleeve.
 - All the brothers have sold their places to a rich side branch. The buyer will take a place at the family table instead.
@@ -188,7 +188,7 @@ A foundling raised by the tanners is marrying into the Ximen tonight. Find the p
 
 ## Take down a father's coat
 The High Graveyard | 3 | 1
-A dead man left his best coat to whichever of his children came home first from the hunt. Bring it down and give it to the winner before the brothers set off again in the morning.
+A dead man promised his best coat to the first of his children to come home from the hunt. Find out which brother got back first and bring the coat down for him before they leave again in the morning.
 - The elder came home carrying the younger, who was wounded. The younger claims his own feet touched the threshold first.
 - The lining holds a deed to the younger son's farm. The elder will sell it tonight if he gets the coat.
 - Their father sits holding the coat shut. He tells {name} that a daughter came home before either son and has just been turned away.

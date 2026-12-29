@@ -111,7 +111,7 @@ Leaves: She buys back every coin the pupil made at her furnace and melts them to
 # Tests
 ## The last man paid
 The Court of the Balance | 4 | 1
-To carry the purse, pay the men who sank a new shaft. One man died between the last stroke of his pick and the count. Find who has the right to his wages before the crew goes down again.
+One miner died just after his last blow with the pick, before anyone counted the crew for payday. To earn the right to carry the purse, pay everyone who dug the new shaft and find out who should get the dead man's wages before the crew goes down again.
 - His wife sold his last day's pay for medicine. The buyer is the surgeon who refused to come down until the man could pay.
 - He left everything to his mate below. The mate has died too and both families are coming up the stairs.
 - His debt ended at noon. The foreman says he died at eleven. The dead man calls up that he heard the noon bell.
@@ -119,7 +119,7 @@ To carry the purse, pay the men who sank a new shaft. One man died between the l
 
 ## A price for the new gallery
 The Dead Men's Claim | 7 | 3
-To dine with the partners, buy a passage through the ground of the dead to a fresh seam of copper. The mint has two days' metal left. Get the terms accepted by the living crew before dusk.
+The mint has enough metal for just two more days. To dine with the partners, buy the right to dig through land belonging to the dead to reach a new seam of copper. Get the living miners to agree to the terms before dusk.
 - The dead want their children freed from the mine debts. The clerk who owns the debts will exchange them for a share of the seam.
 - The dead will open the way only through a gallery flooded with brine. The crew demand wages for their widows before they go in.
 - The dead ask to be moved into the family tomb. The main line will surrender a vault if the new partner gives up their own burial place.
@@ -159,14 +159,14 @@ The judge weighs the accused with everything they brought up. She hears the use 
 # Asks
 ## A wedding weight
 The Guests' Balance | 3 | 1
-A bride of the younger line came to the house wearing her mother's jade. She leaves tonight a pound lighter and the groom accuses her maid of theft. Account for the missing jade before {master} must surrender the maid to him.
+A bride from the younger branch of the family arrived wearing her mother's jade. Tonight she weighs a pound less and the groom says her maid stole the jade. Find out where it went before {master} has to hand the maid over to him.
 - The bride sold it to pay for the maid's freedom. The groom has kept the money and can be made to show his purse.
 - Her mother wore the same jade out at noon. The keeper of the balance is her brother and will open the book only for a partner.
 - The groom replaced the jade with glass to pay his debts. A glass cutter at the gate recognises the beads and demands his fee.
 
 ## The heat in a coin
 The Buyers' Steps | 4 | 2
-A winter's pay went out in coins made to warm a soldier's hands. Now the money burns through leather. Bring {master} the first coin cast to undo the charm before the guards boil the drinking well cooling their purses.
+The guards received a winter's wages in coins meant to warm their hands. Now the coins burn through leather and the guards are cooling their purses in the drinking well. Bring {master} the first coin cast so the charm can be undone before the well boils.
 - A seller of gloves bought the first coin and keeps it in a brazier. He demands an order for a thousand pairs before he parts with it.
 - The heat comes from a caster working a double shift. He can draw it back if somebody pays his debt and lets him leave the furnace.
 - One guard took all the cold out of his sick wife and put it into the well. He begs {name} to let the men warm the water.
@@ -188,14 +188,14 @@ A cook bought a copper pot from the mint with her own pay. The partners claim sh
 
 ## Carry the names downstairs
 The Gallery of Uses | 3 | 1
-A crew lost their wages for breaking into a family tomb. Take the names on the coffins to the dead before payday. If the owners sold the ground to the mine, the crew can claim their pay.
+Miners lost their pay for digging into a family tomb. Copy the names from the coffins and take them down to the dead before payday. If the people buried there sold the ground to the mine, the crew can get their wages back.
 - A coffin holds the clerk who sold the ground twice. He offers to pay the crew if the living leave his children their house.
 - The oldest name belongs to a woman the Kui cast out. She will forgive the trespass if her name goes back in the register.
 - The dead bought the ground together to keep their widows housed above it. They want to hear who lives there now before they answer.
 
 ## Divert the salt water
 The Carriers' Stair | 6 | 2
-Brine has begun to pour down the public stair towards the mint. Open the old drain below the carriers' landing before it reaches the moulds and scalds the men pouring copper.
+The men pouring hot copper at the mint are about to be scalded. Salt water is running down the public stairs towards their moulds. Open the old drain below the landing where the carriers stop before the water hits the hot metal.
 - The drain runs through a lodging for sick miners. Their beds are too wide for the door and the porters are away.
 - A salt dealer plugged the drain to fill his drying pans. His guards have orders to hold the plug until the pans are full.
 - The iron pin holding the plug has rusted through. Whoever pulls it must stand waist deep in the first rush of brine.
@@ -209,7 +209,7 @@ A caravan has brought a hundred bars of silver for a Kui marriage. Take the bars
 
 ## Hold the granite road
 The Court of the Balance | 7 | 3
-A pier under the road that bears Kui Dezong has cracked. Get the people out from under it and hold the roadway up until the Weight can cross to the far side. He is too heavy to step into the court.
+Kui Dezong is crossing a raised road and one of its supports has cracked. He's too heavy to step down into the court. Get everyone out from under the road and hold it up until he reaches the other side.
 - The dead have taken out a pier to stop him reaching the mint. They want the mine below it closed before another load comes down.
 - A line of chained debtors is passing underneath. Their owner fled with the key and the smith needs both hands free to break the chain.
 - The only sound pier stands on the roof of the family tomb. Taking the whole weight there will crush the coffins and the mourners still inside.

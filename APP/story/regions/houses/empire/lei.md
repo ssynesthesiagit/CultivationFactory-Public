@@ -112,7 +112,7 @@ Leaves: She divides the last crop between them and gives the pupil the half she 
 # Tests
 ## The harvest promised twice
 The House of Rain Maps | 4 | 2
-To become a Keeper, allot the last jar of lightning to one of two farms the clerk promised a storm tonight. Get the other family through the season without losing its tenancy.
+A clerk promised two farming families a storm tonight and there's only one jar of lightning left. To become a Keeper, decide which farm gets the storm and help the other family get through the season without losing the right to farm their land.
 - The upper farm grows seed for both. Its owner has kept this quiet because his neighbour owes him for three years already.
 - The lower farmer will take a place on the hill instead of land. His wife shows the burns that forced him to leave it.
 - The farms were one until two sisters quarrelled. A single pole will serve both if they can bring themselves to pull down the dividing bank.
@@ -120,7 +120,7 @@ To become a Keeper, allot the last jar of lightning to one of two farms the cler
 
 ## A welcome for the hail
 The Red Threshing Floor | 6 | 3
-To earn a place at table, draw the hail away from the standing corn onto the red clay of the threshing floor. Clear it first. A wedding party has come out to dance and the storm is crossing the orchards.
+A wedding party is dancing on the threshing floor and hail is already sweeping across the orchards. Get the dancers off the red clay first. To earn a place at table, draw the hail onto the empty floor before it ruins the standing corn.
 - The bride has sworn to finish the dance in sight of her dead mother's house. She can see it from the family platform above the floor.
 - The groom's relations believe the hail is meant to drive them off in disgrace. They draw swords and demand the Collector come down to receive them.
 - The first stones are falling on the dancers already. The men at the poles have mistaken the flash of the bridal mirror for the signal.
@@ -160,7 +160,7 @@ Accuser and accused stand on opposite sides of the judge in the open hall. His d
 # Asks
 ## The hour before the funeral
 The Hall of Shares | 3 | 1
-A farmer who once stood a winter watch for {master} has died owing an hour of tax. Find someone to stand it before the funeral or the clerk will take his widow's only ox in payment.
+A farmer who once stood watch for {master} in winter died owing an hour of service in tax. Find someone to stand watch for that hour before the funeral or the clerk will take his widow's only ox instead.
 - The widow can stand the hour herself if somebody will hold the funeral party here until she can walk at its head.
 - His son stood the hour last night. The clerk refuses to count it because the young man took shelter under his father's funeral awning.
 - The farmer's landlord owes him an entire season of watches. He offers a calf for the dead man's cord before anyone sees the knots.
@@ -174,7 +174,7 @@ The woman who taught {master} to read has lost her roof to hail. Win her a place
 
 ## The bolt in the dowry
 The Jar Terrace | 5 | 2
-A Lei bride was promised enough lightning to water her new farm for a year. One jar has split. Help {master} move the charge into a sound vessel before the bridal train arrives to lift it.
+A Lei bride was promised enough lightning to bring rain to her new farm for a year. One of the jars holding it has cracked. Help {master} transfer the lightning to a good jar before the wedding party arrives to carry it away.
 - The bride cracked the jar to delay the wedding. She asks for another day to hear whether her first husband survived the war.
 - A keeper has sold the charge already. He will take the missing lightning from the reserve for the poor unless somebody stops him.
 - The new jar bears the mark of a potter killed testing that batch. His widow begs the bearers to wait while she fetches a jar she fired herself.
@@ -182,7 +182,7 @@ A Lei bride was promised enough lightning to water her new farm for a year. One 
 # Duties
 ## Count the hours fairly
 Dry Barn | 3 | 1
-A shower ended before the village clerk could count everyone standing outside. Reconstruct the last hour from the neighbours' accounts before he sends a dozen tired reapers back up the hill tonight.
+A dozen tired reapers may have to climb the hill again tonight because the village clerk missed some names before the rain stopped. Ask the neighbours who stood outside in the last hour so the clerk can count them all.
 - A landowner counted the time his men stood in the rain as his own. He will dismiss the first man who contradicts him.
 - The reapers stood under a tree until lightning split it. Their youngest admits it and asks how much of the hour is left.
 - The clerk was asleep. His mother counted for him and will produce the list if the reapers agree to let him keep his place.
@@ -196,7 +196,7 @@ A tenant sold the last of a fine black millet to pay for his wife's burial. Buy 
 
 ## Raise the fallen pole
 The Iron Orchard | 5 | 2
-The iron pole serving a poor branch of the family has fallen across the path. Set it upright before the storm breaks or every shower meant for their fields will fall on the road.
+A poor branch of the family depends on an iron pole to draw rain to its fields. The pole has fallen across the path. Stand it up before the storm breaks or all their rain will fall on the road.
 - A cousin sawed through the foot to expose a grave beneath it. He wants his mother's bones moved before the iron goes back.
 - The path is full of carts carrying the main line's harvest. Their drivers have orders to keep moving until the first drops fall.
 - The pole is still charged from yesterday. The only keeper with a jar big enough to drain it is standing tax for his sick brother.

@@ -113,7 +113,7 @@ For the Keeper's sash find three widowers who remember a dyer's wedding. Her hus
 
 ## The first order to halt
 The Road Guard Arch | 5 | 2
-To speak as a Voice of the Yard take command of the guard and stop a wedding under armed escort. The bride has asked for a cut from her lord before he claims the first year's earnings of her new household.
+A bride wants the court to free her from her lord before he takes her new household's first year of earnings. To become a Voice of the Yard, take command of the guard and halt the wedding. It's under armed escort.
 - The lord is carrying the front pole of her litter. He will put it down if somebody else takes over his debts for the feast.
 - The bride's mother has already promised those earnings to the musicians. They strike up each time the captain tries to call a halt.
 - The escort have sworn to draw on whoever stops them. Three of the guards have sisters in the party and ask to change sides.
@@ -163,14 +163,14 @@ Judge Kumkuma cut herself free of her husband without telling him. He writes fro
 
 ## The calendar that counted
 The Women's Court | 4 | 1
-The calendar guild of Ujjaya kept its hall because our judges proved the founder's wedding date existed on a calendar his brothers hid. Today {master} asks {name} to call in the favour. A widow needs that same date recognised before her home is sold.
+The calendar guild of Ujjaya owes our judges its hall. We saved it by proving the founder's wedding date appeared on a calendar his brothers hid. A widow needs that date recognised to save her home. {master} wants {name} to get the guild to vouch for it before the sale.
 - The guild kept the calendar pasted under the seat of the founder's chair. A rival claimant has bought the chair for the wood.
 - The widow's husband married a second woman on that date by another calendar. The guild will speak if both women come to court together.
 - The guild master is bidding for the widow's home. His apprentices will bring the calendar if the court finds them new places to study.
 
 ## The long way round
 The Road Guard Arch | 5 | 2
-A lord who took the three-day detour to avoid the court has died on the road. His servants are still carrying him under orders given for life. {master} asks {name} to stop them before they follow him onto the funeral fire.
+A lord died on the three-day detour he took to avoid court. His servants swore to carry him for life and are still carrying his body. {master} wants {name} to show them their service ended when he died, before they follow him onto the funeral fire.
 - His heir claims their service goes with the litter. He has sent horsemen to take possession before the cortege reaches the city.
 - The lord's ghost keeps giving orders from inside the curtains. He will dismiss the bearers if one agrees to stay until he is born again.
 - A condemned man hid beside the body to escape the gallows. He has a sword at the head bearer's neck and wants the litter turned away from the city.
@@ -185,28 +185,28 @@ Two hired widowers have come to witness a marriage. The third has gone off with 
 
 ## Bring the red powder back
 The Widowers' Flags | 2 | 1
-A woman swears her soles turned red on a dusted cloth when she denied her husband the use of her savings. Bring the powder from the cloth to the judge before the dowry broker lets him draw the money.
+A woman refused her husband access to her savings and says the cloth she stood on was dusted with powder that turned her soles red. Take the powder to the judge before the dowry broker lets her husband withdraw the money.
 - Manjuri, who washes the judges' robes, will boil the cloth with the rest unless somebody pays the price she charges for a clean one.
 - The husband coloured his own feet and stepped on the cloth first. The widower who watched him wants his witness fee paid before he speaks.
 - The claimant really lied. She gave her husband leave to buy a boat before she knew he meant to sail away with her sister.
 
 ## Bring home the litter bearers
 The Road Guard Arch | 5 | 2
-The dead queens of Suryapatha seized the visiting judges' litters after a widower here won release from carrying his dead mother water. Get the bearers through the crowd demanding revenge at the arch. The judges have sent them home on foot.
+The dead queens of Suryapatha took the visiting judges' litters after a widower here won the right to stop bringing water to his dead mother. The judges sent the bearers home on foot. Escort them through the crowd at the arch before somebody takes revenge on them.
 - The bearers have a queen's jar with them. She wants a free cut from the family who keep waking her to judge quarrels.
 - A brother of the widower is waiting with a spear. He must carry two loads now and blames the man who brought the widower here.
 - The bearers sold their poles to pay for the journey. The buyer has planted them across the road and charges a toll to anyone from the Spire.
 
 ## Follow the red heels
 Vermilion Market | 6 | 2
-The Red Heels dust court cloths with vermilion through holes in their sandals. Find out which broker gives them the names of women about to deny their husbands a share of their deposits. Tonight three more women stand to lose everything.
+Three women who mean to refuse their husbands a share of their deposits could lose everything tonight. Someone is selling their names to the Red Heels, who mark court cloths with red powder through holes in their sandals. Find the broker behind it.
 - The broker carries the names in his mouth on a strip of leaf. His guards will hold off the search long enough for him to swallow it.
 - Manjuri runs the trade from the judges' laundry. She will name every broker if somebody gets her past the men they sent to drown her.
 - A clerk is selling the names to pay his wife's old debts. The collector has a knife to his throat in the stall behind the red dyes.
 
 ## Hold the king's step
 The Women's Court | 8 | 3
-The king who pledged the city for his brother's debts has died. His heir means to renew the pledge by setting foot on the step where Ullavi cut it. Hold the step until the judges can hear the old witnesses at dawn.
+The dead king pledged the city for his brother's debts. His heir can renew the pledge by setting foot on the step where Ullavi cut it short. Keep him off that step until the judges hear the old witnesses at dawn.
 - The heir has come as a bride under the right of way. Her escort will draw if a guard so much as touches the litter.
 - The last witness has offered the heir the step in exchange for release from a lifetime of service. He knows the way in through the novices' doors.
 - The heir has promised to cancel the debts of the guard if they stand down. Their captain asks for a cut before she orders them to fight their creditors.

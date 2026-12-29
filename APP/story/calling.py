@@ -9,7 +9,7 @@ import re
 
 from . import dao, mortal
 
-MANY, KEPT = 4, 10  # the Ways that come to somebody, and how much of what they have said is remembered
+MANY = 4  # the Ways that come to somebody
 
 # What is asked, as the page shows it, and how it is put to them.
 QUESTIONS = (("What has never let you go?", "What is it that has never let {name} go: something they did, made or lost, or what they could always do?"),
@@ -23,7 +23,7 @@ All the Ways that can be opened in {name} are in this list, and nothing can be d
 {ways}
 {others}{passed}Before this, {name} has said: {before}
 Tell it the way people talk, with one Way or two and never a list. No Way wakes for good here, none is chosen, and nobody tells {name} which to take.
-{next} Put it in words of its own that fit {name} and this moment, short and plain, and stop there.)"""
+{next} Put it in words of its own that fit {name} and this moment, short and plain and as open as it stands here, and stop there.)"""
 NEXT = ("That does not answer what {name} has been asked, and it still stands at the end: {question}", "That was an answer. At the end comes the next thing to be answered: {question}")
 OPEN = "These Ways have come to {name}, and {name} is still to say which of them it is, or that it is none of them: {came}. At the end that stands open again."
 LAST = """({where} {name} says or does this: {text}
@@ -117,7 +117,7 @@ def hears(scene, text: str, judge, ask) -> tuple[str, bool, list[dict]]:
     """Something said in the lesson, whether it answers the question, and after the last answer the Ways that come."""
     data = scene.actor["data"]
     now = asked(data)
-    if judge(ANSWERED, f"Question: {now['text']} They: {text}\nAnswer:", 'root ::= "ANSWER" | "ASK"') != "ANSWER":
+    if (scene.offered().get("ways", {}).get(text) or judge(ANSWERED, f"Question: {now['text']} They: {text}\nAnswer:", 'root ::= "ANSWER" | "ASK"')) == "ASK":
         return text, False, []
     text = f"{now['text']} {text}"
     return text, True, opens(scene, ask, [*data.get("calls", []), text], _passed(data)) if now["number"] == now["of"] else []
@@ -127,7 +127,7 @@ def answers(scene, text: str, answered: bool, came: list[dict]) -> str:
     """What the lesson makes of it: the next question, the same one again, or the Ways."""
     one, data, names = scene.actor, scene.actor["data"], ways(scene)
     before = data.get("calls", [])
-    data["calls"] = [*before, text][-KEPT:]
+    data["calls"] = [*before, text]
     if answered:
         data.update(answered=asked(data)["number"], passed=_passed(data), trial="offered" if came else "weighing")
         data.pop("offer", None)

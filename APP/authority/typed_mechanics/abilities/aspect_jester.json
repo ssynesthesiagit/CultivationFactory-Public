@@ -1001,9 +1001,8 @@
       "label": "Dash",
       "effects": [
        {
-        "type": "movement",
-        "applies_to": "self",
-        "distance_ft": "speed"
+        "type": "basic_action",
+        "action": "dash"
        }
       ]
      },
@@ -1051,6 +1050,25 @@
         "action": "search"
        }
       ]
+     },
+     {
+      "label": "Study",
+      "effects": [
+       {
+        "type": "skill_check",
+        "skill": "Investigation",
+        "ability": "INT",
+        "applies_to": "self"
+       }
+      ]
+     },
+     {
+      "label": "Utilize",
+      "effects": [
+       {
+        "type": "free_interaction"
+       }
+      ]
      }
     ]
    },
@@ -1064,7 +1082,8 @@
     "mark": "Foil: Show Your Hand",
     "applies_to": "target"
    }
-  ]
+  ],
+  "min_cl": 12
  },
  "tianxia.talent.jester.heroic_buffs_masks_court_hermit_step#one_mistake": {
   "activation": {

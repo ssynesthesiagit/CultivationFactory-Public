@@ -105,7 +105,7 @@ Leaves: She walks beside the pupil to the last pit with the lamp open and takes 
 # Tests
 ## The cough in the clay
 The Ladle Bridge | 3 | 1
-To earn the clasp of a First Ear, find which of twelve moulds took a watchman's cough instead of the gate call. Cut it open before the pour. Each sound mould cut costs a year's pay.
+One of twelve moulds caught a watchman's cough instead of the gate call. Earn the clasp of a First Ear by finding it and cutting it open before the metal goes in. Each good mould you cut costs a year's pay.
 - The watchman has coughed up blood since dawn. He begs to go home before the founders ask him to repeat the cough.
 - A singer has learnt to cough exactly like the watchman. She offers to take the blame for him if the clan feeds his family.
 - The mould bears the seal of an inspector held in Pratishthana. Breaking it forfeits the only surety the other city will take for his return.
@@ -170,7 +170,7 @@ Two bats marry by hanging from one rope and saying their vows into each other's 
 
 ## The knocking in the pen
 Beluri's Stray Pen | 5 | 2
-A miner tapped a distress call through the listening rail before it broke under the stray pen. The keeper denies anybody works below her floor. Take a spare rail down for {master} and find the man before his air runs out.
+A miner tapped for help on the rail that carries sound up from the pit. It broke under the pen for stray animals, and the keeper denies anyone works below. {master} needs you to take a spare rail down and listen for him before his air runs out.
 - The keeper has shifted stolen oxen over the trapdoor. Her drovers have orders to let them loose on anyone who tries to get through.
 - The miner has dug into a buried treasury. He wants a silent partner to take the first load before the prince's men arrive.
 - The keeper sealed the miner in with his dead workmates to hide a cave-in. She has hired masons to brick up the last air hole.
@@ -178,14 +178,14 @@ A miner tapped a distress call through the listening rail before it broke under 
 # Duties
 ## Count the missing dogs
 The Singers' Stools | 3 | 1
-Six households pay the silence fee for dogs that never go out with the walker. Visit all six before the first temple mould opens. One bark will cost the city the price of a tower.
+Six families pay to keep their dogs quiet, yet the walker never takes them out. Visit all six and keep the dogs quiet before the first temple mould opens. If it catches a bark, the city loses the price of a tower.
 - Six blind singers share one dog to lead them to the stools. Each thinks the others walk it out afterwards. It sleeps beneath the bridge.
 - The walker took the money and sold the dogs to a drover. Two are already back at their old doors and howling to be let in.
 - The dogs guard a bronze merchant's yard. His men refuse to spare them while the Wool Chewers are stealing draught oxen.
 
 ## Find the ferry's note
 The Singers' Stools | 4 | 1
-Ajiravati Crossing carries clay free for two generations in return for landing bells. One broke today. Hire a singer who can match its note before the ferry leaves or the clay carts must pay their way home.
+The ferry at Ajiravati Crossing promised to carry clay free for two generations in exchange for bells to guide boats in. One broke today. Hire a singer to sound its note before the ferry leaves or the clay carts must pay their way home.
 - The only singer who knows the call is on duty at the north gate. The watch will release him for a substitute who can hear through bronze.
 - The ferryman has brought half a bell from another landing. He wants the night boats to stop at his wife's inn instead.
 - The original singer is dead. His daughter can give the call from his last dream but must sell her stool to buy the jar.
@@ -206,7 +206,7 @@ The Wool Chewers stuff ox bells with wet wool to steal teams in silence. The own
 
 ## Keep the alarms answering
 The Twin Alarm Loft | 7 | 3
-Mani rings the north gate alarms in turn. Each answers a buried bell and the diggers follow the sound to the voice of the prince's father. Keep both bells sounding until the diggers break through or water drives them out.
+The diggers are trying to reach the prince's father by following his voice underground. Mani sounds each north gate alarm in turn and a buried bell answers. Keep both bells ringing to guide the diggers until they break through or the water forces them out.
 - The ringers have gone deaf. They keep time by watching one another and cannot hear the order from below to stop before the roof gives way.
 - A rival for the succession has men climbing the outside of the wall. They have brought hammers to break both clappers.
 - The third bell calls the diggers back in the voice of the prince himself. The watch captain orders another stroke to drown it out.

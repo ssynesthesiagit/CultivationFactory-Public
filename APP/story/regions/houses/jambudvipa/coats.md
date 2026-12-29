@@ -162,7 +162,7 @@ Leaves: He sows a patch of millet for the pupil and promises to let them know wh
 # Tests
 ## The leaning peg
 The Walk of Forty Fields | 4 | 1
-To win the mallet, settle which of two farmers must brace a leaning peg before sundown. Once a bargain is made, moving the peg lets birds into the crops on both sides. Keep it where it stands.
+Two farmers need to agree who will prop up the leaning peg between their fields before sundown. Once they strike a bargain, shifting the peg will let birds at both crops. Settle it and keep the peg in place to win the mallet.
 - A farmer's wife tied her cow to the peg to save it from a flood. The rope is still taut and the cow is in labour.
 - Both farmers claim the extra furrow the peg leans over. Each offers a season's meals to anyone who will drive it down at that angle.
 - A crow has wedged her foot in a split in the wood. She offers to name the man who split it if the keeper pulls her free.
@@ -213,21 +213,21 @@ The judge hangs the accused's coat within reach of the complainant. Each takes a
 # Asks
 ## A sleeve that reaches home
 The School of Faces | 3 | 1
-An old reaper lost an arm and the coat he wore at work still reaches for his sickle. Before the harvest starts, {master} asks {name} to fit the sleeve to a straw arm he can use.
+An old reaper needs a new arm before harvest. Even with his arm gone, the empty sleeve of his work coat still reaches for his sickle. {master} wants {name} to fit a straw arm inside so he can grip the sickle again.
 - The sleeve reaches for the man who took the arm. He owns the field and will dismiss the reaper if he sees it.
 - The reaper has promised his wife he will retire. She brings a pair of shears and asks {name} to give her the sleeve.
 - The coat belongs to his workmate. She needs it back by evening to prove how many rows she cut before the foreman pays them.
 
 ## Winter grazing
 The Curd Porch | 4 | 1
-The cattle of Kshiragrama arrive tomorrow for the winter stubble. The king's kitchens have stopped sending curd for the sick because a farmer has shut his field. Get his consent for {master} before the herd turns back.
+The king's kitchens have cut off curd for the sick because one farmer refuses to let the cattle of Kshiragrama graze his winter stubble. They arrive tomorrow. Help {master} get the curd flowing again by winning the farmer's consent before the herd turns back.
 - He has sown a second crop for a daughter coming home with nothing after a broken marriage. He wants another plot close to the house.
 - The farmer died last night. The spirit who wears his face will open the field if the family invites him to the funeral meal.
 - The king's drovers sold last year's grazing to strangers and drove their own cattle through the standing crop. The farmer wants the drovers replaced.
 
 ## The last patch of red
 The Samples of Rent | 5 | 2
-A bride is to give her coat to a field spirit tonight. A scrap of her wedding red will let it claim her dowry. Find the first agreement for {master} before the groom's brothers burn the coat to stop her.
+A bride means to give her coat to a field spirit tonight, but one scrap of wedding red lets it claim her dowry. {master} needs the original agreement to see exactly what she owes. Find it before the groom's brothers burn the coat to stop her.
 - The bride promised the whole coat in exchange for a harvest that saved her family. Her mother offers her own wedding cloth in payment.
 - The spirit is her husband from a former life. His kin have come to carry the dowry back over the wall at nightfall.
 - The agreement gives the dowry to whoever cuts out the red. One brother has a knife and the other has brought oil for the fire.
@@ -235,14 +235,14 @@ A bride is to give her coat to a field spirit tonight. A scrap of her wedding re
 # Duties
 ## Replace the rejected head
 The Pocket Bench | 2 | 1
-A tenant paid a straw worker for a body the boundary stone would accept. It has spat out the head twice. Get a sound body made before sunset or the spirit will wear the tenant's face all season.
+A tenant needs a straw body for the spirit at the boundary stone or it will wear his face all season. He paid a straw worker to make one, but the stone has spat the head out twice. Get a body it will accept by sunset.
 - The worker stuffed the head with straw from a disputed field. Both claimants have come for it and each wants the whole fee.
 - The stone recognises the worker's own face on the figure. She copied it out of pride and will have to offer it in person.
 - The tenant paid in buttons cut off a hired coat. The widow who owns them will take the whole body unless her buttons are sewn back on.
 
 ## Find the missing row
 The Samples of Rent | 3 | 1
-A collector has asked for the rent of six rows from a man who claims he planted five. Read the rent stitches before noon or the collector will take the coat that could repeat every stroke of his hoe.
+A farmer says he planted five rows and the collector wants rent for six. Read the rent record sewn into his coat before noon. After that the collector takes the coat, and with it the chance to see it repeat every stroke of his hoe.
 - The sixth row washed down into a neighbour's garden. She has sold the grain and offers to pay in work after the rains.
 - The man promised a row to the street god for his recovery from fever. The god has let it to a potter and wants his rent paid too.
 - The collector's mother stitched the strip in bad light. She is here to admit it if her son promises to let her keep her place.
@@ -256,7 +256,7 @@ The Crow Feeders scatter millet at disputed boundaries and charge both farms to 
 
 ## Bring the shrine cart through
 The Yard of Kept Cows | 6 | 2
-Since the wardens kept sixty cows for the six pegs their herd knocked out, Nandigrama has closed the short road to shrine carts. The long road is under water. Get the straw for tonight's bargains through before dusk.
+Nandigrama shut the short road to shrine carts after the wardens took sixty cows for six pegs the herd knocked loose. The long road is flooded. Get the cart through the closed road by dusk or there'll be no straw for tonight's bargains.
 - The drovers offer passage for one cow. Their elders want all sixty back and have riders waiting on the bend to stop the trade.
 - A warden has hidden the six broken pegs in the straw. The cuts show a blade went through each before the cattle came.
 - The driver is the man who took the cattle. He will face a beating on the short road and offers to float the straw across instead.

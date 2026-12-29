@@ -117,7 +117,7 @@ To become a Last Companion, keep watch beside a man waiting for a pardon. Let hi
 
 ## The space behind the Lady
 The Sandal Court | 6 | 3
-To become a Second, rehearse the last stroke behind the Lady. Bow to her neck and draw at the last word of her poem. Stop the blade clear of her collar even if somebody gives the order to strike.
+The Lady needs someone to rehearse the final stroke of an execution. Stand behind her, bow to her neck and draw your sword at the last word of her poem. To become a Second, stop short of her collar even if someone orders you to strike.
 - She paid a poet by the line. He refuses to supply the ending until the clerk gives him the money he was promised.
 - The Lady's knees have failed her. An attendant holds her up by a cord which crosses the path of the sword.
 - A messenger reads an order turning the rehearsal into a real execution. The judge reaches for the seal and the messenger draws his knife.
@@ -160,21 +160,21 @@ The accuser and the accused sit side by side with their sleeves overlapping. Eac
 # Asks
 ## An opinion on the filling
 The Bean Kitchen | 2 | 1
-The cook who made the house cakes for thirty years dies tomorrow. He wants to approve his successor before {master} stands behind him with the sword. Bring him the first batch and report his exact words before the ovens cool.
+The cook who made the house cakes for thirty years faces execution tomorrow. He wants to approve his successor before {master} takes up the sword behind him. Bring him the new cook's first batch and report his exact words before the ovens cool.
 - His wife made them. He recognises the filling and begs to know how much debt she took on to keep his kitchen.
 - He refuses to approve the new man until he learns to use a sieve. There is time for one more batch before dawn.
 - He approves the cakes but recognises the work of his apprentice. The man taking credit has threatened to send her back to the fields.
 
 ## A private bow
 The Room for the Night | 4 | 2
-A condemned man refuses to bare his neck for the bow. Without it {master} cannot serve as his second and a court swordsman he fears will take over at dawn. Find a way he will accept before then.
+A condemned man fears the court swordsman who'll take over at dawn. He refuses to bare his neck for the bow that lets {master} stand behind him and deliver the last stroke. Find a way he'll accept before dawn.
 - His former clan pays a bounty for the mark under his hair. He knows the guard at the door and wants him sent away.
 - Since a beating in prison he turns to face anyone behind him even in sleep. He asks to practise with a friend.
 - A tester marked his neck as a body already used. He will show the mark to a judge who agrees to reopen the records of six blades.
 
 ## A clean count
 The Tang Library | 5 | 2
-A widow needs proof of her husband's death before she can inherit his shop. The third body tested on a court blade was his, according to {master}. Bring her a rubbing of his name before the landlord changes the locks.
+A widow must prove her husband died to inherit his shop. According to {master}, his was the third body used to test a court sword. Find his name in the record and bring her a rubbing before the landlord changes the locks.
 - The smith hides the name under his thumb. He wants the next commission from court before he lets anyone see it.
 - The third man is alive. He paid to have his name entered so his son would inherit his debts and he could leave the country.
 - The blade has been shortened. A woman in the street uses the missing piece to weight the lid of her bean pot.
@@ -182,7 +182,7 @@ A widow needs proof of her husband's death before she can inherit his shop. The 
 # Duties
 ## Seat the family at lunch
 The Further Seat | 3 | 1
-Two households have come to collect the same man's ashes. Each brings his last lunch. Seat them before he comes out to eat and find out which family he wants to carry him home before the court decides for him.
+Two families have arrived with a condemned man's last lunch and both want to take his ashes home. Seat them before he comes out to eat. Find out which family he wants to carry him home before the court decides for him.
 - One family adopted him after sentence to claim his land. They want the public bow and will leave his debts to the other.
 - Both eldest sons have already accepted the same debt from his arm. The creditor will collect twice unless the father identifies the true heir.
 - Both parties are hired for the day. The gentleman has been saving for a large family and would like them to quarrel a little.
@@ -196,14 +196,14 @@ A dying mat maker paid forty years ago to have his burial mat aired in full sun.
 
 ## Meet the spare horse
 The White Square | 5 | 2
-A pardon is coming down the short road for a man already kneeling in the fifth court. Take a fresh horse to the bend for the rider of the grey mare. Get him to the judge before the second draws.
+A man is already on his knees in the fifth court and his pardon is coming by the short road. Meet the rider on the grey mare at the bend with a fresh horse. Get him to the judge before the swordsman draws his blade.
 - The rider carries the old pardon that came too late. Someone changed the packets and he saw the other rider turn towards the inn.
 - The mare arrives riderless. A second set of hoof marks leads to the hired relatives and a man there is burning a court packet.
 - The pardon is on the rider's arm. He cannot stop the mare and begs {name} to read the order alongside him at a gallop.
 
 ## Fetch a willing second
 The Family Stalls | 6 | 2
-A prisoner wants the seller of his first sword to deliver the last stroke. Find the seller among the hired relatives and bring him in his own clothes before dusk or the prisoner must face a stranger from court.
+A prisoner wants the man who sold him his first sword to deliver the last stroke. The seller is among the people hired to play relatives. Find him and bring him in his own clothes before dusk or a stranger from court will wield the sword.
 - He is making a very good elder brother to the widow of the last man that sword was used on. She has paid till evening.
 - He has lost the use of his sword hand. He will come if his pupil can stand behind him and guide the blade.
 - He sold the prisoner a wooden sword. He wants to see the weapon that killed the victim before he agrees to serve.

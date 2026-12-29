@@ -110,7 +110,7 @@ Leaves: He has the company turn round together and go back to the place where th
 # Tests
 ## Cut the tax man's row
 The Division of Sickles | 5 | 2
-To earn the second wrist circle, leave the tax collector his square of standing rice and cut all around it. Agree the size with every reaper and sign in a circle before he arrives or he can claim the whole crop.
+The tax collector can claim the whole rice crop unless every reaper agrees how much to leave him. Cut round his square of standing rice and have everyone sign in a circle before he arrives. That earns you the second circle on your wrist.
 - The patch goes right across a grave. The family want the whole crop on it to go down the river in a boat with a candle.
 - The old measure is the length of a reaper's arm. He lost a hand last winter and the tax man still wants the old length.
 - The tax man offers to desert and sign with the reapers. A bounty hunter on the far bank has a bow trained on him.
@@ -118,7 +118,7 @@ To earn the second wrist circle, leave the tax collector his square of standing 
 
 ## Bring in a village
 The Circle Loft | 8 | 3
-To join the Ring, admit a village that fled its lord last night. His rider is watching for the first signer. Have everyone mark the circle at once or catch the rider before he can carry a name home for the gallows.
+A village fled its lord last night and wants to join the Ring. His rider is watching to see who signs first so the lord can hang them. Earn your own place by admitting the village. Have everyone mark the circle together or catch the rider before he gets home.
 - The village counts a line of prisoners as one plough team. The prisoners demand a voice and a share of the land apiece before signing.
 - The rider gave the first name to a runner. The villagers can cut off his path by flooding the lane where his mother lives.
 - The lord's brother came with the tenants. He offers the keys to the granaries if his vote counts for as much as the whole village's.
@@ -190,7 +190,7 @@ The old household wants its silver back. The cooks melted spoons to make the com
 
 ## Give the buyers directions
 One Field | 4 | 1
-Two buyers from clans that deny trading here have boarded the same boat in the dark. Get their seals in a circle round the price before daylight. If either learns which clan the other serves both must withdraw.
+Two buyers share a boat in the dark. Both clans deny trading here, and both buyers must withdraw if either recognises the other's clan. Get them to press their seals in a circle round the price before daylight gives them away.
 - They are father and daughter. They will pay the whole price together if allowed to see each other once without having to give a name.
 - One sat on the other's wet seal. The crest on his breeches will give them both away as soon as he stands.
 - A ferryman offers a whole string of silver for both names. He needs the bounty to buy his boat out of pawn.
@@ -204,7 +204,7 @@ The bank below the practice ground has burst. Relieve the people holding the gap
 
 ## Take the chair upriver
 The Headman's House | 5 | 2
-An inspector wants a headman to swear there is no league. Pole the raft upstream while the village chooses a speaker. If he hears the truth he can call in soldiers. If he catches a lie he can arrest the speaker.
+An inspector wants the village headman to swear the villages have formed no league. Pole the raft upriver while the villagers choose who'll speak for them. If the inspector learns the truth he can send for soldiers, and if he catches a lie he can arrest the speaker.
 - The old lord has brought his best clothes and a prepared speech. The words after the first bow are an application to join.
 - The inspector offers the speaker a farm to name the first rebel. The farmer in the chair recognises the land he lost to the last informer.
 - The current swings the privy against the inspection boat. A runaway prisoner is inside and the inspector knows his voice.

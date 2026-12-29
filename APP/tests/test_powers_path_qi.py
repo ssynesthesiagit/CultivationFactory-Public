@@ -201,7 +201,7 @@ def test_a_held_technique_is_paid_in_qi_and_the_master_only_in_its_state():
     e = duel([held, master], cl=18, picks={held: "FIRE_BASE_CONFLAGRATION", master: "tianxia.talent.fire.firebird_avatar"})
     names = lambda: {row.display_name.partition(" at ")[0] for row in e.legal_candidates()}
     before = e.state.actors[ME].resources[QI]
-    use(e, "Conflagration at 4,6")
+    use(e, f"Conflagration at 4,6 — Also hits: {e.state.actors[ME].display_name}")
     assert before - e.state.actors[ME].resources[QI] == 2
     turn(e)
     assert "Firebird Avatar" not in names()

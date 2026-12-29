@@ -117,7 +117,7 @@ To become a Reader at the Block, read the charge sewn inside a condemned man's c
 
 ## Delivery of a murder
 The Open Bench | 7 | 3
-To earn a Bearer's coat, decide who must carry the weight of a murder before sundown. Six Bearers brought it up the steps. If nobody takes it the weight returns to the widow, who has brought a handcart.
+A murder here carries a weight so heavy it took six Bearers to bring it up the steps. Earn a Bearer's coat by deciding who must carry it before sundown. If nobody takes it the widow gets it back. She's brought a handcart.
 - The dead man paid to have himself killed so his sons could collect an army pension. They offer to pay the killer again to take the whole weight.
 - An entire village pulled the rope. The strongest man came to take the weight alone and collapsed on the steps. His neighbours refuse to come in.
 - A hired man served the killer's sentence. He will take the weight too if he can sit in judgement when the killer comes up for another murder.
@@ -182,7 +182,7 @@ A prisoner has refused release seven times. The wet cells are ruining his feet. 
 # Duties
 ## Stand behind the bridal pair
 Rope and Pardon | 4 | 1
-Carry a covered axe behind a bridal pair for luck. Someone has asked for a charge to be read when the rice cakes are cut. Find out who stands accused before the guests are free to strike.
+A bride and groom need someone to carry a covered axe behind them for luck. Someone wants an accusation read aloud when the rice cakes are cut. Find out who the accused is before the guests are allowed to strike.
 - The groom accuses his brother of stealing the wedding silver. His mother took it for a debt and begs for time to fetch it back.
 - The bride got her father out on leave. His gaoler has accused him of escape and the bride cannot find the paper that lets him attend.
 - The groom's first bride has sent a charge of desertion round with the wine. Her brothers stand ready with clubs when the reading ends.
@@ -210,7 +210,7 @@ Twelve men who have served their sentences bought a lock to keep themselves in t
 
 ## Bring back the wrong stroke
 The Wrong Axe | 8 | 3
-The Court stored the wound of an innocent man in the execution block. Tonight it escaped. Follow the cut spreading through the wood and trap it back in the block before it reaches the sleeping man's neck.
+The Court kept an innocent man's wound in the execution block until it escaped tonight. Now a cut is spreading through the wood towards a sleeping man's neck. Follow it and trap the wound back in the block before it reaches him.
 - The cut follows the Reader who left out a word of the charge. He has climbed into the middle of a wedding party.
 - The cut races towards any voice reading aloud. The judges are about to begin the morning hearings together.
 - The man has woken after thirty years. He wants the stroke to finish its work before the Court can put him back to sleep.

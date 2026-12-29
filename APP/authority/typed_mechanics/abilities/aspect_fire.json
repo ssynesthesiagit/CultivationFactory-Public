@@ -34,7 +34,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -968,7 +968,7 @@
       ]
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "rider_damage_state",
@@ -1082,7 +1082,7 @@
       "type": "half_damage"
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    }
   ],
   "modifier": {
@@ -1277,8 +1277,7 @@
     "type": "rider_targets",
     "area_only": true,
     "count": 1,
-    "minimum": 0,
-    "hostile_only": true,
+    "minimum": 1,
     "harmful": true,
     "applies_to": "other_creatures_in_area",
     "prompt": "Incinerating Lance: whose Fire Resistance does it ignore?",
@@ -1292,7 +1291,8 @@
       "attacker_scope": "chooser",
       "expires_on": "END_OF_CURRENT_TURN"
      }
-    ]
+    ],
+    "requires_visibility": false
    },
    {
     "type": "save",
@@ -2912,7 +2912,7 @@
      },
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3549,7 +3549,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3631,7 +3631,7 @@
      },
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3687,7 +3687,7 @@
      },
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3743,7 +3743,7 @@
      },
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [

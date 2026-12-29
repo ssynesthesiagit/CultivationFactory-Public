@@ -112,7 +112,7 @@ To earn a Shelter Monk's right to charge rent, keep the wind off a barber while 
 
 ## The cost of a stopped train
 The Hall of Two Doors | 6 | 2
-An Elder has seized a tea train because the driver refused to open his sealed sacks for the toll men. Win the silver clasp by judging the seizure before nightfall. If it was wrongful the monastery owes the buyers a winter's tea.
+An Elder seized a caravan of tea because the driver refused to open his sealed sacks for the toll men. Decide by nightfall whether the Elder had the right to do it and earn the silver clasp. If he was wrong the monastery owes the buyers a winter's tea.
 - A letter from Abbot Yu exempts the load. The driver will let the judge read it only if the escort agrees to take a fugitive over the pass.
 - The sacks hold meal for the monastery. The cellarer has been passing it off as tea to escape the bowl of meal due on each sack.
 - The driver swore to the spirit of the pass to keep the sacks shut till sunset. The Elder has drawn a knife and means to open one now.
@@ -155,7 +155,7 @@ Mother Jing puts the accused on the sheltered side of the hall and hears the com
 # Asks
 ## A place at the digging
 The Mule Walk | 5 | 2
-Every thaw the families of the army buried under the Prior's snow come to look for their dead. A widow who kept {master} alive through a fever has arrived too late. Find her a place on the last party before it sets out.
+A widow who nursed {master} through a fever has come late to the spring digging. Every thaw, families dig for soldiers of the army buried in the Prior's snow. Get her a place in the last search party before it sets out.
 - Her husband's other wife has taken the family place. She wants their husband's bones divided and the widow's sons will draw steel before they let that happen.
 - The widow has found her husband alive in the escort. She wants to meet him on the road where he cannot run and ask why he stayed away.
 - Her place went to a man who buys the dead men's gold teeth. He offers {name} a tenth of the takings to send her home.
@@ -169,7 +169,7 @@ Abbot Yu of Tiesuo and the Prior shared a bed in prison. Each keeps one ready fo
 
 ## A healer for the road east
 The Tea Porch | 3 | 1
-A friend of {master} waits below the ladder in Guaya, where the Hundred Mouths refuse to treat Fengkou millers. Her lungs are failing. Find a former pupil of that sect among today's tea buyers who will go east with her husband tonight.
+A friend of {master} lies below the ladder in Guaya with failing lungs. The healers of the Hundred Mouths refuse to treat Fengkou millers. Find one of their former pupils among today's tea buyers who'll go east with her husband tonight to help her.
 - The only willing healer was expelled for practising on strangers without asking. He still has his needles and wants a written order to use them.
 - The husband has found a healer already. He wants {name} to lend him the fare for the journey because he has spent his own on a coffin.
 - The healer is the man's first wife. He let her think him dead to marry again. She wants him to go home and tell her parents himself.
@@ -191,7 +191,7 @@ After the siege Mule-Lord Ding lent four hundred mules to bring in grain. His po
 
 ## Give the landlord passage
 Fengkou | 4 | 2
-The spirit of the gap has right of way through every house. A miller barred both doors against her to keep his roof on. Get the lee door open before she reaches the windward one this evening or the roof will go after all.
+A miller barred both doors to keep the wind from lifting his roof. Now the spirit of the gap is coming, and she's entitled to pass through every house. Open the sheltered door before she reaches the other one this evening or he'll lose his roof after all.
 - His wife is hanging outside, nailing down loose shingles. The rope round her waist runs through a hole in the lee door and round the bar.
 - His sons have filled the passage with sacks of stolen grain. They will fight to keep the door shut until their father has gone to bed.
 - The spirit has let a drove of mules use her right of way. They need a straight passage and the miller's father lies bedridden in the middle of it.
@@ -205,7 +205,7 @@ Two disciples from Guaya were seized for healing without a licence. Now the gaol
 
 ## Bring the tea train home
 The Mule Walk | 8 | 3
-The wind has torn a gap in the escort's screen on the western slope. Thirty mules are lying down with their faces to the rock. Take fresh felt up the ridge and bring the train in before the snow slips at dusk.
+Thirty mules lie pressed against the rock on the western slope because the wind tore through the felt shelter their escort put up. Carry fresh felt up the ridge and bring the whole tea caravan home before the snow starts sliding at dusk.
 - The captain has wrapped a wounded tea buyer in the torn felt. She will freeze if he moves her and her sons refuse to leave without her.
 - The wind is dragging the snow uphill towards Fengkou. Vane-Master Shan wants the train turned back west before the whole slope comes over the ridge.
 - The spirit under the track has caught the leading mule by the foot. He wants the load of tea the merchant promised him on the last crossing.

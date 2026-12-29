@@ -189,7 +189,7 @@ Load twelve bundles of radishes on the collector's cart before he finishes eatin
 
 ## Get the neighbours home
 The Wide Eaves | 3 | 1
-The clan has given a party for the carters. Three guests insist on thanking the family before they leave. Get them home without waking the neighbours or letting a host accept their thanks.
+Three carters at the clan's party won't leave until they've thanked the family for having them. Our hosts must keep their good deeds secret. Get the three guests home without waking the neighbours or letting any host accept their thanks.
 - The cook promised them the leftover meat for their families. A cousin has wrapped it up to sell at market tomorrow.
 - One guest read the host's lips across the room and caught an insult to his mother. He wants an apology in front of his friends.
 - All three have taken jobs at court. They want the clan to pay them for news their wives already send home for nothing.
@@ -203,7 +203,7 @@ The hands borrowed three steps from a house across the fields to copy for traini
 
 ## Take in the washing
 The Airing Hedge | 5 | 2
-A traveller has recognised his father's livery on the hedge. Only somebody inside the castle could have seen it. Bring in the washing and find his way in before he leads his father's guards back here.
+A traveller spotted his father's servants' uniform drying on the hedge. Only someone inside the castle could have seen it to copy it. Bring in the washing and find the way into the castle before the traveller returns with his father's guards.
 - His father was buried in that coat. The traveller followed the grave robbers through a drain and will show the way if he gets the coat back.
 - A washerwoman took the coat outside to dry. Her son begs to take the blame because she will lose her lodging with her job.
 - He climbed over to escape a beating from his lord's men. They have a right to search any place that displays their colours.

@@ -109,7 +109,7 @@ Leaves: She shaves the dents out of the chopping block and wraps the shavings up
 # Tests
 ## A word for the enemy
 The Room of Relations | 4 | 1
-To earn the red hem of a Near Relation, lead a funeral for a Steppe rider and a sentry who died chained together. Only one family can follow the litter. Find the other a place to see before the birds land.
+Two families want to see the funeral of a Steppe rider and a sentry who died chained together. Lead the funeral to earn the red hem of a Near Relation. Only one family can follow the bodies, so find the other a good view before the vultures land.
 - Both men took money from the guard box to buy a flock together. Their parents want a speech about a battle to save their pensions.
 - The sentry's father offers a year's wool for the near place. He means to shoot the first bird rather than see his son eaten.
 - The sentry's kin beg to go first. Their captain fines them for showing kindness to a Steppe family, even at a funeral.
@@ -117,7 +117,7 @@ To earn the red hem of a Near Relation, lead a funeral for a Steppe rider and a 
 
 ## Leave the cloth whole
 The Upper Cloth | 5 | 2
-To earn a Carver's axe, divide a bullock at the joints on the best funeral linen. Feed every old bird before the younger ones come down and return the cloth without a cut or the next funeral must wait.
+The old vultures need to eat before the young ones swoop down. To earn a Carver's axe, cut a bullock apart at the joints on the best funeral linen and feed every old bird. Return the linen whole or the next funeral will have to wait.
 - A prize hen has got one long spur through the linen. Her mate takes a lowering of the head for a challenge.
 - The bullock bears the army brand. The quartermaster wants it eaten first so nobody can prove he sold the winter stores.
 - A young bird has swallowed a fishing line with the offal. It is choking and the old birds dare not approach while it struggles.
@@ -160,14 +160,14 @@ Lady Bone Button passes a rib of mutton along the row. Each witness must add one
 # Asks
 ## A present for a difficult hen
 The Best Side | 3 | 1
-{master} thanked the wrong hen after a burial. The offended bird is keeping her flock off the rock. {master} asks {name} to commission her portrait in apology before the next funeral. She will look for the bald patch round her left eye.
+{master} thanked the wrong vulture after a burial and the offended hen won't let her flock land on the burial rock. {master} asks {name} to hire someone to paint her portrait in apology before the next funeral. She'll look for the bald patch round her left eye.
 - The painter needs a sitting. The hen remembers him stealing her eggs and will come near only if {name} holds his hands.
 - The painter has only seen the hen's sister. He wants to copy her portrait cheaply and needs somebody to describe the difference.
 - The widow has already paid for a picture of the other hen. She refuses to hang a second over her husband's name.
 
 ## Some security for old age
 The Book of Hands | 4 | 1
-A retired bearer left his savings to the house that cared for him in old age. Two houses claim the gift. {master} asks {name} to compare his palm in the Book of Hands with the deed before his niece divides the money.
+A retired bearer left his savings to the house that cared for him in old age, and two houses claim he meant them. {master} asks {name} to compare the palm print on the deed with his print in the Book of Hands before his niece divides the money.
 - The keeper demands a fresh handprint in exchange. He wants a living master's palm to finish a set he means to sell.
 - The widow took the clay thumb to draw her husband's last pay. She will surrender it only after the paymaster arrives tomorrow.
 - Both houses have deeds with genuine prints. The niece knows which came last and asks for half the money to say.
@@ -196,21 +196,21 @@ An ivory hand turned up in the washing after three cavalry funerals. Find the fa
 
 ## Set a table apart
 The Upper Cloth | 5 | 2
-An archer died with enough poison under his nails to kill the flock. Lay him out for the two green-necked vultures that can eat poison. Keep the others back until the cloth is clean.
+The vultures are due to eat an archer's body, and there's enough poison under his nails to kill the flock. Only the two with green necks can stomach it. Lay him out for those two and hold the rest back until they've picked the cloth clean.
 - The archer's widow has hired a bowman to shoot the green pair. She blames them for following her husband into battle.
 - One of the pair is carrying scraps to her mate in the middle of the flock. Ordinary birds are following her to steal them.
 - Flies feed safely under his nails. His captain wants poison blamed for the death because the archer died under a flogging he ordered.
 
 ## Find the last mouthful
 Clean Plate | 4 | 2
-A dog took the last mouthful of a burial and buried it under a doorstep. The family must stay until the birds finish eating. Find the scrap before the last cart for Iron Gate leaves or they must walk home.
+A family can't leave the burial ground until the vultures have eaten every scrap of the body. A dog buried the last morsel under a doorstep. Find it for the birds before the last cart leaves for Iron Gate or the family must walk home.
 - A wedding ring still circles the finger under the step. Two women in mourning each claim it and their brothers are drawing knives.
 - The dog belongs to the chief mourner. He has sent it up six times in the hope of collecting enough of his father to bury inland.
 - The dog is guarding her newborn litter under the step. Her owner will call her away if the house takes the pups in.
 
 ## Bring the black wings down
 The Wing Measure | 7 | 3
-The great vultures are following a troop of wounded riders towards crowded Clean Plate. Spread the field cloth across the wind to call the birds to dinner. Bring them down here before their wings knock people off the ramp.
+Great vultures are following wounded riders towards Clean Plate. The ramp there is so crowded that one sweep of a wing could knock people off. Spread the cloth we use at feeding time across the wind so the birds come down here to eat.
 - The birds smell a wounded bull on a sledge. The riders mean to cut it loose among the bearers to draw the flock away.
 - A rider has tied meat to his saddle to lead the birds into the market. His brothers plan to rob the stalls in the panic.
 - The cloth reeks of the trapper who last used it. The flock veers away and the only clean linen covers a general awaiting burial.

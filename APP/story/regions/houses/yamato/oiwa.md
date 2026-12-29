@@ -117,7 +117,7 @@ To earn a Cup Bearer's coat, lead the wrestlers stamping a new floor to test its
 
 ## Find the honest weight
 The House of Fair Shares | 4 | 3
-To become a Weight of the House, weigh a wrestler who took money to lose. He owes his own weight in rice to the school he disgraced. Balance the hall before the two schools settle the amount with their fists.
+A wrestler took money to lose and owes the school he disgraced his weight in rice. Weigh him and balance the hall with the rice before the two schools settle the amount with their fists. That earns you the title of Weight of the House.
 - The accused has been fasting since he heard of the test. His mother is coming up the aisle with a whole roast goose on a pole.
 - The rice has sprouted in the sacks and put roots through the floor. A tug at the first one tilts the whole hall towards the village.
 - He names the judge who bought the bout. The judge sits on the beam and offers to forgive the fine in return for silence.
@@ -160,7 +160,7 @@ Chisato seats the two parties at opposite ends of the beam and adds rice to the 
 # Asks
 ## Borrow the bottom figure
 The Index of Falls | 3 | 1
-The first pair of clay wrestlers shows the throw that won Grandmother Feather her title. Her rival claims she broke his shoulder illegally. Before tonight's rematch {master} wants {name} to bring the pair to tea with the shoulder exactly as it was.
+Grandmother Feather's rival says she broke his shoulder with an illegal throw when she won her title. The first pair of clay wrestlers shows exactly how it happened. Before tonight's rematch {master} wants {name} to bring them to tea without shifting the clay shoulder.
 - A note under the base gives the price paid to fix the bout. The keeper will break the figure before he lets the champion read it.
 - The keeper dropped the pair last night and set the shoulder back wrong. His daughter saw him do it and fears he will lose his post.
 - The rival bought the lower figure this morning. He will surrender it if the house pays for the years he could scarcely work.
@@ -174,7 +174,7 @@ Grandmother Feather has grown so light that a cough may lift both feet off the g
 
 ## Call the gleaners in
 Rice Belly | 6 | 2
-The women who gather loose rice after harvest are the lightest guests tonight. Until they have eaten nobody may leave for the night watch. Before dark {master} wants {name} to call them in from the river field.
+Nobody may leave supper for the night watch until the lightest guests have eaten. Tonight that's the women who gather leftover rice after harvest. Before dark {master} wants {name} to call them in from the river field.
 - The farmer says they stole uncut rice and has locked the gate. He will release them for the weight of the missing sheaf.
 - A buyer from Ise pays double for every ear brought in by moonlight. One more hour will pay the rent for three families.
 - The women know what keeps the family at table. They mean to stay out until the lord agrees to feed their husbands too.
@@ -203,7 +203,7 @@ Two sets of public scales disagree about a wrestler's weight. His lighter readin
 
 ## Stamp down the poor end
 The Stamping Floors | 7 | 2
-The floor at the poor end of a new dining hall has risen a hand above the rest. Stamp it level before the guests of honour arrive and have to look up to the carriers.
+The end of the new dining hall where the poorest guests sit has risen a hand above the rest of the floor. Stamp it level before the guests of honour arrive or they'll have to look up at the carriers.
 - Carriers have put packets of salt under the boards to keep them dry. Their pay for the winter will spill into the mud at the first stamp.
 - The rich end is sinking with the weight of the guests already sitting there. The first man to take his feet off the floor will slide under the table.
 - The carriers have paid for that extra hand of height out of a whole season's tips. Their eldest has never seen a lord eat.

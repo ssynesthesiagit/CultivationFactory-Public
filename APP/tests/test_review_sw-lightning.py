@@ -369,13 +369,14 @@ def test_metal_reactions_reduce_incoming_damage(slug,cl,expected):
         assert not any(e.get('type')=='reaction_denied' for e in rest)
 
 
-@pytest.mark.parametrize('bloodied',[False,True])
-def test_white_tiger_glance_advantage_requires_bloodied(bloodied):
+def test_white_tiger_glance_is_only_for_a_bloodied_foe():
     _,engine,me,foe=_fight('tianxia.talent.metal.white_tiger_glance_bonus_action_30_ft_1_cp')
-    if bloodied:foe.current_hp=800
+    offered=lambda:any(row.display_name.startswith('White Tiger Glance') for row in engine.legal_candidates())
+    assert not offered()
+    foe.current_hp=800
+    assert offered()
     _cast(engine,'White Tiger Glance',target_id=foe.entity_id)
-    gains=[m for m in me.modifiers.values() if 'attack' in m.target_field and str(m.value).startswith('ADVANTAGE')]
-    assert bool(gains)==bloodied
+    assert any('attack' in m.target_field and str(m.value).startswith('ADVANTAGE') for m in me.modifiers.values())
 
 
 @pytest.mark.parametrize('hp,extra',[(2000,[]),(800,['4d10'])])

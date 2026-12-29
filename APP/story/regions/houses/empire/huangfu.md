@@ -110,7 +110,7 @@ Leaves: She has the pupil's keys melted down and sends them the iron in a little
 # Tests
 ## A hand for the storm
 The Hall of Forty Flags | 4 | 2
-To become a Captain, take the weight of a fishing boat from the Duke and raise it over the harbour bar before the ebb strands it. The crew must come ashore dry enough to dine with him.
+The Duke is holding up a fishing boat that the falling tide will soon strand on the sandbank across the harbour. To become a Captain, take the weight from him and lift the boat over the bank. Get the crew ashore dry enough to dine with him.
 - The owner has nailed iron under the keel to sink a rival candidate. He offers to cut it loose if given a pension.
 - A woman aboard is in labour. Her midwife begs for a steady hand until the birth, even if the tide goes out.
 - The boat has hooked a chain laid across the channel against pirates. Lifting it will leave the harbour open tonight.
@@ -158,7 +158,7 @@ The judge sets an empty chair beside the accused for each person who suffered by
 # Asks
 ## The old fish buyer
 The Painted Ancestry | 3 | 1
-A visiting envoy knew the Duke's grandmother when she bought fish. He says the woman in her portrait is an impostor. Before he challenges the grant at dinner, {master} wants {name} to find the painter and settle whose face it is.
+A visiting envoy knew the Duke's grandmother when she bought fish. He says the woman in her portrait is someone else and means to challenge the grant at dinner. {master} asks {name} to find the painter before then and settle whose face is in the portrait.
 - The painter used the grandmother's younger sister, the only one alive who still has her face. The sister wants her own portrait hung beside it.
 - The envoy has lost his sight and depends on a servant to describe the portrait. The old dukes have paid the servant to lie.
 - The painter copied the only likeness left, on a warrant for theft. He fears the family will kill him if he shows them the warrant.
@@ -172,7 +172,7 @@ A daughter of the island branch has written asking to come home. Her husband's f
 
 ## The iron in the deep
 The Anchor Bath | 5 | 2
-A captain still carries the weight of a wreck in her hands. She cannot open them to eat. Before her strength gives out tonight, {master} asks {name} to dive under the palace and free the last iron caught there.
+A captain's hands are still bearing the weight of a wreck beneath the palace. She can't even open them to eat. {master} asks {name} to dive under the palace and free the last piece of iron caught there before her strength gives out tonight.
 - The wreck is wedged beneath a rotten pier. The builder begs for time to move the people asleep in the rooms above it.
 - The captain has hold of a prisoner's ankle chain. He can breathe in a pocket of air and begs to be brought up secretly.
 - The iron is a chest belonging to the former dukes. Their divers offer to take the weight if allowed to keep what lies inside.
@@ -187,7 +187,7 @@ Ten years ago twelve pirates took the Duke's offer to protect the coast. Today t
 
 ## Choose the wedding oysters
 New Quay | 2 | 1
-The Duke sends a living oyster from beneath his palace with each daughter who marries abroad. Find one bearing a pearl large enough for a seal before the bride leaves, or her husband's people will appoint someone to seal her letters.
+The Duke gives each daughter marrying abroad a live oyster from under his palace. Before the bride leaves, find one with a pearl big enough to carve her own seal from. Otherwise her husband's family will choose someone else to seal her letters.
 - The oyster woman has found one. It grew around her mother's wedding ring and she wants the ring back intact.
 - The bride asks for an empty shell. She means to let her husband read every letter until he trusts her to travel alone.
 - The only pearl large enough belongs to the oyster fishers by treaty. They offer it in return for a voice in the marriage talks.
@@ -208,7 +208,7 @@ A wedding chest has fallen between the barges. The bride's family pledged the go
 
 ## Turn the fire ships
 The Ivory Bollards | 8 | 3
-Three burning ships are bearing down on the palace with the flood. Take the iron grapnels from the trial quay and drag the ships off course before they reach the sleeping deck where the wounded from the last raid lie.
+Three burning ships are riding the incoming tide towards the palace deck where the wounded from the last raid lie sleeping. Fetch the iron hooks from the trial quay and use them to drag the ships off course before they reach the wounded.
 - The enemy has lashed prisoners to the oars. The nearest captain offers to lift one ship clear if somebody chooses which crew to save.
 - The ships carry jars of oil. A pilot can turn them into the oyster beds where the fire will ruin a whole street's living.
 - The attackers are sailors the old dukes took away as hostages. They will scuttle the ships if Rong grants their families land here in public.

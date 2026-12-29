@@ -120,7 +120,7 @@ To win the keys, relieve a guard who has stood two days at a condemned man's doo
 
 ## The two escorts
 The Court of Returning Guards | 7 | 3
-To sit with the Captains, bring home both halves of a wedding escort. The couple's families went to war during the feast. Each has kept the other's guards to exchange at sunset in the court.
+The two families at a wedding went to war during the feast and each took the other's guards prisoner. They're due to exchange prisoners in the court at sunset. Bring both halves of the wedding escort home to earn a seat with the Captains.
 - One escort has sworn to stay with the bride. She fears her own brothers will make her a widow before morning.
 - The groom's father has dressed his own men in the coats of the missing escort. They have orders to take the court.
 - Both escorts are safe. Their captains fought a duel over who let the first armed guest in and only one can still walk.
@@ -174,7 +174,7 @@ An old captain has gone blind and his sons are coming at dusk to take his sword.
 
 ## The empty place in the ranks
 The Record of Reliefs | 4 | 1
-A guard never came home from the border. His wife wants to marry again and the family calls him a deserter. Find his last entry for {master} before the marriage clerk leaves with her petition at noon.
+A missing border guard's wife wants to marry again, but the family says he deserted. Find the last record the guard wrote for {master} to see before the marriage clerk takes her petition away at noon.
 - The last page went home with the captain. It records the order to leave the guard behind and the captain's daughter will inherit his command tomorrow.
 - The missing man has enlisted again under his brother's name. He offers a divorce if his wife keeps quiet about the double pay.
 - The watch book went into his grave. The man who buried him will open it only in the presence of the widow.

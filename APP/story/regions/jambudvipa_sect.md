@@ -61,7 +61,7 @@ Leaves: He tilts the board over a mixing bowl and lets the pupil knead the city 
 
 ## Feed both ends
 The Nine Thousand Kitchen | 6 | 2
-Get a hot plate to each end of the line at the same instant without passing anybody over. Annan stands on a stool where he can see the steam rise.
+Annan wants everyone in the line fed while the food is hot. Serve both ends at exactly the same moment without missing anyone in between. Annan will stand on a stool to see when the steam rises from each plate.
 - The tail has gone round the hill and joined the head. A melon seller has a good trade keeping the join out of sight.
 - A fasting judge accepts a plate only if his prisoner eats first. The prisoner has been promised freedom for lasting until sundown.
 - A troop of licensed monkeys comes in over the roof claiming a place above every human head. The kitchen boys reach for poles.
@@ -69,7 +69,7 @@ Get a hot plate to each end of the line at the same instant without passing anyb
 
 ## One step in arrears
 The Dancing Floor | 4 | 2
-Dance the eighty steps with a partner who follows the sound coming up through the stone. Virata sits at the heart of the flower with a bowl of bells on his head.
+Virata wants to see if two dancers can keep time when one follows the sound coming up through the stone floor. Dance all eighty steps with that partner. Virata sits in the middle of the flower with a bowl of bells balanced on his head.
 - The partner has been deaf since childhood and reads the movement of ankles. A row of seated judges hides the last turn.
 - A second pair begins below at the old funeral pace. The partner knows that measure better and starts to sink at the knees.
 - A bell drops into the path of a bare heel. Picking it up counts as accepting a challenge from the man who wore it.
@@ -85,7 +85,7 @@ Defend a fruit bat accused of eating a merchant's figs against the testimony of 
 
 ## A breach in flour
 The Leaf Tower | 10 | 3
-Keep the little wall of Navadvara standing through a jar of river water poured on the board. Somesh sets nine ants loose inside and a mason watches the real gates below.
+A mason watching the real gates below needs to see how Navadvara's wall stands up to a flood. Keep the little flour wall on the board standing while a jar of river water pours over it. Somesh will put nine live ants inside.
 - The baker supplied hungry flour. Every dry section creeps inwards after the ants and the wet ones swell across the streets.
 - A procession is going out by the gate that ought to close first. The mason can turn it back by striking the flood bell.
 - The map shows an open way through the Quiet Ward. A city officer offers his seal to anybody who will plaster it over unseen.
@@ -93,7 +93,7 @@ Keep the little wall of Navadvara standing through a jar of river water poured o
 
 ## Answer for the hill
 The Well of Vows | 9 | 3
-Take a petition from the city below and find the oldest promise that bears upon it by ear. Chitra holds the petitioner steady while a teacher repeats the answer aloud.
+Someone from the city below needs an answer to a petition. Listen at the Well of Vows for the oldest promise that applies. Chitra will hold the petitioner steady while a teacher repeats the answer aloud.
 - The promise was made in an earlier life by the petitioner to himself. His present wife has brought proof that it outlived the marriage.
 - A chorus of lesser promises offers to fall quiet for a spoon of lamp oil each. There are more voices than jars on the hill.
 - The answer binds the first person who understands it to maintain a bridge. The interpreter has just put wax in both ears.
@@ -199,56 +199,56 @@ Chitra sits in the public eating line and turns a plate upside down. Anyone with
 
 ## Get a witness with wings
 The Beast Court | 3 | 1
-{master} needs a witness who could see both sides of the city wall at sunrise. The kite that comes for scraps will sit within talking distance of {name}'s plate.
+{master} needs somebody to tell the Beast Court what happened on both sides of the city wall at sunrise. Ask the bird that comes begging for scraps what it saw from the air. The kite will come close enough to talk if {name} puts out a plate.
 - The kite saw the whole business reflected in a brass helmet. The man inside it has offered a rat for silence.
 - A nestling did the seeing and its mother claims the right to give evidence until the first flight over water.
 - The kite agrees to appear if carried on a wrist through the kitchen. Two parrots there have a claim against it for eggs.
 
 ## Borrow the bottom board
 The Leaf Tower | 4 | 1
-{master} needs a level surface for drawing a difficult corner of the river ward. {name} has already found fault with the book that rests on the broadest piece of cedar.
+{master} needs a flat board to draw a tricky corner of the river ward. Have {name} borrow the broad cedar board under the book they've already complained about.
 - The last leaf has rooted in the grain. Somesh will allow the board out if somebody stays behind to finish the objection.
 - A former reader drew the same corner on the underside. His plan includes a house the ward swears it never had.
 - The board belongs to a carpenter's widow who rents it by the argument. She is coming up with her account and a saw.
 
 ## Bring down a question
 The Scaffold | 6 | 3
-A mason asks the same question every day just below the cloud. {master} wants his exact words. {name} can follow the work songs far enough to hear where his voice breaks off.
+A mason asks the same question every day high on the scaffold just below the cloud. His voice cuts out before {master} can hear the whole question. Have {name} follow the work songs up the scaffold and bring back his exact words.
 - The mason has lost his tongue to a fever. The question keeps coming from a bamboo pole with the top in cloud.
 - His wife has paid the gang to drown him out. The answer will decide which of their two homes he sleeps in tonight.
 - He asks whoever climbs past to finish a sentence for him. The first half is a perfectly ordinary vow of obedience.
 
 ## Fetch a fistful of yesterday
 The Nine Thousand Kitchen | 2 | 1
-{master} wants yesterday's cooked rice for a lesson about what stays in a body. {name} knows which pot boy puts a little by for the birds before washing up.
+{master} wants to show pupils how much of yesterday's supper can still be in the belly next morning. Fetch a handful of yesterday's cooked rice for the lesson. {name} knows which kitchen boy saves some for the birds before he washes the pots.
 - A visiting crow claims the rice under an agreement dating from a famine. She brings two grey witnesses to the sill.
 - The rice has sprouted overnight in the shape of a tiny walled town. Smoke is coming out of the bigger houses.
 - The boy kept it for a woman who comes late from the burning ground. He will take a promise of fresh food instead.
 
 ## Get the knot out
 The House of Oils | 5 | 2
-A porter in the service of {master} has a hard knot between the shoulders. {name} once carried the same sort of basket and can show Vasuka how the straps lie.
+A porter who works for {master} has a hard lump of knotted muscle between his shoulders. Vasuka needs to know where the basket straps rub to work the knot out. Have {name} show him how they sit, since they once carried the same kind of basket.
 - The knot tightens on the back of whoever touches it next. Vasuka has a goat outside and wants a willing pair of hands.
 - The porter smuggles letters through the city gates under the skin. He asks for a chance to deliver the last one intact.
 - A second pulse beats in the lump. The porter recognises the pace of a brother who carried the rear pole until last winter.
 
 ## Count a promise twice
 The Well of Vows | 7 | 3
-{master} remembers promising two lives to the same piece of work. A voice about the pitch of {name}'s brings the older promises close enough to the lip for counting.
+{master} remembers promising two lifetimes to the same task. Have {name} call into the Well of Vows and count those promises. A voice at that pitch draws old vows close enough to hear.
 - The second life belongs to a pupil yet to be named. An echo has begun trying the names of everybody in the hall.
 - The work was to end when the temple stood complete. A mason offers to lay a little model's last stone for a fee.
 - A petitioner offers proof that the first life is still being lived in a sealed house. She has the key under her tongue.
 
 ## Lend a step to a lame man
 The Dancing Floor | 4 | 2
-{master} wants a former dancer to hear his old measure once more. The man wore sandals of exactly {name}'s length and has sent them up wrapped in a marriage cloth.
+{master} wants a former dancer to hear the rhythm of his old dance again. He's sent his sandals up wrapped in a marriage cloth. They're just the right size for {name} to dance in.
 - His partner recognises the cloth as the one she was buried in. She would like the second turn round the flower.
 - The sandals know the way to a gate shut long ago. The dancer's son begs for a cord round each ankle before starting.
 - A creditor has bought the sound of every public performance. He has brought a jar wide enough to catch the returning step.
 
 ## Mind the little hole
 The Egg Cells | 8 | 2
-{master} wants one thread left running through the clay to guide a fellow pupil home. {name} knows the knot the two of them learnt together.
+{master} needs a thread that a pupil can follow home through the clay. Have {name} run a single thread through it and tie the knot the two pupils learnt together so the one coming home will know which thread to follow.
 - The thread pulls taut towards a painted cell across the passage. The keeper has been waiting years for a knock from there.
 - A line of red ants follows the thread inside. Their leader carries a written invitation too small for an unaided eye.
 - The pupil's mother arrives to cut the thread at the hour she gave birth. She says the last one stayed tied too long.

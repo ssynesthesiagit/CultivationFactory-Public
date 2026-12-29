@@ -112,7 +112,7 @@ Three rich brothers have hired Speakers to divide their father's herd this morni
 
 ## Room for the mourners
 The Saddle Cart | 6 | 2
-A raider killed a shepherd. The dead man's nine brothers have each come to demand a different horse in payment. To become a Walker, stretch the sheltered turn until all nine have agreed to take the herd in peace.
+A raider killed a shepherd, and his nine brothers each want a different horse in payment. They're safe from a fight while they walk the circuit under shelter. To become a Walker, keep that walk going until all nine agree to take the herd in peace.
 - The youngest wants the raider's own mount. She has refused every rider since the killing and he is already trying to force a bit between her teeth.
 - The eldest has promised their mother a death. He begs for time to bring her here to hear the nine offers herself.
 - A brother was away at the killing and thinks the raider struck first. The other eight saw the shepherd draw and want to finish before he finds out.
@@ -169,7 +169,7 @@ An old Walker asked {master} to lay her out with the stone she used for her very
 
 ## The last of the guides
 The Marrow Fire | 5 | 2
-A Long Reins guide stayed to teach {master} the road home after the others were recalled over sixty gift mares. Now his brothers have come to take him away by force. Get him safely through tonight's lesson or the court travels blind.
+A Long Reins guide stayed to teach {master} the way home when the other guides were called back over sixty mares given as gifts. His brothers have come to drag him away. Keep him safe until tonight's lesson ends or the court won't know which way to go.
 - He wants to go. His brothers brought a letter from his wife saying that she will be put out of the family tent unless he comes home.
 - The brothers are offering to stay in his place. They want the judges to follow them straight to the groom who kept the sixty mares.
 - He has promised to take a runaway bride with him after the lesson. The brothers have orders to leave him alone once they have her.
@@ -177,7 +177,7 @@ A Long Reins guide stayed to teach {master} the road home after the others were 
 # Duties
 ## Buy a turn for the cook
 The Short Plea | 2 | 1
-The marrow cook has been accused of keeping the best bones for sale. She must have a Speaker by noon or lose her kettle to the accuser. Buy one circuit of a good advocate's time with her last two silver.
+The cook who makes the marrow broth is accused of keeping the best bones to sell. Unless someone speaks for her by noon she'll lose her kettle to her accuser. Spend her last two silver to hire a good advocate for one circuit of the court.
 - All the advocates eat at her fire. They want her to say which of them she thinks has been getting the worst bones.
 - The only Speaker within her means is the accuser's wife. She will defend the cook if told where her husband eats each evening.
 - The cook sells the bones to pay a judge's debts. He offers to hear her case first if she pleads it alone.

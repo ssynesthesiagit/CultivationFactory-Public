@@ -4,7 +4,7 @@ with it, of which the game draws one. {town} is where they are. A job can be tak
 
 ## Sit up with the well
 The Old Well of {town} | 6 | 1
-Since the new moon the bucket has been coming up full of something that is almost water, every few hours, without a sound. Somebody is to sit beside it for a while and remember what comes.
+Since the new moon the bucket at the old well has risen silently every few hours full of something almost like water. Sit up beside it for a while and remember what comes up each time.
 - What comes up is tomorrow's water. Something floats in it that nobody will miss before tomorrow.
 - A child fills the bucket from below. It lives down there, it is quite well, and it wants a story in return.
 - The well has been dry for a year. Everybody knows it and goes on drinking, and nobody wishes to have it remembered.
@@ -18,7 +18,7 @@ Nobody here likes to go home alone these days, not even at noon. Take them to th
 
 ## Be somebody's mouth
 The Market of {town} | 5 | 1
-Two stalls have not spoken for nineteen years, and each now hires a mouth. Be one of the two, in front of everybody, until one side laughs or weeps.
+Two stallholders who haven't spoken for nineteen years are each hiring someone to speak for them. Take one side in front of the whole market and keep talking until somebody laughs or cries.
 - It was never about the scales. One of them has something of the other's in a box, and gives it back only if somebody asks for it aloud.
 - The two have been in love all along and live off the crowd. The other mouth has not been told either, and has brought a knife.
 - The other mouth is very good, and knows something about this side that is true and that people hang for.
@@ -39,7 +39,7 @@ Somebody who never learned to read has had the same letter for thirty years, and
 
 ## Find out who is paying
 The Strangers' Beds of {town} | 5 | 1
-The fourth bed has been paid for every morning for eleven years, in old coin, and nobody has ever seen who sleeps in it. The house would like to know whom it has the honour of putting up.
+The lodging house wants to know who pays for the fourth bed. For eleven years somebody has paid in old coins every morning, yet nobody has seen a soul sleep there. Find out who the guest is.
 - The guest is in. They came for one night, and nobody has explained the years outside to them.
 - The coins come from the purse of a man who was killed in that bed. Whoever killed him works in the kitchen, and pays so that it stays empty.
 - Whoever lies down in the bed wakes up having paid. The coins are their own, out of a year they have not had yet.
@@ -67,21 +67,21 @@ Something big lies across the road. The carts go round it through the bog, where
 
 ## Sit in with the seed
 The Storehouse of {town} | 9 | 2
-Next spring lies in there in sacks, and every day there is a little less of it, though the seal on the door is whole. Nine hours inside, with the door sealed again behind whoever goes in.
+The seed for next spring keeps disappearing a little at a time even though the seal on the storehouse door is intact. Spend nine hours inside watching the sacks with the door sealed again behind you.
 - The grain walks. It goes out under the wall in a thin line, to a field that nobody has sown since those who owned it were killed.
 - Whoever seals the door has been selling it for weeks, and needs somebody to be inside when it is found empty.
 - Two hundred rats live in there and have a judge, who wants the matter heard properly, with both sides present.
 
 ## Get a name off a list
 The House of Lists in {town} | 5 | 2
-Every place has a list that nobody wants to be on. One name on it has to be gone today, and nobody may see that it was ever there.
+Somebody needs their name taken off a list that everyone dreads. Get it out of the House of Lists today without leaving any sign the name was ever there.
 - Somebody has been here before. The name is gone already, and in its place stand the two who have come to scratch it out, with the ink still wet.
 - The one whose name it is put it there with their own hand, in place of a daughter's, and is sitting beside it with a lamp.
 - The list is chained to the table for a reason. It lets go of a name only if it is given another.
 
 ## Bring back the mirror
 The Big House of {town} | 6 | 2
-One family lent the other its grandmother's mirror for a feast, and never got it back. It hangs in there on the wall, everybody has seen it, and today they have guests.
+A family wants its grandmother's mirror back today. They lent it to another family for a feast and everyone has seen it hanging on the borrowers' wall ever since. Go and fetch it while the borrowers have guests.
 - The mirror does not wish to go. In this house somebody looks into it every day, after forty years behind a cloth.
 - Both families have the real one. The one on the wall is a third, and it shows the room a little later than it is.
 - The guests have all come for the mirror, and each of them has brought somebody to carry it out.
@@ -95,7 +95,7 @@ Their father will be dead within the day, the doctor has sworn to it. Until he h
 
 ## Go in after the last one
 The Hole under {town} | 8 | 3
-Every place has a hole that nobody goes into. Four went in for a wager, three have come out, and they will not say what the fourth is doing in there.
+Four people went into the hole under town for a wager and only three came out. Go in after the fourth. The others won't say what their companion is doing down there.
 - The fourth is well, and did the talking for all of them. The three who came out have not drawn a breath since.
 - The fourth sits in there on more money than the whole place is worth, and the three have closed the other way out behind them.
 - It is an old grave that was robbed, and it has been one short ever since. It considers the matter settled now.
@@ -109,14 +109,14 @@ The watch has not come to work, all six of them, and nobody will say why. Somebo
 
 ## Fight in somebody's name
 The Stamped Ground of {town} | 3 | 3
-Two families settle by blood whose water it is. Each side may send somebody, and one side has nobody left who can stand. It is over when one of the two stays down.
+Two families are fighting over water and one has nobody left who can stand. Fight in their name against whoever the other family sends. Whoever stays on their feet wins the water for their side.
 - The other side has nobody left either. They have sent the youngest one, in a helmet that slips.
 - There is something on the other one's blade. The judge has seen it and is looking at the sky.
 - Both families want to lose. With the water goes what lives in it, and what it is owed every year.
 
 ## Walk a killer to the rope
 The Long Road out of {town} | 9 | 3
-From the lock-up to the place where it is done it is four hours on foot. His friends know the way. So does the family of the dead, who do not care to wait for the rope.
+A killer needs an escort from the lock-up to the gallows, four hours away on foot. His friends know the road and so do the dead person's family. They'd rather kill him themselves than wait for the rope.
 - He did not do it. He says so only once, at the halfway stone, and he knows who did, because that person is paying for this walk.
 - He did it, he will do it again on the way, and for three and a half hours he is the best of company.
 - Both lots wait at the same bend. They have been waiting for so long that they have begun to talk to each other.
@@ -130,7 +130,7 @@ For nine days nobody has come out, and the smoke has stopped. Open it, carry out
 
 ## Pull a tooth
 The Deep Water by {town} | 7 | 3
-It has been asleep down there since the place was founded, and everybody's grandfather has seen it. A doctor needs one of its teeth for somebody who is dying. It has several hundred.
+A doctor needs a tooth to save a dying patient. Dive down and pull one from the creature that's slept there since the town was founded. Everyone's grandfather has seen it and it has hundreds of teeth.
 - It has been awake for years and lies still out of good manners. It asks what the tooth is for, and it knows the doctor.
 - Nobody is dying. Whoever holds a tooth may call it, and somebody wants that more than they want the town.
 - One is missing already. It has dreamed for a hundred years of the face that comes for the next one, and it wakes up when it sees it.

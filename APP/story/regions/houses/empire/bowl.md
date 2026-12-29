@@ -109,7 +109,7 @@ Leaves: He turns his coat inside out and shows them the exact depth of the last 
 # Tests
 ## A bed for the fellow behind
 Under the Eaves | 5 | 1
-Ask a shopkeeper for a night's lodging for the next beggar to come round the corner. The keeper can name one condition. The two elbows are earned when the shutters close with the beggar inside.
+The next beggar round the corner needs a bed tonight. Persuade a shopkeeper to take them in, on one condition of the keeper's choosing. You earn the two elbows when the shutters close with the beggar safely inside.
 - The beggar is the shopkeeper's father. He still owns the shop. His son demands the key for good in return for a single night.
 - The next beggar leads a funeral. The shopkeeper will give him a bed if he leaves his wife's coffin outside where the dogs gather.
 - The keeper wants the name of the beggar who overheard him beating his wife. She has already asked that beggar to testify.
@@ -117,7 +117,7 @@ Ask a shopkeeper for a night's lodging for the next beggar to come round the cor
 
 ## Make a street go bare
 The Tail End | 7 | 2
-To win a Whole Back, clear every beggar from the street before the governor passes. His guards beat anyone who asks for alms. Keep enough listeners hidden to bring back every word he says to the judges behind him.
+The governor's guards beat anyone who begs, and we need to hear every word he says to the judges walking behind him. To earn a Whole Back, get all the beggars off the street before he passes and hide enough of them nearby to listen and report back.
 - A man who lost his legs needs a cart to move. He offers to listen from a fish barrow if the seller will take him.
 - The governor wears a patched coat to catch beggars who recognise him. A guard offers to point him out in return for his missing son's address.
 - The stallholders offer soup for a year if told which shop the judges mean to seize. The owner is listening too.
@@ -160,21 +160,21 @@ Granny Offcut empties the accused's bowl onto a clean sleeve. The witnesses name
 # Asks
 ## Borrow a respectable uncle
 The Inn of Other People's Relations | 3 | 1
-A widow has been barred from her husband's funeral because his clan denies the marriage. {master} asks {name} to hire an uncle from the inn to stand up for her before the procession leaves. Otherwise she loses her home.
+A widow stands to lose her home because her husband's clan denies they married and won't let her attend his funeral. {master} asks {name} to hire a man from the inn to pose as her uncle and speak up for her before the procession leaves.
 - The hired uncle was at the wedding. He can give honest testimony but fears the bridegroom's brothers will recognise him as a runaway servant.
 - The only man who knows the family accent is her father. He has spent thirty years hiding from the men who bought his debts.
 - The widow's first husband has hired all the uncles to stay indoors. He wants her back and offers to house her tonight.
 
 ## A free hand for the crossing
 The Shut Fist | 4 | 2
-A beggar needs both hands to mend the parapet before another traveller falls through. {master} asks {name} to carry his bowl across. Anybody seen with two bowls must prove who owns the second or lose their patch.
+A beggar needs both hands to mend the bridge wall before another traveller falls through. {master} asks {name} to carry his begging bowl across. Anyone caught carrying two bowls must prove who owns the other one or lose the spot where they beg.
 - The beggar loosened the stones himself. He means to push a moneylender through the gap and wants {name} seen walking away with his bowl.
 - The bowl holds a sick woman's medicine. A spill will cost her a week's wages and a crowd presses in from both sides.
 - A watcher will pay double the day's alms to learn the owner's name. He works for a man collecting runaway debtors.
 
 ## An answer from upriver
 The Small Hours Exchange | 5 | 2
-A messenger stitched the name of a missing beggar's captor into an embroidered shoe. The wrong shoe reached {master}. Find its mate on the punts before the sale or the captor will have time to move his prisoner.
+A messenger hid the name of a missing beggar's captor in the stitching of a shoe, but {master} got the other shoe. Search the flat boats for its mate before the sale or the captor will have time to move his prisoner.
 - The messenger pawned both shoes to buy her passage. She will point out the buyer if {name} helps her get home.
 - The seller has cut the name out of the lining. He will hand over the scrap if promised a safe bed under the bridge.
 - The buyer wants a junior's worn knee patch in exchange. With it he can claim a bed among the very people he hunts.
@@ -182,35 +182,35 @@ A messenger stitched the name of a missing beggar's captor into an embroidered s
 # Duties
 ## Teach the toll man's signal
 The Row of Rebuffs | 3 | 1
-Beggars cross free when the toll man goes in for his tea. Teach the new hands to recognise his call for the kettle before they cross to work tomorrow. One mistake costs a morning's alms.
+The new beggars can avoid paying the toll tomorrow if they wait until the toll man goes inside for tea. Teach them to recognise his call for the kettle before they cross to work. A mistake will cost them a morning's takings.
 - His brother has the same voice and calls for tea to draw beggars out. A porter can tell the calls apart but wants paying.
 - The collector's mother has joined the fellowship. She will teach the call herself if the juniors promise to keep her name from her son.
 - One junior paid for a season's crossings. She offers to lend her pass if somebody will teach her to read the conditions first.
 
 ## Divide the month's leavings
 The Cap on the Pole | 4 | 1
-At month's end divide unspent merit among the beggars on the wet pitches. They have left their bowls out in the rain, one per share. Count them before the gutter floods and sweeps away the bowls of those still at work.
+The beggars who work the wettest spots get to share whatever merit is left at month's end. They've put out one bowl for each share. Count the bowls before the gutter floods or those still out begging may see their shares washed away.
 - All the bowls float away together down a side gutter. A fisherman at the outlet claims a share for each one in his net.
 - A man who died at his pitch this morning has left a petition for his share to go to the dog still begging there.
 - Two bowls fit snugly together. A woman claims both shares for her bedridden parents, but nobody has seen her father since winter.
 
 ## Get the news off a bride
 Under the Eaves | 5 | 2
-The commander's daughter heard which gate his soldiers will use to clear the beggars out of Qianjie. Her wedding sedan is stuck between the roofs. Get the gate's name before the carpenters free her so the sleepers can escape.
+Beggars sleeping in Qianjie need to know which gate the commander's soldiers will come through to drive them out. His daughter knows, and her wedding chair is wedged between two roofs. Get the name from her before the carpenters free her so the sleepers can escape.
 - She will name the gate if the fellowship tells her who sold her escape route to the groom. He has posted guards along it.
 - The passenger is her father in a borrowed gown. He offers the orders for a patched coat that will let him follow her unnoticed.
 - She has sewn the answer into the train caught on the tiles. Soldiers have orders to shoot whoever climbs up to read it.
 
 ## Carry the common sleeve home
 The Small Hours Exchange | 6 | 2
-A pawnbroker took one enormous sleeve of the Common Coat for six copper owed by a beggar. Buy it back before his punt leaves. The people sleeping in its folds will wake up miles from home.
+Several people are asleep in the folds of a huge sleeve from the Common Coat. A pawnbroker took it for a beggar's debt of six copper. Buy it back before his boat leaves or they'll wake up miles from home.
 - The sleepers have paid for passage. One of them has pinned a reward for getting him past the levy post inside the cuff.
 - The broker cut out the pocket holding the winter coats. His boat is sinking under their weight and he demands a tow before returning anything.
 - The debt bears the prince's seal. The broker has summoned palace guards to seize the rest of the coat if he goes unpaid.
 
 ## Ask the flood for its toll
 The Begging Ear | 8 | 3
-The river spares the bridge when it gives a beggar the same copper toll as any traveller. Climb down to the lowest spout and persuade it to pay before the flood reaches the middle arch. Last time it refused, the arch fell.
+The river has to pay a beggar a copper to cross, just like any traveller. Last time it refused, the middle arch of the bridge fell. Climb down to the lowest spout and talk the river into paying before the flood reaches that arch.
 - The river offers coins from the eyes of the drowned. Their families wait with nets to catch the bodies if the coins are taken.
 - A miller has dammed the spout with bowls. He will open it only if the fellowship helps his neighbours move uphill first.
 - The river wants the ferryman's copper. It paid him to save a drowning man and he kept the money without ever leaving the bank.

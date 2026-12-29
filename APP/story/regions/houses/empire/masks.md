@@ -182,7 +182,7 @@ A patient's hands have grown together into a single fist. {master} needs {name} 
 # Duties
 ## Collect from the healthy
 Fever Fence | 4 | 1
-Walk the east side with the fee bowl. Take two copper from every well person. A single cough earns a seat on the examining bench, which has room today for exactly eleven.
+The healthy pay for care here. Take the fee bowl along the east side and collect two copper coins from each person who's well. Anyone who coughs even once must sit down for an examination, and the bench only holds eleven today.
 - A choir of pilgrims cough together to save their fees. Their master offers to pay for everyone if the one truly sick singer can travel on tonight.
 - One family has paid for a grandmother who groans in her sleep. If she goes to the bench they lose their only chance to catch the Heshan cart.
 - A woman just discharged needs her family to see her pay before they let her go home. She has one copper and asks to borrow another from the bowl.
@@ -203,7 +203,7 @@ Relieve a watcher at the quarantine rope after two nights of rain. Two families 
 
 ## Bring the beak home
 The Street of Little Comforts | 5 | 2
-A Physician's boxwood mask lies on a pedlar's stall. A village has pulled the quarantine cord and the mask is calling its name. Find the missing Physician and get help to the village before the patients break the rope.
+A village has tugged the quarantine cord for help, and a missing Physician's wooden mask is calling out the village's name from a pedlar's stall. Find the Physician and get help there before the patients break through the rope.
 - She sold the mask for a passage home to her dying husband. The pedlar will point out her cart if the house honours the fare.
 - A man she passed fit for the levy holds her behind the stall. He lost a leg and demands she sign his pension claim before he lets go.
 - She collapsed on the way to the village. The pedlar took off her mask to help her breathe and fears arrest for stealing it.

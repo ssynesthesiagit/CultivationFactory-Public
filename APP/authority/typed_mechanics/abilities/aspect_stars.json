@@ -724,8 +724,7 @@
        {
         "type": "condition",
         "condition": "prone",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
+        "applies_to": "target"
        }
       ],
       "on_success": [
@@ -875,7 +874,7 @@
     "effects": [
      {
       "type": "extra_targets",
-      "who": "hostile",
+      "who": "any",
       "count": "any",
       "range_ft": 10,
       "sight": false,
@@ -891,7 +890,9 @@
          "radiant"
         ]
        }
-      ]
+      ],
+      "exclude_self": true,
+      "choose": false
      },
      {
       "type": "end_concentration"
@@ -2093,7 +2094,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -2690,7 +2691,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3629,7 +3630,7 @@
     "effects": [
      {
       "type": "extra_targets",
-      "who": "hostile",
+      "who": "any",
       "count": "any",
       "range_ft": 10,
       "sight": false,
@@ -3646,7 +3647,8 @@
          "radiant"
         ]
        }
-      ]
+      ],
+      "exclude_self": true
      }
     ]
    }

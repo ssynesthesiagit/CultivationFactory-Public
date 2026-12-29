@@ -174,7 +174,7 @@ A visiting envoy can name every spice in a dish. A merchant has accused the scho
 
 ## Catch the top of the boil
 The Bamboo Steamer | 5 | 2
-The first steam from the spring after rain softens even old leather. {master} needs {name} to trap a basketful under a tight lid and carry it back hot to loosen a burnt cook's boots before his feet swell.
+A cook has burnt his feet and needs his boots loosened before they swell. The first steam from the spring after rain softens even old leather. {master} asks {name} to catch a basketful under a tight lid and hurry back while it's hot.
 - A porter needs the steam to ease a stiff knee before the hiring boats come. If he cannot bend it he will miss a season's work.
 - A pot boy has tied down the lid with his belt. It is beginning to split and he needs both hands to hold it shut.
 - Yellow dye has leaked into the spring. A dyer knows how to clear it and demands the school stop buying from his rival.
@@ -182,14 +182,14 @@ The first steam from the spring after rain softens even old leather. {master} ne
 # Duties
 ## Muster the ducks for pardon
 The Walking Market | 3 | 1
-Find the six ducks that carried warnings when the river wall broke and tie a red ribbon on each neck to spare it from slaughter. The governor's cook is choosing six birds for supper now.
+Six ducks carried warnings when the river wall broke, and now the governor's cook is choosing six birds for supper. Find the ducks that raised the alarm and tie a red ribbon round each neck so the cook will spare them.
 - The birds still have slips tied under their wings. One says the breach was ordered to float the governor's pleasure barge off a bank.
 - A dealer has trained his entire flock to shout for sandbags. The governor's cook is leading the six real messengers away in a net.
 - The keeper has sold the six to pay his rent. His landlord will turn him out tonight if he gives the money back.
 
 ## Pay the tasters in kind
 Smell of Onions | 4 | 1
-Deliver the retired poison tasters' monthly allowance of sweet cakes. Stay for the first bite so the school can pay the baker today. He needs the money to buy flour for tomorrow.
+The baker needs paying today to buy flour for tomorrow, and the school can't pay him until the retired poison tasters have tasted their cakes. Deliver their monthly share of sweet cakes and stay to see them take the first bite.
 - The taster whose turn it is to try the cakes has lost his wooden teeth. His companions refuse to start without him.
 - The oldest recognises a poisoner's ring mark in the paste. The baker says the ring came to him from his father and offers to eat first.
 - A widow has come for her husband's last allowance. His companions kept his death quiet to save up cakes for his funeral.
@@ -203,7 +203,7 @@ The tigers have sent an ambassador to make peace with the hunters. He gave his w
 
 ## Fetch the knife from leave
 The Cock and Clam | 6 | 2
-A captain's cleaver went down to the inn on leave with a month's pay in its sheath. It can walk home alone but has missed muster. Fetch it before the captain loses his command for serving the joint late.
+A captain may lose his command if he's late serving the roast. His cleaver walked down to the inn on leave with a month's pay in its sheath and hasn't come back for duty. Go and fetch it in time to carve the meat.
 - The cleaver has hired itself to a barber. A customer lies under its edge and the barber demands payment for the rest of the day.
 - The captain pledged it against an unpaid feast. The innkeeper will release it if somebody stands surety for the bill.
 - It is hiding from the captain who ordered it to butcher a talking beast. It will return if the beast gets a seat at dinner.

@@ -1184,7 +1184,7 @@
        {
         "type": "zone",
         "name": "Painted Law of the Scene",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "distance_ft": 30,
         "duration": "concentration",
         "follows_owner": true,
@@ -1201,7 +1201,7 @@
              "psychic",
              "force"
             ],
-            "applies_to": "enemies_in_area"
+            "applies_to": "creatures_in_area"
            }
           ]
          }
@@ -1223,7 +1223,7 @@
        {
         "type": "zone",
         "name": "Painted Law of the Scene",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "distance_ft": 30,
         "duration": "concentration",
         "follows_owner": true,
@@ -1236,7 +1236,7 @@
            {
             "type": "mark",
             "mark": "Ink Mark",
-            "applies_to": "enemies_in_area",
+            "applies_to": "creatures_in_area",
             "duration": {
              "kind": "hours",
              "amount": 1
@@ -1262,7 +1262,7 @@
        {
         "type": "zone",
         "name": "Painted Law of the Scene",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "distance_ft": 30,
         "duration": "concentration",
         "follows_owner": true,
@@ -1279,7 +1279,7 @@
              "psychic",
              "force"
             ],
-            "applies_to": "enemies_in_area"
+            "applies_to": "creatures_in_area"
            }
           ]
          }
@@ -1301,7 +1301,7 @@
        {
         "type": "zone",
         "name": "Painted Law of the Scene",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "distance_ft": 30,
         "duration": "concentration",
         "follows_owner": true,
@@ -1314,7 +1314,7 @@
            {
             "type": "mark",
             "mark": "Ink Mark",
-            "applies_to": "enemies_in_area",
+            "applies_to": "creatures_in_area",
             "duration": {
              "kind": "hours",
              "amount": 1
@@ -1340,7 +1340,7 @@
        {
         "type": "zone",
         "name": "Painted Law of the Scene",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "distance_ft": 30,
         "duration": "concentration",
         "follows_owner": true,
@@ -1353,7 +1353,7 @@
            {
             "type": "mark",
             "mark": "Bound by the Scene Law",
-            "applies_to": "enemies_in_area",
+            "applies_to": "creatures_in_area",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }
@@ -1379,7 +1379,7 @@
        {
         "type": "zone",
         "name": "Painted Law of the Scene",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "distance_ft": 30,
         "duration": "concentration",
         "follows_owner": true,
@@ -1392,7 +1392,7 @@
            {
             "type": "mark",
             "mark": "Bound by the Scene Law",
-            "applies_to": "enemies_in_area",
+            "applies_to": "creatures_in_area",
             "duration": {
              "kind": "until_end_of_your_next_turn"
             }

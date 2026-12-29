@@ -713,7 +713,10 @@
   "activation": {
    "economy": "action",
    "trigger": null,
-   "requirement": null
+   "requirement": null,
+   "needs": [
+    "marked places 1 60 Dawnmark"
+   ]
   },
   "cost": [
    [
@@ -803,13 +806,9 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "enemies_in_area"
    }
-  ],
-  "target": {
-   "text": "A creature bearing your Dawnmark",
-   "requires_mark": "Dawnmark"
-  }
+  ]
  },
  "tianxia.talent.radiance.core_solar_exorcism_arts#solar_radiance_form": {
   "activation": {
@@ -991,11 +990,10 @@
      {
       "type": "extra_targets",
       "count": "any",
-      "who": "hostile",
+      "who": "any",
       "range_from_user": false,
       "within_ft_of_first": 15,
       "sight": false,
-      "prefer": "all_hostile",
       "effects": [
        {
         "type": "save",
@@ -1022,7 +1020,8 @@
          }
         ]
        }
-      ]
+      ],
+      "choose": false
      },
      {
       "type": "save",
@@ -1596,7 +1595,8 @@
       "conditions": [
        "poisoned",
        "blinded",
-       "frightened"
+       "frightened",
+       "possessed"
       ],
       "select": "any",
       "count": 1,
@@ -1609,7 +1609,10 @@
        "curse"
       ]
      }
-    ]
+    ],
+    "target": {
+     "kind": "ally_or_self"
+    }
    },
    {
     "label": "Cleanse with Burning Purification",
@@ -1620,7 +1623,8 @@
       "conditions": [
        "poisoned",
        "blinded",
-       "frightened"
+       "frightened",
+       "possessed"
       ],
       "select": "any",
       "count": 1,
@@ -1679,7 +1683,7 @@
      }
     ],
     "target": {
-     "kind": "any_creature"
+     "kind": "ally_or_self"
     },
     "cost": [
      [
@@ -2452,7 +2456,7 @@
     "applies_to": "target",
     "conditions": [
      "frightened",
-     "possession"
+     "possessed"
     ],
     "duration": "concentration"
    },
@@ -2721,7 +2725,8 @@
     "duration": "one_minute",
     "conditions": [
      "blinded",
-     "frightened"
+     "frightened",
+     "possessed"
     ]
    },
    {
@@ -2916,7 +2921,7 @@
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
+         "applies_to": "other_creatures_in_area",
          "ability": "dex",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -2990,7 +2995,7 @@
        "effects": [
         {
          "type": "save",
-         "applies_to": "enemies_in_area",
+         "applies_to": "other_creatures_in_area",
          "ability": "dex",
          "dc": "technique_save_dc",
          "on_fail": [
@@ -3536,7 +3541,7 @@
     "type": "save",
     "ability": "dex",
     "dc": "technique_save_dc",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -4103,7 +4108,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "other_creatures_in_area"
+      "applies_to": "creatures_in_area"
      },
      {
       "type": "object_damage",

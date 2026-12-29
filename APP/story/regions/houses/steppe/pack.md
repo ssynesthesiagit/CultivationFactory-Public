@@ -104,7 +104,7 @@ Leaves: He brings two bowls of broth and stays to see that the pupil can drink w
 # Tests
 ## The answer before dawn
 The Second Mouth | 5 | 2
-To earn the grey hood, hear a wolf out and bring back the ram he has found before the flock leaves for water. A man at the next fire is already answering the call for the finder's fee.
+A wolf is calling to say he's found a lost ram. Listen to his whole call and bring the ram back before the flock leaves for water at dawn to earn the grey hood. A man at the next fire is already answering in hopes of the reward.
 - The man sold an old white ram as a prize black one. He would like to get to it before anybody sees the dye come off.
 - He is the shepherd's father. He thinks the howl is a warning to keep away and is trying to draw the pack off his son's flock.
 - The wolf wants help for his mother. The ram has broken her leg and stands over her, ready to butt anybody who comes near.
@@ -112,7 +112,7 @@ To earn the grey hood, hear a wolf out and bring back the ram he has found befor
 
 ## Nine horses for a shoulder
 The Meeting Hide | 7 | 3
-To speak as a Mouth, ride after the Flint wagons tonight and win a hearing for the wolf who came home with a stone point in his shoulder. The drivers have orders to loose arrows at the first howl.
+A wolf came home with a flint arrowhead in his shoulder. Ride after the Flint wagons tonight and persuade the drivers to hear his claim if you want to speak for the wolves as a Mouth. The drivers have orders to shoot at the first howl.
 - The man who shot him has come out alone with his bow unstrung. His captain wants him dead before he can say who ordered the shot.
 - The wolf's mother has stolen nine horses already. The riders on their tracks have the captain's leave to take nine more for their trouble.
 - The drivers will hear the claim if the wolf comes close enough to let them look at the wound. He knows the smell of the archer among them.
@@ -155,21 +155,21 @@ The judge has the injured party tell the whole story from the moment they picked
 # Asks
 ## A share beside the stone
 The Hill Portion | 4 | 1
-Three days ago the carvers laid a dead hunter's share beside the stone under his head. His mother asks whose feet have been there. Find out for {master} before she gives his hunting bow away at supper.
+A dead hunter's mother wants to know who visited his body. Three days ago the men carving the meat left his share beside the stone under his head. Identify the tracks for {master} before she gives away his hunting bow at supper.
 - His wolf sister ate the meat. Their mother promised the bow to the first of his kin to visit him. His brothers are asking for a second reading of the tracks.
 - A brother wore the dead hunter's boots to steal the meat. He offers the boots to {name} to say the dead man came for his own.
 - The only tracks lead away from the stone. The hunter is sitting among the dogs with his joint and wants {name} to break the news gently.
 
 ## A little broth for the guest
 The Quick Supper | 2 | 1
-A guest has broken his jaw. He must eat second, before the captain who broke it. The captain has to leave on a hunt at dusk. Get the guest to take broth for {master} or the hunters will have to leave hungry.
+A captain broke a guest's jaw and now the hunt may go hungry. The guest must eat second and the captain must wait for him. Help {master} get some broth into the guest before the captain leaves to hunt at dusk.
 - He can swallow. He means to keep the captain waiting till the herd he has been hunting crosses safely onto another clan's grazing road.
 - He wants the captain to feed him and admit the blow before witnesses. Then he can claim a cow for each tooth he lost.
 - He begs for the broth to be poured into a flask for his wife. She stole the captain's horse. Her husband broke his jaw keeping the captain from finding her hiding place.
 
 ## Go out after the old one
 The Second Mouth | 5 | 2
-The wolf who taught {master} the first hunting calls has lost her teeth. Last night she came for the hill portion and went away hungry. Find out who drove her off before {master} goes out to challenge the new leader.
+The wolf who taught {master} the first hunting calls has lost all her teeth. Last night she came for the meat left on the hill and went away hungry. Find out who drove her off before {master} goes to challenge the new pack leader.
 - Her son won her place in a fight. He takes meat to her after the others leave. If the pack sees him feed her he loses his place.
 - A shepherd has tied a loop round the meat to catch the wolf who took his ewe. He is waiting with an axe for the next pull.
 - She saw her daughter at the stone. The old wolf took out the younger one's eye in a fight. Her daughter has waited six years to get close enough to return the blow.
@@ -177,7 +177,7 @@ The wolf who taught {master} the first hunting calls has lost her teeth. Last ni
 # Duties
 ## Bring in the last wether
 The Stray Rope | 3 | 1
-A shepherd has paid for the return of a fat wether. A wolf left its tag on the supper stone. Follow his tracks and bring the sheep in before the shepherd's daughter takes the rest of her wedding flock away.
+A shepherd has paid to get a fat sheep back in time to join his daughter's wedding flock. A wolf left the sheep's tag on the supper stone. Follow the wolf's tracks and bring the sheep home before the daughter takes the flock away.
 - The wolf is keeping six more sheep together in a hollow. The shepherd's daughter will wait only if the hunters charge for one.
 - The wether leads the flock of a woman whose husband bought him yesterday. She wants her money back before the shepherd gets him again.
 - The daughter has hidden him herself. Her father sells every animal she gets fond of and she wants this one to die of old age.
@@ -191,21 +191,21 @@ Ten guards at the Khan's Tents owe Asena-Gul's mother their lives. Their sons ca
 
 ## Catch the cold joint thieves
 The Hill Portion | 5 | 2
-A ring of grease on a bare stone means the Cold Joint Club has lifted the meat with a hide loop. The howling goes on until a second joint is set out. Catch the thieves before the hunters lose tonight's supper.
+The hunters found only a ring of grease where they left meat for the wolves. The Cold Joint Club lifts it off the stone with a loop of hide. The wolves will howl until another joint is laid out. Catch the thieves before the hunters lose their supper too.
 - Asena-Gul's son has disappeared before his wedding. His bride's elder brother runs the club for their father. They want to lure a wolf into their tent and ask where the groom went.
 - The club has let a hungry old hunter take the first joint. He used to cut the hill portion himself. He has a knife and says he is owed a winter's meat.
 - A loop still holds a wolf by the neck. His mate has chased the thieves to the horse line. Their leader has the only knife within reach.
 
 ## Hear the other half
 The Second Mouth | 6 | 2
-A hunter shot a wolf halfway through a howl. He thought it was calling a pack to take his horses. Find somebody who heard the last half before his brothers go out with bows to meet the pack tonight.
+A hunter shot a wolf in the middle of a howl because he thought it was calling the pack to steal his horses. Find someone who heard how the call ended before the hunter's brothers ride out with bows to meet the pack tonight.
 - The call asked for help driving his own mares back to him. The only man who heard it was taking the mares away.
 - His wife heard the whole howl. It named her as the one who had shown the wolves which of her husband's horses to take for an unpaid blood debt.
 - The wolf lived. He can finish the call if the archer comes within a pace of him to lift his head off the grass.
 
 ## Get between the two hunts
 The Meeting Hide | 8 | 3
-The pack follows the Flint stone trains by night for nine horses owed for a wounded wolf. Tonight a party of young hunters means to take the horses by force. Bring the hunters back before the Dun escort turns on the wolves.
+The pack follows the Flint stone carts every night because the drivers owe nine horses for wounding a wolf. Tonight some young hunters plan to seize the horses. Bring the hunters back before the Dun riders guarding the carts turn on the wolves.
 - The Flint drivers have put out nine riderless horses as bait. The archers among the loads have orders to wait for the Pack-Mother herself.
 - The wolf who took the arrow is leading the hunt. His mother begs {name} to break his stride before he tears open the wound.
 - A Dun captain has offered the young hunters nine stolen horses. Their owners are close behind him and will kill the first man they catch on one.

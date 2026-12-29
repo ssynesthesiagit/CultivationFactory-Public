@@ -112,7 +112,7 @@ Leaves: He leads the pupil to the trees that grew from their first cuts and give
 # Tests
 ## The house of the last daughter
 The Library of Other Houses | 4 | 1
-To become a Keeper, trace the last daughter of a burnt hall through the marriages in the library. Bring her living descendants to claim their place before the family gives her garden to a stranger at dusk.
+The family will give away a daughter's garden at dusk unless her descendants come to claim their place. She was the last daughter of a household whose hall burnt down. Earn a Keeper's place by following the marriage records in the library and bringing her living descendants here.
 - Her grandson can remember her only out of office. He must resign as magistrate to claim her garden and his wife depends on his pay.
 - The daughter is alive and tending the garden under a servant's name. She wants the stranger to have it because he raised her sons.
 - Two families claim her. The old nurse who knows which bride went north has been promised a pension by the richer one.
@@ -120,7 +120,7 @@ To become a Keeper, trace the last daughter of a burnt hall through the marriage
 
 ## A price for the living
 The Market of Returned Goods | 6 | 3
-To win a seat at the long table, bring home the last bondwoman of the armoury. Her owner's heirs are selling the estate today. The family can offer gold or a willing servant in exchange.
+The last woman held as a slave in the armoury may be sold today when her owner's heirs sell the estate. Bring her home to earn a seat at the table. The family can offer gold or a servant willing to take her place.
 - She owns the estate under her married name. The heirs have found her first bill of sale and mean to sell her with the land.
 - Her husband is bound to a different master across the street. She refuses to leave him alone in his last winter.
 - The buyer is a captain who recognises the family axe. He will trade her for the head of the man who carried it in the fire.
@@ -167,7 +167,7 @@ A dealer is cutting a silk portrait of the forty halls into separate likenesses 
 
 ## A voice for the old groom
 The Silk Walk | 4 | 1
-An old groom who kept the descent of a whole branch has lost his voice. Help {master} learn the names from him before tonight's adoption or a stranger may be given a living man's inheritance.
+An old groom who knows the names of everyone in one branch of the family has lost his voice. Help {master} get the names from him before tonight's adoption or the family may give a stranger the inheritance of a man still alive.
 - The groom can point to faces in the wedding picture. He stops at the bride and pushes the picture away whenever her son comes near.
 - He knows the heir is alive in Shuangta. He will lead the searchers there if they promise to let the man keep his new family.
 - The groom has taken a vow of silence until his daughter's own claim is heard. He can speak perfectly well.
@@ -182,14 +182,14 @@ A cousin wants to kill the woodsman who stripped his father's grave tablet. The 
 # Duties
 ## Bring the cart round
 No Such Place | 3 | 1
-A family in Shuangta was struck from the rolls this morning. Bring the village cart round to the bend before the evening rain and find all six people while their neighbours still remember their faces.
+All six members of a family in Shuangta had their names struck from the lists this morning and their neighbours are already forgetting their faces. Bring the village cart to the bend before the evening rain and find all six while somebody can still recognise them.
 - Seven people wait in the ditch. The youngest has brought along the neighbour who gave evidence against them because he is her husband.
 - The father has paid a clerk to leave one son on the rolls. The brothers each think they are the one who may stay.
 - The neighbours remember them well. They want the family to sign away the orchard before they let the cart through.
 
 ## Find the right bride
 The House of Familiar Faces | 2 | 1
-A bridegroom from Shuangta has come to fetch the woman he married before her erasure. He can no longer pick her out. Help him find her before her family takes her west tonight.
+A bridegroom from Shuangta has come for his wife, but since her name was struck from the records he can't even recognise her. Help him find the woman he married before her family takes her west tonight.
 - She is standing beside him. She wants him to name one thing he loved about her before she will give him her hand.
 - Two women wear the wedding silk. The bride's sister means to go in her place so the bride can keep the place she won here.
 - He too has been struck out. His wife believes her husband died and has promised herself to the man driving the cart west.

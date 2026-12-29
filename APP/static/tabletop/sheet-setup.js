@@ -137,7 +137,7 @@ export function initSetup(page) {
   }
 
   function draw() {
-    root.replaceChildren(...[...relayed() ? [] : [reactions(), powering(), companions(), buttons()], character()].filter(Boolean));
+    root.replaceChildren(...(relayed() ? [companions(), character()] : [reactions(), powering(), companions(), buttons(), character()]).filter(Boolean));
   }
   let drawn = null;
   return () => { if (drawn !== page.view()) { drawn = page.view(); draw(); } };

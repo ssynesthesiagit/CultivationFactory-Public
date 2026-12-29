@@ -105,7 +105,7 @@ Leaves: She takes the pupil off the watch list for one night and stands outside 
 # Tests
 ## A place left at supper
 The Fifth Table | 4 | 1
-To win a face on the wall, take charge of the extra guest when the count comes to four hundred and one. See him safely out before the gate shuts or prove his right to stay.
+There's room for four hundred at supper, and tonight the count comes to four hundred and one. Take charge of the extra guest and see him safely out before the gate shuts, or prove he belongs here. That earns you a face on the wall.
 - He paid a pelt to use an absent man's name for supper. The man came back early and is threatening to turn him over to the guard.
 - He has walked a year to see his wife, who carved the first post. She died last night and her new husband is coming to break the news.
 - The landlord of the ground under the wall has sent a collector for the rent. He is to take one guard home with him as a surety.
@@ -113,7 +113,7 @@ To win a face on the wall, take charge of the extra guest when the count comes t
 
 ## A hundred people home
 The Snare Walk | 7 | 3
-To take command of a table, bring a hundred tired soldiers back through the wood after the march from Heitan. The trappers have set new snares across the path. Get every soldier inside in time to name a neighbour at the second count.
+A hundred soldiers are tired from the march from Heitan, and trappers have set fresh snares across their path through the wood. Lead them all safely inside in time for the second count, when each must name a neighbour, and you'll earn command of a table.
 - One soldier wants to desert before the count. His mother waits at the fork with a mule to take him to his dying father.
 - A snare has caught a bear with the coat of a missing guard in its mouth. The guard's mates refuse to go on without him.
 - Men from Linbian have seized the rear rank. They will trade ten tired soldiers for the captive crew at the wall.
@@ -178,14 +178,14 @@ A missing trapper calls back to {master} through the wall each night when the co
 # Duties
 ## Stay with the extra guest
 The Fifth Table | 2 | 1
-Both counts came to four hundred and one. The extra guest has taken his hare stew out of the kitchen. Find him before the fires go out and sit with him until he leaves. The cook wants his bowl back too.
+We're supposed to have four hundred at supper, and twice we've counted one too many. The extra guest has left the kitchen with his hare stew. Find him before the fires go out and sit with him until he leaves. The cook wants his bowl back too.
 - He has taken the stew to his wife in the gatehouse. She has slept there for six nights waiting for her son to come back from patrol.
 - He is feeding the Chief's bear under the stairs. He says she was his before the Chief had her and means to lead her home.
 - The guest has set the bowl upside down on a mouse. The mouse owns the kitchen floor and offers a month's free rent to be let out.
 
 ## Find who sold one name thrice
 The Spare Stocking | 3 | 1
-Runaways pay the Supper Roll a pelt a night for an absent soldier's name at the count. Three have lodged at the inn under one name. Find who hired it out before the counters send all three away at dusk.
+Three runaways at the inn have all paid to answer to the same absent soldier's name at the count. The Supper Roll charges a pelt a night for that privilege. Find who sold the name three times before the counters turn all three out at dusk.
 - The chief cook runs the roll for the deserters' wives. He sent half the pelts south to bring their husbands home before the imperial muster.
 - The absent man came home yesterday and sold his own name twice more to pay the men who brought him north.
 - The keeper has taken one pelt from three brothers together. She wants them to take turns at supper until the youngest finds work.
@@ -206,7 +206,7 @@ A post has turned its carved head inwards three nights running. Each morning the
 
 ## Hold the gate at the muster
 The Room above the Gate | 8 | 3
-A rider with an imperial seal demands six deserters for execution. Linbian shelters the six. We hold a Linbian mast crew in their place. Keep the rider and his escort outside until the Chief can show them the prisoners' papers.
+An imperial rider and his escort have come for six deserters who are to be executed. Linbian is sheltering them, so we've taken a Linbian mast crew prisoner in their place. Keep the rider with the imperial seal and his men outside until the Chief shows them the prisoners' papers.
 - The rider knows the men are in Linbian. He has orders to hang six bodies in uniform before he draws his own arrears of pay.
 - The prisoners have torn up their papers and taken the fur counters hostage. They want to ride out under the seal as free men.
 - Six soldiers in imperial coats have come up behind the escort. Each has the face of a deserter and each calls to a wife inside to open the gate.

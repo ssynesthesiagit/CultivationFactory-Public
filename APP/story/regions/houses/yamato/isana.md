@@ -110,7 +110,7 @@ Leaves: He stops the blood under their little fingernail for the space of a form
 # Tests
 ## Make the last use
 The Hall of Portions | 6 | 1
-To earn a lance, find a use for the last lump of fat from the whale Grey Apron before her funeral. Its weight still hangs on the hunter's wrist and tomorrow he must row his mother home.
+A hunter must row his mother home tomorrow, but his wrist still bears the weight of the unused fat from a whale called Grey Apron. Find a use for the last lump before her funeral to free his wrist and earn a lance.
 - A foreign spear left its mark in the fat. The hunter claiming first cast is coming with a hot knife to destroy the proof.
 - A mother wants it to heat the room of her sick daughter, named for Grey Apron. The healer fears the smoke will choke her.
 - A merchant will pay a year's oil for it if allowed to take it south under the name of a very different animal.
@@ -118,7 +118,7 @@ To earn a lance, find a use for the last lump of fat from the whale Grey Apron b
 
 ## A boat for Long Visit
 His Excellency's Anchorage | 7 | 3
-Long Visit sinks a boat each spring. To become Keeper of a Life, offer the boat chosen by lot before he strikes a fishing crew. Bring everyone back to the Cradle Stones in the escort boat.
+An old whale called Long Visit sinks a boat every spring. Offer him the boat chosen by lot before he takes one with a fishing crew aboard. Bring everyone back to the Cradle Stones in the escort boat and you'll become Keeper of a Life.
 - He has chosen the escort boat instead. Her builder begs the crew to change boats before the first blow.
 - A merchant offered the bowman enough silver to buy a house for killing Long Visit. He has hidden a barbed lance under his seat.
 - A young bull follows Long Visit into the pool. Each whale takes a different boat and the nearest ice is too thin to stand on.
@@ -175,7 +175,7 @@ A missing boatmate's name is carved inside a tooth on a trader's stall. It may p
 
 ## Bring a cup of the red snow
 The Long Cutting | 5 | 2
-The weight of a whale has pinned a hunter's arm to the ice. {master} asks {name} to bring a cup of her warm blood for medicine before eight teams roll her over. Even that small use will ease the weight.
+A hunter's arm is pinned to the ice under a whale. Every bit of her put to use makes her lighter. Before eight teams roll her over, {master} asks {name} to bring a cup of her warm blood for medicine to ease the weight.
 - A seal is sheltering her pup on the only warm patch. She bites through the first mitten that comes near her.
 - A man's hand sticks out of the snow. The crew counted everyone aboard and the foreman orders the teams to keep hauling.
 - The whale takes another breath when the shoulder rolls over. There is time to get a cup or call the teams clear.
@@ -183,7 +183,7 @@ The weight of a whale has pinned a hunter's arm to the ice. {master} asks {name}
 # Duties
 ## Give the lamps their names
 Ribs | 3 | 1
-A family has spent the winter in darkness since losing the name of the whale that supplied their oil. Take fresh oil from door to door before dusk and teach every household the name to call when the lamps are lit.
+One family lost the name of the whale their oil came from, so their lamps stayed dark all winter. Take fresh oil from door to door before dusk and teach each household which whale's name to call to make the lamps burn.
 - The family killed a milk cow with the same name in a lean winter. Their mother cannot bear to hear it called each night.
 - The family have light behind closed shutters. They have been claiming oil for a blind neighbour and selling it to the whalers.
 - Their eldest took the lamp south to sell for food. They beg for a second lamp before the portioner comes to check the level of the oil.
@@ -204,7 +204,7 @@ The wind tore the door off the next island's shelter. Sledge a whale's lower jaw
 
 ## Find the rest of supper
 The Tongue Table | 4 | 2
-The last pot of meat from the bull Nine Mile is short by the weight of a man. Follow the greasy tracks to the beach before the funeral guests arrive or the crew who took him will have nothing to eat.
+The crew who hunted a bull whale called Nine Mile may go hungry at his funeral. A man's weight of meat is missing from the last pot. Follow the greasy tracks to the beach and recover supper before the guests arrive.
 - Somebody has used the strips to bait a line for a hungry fishing crew. Pull it in now and they will have nothing to take home.
 - The man named after Nine Mile took the meat for a journey south. He gave his boots away and his wife fears he means to die on the ice.
 - The tracks have claws. A white bear with a harpoon scar in one cheek stands up to a full man's height when the name is called.

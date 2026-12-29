@@ -662,11 +662,6 @@
       "mark": "Reserved Hand"
      },
      {
-      "type": "remove_condition",
-      "condition": "state.reserved_hand",
-      "applies_to": "ally"
-     },
-     {
       "type": "granted_weapon_attack",
       "at": "attacker",
       "melee": true,
@@ -684,10 +679,14 @@
    "requirement": null,
    "trigger_events": [
     {
-     "kind": "hit"
+     "kind": "hit",
+     "melee_only": true,
+     "source_within_reach": true
     },
     {
-     "kind": "missed"
+     "kind": "missed",
+     "melee_only": true,
+     "source_within_reach": true
     }
    ]
   },

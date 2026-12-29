@@ -421,7 +421,7 @@
         {
          "type": "mark",
          "mark": "Smoke Trace",
-         "applies_to": "enemies_in_area",
+         "applies_to": "creatures_in_area",
          "duration": {
           "kind": "until_end_of_your_next_turn"
          }
@@ -1083,7 +1083,8 @@
     "type": "teleport",
     "applies_to": "self",
     "distance_ft": 30,
-    "where": "smoke veil"
+    "where": "smoke veil",
+    "sight": false
    }
   ],
   "tags": [
@@ -2719,18 +2720,8 @@
       "type": "teleport",
       "applies_to": "ally",
       "distance_ft": 60,
-      "where": "smoke veil"
-     },
-     {
-      "type": "set_outcome",
-      "outcome": "success",
-      "applies_to": "ally"
-     },
-     {
-      "type": "save_damage_scale",
-      "applies_to": "ally",
-      "on_success": "none",
-      "on_failure": "none"
+      "where": "smoke veil",
+      "this_save": "leave_area"
      }
     ]
    }

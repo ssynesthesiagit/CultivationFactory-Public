@@ -112,7 +112,7 @@ To earn a guide's skirt, teach a groom the song of the way to the summer well. K
 
 ## Two roads for the price of one
 The Two Ends | 6 | 2
-To win the Keeper's bucket, hear a pair whose wedding string has one pace left. A request for release has come in the groom's name. Settle the gifts and send both safely on their way before the last pace comes out tomorrow.
+A request to end a marriage has come in the groom's name. The couple's wedding cord has just one pace left before it runs out tomorrow. Hear them both, settle who keeps the gifts and send them safely on their separate ways to earn the Keeper's bucket.
 - Her brothers have already spent the mares her groom gave them. They wait with bows to turn her back if she tries to come home alone.
 - Both want to marry. The request came from a man who holds the groom's oath to ride to war the day he is free of his engagement.
 - The groom's first wife has come to claim him with a white marriage braid still in her hair. His new bride has brought a knife to cut it out.
@@ -169,7 +169,7 @@ Drum Ring sends a drummer to every feast to fetch back souls lost on the journey
 
 ## Hold a road for the dead
 The Singing Fork | 5 | 2
-A woman who saved the life of {master} lies dead in the grass. Her people are six days away. Before the mourners ride off at dusk, {master} asks {name} to sing her road short enough for her mother to come through.
+A woman who saved the life of {master} lies dead in the grass, and her family is six days away. Singing the road can bring its ends together. Before the mourners leave at dusk, {master} asks {name} to sing her mother a way through.
 - Her mother is short of breath and needs a second voice while she lays the pillow stone. The only other singer here blames her for his sister's death.
 - The dead woman's eldest daughter refused her oaths. The men owed blood by the family stand behind the old mother, ready to come through and take nine horses instead.
 - Her mother died on the way here. The answering voice comes from under the grass. The mourners fear the dead will take a singer home with them.
@@ -177,14 +177,14 @@ A woman who saved the life of {master} lies dead in the grass. Her people are si
 # Duties
 ## Dry the wedding cord
 The Cord Wagon | 3 | 1
-Three couples have had to feed the whole feast for standing too close. Test the cord before a fourth couple has to sell a wedding sheep. The sellers who call themselves the Short Measure ride with water dripping from their bags.
+Three couples have stood too close together by the measure of the wedding cord and had to pay for everyone's food. The Short Measure sellers ride with water dripping from their bags. Dry the cord and test it before a fourth couple must sell a wedding sheep.
 - The steward's sons wet the cord so it shrinks as it dries. They want the fines to replace the half of their father's feast flock that wolves took.
 - The sellers found the cord in a trough and tried to dry it. A bride put it there because her groom would never come closer of his own accord.
 - The cord is dry. The steward takes a longer stride when he checks it. His sons are trying to wash the marks of his old measure off the strings.
 
 ## Teach the road north
 The Road Skirts | 4 | 1
-A star reader of the Line married the reindeer chief's son. Teach her buyers the way north for ivory before they set out this evening. They have brought a single mare between them for two different roads.
+A woman who reads the stars for the Line married the reindeer chief's son. Her ivory buyers need to learn the way north before they leave this evening. Teach them the route, bearing in mind they've brought just one mare between them for two different roads.
 - One buyer needs the return song for a sledge carrying a tooth the length of a tent. The others would rather buy a quicker road home for their pack animals.
 - The mare refuses to leave the youngest buyer. He begs to pay for both songs by leading the next two parties north himself.
 - One man spent the missing mare on a bride's freedom last night. He begs {name} to teach him alone the second road, the one she took.

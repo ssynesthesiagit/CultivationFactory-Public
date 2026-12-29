@@ -110,7 +110,7 @@ Leaves: He cuts the straps to the pupil's measure one last time and sends them a
 # Tests
 ## The closing of the road
 The Seventh Bend | 5 | 2
-To earn a Captain's sword, take charge when stones begin falling on the bend. Decide which carts to let through before dropping the bar. Find cover for the rest before the cliff gives way.
+Carts are approaching the Seventh Bend and the cliff is about to give way. To earn a Captain's sword, take charge as soon as stones start falling. Decide which carts can get through, lower the barrier and get the rest under cover before the cliff falls.
 - A cart carries the pay of the garrison beyond the pass. The soldiers have given their captain until dark before they march home.
 - The first driver has chained his wheels to the barrier. He wants his missing wife found before another cart crosses the place where she fell.
 - The only safe shelter is a family tomb. Its keeper will open it to blood relations and anyone willing to marry one tonight.
@@ -118,7 +118,7 @@ To earn a Captain's sword, take charge when stones begin falling on the bend. De
 
 ## The price of a march
 The Hall of the Widows | 6 | 3
-To sit at council, answer a call for help from a watchtower under siege. Lead the relief yourself or persuade the widows to yield the tower and pay for the garrison's freedom before nightfall.
+The soldiers trapped in a watchtower under siege have called for help. To earn a seat on the council, lead a force to rescue them yourself or persuade the widows to surrender the tower and buy the soldiers' freedom before nightfall.
 - The besiegers are the garrison's families. Their sons have served twice their term and the captain has locked them in.
 - The ransom is the winter pension of the ninth regiment's widows. They offer it freely until one asks where she will live.
 - The garrison surrendered yesterday. The captain's daughter slipped out to ask for help because the captors have begun selling prisoners.
@@ -158,7 +158,7 @@ The clerk reads the order that brought the accused to this place, beginning with
 # Asks
 ## The place of a deserter
 The Tiger Walk | 3 | 1
-A family wants a deserter's name cut beside his comrades before his widow goes blind. Bring {master} somebody who saw him leave the ranks and can tell {name} whether he left under orders.
+A family wants a soldier's name carved beside his comrades while his widow can still see it. He's been called a deserter. Bring {master} a witness who saw him leave the ranks and can tell {name} whether he was ordered to go.
 - A surgeon sent him for bandages and took his place in the line. The surgeon's sons want both names carved together.
 - He ran before the march and hid with his wife. She wants their grandson to inherit a soldier's pension and will pay for silence.
 - A boy he carried out of the pass is now a magistrate. He will risk his office to admit he paid the man to leave.
@@ -180,7 +180,7 @@ The thaw has uncovered a sword bearing the mark of the ninth regiment above the 
 # Duties
 ## Return a soldier's pay
 The Pension Square | 2 | 1
-A widow died last night with her last pension still in the chest. Find the person who kept her through her illness before the chests shut at noon or the money goes back to the estate.
+A widow died last night before collecting her final pension. Find whoever cared for her through her illness so they can claim the money. Once the pension chests close at noon, the money goes back to the estate.
 - Her daughter came each night against her husband's orders. He will take the money if her name is called in public.
 - Three neighbours took turns nursing her. The eldest asks for the whole sum to bury her beside the women she served with.
 - The widow cared for herself. Her landlord has dressed his daughter in mourning and taught her the answers to the clerk's questions.

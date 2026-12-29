@@ -304,6 +304,9 @@ def feet_from_user(engine: Any, actor: Any, action: Any, row: dict[str, Any]) ->
     from .attack_reach import melee_reach
     from .weapon_delivery import own_strike
 
+    if row.get("wider"):
+        from .event_filters import widest
+        return widest(engine, actor, row, "range_ft")
     feet = row.get("range_ft", action.range_ft)
     if feet == "thrown":
         throw = own_strike(engine, actor, "thrown")

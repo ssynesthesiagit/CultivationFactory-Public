@@ -110,7 +110,7 @@ Leaves: He warms the pupil's boots for the road and gives their place beside him
 # Tests
 ## The baggage of a wife
 The Dowry Walk | 5 | 1
-To earn a Rider's boots, match a departing wife's goods to her deed of gift and get them loaded before the caravan leaves. By the terms of their parting her husband keeps everything still on the ground at sunset.
+A wife is leaving her husband, and their agreement lets him keep anything still on the ground at sunset. To earn a Rider's boots, match her belongings to the list in her deed of gift and load them before the caravan leaves.
 - Her deed gives her the camel on which he earns his bread. He offers to serve her for the journey if she leaves him the beast afterwards.
 - The deed names a maid among the goods. The maid wants to stay with her wife and will appeal to the Lady if bound.
 - Her father pledged the whole dowry twice. Her younger sister has arrived with a second deed and an empty bridal cart.
@@ -118,7 +118,7 @@ To earn a Rider's boots, match a departing wife's goods to her deed of gift and 
 
 ## A duel for the first well
 The Circle of Veils | 4 | 3
-To sit at the Lady's table, defend a widow's right to draw water against her husband's heir. Fight until one side yields. If he dies his sons will close the well to every widow.
+A widow's right to draw water depends on a duel with her husband's heir. To earn a seat at the Lady's table, fight for her until one of you yields. Keep him alive or his sons will bar every widow from the well.
 - The heir is the widow's son. She offers to surrender her right if he will take her into his home.
 - The heir sends his champion, a former Guest who taught the widow to fight. She asks to face him herself to settle an old debt.
 - The heir has sold the water to a caravan. Its thirsty drivers have orders to shoot him if he yields.
@@ -187,7 +187,7 @@ A bride promised her old nurse the mirror in which she first saw her husband. He
 
 ## Seat the poorer cousins
 The Table of Eleven Wells | 2 | 1
-Two branches claim the seats beside the first water jar at dinner. Read the last gift of their grandmother before the guests arrive. Whoever sits there tonight will take charge of her well tomorrow.
+Two branches of the family want the seats beside the first water jar at dinner. Whoever sits there tonight takes charge of their grandmother's well tomorrow. Before the guests arrive, read what she wrote about her last gift to find out who should sit there.
 - She left the well to the cousin who washed her body. Both claim the honour and the maid who did it is serving dinner.
 - She named her eldest granddaughter. The family sent the girl away at birth and she has come back a grown woman with her foster parents.
 - She left it to both lines together. Their fathers have sworn never to drink from the same jar since a fatal duel.
@@ -201,7 +201,7 @@ A dancer has climbed the high poles that carry the awning to escape a marriage e
 
 ## Quench the wrong fire
 The Room of Second Copies | 5 | 2
-A brazier has overturned among the silk deeds waiting to be copied. Pull out the gifts still unburnt before the witnesses arrive or half the family will claim that disputed promises have become binding.
+A brazier has tipped over and the silk documents listing the family's gifts are burning before they can be copied. Rescue every deed still untouched by fire before the witnesses arrive. Otherwise half the family will insist that promises still in dispute must now be kept.
 - A dying aunt ordered the fire lit. Her sons have kept her waiting six years to give her servants their freedom.
 - The clerk is inside rescuing his own deed of adoption. The roof over him will fall if the doors open wide enough to admit water carts.
 - A creditor blocks the water carriers with a sword. He needs one more strip to burn before he owns the Lady's fastest camels.

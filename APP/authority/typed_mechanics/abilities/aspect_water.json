@@ -2000,7 +2000,7 @@
      {
       "type": "forced_movement",
       "applies_to": "target",
-      "direction": "toward",
+      "direction": "toward_center",
       "distance_ft": 15
      },
      {
@@ -2035,7 +2035,7 @@
          {
           "type": "forced_movement",
           "applies_to": "target",
-          "direction": "toward",
+          "direction": "toward_center",
           "distance_ft": 15
          },
          {
@@ -2306,7 +2306,13 @@
          ]
         }
        ],
-       "cost": []
+       "cost": [],
+       "area": {
+        "shape": "line",
+        "size_ft": 20,
+        "width_ft": 5,
+        "centered_on_self": false
+       }
       },
       {
        "label": "Mist Basin (Water Source)",
@@ -2580,7 +2586,13 @@
           }
          ]
         }
-       ]
+       ],
+       "area": {
+        "shape": "line",
+        "size_ft": 20,
+        "width_ft": 5,
+        "centered_on_self": false
+       }
       },
       {
        "label": "Mist Basin",
@@ -2979,8 +2991,9 @@
    }
   ],
   "target": {
-   "requires_mark": "Soaked",
-   "text": "1 Soaked foe or enemy in your Basin"
+   "text": "1 Soaked foe or enemy in your Basin",
+   "kind": "enemy",
+   "requires_state": "marked Soaked|inside water basin"
   }
  },
  "tianxia.talent.water.living_current_water_pressure#drown_the_flame": {
@@ -4746,7 +4759,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "other_creatures_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    }
@@ -4971,7 +4984,8 @@
       },
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "on": "enemy"
    }
   ],
   "version": {

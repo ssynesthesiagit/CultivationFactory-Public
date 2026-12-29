@@ -104,7 +104,7 @@ Leaves: He gives them a smooth leaf that will keep an edge and tells the gate wa
 # Tests
 ## A lane fit for sleep
 The Walk of Tenants | 5 | 1
-To become a Hand, give a lane of night bakers a day's sleep with one word over the entrance. Read it to the whole lane first. The bread carts must still get through at noon.
+The bakers in this lane work all night and need peace to sleep all day. To become a Hand, read one word aloud to the whole lane, then write it over the entrance to keep the lane quiet. The bread carts must still get through at noon.
 - A woman in labour wants the midwife to hear her call from the next street. Her neighbours have already chosen QUIET.
 - The street god wakes the bakers for work by knocking his bowl against the shrine. He refuses to be bound until his supper comes.
 - A tenant sleeps under the paving to keep cool. His landlord denies knowing him and will throw him out if he comes up for the reading.
@@ -112,7 +112,7 @@ To become a Hand, give a lane of night bakers a day's sleep with one word over t
 
 ## The widow's crossing
 The Second Archive | 7 | 2
-To become Kin, settle the claim of a widow whose marriage the archive restored by leaving one word out. Varanasi holds her ferry until her husband is declared dead. Bring back her livelihood without killing him again.
+A missing word in the archive has made a widow married again on paper. Varanasi won't release her ferry until her husband is declared dead. To become Kin, settle her claim and get her livelihood back without killing him again.
 - The husband likes being alive. He offers to row for her if she puts aside the man who kept the boat afloat after his funeral.
 - The widow lit the pyre herself. She will lose her place among the funeral women if the judges find she burnt a living man.
 - The boat belongs to the first of the pair to die. Their daughter offers to buy it from her father's ghost if somebody will stand surety for the price.
@@ -162,7 +162,7 @@ The free beds at Somatirtha are full. A pilgrim sold his own bed to six pupils o
 
 ## The hand under the whitewash
 The Walk of Tenants | 4 | 2
-A painter learnt her first letters from {master} and signed every wall she worked on. Somebody has used her name to seal a debtor inside his room. Find the hand beneath the whitewash before the watch takes her away.
+A painter who learnt her letters from {master} signed every wall she painted. Somebody used her signature to seal a debtor inside his room. Uncover the writing under the whitewash and find out who wrote it before the watch takes her away.
 - The debtor owes the painter money. She sealed him in herself to give her brother time to seize the man's cart.
 - The landlord traced her name from another wall. His tenant has a rubbing of both marks and will surrender it in return for a year's rent.
 - The debtor has been dead for a week. His creditors sealed the room to keep him home until the birth-reader finds out where he will go next.
@@ -177,14 +177,14 @@ Signwriter Ekakshara keeps his mouth bound because a word inside it is trying to
 # Duties
 ## Find the missing sleepers
 The Walk of Tenants | 3 | 1
-A landlord has added a charge for each bed in a lodging house. Read it to everyone who sleeps there before the rent collector comes at dusk. A dozen beds are still warm and the house is empty.
+A landlord is charging extra for every bed in the lodging house. Find everyone who sleeps there and read them the new charge before the rent collector comes at dusk. A dozen beds are still warm, yet the house is empty.
 - The lodgers sell their sleep to a dream merchant by the hour. He has taken them to his other house and charges admission there.
 - The landlord sent them round to the arch to hear the reading. He will count their beds as vacant if he can let them before they return.
 - A single family sleeps across all twelve boards. The father has taken the children to wash and the mother wants time to nail the boards together.
 
 ## Buy back a thumbprint
 The Stalls of Ink Court | 2 | 1
-A porter bought a certificate saying he could read. Now two families claim him as their father. Get his split thumbprint back from the Afternoon Names before they hire his name out a third time at supper.
+A porter gave his thumbprint for a certificate saying he could read. Now the Afternoon Names have hired out his name as a father to two families. Buy back the print of his split thumb before they sell a third family the same father at supper.
 - Pallun lifts prints off the backs of the certificates. He offers to destroy this one if the porter brings him six more customers.
 - The porter knowingly lent his name for one hearing. His borrower will return the print when somebody serves the summons he took it to avoid.
 - The Soft Hands have bought the print to pin a murder from a former life on the porter. They offer a year's wages to let the summons go unread.
@@ -198,7 +198,7 @@ The copyists refused Kanavi a night of free work. Their families bring supper up
 
 ## Stop the second copy
 The Second Archive | 6 | 2
-A foreign court paid for a knifeproof copy of its peace terms before the strike. The last leaf has gone to the side door for sale by the letter. Bring it back before a buyer makes an error true.
+A foreign court paid for peace terms written so no knife could scrape the words away. Now somebody is selling the last page letter by letter at the side door during the strike. Recover it before a buyer makes a mistake in the treaty come true.
 - The buyer wants the word for tribute changed to gift. Her city has paid for six years and now has to choose between grain and peace.
 - A discharged soldier wants his village included on the side that won. The change will make his own service on the other side treason.
 - The foreign clerk who delivered the original has bought the leaf. He will swallow it rather than let his king see the border he agreed to.

@@ -61,7 +61,7 @@ Leaves: He puts a timber prop under the pupil's best arch and writes the cost in
 
 ## Keep an ear awake
 The Long Draught | 8 | 2
-Sleep through a turn of the mountain and catch the single word Que sends down the passage. She watches the sleepers' eyes by the light of a brown mushroom lamp.
+Que wants to know who can hear her even in sleep. Sleep through one turn of the mountain and listen for the single word she calls down the passage. She'll watch your eyes by the light of a brown mushroom lamp.
 - The word is a landlord's invitation. To repeat it in the morning will accept a tenancy on terms nobody here has heard.
 - A bed stone comes loose and trundles towards a baby's wicker cot. Opening both eyes ends the examination for this year.
 - A neighbour is selling space in his dream to candidates who cannot sleep. He wants a witness inside when he collects.
@@ -69,7 +69,7 @@ Sleep through a turn of the mountain and catch the single word Que sends down th
 
 ## Two with a load
 The Narrow Bridge | 4 | 2
-Pass a laden opponent in the middle without setting either basket down. Sima chooses the loads himself and marks the point of meeting with a dab of wet chalk.
+Sima wants to see two people carrying baskets pass each other on the narrow bridge. He'll choose both loads and mark the middle of the bridge with wet chalk. Pass your opponent on that mark without putting either basket down.
 - One basket contains live bats due to go out at dusk. The other carrier has heard scratching and wants to tip them over.
 - An old claim to the bridge gives a funeral precedence. A bier is coming out of a side cave level with the chalk.
 - The opponent has hired a spirit to carry his half. It stops astride the line and politely enquires who pays for the return journey.
@@ -77,7 +77,7 @@ Pass a laden opponent in the middle without setting either basket down. Sima cho
 
 ## Read by touch
 The Drip Library | 5 | 2
-Go under with a line round the waist and bring back a breathing exercise learnt with the fingertips. Yao tries it on a flute made out of a hollow bone.
+Yao wants a breathing exercise from the flooded library to try on a hollow bone flute. Tie a rope round your waist, dive down and learn the exercise by tracing the marks with your fingers.
 - The exercise is cut into a door that opens at the last breath. A large weight is leaning against it from inside.
 - A rival diver is tangled in an old line. He offers the exercise learnt last year in exchange for the use of a knife.
 - The lines read upwards for people buried in a fall. Read downwards they take the air out of a whole pocket of survivors.
@@ -85,7 +85,7 @@ Go under with a line round the waist and bring back a breathing exercise learnt 
 
 ## Give the gallery air
 The Counting Shaft | 9 | 3
-Find a blind working by its echo and drive fresh air down it until a lamp will burn there. Que lowers lighted wicks on threads from six different landings.
+A tunnel with no way out needs fresh air. Find it by the echo and drive air down until a lamp will stay lit. Que will lower burning wicks on threads from six different landings.
 - The working opens under a bed of sleeping gas. A full breath will carry the gas straight into the row of sick caves.
 - A band of miners have broken through from outside. Their foreman wants the opening kept quiet until he can register the seam.
 - The first wick burns green and a little voice asks for more. The oldest haulier knows what comes when it has eaten six.
@@ -93,7 +93,7 @@ Find a blind working by its echo and drive fresh air down it until a lamp will b
 
 ## Settle a boundary underground
 The Hall of Ears | 12 | 3
-Hear two landlords through the bench and move the fault between their caves one handspan by consent. Hei sets a hair across a crack to show which way the weight goes.
+Two landlords share a crack in the rock between their caves. Listen to both through the bench and get their consent to shift the crack one handspan. Hei will lay a hair across it to see which way the weight shifts.
 - One landlord wants the handspan measured on the hand of the last tenant. His widow keeps it closed round the rent.
 - The fault carries a spring to Guaya. Moving it either way will give one street boiling water at its public trough.
 - Both voices belong to the same landlord practising for a hearing. The other has got as far as the antechamber on crutches.
@@ -199,56 +199,56 @@ The accused speaks into a cleft beside the bench. The complainant goes round by 
 
 ## Bring up the last echo
 The Counting Shaft | 6 | 2
-{master} dropped a question down the shaft in youth and expects the end of the answer today. The first syllable is close to {name}'s name and should turn their head.
+{master} asked a question down the shaft years ago and expects the last of the answer today. Have {name} listen for the echo and bring the answer back. The first sound is almost their own name.
 - The answer comes in the voice of a man now on the bench. He offers to say it more clearly in private.
 - It has picked up a cry for help on the way. Following the cry means going down past the lowest bucket stop.
 - The echo will finish in the ear that catches it. There is a little chisel mark on the wall for each previous listener.
 
 ## Persuade the soup to settle
 The Warm Kitchen | 3 | 1
-{master} has a guest with very few teeth and wants a cup drawn clear from the great pot. {name} has eaten here often enough to know the cook's quiet hour.
+A guest of {master} has too few teeth to chew what's in the soup. Bring back a cup of clear broth from the great pot. {name} knows when the cook leaves the pot alone long enough for the bits to sink.
 - Little dumplings keep swimming to the top to breathe. The cook offers a strainer with a heavy lid fitted over it.
 - A sick miner owns the first clear cup by old agreement. His daughter waits with a flask and a little bag of salt.
 - The guest sent a boy ahead to put grit in the bottom. He says a tooth left here once is trying to come home.
 
 ## Ask leave for a nail
 The Long Draught | 2 | 1
-A travelling coat belonging to {master} needs a peg out of the wind. {name} sleeps within easy speaking distance of the little hole that grants leave to drive iron here.
+{master} needs to hang a travelling coat out of the wind, and anyone driving iron here must ask permission first. Have {name} ask the little hole beside their sleeping place for leave to hammer in a nail.
 - Leave comes with a request to hang something on the inner end. A small hand offers a very heavy set of keys.
 - The hole belongs to a tenant whose lease expired last night. Its successor demands the coat for the first evening's rent.
 - A seamstress has already bought the quiet on this stretch of wall. She offers a peg sewn through somebody else's quilt.
 
 ## Get a true likeness of a sound
 The Drip Library | 5 | 2
-{master} needs the cut marks for the sound a loaded roof makes shortly before it gives. Yao lets {name} handle the softer practice slates that take the finest impression.
+{master} needs a record of the sound a roof makes just before it collapses under a load. Have {name} capture the marks it makes on one of the soft practice slates Yao lets them use.
 - The roof above the reader begins to oblige. Yao asks for time to get the oldest books off their pegs.
 - A mason has altered the last mark to keep his apprentices working longer. His sons are working under the very same roof.
 - The sound has to be cut backwards to be carried safely. The nearest looking glass belongs to a spirit that charges a reflection.
 
 ## Find a willing pillow
 The Mushroom Terraces | 4 | 1
-{master} means to teach sleep to a visitor who spends every night sitting up. Tu lets {name} into the picking aisles where the big soft caps grow close together.
+A visitor sits up every night and {master} wants to teach them to sleep. Tu lets {name} walk among the biggest, softest mushrooms. Find one there willing to serve as a pillow.
 - The only cap willing to leave has a bedful of children on its underside. Each will need a spoon of counted earth.
 - The visitor has promised the growers below never to sleep on a relative. A family mark shows through the down on the stem.
 - A cap offers to do the sleeping itself and tell the visitor afterwards how it went. It wants a witness to the terms.
 
 ## Sound the old mortar
 The Shut Mouths | 7 | 3
-{master} remembers a hollow in the wall full of emergency lamp oil. {name}'s short spade has a blunt heel that will find it without striking sparks off the stone.
+{master} remembers a hollow in the wall where lamp oil was stored for emergencies. Find the supply by tapping the stone and listening for a hollow sound. Use the blunt back of the little spade {name} carries so a spark won't set the oil alight.
 - The hollow rings full but a wet line below it smells of spirits. A funeral party is coming along with burning lamps.
 - Somebody taps out the depth from inside and asks for a drinking hole. Hei has left his smallest drill on the sill.
 - A family has been paying rent on that space for years. They produce a slate promising them everything behind the outer skin.
 
 ## Hold a place in the quiet
 The Breathless Room | 10 | 3
-{master} wants one undisturbed sitting kept for a pupil delayed on the cliff. The keeper accepts a body of equal weight in the meantime. {name} comes near enough in boots.
+A pupil delayed on the cliff will lose a quiet place to sit unless someone of the same weight holds it. {master} wants {name} to sit in until the pupil arrives. Keep those boots on or the keeper will find you too light.
 - The delayed pupil has started the exercise halfway up the ladder. His breath reaches the room first and begins looking for lungs.
 - The keeper weighs again on the way out. Somebody has been filing the soles of the boots left outside his door.
 - A woman with a broken exercise begs for the last half hour. Her unfinished stroke is beginning to lengthen across the wall.
 
 ## Get a landlord to laugh
 The Hall of Ears | 6 | 2
-{master} owes a cave a good laugh under an old rent agreement. The story concerns a sleeper in the passage and {name} can tell it from close acquaintance with the bedding.
+An old rent agreement says {master} owes a cave a good laugh. Have {name} make the landlord laugh with the story of the sleeper in the passage. They know that bedding well enough to tell it.
 - The sleeper has taken a seat among the petitioners. He has paid a writer to take down every word said about him.
 - The landlord laughs by shaking a loose shelf of rock. A party of schoolchildren is on its way along the ledge beneath.
 - A second landlord claims the funny bit happened on his side of the fault. He will accept half the laughter in arrears.

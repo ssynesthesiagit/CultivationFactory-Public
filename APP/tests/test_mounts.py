@@ -380,6 +380,7 @@ def take_on(session, name):
 def test_the_sheets_mount_pick_chooses_the_steed_or_none(tmp_path):
     """The Companions panel's Mount pick (combat/tabletop.py save_summons): a listed steed is kept and used in the next fight,
     "" is a rider on foot, an unlisted one is refused."""
+    from app.models import TabletopSummonsRequest
     from combat.tabletop import ButtonStore, TabletopError
 
     stats = {**bm.SHEET["ability_scores_and_statistics"], "technique_save_dc": bm.FAILS}
@@ -389,7 +390,7 @@ def test_the_sheets_mount_pick_chooses_the_steed_or_none(tmp_path):
     options = compile_character(sheet, actor_id=ME)["summon_options"]
     assert options["mount"] == "warhorse" and {row["key"] for row in options["mounts"]} >= {"warhorse", "tiger"}
     store = ButtonStore(tmp_path)
-    saved = store.save_summons("0123abcd-0123", {"counts": {}, "mount": "tiger"}, options)["summons"]
+    saved = store.save_summons("0123abcd-0123", TabletopSummonsRequest(mount="tiger").model_dump(), options)["summons"]
     assert saved["mount"] == "tiger"
     tiger = compile_character(sheet, actor_id=ME, summon_plan=saved)
     assert tiger["summon_options"]["mount"] == "tiger" and [row["summon"]["group"] for row in tiger["summons"]] == ["mount.tiger"]
@@ -398,7 +399,7 @@ def test_the_sheets_mount_pick_chooses_the_steed_or_none(tmp_path):
     with pytest.raises(TabletopError):
         store.save_summons("0123abcd-0123", {"counts": {}, "mount": "dragon"}, options)
     # A save that says nothing about the mount keeps the saved one.
-    assert store.save_summons("0123abcd-0123", {"counts": {}}, options)["summons"]["mount"] == ""
+    assert store.save_summons("0123abcd-0123", TabletopSummonsRequest().model_dump(), options)["summons"]["mount"] == ""
 
 
 # ---------------------------------------------------------------- Dragon-Felling Chop against a mounted target

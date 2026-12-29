@@ -109,7 +109,7 @@ Leaves: He offers to prune their tree for them each spring, at the full rate for
 # Tests
 ## The near relation
 The Appointment Walk | 4 | 1
-To earn the sash of a Second, guide six relatives round the lily pond before noon without a show of grief. They must approve the walk their dying father has chosen for tomorrow or the house loses the fee.
+A dying father has chosen tomorrow's walk and his six relatives must approve it or the house loses its fee. Earn a Second's sash by taking them round the lily pond before noon and seeing that nobody shows their grief.
 - Their father is showing his second family the same view. He has promised each family the whole of his last day.
 - The lilies have come up through a drowned man's coat. The eldest son recognises the embroidery and wants the gardeners to drain the pond at once.
 - The youngest daughter hands out mourning bands. She will take the family away if their guide refuses to put one on before noon.
@@ -167,14 +167,14 @@ The Pear of Good Faith has its first bud in nineteen years. A dying woman paid t
 
 ## Find a face for the album
 The Shed of Seconds | 4 | 1
-A dying man left his garden to the servant at his bedside. The gardener who heard him cut a paper likeness of the servant. Before the estate is sold tonight, {master} asks {name} to find the man amongst the flower dealers.
+A dying man left his garden to the servant at his bedside. The gardener heard him and cut out the servant's likeness in paper. {master} wants {name} to use it to find the servant among the flower dealers before the estate is sold tonight.
 - It fits the son of a former servant. His father died yesterday and the son wants to claim the land in his place.
 - The servant is buying back his master's cards to burn them. They prove he tricked the old man into disinheriting his daughter.
 - A dealer made a dozen copies for men who wanted the garden. She will name the real servant if she can keep her stall there.
 
 ## One pace out of sight
 The Brief Shade | 5 | 2
-Tomorrow {master} must cross behind two duellists unseen to catch the loser before he falls into the pond. Find a safe path for {name} to show the master whilst two juniors rehearse with sharp blades today.
+Tomorrow {master} must slip behind two duellists unseen and catch the loser before he falls into the pond. Two juniors are rehearsing today with sharp blades. Find a safe way through for {name} to show the master.
 - A gambler paid one junior to prove the rescue impossible. He aims for the sash wound twice round {name}'s waist.
 - The only way round crosses a bed of lilies planted in memory of a dead pupil. His mother stands guard with a pruning knife.
 - A patch of bare ground shows where an onlooker will have to stand to hide the passage. Both blades go through it on the return.
@@ -189,7 +189,7 @@ A grieving family booked breakfast by mistake. Help them keep the law against sh
 
 ## Enter the last load
 The Visitors' Heap | 2 | 1
-Weigh the baskets of flowers a courtier has sent to the compost heap. He has paid for a clean page for his guests in the visitors' book. Let them write before the rain washes the ink away.
+A courtier has paid for his guests to have a fresh page in the visitors' book. Weigh the baskets of flowers he's sent for compost, then give his guests the page in time to write before the rain washes the ink away.
 - The first guest means to record the cost of the flowers beside the winter wages the courtier still owes his men.
 - The court gardener charged for real orchids and sent silk ones. He begs to burn the scraps before his master sees.
 - Rain brings up an older entry beneath the clean page. The host's wife recognises his hand and wants to know who was buried in secret.

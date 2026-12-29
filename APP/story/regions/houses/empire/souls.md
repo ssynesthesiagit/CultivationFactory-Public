@@ -109,7 +109,7 @@ Leaves: She takes down the pupil's drawings and goes from door to door finding n
 # Tests
 ## The missing greeting
 The Register of the Unclaimed | 4 | 1
-To become a Joint Tenant, find a bed for a ghost brought in by the tide. The stranger gave a different name at every door. Learn which to enter before the evening greetings or the ghost must sleep outside.
+The tide brought in a homeless ghost who gave a different name at every door. To become a Joint Tenant, find the stranger a bed and learn which name to put down before the evening greetings. Otherwise the ghost must sleep outside.
 - The guest was a porter in a tenement across the water. He calls out the names of tenants still asleep inside the burning building.
 - A moneylender has come to listen for the right name. He can claim a dead debtor's services for seven generations.
 - The ghost answers only to the pet name his widow gave him. She has come to remarry and begs to keep her first marriage secret.
@@ -182,7 +182,7 @@ At high tide a widow will lose her room for unpaid offerings. She has receipts. 
 # Duties
 ## Settle the sleeping places
 The Family Floor | 3 | 1
-Three new households have painted their own boundaries. Each claims the same dry corner where an old woman sleeps. Walk the lines with a pot of lime and settle the claims before the tide reaches her mat.
+An old woman sleeps in the one dry corner that three new households all claim. Each has painted a line round its land. Take a pot of lime, walk the lines and mark out who owns what before the tide reaches her mat.
 - The woman and her dead husband rent separate mats to get twice the food. She offers one mat back if nobody tells the clerk.
 - A tenant has sold the dry corner to all three families. He means to leave with their money on the next boat.
 - The tide comes through a hole under the old woman's bed. Her dead son made it so he could visit her every night.
@@ -196,7 +196,7 @@ A ghost bride from Danpu is travelling in a porcelain jar. Learn her name from t
 
 ## Collect the steam in arrears
 The Steamy Side | 5 | 2
-A dealer borrowed the steam from the best dinners to feed his ancestors. Collect enough from his kitchen to feed twenty old souls tonight. If it cools on the way they will have to wait till morning.
+Twenty old souls need supper tonight and the dealer owes them steam. He borrowed it from the best dinners to feed his own ancestors. Collect enough from his kitchen and carry it back hot or the dead will go hungry till morning.
 - His own hungry ancestors are waiting at the stove. They offer their happiest memories in exchange for a share of the meal.
 - He has stored the steam in heavy jars. The cooks have sealed the lids until he gives them a share of the rent he collects.
 - The dealer has one roast pig left. A wedding party paid for it and the bride's mother stands guard with a cleaver.

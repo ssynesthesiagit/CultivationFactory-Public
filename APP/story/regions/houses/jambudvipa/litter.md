@@ -112,7 +112,7 @@ To take the front pole, win a day's hire for the Rows from a town that bars its 
 
 ## The house that draws late
 Scavenger Rows | 6 | 2
-To keep a street, enter the house whose rice flour pattern failed this morning. The old bearer inside has fever. Get him safely out and a neighbour to take over his doorstep before the street bars the lane tonight.
+An old bearer lies ill with fever behind a doorstep where this morning's protective pattern of rice flour failed. To keep charge of the street, get him out safely and find a neighbour to draw the pattern before the street shuts off the lane tonight.
 - He broke his word to bury a friend. Until somebody brings the friend's bones back from the kilns every fresh line smudges.
 - His neighbours have been drawing for him for a year. They want his house promised to the woman who stayed to nurse him.
 - A senior master has come to watch the test. By law she must enter first. Her own daughter went in yesterday and died of the fever.
@@ -152,7 +152,7 @@ Two people carry an empty litter into court. The judge puts the accused at the l
 # Asks
 ## The last pinch
 The Pinch Market | 3 | 1
-An old friend of {master} has fever. Her doctor wants the finest bone ash before the evening chill. The dealers have sold out, so {master} asks {name} to persuade a kiln family to part with its private store.
+An old friend of {master} is burning with fever. Her doctor needs the finest bone ash to treat her before the evening chills set in. The dealers have none left, so {master} wants {name} to talk a kiln family into sharing its private supply.
 - The family keeps the ash for its own grinders. One is coughing blood and the others want his leave before they sell.
 - Her sons have put all their money into a jar for her own ash. The potter will trade it for a dose if they give up the funeral deposit.
 - A doctor from Varanasi will give up a pinch if somebody tells the buyers how the kilns sell the right to speak for the dead.
@@ -181,7 +181,7 @@ Two sisters have carried their father from the battlefield on foot. They cannot 
 
 ## Give the ovens their proof
 The Inn of the Return Fare | 4 | 1
-Six men still living on the night rolls of Pishachipura came under a corpse cover. The bakers have stopped the stockade bread until their deaths are proved. Bring the night registrar to see the lamps before the prisoners miss another meal.
+Six men arrived under a cloth for the dead, yet the night records of Pishachipura list them as living. The bakers won't send bread to the prisoners until there's proof of death. Bring the night registrar to see the lamps before another meal is missed.
 - The registrar knows one man as his son. He asks for a private viewing before the lamp gives the body to his son's creditors.
 - All six are breathing at night. The registrar refuses to come before dark and the bakers must set their dough at noon.
 - The registrar was paid to keep the six drawing army rations. His partners stand outside the inn with clubs and a cart for him.

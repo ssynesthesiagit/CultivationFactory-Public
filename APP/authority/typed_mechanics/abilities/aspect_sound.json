@@ -1241,7 +1241,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "other_creatures_in_area",
+      "applies_to": "creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3062,7 +3062,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "ability": "con",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3085,7 +3085,13 @@
       "condition": "none",
       "distance_ft": 0,
       "on": "",
-      "duration": "instant"
+      "duration": "instant",
+      "for_kind": {
+       "kinds": [
+        "construct"
+       ],
+       "times": 3
+      }
      },
      {
       "type": "condition",

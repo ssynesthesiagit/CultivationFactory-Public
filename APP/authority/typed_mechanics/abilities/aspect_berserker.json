@@ -2856,7 +2856,7 @@
        {
         "type": "teleport",
         "applies_to": "target",
-        "distance_ft": 600,
+        "distance_ft": 500,
         "no_opportunity_attacks": true,
         "beside_user": true
        }
@@ -2895,7 +2895,7 @@
        {
         "type": "teleport",
         "applies_to": "target",
-        "distance_ft": 600,
+        "distance_ft": 500,
         "no_opportunity_attacks": true,
         "beside_user": true
        }
@@ -3285,7 +3285,7 @@
           {
            "type": "teleport",
            "applies_to": "target",
-           "distance_ft": 600,
+           "distance_ft": 500,
            "no_opportunity_attacks": true,
            "beside_user": true
           }
@@ -3324,7 +3324,7 @@
           {
            "type": "teleport",
            "applies_to": "target",
-           "distance_ft": 600,
+           "distance_ft": 500,
            "no_opportunity_attacks": true,
            "beside_user": true
           }
@@ -3468,7 +3468,7 @@
           {
            "type": "teleport",
            "applies_to": "target",
-           "distance_ft": 600,
+           "distance_ft": 500,
            "no_opportunity_attacks": true,
            "beside_user": true
           }
@@ -3507,7 +3507,7 @@
           {
            "type": "teleport",
            "applies_to": "target",
-           "distance_ft": 600,
+           "distance_ft": 500,
            "no_opportunity_attacks": true,
            "beside_user": true
           }

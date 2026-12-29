@@ -117,7 +117,7 @@ Earn the big shell by bringing the city pilgrims and their purchases down before
 
 ## The spring unlaying
 The Year Rope | 8 | 3
-To become a Guest of the Cedars, weave the new strand into the Year Rope across the gorge. Carry the old one home round the gorge. A cedar guest must cross on foot before dusk or the spring trade stops.
+Spring trade stops unless a cedar guest crosses the gorge on foot before dusk. Weave a fresh strand into the Year Rope across the gorge and carry the old strand home the long way round. That earns you a place as a Guest of the Cedars.
 - The old strand has grown into the cedar. Its owner demands a year's tolls for permission to cut his tree.
 - The guest has lost his nerve. He sends a goose to offer his finest clogs to anyone who will cross disguised as him.
 - Three strands come loose together. The man who sold the last two years' hemp has brought a knife to cut away the evidence.
@@ -160,7 +160,7 @@ The accuser traces the climb on a heap of meal. The accused traces the descent o
 # Asks
 ## The loan of a very good nose
 The Neighbours' Stump | 4 | 2
-The cliff hut moved in spring with a sick pilgrim inside. Before dark {master} wants a cedar neighbour to follow the scent of his medicine. Offer a day's alms from the Shogun's road for the use of that long nose.
+A sick pilgrim was still inside the cliff hut when it moved this spring. Before dark {master} wants one of the long-nosed neighbours among the cedars to track him by the smell of his medicine. Offer a day's alms from the Shogun's road.
 - The neighbour came up the only safe path to the hut. He wants a guide to show him another way home first.
 - A magistrate has hired him to track a thief. He will follow the medicine if somebody takes his place beside the angry magistrate.
 - He recognises the medicine his runaway wife takes. He will guide the party only if they promise to leave her alone.
@@ -174,7 +174,7 @@ The cook ate the pickles set aside for the men replacing the Year Rope. They ref
 
 ## Get the high note down
 The Dovecot | 5 | 1
-A pigeon swallowed the bone mouthpiece of the shell that {master} sounds to open the climb. Watch the bird until it passes the bone. Without the call the guides will lose the morning's hire.
+The guides can't start the climb until {master} blows the shell, and a pigeon has swallowed its bone mouthpiece. Watch the bird and recover the bone when it comes out or the guides will lose the morning's pay.
 - The pigeon can imitate the call perfectly. It is flying towards a party ready to set out before the ice melts.
 - A long nose at the upper window offers a fresh mouthpiece in exchange for the bird and all the messages on its legs.
 - An outlaw left his teeth marks in the bone. Auntie offers a winter's rice for proof that he slept here under a master's roof.
@@ -210,7 +210,7 @@ Two lime burners fell into a tree above the kilns when their ledge broke. They c
 
 ## Shut the throat of the peak
 The Sucking Hole | 8 | 3
-Wind is sucking roof tiles off the village and up the mountain flue. Climb in below and fit the wooden bung before a roof falls. Escape through the jagged upper opening when the wind drops.
+The village is losing roof tiles to a wind that sucks them up a passage inside the mountain. Climb in from below and plug the passage with the wooden stopper before a roof collapses. When the wind dies, climb out through the jagged opening above.
 - Smugglers have hollowed out the bung to hide inside. They sound the all clear to bring their friends up before it is fitted.
 - A cedar man is wedged between two rocks at the exit. Moving him will bring the higher rock down across the only way out.
 - The wind is running away from a fire in the lower gorge. The bung will turn the flames back on the men at the kilns.

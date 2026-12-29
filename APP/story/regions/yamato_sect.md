@@ -61,7 +61,7 @@ Leaves: He smooths the paper over a knee and returns it folded along the lines o
 
 ## A post for the net
 The Black Beach | 6 | 2
-Stand for a tide as the seaward post of a working net. Two fishermen judge the catch and Shiori looks for the holes the heels made at low water.
+Two fishermen need someone to hold the seaward end of their net for a whole tide. Stand in for the missing post while they fish. They'll judge you by the catch, and at low tide Shiori will see how far your heels dug into the sand.
 - A porpoise has fouled the deep end. It can still breathe if given another two arm lengths of good fishing ground.
 - The net has caught the anchor of a boat coming ashore in pieces. The fishermen recognise the paint and begin cutting loose.
 - A rival has driven foot irons under the sand for a sure stance. A reader on shore will find their marks on bare ankles.
@@ -69,7 +69,7 @@ Stand for a tide as the seaward post of a working net. Two fishermen judge the c
 
 ## Carry a full ladle
 The Bath House | 4 | 2
-Take a ladle of hot water through eight pools held out at arm's length while the older pupils try their grips. Okun counts the drops left in it.
+Okun wants to see how steady your hand is when the older pupils get a grip on you. Carry a ladle of hot water at arm's length through eight pools while they practise their holds. Okun will count the drops left.
 - A boy slips under in the steam. His partner goes on applying a very good lock with both eyes tight shut.
 - The ladle has a fine split which closes under a hard grip. The handle is hot enough to raise a white weal.
 - The last pair have been told to bow out for a cousin of the lord. They have mistaken the order of entry.
@@ -85,7 +85,7 @@ Free a hostage from a ring of retainers with a bamboo sword sewn into one sleeve
 
 ## Stand for the hinge
 The Upper Wall | 8 | 3
-Hold the uphill wicket upright on one shoulder while the carpenters change both iron straps. Shiori stands downhill with her back against the boards to feel every tremor.
+The carpenters need both iron straps off the little uphill gate at once. Hold it upright on one shoulder while they fit the new straps. Shiori will stand downhill with her back against the boards and feel every tremor.
 - A voice outside calls the oldest carpenter by a childhood name. He starts to pull at the bar with the wedges still out.
 - The bottom socket has sunk into warm slag. Lowering the gate will dam a trickle heading for the sleeping quarters of the watch.
 - A patrol is running downhill ahead of a fall of stones. The captain gives the sign to open with his good arm.
@@ -93,7 +93,7 @@ Hold the uphill wicket upright on one shoulder while the carpenters change both 
 
 ## Break out the heart
 The Great Furnace | 12 | 3
-Lead the breaking of the clay on the fourth morning and turn the bloom over by hand with long hooks. Yagoro watches the colour and the retainers watch the bow.
+On the fourth morning the furnace crew needs you to lead them in breaking open the clay. Turn the hot lump of metal by hand using long hooks. Yagoro watches the colour and the retainers watch the bow.
 - A human handprint rises out of the bloom to meet the hook. An old widow at the back recognises the missing finger.
 - The far wall is falling in on a tread boy. The bloom can bear the weight if turned onto its soft face now.
 - A creditor has come to seize the first sound iron. He has taken off his leather shoes and stands inside the roof.
@@ -199,56 +199,56 @@ A plank is laid across the white sand. The injured party stands at one end and t
 
 ## Find the first footprint
 The White Court | 3 | 1
-{master} wants the length of a visitor's first stride before the formal bow shortened it. {name} knows the difference between a rake mark and a heel dragged sideways in greeting.
+{master} wants to know how long a step the visitor takes when walking upright. Have {name} measure the first two footprints in the court before the visitor shortened their stride to bow. They can tell a heel dragged in greeting from a rake mark.
 - The first print is small enough for a child. A retainer offers his own sandal to put over it before the steward comes.
 - A second family has already paid the raker for the whole line of prints. He wants a witness when he delivers the sand.
 - The stride ends on the wrong side of the blind. A maid has been standing on the spot since before the audience.
 
 ## Return a little heat
 The Mountain Cells | 6 | 2
-{master} owes a cell keeper the warmth of a winter sitting. {name} has the same reach across the shoulders and can lie against the cold patch in the rock.
+{master} owes the cell keeper the warmth of a winter sitting. Have {name} lie against the cold patch in the rock until it's warm again. Their shoulders are just as broad, so they can cover the same patch.
 - An occupied cell shares the patch. The man inside begins beating on his shutter long before the stone takes any warmth.
 - The keeper wants the heat in an iron box for sale to a rival house. The family mark is already on the lid.
 - The cold has the outline of a small curled body. A woman arrives with a quilt and asks for another night.
 
 ## Get the loose tooth back
 The Long Floor | 2 | 1
-A visitor left a tooth between the boards during a lesson from {master}. It has to go home with him. {name} can lift the boards without waking the nearer sleepers.
+A visitor lost a tooth between the floorboards during a lesson with {master}. He must take it home with him. Have {name} lift the boards quietly and fetch the tooth before he leaves. There are people asleep close by.
 - Three teeth lie together with little family crests scratched in the roots. The visitor claims he had a plain one yesterday.
 - A junior has tied a thread round it against a promise of adoption. His father is coming to see the proof tonight.
 - The visitor wants the lesson struck from his skin as well. He has brought a reader and a pot of fresh ash.
 
 ## Sound the shallow pool
 The Bath House | 4 | 2
-{master} proposes to bring an old swordsman with a stiff leg to bathe. {name} can measure the depth at each step against the ash marks on a borrowed walking stick.
+{master} wants to take an old swordsman bathing and needs to know how far he can wade safely with a stiff leg. Have {name} borrow a walking stick marked with ash and measure the water against the marks at every step.
 - The steps go down further under a fighting man's weight. Okun has a boy the right size who owes the swordsman a beating.
 - The stick takes a mark for every hurt it touches. Its owner will have to show the wood at a family hearing tomorrow.
 - A wounded prisoner is hidden on the lowest step breathing through a reed. He knows the visitor by the sound of his limp.
 
 ## Bring a clean handful
 The Great Furnace | 5 | 2
-{master} needs cold clay that has felt the first heat of a firing for a lesson on hardening the belly. {name} has small enough practice scrapers to get under the lip.
+{master} teaches pupils to take a blow in the belly, and rubs them with kiln clay first. Scrape a handful from under the lip of the kiln as soon as the first firing has cooled. {name} has the only scrapers small enough.
 - The clay still carries a thumbprint wanted in a dispute over the last firing. The foreman has orders to smooth it away.
 - A thin place behind the lip shows daylight. A patch will take all the good clay within reach of the scraper.
 - The first lump closes round the blade. Yagoro will sing it open for the name of whoever wants to be proof against iron.
 
 ## Take the uphill end
 The Upper Wall | 8 | 3
-An old companion of {master} has asked for a partner who can keep quiet through a watch. {name} knows enough of the wall signals to get by with one hand.
+An old companion of {master} needs a partner for a whole watch on the wall without a word spoken. Have {name} take the uphill end. They know how to pass messages along the wall with one hand.
 - The companion means to give a private signal to someone uphill. His other hand has been tied shut by order of the captain.
 - A fall of hot grit cuts off the next pair. Reaching them will take both lengths of rope joined end to end.
 - The silence is sworn for a dead friend who comes to count the watch. This evening he is a man short.
 
 ## Win leave to read standing
 The Breath Store | 3 | 1
-{master} has promised a fisherman with bad knees a look at the lower shelves. {name} has knelt there often enough to put the case to Soan in proper form.
+A fisherman with bad knees has been promised a look at the lower shelves by {master}. Have {name} ask Soan to let him read standing up. They've knelt there often enough to know the proper way to ask.
 - The fisherman can kneel easily before a lord. Soan wants the courtesy paid to the author whose ashes sit above the shelf.
 - Another petitioner has spent years on bleeding knees for the same privilege. He asks to be included in any leave granted.
 - The fisherman's standing height brings his eyes level with a slit into the upper room. He has brought a polished spoon.
 
 ## Carry the answer down
 The Shrine Below | 7 | 3
-{master} owes a bow to somebody who sent one up from below. The two bows must be equal. {name} saw the first one from the side and can judge the angle.
+Someone at the shrine below sent a bow up to {master}. Go down and return the greeting with a bow just as deep. Have {name} show you how far to bend, since they saw the first bow from the side.
 - The sender bent double under a load of chains. A guard offers to fetch the same weight if given a signed order.
 - The mirror shows the bow continuing after the body straightens. Each moment brings the reflected forehead nearer the stone step.
 - A second messenger brings a pardon for the sender. Accepting the bow first will settle the quarrel on the older terms.

@@ -110,7 +110,7 @@ Leaves: She sends a last farewell down the line and gives the pupil's end to the
 # Tests
 ## The third pair of lips
 The Little Lungs | 4 | 2
-To become a First Mouth, take a beginner and a grandmother under the landing. Share the air trapped in one overturned jar. Bring them up together before it runs out, with the beginner leading the way.
+A beginner and a grandmother must dive under the landing with you. You'll have only the air trapped in one overturned jar to share between you. To become a First Mouth, bring both up together before the air runs out and let the beginner lead.
 - The beginner is a pearl buyer. He has promised the old woman a year's wages to show him where the second jar of air is hidden.
 - The grandmother hears her missing son's signal on the line. She wants to wait for him to finish spelling out his name.
 - The beginner has found a pocket of air in the rim and refuses to move until the grandmother promises him a place on her boat.
@@ -118,7 +118,7 @@ To become a First Mouth, take a beginner and a grandmother under the landing. Sh
 
 ## Call in the white wraps
 The Circle of Aunts | 6 | 3
-To earn charge of a boat, call home six divers on six lines at the Shut Shell before the tide turns. The grandmothers choose the order. If two reach the ladder together the boat will roll.
+Six divers are down on separate lines at the Shut Shell. The grandmothers decide who comes up first, and two divers reaching the ladder together will tip the boat over. Call all six up in order before the tide turns to earn command of a boat.
 - Something on the bottom copies each order and sends the opposite signal. The deepest diver has just dropped her line to swim clear.
 - The first tug says there is a pearl free for the taking. Three women cut their waist cords at once to get across.
 - The aunt giving orders has gone blue in her chair. Her hand on the line is the only thing holding the deepest diver up.
@@ -161,7 +161,7 @@ The accused puts their face in a basin while the other side speaks. When the spe
 # Asks
 ## A little wind in a sleeve
 The Hot Petticoat | 3 | 1
-A diver stitched her account of a drowning into her cuff in knots. Her second faces dismissal tonight. {master} asks {name} to fetch the jacket before the landlord sells the story and let the family hear it first.
+A diver's partner could lose her place tonight over a drowning. The diver tied knots in her jacket cuff to record what happened. The landlord means to sell the story, so {master} asks {name} to fetch the jacket and let the family hear it first.
 - The dead man's mother has already put on the jacket. She wants the right to cut out any part that shames her son.
 - The landlord has sold the cuff to a dealer who employs the second. He offers {name} coin to swear the jacket was bare.
 - The diver comes back to burn the jacket because she blamed her second before she remembered cutting the line herself.
@@ -190,7 +190,7 @@ Two crews have pooled their firewood to warm a boatload of exhausted divers. Now
 
 ## Find the missing whistle
 The Nine Griddles | 2 | 1
-A diver came up unable to whistle to tell her second she has air. She blames breakfast. Find the cause before the next boat leaves or every diver who ate here will lose a day's work.
+A diver came up unable to whistle, so her partner couldn't tell whether she had air. She blames her breakfast. Find out what happened before the next boat leaves or every diver who ate here will lose a day's work.
 - A shell splinter in her cake cut her lip. The cook begs her to say she bit it so he can keep his post.
 - Her second paid her to keep quiet. He has seen a storm coming and the captain refuses to give up a good tide.
 - She gave away the last of her own breaths on the bottom. Her second heard her promise to hide who needed them and refuses to name the diver.

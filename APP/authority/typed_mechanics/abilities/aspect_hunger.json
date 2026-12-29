@@ -2197,7 +2197,7 @@
     "effects": [
      {
       "type": "attack",
-      "applies_to": "enemies_in_area",
+      "applies_to": "other_creatures_in_area",
       "attack_kind": "cultivation_ranged",
       "count": 1,
       "on_hit": [
@@ -3709,7 +3709,7 @@
      },
      {
       "type": "save",
-      "applies_to": "enemies_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -5542,6 +5542,24 @@
         "roll": "attack",
         "amount": 2,
         "consume": "held",
+        "duration": "one_minute"
+       },
+       {
+        "type": "remove_condition",
+        "applies_to": "self",
+        "condition": "state.forbidden_boon"
+       }
+      ]
+     },
+     {
+      "label": "+2 to save DC",
+      "effects": [
+       {
+        "type": "roll_modifier",
+        "applies_to": "self",
+        "roll": "save_dc",
+        "amount": 2,
+        "consume": "until_expiry",
         "duration": "one_minute"
        },
        {

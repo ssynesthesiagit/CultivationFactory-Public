@@ -109,7 +109,7 @@ Leaves: He jumps down at the next milestone and waves till the dust settles. The
 # Tests
 ## One pace between bags
 The Sorting Walk | 5 | 2
-To earn the black edging, take nine bags at speed from nine runners arriving from the marsh. Pass each to the right relay without breaking stride. Carry a dropped bag back to Luoyan yourself.
+Nine runners are coming in from the marsh and each has a bag for a different runner on the next stretch. Take each bag at speed and pass it on without breaking stride to earn your black edging. Drop one and you carry it back to Luoyan yourself.
 - A runner is falling as he arrives. Both his hands are through the straps and somebody will have to go down with him.
 - The last two runners are escaped prisoners still chained together. The gaoler will seize them and both bags when he catches up.
 - Rain has washed the province off a bag. The runner knows the village name and two relays claim to serve it.
@@ -117,7 +117,7 @@ To earn the black edging, take nine bags at speed from nine runners arriving fro
 
 ## A house on the move
 The Inward Slot | 8 | 3
-To earn the white coat, deliver a letter in person to the woman travelling in a curtained chair with eight fresh bearers. Get her signed receipt through the Inward Slot before the chair completes the course.
+A woman in a curtained chair must receive a letter in person. To earn your white coat, get her signature and put the receipt through the Inward Slot before she finishes the course. Her eight bearers are fresh.
 - She drops a receipt at every bend to shake off her creditors. Only the one with a thumbprint pressed into red wax will count.
 - The passenger is hiding among the bearers. Her maid rides in the chair to draw the fire of archers waiting on the ridge.
 - The bearers have orders to take a steep short cut if a red vest draws level. The last man on the poles has a broken shoe.
@@ -167,14 +167,14 @@ Inside the Short Cut the road stretches by one pace for each step taken backward
 
 ## The first shoe home
 Pairs and Singles | 3 | 1
-The builders swear they paved the new road to Luoyan with smooth stone. {master} wants {name} to buy the first worn shoe for the price of a pair before the cobblers shake the sharp grit out of its seams.
+The builders swear they used smooth stone on the new road to Luoyan, but sharp grit in a traveller's shoe could prove them wrong. {master} wants {name} to offer the price of a pair for the first worn shoe before the cobblers shake it clean.
 - The runner stepped on the wet seal of a private door while visiting a married lover. He will sell the upper but wants to burn the sole.
 - A rider has brought in a horseshoe worn smooth on the same stretch. He claims the reward and has the road magistrate with him.
 - The builder's men have taken the runner's wife away. He will swear the road is smooth until she comes home.
 
 ## Post a meal
 The Long Lunch | 4 | 1
-A runner carried a letter through a siege for {master} and was promised a carp dinner. {master} wants {name} to serve it in bites along the hatch at dusk. If she stops to eat she misses the last ferry home.
+A runner braved a siege to carry a letter for {master} and earned a carp dinner. She'll miss the last ferry home if she stops to eat. At dusk {master} wants {name} to pass her the fish one bite at a time as she runs past the hatch.
 - The cook refuses to bone the fish until somebody carries his letter to the kitchen at the palace. The next bag is already full.
 - The runner comes in mourning white and may eat only rice. The cook has borrowed the price of the carp and fears he will have to give it back.
 - She wants the meal sent to her brother instead. He carried the letter through the worst of the fighting and lost his post for leaving his gate.
@@ -182,21 +182,21 @@ A runner carried a letter through a siege for {master} and was promised a carp d
 # Duties
 ## Settle the odd shoes
 Pairs and Singles | 3 | 1
-The last relay drew its wages in left shoes. Buy enough rights to send them out before the shadow of the hill touches the stalls. Take the office pair to measure by.
+The last group of runners got paid in shoes, all for the left foot. Take the office pair along for size and buy enough right shoes to get the runners on the road before the hill's shadow reaches the stalls.
 - The office pair has two lefts too. The shoemaker who supplied them offers to fit the relay free if the inspector never sees the pair.
 - All the rights have gone into a funeral train. The chief mourner will let them go if the relay walks a mile at the head.
 - A merchant has bought every right shoe to ransom a bag from the Imperial riders. He needs the relay to carry them to the exchange.
 
 ## Collect the goose replies
 Change of Shoes | 4 | 1
-The post geese have landed in the pond with replies to last spring's letters. Match the tubes on their legs to the senders on the outward list before the birds fly north at dusk.
+The people who sent letters last spring have replies waiting on the legs of the post geese in the pond. Use the list of outgoing letters to match each tube to the right person before the geese fly north at dusk.
 - Six tubes belong to a dead man. His widow and his partner have each brought half the outward list, torn lengthwise.
 - One goose wears a soldier's wedding ring on its leg. His wife wants the ring now and his captain wants it left there as evidence of desertion.
 - A gander will let only his old keeper come near. The man is in prison for reading the letters and wants a day outside in exchange.
 
 ## Run beside the red flag
 The Switchback | 6 | 2
-An Imperial courier has claimed the foot road for a fast bag. Keep level with his stirrup and call the turns. Every hoofprint off the path costs the Post a pair of shoes.
+An Imperial courier is taking his horse down the footpath because his letters are urgent. Run beside his stirrup and call out each turn so he stays on the path. The Post owes a pair of shoes for every hoofprint he leaves off it.
 - The rider is asleep. His horse knows the road to its former stable and starts to turn at the sound of the groom calling.
 - At the first turn a second flag comes up the hill. The law gives both riders the whole width of the road.
 - The horse has thrown a shoe. The rider will press on over sharp stone unless somebody brings a farrier up the foot road at a run.

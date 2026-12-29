@@ -113,7 +113,7 @@ To sit as a Reader, teach a retired mason to open his hands again. The hall curl
 
 ## The order up the pass
 The Mouth of the Pass | 6 | 3
-To win a Deputy's mantle, order a retreat through the brass while a dead captain orders the opposite. Get the whole guard down before the snow gives way. The soldiers have sworn to obey the voice they learnt at school.
+The guard must get down the pass before the snow gives way. To earn a Deputy's mantle, call the retreat through the brass horn. A dead captain is ordering them uphill and the soldiers have sworn to obey the voice they learnt at school.
 - The captain died covering a retreat on this very slope. He believes his own company is still coming down behind the guard.
 - A party of pilgrims has left the marked track. The soldiers will turn back for them unless someone sends the Iron Kinnara brothers instead.
 - The first man down brings a report that the sound of an order shook the snow loose. The last file is beyond sight.
@@ -160,7 +160,7 @@ Two married ghosts rest in their tubes while their classes sleep. For forty year
 
 ## A lesson worth a boat
 The Sealed Stalls | 4 | 1
-Thirty guides bought licences after one forest lesson and the wood sent them all back. The colleges seized the Kundavana hermits' boat for refunds. {master} asks {name} to find the original lesson before the boat is sold at noon.
+The Kundavana hermits will lose their boat at noon unless someone finds the original lesson they taught thirty forest guides. The forest turned all thirty back after they bought licences. {master} wants {name} to find what they were taught before the colleges sell the boat to refund them.
 - The hermit taught the guides one safe path out of the forest. His interpreter sold it as a way into the hunting grounds.
 - A guide has bought the original. It proves he taught the class himself in a hermit's wrap. He offers the boat's price for silence.
 - The lesson is cut into the underside of the boat. The hermits will turn it over only if somebody first takes charge of their sick.

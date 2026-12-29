@@ -109,7 +109,7 @@ Leaves: He walks the pupil to the far door with a hand under their elbow and let
 # Tests
 ## A picking without hands
 The Listening Rows | 5 | 2
-To earn the blue apron, lead six beginners in the song that makes tea trees drop their tips. Fill a basket without touching the tallest row and sing the last tip into the examiner's cup.
+Six beginners need you to lead the song that makes tea trees shed their tender leaves. To earn the blue apron, sing enough leaves off the tallest row to fill a basket without touching the trees. Make the last leaf fall straight into the examiner's cup.
 - One singer learnt the words in the high camp. To the tall row his version means that somebody is coming up with a saw.
 - A flock of white birds takes the top part beautifully. For every tip they sing off they swallow the next one down.
 - The last tree holds a nest in its top fork. The mother bird attacks anyone singing high enough to shake the branch.
@@ -117,7 +117,7 @@ To earn the blue apron, lead six beginners in the song that makes tea trees drop
 
 ## The cold handover
 The Pavilion of Returned Guests | 6 | 3
-To earn a Hand's coat, exchange two prisoners before the kettle cools and the guards can strike again. Each man must reach his own door carrying his captain's cup as proof that he goes free.
+Two prisoners need to get home while the kettle is still hot. Once it cools the guards may attack again. To earn a Hand's coat, exchange the men and get each to his own door with his captain's cup to prove he's free.
 - One man has been better fed in captivity than he ever was at home. His own cook has come with a dish to tempt him through.
 - The cups look alike until filled. Hot water reveals an order in blue on one cup to hang the bearer as soon as he steps outside.
 - The prisoners have become fast friends. Each insists on seeing the other safely through his door before turning his back on the guards.
@@ -167,14 +167,14 @@ A buyer ordered a branch in full bloom for his daughter's wedding. It has wilted
 
 ## An honest answer over rice
 The Rice Crust | 4 | 1
-The two generals want truth tea for tonight's talks but there are only twice-used leaves left. {master} asks {name} to test a third pouring of Plain Dealing on a willing camp cook. Ask who really cooked yesterday's prize rice.
+The generals need tea that makes people tell the truth for tonight's talks. The only leaves of Plain Dealing left have been brewed twice. {master} asks {name} to try a third brew on a willing camp cook and ask who really made yesterday's prize rice.
 - The cooks have been exchanging pots for years. Both armies have given their own cook a medal for the scorched bit at the bottom.
 - The cook nearest the pot asks for a cup to take home instead. His daughter is being asked to marry a man with a very good account of himself.
 - Both cooks will drink if the man who taught them drinks too. He has kept his recipe for crisp rice out of their hands for forty years.
 
 ## The note above the top
 The Bride's Plot | 5 | 2
-Somebody sang the picking song above the Bride's Plot last night. A whole wedding harvest fell early. {master} asks {name} to recover the leaves before the bride's family demand their money back at dinner.
+Someone sang the song that makes tea trees drop their leaves over the Bride's Plot last night. A whole wedding's worth of tea fell too soon. {master} asks {name} to gather the leaves before the bride's family demand their money back at dinner.
 - Two bushes have grown a hedge over the fallen leaves. They open only for the bride, who fled her father's house this morning.
 - A cricket has learnt the song. It brings down fresh tips at every chirp and the pickers want it caught alive to spare their voices.
 - A picker who lost her voice hired a singer to bring the leaves down. She hid them in her own basket to keep her place.
@@ -182,28 +182,28 @@ Somebody sang the picking song above the Bride's Plot last night. A whole weddin
 # Duties
 ## Find the other cup
 Second Pouring | 4 | 1
-Two envoys left the signing with each other's cups. Each must return the property named on his cup by the afternoon pouring or the truce ends. Swap them back before either man reads the bottom.
+Two envoys took each other's cups after signing the truce. The bottom of each cup lists what its owner must give back by afternoon tea to keep the peace. Swap the cups back before either envoy reads the wrong list.
 - On one is a list of horses already eaten during the talks. The other side has a good many hungry mouths and will take meat instead.
 - Each envoy seized the other's farm. They swapped cups on purpose so each can fulfil the treaty by handing his own farm back to himself.
 - A potter has been selling copies since dawn. By noon half the village has a good claim to the same narrow stretch of river bank.
 
 ## Stand the wedding pot
 The House of Long Talks | 3 | 1
-Serve the truth tea Plain Dealing at a wedding between the camps. Each family must finish speaking before the other drinks. Get both witnesses to share the final cup or neither camp will recognise the marriage.
+Two families from rival camps need both witnesses to share the last cup of tea or neither camp will recognise the wedding. Serve Plain Dealing, the tea that makes people tell the truth. Let each family finish speaking before the other drinks.
 - The matchmaker has admitted taking two fees and begun a sentence long enough to last till dark. The bride wants to pour for her father now.
 - The witnesses disagree about the groom's name. One claims he saw the groom buried last winter and offers to lead the party to the grave.
 - The bride brought six horses in dowry. One came back from the high camp with blood on the saddle. She wants the missing rider's captain to drink first.
 
 ## Cool the angry row
 The Listening Rows | 6 | 2
-The middle row has taken offence at the words of a new verse. Get the pickers out of the branches and sing the row down before it shakes the path off the hillside.
+The tea trees in the middle row took offence at the words of a new verse and they're shaking hard enough to tear the path off the hillside. Get the pickers out of the branches and sing to the trees until they settle.
 - The words name a tree that has since been cut down. Its stump will take an apology from the person whose basket is woven from its twigs.
 - The trees want their favourite singer to stay another night. His wages fall due at sundown and the foreman keeps the pay of anyone absent.
 - Soldiers below the path are singing the order to shake the branches to cover their escape. Their captain begs for one more verse to get his men clear.
 
 ## Keep the road warm
 The Hall of the Kettle | 5 | 2
-Beyond the bend the great kettle is out of sight and its truce ends. Carry a small hot kettle beside an envoy for the last half mile. If it cools before her horses arrive the men waiting there can kill her.
+An envoy loses the protection of the truce once the great kettle disappears from sight round the bend. Walk the last half mile beside her with a small hot kettle. If it cools before her horses arrive, the men waiting there can kill her.
 - The envoy blows on the spout to cool the water. She has recognised the man who killed her husband and wants to draw her sword first.
 - A file of deserters follows close enough to feel the heat. At the bend the escort has got off the horses and strung bows.
 - The kettle leaks. The only house on the bend belongs to a family the envoy drove off their farm. They have boiling water and know her face.

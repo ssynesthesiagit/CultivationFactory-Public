@@ -1470,7 +1470,9 @@
       "applies_to": "self",
       "roll": "attack",
       "mode": "ADVANTAGE",
-      "weapon": "sword",
+      "scope": {
+       "weapon_group": "sword"
+      },
       "consume": "next",
       "duration": "until_end_of_turn"
      }
@@ -1858,7 +1860,10 @@
      "kind": "own_hit",
      "where": {
       "weapon": true,
-      "subject": "bloodied"
+      "subject": "bloodied",
+      "with": [
+       "sword"
+      ]
      },
      "requires_mark": "Sword Intent"
     }
@@ -2504,13 +2509,14 @@
     "duration": "until_start_of_next_turn"
    },
    {
-    "type": "advantage",
+    "type": "roll_modifier",
     "applies_to": "self",
-    "roll_target": {
-     "next": true,
-     "kind": "attack"
+    "roll": "attack",
+    "mode": "ADVANTAGE",
+    "scope": {
+     "weapon_group": "sword"
     },
-    "on": "your next Sword attack",
+    "consume": "next",
     "duration": "until_start_of_next_turn"
    },
    {
@@ -2873,18 +2879,14 @@
         "who": "ally",
         "exclude_owner": true,
         "name": "Still Blade Court",
-        "modifiers": [
-         {
-          "field": "armor_class",
-          "operation": "ADD",
-          "value": 2
-         }
-        ],
-        "reading": "Allies inside have Half Cover: +2 AC."
+        "reading": "Allies inside have Half Cover.",
+        "rule": {
+         "cover": 2
+        }
        },
        {
         "id": "still_blade_edge",
-        "who": "ally",
+        "who": "self",
         "name": "Still Blade Court",
         "rule": {
          "cover_ignored": true

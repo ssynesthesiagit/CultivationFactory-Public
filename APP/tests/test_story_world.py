@@ -433,7 +433,7 @@ def test_one_characters_deed_reaches_another_later(play):
 
 def test_the_night_and_the_bell_are_kept_by_the_game(play):
     who = play.born()
-    assert [gm.minutes(said, 8 * 60) for said in ("10 minutes", "half an hour", "two nights and until morning", "until tomorrow noon", "until the second afternoon", "until the first morning bell", "until the lamps are lit")] == [10, 30, 2 * 1440, 28 * 60, 30 * 60, 10, 10]
+    assert [gm.minutes(said, 8 * 60) for said in ("10 minutes", "half an hour", "a quarter of an hour", "half a day", "two nights and until morning", "until tomorrow noon", "until the second afternoon", "until the first morning bell", "until the lamps are lit")] == [10, 30, 15, 720, 2 * 1440, 28 * 60, 30 * 60, 10, 10]
     seen = play.act(who, "YES", "Cold floor.", "TIME | until dawn", text="I sleep until the bell.")
     assert seen["clock"] == "Day 2, early morning" and seen["gate"] and "Then the bell is struck" in play.asked[-2]
     play.act(who, "The bell.", "TIME | 1 hour", text="I climb onto the wall.")
@@ -566,6 +566,7 @@ for line in sys.stdin:
     if "id" in call:
         say(id=call["id"], result={"thread": {"id": thread}, "turn": {"id": "turn"}})
     if call["method"] == "turn/start":
+        asked[thread][0] += " " + given["effort"]
         asked[thread].append(given["input"][0]["text"])
         waiting = [one for one in asked if asked[one][-1] in ("first", "second")]
         for one in waiting * (len(waiting) > 1) + [thread] * (given["input"][0]["text"] == "more"):
@@ -585,8 +586,10 @@ def test_luna_answers_several_questions_at_once(tmp_path, monkeypatch):
     row = next(row for row in models.listed(tmp_path) if row["id"] == "luna") | {"key": tmp_path / "auth.json"}
     with ThreadPoolExecutor(2) as both:
         first, second = both.submit(models.ask, row, "Tell.", ["first"]), both.submit(models.ask, row, "Tell.", ["a", "b", "second"])
-    assert (first.result(), second.result()) == ("gpt-6-luna / first.", "gpt-6-luna / user: a / assistant: b / second.")
-    assert models.ask(row, "Tell.", ["more"], lambda text: True) == "gpt-6-luna / more"  # it has said enough
+    assert (first.result(), second.result()) == ("gpt-6-luna low / first.", "gpt-6-luna low / user: a / assistant: b / second.")
+    assert models.ask(row, "Tell.", ["more"], lambda text: True) == "gpt-6-luna low / more"  # it has said enough
+    sol = next(row for row in models.listed(tmp_path) if row["id"] == "sol") | {"key": tmp_path / "auth.json"}
+    assert models.ask(sol, "Tell.", ["more"], lambda text: True) == "gpt-6.2-sol medium / more"
     with pytest.raises(OSError) as problem:
         models.ask(row, "Tell.", ["last"])
     assert models.silent(row, problem.value) == "Luna is not answering. The plan is used up. You can also choose another game master."
@@ -738,6 +741,7 @@ def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs
     seen = play.act(who, "ASK", "She shows you a snare.", offers, "TIME | 2 hours\nGO | Reed Lane", text="What can the Way of Traps do?")  # asking uses up no question
     assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "it still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0][0]}" in play.asked[-2]
     assert (stands(seen), seen["you"]["trial"], seen["clock"], seen["place"]["name"], seen["lines"][-1]["data"]["choices"]) == (1, "weighing", began, land["start"], ["I once caught a hare.", "I ask what it costs."])
+    assert stands(play.act(who, "An hour a day.", "TIME | 1 minute", text="I ask what it costs.")) == 1  # what the game has offered as a question is one
     for number in (2, 3, 4):
         seen = play.act(who, f"Question {number}.", "TIME | 1 minute", text=f"Answer {number - 1}.")
         assert stands(seen) == number and "That was an answer." in play.asked[-2] and calling.QUESTIONS[number - 1][1].partition("{name}")[2][:30] in play.asked[-2]

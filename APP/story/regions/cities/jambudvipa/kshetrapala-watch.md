@@ -124,7 +124,7 @@ Two crows race along a board of five furrows. Each has a sack of five identical 
 
 ## The Blind Harrow
 The Mixed Perch | 1 | 5
-Five furrows are numbered by length. The dealer draws one of five numbered beans blind and hides a brass mouse in the matching furrow under chaff, out of sight. Bet before a second player rakes two different furrows, one at a time. The crow pays on the stroke that turns up the mouse.
+The dealer draws a numbered bean blind from five and hides a brass mouse under chaff in the matching furrow. The five furrows are numbered by length. Bet on which stroke will uncover it before another player rakes two different furrows in turn. The crow pays the winners.
 - First stroke | 4 | 20
 - Second stroke | 4 | 20
 - Caught in either | 2 | 40

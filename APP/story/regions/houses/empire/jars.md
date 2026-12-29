@@ -109,7 +109,7 @@ Leaves: He sits up with them until any fever they have taken from a patient has 
 # Tests
 ## A seat at the stud dinner
 The Stud Walk | 5 | 2
-To become Keeper of a Line, lead the last of a hundred centipedes past the five breeders on a silk leash. Drink each breeder's toast and bring the beast home alive to breed.
+The breeders need the last of a hundred centipedes brought home alive to breed. To become Keeper of a Line, lead it past all five breeders on a silk leash and drink a toast with each of them on the way.
 - Two have survived together. They bite through the silk when separated, and the breeders will grant only one a place in the trough.
 - A breeder slipped her own beast into the jar yesterday. Her earring is still in its jaws. She offers a harmless toast in return for the earring.
 - A small, well-fed frog comes out. It can tell the breeders how it got in and offers to keep silent if the keeper who dropped it gets to stay.
@@ -117,7 +117,7 @@ To become Keeper of a Line, lead the last of a hundred centipedes past the five 
 
 ## The poor relation's feast
 The Family Dinner | 6 | 3
-To become Host of a Court, feed the sixty poorest kin of the five families. Ten common remedies are all you can afford. After the poisoned toasts all sixty must be fit to stand and bow to Father Yun.
+The sixty poorest relatives of the five families must drink poisoned toasts at dinner. To become Host of a Court, feed them all and keep them well enough to stand and bow to Father Yun afterwards. You can afford just ten common remedies.
 - All sixty have agreed to pour for their host at once. An uncle offers to collect the cups in a basin for one long draught.
 - A visiting Sun has bought every extra cure in the market. He will supply the table if seated above the widow whose land he took.
 - A nephew too lame to stand asks to be carried for the bow. His father would rather drag him home than let the family see his legs.
@@ -167,7 +167,7 @@ A visitor from the capital will buy a year's supply of pit toads if he can see o
 
 ## A letter to a grandmother
 The Books of Descent | 4 | 2
-A brood will die out unless {master} can borrow a silver-footed male today. Take a letter to his grandmother, the great centipede behind the drawers. Her bite through the paper gives the keeper leave to lend him.
+A whole family of centipedes will die out unless {master} can borrow a male with silver feet today. Take a letter to his grandmother, the great centipede behind the drawers. If she bites through the paper, the keeper has permission to lend him.
 - She wants her first skin to line her nest. The dates on it are the only proof of an old keeper's right to a pension.
 - She insists on biting through the letter against a bare back. The keeper will risk his for enough money to pay his rent.
 - Her daughter has eaten her. She offers to bite the letter if {name} will swear the old female was alive this morning.
@@ -196,21 +196,21 @@ A betrothed pair must bring their two venomous wedding beasts to the feast in on
 
 ## Take the sire visiting
 The Stud Walk | 6 | 2
-Carry the prized white centipede across the five bridges in his sedan chair. His daughters must recognise him before the breeders will pay his keeper. Bring a gift from each household as proof of the visit.
+The keeper of the prized white centipede won't get paid until the breeders know his daughters recognise him. Carry him in his sedan chair across the five bridges to visit them. Bring back a gift from each household to prove you went.
 - One daughter has gone wild in the creepers. Her attendants offer silver for time to catch her before the breeders hear of it.
 - The sire smells a rival and climbs out. The bearers have orders to drown him if he attacks a beast worth more than he is.
 - His daughters offer silk to tie him down. On each of his last five visits he ate the youngest centipede in the trough.
 
 ## Answer the little cups
 The Porch of Settlements | 5 | 2
-A disciple away in Qianjie will lose his bride unless somebody accepts her first small poisons for him today. Drink them and describe the effects so his family can prepare the right cures for his wedding.
+A disciple is away in Qianjie and will lose his bride unless someone drinks the first little cups of poison she sends him today. Drink them for him and tell his family exactly what happens to you so they can prepare the right cures for his wedding.
 - The first taste brings on a violent fondness for the giver. She asks {name} to break the engagement on his behalf and marry her instead.
 - The bride can barely hold the spout. Yesterday the disciple's brother gave her a full wedding dose and now refuses to name it.
 - The family promised the bride that even a substitute could drink unharmed. Their physician offers a secret antidote in return for a season of service.
 
 ## Get the west jar shut
 The Great Stopper | 8 | 3
-The great cork has lifted a hand's breadth and a civil voice underneath asks for a place at dinner. Identify the survivor of last spring's hundred beasts and seal the jar before the supper crowd crosses the lid.
+Last spring a hundred beasts went into the west jar. Now the cork has risen the width of a hand and a polite voice underneath is asking for a place at dinner. Identify the survivor and seal the jar before the supper crowd walks across the lid.
 - A centipede can name ninety-nine beasts. The missing keeper's wife recognises his voice and begs {name} to look for him before closing the jar.
 - A yellow snake slips through. The voice belongs to the keeper trapped below, who begs {name} to shut out the snake before it gets back to him.
 - All hundred snakes have learnt to speak in unison. They want their keeper freed from gaol and will push the cork off together if he misses dinner.

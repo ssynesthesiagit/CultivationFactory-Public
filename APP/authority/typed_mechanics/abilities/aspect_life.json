@@ -171,7 +171,8 @@
    "concentration": false
   },
   "target": {
-   "text": "One living creature"
+   "text": "One living creature",
+   "kind": "any_creature"
   },
   "effects": [],
   "options": [
@@ -2283,7 +2284,7 @@
         "effects": [
          {
           "type": "extra_targets",
-          "who": "any",
+          "who": "hostile",
           "prefer": "hostile_or_decline",
           "count": 1,
           "range_ft": 30,
@@ -2314,7 +2315,8 @@
              }
             ]
            }
-          ]
+          ],
+          "requires_state": "kind living"
          }
         ]
        },
@@ -2351,7 +2353,7 @@
         "effects": [
          {
           "type": "extra_targets",
-          "who": "any",
+          "who": "hostile",
           "prefer": "hostile_or_decline",
           "count": 1,
           "range_ft": 30,
@@ -2382,7 +2384,8 @@
              }
             ]
            }
-          ]
+          ],
+          "requires_state": "kind living"
          }
         ]
        },
@@ -2419,7 +2422,7 @@
         "effects": [
          {
           "type": "extra_targets",
-          "who": "any",
+          "who": "hostile",
           "prefer": "hostile_or_decline",
           "count": 1,
           "range_ft": 30,
@@ -2450,7 +2453,8 @@
              }
             ]
            }
-          ]
+          ],
+          "requires_state": "kind living"
          }
         ]
        },
@@ -2487,7 +2491,7 @@
         "effects": [
          {
           "type": "extra_targets",
-          "who": "any",
+          "who": "hostile",
           "prefer": "hostile_or_decline",
           "count": 1,
           "range_ft": 30,
@@ -2518,7 +2522,8 @@
              }
             ]
            }
-          ]
+          ],
+          "requires_state": "kind living"
          }
         ]
        },
@@ -2555,7 +2560,7 @@
         "effects": [
          {
           "type": "extra_targets",
-          "who": "any",
+          "who": "hostile",
           "prefer": "hostile_or_decline",
           "count": 1,
           "range_ft": 30,
@@ -2586,7 +2591,8 @@
              }
             ]
            }
-          ]
+          ],
+          "requires_state": "kind living"
          }
         ]
        },
