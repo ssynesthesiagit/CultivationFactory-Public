@@ -260,6 +260,9 @@ def _decision_context(
                     candidate = candidate.model_copy(update={'metadata': {
                         **candidate.metadata, 'choice_recovery': aid}})
         filtered.append(candidate)
+    if ai_vetoes and ordinary and engine.fight_rules and filtered:
+        from .fight_rules import tactics
+        filtered = tactics(engine, engine.state.actors[filtered[0].actor_id], filtered)
     candidates = tuple(filtered)
     if not candidates and for_ai and ordinary:
         candidates = tuple(c for c in raw_candidates if c.kind == "END_TURN"

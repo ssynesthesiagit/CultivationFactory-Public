@@ -202,6 +202,10 @@ def turn_end_rules(engine, actor) -> None:
     from .typed_reactions import dispatch
 
     from .object_interaction import autonomous
+    from .fight_rules import lift
+    for row in engine.fight_rules:
+        if "lift_ft" in row:
+            dispatch(lift, engine, actor, row["lift_ft"])
     dispatch(_turn_end_event, engine, actor)
     dispatch(autonomous, engine, actor)
     dispatch(condition_text.repeat_one, engine, actor)
@@ -851,6 +855,8 @@ class Gate2Engine:
         # True only while a turn's start-of-turn effects run, before its
         # TURN_STARTED is recorded; the journal carries the fact otherwise.
         self._turn_starting = False
+        from .fight_rules import bind
+        bind(self, battlefield)
         self._roster_setup = dict(roster_setup or {})
         self.state = self._create_match(match_seed, maximum_rounds) if _binding_state is None else _binding_state
         self.roller.before_d20 = self._prepare_d20
@@ -1286,6 +1292,9 @@ class Gate2Engine:
             "actors": sorted(actors), "battlefield_id": battlefield.get("stable_id"), "match_id": state.match_id,
             **({"rules": dict(state.rules)} if state.rules else {}),
         })
+        if self.fight_rules:
+            from .fight_rules import open_fight
+            open_fight(self)
         from .target_knowledge import observe
         observe(self)
         # The creation record the accepted Gate 2 run kept: each initiative roll, then round 1.
@@ -1365,6 +1374,8 @@ class Gate2Engine:
                     settle(self, source_definition_id)
                     from .target_knowledge import observe
                     observe(self)
+                    if self.finish == "edge":
+                        self._check_victory()
                 self._assert_invariants()
                 self.state.state_version = self._transaction_result_version
                 self.state.roll_counter = self.roller.counter
@@ -1536,10 +1547,9 @@ class Gate2Engine:
     def _system_start_turn(self, *, initial: bool = False) -> None:
         actor = self.state.actors[self.state.current_actor_id]
         actor.turns_started += 1
-        # Lapsed and orphaned summons leave, then a fight left only to stable opponents is resolved.
+        # Lapsed summons leave, then a fight left only to stable opponents is resolved.
         from .life_state import resolve_stable_opponents
         expire_summons(self, actor)
-        dismiss_orphans(self, actor)
         resolve_stable_opponents(self, actor)
         # A boundary subscriber may end combat before this turn begins.
         if self.state.terminal_result is not None:
@@ -1634,6 +1644,9 @@ class Gate2Engine:
                 self.state.current_slot_index += 1
                 if self.state.current_slot_index >= len(self.state.initiative_order):
                     self.state.current_slot_index = 0
+                    if self.finish == "survive" and self.state.round_number == self.state.maximum_rounds:
+                        self._end_match(TerminalKind.VICTORY, "team:factory", "Team 1 held out for ten rounds.")
+                        return
                     self.state.round_number += 1
                     if self.state.round_number > self.state.maximum_rounds:
                         self._end_match(TerminalKind.DRAW_DURATION, None, "Maximum round limit reached.")
@@ -3922,7 +3935,7 @@ class Gate2Engine:
         if current is None or maximum is None or amount<0:raise ValueError("unknown resource")
         from .cost_reductions import regain_barred, regained
         blocked_cp = amount > 0 and resource_id in CP_POOLS and regain_barred(self, actor, source_id)
-        if blocked_cp:
+        if blocked_cp or any(row.get("no_regain") == resource_id for row in self.fight_rules):
             self._append_event("GM_RIDER", source_id, actor_id=actor.entity_id, target_ids=(actor.entity_id,),
                                payload={"rider": f"{actor.display_name} cannot regain {resource_name(resource_id)} right now: {amount} not regained."})
             return
@@ -3989,6 +4002,8 @@ class Gate2Engine:
             from . import summons  # a destroyed creature leaves the map
             summons.on_defeat(self,target)
         self._append_event("ENTITY_DEFEATED",SYSTEM_DEFEAT,actor_id=target.entity_id,payload={"nonlethal":True,"defeating_source":source_id})
+        if target.primary_combatant:
+            dismiss_orphans(self, target)
 
     @contextmanager
     def victory_deferred(self):
@@ -5101,30 +5116,10 @@ def nominal_summons(engine, actor, checkpoint):
     expire_summons(engine, actor, checkpoint=checkpoint)
 
 
-def _summoner_out_of_the_fight(engine, record) -> bool:
-    """True when the fighter this creature was printed to obey has been defeated: gone from the
-    fight with no Hit Points left.  Unconscious at 0 Hit Points is not that -- that fighter has not
-    left, so its creatures have not lost their summoner.  A missing or creature owner answers False.
-    This reads the fight, never the rules, so a fight saved before any lifetime policy existed (its
-    summon records carry an ``owner`` but no ``lifetime``) answers False through the policy check in
-    ``dismiss_orphans`` and every old summon stays exactly where it was."""
-    owner = engine.state.actors.get(record.get('owner') or '')
-    if owner is None or owner.summon is not None:
-        return False  # a missing or creature owner is not a defeated summoner
-    return not owner.active and owner.primary_combatant and owner.current_hp <= 0
-
-
-def dismiss_orphans(engine, actor):
-    """A creature whose own printed lifetime says it ends with its summoner leaves the map when that
-    summoner falls.  Every other creature is untouched: a record with no ``lifetime`` (which includes
-    every fight saved before this rule) and a source that never asked for it both do nothing here,
-    so a living summoner, a trained beast, a timed ritual and an old save are all left as they are."""
-    from .summons import dismiss
-    for creature in tuple(engine.state.actors.values()):
-        record = creature.summon
-        if (record and creature.active and record.get('status') == 'present'
-                and record.get('lifetime') == ENDS_WITH_SUMMONER and _summoner_out_of_the_fight(engine, record)):
-            owner = engine.state.actors[record['owner']]
-            dismiss(engine, creature, 'OWNER_DEFEATED',
-                    log=f"{creature.display_name} leaves the map: {owner.display_name}, who called it here, "
-                        f"is out of the fight.")
+def dismiss_orphans(engine, owner):
+    """A final defeat ends bound summons immediately, even on the last turn of the match."""
+    from .summons import dismiss, owned_by
+    for creature in owned_by(engine, owner.entity_id):
+        if creature.summon.get("lifetime") == ENDS_WITH_SUMMONER:
+            dismiss(engine, creature, "OWNER_DEFEATED",
+                    log=f"{creature.display_name} falls as {owner.display_name} goes down.")

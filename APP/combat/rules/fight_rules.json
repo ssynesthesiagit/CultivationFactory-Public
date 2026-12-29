@@ -1,0 +1,18 @@
+{
+  "no_fire": {"text": "Cold hearth. Nothing catches fire. Fire deals no damage.", "rule": {"condition_immunities": ["burning"], "damage_resistance_rules": [{"kind": "immunity", "damage_types": ["FIRE"]}]}},
+  "heavy_metal": {"text": "Lead rain. Metal weapons and armour weigh twice as much.", "metal_weight": 2},
+  "silence": {"text": "Still bell. Spoken arts fail and thunder deals no damage.", "rule": {"silenced": true, "damage_resistance_rules": [{"kind": "immunity", "damage_types": ["THUNDER"]}]}},
+  "dry_qi": {"text": "Dry well. No one regains Qi.", "no_regain": "resource:core.qi"},
+  "east_wind": {"text": "Eastward gale. Each step west costs 5 extra feet.", "rule": {"west_extra_ft": 5}},
+  "thin_air": {"text": "Thin air. No one can Dash.", "rule": {"no_dash": true}},
+  "slick_ground": {"text": "Glass floor. Walking costs 5 extra feet per step.", "rule": {"walk_extra_ft": 5}},
+  "short_sight": {"text": "Black veil. No one sees farther than 5 feet.", "sight_ft": 5},
+  "open_wounds": {"text": "Open wounds. No one regains hit points from healing.", "rule": {"healing_denied": true}},
+  "upfall": {"text": "Sky tide. At the end of your turn you fall 10 feet upward, then gravity returns.", "lift_ft": 10},
+  "first_blood": {"text": "First blood. The first side to lose a hit point loses the bout.", "finish": "blood"},
+  "ring_out": {"text": "Ring out. The first side to step or be pushed onto the outer row of squares loses.", "finish": "edge"},
+  "no_weapons": {"text": "Bare hands. No weapon attacks.", "rule": {"no_attacks": "weapon"}},
+  "no_qi": {"text": "Sealed well. No one can spend Qi.", "rule": {"no_cp_spend": ["resource:core.qi"]}},
+  "two_on_two": {"text": "Two against two. Each side starts with two fighters.", "side_size": 2},
+  "hold_ten": {"text": "Hold out. Team 1 wins if still fighting at the end of round ten.", "finish": "survive", "rounds": 10}
+}

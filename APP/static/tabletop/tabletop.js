@@ -27,6 +27,7 @@ import {cleanRules, riderNotice} from "./rules.js?v=tablelook1";
 import {createHoverCard} from "./hovercard.js?v=barheight-4";
 import {decisionChanged} from "./pending-decision.js?v=live-b3";
 import {offerSavedFightRemoval} from "../saved_fight_unavailable.js?v=p20261010-06";
+import {toggleSound} from "./strike-sound.js";
 import {CELL, createBoard, initials, treeCells} from "./board.js?v=routernl1-route-newlines-ruler4-attacklist1-3-aimslow1-barheight3-setupgate1-walllookf5-variantpick1-auralayer1-feedsummary1";
 import {opacityGrid, lineOfSight, perceivedCells, perceivedObjects, tokenHiddenByFog, tokenSensePresentation, placedWallCells, centerlineTerrain} from "./vision.js?v=rel6-2";
 import {wallSightCells} from "./zones.js?v=sol124-r25x2";
@@ -1133,7 +1134,7 @@ function panelActor() {
 
 function renderInspector() {
   renderInformation($("#ttInformation"), app.state,
-    currentViewer().status === "player" && currentViewer().ready ? actors().filter(isOwnedActor) : []);
+    currentViewer().status === "player" && currentViewer().ready ? actors().filter(isOwnedActor) : [], () => board.fit());
   const mine = panelActor(), picked = app.picked !== mine?.entity_id && actorById(app.picked);
   app.panelId = mine?.entity_id;
   showCreature("panel", mine, $("#ttFighter"), $("#ttFighterState"));
@@ -1244,7 +1245,7 @@ function fightSummaryOptions(p) {
     imageOf: id => { const actor = (p.actors || []).find(row => row.entity_id === id); return actor ? tokenImage(actor) : null; },
     initials, teamName: id => teamOf(id)?.display_name || "Team",
     teamColor: id => TEAM_COLORS[teamOf(id)?.team_index ?? 0],
-    winner: result.winning_team_id || null,
+    winner: result.winning_team_id || null, reason: result.reason,
   };
 }
 
@@ -4180,7 +4181,7 @@ async function buildFightBuilder() {
     const lineup = new Set(sides.flatMap(side => side.slots).map(slot => characters.find(row => row.project_id === slot.who.value)?.display_name));
     const words = template ? `${bestiary.bodies[template]} ${kind.display_name}` : kind.display_name;
     try {
-      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, template, core, divine, cl,
+      const row = await api("/api/combat/creatures", {body: {animal: kind.animal, adult: kind.adult, great: kind.great, template, core, divine, cl,
         name: divine ? creatureName(`${words} of ${bestiary.divinities[divine]}`, lineup) : core === "base" && !cl ? creatureName(words, lineup) : null}});
       if (!characters.some(known => known.project_id === row.project_id)) {
         characters.push(row);
@@ -4288,6 +4289,42 @@ async function buildFightBuilder() {
   const skillSelect = document.createElement("select");
   skillSelect.innerHTML = '<option value="personal">Each fighter’s own effort</option>' + COMPUTER_SKILLS.map(([title], index) => `<option value="${index + 1}">${title}</option>`).join("");
   skillSelect.value = "personal";
+  const rules = document.createElement("details");
+  rules.className = "tt-prefight";
+  const summary = document.createElement("summary");
+  const title = "Laws of the place and rules of the bout";
+  summary.textContent = title;
+  rules.append(summary);
+  const ruleChecks = Object.entries(maps.fight_rules).map(([key, text]) => {
+    const label = document.createElement("label");
+    label.className = "tt-prefight-row";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.value = key;
+    label.append(box, text);
+    rules.append(label);
+    return box;
+  });
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.className = "tt-tool";
+  clear.textContent = "Clear rules";
+  clear.hidden = true;
+  rules.append(clear);
+  const finishes = ruleChecks.filter(box => maps.bout_finishes?.includes(box.value));
+  function updateRules(changed) {
+    if (finishes.includes(changed) && changed.checked) {
+      for (const box of finishes) box.checked = box === changed;
+    }
+    const count = ruleChecks.filter(box => box.checked).length;
+    summary.textContent = count ? title + " (" + count + ")" : title;
+    clear.hidden = !count;
+  }
+  for (const box of ruleChecks) box.addEventListener("change", () => updateRules(box));
+  clear.addEventListener("click", () => {
+    for (const box of ruleChecks) box.checked = false;
+    updateRules();
+  });
   const lightSelect = document.createElement("select");
   lightSelect.append(...Object.entries(FIGHT_LIGHTS).map(([value, [title]]) => new Option(title, value)));
   const [arenaDescription, skillDescription, lightDescription] = [0, 1, 2].map(() => document.createElement("p"));
@@ -4374,6 +4411,7 @@ async function buildFightBuilder() {
         const view = await api("/api/combat/factory-matches", {body: {
           project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid), neutral_actor_ids: picked[2].map(row => FACTORY + row.pid),
           control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, light: lightSelect.value || null, prefight,
+          fight_rules: ruleChecks.filter(box => box.checked).map(box => box.value),
           surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
           computer_players: Object.fromEntries(picked.flat().filter(row => row.mode in COMPUTER_PLAYERS)
             .map(row => [FACTORY + row.pid, COMPUTER_PLAYERS[row.mode]])),
@@ -4432,7 +4470,7 @@ async function buildFightBuilder() {
     box.append(field, line);
     return box;
   };
-  foot.append(described(mapPick, arenaDescription), described(labelled("Light", lightSelect), lightDescription), described(labelled("How well the computer plays", skillSelect), skillDescription), labelled("Name of the fight", name), answers);
+  foot.append(described(mapPick, arenaDescription), described(labelled("Light", lightSelect), lightDescription), described(labelled("How well the computer plays", skillSelect), skillDescription), labelled("Name of the fight", name), rules, answers);
   host.append(teams, presetBar(sides, name, mapSelect, lightSelect, skillSelect, characters, describe), foot);
 }
 
@@ -4676,6 +4714,11 @@ $("#ttFeedDetail").addEventListener("change", async () => {
   showNewest();
   if (app.matchId) appendFeed((await api(`/api/tabletop/matches/${enc(app.matchId)}/events?after=0`)).events);
 });
+$("#ttSoundToggle").addEventListener("click", event => {
+  const on = toggleSound();
+  pressed(event.currentTarget, on);
+  writePreference("tt-sound", on ? "on" : "off");
+});
 $("#ttDiceToggle").addEventListener("click", event => {
   app.diceOn = !app.diceOn;
   pressed(event.currentTarget, app.diceOn);
@@ -4864,6 +4907,7 @@ document.addEventListener("visibilitychange", () => {
   // No legacy preference, roster shape or controller can silently create a view.
   app.fog = DEFAULT_FOG_VIEW;
   renderViewerIdentity();
+  if (readPreference("tt-sound") === "on") pressed($("#ttSoundToggle"), toggleSound());
   app.diceOn = readPreference("tt-dice") !== "off";
   if (readPreference("tt-names") === "on") { document.body.classList.add("show-names"); pressed($("#ttNames"), true); }
   pressed($("#ttDiceToggle"), app.diceOn);

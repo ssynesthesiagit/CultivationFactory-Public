@@ -5897,6 +5897,14 @@
         }
       ]
     },
+    "bone_horse": {
+      "name": "Bone Horse", "cr": "3", "size": "large", "size_category": "large", "mountable": true,
+      "creature_type": "Undead", "ac": 14, "hp": 37, "speed": 60,
+      "scores": {"STR": 18, "DEX": 14, "CON": 14, "INT": 3, "WIS": 12, "CHA": 6},
+      "immune_damage": ["POISON"], "immune_conditions": ["charmed", "frightened", "poisoned"],
+      "senses": [{"sense": "darkvision", "range_ft": 60}],
+      "attacks": [{"name": "Bare Hooves", "on_hit_effects": [{"type": "if_size_at_most", "max_size": "Large", "effects": [{"type": "condition", "applies_to": "target", "condition": "prone"}]}], "attack_bonus": 6, "dice": "2d6", "bonus": 4, "damage_type": "BLUDGEONING", "reach_ft": 5}]
+    },
     "warhorse": {
       "name": "Warhorse",
       "cr": "1/2",

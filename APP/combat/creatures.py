@@ -10,6 +10,7 @@ printed name. A plain attack needs no row. A row is the parts of an ability reco
   "strikes": ["Bite", ...]  what it does in this one Action, one after the other: each attack after the first may go to another enemy in its reach
   "economy", "needs", "when", "button"  its activation: what it costs when the section does not say it, a state its user must be in, the trigger of a Reaction, a free
                           act of its own turn ("no_action")
+  "summon": {...}         its starting companions, as a source in summons.json, with an optional steed
   "uses": "breath"        the use it shares with its other abilities that name the same one
   "story": true           nothing that happens in a fight
 "$hurt", "$hurt2" ... stand for the printed damages in their order, as damage effects; "$dice" and "$flat" for the first dice it prints; "$hit_die" for one of its Hit Dice (their pool: "hit_dice"); "$me" for the
@@ -65,7 +66,7 @@ def _place(row: list[float], value: float) -> float:
 def _strength(body: dict[str, Any], template: dict[str, Any] | None) -> tuple[int, str]:
     """The Cultivation Level a creature is a match for, and its strength in words. The bodies of the first pages have a Challenge Rating, the
     others the strength of a Cultivation Level. A template moves it by the mean of what it adds in defence (Hit Points, 2 Armor Class a step) and in damage."""
-    level = 4 * body["pb"] - 7 if body["cr"] == "—" else 0
+    level = body.get("level", 4 * body["pb"] - 7) if body["cr"] == "—" else 0
     at = CR.index(str(level) if level else body["cr"])
     if template:
         count, sides = map(int, template["extra_damage"].split("d"))
@@ -73,13 +74,17 @@ def _strength(body: dict[str, Any], template: dict[str, Any] | None) -> tuple[in
         harder = _place(CR_DAMAGE, CR_DAMAGE[at] + count * (sides + 1) / 2) - at
         at += max(1, round((tougher + harder) / 2))
     least = max(1, int(Fraction(CR[at])))
-    return least, f"CL {least}–{least + 3}" if level else f"CR {CR[at]}"
+    return least, f"CL {least}" if "level" in body else f"CL {least}–{least + 3}" if level else f"CR {CR[at]}"
 
 
-def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any] | None = None, template: dict[str, Any] | None = None) -> dict[str, Any]:
+def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any] | None = None, template: dict[str, Any] | None = None, great: bool = False) -> dict[str, Any]:
     """What the fighter picker shows of a creature."""
     group = "Dragon" if animal in beast.DRAGONS else "Spirit Beast" if animal in beast.SPIRITS else "People" if animal in beast.PEOPLES else "Animal"
     least, strength = _strength(body, template)
+    if great:
+        group = "Great beast"
+    elif animal in beast.DESERT:
+        group = "Desert dead"
     if divine:
         group, least, strength = f"Divine beast of {divine['aspect']}", divine["source_cl"], f"CL {divine['source_cl']}"
     return {"path": group, "paths": [group], "cultivation_level": max(cl, least),
@@ -87,6 +92,7 @@ def _card(animal: str, body: dict[str, Any], cl: int = 0, divine: dict[str, Any]
 
 
 def _picture(kind: str) -> str:
+    kind = beast.DESERT.get(kind, {}).get("icon", kind)
     return f"/static/tabletop/creature_icons/{kind}.webp"
 
 
@@ -105,9 +111,15 @@ def kinds() -> list[dict[str, Any]]:
     """Every body of the bestiary, for the fighter picker."""
     bodies = [*((animal, False, body) for animal, body in beast.ANIMALS.items()), *((animal, False, beast.spirit_body(animal)) for animal in beast.BODIES),
               *((animal, adult, beast.dragon_body(animal, adult=adult)) for animal in beast.DRAGONS for adult in (False, True))]
-    return [{"kind": kind_of(animal, adult), "animal": animal, "adult": adult, "display_name": body["name"], "token_url": _picture(kind_of(animal, adult)),
+    cards = [{"kind": kind_of(animal, adult), "animal": animal, "adult": adult, "display_name": body["name"], "token_url": _picture(kind_of(animal, adult)),
              "most_cl": 40 if animal in beast.DRAGONS else 20, **_card(animal, body)}
-            for animal, adult, body in sorted(bodies, key=lambda row: row[2]["name"])]
+             for animal, adult, body in bodies]
+    for key, rule in beast.GREAT.items():
+        animal = rule["animal"]
+        body = beast.build(**beast.great_build(key))["body"]
+        cards.append({"kind": f"great.{key}", "great": key, "animal": animal, "adult": False,
+                      "display_name": rule["name"], "token_url": _picture(animal), **_card(animal, body, great=True)})
+    return sorted(cards, key=lambda card: card["display_name"])
 
 
 def bodies() -> dict[str, str]:
@@ -132,7 +144,7 @@ def divinities() -> dict[str, str]:
 def made(project_id: str, written: str) -> dict[str, Any]:
     """A creature among the fighters, for the fighter picker."""
     creature = beast.build(**json.loads(written)["beast"])
-    return {"project_id": project_id, "display_name": creature["name"], "creature": True, "token_url": picture(project_id), **_card(creature["animal"], creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"))}
+    return {"project_id": project_id, "display_name": creature["name"], "creature": True, "token_url": picture(project_id), **_card(creature["animal"], creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"), "great" in creature)}
 
 
 @lru_cache(maxsize=None)
@@ -229,6 +241,14 @@ class _Body:
     def rest(self) -> None:
         """What makes it more than an animal: its Core and Imprint, its practice, its great age and its divinity."""
         made, table = self.made, rows()
+        if great := made.get("great"):
+            blow, = self.strikes
+            turn, defense = table["great"]["turn"], table["great"]["defense"]
+            self.add(turn["name"], turn["text"].format(blow), "action", {"strikes": [blow, blow]})
+            self.add(defense["name"], defense["text"], "reaction",
+                     {**table["divine"]["refusal"], "use_limit": "once_per_scene"})
+            self.add(great["title"], great["warning"] + ". " + great["rule"], "passive", table["great"]["warning"],
+                     more={**great, "ended": "ended " + great["warning"].lower()})
         for name, text in (made.get("core_features") or {}).items():
             self.add(name, text, "passive", table["core"].get(name) or {}, rule=beast.GRAPH["features"][made["imprint"]["core"]][name])
         if gift := made.get("imprint"):
@@ -321,7 +341,7 @@ class _Body:
                 parts.setdefault("target", target)
             parts["range"] = {"kind": "feet", "feet": self.strikes[first]["reach_ft"] or self.strikes[first]["range_ft"]}
             effects = [self.done[first], *(self.again(one) for one in more), *effects]
-        activation = {"economy": parts.pop("economy", economy), "trigger": None, "requirement": None, **{word: parts.pop(name) for name, word in (("needs", "needs"), ("when", "trigger_reading"), ("button", "button")) if name in parts}}
+        activation = {"economy": parts.pop("economy", economy), "trigger": None, "requirement": None, **{word: parts.pop(name) for name, word in (("needs", "needs"), ("when", "trigger_reading"), ("button", "button"), ("summon", "summon")) if name in parts}}
         if shared := parts.pop("uses", None):
             count = re.search(rf"\b(one|two|three|four) {shared}\b", (self.body.get("traits") or "") + " " + text, re.I)
             self.pools[shared.title()] = ("one", "two", "three", "four").index(count[1].lower()) + 1 if count else 1
@@ -364,7 +384,7 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
     scores, abilities = body["scores"], _Body(made)
     if hide := _defenses(body):
         abilities.add("Hide", "; ".join(f"{word.title()}: {body[word]}" for word in ("resistances", "immunities") if body.get(word)), "passive", {"blocks": hide})
-    path, level = (BY_SHORT_NAME[cultivation["path"]], cultivation["cl"]) if cultivation else (None, 1)
+    path, level = (BY_SHORT_NAME[cultivation["path"]], cultivation["cl"]) if cultivation else (None, body.get("level", 1))
     key = cultivation["key"] if cultivation else body["attack_key"] or "STR"
     features = [f"{path}.feature.{name}" for name, since in FEATURES.get(cultivation["path"], {}).items() if level >= since] if cultivation else []
     return {

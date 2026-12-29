@@ -1,0 +1,60 @@
+{
+  "fresh_corpse": {
+    "Still Twitching": {
+      "when": {"kind": "drop_to_zero", "damage_types": ["bludgeoning", "piercing", "slashing"]},
+      "effects": [{"type": "hold_at_1hp", "applies_to": "self", "keep": 1}]
+    }
+  },
+  "bone_horse": {
+    "Bare Hooves": {
+      "then": [{"type": "if_size_at_most", "max_size": "Large", "effects": [{"type": "condition", "applies_to": "target", "condition": "prone"}]}]
+    }
+  },
+  "redcoat_guard": {
+    "Shield Rim": {
+      "then": [{"type": "if_size_at_most", "max_size": "Large", "effects": [{"type": "forced_movement", "applies_to": "target", "distance_ft": 10, "direction": "away"}]}]
+    }
+  },
+  "well_dragger": {
+    "Bucket Hook": {
+      "then": [{"type": "if_size_at_most", "max_size": "Large", "effects": [{"type": "forced_movement", "applies_to": "target", "distance_ft": 15, "direction": "toward"}]}]
+    }
+  },
+  "burial_heap": {
+    "Multiattack": {"strikes": ["Clutch", "Clutch"]},
+    "Clutch": {
+      "then": [{"type": "if_size_at_most", "max_size": "Large", "effects": [{"type": "condition", "applies_to": "target", "condition": "grappled", "until_escape": true}, {"type": "condition", "applies_to": "target", "condition": "restrained", "duration": "until_removed", "parent_condition": "grappled"}]}]
+    }
+  },
+  "redcoat_column": {"Spear Rank": {"or": "bloodied"}},
+  "last_disciple": {
+    "Multiattack": {"strikes": ["Stone Palm", "Stone Palm"]},
+    "Winter Needle": {"then": [{"type": "speed", "applies_to": "target", "amount": -15, "duration": "until_start_of_your_next_turn"}]}
+  },
+  "knot_keeper": {
+    "Two Redcoats": {
+      "summon": {
+        "creature": "corpse_servant",
+        "count": 2,
+        "command_group": "death",
+        "command_group_name": "Death servants",
+        "control": "death",
+        "load": 1,
+        "lifetime": "ends_with_summoner"
+      }
+    }
+  },
+  "saddle_keeper": {
+    "Two Redcoats": {
+      "summon": {
+        "creature": "corpse_servant",
+        "count": 2,
+        "command_group": "death",
+        "command_group_name": "Death servants",
+        "control": "death",
+        "load": 1,
+        "steed": "bone_horse"
+      }
+    }
+  }
+}

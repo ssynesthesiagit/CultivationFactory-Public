@@ -338,7 +338,7 @@ function open({characters, creatures = [], divinities = {}, credit = "", teamNam
     sections.push(section);
     if (bestiary()) sections.push(el("small", "tt-muted", credit));
     scroller.replaceChildren(...sections);
-    count.textContent = `${shown.length} of ${rows().length} ${words}${rows().length === 1 ? "" : "s"}${bestiary() ? ". Click one, then choose its template." : ""}`;
+    count.textContent = `${shown.length} of ${rows().length} ${words}${rows().length === 1 ? "" : "s"}${bestiary() ? ". Great beasts join as they are. For others, choose a template." : ""}`;
     const first = cards()[0];
     if (first) first.tabIndex = 0;
   }
@@ -351,6 +351,11 @@ function open({characters, creatures = [], divinities = {}, credit = "", teamNam
 
   /** The second step: a card for each template with what it makes of this creature. */
   async function strengthen(kind) {
+    if (kind.great) {
+      const pid = await makeCreature(kind, {core: "base"});
+      if (pid) take(pid);
+      return;
+    }
     const forms = await formsOf(kind);
     const tiles = el("div", "tt-picker-forms");
     tiles.setAttribute("role", "radiogroup");

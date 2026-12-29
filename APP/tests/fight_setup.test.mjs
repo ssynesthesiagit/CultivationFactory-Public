@@ -40,7 +40,7 @@ test("fight setup caps each side and disables the add button", async () => {
     // The builder reads the model list's retry state (provider-list.js, SEATLIST1) for its "retrying" note.
     providerList: {state: {unavailable: false}},
     document: {createElement: tag => new Element(tag)}, $: () => host,
-    api: async path => path.endsWith("factory-characters") ? [{project_id: "hero", display_name: "Hero"}] : path.endsWith("combat/creatures") ? {kinds: [], made: []} : {maps: [], builtin: []},
+    api: async path => path.endsWith("factory-characters") ? [{project_id: "hero", display_name: "Hero"}] : path.endsWith("combat/creatures") ? {kinds: [], made: []} : {maps: [], fight_rules: {}, builtin: []},
     setTimeout: () => 0, clearTimeout: () => {},
     escapeHtml: value => value, updatePresetSaveButtons: () => {},
     // "+ Add fighter" also opens the fighter picker (OPUSUI2); closing it here picks nobody, the slot stays.

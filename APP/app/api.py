@@ -578,7 +578,8 @@ def create_app(
 
     @app.post("/api/combat/factory-matches")
     def combat_factory_match_create(body: CombatFactoryMatchRequest) -> dict[str, Any]:
-        return combat.create_factory_match(**body.model_dump())
+        from combat.fight_rules import start
+        return start(combat, **body.model_dump())
 
     @app.post("/api/combat/factory-matches/prepare", status_code=204)
     def combat_factory_match_prepare(body: CombatFactoryLineupRequest) -> None:
@@ -901,6 +902,7 @@ def create_app(
 
     @app.get("/api/tabletop/maps")
     def tabletop_maps_list() -> dict[str, Any]:
+        from combat.fight_rules import ROWS
         from combat.tabletop import arena_picker_name
         from combat.object_rules import editor_defaults
 
@@ -910,6 +912,8 @@ def create_app(
                     "width_squares": arena["width_squares"], "height_squares": arena["height_squares"], "builtin": True}
                    for arena_id, arena in combat.rule_arenas().items()]
         return {"maps": [row for row in maps if not row["builtin"]], "builtin": builtin,
+                "fight_rules": {key: row["text"] for key, row in ROWS.items()},
+                "bout_finishes": [key for key, row in ROWS.items() if "finish" in row],
                 "default_arena_id": DEFAULT_FACTORY_ARENA, "object_defaults": editor_defaults()}
 
     def _checked_map(document: dict[str, Any]) -> dict[str, Any]:

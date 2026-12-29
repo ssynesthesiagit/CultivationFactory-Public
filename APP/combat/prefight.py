@@ -188,6 +188,10 @@ def cast(engine: Any, actor: Any, bundle: dict[str, Any]) -> None:
     prefight = bundle.get("prefight") or {}
     by_id = {option["action_id"]: option for option in prefight.get("options") or []}
     picks = [pick for pick in prefight.get("picks") or [] if pick in by_id and pick in engine.action_catalog]
+    if engine.fight_rules:
+        from .speech import voiceless
+        picks = [pick for pick in picks if voiceless(engine, actor, None, engine.action_catalog[pick]) is not False
+                 and not any(amount and typed_executor.cp_locked(actor, pool) for pool, amount in by_id[pick]["costs"])]
     if not picks or not actor.active:
         return
     engine._append_event("PASSIVE_TRIGGERED", SOURCE, actor_id=actor.entity_id, target_ids=(actor.entity_id,),

@@ -144,6 +144,7 @@ body:not([data-drawer="log"]) :is(.tt-side-body:has(> #ttActionBar > .tt-dock) +
 .tt-side:not(:has(.tt-dock, [data-others="small"])) {
   & .tt-side-body { flex-grow: 0; }
   & .tt-story { flex: 1 0 52%; }
+  &:has(.tt-information:not([hidden])) .tt-story { flex-basis: 25%; }
   &:has(> [data-page="thinking"]) .tt-side-body { flex-grow: 1; }  /* the thinking page keeps one height while the turns run */
   & [data-page="thinking"] { flex-grow: 0; }
 }
@@ -403,7 +404,8 @@ body:not([data-drawer="log"]) :is(.tt-side-body:has(> #ttActionBar > .tt-dock) +
 .tt-builder-foot label { display: grid; gap: var(--space-1); color: var(--cf-muted); font-size: var(--text-xs); }
 .tt-builder-foot label > * { color: var(--cf-text); font-size: var(--text-sm); }
 .tt-builder-foot p { margin: var(--space-1) 0 0; }
-.tt-builder-foot > .tt-answers { grid-column: 1 / -1; }
+.tt-builder-foot > :is(.tt-answers, details) { grid-column: 1 / -1; }
+.tt-builder-foot .tt-prefight-row { display: flex; gap: var(--space-2); }
 .tt-builder-foot .tt-primary { min-width: 10rem; min-height: 40px; }
 .tt-saved { display: grid; gap: var(--space-2); }
 .tt-saved-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; border-radius: var(--cf-radius); background: var(--cf-panel); }
@@ -561,7 +563,7 @@ body.is-working.is-ability-choice #ttHint button { cursor: pointer !important; }
 .tt-pick-card { position: relative; display: flex; flex-direction: column; gap: var(--space-1); align-items: center; min-width: 0; text-align: center; content-visibility: auto; contain-intrinsic-size: auto 190px; }
 .tt-pick-card:focus-visible { outline-offset: -2px; }
 .tt-pick-card:disabled { opacity: .55; }
-.tt-pick-name { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+.tt-pick-name { max-width: 100%; overflow-wrap: anywhere; }
 .tt-pick-line { max-width: 100%; color: var(--cf-muted); font-size: var(--text-xs); line-height: 1.3; overflow-wrap: anywhere; }
 .tt-pick-aspects { display: flex; flex-wrap: wrap; gap: var(--space-1); justify-content: center; }
 .tt-pick-aspects > *, .tt-pick-taken { padding: 0 var(--space-2); border-radius: var(--cf-radius); background: var(--cf-chip); color: var(--cf-chip-text); font-size: var(--text-xs); }

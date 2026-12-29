@@ -34,6 +34,20 @@ def test_no_printed_power_is_silent():
     assert not silent
 
 
+def test_named_beasts_compile_both_defenses_and_their_warning():
+    named = [row for row in creatures.kinds() if row.get("great")]
+    assert {row["great"] for row in named} == set(beast.GREAT)
+    for card in named:
+        sheet = creatures.sheet(beast.great_build(card["great"]))
+        bundle = compile_character(sheet, actor_id="actor:factory.hunt")
+        answers = {r["kind"]: r for r in bundle["typed_reactions"] if r["name"] == "Refusal"}
+        assert answers["own_d20_fail"]["effects"] == [{"type": "set_outcome", "outcome": "success", "applies_to": "self"}]
+        assert answers["damaged"]["effects"] == [{"type": "damage_modifier", "flat": 50, "applies_to": "self"}]
+        assert answers["damaged"]["costs"] == answers["own_d20_fail"]["costs"]
+        assert all(row["use_limit"] == "once_per_scene" for row in answers.values())
+        assert any(r["name"] == beast.GREAT[card["great"]]["title"] and r["effects"] for r in sheet["own_abilities"].values())
+
+
 def test_a_template_raises_the_strength_a_creature_is_listed_with():
     listed = {form["name"]: form["strength"] for form in creatures.forms("wolf", False)}
     assert (listed["Ordinary"], listed["Dire"], listed["Ancient"], listed["Primordial"]) == ("CR 1/4", "CR 1/2", "CR 2", "CR 6")

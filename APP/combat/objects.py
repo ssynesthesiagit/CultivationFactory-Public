@@ -126,7 +126,7 @@ def ignite(engine: Any, object_id: str, source_id: str, actor_id: str) -> None:
         raise ValueError("typed object target does not exist")
     if not obj.unattended or not obj.flammable:
         raise ValueError("object ignition requires an unattended flammable object")
-    if obj.ignited:
+    if obj.ignited or "FIRE" in engine.blocked_damage:
         return
     obj.ignited = True
     obj.ignition_source_definition_id = source_id
@@ -570,6 +570,8 @@ def deal(engine: Any, actor: Any, obj: Any, packets: list[tuple[int, str]], sour
     from .needle import numbers_of
     from .gate2_runtime_models import RuntimeObjectState
 
+    if engine.blocked_damage:
+        packets = [(n, kind) for n, kind in packets if kind.upper() not in engine.blocked_damage]
     if _in_ruin(engine, obj, source) or _doubled(engine, actor, obj, source, packets):
         modifiers["multiplier"] = max(2, int(modifiers.get("multiplier") or 1))
     if isinstance(obj, effect_cover.WallSection):

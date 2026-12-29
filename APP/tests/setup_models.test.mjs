@@ -107,7 +107,7 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
       }
       if (url.endsWith('factory-characters')) return characters;
       if (url.endsWith('combat/creatures')) return {kinds: [], made: []};
-      if (url.endsWith('/maps')) return {maps: [], builtin: []};
+      if (url.endsWith('/maps')) return {maps: [], fight_rules: {"east_wind": "Eastward gale", "ring_out": "Ring out"}, builtin: []};
       const body = options?.body;
       if (url.endsWith('factory-matches')) { calls.push(['create', clone(body)]); creates++; return {match_id: 'new'}; }
       if (url.endsWith('/playback')) {
@@ -172,6 +172,15 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
   return {ctx, host, sides, bars, create, openCreated, calls, notices, picker, seats, faults,
     paused: () => paused, sequence: () => sequence, creates: () => creates};
 }
+
+test('the folded rules send just the selected names with the lineup', async () => {
+  const h = await harness();
+  const rules = h.host.children.at(-1).querySelector('details');
+  assert.ok(!rules.open);
+  rules.children[2].querySelector('input').checked = true;
+  await h.create.click();
+  assert.deepEqual(h.calls[0][1].fight_rules, ['ring_out']);
+});
 
 test('all model seats are installed while paused, before the table opens', async () => {
   let release; const deferred = new Promise(resolve => {release = resolve;});

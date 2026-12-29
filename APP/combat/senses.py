@@ -387,6 +387,8 @@ def perceives(engine: Any, viewer: Any, seen: Any, *, locate_concealed: bool = F
     one unchanged pair of projected creatures, keyed by their identities,
     squares, condition ids and the ability whose shot sees its own way (shot_geometry.sight_action). Outside a pass every call computes afresh.
     """
+    if getattr(engine, "sight_limit", None) and not _within(engine, viewer, seen, engine.sight_limit):
+        return False
     if any(c.data.get("suspended") for c in viewer.conditions.values()):
         return False
     if enumeration_cache(engine) is None:

@@ -123,6 +123,10 @@ class Gate4ControllerEngine(Gate2Engine):
                     rows[index] = {**row, "block": "bonus_hide"}
                     self._hide_grants.add(owner)
                     permissions.add(effects[0].get("inside", ""))
+        if self.finish == "survive":
+            for key, action in self.action_catalog.items():
+                if action.parameters.get("stealth") == "hide" and self.state.actors[action.owner_id].team_id == "team:factory":
+                    self.action_catalog[key] = action.model_copy(update={"parameters": {**action.parameters, "player_only": False}})
         self._hide_actions = {}
         for inside in sorted(permissions):
             for basic in tuple(self.action_catalog.values()):

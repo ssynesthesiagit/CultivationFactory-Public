@@ -42,6 +42,7 @@ from .tabletop import (
 
 MANUAL_MODES = {"MANUAL", "SUGGESTED"}
 FACTORY_PREFIX = "actor:factory."
+_PENDING_FILE = "Tabletop_Pending_Action.json"
 #: What a prompt says about a creature whose id no longer resolves to anyone in the fight. A player
 #: reads a name or this, never an entity id like "actor:factory.summon:3" (change standard item 13).
 _UNKNOWN_CREATURE = "a creature"
@@ -436,7 +437,7 @@ class TabletopService:
         return Path(self.combat._match_dir(match_id))
 
     def _pending_action_path(self, match_id: str) -> Path:
-        return self._match_dir(match_id) / "Tabletop_Pending_Action.json"
+        return self._match_dir(match_id) / _PENDING_FILE
 
     def _pending_action(self, match_id: str, menu: dict[str, Any] | None) -> dict[str, Any] | None:
         try:
@@ -520,6 +521,11 @@ class TabletopService:
                 engine = self.combat._load_session(match_id).engine
             actors = {actor_id: actor.display_name for actor_id, actor in engine.state.actors.items()}
             definitions = {source_id: getattr(row, "display_name", source_id) for source_id, row in engine.action_catalog.items()}
+            # The opening journal names instances. Each law is permanent, with its own public title.
+            if engine.fight_rules:
+                from .fight_rules import SOURCE
+                definitions.update((held.instance_id, held.data["label"]) for actor in engine.state.actors.values()
+                                   for held in actor.conditions.values() if held.source_definition_id == SOURCE)
             # Reactions and plug-in passives (including d20 rewrites) are not actions.
             # Keep their feature names available for the feed and decision prompts.
             for store in ("typed_reaction_rows", "typed_passive_rows"):
@@ -784,14 +790,15 @@ class TabletopService:
                                      include_menu=include_menu, _session=_session, remembered_ids=remembered_ids)
         reuse = getattr(self, "_state_reuse", None)
         if _session is not None or reuse is None:  # a post-commit answer is built from the caller's engine, never kept
-            return build()
-        # Reuse the last answer to this exact request while nothing it depends on changed (combat/table_state_cache.py).
-        # Below _notify_driver, so model seats still observe every read; keyed on the compact-move capture, not the
-        # argument, because the compact read reaches here through the call above.
-        from . import lazy_menu, movement_menu
-        key = (match_id, bool(fog), fog_view, tuple(fog_actor_ids), bool(include_menu), movement_menu.active(), lazy_menu.query_active(),
-               None if remembered_ids is None else tuple(remembered_ids))
-        return reuse.read(key, build, lambda: self._state_inputs(match_id))
+            result = build()
+        else:
+            from . import lazy_menu, movement_menu
+            key = (match_id, bool(fog), fog_view, tuple(fog_actor_ids), bool(include_menu), movement_menu.active(),
+                   lazy_menu.query_active(), None if remembered_ids is None else tuple(remembered_ids))
+            result = reuse.read(key, build, lambda: self._state_inputs(match_id))
+        # A new reaction question changes no squares or choices. Read it fresh against the returned decision.
+        result["pending_action"] = self._pending_action(match_id, result["menu"])
+        return result
 
     def _state_inputs(self, match_id: str) -> tuple:
         """Everything a table state is built from that can change while the server runs (combat/table_state_cache.py)."""
@@ -803,7 +810,7 @@ class TabletopService:
             raise LookupError("fight metadata is derived, not saved")
         data_root = self.buttons.root.parent
         return (self.combat._fingerprint(match_id),
-                inputs.folder_files(match_dir, skip=("Journal.ndjson",)),
+                inputs.folder_files(match_dir, skip=("Journal.ndjson", _PENDING_FILE)),
                 inputs.folder_files(match_dir / "Snapshots", content=False),
                 inputs.tree_files(data_root / "tabletop_tokens"),
                 inputs.folder_files(self.buttons.root),
@@ -1016,6 +1023,7 @@ class TabletopService:
             "schema": "TianxiaTabletopState.v1",
             "match_id": match_id,
             "presentation": presentation,
+            **({"fight_rules": [row["text"] for row in engine.fight_rules]} if engine and engine.fight_rules else {}),
             "setup_owners": list(dict.fromkeys(task.actor_id for task in engine.state.setup_tasks)) if engine else [],
             # Answers only for the ids the browser asks about (its remembered creatures) that THIS viewer has been
             # shown and that are still in the fight. Any other id, including a hidden fighter's, gets no answer.
@@ -1058,8 +1066,6 @@ class TabletopService:
             "light": self._light_payload(match_id, engine, fog_perception),
             **({'observer_information': observer_information} if observer_information else {}),
             "fog_geometry": self._fog_geometry(engine, fog_perception) if fog else None,
-            # Retain the exact preview request for refresh recovery.
-            "pending_action": self._pending_action(match_id, menu),
             # Each Factory character's circle token (combat/portraits.py), and one for each summoned
             # creature from its kind's pool.
             "tokens": {**(self._summon_tokens(match_id, engine) if engine is not None else {}),
@@ -2551,6 +2557,10 @@ class TabletopService:
         from .settings_service import sheet_rows
         from .display_values import armor_class_display
 
+        if (creature := _sheet.get("creature")) and not creature.get("cultivation"):
+            from .creatures import _strength
+            summary["rating"] = (f"CL {creature['divine']['source_cl']}" if creature.get("divine")
+                                 else _strength(creature["body"], creature.get("template"))[1])
         armor_display = armor_class_display(_sheet, bundle)
         from .tabletop import collapse_weapon_copies
 

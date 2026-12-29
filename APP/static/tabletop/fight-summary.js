@@ -90,7 +90,7 @@ export function fightSummaryHtml(summary, ctx = {}) {
     return `<section class="tt-sum-team"><h3>${esc(ctx.teamName?.(team) || team)}${ctx.winner && ctx.winner === team ? ` <span class="tt-sum-tag">winner</span>` : ""}</h3>`
       + `<div class="tt-sum-scroll"><table class="tt-sum-table"><thead>${HEAD}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div></section>`;
   }).join("");
-  return `${limits}${highlights ? `<div class="tt-sum-highlights">${highlights}</div>` : ""}${sections}`;
+  return `${ctx.reason ? `<p>${esc(ctx.reason)}</p>` : ""}${limits}${highlights ? `<div class="tt-sum-highlights">${highlights}</div>` : ""}${sections}`;
 }
 
 // Open the summary by itself once per finished fight; the button reopens it any time.

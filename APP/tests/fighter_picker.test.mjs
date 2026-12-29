@@ -135,7 +135,7 @@ async function builder() {
         made.push(JSON.parse(JSON.stringify(options.body)));
         return {project_id: `beast-${made.length}`, display_name: options.body.name, creature: true};
       }
-      if (path.endsWith("/maps")) return {maps: [], builtin: [{arena_id: "arena", display_name: "Field"}]};
+      if (path.endsWith("/maps")) return {maps: [], fight_rules: {}, builtin: [{arena_id: "arena", display_name: "Field"}]};
       posts.push(JSON.parse(JSON.stringify(options.body)));
       return {match_id: "new"};
     },

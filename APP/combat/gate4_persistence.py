@@ -183,6 +183,9 @@ class Gate4Persistence(Gate3Persistence):
         typed_bundles: tuple[dict[str, Any], ...] = (),
         battlefield: dict[str, Any] | None = None,
     ) -> Gate4PersistentSession:
+        from .fight_rules import selection
+        if names := selection.get():
+            battlefield = {**battlefield, "fight_rules": list(names)}
         base = super().create_match(
             match_seed=match_seed, maximum_rounds=maximum_rounds,
             genesis_setup=genesis_setup, roster_setup=roster_setup,

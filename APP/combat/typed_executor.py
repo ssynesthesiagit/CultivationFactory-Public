@@ -41,7 +41,7 @@ from .action_geometry import point, record_for
 from .area_recipients import origin_shape_excludes_user, scoped_area, harmful_area_subject_allowed, harmful_effect_scope
 from .creature_types import kind_subject_allowed
 from .physiology import physiology_subject_allowed
-from .spatial_areas import actor_in_area
+from .spatial_areas import actor_in_area, actor_positions
 from .roll_modifiers import eased
 from .zones import wall_cells_for
 from .sight_lines import answers, walled_off
@@ -8636,12 +8636,22 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
                 if other.active and (other.entity_id != actor.entity_id or include_self or (recipients == "all" and not area.get("exclude_self"))) and _area_recipient_matches(actor, other, recipients, include_self=include_self)
                 and engine._footprint_intersects(other, cells)]
 
+    # One direction and obstruction test for the whole roster at this aim.
+    if area.get("spreads"):
+        def covers(other):
+            return actor_in_area(engine, other, origin, aim, area)
+    else:
+        inside = _area_test(engine, origin, aim, area)
+
+        def covers(other):
+            return any(map(inside, actor_positions(engine, other)))
+
     return [
         other for other in roster
         if other.active and other.entity_id not in emitters and (
             other.entity_id != actor.entity_id or include_self or (recipients == "all" and not area.get("exclude_self")))
         and _area_recipient_matches(actor, other, recipients, include_self=include_self)
-        and actor_in_area(engine, other, origin, aim, area)
+        and covers(other)
         and (aim == origin or not _left_out(engine, actor, other))
     ]
 
@@ -8718,8 +8728,15 @@ def in_area(engine: Any, vertex, aim, position, area: dict[str, Any]) -> bool:
     Odd square counts retain their symmetric footprint. This shared membership feeds targets,
     area_cells previews and persisted zones; radius and ray shapes keep their own geometry."""
     # Not through a wall (_clear_line); an area that spreads around corners is walked square by square in area_cells.
-    return _in_shape(engine, vertex, aim, area)(position) and (
-        bool(area.get("spreads")) or _clear_line(engine, _shape_origin(vertex, aim, area), position))
+    return _area_test(engine, vertex, aim, area)(position)
+
+
+def _area_test(engine, vertex, aim, area):
+    inside = _in_shape(engine, vertex, aim, area)
+    if area.get("spreads"):
+        return inside
+    origin = _shape_origin(vertex, aim, area)
+    return lambda cell: inside(cell) and _clear_line(engine, origin, cell)
 
 
 class _Cell(NamedTuple):
@@ -8807,7 +8824,20 @@ def area_cells(engine: Any, vertex, aim, area: dict[str, Any], *, include_altitu
     origin, in_shape = _shape_origin(vertex, aim, area), _in_shape(engine, vertex, aim, area)
     xs, ys = _squares_around(engine, vertex, aim, area)
     zs = range(max(0, origin.z - reach), origin.z + reach + 1) if include_altitude else (aim.z,)
-    inside = (cell for z in zs for y in ys for x in xs if in_shape(cell := _Cell(x, y, z)))
+    # A diagonal line touches only a narrow band in each row of its bounding box.
+    # The horizontal cross product cannot exceed the full perpendicular distance.
+    ray = _line_ray(engine, vertex, aim, area) if area.get("shape") == "line" else None
+    if ray and ray[1][1]:
+        dx, dy, _ = ray[1]
+        half = float(area.get("width_ft") or 5.0) / (2 * engine.grid.square_size_ft * abs(dy))
+
+        def columns(y):
+            middle = origin.x + (y - origin.y) * dx / dy
+            return range(max(xs.start, math.floor(middle - half)), min(xs.stop, math.ceil(middle + half) + 1))
+    else:
+        def columns(y):
+            return xs
+    inside = (cell for z in zs for y in ys for x in columns(y) if in_shape(cell := _Cell(x, y, z)))
     if not area.get("spreads") and not area.get("levels"):
         hidden = walled_off(engine.grid, origin) if getattr(engine.grid, "blocked", None) else lambda cell: False
         roof = getattr(engine.grid, "roof_ray_blocked", None)
