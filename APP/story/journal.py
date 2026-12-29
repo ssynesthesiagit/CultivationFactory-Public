@@ -349,6 +349,7 @@ _thinks, _learns, _looks = (lambda key, said=said: said.format(_subject(key)["na
 
 def memories(scene):
     rows = [row for party in scene.world.sagas.get("met", {}).values() for row in party if scene.actor["id"] in row["who"]]
+    rows.extend(scene.actor["data"].get("webs", {}).get("memories", []))
     return [dict(name=f"Day {row['day']}, {row['place']}", about=row["text"]) for row in sorted(rows, key=lambda row: row["day"])]
 
 

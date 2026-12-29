@@ -492,6 +492,7 @@ def test_the_lock_keepers_second_list_leads_to_the_store(play):
 def test_a_night_walk_from_the_well_and_two_sleeps_in_the_open(play, monkeypatch):
     from story import lanes, tangles
     who, world = disciple(play, land="desert", coin=30)
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)
     with world.saving():
         world.seed, world.country = 13, {}

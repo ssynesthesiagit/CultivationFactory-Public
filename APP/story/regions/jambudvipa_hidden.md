@@ -1533,3 +1533,63 @@ The whole land lies on a sleeping body. Every twitch shifts a river. Tolu points
 - The stone is a walled city whose citizens have sworn before witnesses never to move.
 - Tolu has been awake for 70 years and is nodding over the crack as the ground begins to roll.
 Left there: to ease a stone from under a sleeper without shifting their weight
+
+## The Milk Tree's Bad Tooth
+30 | through a gap left by a fallen root while helping a cow out of the mud
+Pavatti | A thickset woman flossing a great white fang with coconut rope. | She found a serpent of the First Foundations asleep under the old milk tree. She milked its tooth into the city supply to make work for her healers. Now she eats the poison in the curd. Spit here and she can call every dose you've ever survived back into your mouth. She loves a good toothache story. For a clean molar she'll cure a bite and teach how to hear venom rising. She'll go when the sleeper cuts a second tooth. Kaluru has promised a cart.
+Each drip eats a round hole through a stack of granite slabs. A whole cave fits under the gum. She sleeps in a hammock of used floss and washes it every time the beast sighs.
+- A milk seller offers to take the next drip for rats. His cans still bear the city seal.
+- A loose slab is pinching the gum. Pull it and the jaw may shut.
+- She wants a guest to taste the curd. The cow has just walked backwards into a wall.
+- She's gone for rope. A new white point is showing and a bell on the root begins to ring.
+Left there: a sliver of milk tooth that draws poison out of a cup and must be carried between the teeth
+
+## The Cart with One School Desk
+11 | behind a runaway wheel that rolls neatly onto its axle
+Kaluru | A narrow man in a yellow coat with a school slate tied to his back. | He sold a city's gate formation to a little king. His only pupil has spent a century trying to undo the sale. They eat rice earned mending cart wheels for ghosts. Step inside his chalk square and he can fold your knees up to your ears. He loves questions that take all evening. A problem his pupil solves buys a ride and a lesson in fitting a gate into a wheel. He'll drive out when Pavatti calls for him.
+A stone city wall runs round the rim of one wheel. Through a breach a full war elephant pokes its trunk. The desk has been let out six times. The pupil has a beard down to the floor.
+- The pupil offers to open the breach wider for a look at home. A spear comes through first.
+- The teacher sets a sum in dead men's fares. One passenger insists he is alive.
+- A king's agent offers to buy the answer. The pupil wants the money for a second desk.
+- Kaluru is out fetching chalk. His pupil has drawn a door out of school and asks you to try it first.
+Left there: the pupil's first axle pin, which holds a gate open as long as somebody turns it
+
+## The Red Earth in the Ear
+23 | through a washout to help a drummer find his missing stick
+Bendali | A smiling woman with clay packed tight in both ears. | She beat the marching step for a king until his men walked straight into flood water. She lives on the last beats of their hearts baked into little clay discs. Keep time with a foot and she'll beat your pulse down to one stroke a day. She loves watching dancers practise in plain clothes. A step she hasn't seen buys a disc and a lesson in hearing through the heels. She'll leave for the first procession that walks at the pace of its slowest man.
+A bare heel comes down on the floor. A fault runs up the hill and every palm along it drops its nuts together. Two hollows in the clay fit her elbows. She watches lying down.
+- A dancer has missed a beat and aged a year. Take his place or spoil the dance.
+- A widow wants to break her husband's disc. His beat is keeping a sick man alive.
+- The clay is coming loose. She asks for both hands over her ears while she stamps.
+- She's away at a rehearsal. The discs are playing a march and a line of sleepers is heading for the river.
+Left there: a thumbprint of red clay that carries one heartbeat across a broken stretch of pulse
+
+## The Balcony at Knee Height
+16 | down a crack between two paving stones to free a caught sandal
+Tirumet | A handsome man with his chin resting on a tiny stone rail. | He shrank the houses of families who fought a road through their quarter. He eats the room left over when people draw in their elbows to let him pass. His supper is usually very small. Make way for him twice and he'll squeeze you into a finger ring. He adores balcony quarrels. A juicy one earns a room for the rains and a lesson in stretching a doorstep. He'll go if the old neighbours agree where the road should run.
+A full market street bends round his bare knee. A man on a roof tries to spear a flea and loses. The rail has a chin groove at either end for following both sides of a row.
+- Two houses want the same inch for a stair. One has a funeral due down it.
+- A road maker offers a way out through his ring. He keeps turning the stone inward.
+- The cook downstairs needs room to swing a pan. The man above refuses to pull in his feet.
+- He's gone to hear a lawsuit. A sandal sole is settling across the street and only the road is clear.
+Left there: a balcony bracket that gives a crowded cart one more seat by stealing the driver's legroom
+
+## Where the Mango Stones Are Numbered
+35 | after a fruit bat tangled in a string of little flags
+Sannavi | An old woman with a shaved head and a basket of numbered stones. | She learnt to follow a taste from one life into the next. She ate the sweetest years of men who came to claim their old estates. Now she raises mangoes on their graves. Name a fruit you miss and she can bite the day you first ate it out of your head. She loves sour pickles. A jar from her lost street buys one memory back and a lesson in recognising an old enemy by his bite. She'll leave to taste that street's new crop.
+A monkey bites a mango and falls out of the tree an old grey grandfather. Its teeth lie in the peel. Her pickle jars have stone collars against monkeys. Each collar has been widened year by year.
+- A claimant needs his wedding day back to prove a debt. His widow offers twice the price to keep it buried.
+- She has found your bite on a stone. Open it here or plant it somewhere safe.
+- A fruit bat spits a date into your hand. A whole year is wriggling inside.
+- She's away for vinegar. A buyer is changing the numbers so his father will inherit a better life.
+Left there: a numbered stone that brings back the way to a lost home at the price of remembering its last meal
+
+## The White Line Round the Laundry
+10 | under a drying sheet blown across a cattle path
+Dhorika | A washerman with one bright green hand and a very white one. | He washed battle flags in the city tanks and sold the courage that ran out of them. Nowadays he drinks it with coconut water. Wring a cloth inside his line and he'll take every scrap of nerve you've got. He likes to hear frightened people tell how they got away. A good escape earns a clean shirt and a lesson in washing terror out of a horse blanket. He'll go when his own flag comes home from the losing side.
+A mouse in a strip of red cloth drives a cobra up a tree. The stone he beats the flags on has worn through twice. He sets the rice pot in the latest hole.
+- A trembling guard begs for a scrap before his watch. He's guarding the man who beat him.
+- The cobra has fallen into the rinse. Fetch it out before it gets bold or let the mouse do it.
+- A flag seller wants a stain left in. Under the green dye somebody has written a surrender.
+- He's gone for soap. A gust has wrapped a bull in the bravest sheet and the line is coming down.
+Left there: a shirt cuff that lends courage for one hard answer and leaves the hand shaking all day

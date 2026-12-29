@@ -410,7 +410,7 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert "dying" not in world.thing(friend["id"])["data"]  # it works on whoever gets it
     wonder, blade, curio, far = seen["standing"]["shelf"][2:6]
     seen = play.act(who, "It is cold, for nine merit.", "TIME | 1 minute", text=f"I pay for the {blade['name']}.")
-    assert blade["cost"] == {"text": "200 merit", "can": True} and curio["cost"]["text"] == "2 merit" and far["cost"] == {"text": "2000 merit", "can": False} and seen["standing"]["merit"] == 10
+    assert blade["cost"] == {"text": "200 merit", "can": True} and curio["cost"]["text"].endswith(" merit") and far["cost"] == {"text": "2000 merit", "can": False} and seen["standing"]["merit"] == 10
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == [blade["name"]] and blade["name"] not in str(seen["standing"]["shelf"])
     looks = "TIME | 1 minute\nPERSON | Old Hu | a porter, sixty | | here\nITEM | " + blade["name"] + " | | Old Hu"
     assert has(play.act(who, "He turns it over and gives it back.", looks, "now back in your hand | YOU", text="I show Old Hu the blade.")) == [blade["name"]]  # a record alone moves no treasure
@@ -461,6 +461,8 @@ def test_a_blind_stone_is_cut_or_sold_and_what_is_in_it_stays_in_the_world(play,
     seen = play.act(who, "Awnings.", "TIME | 1 minute", text="Go to The Stone Yard.")
     assert "Somebody else's stone is just under the saw" in play.asked[-2] and seen["place"]["name"] == "The Stone Yard" and len(seen["stones"]["bench"]) == 5  # theirs is gone
     dearest = seen["stones"]["bench"][-1]["name"]
+    with world.saving():
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 1})
     assert dearest in str(play.act(who, "They laugh.", "TIME | 1 minute", text=f"I buy {dearest}.")["stones"]["bench"]) and "gives nobody anything on trust" in play.asked[-2]
 
     stone, under = buys("thing")

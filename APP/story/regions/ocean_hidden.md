@@ -647,3 +647,63 @@ The lead rests on a deck of dark stone. Over its edge hangs another line with th
 - A drop of wax on the lead has picked up a living port with its ships still coming in.
 - Olan can steady the ocean by letting out more line. The last coil is tied round his waist.
 Left there: to feel the difference between mud and moving sand at the end of a line
+
+## A Hem of Beach Under the Bunk
+32 | over a strip of sand that catches up with a drifting boat
+Sail Aunt Molu | A woman in rolled trousers steering a beach with her big toe. | She cut a red plough of the Long Beaches down to fit under her bunk. She ran ships ashore for salvage until she learnt to eat the shock of men hitting sand. Now she trails Rope Uncle Venn for his castaways. Jump and she'll bring the bottom up fast enough to break your back. She loves shells with both halves on. One still singing buys a tow and a lesson in beaching a ship stern first. She'll retire ashore when she finds her own keel in the sand.
+A beach no wider than a bunk races a wave and wins. The tip slices an anchor in half. She has to sweep crabs out of bed twice a tide. The broom is on its ninth ivory handle.
+- A castaway is about to jump. She'll slow down if somebody puts a foot under hers.
+- A mast is poking through the sand. A live lookout on the tip begs her to turn round.
+- The tow rope is cutting a fishing fleet in two. Cut it or go over the side to lift it.
+- She's off shelling. The plough is leaning towards a harbour and a crab is steering with her empty slipper.
+Left there: a red shaving from the plough that keeps a fistful of sand under a swimmer's next step
+
+## The Knot in the Whale's Waist
+16 | between two ribs to ease a line biting into old bone
+Rope Uncle Venn | A man in a faded waistcoat paying out rope through his teeth. | He lashed wreck survivors together and charged their families by the knot. The ones nobody bought still pull for him. He eats the strain in the rope with a little raw fish. Pull back and he can tie your guts in a bow. Sail Aunt Molu owes him six men. He'll talk knots all night and trade a rescue for the name of a reliable widow. He teaches how to feel a pulse a mile down a line. He'll leave when the whale rolls over.
+One rib has grown round a knot. A ship under full sail hangs from the other end clear of the water. He has cut mug rests into the bone on both sides in case of a roll.
+- A woman offers to buy the whole line with her wedding gold. Her husband begs to be cut loose first.
+- A tug from below says the whale is alive. The old man wants a hook put down to be sure.
+- One knot has worked free. A dead sailor offers his place to a drowning man.
+- He's away splicing a hawser. The ship is coming down and the only loose end runs through his bed.
+Left there: a yard of his first ransom line that goes slack in the hands of somebody willing to let go
+
+## The Frying Stone at Ninety Fathoms
+26 | down a lead line that comes back smelling of fried onions
+Tide Cook Jesa | A brown woman in a big air bubble turning fish with a copper coin. | She fed a mutinous crew the tongues of their officers. Their orders still come out in the steam. She eats the obedience of anyone who jumps to it. Say yes and she can order you to breathe water. She misses a hot onion shared in halves. Sit on her stone till the oil cools and she'll tell tales for hours. An onion buys a dry trip up and a lesson in blowing a bubble round a wound. She'll surface to vote for a captain chosen by cooks.
+A single bubble holds back ninety fathoms. Outside it a dropped copper pot folds up as small as a coin. She dries onion skins against the roof to tell when the air is getting thin.
+- The steam orders a sailor overboard. He asks whether the frying pan counts as a boat.
+- A tongue offers the way to the ship's pay chest if somebody turns it over.
+- The cook has room for one more breath. A diver outside holds up a bag of onions.
+- She's up fetching oil. The steam orders you to keep the fire going and the stone is starting to sink.
+Left there: a hammered copper pot that holds one mouthful of air through any depth and tastes of onions forever
+
+## The Outrigger Full of Bells
+12 | along a spar that bumps a boat in thick fog
+Pulanri | A lanky pilot wearing bits of rag in his ears. | He rang false warnings in fog to sell safe passage past rocks that weren't there. He learnt to feed on the start a sleeping watch gives at a bell. He still eats dried squid for the chew. Ring twice and he'll shake the little bones out of your ears. He loves guessing a ship by the way it creaks. Fool him and he'll give its road verse and teach how to hear a reef through a paddle. He'll sail for a ship he once heard crying.
+A little brass tongue moves in the fog. A school of flying fish drops neatly stunned onto the deck. He stuffs the lesser bells with worn out trousers and keeps a list of which pockets hold money.
+- A pilot wants a warning rung for a real reef. Nobody believes the first bell.
+- A deaf sailor is cutting the bells down for scrap. He offers half for a steady hand.
+- The spar starts to cry. The pilot wants an axe taken to it before he changes his mind.
+- He's away listening for ships. A rag is coming loose and a whole watch sleeps against the bell.
+Left there: a rag from his good ear that lets a sleeper pick one sound to wake for and miss all the rest
+
+## The Deck Under the Pelican
+37 | after a pelican that has stolen a sick man's lunch
+Ossami | A plump woman in a green visor standing ankle deep in bird muck. | She trained birds to take the last meal from men set adrift. Every stolen mouthful gave her another day at sea. She keeps a garden now and dines on little white turnips. Cover your food and she'll send enough beaks to open a hull. She's absurdly fond of table manners. Lay a proper place for the thief and she'll return a year's worth of stolen food and teach how to call a bird out of a storm. She'll make land to bury the first bird that refuses to steal.
+Birds lift a deck the size of a village into the wind. A beak shears a spare anchor for nesting wire. Each turnip has a china saucer over it. She washes the best ones for dinner guests.
+- The pelican sits at table with its beak shut. A voice inside asks for a knife.
+- A starving crew offers to take the birds' place under the deck if the garden comes down.
+- One old bird brings a fish it caught itself. The woman has already dug a grave in the turnips.
+- She's out collecting eggs. The flock is settling on a leaking ship and the garden needs water.
+Left there: a green visor pecked full of holes that shows the last land a passing bird stood on
+
+## The Little Patch of Tar That Swims
+20 | onto a black patch that sticks to a leaking seam
+Kedru | A bald fellow paddling a tarred mat with two wooden shoes. | He sealed men into holds to stop a spreading fever. He lives on the heat of their ghosts caught in the tar. Put both feet down and he'll caulk you into the mat up to your lips. He loves a long game of counters played on one knee. Lose honestly and he'll mend your boat for a pot of cold tea. His trick is to find a leak by tasting the nail heads. He'll go ashore when he can step out of his shoes without leaving black tracks.
+The mat climbs the side of a wreck and draws a split keel shut with a wet smack. Little mouths in the tar blow on his tea. He keeps the counters in his cheeks so they won't sink.
+- A mouth calls a winning move. He wants to know who has been helping you.
+- A captain wants a hatch sealed from outside. Somebody inside has just passed out a clean bill of health.
+- One shoe has stuck to the wreck. The mat will stretch to reach it if somebody stands still.
+- He's gone to cool his feet. The tar is peeling back and the men underneath ask for a little sun.
+Left there: a black counter that seals a thumb sized hole and calls for help in a feverish voice

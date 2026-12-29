@@ -320,3 +320,43 @@ Does: Anything laid lengthwise in either rut slides towards the fort at a walkin
 Asks: Scatter a fistful of clean salt behind each load. A driver who used road scrapings was dragged by his ankle all the way to the yard.
 Keeps: A scarred cart captain offers a gold tael to turn a fallen roof beam across the rut. It is bearing down on her men repairing the shelf.
 odd
+
+## The Market Under the Dog
+Ketu-Market of Red Dust | stone | 3 | past the grave stalls to the milk stump
+See: A yellow dog sleeps in a sling. Two dealers lower him into solid stone and stop now and then to measure the rope.
+Does: Lower a sleeper through the warm stone. Wake him when his paws touch air and the shaft sets hard all the way to a buried yard.
+Asks: Tie a bell within reach of the sling. A dealer who trusted his whistle has been barking in his sleep ever since.
+Keeps: Bina rents sound sleepers to dealers ageing blades in old graves. Her dog has come up wearing a silver anklet.
+leads
+
+## Letters for the Other Roof
+Chhayapura | height | 2 | up the outside stair of the yellow kitchen
+See: Letters lie under stones in a dish as wide as a bed. A man ties the post bag firmly to a chimney.
+Does: At new moon everything free inside the rim trades places with the load in its twin dish. Anything hanging over the edge stays whole on this roof.
+Asks: Wash the rim with milk. A postman used ink and his lips seal up every new moon.
+Keeps: Ravi sends letters for the northern city up here. Tonight the other roof has sent a ladder down through the bag.
+odd
+
+## The Lime Walk
+Sudarshana | stone | 4 | under the test arch beyond the white carts
+See: Women in white walk on the underside of the arch. Above their heads a stone foreman stands on his head in two deep sockets.
+Does: Turn the tallest figure in its sockets. Everything loose in the yard falls towards its feet until another figure stands taller.
+Asks: Knot the sky net before turning. A painter left one corner loose and still has the mesh deep in his chin.
+Keeps: Tara paints the western walls from below. She offers a season's lime to get a taller statue of the owner off the cart unseen.
+odd
+
+## The Little Witness Rail
+Vrishchika Watch | open | 2 | along the strip of green stone behind the patrol pens
+See: A lizard at a low rail has a green cheek. A guard writes very fast while another holds up drawings of tails.
+Does: Set a shaving of green fruit under a beast's tongue. It can give its own account of what it saw until the pulp comes out.
+Asks: Give it the whole hearing before you offer water. A guard cut one short and still speaks with a fork in every word.
+Keeps: Mala hires lizards to count escaped stock. Today's witness wants the bounty paid in live scorpions before it names the buyer.
+shows
+
+## The Slippers of Solitude
+Kundavana | wood | 2 | beneath the banyan to the black palm shed
+See: Empty sandals step along a wet cloth. Six hermits sit barefoot on a bench eating the same rich man's lunch.
+Does: Put on a pair and follow the first root dancer's feet exactly as far as the next drum post. Slip one heel out to free that foot.
+Asks: Oil the heel cups first. A pilgrim tore both heels loose getting off at his hut.
+Keeps: Devi leads six paying guests on six lonely walks at once. She needs a seventh walker to keep the empty pair out of sight.
+odd

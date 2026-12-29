@@ -320,3 +320,43 @@ Does: Set a guest's load on one side and the guest on the other. Until the knot 
 Asks: Ask the host to touch the knot first. A smuggler forged the touch and spent the crossing inside a tightly lidded basket.
 Keeps: A guide needs to get a wounded guest past the hunters waiting on the return walk. His host will help if the medicine comes back intact.
 odd
+
+## The Floor That Drinks Uphill
+Reed Bend | water | 2 | past the millet bins to the red threshing floor
+See: A woman pours water out of a loft. The whole threshing floor rises to meet the lip of her jug. Men rake grain off it in a hurry.
+Does: Keep an unbroken stream on the old heel mark. All the wet clay joined to it stands level with the spout until the stream breaks.
+Asks: Cut round your patch with twisted fibre first. A miller took the path up with him and walks on two flat feet as wide as plates.
+Keeps: Jaya fills the lofts in one lift. Today a new path of fresh clay runs straight to the sleeping quarters.
+odd
+
+## The Forty Spoon Supper
+High Pot | stone | 3 | down the footholds behind the hide racks
+See: Forty spoons rattle in a rack over a table flecked with red. A hunter has set a dog's bowl at the head.
+Does: Set out a sample meal and call a place. One spoonful from each pot with a spoon in the rack goes there at once. Pull a spoon out to keep that pot home.
+Asks: Leave the big hole for the land empty. A cook put his thumb in it and feels a bite every time the village eats.
+Keeps: Nila feeds tracking dogs far upriver. Tonight she needs every cook to take the pepper out before the dogs give the hunt away.
+odd
+
+## The Red Night Nursery
+Underleaf | wood | 2 | up the cane cradles above the family trees
+See: An old woman splits a dry red fig inside a green leaf. A shaft of noon falls across a root bed at midnight.
+Does: Open a fig from the hanging orchard. Its skin gives back the daylight it grew in until spent. A double fold of fresh leaf shuts the light in.
+Asks: Soak the figs before handling. A picker split a dry one with a nail and sees a little sun wherever he looks.
+Keeps: Vani raises sun loving medicine under the thickest tree. She wants a night worker to find which root turns away from the light.
+odd
+
+## The Blind Duet
+Seven Banks | water | 2 | along the lotus strip to the yellow listening house
+See: Two singers face each other across a row of striped reeds. Each has set down a dish of rice for a tiger.
+Does: Line up the stripes and neither side can see the other. Turn one stalk half round to open a slit as wide as its shadow. Both sides can look through.
+Asks: Leave a quarter of the meat on the strip. A singer kept the fat and feels a cat's tongue on his neck at every high note.
+Keeps: Ranu tests treaty singers here so they cannot read each other's lips. Both sides are following a hand that she can see from the roof.
+odd
+
+## The Road Under Grandmother
+Rattle Ridge | height | 3 | down the warning steps to the burnt timber posts
+See: A grey cow elephant stands in four prints full of ash. Below her belly a runner is climbing a stair that ends at her tail.
+Does: Dust her feet with ash and let her find her own old prints. Between her front and back feet the road returns as she first walked it. Follow its turns to a lost watch house before she lifts a hind foot.
+Asks: Feed her at each halt. A runner hurried her with a stick and his foot still sinks through the stair at every step.
+Keeps: Piri sends warnings along the old road when floods take the new one. He wants someone to find out who has been answering from the watch house.
+leads

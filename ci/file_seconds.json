@@ -506,6 +506,7 @@
   "APP/tests/test_story_tongues.py": 12.5,
   "APP/tests/test_story_trade.py": 35.43,
   "APP/tests/test_story_trial.py": 57.37,
+  "APP/tests/test_story_webs.py": 20.0,
   "APP/tests/test_story_wilds.py": 34.65,
   "APP/tests/test_story_writing.py": 15.0,
   "APP/tests/test_subpath_bible_excerpts.py": 0.178,

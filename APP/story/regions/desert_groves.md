@@ -320,3 +320,43 @@ Does: While the brick is hot a ghost seated beside it can lift and carry anythin
 Asks: The ghost needs a place of its own at the fire. A crowded family made theirs stand and saw the cup fall through his fingers.
 Keeps: The bearer wants her father's ghost to sort his own burial clothes from a bundle. She offers his good coat for another armful of fuel.
 odd
+
+## The Chair Road
+Tamar Well | sand | 2 | feel along the salt for the double row of knots
+See: An empty chair travels under a roof of felt. Four pairs of bare feet stick out below the hem. They never get dusty.
+Does: Set a chair between the knots and take the front handles. The old carriers match your stride to the last firm ground on their buried road. Their feet mark each safe turn.
+Asks: Roll up the mat behind you. A man left his length down and the salt still climbs his legs when he sleeps.
+Keeps: Mina sends new straps out loaded with stones to see where they rub. Her last chair came back with the stones neatly buried.
+leads
+
+## The Thumb Street
+Seven Jars | stone | 3 | down the red brick stair behind the keepers' rooms
+See: Three dead diggers walk away from a door that never gets any higher. On a chair by the rope a woman taps one heel.
+Does: Sit in the chair and lend the rope gang your stride. With each pull the air door rises a brick and the wall speaks one name from the buried work roll with the years still owed.
+Asks: Take your stride back by walking the rope home with both hands. A keeper let go and has to think how to take each step.
+Keeps: Suri the Younger counts the pulls to time her water deliveries. Yesterday the wall reached her name while she was still alive.
+shows
+
+## The Egg Court
+The Split Fort | stone | 3 | through the grain pens to the deep cups in the rock
+See: Two men hammer grain on a stone rim. The flour lies still. Far below a round patch of ground jumps with every stroke.
+Does: Any blow on a cup rim lands at its bottom. Lay a split bone against the padded bar below and tap the rim to drive it straight in its old setting.
+Asks: Pack wool under the bar first. A trooper tried a folded coat and came away with the buttons set in his shin.
+Keeps: Old Azra cracks hard seed for the garrison down there. She needs a lookout to stop the millers while she sets her own leg.
+mends
+
+## Mother's Dry Dock
+Brass Mile | sand | 2 | past the salt scales to the white shell raft
+See: A raft of white shell sits in a pit two storeys deep. A man pours water under one corner from a long brass spout.
+Does: Wet the dry underside a little at a time. The raft lifts a loaded wagon to the lip of the pit. Drain the pit and it settles as the shell dries.
+Asks: Clear the sail slot overhead. A hauler forgot his pole and the raft drove it through his boot.
+Keeps: Zerin lifts the dead off their feet to read the mileage on their soles. One pair has walked farther than the court admits the road goes.
+odd
+
+## The Fourth Lamp Niche
+Lamp Pass | height | 4 | under the black arch where the lamp holes begin
+See: A row of bronze coats files past at a stoop. Every twenty paces a lamp goes dark just before a litter reaches it.
+Does: When three lamps go dark together step into the fourth recess and take hold of the belt going by. The file takes you through the rock to a hidden refuge on the rim.
+Asks: Plug your ears with wax before you join. A guide heard his name above the arch and his neck still strains to turn towards it.
+Keeps: Dara sends worn sandals through on the belts to be patched. A pair has come back full of fresh snow in midsummer.
+leads

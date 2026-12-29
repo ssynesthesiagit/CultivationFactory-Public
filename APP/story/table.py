@@ -13,11 +13,12 @@ import traceback
 from combat.busy import busy
 from PIL import Image
 
-from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, jungle, lanes, lessons, libraries, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, scars, sect, slip, slips, souls, springs, standing, stones, tales, tongues, treasures, trial, vast, veins, voice, walking, walls, war, wilds, writing
+from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, jungle, lanes, lessons, libraries, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, scars, sect, slip, slips, souls, springs, standing, stones, tales, tongues, treasures, trial, vast, veins, voice, walking, walls, war, webs, wilds, writing
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
 SETTLED = {
+    "contact": ["ITEM", "GONE", "COIN", "PROMISE"],
     "attend": ["TIME", "COIN"],
     "cargo": ["GO", "TIME", "REST", "ITEM", "GONE", "COIN", "PROMISE", "DONE"],
     "course": ["GO", "TIME", "REST", "COIN", "FEELS", "PROMISE", "DONE"],
@@ -457,7 +458,7 @@ class Table:
                 if free and not (market or deep or within or threat or found or great.busy(scene)) and (teacher := tales.afternoon(scene, text, self._judge)):
                     meant = "course", teacher
                 if free and not (meant or market or deep or within or threat or found):
-                    meant = lessons.meant(scene, text, self._judge) or walking.meant(scene, text, self._judge)
+                    meant = webs.meant(scene, text, self._judge) or lessons.meant(scene, text, self._judge) or walking.meant(scene, text, self._judge)
                 meant = meant or not (market or deep or within or threat or found) and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and self._next(scene, plan, [], self._named))
                 if meant and kind == "you":
                     kind, text = meant
@@ -473,7 +474,7 @@ class Table:
                         words = f"I practise for {hours.strip()} hours. {work.get(wheel.strip(), '')}. {gift.strip('| ')}"
                     else:
                         words = f"I cultivate for {hours.strip()} hours. {words.strip('| ')}"
-                if kind != "attend" and (free or kind == "cultivate") and (spring := springs.deed(scene, words, self._judge)):
+                if kind not in ("attend", "contact") and (free or kind == "cultivate") and (spring := springs.deed(scene, words, self._judge)):
                     kind, text, meant = "peace", spring, True
                 elif free and kind == "you" and not deep and not threat and (answer := groves.judge(scene, said, self._judge)):
                     kind, text, meant = "grove", answer, True
@@ -575,6 +576,7 @@ class Table:
                     if kind in ("open", "join") and scene.last and (there := pace.others(scene)):  # "you" is somebody else from here on
                         self._line(party_id, "note", None, f"{scene.actor['name']} comes to {' and '.join(one['name'] for one in there)}", {"type": "go"})
                     line = self._line(party_id, {"ask": "aside", "look": "look"}.get(kind, "gm"), player_id, passage)  # they are the "you" in it
+                    webs.kept(scene.actor).pop("next", None)
                     self._meet(scene, passage)
                     self._marks(party_id, scene.marks + journal.hears(scene, passage) + tales.keeps(scene))
                     self._marks(party_id, deed.get("marks", []), player_id)
@@ -708,6 +710,7 @@ class Table:
             gift = scene.world.thing(on["find"])["name"]  # what they saw out of reach is not a second thing
             called = [row for row in called if row[:2] != ["ITEM", gift]]
         called += fight.slain(scene, owed.get("mercy") or (), called, told[1], self._judge)
+        verdict = webs.judge(scene, self._judge)
         result = springs.outcome(scene, told[1], self._judge)
         taken = cargo.took(scene, told[1], self._judge) if "prey" in scene.party["data"] and "GO" not in settled and not owed["stumbles"] and not any(row[0] == "FIGHT" and len(row) >= 4 for row in called) else "NO"
         with self.world.saving():
@@ -717,6 +720,7 @@ class Table:
                 if taken != "PASS":
                     settled = [*settled, "ITEM", "COIN"]
             self._marks(party_id, scene.save(called, settled))
+            webs.settle(scene, verdict)
             vast.record(scene, called)
             for roll in heights.read(scene, called):
                 self._line(party_id, "roll", one["id"], roll["text"], roll)
@@ -874,10 +878,11 @@ class Table:
 
         others = "" if kind == "ask" else "".join(pace.OTHERS.format(other=other["name"]) for other in pace.others(scene))
         beyond = "" if kind != "you" or blows or tried or one["data"].get("dying") else standing.beyond(scene, rolls)
-        if kind not in (*APART, "open", "fight", "attend") and not tried and not vast.here(scene):
+        if kind not in (*APART, "open", "fight", "attend", "contact") and not tried and not vast.here(scene):
             road = kind in ("travel", "walk", "roam")
             room = (road or beat.get("ends")) and not (acts or blows or rolls or threat or beat.get("onward") or scene.fell)  # in town whoever goes about something of their own
-            action = "\n".join([*lessons.page(scene, road, room), action])
+            sight = webs.glimpse(scene, road, room)
+            action = "\n".join(filter(None, [sight, *lessons.page(scene, road, room and not sight), action]))
         asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + beyond + "\n\n" + order() + others + gm.PLAINLY * (kind != "ask")
         shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD
         passage, called = gm.split(models.ask(model, scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape, tells=True))
@@ -1165,6 +1170,9 @@ class Table:
 
     def _steer(self, party_id: int, scene: gm.Scene, answer: str) -> str:
         return self._rolled(party_id, scene, crossing.steer, answer)
+
+    def _contact(self, party_id, scene, choice):
+        return self._rolled(party_id, scene, webs.contact, choice)
 
     def _attend(self, party_id, scene, choice):
         return self._rolled(party_id, scene, lessons.attend, choice)
@@ -1550,7 +1558,7 @@ class Table:
         known = world.things("id IN (SELECT thing FROM knows WHERE who=?) ORDER BY pinned DESC, id DESC", one["id"])
         inside = world.thing(place["place"]) if place["place"] else None
         data = one["data"].copy()
-        for private in ("movements", "closer", "lived_here", "waiting_for", "later", "recognised", "orders", "signs_of_qi", "stones", "trail"):
+        for private in ("webs", "movements", "closer", "lived_here", "waiting_for", "later", "recognised", "orders", "signs_of_qi", "stones", "trail"):
             data.pop(private, None)
         if "errand" in data and ({"rooms", "mouth"} & data["errand"]["is"].keys() or data["errand"]["is"].get("own") == "family"):
             del data["errand"]  # standing.view tells only what is known of it

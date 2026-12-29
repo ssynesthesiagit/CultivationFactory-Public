@@ -423,7 +423,7 @@ def unheard(scene, name: str) -> str:
 
 def _means(words, ask, every):
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and", "with", "for", "from", "who", "that", "into", "until"}
-    every = {one: row for one, row in every.items() if not row[1] or said & set(re.findall(r"\w+", row[1].lower()))}  # only what they have named can be meant, and "take" names nothing
+    every = {one: row for one, row in every.items() if row[1].lower() in words.lower() or said & set(re.findall(r"\w+", row[1].lower()))}  # only what they have named can be meant, and "take" names nothing
     if not every:
         return None
     things = "; ".join(f"{one} ({worth})" if worth else one for one, (_, _, worth) in every.items())
@@ -670,6 +670,9 @@ def _heat(scene, more: int = 0) -> int:
 
 
 def _hunted(scene) -> str:
+    cover = scene.actor["data"].get("webs", {})
+    if cover.get("papers") or cover.get("hidden", 0) > scene.world.now:
+        return ""
     if mortal.chance.random() >= (heat := _heat(scene)) / HUNTED:
         return ""
     _heat(scene, heat // 2 - heat)

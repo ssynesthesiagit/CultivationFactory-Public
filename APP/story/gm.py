@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, writing
+from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, webs, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -647,7 +647,7 @@ class Scene:
                 f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}", signs.shape(self)]
         if not vast.here(self):
             here += filter(None, [tangles.page(self), walking.page(self), atlas.camp(self)])
-        here += filter(None, [sagas.here(self), sagas.page(self)])
+        here += filter(None, [sagas.here(self), sagas.page(self), webs.page(self)])
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
         if self.away:
             here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
@@ -937,7 +937,8 @@ class Scene:
             return
         heard = found and found["kind"] == "rumour"  # nobody has said yet where it lies
         town = world.thing(world.town(found["id"]))["name"] if found and not heard else inside
-        if town and powers.shut(world, self.land["key"], town) and town != world.thing(world.town(self.place["id"]))["name"]:
+        closed = town and powers.shut(world, self.land["key"], town) and town != world.thing(world.town(self.place["id"]))["name"]
+        if closed and not webs.kept(self.actor).get("pass"):
             return
         for destination in (name, town):
             if self.land["key"] == "jungle" and destination in atlas.towns("jungle") and jungle.barred(self, destination):
@@ -951,6 +952,8 @@ class Scene:
         entering = atlas.before(self)
         if not walls.lets(self, marks, town):
             return
+        if closed:
+            webs.kept(self.actor).pop("pass", None)
         if not found or heard:
             around, towns = world.town(self.place["id"]), atlas.towns(self.land["key"])
             parent = self._known(inside, "place") if inside else None
@@ -1003,6 +1006,9 @@ class Scene:
         if spot and world.thing(world.town(spot["id"]))["state"] == "ruin":
             return
         families.met(self, name)
+        if resident := webs.resident(self, name):
+            world.learns(self.ids, resident["id"])
+            return
         found = self._known(name, "person")
         if found and "great" in found["data"].get("beast", {}):
             world.learns(self.ids, found["id"])

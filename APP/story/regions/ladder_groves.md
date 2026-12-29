@@ -320,3 +320,43 @@ Does: Grind ink here during the evening indraught. Until morning any words writt
 Asks: Wash the grinding hollow before the halves part. A clerk left his ink overnight and now his writing appears on the backs of his hands.
 Keeps: A slate seller's son is trapped behind a fresh rockfall. His father offers the entire day's takings for someone who can write digging instructions backwards above his head.
 odd
+
+## The Sixth Kitchen
+Guaya | height | 3 | under the lowest net to the white chimney
+See: A cook fries dumplings on the ceiling. On the wall beside him a woman sweeps spoons into a sack.
+Does: Step nearer a dry patch of white curd than the floor you stand on and you fall towards it. Water lets a patch go until it dries.
+Asks: Wax a dry strip for the walk home. A cook spilled his soup and came down with the pan round his ears.
+Keeps: Aunt Qiu catches silver dropped from the galleries on the kitchen wall. She offers half for a way to catch the boiling tea first.
+odd
+
+## The Best Seat on the Plank
+Shiqiao | height | 2 | along the passing plank to the little black stool
+See: A driver on a pear wood stool is showing a mule a cushion. The mule sits with all four legs stuck out.
+Does: Sit on the stool and you stay until offered a free seat in the same fold you like better. Accept and you find yourself sitting there at once.
+Asks: Leave the broker a copper. A driver paid with a washer and still has a hole in the seat of his flesh.
+Keeps: Lin teaches mules to stand by letting them try sitting once. He needs a man who knows what a mule likes better than velvet.
+odd
+
+## The Salt Ward's Night Shift
+Baikeng | stone | 3 | through the lantern niches to the long green trough
+See: A salt cutter lies in green brine on a bed of rush. His sister feels along the back of a knife with both thumbs.
+Does: Open an old injury under brine and put the parts straight. Pass the same blade backwards along the cut while both sides are wet and the flesh joins soundly.
+Asks: Fish out every loose chip before closing. One cutter can still feel the ward key turning when he bends.
+Keeps: Surgeon Dai fits lamps inside blocks of clear salt for the dead. Her brother wants his back seen to before she seals the last lamp in.
+mends
+
+## The Fisher's Breakfast
+Heitan | stone | 3 | up the hot footholds behind the charcoal beds
+See: A smith fries an egg on bare rock. A bright line of iron rises round the yolk and stops at a hairline crack.
+Does: Heat iron on the old charcoal below. It rises through stone to the first air gap. Follow the hot seam across the face to find the first hollow big enough to enter.
+Asks: Put a wet cloth in the catch pan. A boy from the forge caught a sheet of iron across his palm and still wears it.
+Keeps: Fan tests whole batches of charcoal with one nail. Yesterday it came up through a boot sole with the foot still in it.
+leads
+
+## The Pickle Toll
+Shuangjing | open | 1 | past the bitter well to the cane bound pay poles
+See: Turnip juice drips from a row of hollow poles. A woman lays a copper on a stack of wooden lids and lifts her palm.
+Does: Strike the coin flat to punch its shape through every layer of wood beneath it. Set it on edge for a slit. The coin drops to the pay bowl below.
+Asks: Let the bowl keep the coin. A grower reached in for change and his palm came out with a square hole.
+Keeps: Sister Wen drains fifty pickle tubs at a blow. She wants a steady hand to miss the false bottom in the magistrate's tub.
+odd

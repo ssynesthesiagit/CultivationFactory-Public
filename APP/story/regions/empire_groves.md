@@ -320,3 +320,43 @@ Does: Every push into the east face produces an equal bulge on the west face at 
 Asks: Fill every hollow with fresh clay at sunset. A potter who left a row open found matching dents in his skull when he took off his cap.
 Keeps: Kiln mistress Shao heard a trapped apprentice tapping under the warehouse after a roof fall. She offers her finest porcelain for help pushing the floor up before the night rain.
 odd
+
+## The Founders' Footbath
+Slagmouth | stone | 2 | down the warm steps behind the slag heaps
+See: An iron founder sits facing a wall. In the pool at his heels men are running along a beach far below.
+Does: Turn the chair towards the pool. While the surface holds a whole face the water drains to the lower shore and bares the stair to a lost landing.
+Asks: Send a lit float down first. A founder went ahead of his light and still feels feet running up his back.
+Keeps: Deng Oyster cools fresh hinges in the returning sea. Today somebody down there keeps sending them back fitted to a door.
+leads
+
+## The King on Tick
+Well of Three Prices | open | 2 | between the split oak walls past the last copper stall
+See: Two robbers carry a stone king between them. One walks in a rut six inches deep. The other has put on his best hat.
+Does: Lift the poles level and the king weighs less than the hat. Anything laid in his lap shares the ride to the next toll bar.
+Asks: Pay a copper at each end. One bearer paid for both and took the whole load on his neck.
+Keeps: Bao's men use the lap to weigh out equal shares of loot. They need a short honest bearer for a very tall liar.
+odd
+
+## Qu's Patch of Tuesday
+Brushwater | water | 1 | along the yellow wash to the mica roofs
+See: A square of blue sky hangs on the line. A laundress peels a corner back to look at the rain behind it.
+Does: Run a knife shadow round a patch of sky in the mica. Lift the cut edge to see what happened below it when that piece was last hung up.
+Asks: Dry both hands first. A washer took a shower down her arm and her elbow still fills up in spring.
+Keeps: Aunt Qu dates her dyes by the sky. She wants a witness to the day a court painter rinsed a whole wedding out of a scroll.
+shows
+
+## The Mounting Block
+Tinder | open | 2 | up the camel track to the two lime posts
+See: A camel hangs with one foot up. A woman in a fine red skirt is climbing on by way of its knee.
+Does: Stretch the survey cord between the posts to their exact span. Everything between them holds its place until the line goes slack. New arrivals can move freely.
+Asks: Put your heels in the red prints. A groom stood too far in and one foot stayed put till the cord broke.
+Keeps: Mo Feixia teaches the slow climb here. Her best pupil has tied off the line and gone to fetch her own camel from home.
+odd
+
+## The Seven Mile Shoulder
+Last Muster | height | 3 | up the rammed road to the first royal litter shed
+See: A pair of oak poles sticks out of the hillside. Nine pensioners hang their packs along one pole and listen to the other.
+Does: Balance the poles on two shoulders. The names cut underneath rise against the skin in turn and the bearers feel every turn of the buried road to the next shelter.
+Asks: Change shoulders together. A man who changed late still walks with one ear against his collar.
+Keeps: Saddler He uses the turns to fit packs for the pass. Today the road makes a sharp turn into a pay chest.
+leads

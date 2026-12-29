@@ -101,7 +101,7 @@ def lets(scene, marks: list[dict], town: str) -> bool:
     if not this or this["title"] != town:
         return True
     if shut(this, scene.world.now):
-        return scene.party["data"].get("past") == town
+        return scene.party["data"].get("past") == town or scene.actor["data"].get("webs", {}).pop("pass", False)
     pays(scene, marks, this)
     return True
 

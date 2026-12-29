@@ -334,6 +334,7 @@ APP/tests/test_story_sagas.py	The world keeps dates and prices over a long absen
 APP/tests/test_story_tongues.py	A traveller learns the local language, follows private talk and can hire or bring someone to translate	docs/STORY_WORLD.md
 APP/tests/test_story_trade.py	A crew member is paid for work and a robber is hunted	docs/STORY_WORLD.md
 APP/tests/test_story_trial.py	The trial and the Dao that grows from it are the game's; whoever was turned away can wake another way, is paid for work, and is hunted for it; Heaven tries whoever reaches a new realm with what they have done, and what they answer decides whether they come through; a soul from there wakes in another body with its memory and finds what it hid	docs/STORY_WORLD.md
+APP/tests/test_story_webs.py	Passing sights stay private, deeds and betrayal change trust across towns, favours take effect and every written contact is reachable	docs/STORY_WORLD.md
 APP/tests/test_story_wilds.py	A far place is as hard as it is, whoever comes	docs/STORY_WORLD.md
 APP/tests/test_story_writing.py	What a hero can do can be written down, copied, sold, given and left behind; whoever reads the page can do it in a fight, a later hero finds the book, and a technique waits for its level	docs/STORY_WORLD.md
 APP/tests/test_subpath_bible_excerpts.py	subpath display text matches pinned Bible sections	APP/non_aspect_authority/subpath_excerpts.py:subpath_excerpt

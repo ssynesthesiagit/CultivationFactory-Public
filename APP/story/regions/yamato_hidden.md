@@ -1515,3 +1515,63 @@ Eleven islands float in the trough. Whenever it stops rocking a hand comes up to
 - One island has caught between two fingers and its mountains are coming through the skin of the hand.
 - Michinori has heard his own mother singing below the trough and is slowing his foot to catch the words.
 Left there: to pass a rocking weight from foot to foot without missing a beat
+
+## The Fish Basket That Needs a Chimney
+34 | up a fresh stream of warm water after a scalded dog
+Kumiharu | A grey ferryman fanning a wicker basket with a rent bill. | His grandmother stole a little black fish from a spiral pool of the Fishers of Mountains. He fed it the bones of his passengers to see how high it would grow. He lives on the qi of its smoke and a little barley. Stamp and he'll make a mountain put down roots in your foot. He's fond of the dog. Cool its pads and he'll teach how to lift a hot stone by its cold side. His boat is yours. He'll leave if Sazuho finds a bay that wants an island.
+The basket jumps. A new ridge lifts the whole stream above the cedars. Each wicker strip has been replaced with anchor chain. He hangs the kettle from the dog's old collar.
+- A bay offers money for the fish. The next bay sends a drawing of where the ash will fall.
+- The dog has carried off a smoking scale. Its favourite hiding place is under the guest bed.
+- He asks for help turning the basket. Someone beneath the floor begs for another hour.
+- He's gone to cut a pole. The fish is swimming up the rain and the boat hangs from its tail.
+Left there: a charred ferry pole that finds firm ground under boiling mud and grows a foot heavier each time
+
+## The Widow's Side of the Sail
+18 | round a headland on the loose end of a rescue line
+Sazuho | A woman sewing black hair into a sail spread on the rocks. | She took the marks of drowned sailors off their skin before their wives could claim pay. She lives on the years of service sewn into the cloth. Sign on and she can work your hands to stumps before the tide turns. Kumiharu gets her letters about empty bays. She loves a long chat about wages. Show her a widow's first full pay and she'll cut you a fair wind and teach you to unpick a false mark. She'll sail to collect her own arrears.
+A stitch pulls tight. Out at sea a wreck rises by its mast and stands on end. She keeps her needles in the corks of pay jars. The full jars make a fine breakwater.
+- A widow wants the sail cut up. Her husband is climbing the wet mast.
+- She offers passage for one stitch. A sailor points to the last passenger's hands.
+- The rescue line has caught a pay jar. Haul it in and the breakwater will leak.
+- She's off sounding a bay. A crew of bare arms is folding the sail with a living man inside.
+Left there: her brass thimble, which pushes a needle through a sworn mark and puts the pain in the thumb
+
+## The Sword Rest in the Bean Patch
+27 | through a boar gap to set a fallen scarecrow upright
+Nobukiri | A short man in straw leggings with a bean vine growing through his sleeve. | He used to take the right arm of each man he beat. He planted them here. The beans give him all their skill and dreadful wind. Reach for a hilt and he'll have a hundred hands draw first inside your sleeve. He misses talking shop with left handed men. Show him a left handed cut worth stealing and he'll give up a harvest and teach how to parry with a loose cuff. One arm still wears his brother's mark. He'll go if it points home.
+A pod snaps open. Seven cuts appear in a falling leaf before it touches ground. There are hand warmers buried at the end of each row. He knits fresh covers in the dark.
+- A hand is waving surrender. The farmer says it does that to get near a knife.
+- A duellist offers his left arm for the return of his right. He needs help tying the knot.
+- The boar has eaten a row and learnt to fence. The farmer insists on a fair match.
+- He's away buying yarn. The hands hold up a coat for a visitor and a hundred fingers beckon from the lining.
+Left there: a bean from the brother's row that gives a hand one perfect parry and a lifelong dislike of steel
+
+## The Rain Cape on the Crater Lip
+13 | down the lee side of a cape caught across a split in the rock
+Hatsunoe | A small old woman with a glossy black scalp and a brush behind her ear. | She lacquered the skins of condemned men so their sentences would last. She eats flakes of the finish with cold rice. Scratch yourself in her workroom and she'll seal the joint that did it. She still loves making lunch boxes shaped like ducks. Spend an evening carving a duck that floats and she'll seal a wound for you and teach how to keep a scar supple. She'll walk down when rain can get through her own coat again.
+A lacquered man hangs by one finger from the cliff. The wind has worn the rock away around him. Her cape has a hundred inside pockets for brushes. Only the outermost folds still bend.
+- The man wants his finger freed. His other hand is inside a pocket pulling out a brush.
+- Her scalp is starting to itch. She offers the finest box to anyone who can make her laugh through it.
+- A sentence has washed loose in the rain. It fits the back of the dog waiting outside.
+- She's down in the crater for gum. A hot gust is softening every prisoner at once.
+Left there: a duck box lined with her first shed skin that keeps a severed finger fit to put back until supper
+
+## The House That Kneels for Snow
+38 | beneath a roof beam that bows to let a lost pack horse under
+Tomisada | A very polite man sitting on his heels in an empty house. His head touches the rafters. | He made a whole district bow to a lord too sick to rise. He eats the strength people use getting up. Bow back and he can keep you down until your knees go through the floor. He's quite forgotten why guests weep. He loves comic plays and will do all the parts till morning. A new part earns his best quilt and a lesson in falling without bending a knee. He'll go to see a play in which the lord gets up himself.
+As the host nods a cedar forest lies down flat under the snow. Every trunk has a healed bend. He has made a long spoon to feed guests at floor level. It has a little bell for second helpings.
+- A kneeling messenger holds a pardon above his head. Somebody must accept it without a bow.
+- The horse is getting up. Its back will carry the roof away unless someone makes the host look up.
+- He asks you to play the lord. The front row is full of men who remember him.
+- He's at the spring. The house is rising and a guest under the floor is suddenly within reach.
+Left there: the comic lord's knee pads, which take one forced bow a day and squeak terribly
+
+## A Charcoal Burner's Spare Face
+20 | through a smoke hole opened by a badger digging for warmth
+Orikane | A lean man cooling two clay faces on a board. One is laughing at him. | He made death masks before the fights so the families could have an unbroken face. He grew strong eating the fear baked into them. Smile for him and he can fix the clay over your nose until you stop breathing. Roast chestnuts are his great weakness. Crack one without spoiling the nut and he'll hide your face from a pursuer and teach how to breathe through wet ash. He'll leave when a fighter comes back to sit for old age.
+A clay mouth opens and sucks the smoke down through a whole hillside of kilns. He writes the year on each chestnut tin. The oldest nuts have gone hard enough to use as teeth.
+- A mask asks to be broken before its owner arrives. He has come a long way for his smile.
+- A badger is wearing a famous face. Two retainers are ready to follow it home.
+- The burner asks you to hold a nose shut while he fires the clay. Your own ears pop.
+- He's away gathering nuts. A rack of faces is turning blue and the only air hole is under your feet.
+Left there: his worst mask, which makes every witness remember a different nose and leaves a burn on the real one
