@@ -39,8 +39,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.ancestral_channeler.feature.possession_by_the_past": {
    "text_sha256": "50ffd27fb350933f6a1fb32290749a96bc4a0d0d18248506f556db35e4802d6b",
@@ -103,7 +102,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -407,8 +405,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.ancestral_channeler.feature.ancestral_legion": {
    "text_sha256": "40943b4571acd5766b9e5eb74ac5d7adbcad98f6a4515c3abad3df9f2d9b0cde",
@@ -459,7 +456,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Legion: Advise",
@@ -1678,7 +1674,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Hands That Remember Life",
@@ -1988,7 +1983,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Turn the Pursuer: the Soulwake",
@@ -2350,7 +2344,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2728,7 +2721,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Tributary: Carry",
@@ -3055,8 +3047,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.boundary_walker.feature.mark_the_door": {
    "text_sha256": "a8a1762ff74419be2042f85bf8a7b1c06c7eb13288d52c21414c14205bb85412",
@@ -3179,8 +3170,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.boundary_walker.feature.deny_passage": {
    "text_sha256": "3b6c62e8a158f1597e73022a69ccedc3412ffc9d19691db1c5300d076aa8cff3",
@@ -3343,8 +3333,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.boundary_walker.feature.walk_the_border": {
    "text_sha256": "1413c535f61b4312abd4d2a89bb2ea4b4ba340fb32edd7f6c73869336ad710d7",
@@ -3439,7 +3428,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3815,8 +3803,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.forced_confession": {
    "text_sha256": "01e088aa9cd81a0204ab00fd3c65fa11084052be7f76bcc24325cbbd2e6ba360",
@@ -3876,8 +3863,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.all_eyes_open": {
    "text_sha256": "be65b4f10b1cb1d51b4516fb00503edd296da0d6e3d28740d1e22e8ea2eeca6c",
@@ -4080,7 +4066,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Closed Testimony",
@@ -4625,7 +4610,6 @@
    "min_cp_cost": null,
    "weapon_delivery": null,
    "requires_hearing": true,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "no_action",
@@ -4913,7 +4897,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Choose your Pole",
@@ -5031,7 +5014,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Turn the Compass: Approach, take the blow",
@@ -5806,8 +5788,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.no_fixed_compass": {
    "text_sha256": "85f411025effcda3949dd533b15dd83789a8bb7b78b048122440b6598c321edc",
@@ -5834,7 +5815,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Break the Restraining Direction",
@@ -6691,7 +6671,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Turn the Whole Field",
@@ -7502,8 +7481,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.dream_eater.feature.nightmare_touch": {
    "text_sha256": "e6de43a63829bacff7cf8d3571ddea39983f0f4fd7ed5603d1bd2c3f09bb0c26",
@@ -7870,8 +7848,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.dream_eater.feature.stolen_dreams": {
    "text_sha256": "b937e4c645f7cdd3ebf0eb40980840edf481c6ef9670b18995bf0e0930c3f14d",
@@ -7948,7 +7925,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Release a Stolen Dream: confront it",
@@ -8253,7 +8229,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Feed on the Sleeper",
@@ -8740,8 +8715,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.dreamweaver.feature.dream_stitch": {
    "text_sha256": "f23b6ca033bfd68c81bbd18f7c1d367deeac848ceac53e2b610bb7ca1766f8bd",
@@ -8767,8 +8741,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.dreamweaver.feature.unreality_bites_back": {
    "text_sha256": "ec4a040bdb12cb53af623b14ad6a4b35bee3fdffc1713577ea2e3cca991fdd01",
@@ -8952,7 +8925,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Dream-Thread Passage",
@@ -9015,7 +8987,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Change the Symbol",
@@ -9281,7 +9252,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true,
    "while_active": [
     {
@@ -9742,8 +9712,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.echo_scribe.feature.ink_remembers": {
    "text_sha256": "35cb8e720ff93436f4e6c2b816b0822f8736566e4e646683a0e70aa2b1ca74f5",
@@ -9806,8 +9775,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.echo_scribe.feature.written_rebuke": {
    "text_sha256": "775cc8916a161b09705c94ba4c2643f3a0b03a47a6f52599949c4095021abb2b",
@@ -9942,8 +9910,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.echo_scribe.feature.marginal_correction": {
    "text_sha256": "3b8f7aaece559660052704a56814894f382110ca5aaad5075cd69fd13703d2c3",
@@ -10033,8 +10000,7 @@
    "target": null,
    "after": "condition_applied",
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.echo_scribe.feature.name_on_the_page": {
    "text_sha256": "c10e4715c1095c28d79907a35a7687fd9af2c3b614fcac7e1bf9e3ac2d8d1590",
@@ -10653,8 +10619,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.echo_scribe.feature.chronicle_of_the_living_soul": {
    "text_sha256": "64a6aca833a3a01ed5108c88264579ab0045425f43efd5d905aaab97cf826ef1",
@@ -10922,7 +10887,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Rewrite the Margin: quiet an affliction",
@@ -11519,7 +11483,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Moment of the Final Edge: a weapon attack",
@@ -12897,8 +12860,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.equal_measure_scripture.feature.exact_counterweight": {
    "text_sha256": "7a752ed3d9e16b8fa0a88fc9ffa751b66c092004569b73a6bdde323ff6e7cb06",
@@ -12926,7 +12888,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Exact Counterweight: Impact",
@@ -14568,7 +14529,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": null
   },
   "tianxia.tradition.spirit.equal_measure_scripture.feature.the_scales_do_not_tremble": {
@@ -14782,7 +14742,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Convert the Measure: Impact",
@@ -16291,7 +16250,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "action",
@@ -17336,8 +17294,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.exorcist.feature.banishment_strike": {
    "text_sha256": "eca8f9218473492e4454df250b6e0810a64dc07c01b0c56e824baf67b3e5ea0b",
@@ -17586,8 +17543,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.exorcist.feature.purification_bell": {
    "text_sha256": "ec7524725f5572fbb55ca49ea0ad07d247074ce3043084401976808ed7b8849d",
@@ -17845,8 +17801,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.exorcist.feature.seal_of_binding": {
    "text_sha256": "0ed4f8ca56ebb9211a8906cc304f18783acecd837997b81fd5fe19b6ce988527",
@@ -17958,7 +17913,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "no_action",
@@ -18380,8 +18334,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.fate_reader.feature.omen_glimpse": {
    "text_sha256": "074c54f30071a1e47a3c1071181e1152ea8f6566ab32dc8eef23f4488f00096a",
@@ -18496,7 +18449,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "trigger_reading": null
   },
   "tianxia.tradition.spirit.fate_reader.feature.read_the_thread": {
@@ -18583,7 +18535,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Mark the Branch",
@@ -18694,8 +18645,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.fate_reader.feature.borrowed_ending": {
    "text_sha256": "3c823aba0e1a347ed8f3a74451410016440c829aa1a4a1b757a7c01ba327cf90",
@@ -18740,7 +18690,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Borrowed Ending: a mortal blow",
@@ -19003,7 +18952,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "trigger_reading": null,
    "answers": [
     {
@@ -19237,7 +19185,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "trigger_reading": null,
    "answers": [
     {
@@ -19455,8 +19402,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.grief_eater.feature.weight_of_mourning": {
    "text_sha256": "7cb5179bfd249be7cf13b645f04dd5b4ff10b603ed7d1135d6e0b224810fda02",
@@ -19672,8 +19618,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.grief_eater.feature.vessel_of_ten_thousand_sorrows": {
    "text_sha256": "dcc414c4d58f72ef1195209ef855cb90ac21b35dc44c81cf1e7611ce9c64d494",
@@ -19885,7 +19830,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Mourner's Embrace",
@@ -20302,8 +20246,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.halo_eater.feature.stolen_benediction": {
    "text_sha256": "ed5b7d0ab42a5a7ab66047ade938ae1ef964b9580fea90533cd0c4ab00f6614a",
@@ -20651,8 +20594,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.halo_eater.feature.crown_of_borrowed_light": {
    "text_sha256": "2017eb9b599d6f5351ed947de71f6e3b18ed67a855ba52a34d409da733b3f305",
@@ -20944,7 +20886,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Facet of False Grace",
@@ -21657,7 +21598,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "no_action",
@@ -21842,8 +21782,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.knot_weaver.feature.red_thread_sense": {
    "text_sha256": "254c1a2f7060ce33e89272f42606f6764cd27e33f6746cfc7938b5fe12af8de1",
@@ -21975,8 +21914,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.knot_weaver.feature.tie_the_moment": {
    "text_sha256": "06bf8aeeb789f00ac649e0a904ebc403eff64d82e7fd46623283af636e10f923",
@@ -22167,8 +22105,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.knot_weaver.feature.binding_knot": {
    "text_sha256": "198725440abeca095aa81d473cdc84873d01f536c1757601f1742b528ed6b3e7",
@@ -22550,7 +22487,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Guardian Knot: the other side takes half",
@@ -22695,8 +22631,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.knot_weaver.feature.knot_of_inevitability": {
    "text_sha256": "7dd01ab62a7054abe2865015d90de04264aa0d40e3839c3e5b8b94b66b0e4d13",
@@ -24940,7 +24875,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Great Knot: Protect",
@@ -25174,8 +25108,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.inside_every_guard": {
    "text_sha256": "a20c127d21a55e027bccd59fd5e04b1f5ec67e260a54ff39e89f94c0c153ba6f",
@@ -25260,7 +25193,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -25409,7 +25341,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Palm Across Emptiness: Draw Into the Palm",
@@ -25983,7 +25914,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Far Relation",
@@ -26254,8 +26184,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.law_of_near_and_far.feature.collapse_the_interval": {
    "text_sha256": "4bd5a6e76a889fe573f9f8f001661d80d1a66842e90ff41bdf8deac2e117db1e",
@@ -26460,7 +26389,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Nearer Than Falling",
@@ -26582,7 +26510,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Near Twin",
@@ -26801,7 +26728,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Constellation: name one Far",
@@ -27423,8 +27349,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.peel_the_wound": {
    "text_sha256": "b06a64c9143855f48de3417fd2e96595efb793b0e90528807360e7df182e7ee9",
@@ -27618,8 +27543,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.give_the_pain_a_name": {
    "text_sha256": "cb5b0f76558fe768ffc09ad4ad49bb7669e2f61ebd2114b29fdde00be26e8752",
@@ -28156,8 +28080,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.white_room_mercy": {
    "text_sha256": "60951aceead6daa998ccd461ff01b967e5ae7891cded8b3351229da6678745e7",
@@ -28295,7 +28218,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Impossible Triage",
@@ -28577,8 +28499,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.miko.feature.minor_kami_favor": {
    "text_sha256": "3b575995d5294e24ffafbc6aab986df042460cc92da87d1999c20701c81c5d52",
@@ -28606,7 +28527,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Favor of Clear Water",
@@ -29015,8 +28935,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.miko.feature.kami_s_messenger": {
    "text_sha256": "74986dd515fc7dca62a3aec0ddd560fa084ddffab5c5b757af647b4a04a28ec3",
@@ -29096,7 +29015,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Procession of Two Worlds",
@@ -29502,7 +29420,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Kami Purification",
@@ -30045,8 +29962,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mudang.feature.spirit_dance": {
    "text_sha256": "44671c6a296b250654f5edc6ce81d2e95dd479dca7c638c2e2041f5c40d066f0",
@@ -30369,8 +30285,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mudang.feature.possession_trance": {
    "text_sha256": "e65312000a675a0f5870e24140e79bdacb0539c689b8ff9db4ef6842e1d719f9",
@@ -30660,7 +30575,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Change Guest Seat: Road Guest",
@@ -30977,7 +30891,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Pacification Petition",
@@ -32304,7 +32217,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Phase Passage",
@@ -32433,7 +32345,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Procession: Carry the Living",
@@ -32954,8 +32865,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.spore_murmur": {
    "text_sha256": "2a963c8d3b9cebea187770a388b239217422c84347e5908cd8590d13e0070c7a",
@@ -33311,8 +33221,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.under_root_memory": {
    "text_sha256": "e16e014f00fea7f8b764f27152d863a9c843b540847e4422075e35cc5998c886",
@@ -33367,7 +33276,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Rootline Passage",
@@ -33688,8 +33596,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.fruiting_body_of_the_dream": {
    "text_sha256": "53eccf4d975052d95d772834fa770a20944fc9050039541b528838def19b644d",
@@ -33936,7 +33843,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Spore Touch",
@@ -34340,7 +34246,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Open Declaration: Challenge",
@@ -35452,8 +35357,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.plain_truth_fist.feature.deed_follows_word": {
    "text_sha256": "c8ce0dca608b25f2b046516ab213c75022bef97ff118d44b661f028ed9be40c1",
@@ -36740,8 +36644,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.plain_truth_fist.feature.heaven_rejects_the_feint": {
    "text_sha256": "7a3c219b44f592f1e2dc037778895a543d95add5d4df588161bac91a60a2150d",
@@ -37083,7 +36986,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": []
   },
   "tianxia.tradition.spirit.plain_truth_fist.feature.hall_of_spoken_deeds": {
@@ -38021,7 +37923,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Final Pronouncement: Face Me",
@@ -39757,8 +39658,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.wingless_ascent": {
    "text_sha256": "601c0fd6f6eae42daa6384c85b5ff53a414a29bf44c524ab0008db47443d6233",
@@ -39979,8 +39879,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.burn_away_the_lesser_self": {
    "text_sha256": "47ee7e743bc778d7e9604e677173eaa327c38c0e7ca73ec2fab03b2a64596168",
@@ -40163,7 +40062,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Reintegrate the Cast-Off Self",
@@ -40472,7 +40370,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Pinion Witness",
@@ -40985,7 +40882,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": null,
    "answers": [
     {
@@ -41070,8 +40966,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.soul_drain_and_death_custody": {
    "text_sha256": "7385259654753c474de1a5f25030c489041c85abccec3664f5025516fe652e4a",
@@ -41432,8 +41327,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.lord_of_the_dead": {
    "text_sha256": "2c933dac4d950b4084019d043703b66ca66865d1b423e7939e751b0b1aed7537",
@@ -41554,7 +41448,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Wraith: Warden's Scythe",
@@ -42135,7 +42028,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true,
    "trigger_reading": null
   },
@@ -42506,8 +42398,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.soulstring_dancer.feature.marionette_defense": {
    "text_sha256": "c6f72ba775f56f639a6dfb286909ee360081540aaad619270dad43dd9952bd02",
@@ -42648,8 +42539,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.soulstring_dancer.feature.dance_of_borrowed_limbs": {
    "text_sha256": "b3a42312455a89dbe79bd595b85e98e8a9b27dab7c975b29a215be16ac8d88ae",
@@ -42904,8 +42794,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.soulstring_dancer.feature.theater_of_strings": {
    "text_sha256": "d84a5602c126eda3efe6eabc64249cbc3cc33f86ebc6ce6d658b2bf80074f9e5",
@@ -43202,7 +43091,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Final Choreography",
@@ -44482,8 +44370,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "requires_hearing": true,
-   "automation_coverage": "FULL"
+   "requires_hearing": true
   },
   "tianxia.tradition.spirit.sovereign_will.feature.break_their_will": {
    "text_sha256": "da872101febbf338970936f03408f401e0b58e95f1ab793fd2466ae0546c8bad",
@@ -44675,7 +44562,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -45521,8 +45407,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "requires_hearing": true,
-   "automation_coverage": "FULL"
+   "requires_hearing": true
   },
   "tianxia.tradition.spirit.sovereign_will.feature.retainer_of_the_empty_throne": {
    "text_sha256": "985f729627ea8ec545148d1b282cfd7c9158405989f663abbc7cae2e2e8e369a",
@@ -45816,7 +45701,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Twin Heralds",
@@ -46113,7 +45997,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Absolute Edict: No Advance: not closer to a creature you point out",
@@ -47326,8 +47209,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.thrum_of_the_grave.feature.dead_march": {
    "text_sha256": "96bf1b0b8693647cd9de178b03eca631ef3c547a5f9f205e16c027d7096034f6",
@@ -48023,8 +47905,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.thrum_of_the_grave.feature.burial_drum": {
    "text_sha256": "d0d985557aea1d3a1dd147a144ab2db11dd7f20ff43bb4f6c8499620944c887b",
@@ -48164,7 +48045,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Beat of Interment",
@@ -48595,7 +48475,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Grave Cry",
@@ -49136,8 +49015,7 @@
    },
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.no_trace_returns": {
    "text_sha256": "269ddaf84cdff5e9e8699a8c55da639e4ac02ca804dd5aaa949b1d3579d654d6",
@@ -49282,8 +49160,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.well_of_hours.feature.ripple_of_before": {
    "text_sha256": "349164b4cca5e13fa01c52ab5c406d7437375b85c513594c61d8c9de87dad84f",
@@ -49546,7 +49423,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Return to your Before-Space",
@@ -49894,8 +49770,7 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.tradition.spirit.well_of_hours.feature.hourglass_mark": {
    "text_sha256": "c59c7fd258cb5e904728fecb5479a18c1cbf556f6a44432f9d7e419f94fd4ffd",
@@ -50090,7 +49965,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Delayed Reaction",
@@ -50200,7 +50074,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Refuse the Moment: a push or a pull waits",
@@ -51007,7 +50880,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Drink the Unlived Hour: Step (half Speed, no opportunity attacks)",
@@ -51818,7 +51690,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Grand Silk",
@@ -54173,7 +54044,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Lordly Challenge: Approach",

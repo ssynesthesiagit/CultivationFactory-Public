@@ -40,7 +40,7 @@ def _without_derived(value, expected=None):
     """Ignore fields derived by the builder, not supplied by an expiry override.
 
     Movement directions, sealed trigger events/qualifiers and recipient seals are
-    added after reviewed overrides and checked by their own source-binding tests.
+    sealed after the override has been applied.
     """
     if isinstance(value, dict):
         expected = expected if isinstance(expected, dict) else {}
@@ -59,7 +59,6 @@ def test_every_expiry_override_reached_the_built_authority():
     assert doc["mechanics"]
     for key, override in doc["mechanics"].items():
         for field, value in override.items():
-            field = "coverage" if field == "automation_coverage" else field  # the built schema's name for it
             if field in ("text_sha256", "reviewed_by"):
                 continue
             if value is None:  # a full-record review (sw-spirit_companions: Sword Drawing Stance) states the nulls; the builder drops the field

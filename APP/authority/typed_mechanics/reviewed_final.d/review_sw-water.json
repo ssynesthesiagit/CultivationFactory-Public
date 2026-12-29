@@ -257,8 +257,7 @@
    "area": {
     "shape": "sphere",
     "size_ft": 15
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.living_current_water_pressure#water_shield": {
    "text_sha256": "b1988179eb2dff285b09ba1f50a01d6725f15a96a02aae6364f35e848ecaec43",
@@ -341,8 +340,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.living_current_water_pressure#restorative_waters": {
    "text_sha256": "0eb46e6f690550daf4661a79689a156466567a710581831c52e415bbf7233a11",
@@ -416,8 +414,7 @@
    "range": {
     "kind": "feet",
     "feet": 30
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.core_oceanic_arts#ten_thousand_returning_streams": {
    "text_sha256": "da9531bde548f0880bb7bec0345515531ef64260a38cf0575cbfc51515b4a27a",
@@ -460,7 +457,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -559,7 +555,6 @@
    },
    "target": null,
    "text_sha256": "30f781afb1c6825f7d8ea3ce522d2572d142620836ded6cafb972c6f19feff90",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -636,7 +631,6 @@
     "kind": "feet",
     "feet": 240
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -777,7 +771,6 @@
    "target": null,
    "text_sha256": "ea1d3a80344655c58d778a1e9198b7a264abd45378a8c93f35c3fd58218ba145",
    "name": "Ocean-Sovereign Incarnation *(Tidal Architect Apex — Wave-Surf)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1154,7 +1147,6 @@
     "kind": "minutes"
    },
    "prerequisite": "CL 17+, Ocean-Sovereign Incarnation, GM approval",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Every Path Returns",
@@ -1497,8 +1489,7 @@
     "shape": "square",
     "size_ft": 10,
     "source": "text"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_WAX_PRESS_SEAL": {
    "text_sha256": "751f2561d3d17587b3c7c6d884d7893780fa7412284a2f6c37f3565cacbeb08b",
@@ -1697,8 +1688,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.wax.wax_cage_mold_talent": {
    "text_sha256": "18e024b4320877ab5a9af9f37424ec2ea411aa16f2e1ccab4116ad2a715fa970",
@@ -1812,7 +1802,6 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "FULL",
    "target": {
     "text": "One Huge or smaller creature"
    }
@@ -1997,7 +1986,6 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "FULL",
    "target": {
     "text": "One Huge or smaller creature"
    },
@@ -2076,7 +2064,6 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL",
    "area": null,
    "options": [
     {
@@ -2613,8 +2600,7 @@
     "size_ft": 30,
     "source": "text"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.wax.thousand_faced_wax_sovereign_effigy_sealing_apex": {
    "text_sha256": "be0accf03748172a0eabcf4d4a1cf012044457e0e2b6ee9dc2dbb32715cc236b",
@@ -2716,7 +2702,6 @@
     "trigger": null
    },
    "name": "Thousand-Faced Wax Sovereign *(Effigy & Sealing Apex — Grounded Architect)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2927,7 +2912,6 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "free": true,
@@ -3174,8 +3158,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_WAX_WAXEN_SHELL": {
    "activation": {
@@ -3251,8 +3234,7 @@
      "flat": 1,
      "expires_on": "TEMP_HP_GONE"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "TAL_WAX_LIVING_WAX_FORM": {
    "text_sha256": "38b4b976e008556ac1a3b810133b4b1123906d7d60acc9a7315aee53a52f5c79",
@@ -3463,7 +3445,6 @@
     "trigger": null
    },
    "min_cl": 10,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Switch to Soft Body",
@@ -3631,7 +3612,6 @@
     "size_ft": 10,
     "source": "text"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Candles",
@@ -3699,7 +3679,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -3777,7 +3756,6 @@
     "size_ft": 30,
     "source": "text"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "White Wax Edict: Reaction",
@@ -4132,7 +4110,6 @@
     "size_ft": 60,
     "source": "text"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Sovereign Mold",
     "Nascent Soul"
@@ -4209,8 +4186,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wax.molten_snare_mold_talent": {
    "text_sha256": "d68efa4efa2c7d513240072196ef457de30df15fe5f4989e587b5f173a7ec14c",
@@ -4271,7 +4247,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4477,7 +4452,6 @@
    },
    "target": null,
    "text_sha256": "a23d67a81a3777aaebb13db16b364ef110751f979cf65db8ffac7434bb1a270a",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Water Clone: splash",

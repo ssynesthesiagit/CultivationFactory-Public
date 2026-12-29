@@ -59,7 +59,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move your Smoke Veil",
@@ -152,7 +151,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -231,8 +229,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.smoke.smother_the_breath_smoke_response_reaction_when_traced_foe_speaks_casts_verbal_spell_or_uses_breath_weapon": {
    "text_sha256": "e639a3e2bc1410ad2d1f7a7d36212e3fdc316c9f959691fa62214a9ff0c9daf3",
@@ -343,8 +340,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.smoke.blacken_the_flame_smoke_response_reaction_when_fire_damage_occurs_in_through_your_veil": {
    "text_sha256": "ef47df98f9e75380622937dbf76cba97d6354f32c2aec68a521d6811dcf81862",
@@ -440,7 +436,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 1000
@@ -511,8 +506,7 @@
    "cost": null,
    "duration": {
     "kind": "until_start_of_your_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

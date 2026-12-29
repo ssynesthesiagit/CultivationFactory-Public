@@ -56,7 +56,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "91323a3b10e06680050b255cf9485089c18ffe8f1562cb922c9da405f43b87c6",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Ledger Override: reroll a miss",

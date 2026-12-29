@@ -57,8 +57,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.taiyin_lunar_body_v0_2B.taiyin_stilling_touch": {
    "text_sha256": "cf95282cee581e6366c43f978290f110f318deaaedaf9a50fd12f574b688da1c",
@@ -116,7 +115,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.taiyin_lunar_body_v0_2B.preserving_moon_breath": {
@@ -184,8 +182,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.taiyin_lunar_body_v0_2B.refined_moon_well_root": {
    "text_sha256": "e6ea18745359e78b9ac8df6e98fb7b2cfafc37762a266b459c43cbf7947ca18c",
@@ -209,7 +206,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -251,7 +247,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -365,8 +360,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.taiyin_lunar_body_v0_2B.taiyin_meridian_vessel": {
    "text_sha256": "090cdd8396ffd557674bea29087335c04d06e091cad73d87e7bb27f4dd64b830",
@@ -389,8 +383,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.taiyin_lunar_body_v0_2B.generate_lunar_yin_dew": {
    "text_sha256": "a4bb3d17e50be396551a2c06add67c91634948da95b2bfdcfa599de0ace26769",
@@ -413,8 +406,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

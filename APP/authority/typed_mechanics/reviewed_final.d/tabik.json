@@ -35,8 +35,7 @@
    },
    "target": {
     "text": "One creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.body_refining.feature.iron_voice": {
    "text_sha256": "005de6aa8de996c0ad65869e19719969955882f65987934b07855efe70462487",
@@ -92,8 +91,7 @@
    "target": {
     "text": "One creature that can hear you"
    },
-   "requires_hearing": true,
-   "automation_coverage": "FULL"
+   "requires_hearing": true
   },
   "TAL_DARK_SNAGGING_DARKNESS": {
    "text_sha256": "41a724a7e1eafb70871b31de17ab8bfa1d1a9c2043d5f21075470e340cf7eb19",
@@ -162,8 +160,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.dark.darkness_augments_utility#clinging_darkness": {
    "text_sha256": "4e280506e92d8b471fd62854ebdce13eaef5dc907ebcc714b554389808f94812",
@@ -206,8 +203,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.dark.darkness_augments_utility#directional_darkness": {
    "text_sha256": "805d05a9690103b4eed846d603c6fb71ab9a5621f0d6145d12bfe8133a795a1d",
@@ -266,7 +262,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]
@@ -326,8 +321,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_DARK_FEARFUL_DARKNESS": {
    "text_sha256": "cf473b43389e7e61bae1ab710d0b32e350bce78b92e9c6a31361f2791b53072e",
@@ -413,8 +407,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.dark.darkness_augments_utility#rolling_blackout": {
    "text_sha256": "e56db891e26b68cf5a9097c1a8dc5457f2f4de770142c685ee8e15a8cd9d5cdd",
@@ -443,8 +436,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_DARK_DARK_SLAUGHTER": {
    "text_sha256": "8bdb0a13b4daf733dd43d3887d711558b17957e6b81fa1c9e97fe46d1bc85572",
@@ -566,7 +558,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "upgrades": [
     {
@@ -734,7 +725,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -938,8 +928,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_SCOUNDREL_TWIST_THE_KNIFE": {
    "text_sha256": "e06db6f380c381f968a9fa0ff6e9ae8c2c155176972cace7e97ff23628bbed6f",
@@ -1000,8 +989,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.scoundrel.focusing_thievery_bonus_action": {
    "text_sha256": "f0fb812f21d4616404d5725de83c7693ed721b4975d2a58ef313533340f8a580",
@@ -1050,8 +1038,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_SCOUNDREL_FILTHY_DISTRACTION": {
    "text_sha256": "a002c48e76872a56ede3ed75138bf50b5485a874e7afe975781d931a46e2833b",
@@ -1093,8 +1080,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_SCOUNDREL_CUT_AND_RUN": {
    "text_sha256": "f36860ec004136fbc875ad0a1261c04dcac04cec172f25b6e08f310c60508ec9",
@@ -1132,8 +1118,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.black_vein_palm_black_vein": {
    "text_sha256": "3e510820ff35dfc52e9db5242c9ecdf5a97d40df0337eb7d2ec5ce0a405d8a01",
@@ -1224,8 +1209,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs": {
    "text_sha256": "66e948f2cb276a8cca6af8117a2dce12198ad06814ed20c6956860285d425d90",
@@ -1243,8 +1227,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.splintering_trace_trace": {
    "text_sha256": "04ed918daef475ca8d789faaf6591911581a8ca0afe79b50823d388483e9ea29",
@@ -1302,8 +1285,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.ruin_needle_channel": {
    "text_sha256": "e881430f79387936db6c8dd26e8a0fdec4bc1589b0e0c35c1cfc9a8e3c677f1b",
@@ -1378,8 +1360,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.crack_the_guard_crack": {
    "text_sha256": "5a64a727a8d903b226dacb28a0ca29bbae975e0c93f5c4bf6b2423bc77a856d8",
@@ -1428,8 +1409,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam": {
    "text_sha256": "3aa9214797517bb79a6b2581289b5a65a1ba7d1154d56fdaa1869dd4630bf6ca",
@@ -1461,7 +1441,6 @@
    "target": {
     "text": "One object, door, lock, wall section, chain, shield, ward plate, armor plate, formation tile, or temporary barrier"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Ordinary (DC 13)",
@@ -1661,7 +1640,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": "Typed: +PB AC against the triggering melee attack (27_flowing_river.md:33). Not typed: the +2 minimum, the 5-foot shift and Response talent step after a miss, and the Yield Against Control branch (27_flowing_river.md:34).",
    "upgrades": [
     {
@@ -1715,8 +1693,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.scoundrel.grifter_s_hands": {
    "text_sha256": "b6eaf8e07c07fb8ec087bb9b11b3438fafc1a9dbcd73d67599d0bd6e878f9d76",
@@ -1740,8 +1717,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.jester.words_without_offense_borrowed_expression": {
    "text_sha256": "ab404f830ada0a1dd1aba38f9729e2860521f2e616322a10359455c58a5adf8d",
@@ -1766,7 +1742,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "notes": "Typed: Expertise in Performance. Not typed: the floor of 10 on humorous Influence (Words Without Offense) and the 1-minute observation for Advantage on Borrowed Expression."
   },
   "tianxia.talent.flowing_river.wave_breaker_river_takes_the_spear_response#river_takes_the_spear": {
@@ -1831,8 +1806,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.flowing_river.empty_step_footwork": {
    "text_sha256": "d82f52f12f86ccf292bc480d2643fb9c334ebc43a3c794a2bce7e0eee461983c",
@@ -1862,7 +1836,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1992,7 +1965,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.flowing_river.return_the_mountain_to_the_mountain_river_that_carries_armies": {
@@ -2014,7 +1986,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: River That Carries Armies (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:116).",
     "Not typed in this row: Drown the Killing Intent (CL 17+) (authority/bible/02_aspects_of_the_dao/27_flowing_river.md:117)."
@@ -2057,7 +2028,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Response"
    ]
@@ -2092,7 +2062,6 @@
     }
    ],
    "options": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "trigger": "When you make a Dexterity saving throw",
@@ -2141,7 +2110,6 @@
      "while": "reed_in_storm"
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "no_action",
     "trigger": "When you take the Dodge action",
@@ -2283,7 +2251,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2335,8 +2302,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.domain_armament": {
    "text_sha256": "02416589a9969cfac35b42949bf4eaa6d80b9dec772b02ee569e2c8cecfe420c",
@@ -2355,7 +2321,6 @@
    "effects": [],
    "modifier": null,
    "duration": null,
-   "automation_coverage": "FULL",
    "range": null,
    "area": null,
    "use_limit": null,
@@ -2417,8 +2382,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.ninpo_adept.feature.shadow_step": {
    "text_sha256": "0f03facd1b2ae607143f1e2d15e4620b24e2effb8200eca71ddf1ed81c02d008",
@@ -2488,8 +2452,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.ninpo_adept.feature.smoke_veil": {
    "text_sha256": "b6efeadc42ffa2ad864d0f8b1d094d56dbb84bc3f93140712d99c2a7ee8dec44",
@@ -2570,7 +2533,6 @@
      }
     ]
    ],
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Smoke Veil",
@@ -2742,8 +2704,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.shinobi.feature.shadow_afterimage": {
    "text_sha256": "d9d835960629fa11392ee37d446fb24ad21a11f8fea8d06411d7864992380164",
@@ -2784,7 +2745,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shadow Exchange",
@@ -2935,8 +2895,7 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "TAL_VOID_VOID_TRAINING": {
    "text_sha256": "5579ed6592bd6231153de2a87f6d03bddc42db53166c500295d065dcd700b0c0",
@@ -2954,8 +2913,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.court_of_measured_openings_martial_domain": {
    "text_sha256": "fb92bfaf5ac153c9417250c9274a1998f20580696ff5735f0d61f73cf67b5463",
@@ -3000,8 +2958,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_DARK_SHADOW_SLICK": {
    "text_sha256": "d7c9193d339bf909b40d9f56c9282a1990ec166b4ea78a082c9eacf80c3be43f",
@@ -3071,8 +3028,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "DARK_BASE_DARKNESS": {
    "text_sha256": "9b5b87529c769fddc86ac31661d7ca654f117e91a18c31fd76335d4a7acd80d1",
@@ -3106,8 +3062,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.domain_armament_link": {
    "text_sha256": "666fedb0e63fbd64f494562037913f638d6e9564dec6830b652989d80b42e9df",
@@ -3126,7 +3081,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3189,8 +3143,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

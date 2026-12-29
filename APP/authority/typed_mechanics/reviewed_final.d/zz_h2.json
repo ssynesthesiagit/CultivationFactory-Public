@@ -87,7 +87,6 @@
    },
    "target": null,
    "text_sha256": "f8d125387d6fb1ed600ed71b3a14f57a8d550557b87dda2b211935da8e6df3d1",
-   "automation_coverage": "FULL",
    "replaces_attack": 1,
    "answers": [
     {
@@ -265,7 +264,6 @@
    "duration": {
     "kind": "until_start_of_next_turn"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Focus"
    ],
@@ -298,7 +296,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Counter"
    ]
@@ -321,7 +318,6 @@
     "kind": "special",
     "text": "Until ended"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "self",
@@ -511,7 +507,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -659,7 +654,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Ready an Intercepting Shot",
@@ -759,8 +753,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.jujutsu.feature.harmonious_body": {
    "text_sha256": "510e405aa891edf07ea237f45e012052dab2745e39b2ee10fd3b2d7438b305e1",
@@ -852,8 +845,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

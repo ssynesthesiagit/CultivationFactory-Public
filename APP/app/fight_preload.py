@@ -17,7 +17,6 @@ from canonical_catalog.service import talent_aspect_ids
 from character_creation import feature_choices
 import combat
 from combat.action_variants import special_ids
-from combat.area_knowledge import bind_origin_permissions
 from combat.area_recipient_rules import martial_catalogue
 from combat.condition_text import condition_table
 from combat.history_text import history_name
@@ -41,6 +40,6 @@ condition_table()  # the combat rules and their printed words
 special_ids()  # which abilities are Special Attacks
 authority_mechanics(), printed_rules(), martial_catalogue()  # what every fighter is put together from
 setting_display({})  # the words on its buttons
-bind_origin_permissions(ROOT), history_name("a.name", {})  # and what the log of a fight reads
+history_name("a.name", {})  # and what the log of a fight reads
 gc.collect()
 gc.freeze()  # the garbage collector never walks, and so never copies, the shared part

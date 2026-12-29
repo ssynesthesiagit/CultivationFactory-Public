@@ -551,3 +551,67 @@ def test_a_gift_laid_on_by_touch_answers_a_blow_from_afar():
         f.foe_hits(60, "FIRE")
         lost.append(300 - f.me.current_hp)
     assert lost == [60 - f.me.proficiency_bonus, 60]
+
+
+def treasure_fight(*numbers, **kit):
+    from factory_authoring.treasure_catalog import authority
+    purchases = {group: [r for r in authority()[group] if r[field].split('.')[3] in numbers]
+                 for group, field in [('wondrous', 'treasure_id'), ('consumables', 'consumable_id')]}
+    f = Fight([], cl=18, kit={'starting_kit': {'items': [], 'resolved_treasure_purchases': purchases, **kit}})
+    f.e.state.current_actor_id = ME
+    ready(f.e)
+    return f
+
+
+def test_treasure_doll():
+    f = treasure_fight('124')
+    f.save(ME, 'WIS', False, 'cursed')
+    assert not any(c.condition_id.endswith('.cursed') for c in f.me.conditions.values())
+    f.next_round()
+    f.save(ME, 'WIS', False, 'cursed')
+    assert any(c.condition_id.endswith('.cursed') for c in f.me.conditions.values())
+
+
+def test_treasure_incense():
+    f = treasure_fight('040')
+    f.me_uses('Imperial Heaven-Cleansing Incense')
+    assert zones.owned(f.e, f.me, 'Heaven-Cleansing Incense')
+
+
+def test_treasure_banner():
+    f = treasure_fight('152')
+    f.me_uses('Storm-Gathering Banner: Gather Storm: Thunderstorm')
+    storm, = zones.owned(f.e, f.me, 'Thunderstorm')
+    assert storm.trigger_profile['obscured'] == 'light'
+    take(f, lambda c: 'Call Lightning' in c.display_name)
+    from combat.effect_cover import _damage
+    _damage(f.e, storm, storm.center, 5, 'attack', 'slashing')
+    assert not zones.owned(f.e, f.me, 'Thunderstorm')
+
+
+def test_treasure_board():
+    from combat.effect_cover import mend, hit_points_left
+    f = treasure_fight('216', '217', '224')
+    for name in ['Heaven Gate', 'Earth Gate']:
+        take(f, lambda c: c.display_name.startswith(name))
+        f.next_round(); f.e.state.current_actor_id = ME; ready(f.e)
+    a, b = zones.owned(f.e, f.me, 'trigram gate')
+    mend(f.e, a, -30)
+    before = hit_points_left(b, b.center)
+    f.me_uses('Rotating Trigram Command Board: Array Control')
+    assert hit_points_left(b, b.center) == before - 25 and a.trigger_profile['wall_damage'] == 5
+
+
+def test_treasure_ring():
+    from tests.test_treasure_weapons import HEIR, _full_weapon, resolve_treasure_weapon
+    sword = resolve_treasure_weapon(target_cl=18, background_id=HEIR, **_full_weapon(HEIR, 18))
+    f = treasure_fight('213', resolved_treasure_weapon=sword)
+    f.me_uses('Three-Star Command Ring: Sword-Orbit Command: Release')
+    assert zones.owned(f.e, f.me, 'Linked sword')
+    f.foe.position = type(f.me.position)(x=9, y=6)
+    take(f, lambda c: "Sword-Orbit Command: Strike" in c.display_name and FOE in c.target_ids)
+    assert any(e.event_type == "ATTACK_ROLLED" for e in f.e.events)
+    assert zones.owned(f.e, f.me, "Linked sword")[0].center != f.me.position
+    f.next_round()
+    f.me_uses('Three-Star Command Ring: Sword-Orbit Command: Call')
+    assert not zones.owned(f.e, f.me, 'Linked sword')

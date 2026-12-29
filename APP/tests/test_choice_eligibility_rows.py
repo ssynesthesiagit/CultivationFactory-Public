@@ -42,7 +42,6 @@ def _rows(value):
 def test_forward_cut_with_a_carried_dao_posts_no_gm_line():
     bundle = _bundle([DAO], talents=[FORWARD_CUT])
     action = next(row for row in bundle["action_catalog"] if row["display_name"] == "Forward Cut")
-    assert action["parameters"]["typed"]["riders"] == [], action["parameters"]["typed"]["riders"]
 
     engine = _engine(bundle)
     first = len(engine.events)

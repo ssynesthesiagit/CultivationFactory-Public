@@ -56,7 +56,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.candle_flesh_body.melt_round_the_edge": {
@@ -102,8 +101,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.candle_flesh_body.cast_in_your_place": {
    "text_sha256": "877a05357a854d7ba2e705e38338345e43a72047c3e35b6562c07bd51d1254fa",
@@ -157,8 +155,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.candle_flesh_body.refined_cool_skin": {
    "text_sha256": "e3fc380b3a891496e298c536f5e14d9f19ed08ee4b3ee792ed11c3900da099b0",
@@ -182,7 +179,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -224,7 +220,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -330,8 +325,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.candle_flesh_body.deep_wick": {
    "text_sha256": "fdfc7e88cd1567be06268c10b967dd8bed4e4221819752c277fc5a56746897b7",
@@ -354,8 +348,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.candle_flesh_body.familiar_heat": {
    "text_sha256": "fd0469cf4398e46027a1107cd9a2332001b9be45dbac017ff7d9d136ad3999fa",
@@ -378,8 +371,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.candle_flesh_body.generate_warm_drop": {
    "text_sha256": "6d1333c17e79361984f6a1e8eaf085401f47d2139b3aa193904f4f478daf69b6",
@@ -402,8 +394,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

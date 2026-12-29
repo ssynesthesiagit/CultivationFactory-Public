@@ -1,7 +1,6 @@
 // The words behind the character sheet's hover cards (dom.js loadTips).
 import "../sheet_view_model.js?v=ui5";
 import {actionHoverText, actionTipCard, additionalRuleText, renderTipCard, rulesTextFor} from "./rules.js?v=tablelook1";
-import {byHand} from "./entries.js?v=tablelook1";
 import {glossaryDefinitions, installGlossary, resourceText} from "./newcomer.js?v=olddata1";
 import {bindTipTargets, createHoverCard} from "./hovercard.js?v=barheight-4";
 
@@ -12,14 +11,10 @@ export function bindCards(card = createHoverCard({doc: document, win: window})) 
 
 const View = globalThis.TianxiaSheetViewModel;
 
-// Lines of rules text the engine cannot apply yet are skipped by the fight; no person has to rule on them.
-const notRun = (row, n = row.detail?.gm_riders) => byHand(row) ? "Not automated: the table spends its action and cost, and runs none of its effects."
-  : n > 0 ? `Partly automated: the table runs its main part; ${n} extra effect line${n === 1 ? " isn't" : "s aren't"} automated yet and the fight skips ${n === 1 ? "it" : "them"}.` : "";
-
 function rowOptions({row, sheet}) {
   const rules = rulesTextFor(sheet, row), change = row.modifier || {};
   const more = change.description && additionalRuleText(rules, change.description);
-  return {rules, extra: [more && `${change.name}: ${more}`, change.precondition && `Only when: ${change.precondition}`].filter(Boolean), note: notRun(row)};
+  return {rules, extra: [more && `${change.name}: ${more}`, change.precondition && `Only when: ${change.precondition}`].filter(Boolean)};
 }
 
 const ability = tip => [{label: tip.ability.name, hover: tip.ability.hover}, {rules: tip.ability.text || "", note: tip.note}];

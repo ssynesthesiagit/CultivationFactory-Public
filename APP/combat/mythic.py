@@ -76,7 +76,7 @@ def _plain(text: str) -> str:
 
 def _ability(key: str, name: str, text: str, **parts: Any) -> dict[str, Any]:
     return {"mechanic_id": key, "kind": "mythic_gift", "name": name, "aspect_id": None, "activation": {"economy": "passive"}, "cost": [], "range": {"kind": "self"},
-            "duration": {"kind": "instant"}, "effects": [], "riders": [], "coverage": "FULL", "text": _plain(text), **parts}
+            "duration": {"kind": "instant"}, "effects": [], "text": _plain(text), **parts}
 
 
 def _damage(gift: str, types: list[str]) -> dict[str, Any]:

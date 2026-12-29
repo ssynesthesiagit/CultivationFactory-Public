@@ -50,7 +50,6 @@
    },
    "target": null,
    "text_sha256": "fc2164554bb3752405271e48d85374a9d952aff5206bee134c5e2f6312e73c5b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -213,7 +212,6 @@
    },
    "target": null,
    "text_sha256": "fae1520675180b23392b6631f6d8a2bec8ff767792debee5e2ef5384028ace37",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -333,7 +331,6 @@
    },
    "target": null,
    "text_sha256": "c7abcc06a3fdf7ee49f43aef663d873ab263f9c5fd85a874780051b269c634a0",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -507,7 +504,6 @@
    },
    "target": null,
    "text_sha256": "5512273b6b198e531e24430c03846fb205d18da6a954faf546ef40c89646efc7",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "digestive_mantle",
@@ -1542,7 +1538,6 @@
    "options": null,
    "modifier": null,
    "text_sha256": "538c9102423cfcf32209828ee868b6a68c58c7debe420e3fbac256a1fffd24a5",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1801,8 +1796,7 @@
    },
    "text_sha256": "d0d028c3fec95082988a194807bf6eccaa5118676bfb7a5f3ebf9ea67b9214d1",
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.ice.bitter_edge_bonus_action_touch_1_min_1_cp": {
    "effects": [
@@ -1888,8 +1882,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6cf44ecc3bbe9b5ab1e33fd06fbae09ba784df45494dd0211042d0b4dc26d4b9",
-   "automation_coverage": "FULL"
+   "text_sha256": "6cf44ecc3bbe9b5ab1e33fd06fbae09ba784df45494dd0211042d0b4dc26d4b9"
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#crystal_step": {
    "effects": [
@@ -1947,7 +1940,6 @@
    },
    "target": null,
    "text_sha256": "9a0caf88b99e58161f88ea36f71e607df529f1c2be0a3ba1abff675b43c1a651",
-   "automation_coverage": "FULL",
    "state": "inside frost lattice"
   },
   "tianxia.talent.ice.thousand_facet_prison_crystal_weather_script_diamond_rime_body#crystal_weather_script": {
@@ -2120,8 +2112,7 @@
    "target": {
     "text": "You or one willing creature"
    },
-   "text_sha256": "3dfcf2cc7c191ebd2c553747d8a8967522971eecec29f958895467b66295166f",
-   "automation_coverage": "FULL"
+   "text_sha256": "3dfcf2cc7c191ebd2c553747d8a8967522971eecec29f958895467b66295166f"
   },
   "tianxia.talent.ice.ice_domain_palace_of_written_winter_domain": {
    "effects": [
@@ -2260,8 +2251,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "e60931ea7dbc68abafb109922ba9b6d1fbc0a690b68c3d69b59fa4f54078adb8",
-   "automation_coverage": "FULL"
+   "text_sha256": "e60931ea7dbc68abafb109922ba9b6d1fbc0a690b68c3d69b59fa4f54078adb8"
   },
   "tianxia.talent.ice.tactical_reactions_lattice_manipulation#living_glacier_advance": {
    "effects": [
@@ -2329,8 +2319,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a72768df8a25f349cb82597c11dae4f1bb560b88fea8d571a6de816b01a9133f",
-   "automation_coverage": "FULL"
+   "text_sha256": "a72768df8a25f349cb82597c11dae4f1bb560b88fea8d571a6de816b01a9133f"
   },
   "tianxia.talent.ice.shatter_bloom_ice_coffin#shatter_bloom": {
    "effects": [
@@ -2451,8 +2440,7 @@
    "target": {
     "text": "Up to PB enemies"
    },
-   "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575",
-   "automation_coverage": "FULL"
+   "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575"
   },
   "TAL_ICE_THE_WORLD_BECOMES_A_SINGLE_CRYSTAL": {
    "effects": [
@@ -2602,7 +2590,6 @@
    },
    "target": null,
    "text_sha256": "8e0a8c3debbecefea6c80706b2893b89925627345aa5a6015b1ba003a36f7a4a",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Detonate the Crystal",
@@ -2739,8 +2726,7 @@
     "kind": "enemy",
     "text": "One creature"
    },
-   "text_sha256": "af30a247544b00d2c9799f5cf0ed27beecea17da6e23fb0baae60f71e4fca23f",
-   "automation_coverage": "FULL"
+   "text_sha256": "af30a247544b00d2c9799f5cf0ed27beecea17da6e23fb0baae60f71e4fca23f"
   },
   "tianxia.talent.illusion.borrowed_voice_action_60_ft_conc_10_min": {
    "effects": [
@@ -2776,7 +2762,6 @@
    },
    "target": null,
    "text_sha256": "41007b5b6491a5bef5d60d309eea156e53ff882c864ab0aae07b353a04f16114",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move Borrowed Voice",
@@ -2927,8 +2912,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "a7e197cf4d3c945181f8e2b8317314ccc050f36ccff1bcff2f3532e93c5e54bf",
-   "automation_coverage": "FULL"
+   "text_sha256": "a7e197cf4d3c945181f8e2b8317314ccc050f36ccff1bcff2f3532e93c5e54bf"
   },
   "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp": {
    "effects": [
@@ -2991,8 +2975,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "cb5bee473446f3b6140b90e79f3379cd55fede643b642949ad57d8b7dcce3410",
-   "automation_coverage": "FULL"
+   "text_sha256": "cb5bee473446f3b6140b90e79f3379cd55fede643b642949ad57d8b7dcce3410"
   },
   "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min": {
    "effects": [
@@ -3179,8 +3162,7 @@
    "target": {
     "text": "One willing creature or object"
    },
-   "text_sha256": "08a202aa4ad8e2364bfcad0b209e70764fd4c379935b4e71572efa552c0c1c32",
-   "automation_coverage": "FULL"
+   "text_sha256": "08a202aa4ad8e2364bfcad0b209e70764fd4c379935b4e71572efa552c0c1c32"
   },
   "TAL_ILLUSION_PHANTOM_STING": {
    "effects": [
@@ -3276,8 +3258,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "451efc2690368007a7ad365f50c6a402dcf55a7e0f04a98bbeb46a1eb5e2af1c",
-   "automation_coverage": "FULL"
+   "text_sha256": "451efc2690368007a7ad365f50c6a402dcf55a7e0f04a98bbeb46a1eb5e2af1c"
   },
   "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility": {
    "effects": [
@@ -3324,8 +3305,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "5b10b7e79c2bc03d2860a0d00ed1fd36db0f9fd4da1e8af604b321896c5ee8e4",
-   "automation_coverage": "FULL"
+   "text_sha256": "5b10b7e79c2bc03d2860a0d00ed1fd36db0f9fd4da1e8af604b321896c5ee8e4"
   },
   "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#illusory_army": {
    "effects": [
@@ -3439,8 +3419,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "61385b42958160ccd3bfa8a47993ec3fe5e6909640b9f58d875f18c414df7c20",
-   "automation_coverage": "FULL"
+   "text_sha256": "61385b42958160ccd3bfa8a47993ec3fe5e6909640b9f58d875f18c414df7c20"
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#impossible_premise": {
    "effects": [
@@ -3528,7 +3507,6 @@
     "text": "one foe"
    },
    "text_sha256": "21365214462a01e83ab4d1e41ed60f5efee49a31e2e2e92b9012a29e2630b3d7",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -3620,7 +3598,6 @@
    "target": null,
    "text_sha256": "62f0b960b81297352574b53522299802d037bdae86cfbfae395955be45964f8d",
    "name": "Sovereign Illusion Incarnation *(Phantom Subterfuge Apex — Grounded)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3794,7 +3771,6 @@
    },
    "target": null,
    "text_sha256": "d2c62c7d4a946c03c37720db4c0bf8b24526b4ff0414d40cdcf6ce3f9b7f5b7d",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -3933,8 +3909,7 @@
    },
    "target": {
     "text": "One creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion": {
    "text_sha256": "630dc7be61132d55e5beac6bc1b4ef176b3ad8cba698e6d7fd290e3598d1fa83",
@@ -3953,7 +3928,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "modifier": {
     "targets": [
      "Create Figment",
@@ -4009,8 +3983,7 @@
    "range": {
     "kind": "feet",
     "feet": 60
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.hunger.heavenly_gourmand_s_thousand_flavour_canon": {
    "text_sha256": "dfaf6923de0321d06b291f5aa7d766a034a5ce6be9e281a47ebd6d82e3912ac6",
@@ -4068,7 +4041,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

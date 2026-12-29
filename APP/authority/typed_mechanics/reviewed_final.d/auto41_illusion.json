@@ -24,7 +24,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Image",

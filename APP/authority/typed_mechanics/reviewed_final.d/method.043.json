@@ -54,8 +54,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.043.great_circulation_stand_at_noon": {
    "text_sha256": "8e7100abe33d4924066a9934ffcfa30fac245bc97bb5efcdd1a71f65a6bc32a6",
@@ -79,7 +78,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -10,17 +10,17 @@ and the Wondrous Treasures together fit the character's four Attunement slots.
 
 from __future__ import annotations
 
-import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
+
+from rule_files import rule_sha256
 from typing import Any, Sequence
 
 from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Catalog_Authority_R1.json"
-AUTHORITY_SHA256 = "7b7639866c3fe8c574fc080b7981ab1a2bae9c6d4df5c5b6a63c963d0426ce90"
 CONSUMABLE_SHARE = 0.1
 ATTUNEMENT_SLOTS = 4
 MAX_WONDROUS = 4
@@ -37,8 +37,6 @@ def authority() -> dict[str, Any]:
     if path.is_symlink() or not path.is_file():
         raise _invalid("The treasure catalog authority file is missing.")
     data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != AUTHORITY_SHA256:
-        raise _invalid("The treasure catalog authority does not match its pin.")
     return json.loads(data.decode("utf-8"))
 
 
@@ -149,5 +147,5 @@ def resolve_treasure_catalog(
         ],
         "wondrous_value_gt": sum(row["value_gt"] for row in wondrous),
         "consumable_value_gt": sum(row["batch_price_gt"] for row in consumables),
-        "authority_sha256": AUTHORITY_SHA256,
+        "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
     }

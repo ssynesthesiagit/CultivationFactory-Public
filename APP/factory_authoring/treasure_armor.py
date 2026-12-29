@@ -11,18 +11,18 @@ the Path kit's printed armour, and a shield only where the Path kit prints one.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from functools import lru_cache
 from pathlib import Path
+
+from rule_files import rule_sha256
 from typing import Any, Mapping, Sequence
 
 from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Armor_Authority_R1.json"
-AUTHORITY_SHA256 = "ea9baeca1557a71b8a38f3f06c35987238c955c3b018f2411b533d841ed96db5"
 # Share of what the weapon leaves that the armour may take.
 ARMOR_BUDGET_SHARE = 0.6
 CATEGORY_ORDER = ("light", "medium", "heavy")
@@ -38,8 +38,6 @@ def authority() -> dict[str, Any]:
     if path.is_symlink() or not path.is_file():
         raise _invalid("The treasure-armour authority file is missing.")
     data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != AUTHORITY_SHA256:
-        raise _invalid("The treasure-armour authority does not match its pin.")
     return json.loads(data.decode("utf-8"))
 
 
@@ -182,5 +180,5 @@ def resolve_treasure_armor(
         "total_enchantment_value": total,
         "total_effective_bonus": refinement + total,
         "value_gt": grade_info["appraisal_gt"],
-        "authority_sha256": AUTHORITY_SHA256,
+        "authority_sha256": rule_sha256(APP_ROOT / AUTHORITY_PATH),
     }

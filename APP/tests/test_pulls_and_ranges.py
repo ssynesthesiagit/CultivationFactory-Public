@@ -277,13 +277,12 @@ def test_the_pulls_the_hunt_named_are_typed_as_pulls(mid, expected):
 REDUCE = "reduce forced movement affecting you by 10 feet"
 
 
-def test_the_reduction_pass_makes_the_row_a_gm_rider():
-    mechanic = {"riders": ["Chains coil."], "effects": [{"type": "ac_bonus", "amount": 1, "evidence": "+1 AC"},
+def test_the_reduction_pass_removes_a_spurious_move():
+    mechanic = {"effects": [{"type": "ac_bonus", "amount": 1, "evidence": "+1 AC"},
                                                        {"type": "movement", "distance_ft": 10, "applies_to": "self", "evidence": REDUCE}]}
     taken = typed_structure.movement_that_reduces_forced_movement(mechanic)
     assert [row["evidence"] for row in taken] == [REDUCE]
     assert [row["type"] for row in mechanic["effects"]] == ["ac_bonus"]
-    assert mechanic["riders"] == ["Chains coil.", REDUCE]
     assert not typed_structure.movement_that_reduces_forced_movement(mechanic)  # nothing left to take, no second rider
 
 
@@ -291,7 +290,7 @@ def test_the_reduction_pass_leaves_a_move_that_is_a_move():
     move = {"type": "movement", "distance_ft": 10, "applies_to": "self", "evidence": "you may move 10 feet without provoking"}
     mechanic = {"riders": [], "effects": [dict(move)]}
     assert typed_structure.movement_that_reduces_forced_movement(mechanic) == []
-    assert mechanic["effects"] == [move] and mechanic["riders"] == []
+    assert mechanic["effects"] == [move]
 
 
 def test_the_reduction_pass_drops_a_row_the_ability_already_types_as_a_reduction():
@@ -299,7 +298,7 @@ def test_the_reduction_pass_drops_a_row_the_ability_already_types_as_a_reduction
     reduction = {"type": "forced_movement", "distance_ft": 10, "applies_to": "self", "evidence": f"you {REDUCE}"}
     mechanic = {"riders": [], "effects": [reduction, {"type": "movement", "distance_ft": 10, "applies_to": "self", "evidence": REDUCE}]}
     assert len(typed_structure.movement_that_reduces_forced_movement(mechanic)) == 1
-    assert mechanic["effects"] == [reduction] and mechanic["riders"] == []
+    assert mechanic["effects"] == [reduction]
 
 
 def test_the_reduction_pass_reads_options_and_modifiers():
@@ -308,7 +307,6 @@ def test_the_reduction_pass_reads_options_and_modifiers():
                 "modifier": {"effects": [dict(row)], "options": [{"label": "Hold", "effects": [dict(row)]}]}}
     assert len(typed_structure.movement_that_reduces_forced_movement(mechanic)) == 3
     assert mechanic["options"][0]["effects"] == [] and mechanic["modifier"]["effects"] == [] and mechanic["modifier"]["options"][0]["effects"] == []
-    assert mechanic["riders"] == [REDUCE]  # said once
 
 
 # ------------------------------------------------------------------------- bug 8: printed ranges are typed
@@ -383,7 +381,6 @@ def test_a_field_after_an_intro_still_belongs_to_the_header_but_only_a_few_lines
     simple = "Time: 10 minutes.\nYou prepare the rite."
     mechanic = type_mechanic("RITE", "Rite", simple, kind="talent", aspect_id="s", source={})
     assert mechanic["preparation_time"] == "10 minutes."
-    assert "Time: 10 minutes." not in mechanic["riders"]
     block = "Time: 8 hours; Range: Touch; Cost: 12 CP. The seed lasts until used."
     header, body = parse_header(block.splitlines())
     assert "preparation_time" not in header and body == [block]

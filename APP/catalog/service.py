@@ -721,7 +721,6 @@ class CoreCatalogImporter:
                     "source_path": source.get("source_path") or "authority/bible",
                     "source_hash": source.get("source_pack") or "",
                     "source_anchor": aspect["source_provenance"].get("source_anchor") or "",
-                    "source_record_commitment_sha256": aspect.get("record_commitment_sha256"),
                 },
             )
             citation, raw = printed_record(aspect["canonical_aspect_id"], aspect)

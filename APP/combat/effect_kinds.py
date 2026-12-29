@@ -1772,6 +1772,8 @@ def deliver(ctx: Any, row: dict[str, Any]) -> None:
 def republish(engine: Any, zone: Any, source: str) -> None:
     """A changed area is published again (a saved fight replays it as the same area)."""
     from . import zones
+    if (zone.trigger_profile.get("profile") or {}).get("stationary"):
+        return zones.remove(engine, zone, "MOVED")
 
     engine._append_event("ZONE_CREATED", zone.source_definition_id, actor_id=zone.owner_id, payload={"zone": zone.model_dump(mode="json")})
     object_interaction.carried(engine, zone)

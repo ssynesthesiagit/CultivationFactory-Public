@@ -123,8 +123,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

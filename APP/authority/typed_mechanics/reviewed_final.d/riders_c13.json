@@ -22,7 +22,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "options": null
   },
   "SMOKE_BASE_SMOKE_TRACE": {
@@ -47,7 +46,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "free": null
   },
   "SOURCE_BASE_SOURCE_SEAL": {
@@ -113,8 +111,7 @@
    },
    "target": {
     "text": "mineral objects, stone/metal doors, coffin-stones, or 5-foot mineral squares"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "SOURCE_BASE_SOURCE_PULSE": {
    "text_sha256": "ea6ed450ff248ce5290672b2744df1c5b823742be67ef3eb60144502d3ce69b8",
@@ -202,8 +199,7 @@
     "requires_state": [
      "grounded"
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "WRESTLING_BASE_SPECIAL_ATTACKS": {
    "text_sha256": "82cbd6f7dcb51f151be7de68dd4de61745e1df6724269e3e07677f5d0ae024d1",
@@ -224,7 +220,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "notes": [
     "Merged from duplicate reviewed row (one key per pin card)."
    ]
@@ -275,8 +270,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_SPACE_FOLD_STEP": {
    "text_sha256": "a86b5e4c9de0b2c058214ddd25712d4803c2e5ae5038bfd4e0308a6c6109cc65",
@@ -320,8 +314,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "CHAINS_BASE_ANCHOR_THE_LINK": {
    "text_sha256": "63d4b54dfdb91cce3a4571dbc27fcc88d83c8ae0951c0b223bf6e79ee81bc87b",
@@ -391,7 +384,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Anchor the Link",
@@ -512,8 +504,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_DRUNKEN_STYLE_BROKEN_RHYTHM_STRIKE": {
    "text_sha256": "bfe6905841cacc1c91bc85b97af2ba3afcd7ed2ea84e2844eb9b2bc05cc97ba4",
@@ -641,8 +632,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_DRUNKEN_STYLE_REELING_STEP": {
    "text_sha256": "95668663cbb93c1bbb4b1a529581a384ddd0146db9908f3a1407a02f84d97120",
@@ -702,7 +692,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Reeling Step",
@@ -819,8 +808,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_DUAL_WIELDING_TWIN_WEAPON_TRAINING": {
    "text_sha256": "26e4af609146e1267149b54d1804c36c1a8b28fb8203446d575a51f126f012bb",
@@ -843,8 +831,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_MAGMA_SHAPE_THE_CRUST": {
    "text_sha256": "9c714aaa413f8967b5dc66cf0502a5c0472fcb78f41a14ebda5d52bcb70c2f3c",
@@ -959,8 +946,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_YANG_KINDLED_RESPONSES": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
@@ -982,8 +968,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_YANG_OVERKINDLED_RESPONSES": {
    "text_sha256": "3066991ce3527c6dfc554fa9b80483403d91daa7174776cac06b31ec611612c4",
@@ -1005,8 +990,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "WRESTLING_BASE_APPLYING_A_SLAM": {
    "text_sha256": "7085e19b6f76b439802d8b6ccdb87571392d5d0d40db31345fa99fd2b440c185",
@@ -1026,8 +1010,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_ILLUSION_APPLY_GLAMER": {
    "text_sha256": "8bf4db00f92092d5f7738cc940f9fc501d038103cfceddda2ee11f0eb1d69ce1",
@@ -1069,8 +1052,7 @@
    },
    "target": {
     "kind": "ally_or_self"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

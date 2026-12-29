@@ -74,8 +74,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.037.great_circulation_charge_for_delay": {
    "text_sha256": "4d5740a9a96deb954ef8d3674b7cdafa9e56476cf707c0ba7a698c01548a095a",
@@ -99,7 +98,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

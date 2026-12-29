@@ -81,7 +81,7 @@ export function actionSummary(row, {includeRule = true} = {}) {
   const detail = row.detail || {};
   return [({ACTION: "Action", BONUS_ACTION: "Bonus action", REACTION: "Reaction", NONE: "No action", FREE: "Free"})[row.economy],
     detail.cost && `Cost: ${detail.cost}`, detail.range, detail.area, detail.save, detail.damage,
-    includeRule ? ruleSummary(row.description) : "", detail.gm_riders ? "Some printed effects are not run by the table." : "",
+    includeRule ? ruleSummary(row.description) : "",
     row.economy === "REACTION" ? reactionHelp() : ""].filter(Boolean).join(" · ");
 }
 
@@ -118,7 +118,7 @@ function actionNotes(row, extra, note, text) {
   const words = value => String(value || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   const lines = [text];
   for (const addition of [...extra, row.economy === "REACTION" ? reactionHelp() : "",
-    note || (row.detail?.gm_riders ? "Partly automated: some extra lines aren't automated yet, and the fight skips them." : "")]) {
+    note]) {
     if (addition && !words(lines.join("\n")).includes(words(addition))) lines.push(addition);
   }
   return lines.slice(1);

@@ -43,7 +43,7 @@ def audit_generated(cls=(5, 10, 20)):
                 "display_name": mechanics[tid]["name"], "published_text": texts[tid],
                 "record_hash": sha256_json(mechanics[tid]),
                 "source": {"source_id": "offline-audit", "path": mechanics[tid]["source"]["path"],
-                           "anchor": "offline-audit", "source_hash": mechanics[tid]["source"]["file_sha256"]}}
+                           "anchor": "offline-audit", "source_hash": mechanics[tid]["source"]["text_sha256"]}}
                for tid in ids]
     counts = Counter()
     rejected = Counter()
@@ -120,8 +120,8 @@ def alternative_design(technique, sheet, mechanics):
                 "display_name": mechanics[tid]["name"], "published_text": texts[tid],
                 "record_hash": sha256_json(mechanics[tid]),
                 "source": {"source_id": "offline-audit", "path": mechanics[tid]["source"]["path"],
-                           "anchor": "offline-audit", "source_hash": mechanics[tid]["source"]["file_sha256"]}}
-               for tid in ids if mechanics[tid].get("aspect_id") and mechanics[tid].get("source", {}).get("file_sha256")]
+                           "anchor": "offline-audit", "source_hash": mechanics[tid]["source"]["text_sha256"]}}
+               for tid in ids if mechanics[tid].get("aspect_id") and mechanics[tid].get("source", {}).get("text_sha256")]
     if not talents:
         return None
     cl = int((sheet.get("identity") or {}).get("cultivation_level") or technique.get("cl_created") or 5)

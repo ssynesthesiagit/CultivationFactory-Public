@@ -1,17 +1,9 @@
 """Typed combat mechanics for Aspect talents and base abilities, read from their printed rules.
 
-Combat runs the typed core of every talent (rolls,
-damage, conditions, movement, zones, buffs) and hands whatever cannot be typed
-to the GM as a rider; typing is done at compile time (the engine never reads
-prose), first by this deterministic parser, then by the local model for what
-the parser leaves.  Every typed field keeps the exact source fragment it came
+Combat reads typed effects, not prose. The parser and reviewed rows supply the effects.
+Each parsed field keeps the source fragment it came
 from (``evidence``) so a reviewer, or a validator for model output, can check
 it against the printed text.
-
-Coverage per mechanic:
-  FULL              every effect line was typed;
-  CORE_WITH_RIDERS  typed core plus GM-adjudicated riders;
-  RIDERS_ONLY       nothing typed yet (all riders).
 """
 
 from __future__ import annotations
@@ -20,7 +12,6 @@ import re
 import textwrap
 from typing import Any
 
-from factory_authoring.rider_coverage import coverage
 
 SCHEMA = "TianxiaFoundry.TypedMechanic.v1"
 PARSER_VERSION = "typed-mechanics-parser.v1"
@@ -713,11 +704,6 @@ def _line_effects(line: str) -> list[dict[str, Any]]:
     return effects
 
 
-def _typed_fraction(line: str, effects: list[dict[str, Any]]) -> float:
-    covered = sum(len(effect["evidence"]) for effect in effects)
-    return covered / max(1, len(re.sub(r"[^\w]", "", line)) + line.count(" "))
-
-
 _MECHANICAL_WORDS = re.compile(
     r"\d|\b(?:save|saving|attack|damage|advantage|disadvantage|feet|foot|hp|hit points?|cp|qi|stamina|resonance|"
     r"martial focus|turn|round|minute|action|reaction|speed|ac|resistance|immunity|immune|condition|"
@@ -733,10 +719,9 @@ def _is_description(line: str) -> bool:
     return not _MECHANICAL_WORDS.search(text)
 
 
-def parse_body(body: list[str]) -> tuple[list[dict[str, Any]], list[str], list[str]]:
-    """Typed effects (saves and attacks own their branches), untyped rider lines, and description lines."""
+def parse_body(body: list[str]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Typed effects (saves and attacks own their branches), and description lines."""
     effects: list[dict[str, Any]] = []
-    riders: list[str] = []
     description: list[str] = []
     current: dict[str, Any] | None = None  # open save or attack
     branch: str | None = None
@@ -779,28 +764,20 @@ def parse_body(body: list[str]) -> tuple[list[dict[str, Any]], list[str], list[s
         if current is not None and branch and branch in current:
             if found:
                 current[branch].extend(found)
-                if _typed_fraction(text, found) < 0.5:
-                    riders.append(line)
             elif _is_description(line):
                 description.append(line)
-            else:
-                riders.append(line)
             continue
         if found:
             effects.extend(found)
-            if _typed_fraction(text, found) < 0.5:
-                riders.append(line)
         elif _is_description(line):
             description.append(line)
-        else:
-            riders.append(line)
-    return effects, riders, description
+    return effects, description
 
 
 def type_mechanic(record_id: str, name: str, text: str, *, kind: str, aspect_id: str | None,
                   source: dict[str, Any]) -> dict[str, Any]:
     header, body = parse_header(text.splitlines(), prose_economy=kind in ("subpath_feature", "path_feature"))
-    effects, riders, description = parse_body(body)
+    effects, description = parse_body(body)
     return {
         "schema": SCHEMA,
         "mechanic_id": record_id,
@@ -811,8 +788,6 @@ def type_mechanic(record_id: str, name: str, text: str, *, kind: str, aspect_id:
         **header_mechanics(header, text),
         "target": {"text": header.get("target")} if header.get("target") else None,
         "effects": effects,
-        "riders": riders,
         "description": description,
-        "coverage": coverage({"effects": effects, "riders": riders}),
         "provenance": {"method": PARSER_VERSION},
     }

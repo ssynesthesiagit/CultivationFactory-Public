@@ -202,8 +202,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "a2300dcc5b802df43a710c953f839a4c9726b642891ee784823eef761d55ef00",
-   "automation_coverage": "FULL"
+   "text_sha256": "a2300dcc5b802df43a710c953f839a4c9726b642891ee784823eef761d55ef00"
   },
   "tianxia.subpath.body.adamant_thunderbolt_body.feature.heaven_breaking_knuckle": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -458,8 +457,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "edf15dcbb4b23d2c33bb032d09df3267d537089d7f88e697c6d86f6295c8fc46",
-   "automation_coverage": "FULL"
+   "text_sha256": "edf15dcbb4b23d2c33bb032d09df3267d537089d7f88e697c6d86f6295c8fc46"
   },
   "tianxia.subpath.body.adamant_thunderbolt_body.feature.thunder_runs_through_bone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -541,8 +539,7 @@
    "subpath_id": "tianxia.subpath.body.adamant_thunderbolt_body",
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "b80661836848156c030bacf8f8cb67157cd9dc5304b46b7b3af5d67cebc0b667",
-   "automation_coverage": "FULL"
+   "text_sha256": "b80661836848156c030bacf8f8cb67157cd9dc5304b46b7b3af5d67cebc0b667"
   },
   "tianxia.subpath.body.bojutsu.feature.staff_of_one": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -672,8 +669,7 @@
    "structure_source": "model_v2",
    "text_sha256": "6dc8923bdb8ff21c9b5364f9e35685507e43b15629383d4b9bda9fdd308a1a65",
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.subpath.body.bojutsu.feature.flowing_spin": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -734,7 +730,6 @@
    "structure_source": "model_v2",
    "text_sha256": "5d77504364079f04498312ffeb826ebdf36198188be98ec4222c8f6010e8d998",
    "modifier": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Flowing Spin",

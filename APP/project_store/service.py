@@ -1443,7 +1443,7 @@ class ProjectStore:
                     if evidence.get("project_id") != project_id:
                         raise FoundryError("NS1R_IMPORTED_EVIDENCE_PROJECT_MISMATCH", "Imported evidence belongs to another project.")
                     source = ns._source_authority_semantics(
-                        conn, project_id, evidence["source_kind"], evidence["source_identity"], evidence,
+                        conn, project_id, evidence["source_kind"], evidence["source_identity"],
                     )
                     semantics = source["authority"]
                     if (source["source_hash"] != evidence["source_hash"] or semantics.get("authority_type") != evidence["authority_type"]

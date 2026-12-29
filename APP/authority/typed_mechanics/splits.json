@@ -1,5 +1,5 @@
 {
- "BEASTMASTERY_BASE_RIDER_PACKAGE": {"text_sha256": "7b226c65eddf627ea47506b4b27f51951103020e3c49e3f1d2ba26e03f0af7ea", "reviewer": "claude", "reviewed_on": "2026-12-25", "abilities": [{"key": "steed", "name": "Rider Package", "automation_coverage": "FULL", "text_lines": [0], "text_sha256": "4058893b07faf0a1e350d37e519de833d237e1b1e58a36c2dbc85fc3f481b3ec"}, {"key": "skillful_riding", "name": "Skillful Riding", "automation_coverage": "FULL", "text_lines": [1], "text_sha256": "0b29bacfefd78dd1bb17bcf808180d796fac3358446a76dc056654b1c2aa6ff4"}]},
+ "BEASTMASTERY_BASE_RIDER_PACKAGE": {"text_sha256": "7b226c65eddf627ea47506b4b27f51951103020e3c49e3f1d2ba26e03f0af7ea", "reviewer": "claude", "reviewed_on": "2026-12-25", "abilities": [{"key": "steed", "name": "Rider Package", "text_lines": [0], "text_sha256": "4058893b07faf0a1e350d37e519de833d237e1b1e58a36c2dbc85fc3f481b3ec"}, {"key": "skillful_riding", "name": "Skillful Riding", "text_lines": [1], "text_sha256": "0b29bacfefd78dd1bb17bcf808180d796fac3358446a76dc056654b1c2aa6ff4"}]},
   "YIN_BASE_MARK_THE_WANING": {
     "text_sha256": "401a1a8f908fa69224c689f1edb38af5038fbe1abff8a57a7d20d807c96a9800",
     "reviewer": "claude",
@@ -51,9 +51,7 @@
             }
           }
         ],
-        "riders": [],
-        "range_ft": 60,
-        "automation_coverage": "CORE_WITH_RIDERS"
+        "range_ft": 60
       }
     ]
   },
@@ -112,8 +110,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/85_yin.md:21"
           }
         ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7",
         "text_lines": [
           0,
@@ -127,8 +123,6 @@
         "once": "round",
         "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "a72ee94e09b14eaa8146df6b187ef2aaec61674ab4722f3fa63e5ab98213d0a0",
         "text_lines": [
           0,
@@ -142,8 +136,6 @@
         "once": "round",
         "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "31f80b2eee83adfdb7783a95b4286a993081a7d4277d8444f5df398b72985947",
         "text_lines": [
           0,
@@ -157,8 +149,6 @@
         "once": "round",
         "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "3e6090a853595ea32c3fde2153dfa27cda7d84b6209a19286c0eaddd54f119b4",
         "text_lines": [
           0,
@@ -172,8 +162,6 @@
         "once": "round",
         "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "2f9f7ab2d2b500a84dad117e954177295ca058b1b5264c18b3c8a8e329be77ed",
         "text_lines": [
           0,
@@ -187,8 +175,6 @@
         "once": "round",
         "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "904b05dfce9e0cbc5a2a6d31ed877e44e36ea2c027512d73a3f4e1731dee49d4",
         "text_lines": [
           0,
@@ -251,9 +237,7 @@
             "applies_to": "self",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "complete_breath",
@@ -278,8 +262,7 @@
             "applies_to": "target",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40"
           }
-        ],
-        "riders": []
+        ]
       },
       {
         "key": "complete_resolve",
@@ -321,9 +304,7 @@
             "applies_to": "target",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "complete_aim",
@@ -362,9 +343,7 @@
             "applies_to": "target",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:40"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "complete_step",
@@ -372,8 +351,7 @@
         "free": true,
         "once": "round",
         "once_group": "TAL_YANG_SPENDING_A_RISING_MARK",
-        "effects": [],
-        "riders": []
+        "effects": []
       }
     ]
   },
@@ -436,7 +414,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46"
           }
         ],
-        "riders": [],
         "after": "attack"
       },
       {
@@ -458,9 +435,7 @@
             "applies_to": "target",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "overgrown_recovery",
@@ -482,9 +457,7 @@
             "applies_to": "target",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "overexpose",
@@ -505,9 +478,7 @@
             "applies_to": "target",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "overstrain_technique",
@@ -528,9 +499,7 @@
             "applies_to": "target",
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/84_yang.md:46"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       }
     ]
   },
@@ -557,9 +526,7 @@
             ],
             "evidence": "APP/authority/bible/03_paths_and_subpaths/01_body_refining_subpaths.md:980"
           }
-        ],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "marrow_memory",
@@ -624,7 +591,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "4c563041c75f97edc599614fb8fa7e373e25b4abdf3ccc604b24dac53f0b3378",
         "text_lines": [
           0,
@@ -671,7 +637,6 @@
             "origin": "elements-review"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "89dcf0ab42173df8adea7c5e0e13b1d76e023fd5ddc348154810ccf7e1f73315",
         "text_lines": [
           0,
@@ -907,7 +872,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "e2ddfa062e1a5921047808b4631a40f04990aee9a581567669433d9b27131c5f",
         "text_lines": [
           0,
@@ -934,7 +898,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:53"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "0fdb4ce47b60ded7f31a7a65a7b4abb5e4f5b92ee058bdc0b55594e8f97f2aea",
         "text_lines": [
           0,
@@ -965,7 +928,6 @@
             "on_success": []
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "902f9e76a068b6168efd64eecd033f1c2bfed3c7e52fac74b48bd2cda17032aa",
         "text_lines": [
           0,
@@ -983,7 +945,6 @@
         "key": "multiple_motions",
         "name": "Multiple Motions",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "7097e428fe6b9baec4e311ee73653ec01fe1890b86f2d8e15d8e49163644f44e",
         "text_lines": [
           0,
@@ -1001,7 +962,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:74"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "bc138ac5dc7383ad19bf4506f89b5d0ec78522d90103eee1032a98d93f1ec807",
         "text_lines": [
           0,
@@ -1060,7 +1020,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:78"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "5fed51a21b8d609c2d8dc7e6abd800eb9811bc30f3b9c97b185038db1d643103",
         "text_lines": [
           0,
@@ -1104,8 +1063,7 @@
         "text_lines": [
           0,
           1
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "capoeira_spin",
@@ -1117,7 +1075,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/04_athletics.md:58"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "9a15522e0a755a25ce8e3968b8a592e7f77578f4344b96474cc76d2e6b66b5a9",
         "text_lines": [
           0,
@@ -1151,7 +1108,6 @@
             "on_success": []
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "7447c537686689371e685151899cfaae1a4e16a3b653f69840644f3227d116b4",
         "text_lines": [
           0,
@@ -1197,14 +1153,12 @@
         "text_lines": [
           0,
           3
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "poleaxe_gate",
         "name": "Poleaxe Gate",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "86eb3ee6b1e0036494e5c1f332ee7325c0fa7aa056d096dc848364e9ae692f19",
         "text_lines": [
           0,
@@ -1238,7 +1192,6 @@
             "type": "forced_movement"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "40abe0a72476c4c58f0476166fb235f321ff69f8d7a7a2298b97d3cef89187a1",
         "text_lines": [
           0,
@@ -1264,7 +1217,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "fe38bf6c3d21d715f14c57160562de07ccf855b44e54f05e66eb2f53859407c5",
         "text_lines": [
           0,
@@ -1301,8 +1253,7 @@
         "text_lines": [
           0,
           2
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "execution_mark",
@@ -1477,7 +1428,6 @@
         "key": "shield_wall_splitter",
         "name": "Shield-Wall Splitter",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "58e3fa89b9e3881d44521a038e062f728e5a278dc18e2afc0c154ed6805f5daa",
         "text_lines": [
           0,
@@ -1494,7 +1444,6 @@
             "origin": "review sw-athletics"
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "12a5c72756bb55e118977656a9778546f9a31e12fcc1c92960533592907d3d0c",
         "text_lines": [
           0,
@@ -1672,7 +1621,6 @@
             "type": "attack"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "62fd1420ec1ee0e4610aa29bce4319ef907af2608d0ce71a12374c253d6ead8b",
         "text_lines": [
           0,
@@ -1698,7 +1646,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/06_barrage.md:39"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "6dde990dc76f6a6f1bb0bbaa566e00e57808bb9c4d00016c2235a6e9b2b6c35e",
         "text_lines": [
           0,
@@ -1709,7 +1656,6 @@
         "key": "hammering_shots",
         "name": "Hammering Shots",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "32b535c73636ec6514b5c12e7fa94064f09c4f5972822cfcbe7802bee28f9353",
         "text_lines": [
           0,
@@ -1727,7 +1673,6 @@
         "key": "mixed_barrage",
         "name": "Mixed Barrage",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "622d72814e1726568fac88457f4eeb3086147f006719e735e26e128780fefc9d",
         "text_lines": [
           0,
@@ -1738,7 +1683,6 @@
         "key": "distracting_shot",
         "name": "Distracting Shot",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "0c05e9821af0400695f0a8bc03cf37f72d99001ff1cb6944cd0e9174dd9ffff3",
         "text_lines": [
           0,
@@ -1756,7 +1700,6 @@
         "key": "trampling_line",
         "name": "Trampling Line",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "969faa687454145b62563baa52ba70f7bb4392b64876ab4ca47352dc19185e77",
         "text_lines": [
           0,
@@ -1796,7 +1739,6 @@
             "type": "temp_hp"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "194b30fe8ff238c8f84e08654ccf3f554ea04e659fd2185349cc0e6f913675e3",
         "text_lines": [
           0,
@@ -1814,7 +1756,6 @@
         "key": "executioner",
         "name": "Executioner",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "24cc7177cdcc98cc18bae51a321e9c9c51ae8df1425e921706540386aec44a78",
         "text_lines": [
           0,
@@ -1825,7 +1766,6 @@
         "key": "beat_down",
         "name": "Beat Down",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "fe971bb306a22520e3174be034d91264ad4264754ed35c5f249371e25a30d399",
         "text_lines": [
           0,
@@ -1870,7 +1810,6 @@
         "key": "rooted_stance",
         "name": "Rooted Stance",
         "effects": [],
-        "automation_coverage": "FULL",
         "after": null,
         "text_sha256": "521bbaf3f5124194b74fee8d8b7fd1e801e6a5f1b7298c8a9adcdc25dd2b5b42",
         "text_lines": [
@@ -2069,7 +2008,6 @@
             "on_fail": []
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "c47bf33068b948cab131d315817ca21a2c1aa70185dd82351140e37ce16cfcd3",
         "text_lines": [
           0,
@@ -2134,7 +2072,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "58043f27d857559b37832b823ddf87e95b6d3fe4386d8c285a28fd1811dfd938",
         "text_lines": [
           0,
@@ -2189,7 +2126,6 @@
             "type": "save"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "bdbdbdb93d8711f3cab94972771a50e74ac0bedf44a832653a4331e604411d09",
         "text_lines": [
           0,
@@ -2257,7 +2193,6 @@
             "type": "save"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "88cd831d01c65d3809600530b680ab1655b97d7c93578a95efc539fc7cacf4dc",
         "text_lines": [
           0,
@@ -2462,7 +2397,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "5ad8a5fd8ccb7f21273f5dc928780a28725735f65189006fe827436040f3d2b6",
         "text_lines": [
           0,
@@ -2498,7 +2432,6 @@
         "key": "consume_fear_refine_command",
         "name": "Consume Fear, Refine Command",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "bcce18127d90f818f006a44107c28ad271ba568844c370fc3ea41755426f9423",
         "text_lines": [
           0,
@@ -2583,7 +2516,6 @@
             "type": "extra_damage"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "c0409b6fda587ef3b07bfdc57e78cae820d40f53dec0dbec6ec6f4a37e99a337",
         "text_lines": [
           0,
@@ -2600,7 +2532,6 @@
             "note": "Resolved by combat/ext/thousand_hunger.py: Seed gate, the 1 Devoured Essence payment, the CL 11 end-of-turn expiry and the CL 17 next-roll bonus are all settled at the table, so no line is left for the GM."
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "6864bbb6af62010dd8cedf6ef17eceb09f9f4d262407161b471dbf505596cc8b",
         "text_lines": [
           0,
@@ -3196,7 +3127,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:62"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "a7bbce54a1cac0768958f6de2a855fc0fdac5589f6d98d61855a6bf47ef74107",
         "text_lines": [
           0,
@@ -3298,7 +3228,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "843622f14fa537bb83c21a97816422daa5dfb99d71060497567be7360d2f4aab",
         "text_lines": [
           0,
@@ -3330,7 +3259,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/16_death.md:58"
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "efdf4ff0088463aa3dbaca3d8ee7af935f4ae7ed0b237c592a3a88c9fe8631e7",
         "text_lines": [
           0,
@@ -3644,7 +3572,6 @@
             ]
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "e179752ee97b642ec21f9c79c7682fc2b20a441ef0b0fd358ae93cf0b2f6d291",
         "text_lines": [
           0,
@@ -3732,7 +3659,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "39687d8d7432745be6291f9c8b0e1e701c348c24b965500ff7ffba2015a37420",
         "text_lines": [
           0,
@@ -3750,7 +3676,6 @@
         "key": "afterimage_sway",
         "name": "Afterimage Sway",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "c7ad56ca0cd317b2fa178a9e0df15d7ea090895443aacb3bc58711147c2815d2",
         "text_lines": [
           0,
@@ -4014,8 +3939,7 @@
         "text_lines": [
           0,
           3
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "seal_the_fault_below",
@@ -4116,7 +4040,6 @@
             "recipient_text": "enemies crossing gain a **Burden Mark** (already marked = Strength save or take **`4d8` Bludgeoning** and **Restrained** until your next turn)"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "4dbe8d89107765d9e0129c704b0b5dd5e6c3cac99d37355cbcb563f90adc52fd",
         "text_lines": [
           0,
@@ -4200,7 +4123,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "d6c06883732d7e1c312b9e40c1a57b4150834edde1af55af9f7fff7ec753f26a",
         "text_lines": [
           0,
@@ -4396,7 +4318,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "812d96d5fcad7021e98e58ae9d1e0e41c59c6357770e0573e6d519385ff8709f",
         "text_lines": [
           0,
@@ -4416,7 +4337,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "212b8f2c014c400b3f16f82e6c271e247b8e52fdb91c0a43d7e380d8a5b698d6",
         "text_lines": [
           0,
@@ -4550,7 +4470,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "23cb7c4b3eaa2d599a6e8b2fba33a6480589d3a1b53349fdfd503ea34f3ee453",
         "text_lines": [
           0,
@@ -4561,7 +4480,6 @@
         "key": "layered_bouquet",
         "name": "Layered Bouquet",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "2f8e674a3542478b7ad7c02b85d32d5f59d029778f29aba3966df41189d5af49",
         "text_lines": [
           0,
@@ -4572,7 +4490,6 @@
         "key": "traveling_garden",
         "name": "Traveling Garden",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "a0a5e125c9362c3bc0e321904d789481e4e0f1d779a682f526923b69f7a31768",
         "text_lines": [
           0,
@@ -4673,7 +4590,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "0b8e098303ddc7c029928f585d2cb14391c015f84fc3baf2f6f220871c169887",
         "text_lines": [
           0,
@@ -4727,7 +4643,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "8b62a024615aecdf07f2e908faebe10d2e94fe99b277d5fb5d9eab719381a601",
         "text_lines": [
           0,
@@ -4755,7 +4670,6 @@
         "key": "return_the_grip",
         "name": "Return the Grip",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "c4703bdde872987e3e9712da689b0a8b08f7fe820008890ff8f6fda34d6ee212",
         "text_lines": [
           0,
@@ -4778,7 +4692,6 @@
             "kind": "ten_thousand"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "a318beaf3746d51433ad0b8dc501d352e26f107b16d01e9d3872ca5c3c022bce",
         "text_lines": [
           0,
@@ -4798,7 +4711,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/27_flowing_river.md:96"
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "c5e0bc47403127a577d0f2765e9fb4318a6f97b41ec115757acb4829a6c933f4",
         "text_lines": [
           0,
@@ -4908,7 +4820,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "e74025bde4f4d236fb976efc6171cdb0fa7ee65678ef49a882930f5e58d4c7dd",
         "text_lines": [
           0,
@@ -4967,7 +4878,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "e8c2c77f613e1add26c16d06e87138c90124d1852b9c1281add46e3b0514a3b8",
         "text_lines": [
           0,
@@ -4997,8 +4907,7 @@
         "text_lines": [
           0,
           4
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       }
     ],
     "reviewer": "muse-ember-1.1",
@@ -5056,7 +4965,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "243d847a17963b38d9093c3c6c2913547b009787611e44aa03f5db01309e1d0c",
         "text_lines": [
           0,
@@ -5067,7 +4975,6 @@
         "key": "anchored_passage",
         "name": "Anchored Passage",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "e3e716298f53b12c3efbef9b71a05cd8e660abfdb6fc05d6ddcc3be862656c52",
         "text_lines": [
           0,
@@ -5255,7 +5162,6 @@
             "deferred": true
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "45202ae9d8341001db023ee8c7b03d9e14121ef16b7c22f5b44081ffb231c0ab",
         "text_lines": [
           0,
@@ -5358,7 +5264,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "fd19814321df7311b670eaadf6607c12d009d993571d8586cccdd4cb034e0270",
         "text_lines": [
           0,
@@ -5570,7 +5475,6 @@
             ]
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "b44f9414a69376fe2ce2454872105d98bc869860f834a1820da455f6d63c0fae",
         "text_lines": [
           0,
@@ -5685,8 +5589,7 @@
         "text_lines": [
           0,
           4
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       }
     ],
     "reviewer": "muse-ember-1.1",
@@ -5699,7 +5602,6 @@
         "key": "kinetic_reservoir",
         "name": "Kinetic Reservoir",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "09a59ff6b9f11cda1cc5d6868b4c7f527c7fa0f5823052ca26b2305e5bdc293e",
         "text_lines": [
           0,
@@ -5840,7 +5742,6 @@
         "key": "ten_angle_refraction",
         "name": "Ten-Angle Refraction",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "b89180fe7ccf88aaea07a44d298c05b39e3bfad0816e12e841e934a711f9fcc7",
         "text_lines": [
           0,
@@ -6015,7 +5916,6 @@
             "formula": "pb"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "4dc1063274af8ed973220645968feef1349c2e6f84b674fb3da72221e4bcd5ec",
         "text_lines": [
           0,
@@ -6026,7 +5926,6 @@
         "key": "refraction_of_the_obvious_blow",
         "name": "Refraction of the Obvious Blow",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "2357fcd41fc8fa9d16f0f2bf47f99b71b8d39ba04d7dbfef983feb40e475ce08",
         "text_lines": [
           0,
@@ -6141,7 +6040,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "a0bda193ee26c8ac494ce9d4998e05179e116a6950d74285db7f96737ed30b05",
         "text_lines": [
           0,
@@ -6342,7 +6240,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/31_gravity.md:72"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "9f53eb30890688f2c8dc1791e4ed9fc2136174e62ed3ff3b2e7c145ba8884a21",
         "text_lines": [
           0,
@@ -6441,7 +6338,6 @@
             "origin": "reviewed"
           }
         ],
-        "automation_coverage": "FULL",
         "after": null,
         "text_sha256": "da4e273d697ff38e8631bd1da80cab151b459230c481d04fb1d2ee19a0b74dbe",
         "text_lines": [
@@ -6550,7 +6446,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "77b6f7f17fe25ea368d4736aa7e97f9400dde5b582b43f8964a705e2fd6e94e1",
         "text_lines": [
           0,
@@ -6577,7 +6472,6 @@
             "no_opportunity_attacks": true
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "9a0caf88b99e58161f88ea36f71e607df529f1c2be0a3ba1abff675b43c1a651",
         "text_lines": [
           0,
@@ -6624,7 +6518,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/36_ice.md:66"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "1413c30fd3581a4d321a89f63266e92597aeb3019792d9e29ac5c4504f498575",
         "text_lines": [
           0,
@@ -6897,7 +6790,6 @@
         "key": "current_beyond_the_skin",
         "name": "Current Beyond the Skin",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "01510f5a19989ae104ecdb129033330100163cc5209c9d6473b743a24116ec74",
         "text_lines": [
           0,
@@ -6959,8 +6851,7 @@
         "text_lines": [
           0,
           3
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       }
     ],
     "reviewer": "muse-ember-1.1",
@@ -7040,7 +6931,6 @@
             "type": "state"
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "163bbae15f53808197e2f0baaf28bc50037760664fccb5cad955eca13f2127f6",
         "text_lines": [
           0,
@@ -7160,7 +7050,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "fcb8b17bcad8f35d730cf3ee52cabdb6ae1ae95f3c053395235707f034db46ea",
         "text_lines": [
           0,
@@ -7328,7 +7217,6 @@
             ]
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "c4a92a9de78d862cb234f7d42576f730d8ba6c499738d16152e230b8cc88b9a4",
         "text_lines": [
           0,
@@ -7346,7 +7234,6 @@
         "key": "iron_bone_internal_method",
         "name": "Iron-Bone Internal Method",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "880adaf38f61bd98088480815ea59906376c64128b2fb0cd5c9f0da4c396806d",
         "text_lines": [
           0,
@@ -7397,7 +7284,6 @@
             "evidence": "APP/authority/bible/02_aspects_of_the_dao/46_metal.md:61"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "ffdaf3c99617c280f857d455925f778002692b00b4533d44c07d020a24643ca2",
         "text_lines": [
           0,
@@ -7498,7 +7384,6 @@
             ]
           }
         ],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "4245e9eb9f86d345d4d7651a3bfbdd47d6c0813bd5eba70fb6529b9234225028",
         "text_lines": [
           0,
@@ -7920,7 +7805,6 @@
             "recipient_text": "- **Quicksand Gate *(Action, 60 ft, 10-ft square, 1 min, 1 CP)*:** Turn Sand Terrain into **Deep Sand**—enemies entering/starting turn make a Str save or become **Buried** (repeat Str save at end of turn)"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "91ba2cb57afb340171be8bd5186a305fe6e3c885a03e57b9a6929a1324db9b89",
         "text_lines": [
           0,
@@ -7948,7 +7832,6 @@
         "key": "quick_thievery",
         "name": "Quick Thievery",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "70e19f5b1d1ee2a051526cba2638cf96147cf492c976605418b3e21e0d64c5e1",
         "text_lines": [
           0,
@@ -8036,7 +7919,6 @@
             "all_creatures": true
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "fc8089a813d48ef027fbeb74dfb84e1c1e93af17d54b157b2548a6fb25e3aa3c",
         "text_lines": [
           0,
@@ -8277,7 +8159,6 @@
             "origin": "model_v2"
           }
         ],
-        "automation_coverage": "FULL",
         "text_sha256": "bce0f26766e809bb44fa928a6592afeee125f382f1d8c54fcb8d1f258507c040",
         "text_lines": [
           0,
@@ -8633,7 +8514,6 @@
         "key": "foundation_weather_field",
         "name": "Foundation Weather Field",
         "effects": [],
-        "automation_coverage": "RIDERS_ONLY",
         "text_sha256": "fb6dea1b55016a0fd8a2536b608829f210935a97ef6cfbecc3d40df4e84e3246",
         "text_lines": [
           0,
@@ -8644,7 +8524,6 @@
         "key": "storm_birth",
         "name": "Storm Birth",
         "effects": [],
-        "automation_coverage": "RIDERS_ONLY",
         "text_sha256": "8bd6d65cd9875f22ef9edd5f824783028201057f92a886894b466b13f2cb72b6",
         "text_lines": [
           0,
@@ -8734,7 +8613,6 @@
         "key": "borrowed_consequence",
         "name": "Borrowed Consequence",
         "effects": [],
-        "automation_coverage": "FULL",
         "text_sha256": "8620ac28e6cffe88972bf02d38979670f000274d89c2e963d0a41d30600402ee",
         "text_lines": [
           0,
@@ -8749,8 +8627,7 @@
         "text_lines": [
           0,
           5
-        ],
-        "automation_coverage": "FULL"
+        ]
       },
       {
         "key": "twofold_waning",
@@ -25687,8 +25564,7 @@
               }
             ]
           }
-        ],
-        "automation_coverage": "CORE_WITH_RIDERS"
+        ]
       },
       {
         "key": "mobile_barrage",
@@ -25715,8 +25591,7 @@
               }
             ]
           }
-        ],
-        "automation_coverage": "FULL"
+        ]
       }
     ]
   },
@@ -25942,8 +25817,6 @@
         "key": "creeping_lethargy",
         "name": "Creeping Lethargy",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "8e357af909b48f3b2839cd7c413e6112fe90604fa11f08eade54db648499c236",
         "text_lines": [
           0,
@@ -25955,8 +25828,6 @@
         "key": "disorienting_darkness",
         "name": "Disorienting Darkness",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "829532e65dc6f32921ec659ce7d625849fda675f5fca945f5574d600a3b8ed21",
         "text_lines": [
           0,
@@ -25975,8 +25846,6 @@
         "key": "eclipse_of_the_black_sun",
         "name": "Eclipse of the Black Sun",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "a951366e74bf9029856e600e3226d3a297635e3d9827e7ade6df0fe944a888a6",
         "text_lines": [
           0,
@@ -25988,8 +25857,6 @@
         "key": "midnight",
         "name": "Midnight",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "963b5a9000816503bba6c03612905ebe6f7eb9da3775959439ab8c6075437016",
         "text_lines": [
           0,
@@ -26008,8 +25875,6 @@
         "key": "domain",
         "name": "Court of Endless Night",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "5ea671de60055dd07d67fbf40135cba4e086b894a924a595406dd5782c382a7f",
         "text_lines": [
           0,
@@ -26022,8 +25887,6 @@
         "key": "shadow_step",
         "name": "Court of Endless Night: shadow step",
         "effects": [],
-        "riders": [],
-        "automation_coverage": "CORE_WITH_RIDERS",
         "text_sha256": "212345a2cdcdd083ba8bd1ebc36d0c5d81ec4eabd6a330834ede3714ab76f3f2",
         "text_lines": [
           0,

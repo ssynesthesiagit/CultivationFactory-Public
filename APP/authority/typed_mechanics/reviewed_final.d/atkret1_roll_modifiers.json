@@ -41,7 +41,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -270,7 +269,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": null,
    "answers": [
     {

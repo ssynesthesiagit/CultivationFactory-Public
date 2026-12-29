@@ -71,7 +71,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "range": {
     "kind": "feet",
@@ -127,7 +126,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_turn",
    "once_group": "verdant_response",
    "free": true,
@@ -305,7 +303,6 @@
     "requires_mark": "Growth Mark",
     "mark_count": 3
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -460,7 +457,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -571,7 +567,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -712,7 +707,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -814,8 +808,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_VERDANT_GROWTH_SEED_THORN_STRIKE": {
    "text_sha256": "189a21895f2c32abe30a4b05da4de6c6ea17ba31242e7503935cc656a67597b6",
@@ -908,8 +901,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.warleader.standards#ironclad_line": {
    "text_sha256": "ce95b48adf02b2ccc4d52c5a97e1dac17f786baa3f4eda74ac50e07091f37955",
@@ -941,7 +933,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "offered_as": [
     "Standard"
    ],
@@ -983,7 +974,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "offered_as": [
     "Standard"
    ],
@@ -1023,7 +1013,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "area": null,
    "offered_as": [
     "Standard"
@@ -1091,8 +1080,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.sovereign_erasure_arts#heaven_emptying_lance": {
    "text_sha256": "f25a0ef15a9863a1228b858fc9bb40529191e7f7dc251c54fe4d02b4fef16055",
@@ -1199,7 +1187,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1273,8 +1260,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.core_void_nullification#void_prison": {
    "text_sha256": "c6e9dda22b2db89fe115861cab9587de411441372074d0796ea4aaa235ac3b55",
@@ -1354,8 +1340,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#unmake_barrier": {
    "text_sha256": "0eb541ef5ade6c50d11c8b419b6dfdc89e11641a5bc4979493cc89329a6f41bb",
@@ -1442,8 +1427,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_field": {
    "text_sha256": "83926ee6b4ed026b13474cb75d1431c343e16b2da5e5e6c0dcefbe2351f7a63e",
@@ -1606,8 +1590,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.void_ward_reaction_when_you_ally_within_30_ft_takes_damage_1_cp_stamina": {
    "text_sha256": "36266c3174a06e4e1e03bdc54af8133e12f11714b0812b92f2ae5f9bb0325604",
@@ -1715,8 +1698,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.sovereign_erasure_arts#ten_thousand_empty_needles": {
    "text_sha256": "97a1fa2cbb47a61c810151ab5dcd9f85c9410f969434c9c223b87e84994e0fd0",
@@ -1854,7 +1836,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1961,7 +1942,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1997,7 +1977,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Hollow Path Step",
@@ -2080,8 +2059,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.cost_denying_needle_barrier_gnaw": {
    "text_sha256": "1c1f64e08d1bfb7e252544f7c0397aa34e11d9282e4a30262abb26a84c1c9aed",
@@ -2120,7 +2098,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2465,8 +2442,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_shell": {
    "text_sha256": "7a320439d0b5a5845bf9faadead8a61672e8fdc31cdb085617e4a63192ac03ba",
@@ -2566,8 +2542,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

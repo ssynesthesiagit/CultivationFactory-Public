@@ -17,8 +17,7 @@
    "duration": {
     "kind": "instant"
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "MUSIC_BASE_KEEP_THE_MEASURE": {
    "text_sha256": "6c552327ac7d61f470ddf42120f15489ad95a2dd4e8b839329c31aaf24ddd8d0",
@@ -167,8 +166,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp": {
    "text_sha256": "c039786d2f2d664fc5d91b4b939407a32db90ada66742511108b0c5e24a21f5d",
@@ -339,8 +337,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#ankle_strike": {
    "text_sha256": "34e7caa85fe8247dc694d08e0f4902125cc7b9e5b144874f2ca1a87f4da1feed",
@@ -392,8 +389,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.expert_feint_feint": {
    "text_sha256": "d8230dfd6a29a3c0eb2ffcd217629fe97172b805a65dfe7c8bbb459f6fb76fba",
@@ -418,7 +414,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -491,8 +486,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.fatal_opening_feint": {
    "text_sha256": "9d0f8502ffe42002c56fe111f1d1c2ef8643b56d799978fe2b4e9536ddf3ecaa",
@@ -516,8 +510,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_FENCING_FEINT": {
    "text_sha256": "9738955683daa86206ed50b84c5291f3c4a4f21241e4e99efb079654496446d4",
@@ -575,7 +568,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -646,7 +638,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -720,8 +711,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.greater_feint_feint_expend_focus": {
    "text_sha256": "7c86efc37cacdff487994b8ed7909ba853a861cd70cc24f0bf48ae850b9537ae",
@@ -776,8 +766,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.core_needle_arts#meridian_sealing_bind": {
    "text_sha256": "d465b36af7dafc8e6d088b0d1da099e01631725e254bba0aea9255d44ceb56e0",
@@ -881,8 +870,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.sovereign_duelist_techniques#no_space_between_thought_and_steel": {
    "text_sha256": "0c88eddbe528e54ef36555dba9a08ae374182c4663a4123b3e6fc47354059355",
@@ -907,7 +895,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1005,8 +992,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.the_one_opening_beneath_heaven_duelist_single_target_execution": {
    "text_sha256": "6454b91aef3e62e7de4b529b1353931c094e8d75b88e93236ac9850549a91832",
@@ -1169,7 +1155,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Duelist Single-Target Execution",
     "Nascent Soul"
@@ -1198,7 +1183,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1298,8 +1282,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.the_piercing_needle.guard_thrust_arts#vacuum_cut": {
    "text_sha256": "081975c8aa9a8b895cd8a0c2d284c4150dcdb66e51f2e89f6dc2a62dac71aa07",
@@ -1370,7 +1353,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1428,8 +1410,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.force_mantle_anchored_passage_rising_step#anchored_passage": {
    "text_sha256": "e3e716298f53b12c3efbef9b71a05cd8e660abfdb6fc05d6ddcc3be862656c52",
@@ -1453,7 +1434,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1579,8 +1559,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.clinging_anchor_anchor_augment_1_cp_conc_1_min": {
    "text_sha256": "19be303fe99b4af781fe1db14dde9894caac6445a6a13b94d722d0dec9ceb3e6",
@@ -1650,8 +1629,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_FORCE_CUSHION_THE_BLOW": {
    "text_sha256": "3595f86bd0254a40de736cc29689a6391532c86bd77a1917d942e982c15e240b",
@@ -1722,8 +1700,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#force_wall": {
    "text_sha256": "59b64547c592050f304daec108dde9896a342977d6ca35b66cd8347769c751ab",
@@ -1786,8 +1763,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#heaven_crushing_palm": {
    "text_sha256": "fd19814321df7311b670eaadf6607c12d009d993571d8586cccdd4cb034e0270",
@@ -1887,7 +1863,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1912,8 +1887,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#kinetic_reservoir": {
    "text_sha256": "09a59ff6b9f11cda1cc5d6868b4c7f527c7fa0f5823052ca26b2305e5bdc293e",
@@ -1989,8 +1963,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.compression_field_pressure_pin_force_wall#pressure_pin": {
    "text_sha256": "e8c2c77f613e1add26c16d06e87138c90124d1852b9c1281add46e3b0514a3b8",
@@ -2073,8 +2046,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage#rebounding_passage": {
    "text_sha256": "64873ea7d8405cd2d2d140eda5d3b2eb5b0c3769b83ae38fd534920676d761f9",
@@ -2135,8 +2107,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.barriers_counters_movement#recoil_ward": {
    "text_sha256": "b7bc61d35436d65a8dc40c4ffb1af5c2232d393bbdabb8c5aec4c72d02af2aab",
@@ -2193,8 +2164,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_FORCE_REFUSE_THE_MOVEMENT": {
    "text_sha256": "9b7c95e534d6486850cf99ece063db9fba79959bbaa3e632c8e1b67b698f99f8",
@@ -2282,8 +2252,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.returning_impact_counter_augment": {
    "text_sha256": "2e68ec9de8f3e23e74f034935582b07945fe691ee710a2d09d14182e36955b06",
@@ -2376,8 +2345,7 @@
     "concentration": false
    },
    "target": null,
-   "name": "Returning Impact *(Counter Augment — Rides Counterpressure)*",
-   "automation_coverage": "FULL"
+   "name": "Returning Impact *(Counter Augment — Rides Counterpressure)*"
   },
   "tianxia.talent.force.force_mantle_anchored_passage_rising_step#rising_step": {
    "text_sha256": "e383cafa8cad4b4f955e57344cf182d1e737ac1f4a6b86667c6f1b3649bd2cef",
@@ -2403,7 +2371,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2586,8 +2553,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.barriers_counters_movement#single_breath_foothold": {
    "text_sha256": "1488684b60674c49269761e8df4820e915250c88259ba44114c8de2dcc1834a0",
@@ -2639,8 +2605,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.heaven_crushing_palm_unanswerable_rampart_ten_thousand_rebounds#ten_thousand_rebounds": {
    "text_sha256": "b686260e844d6f04624404da5602e7420fa6728be29c7841d07cf282060bd77b",
@@ -2753,8 +2718,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#borrowed_treasure": {
    "text_sha256": "842658b0026abdb5748b406448596914094688c195ac3b7e4ef51b52b5e95b94",
@@ -2862,8 +2826,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#cloud_skipping_step": {
    "text_sha256": "df65a026e0ed8fb570f83181297961c77ec4f169c5b955eef67755d537537769",
@@ -2914,7 +2877,6 @@
     "text": "Until the end of your current turn"
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3045,8 +3007,7 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.monkey_style.high_branch_guard_reaction": {
    "text_sha256": "d8f70ab6d1bc3c4833179d90cc901893da685a7020bb87b13d22d34b62e2646f",
@@ -3096,8 +3057,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_MONKEY_STYLE_LAUGHING_STAFF_AND_BORROWED_WEAPON": {
    "text_sha256": "ce776748a0d04e910b1b35c77246cb4aa8f3d5c7fe53670b08e5e418d83d1413",
@@ -3122,8 +3082,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances#mirror_monkey_technique": {
    "text_sha256": "dec08f932c32e61175f53176cca6c2859ae931ca1bb26bea38f5ed9863524963",
@@ -3250,8 +3209,7 @@
    },
    "target": {
     "kind": "enemy"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.monkey_style.mischievous_feint_bonus_action": {
    "text_sha256": "756c18440c18e2f3f78889b1b7ee5e8a79f747719e0866fea0badd5226e5bcc3",
@@ -3317,8 +3275,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_MONKEY_STYLE_MONKEY_GRIP": {
    "text_sha256": "df9ab0f0a6c324ae588b2044297c2884acf6e9abfd42df397b2bfd11788518fb",
@@ -3340,8 +3297,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.monkey_style.snatch_and_scatter_finish_1_stamina_cp": {
    "text_sha256": "f8f073b57718520215cc80d0a21f5d7a8f72f2a26d97fc22ceba9cc6dd94c3b5",
@@ -3393,8 +3349,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.monkey_style.cloud_skipping_step_staff_of_the_laughing_sage#staff_of_the_laughing_sage": {
    "text_sha256": "4245e9eb9f86d345d4d7651a3bfbdd47d6c0813bd5eba70fb6529b9234225028",
@@ -3561,8 +3516,7 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#ambush_from_below": {
    "text_sha256": "945fa69e6d05f9f02260f4864196485d1b427c5a5689dccff80e1f4bd5ccfbb1",
@@ -3648,7 +3602,6 @@
      "origin": "model_v2"
     }
    ],
-   "automation_coverage": "FULL",
    "cost": [
     [
      {
@@ -3716,8 +3669,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.court_of_the_second_silhouette_domain": {
    "text_sha256": "30e22b8078da8a02f7423c32b916ffd04325f29da344320a3d53766625ac000d",
@@ -3880,8 +3832,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.core_shadow_arts#seize_the_second_body": {
    "text_sha256": "6167b4f90bc500dc6ccedf9c70eca98ea7eb7afa1a27873abd3ea7c29edacb14",
@@ -4025,8 +3976,7 @@
    },
    "target": {
     "requires_mark": "Shadow Mark"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.shadow.sovereign_silhouette_techniques#sever_the_second_silhouette": {
    "text_sha256": "0f6690d1132961f642c01bd13348546fd42ec45b3dbb88bd6619e55b6e6c5a3d",
@@ -4116,7 +4066,6 @@
    "target": {
     "requires_mark": "Shadow Mark"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -4220,8 +4169,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_bind": {
    "text_sha256": "fa9d5e613b59acfa948a8d706e0cb62054e06681ab5810ddb7e9cb79e9958544",
@@ -4299,8 +4247,7 @@
     "kind": "enemy",
     "requires_mark": "Shadow Mark",
     "requires_condition": "shadowed"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.shadow.core_shadow_arts#shadow_doppelganger": {
    "text_sha256": "c0e8a27797e4463bd0cb84e48094219e6da1e95bfe6956e4f5d6b18008437e89",
@@ -4337,8 +4284,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_exchange": {
    "text_sha256": "363eec91c4468f7aced68644da8e91c0b3c68c0c9cfaabf99af23656ffd6ab23",
@@ -4375,8 +4321,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_mantle": {
    "text_sha256": "63ca452387923ae0f2c5bdc58b0068072be675b0b08187a8368baa8fc60a524f",
@@ -4462,7 +4407,6 @@
      "duration": "concentration"
     }
    ],
-   "automation_coverage": "FULL",
    "cost": [
     [
      {
@@ -4598,7 +4542,6 @@
    },
    "target": null,
    "name": "Shadow-Sovereign Incarnation *(Phantom Subterfuge Apex — Shadow-Step)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4723,8 +4666,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#two_shadows_crossing": {
    "text_sha256": "023d32409ea12d9f97fb93a15cf6329ae472db035917c71ced80e44a96b05220",
@@ -4763,7 +4705,6 @@
      }
     ]
    },
-   "automation_coverage": "FULL",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -4831,8 +4772,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "TAL_SHADOW_WILLING_CREATURE": {
    "text_sha256": "5d7e77bccfdce248b5879938e0da28ce5ab2ddebf8f244e1973de9c33349de2d",
@@ -4875,8 +4815,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.sovereign_silhouette_techniques#world_of_living_shadows": {
    "text_sha256": "02dad74e0cf0264fcca10c6aaa8c4faa2ff60d5e3596668fe5f93061f85809fc",
@@ -5069,7 +5008,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -5097,7 +5035,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5206,8 +5143,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#destructive_domain_court_of_the_last_impact": {
    "text_sha256": "ae16696c7fd545a0a2f4a1783f82bac7039afbff28bd64b893e10e0955f900e6",
@@ -5309,7 +5245,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5459,7 +5394,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -5598,8 +5532,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.destruction.unmaking_pressure_blast_type": {
    "text_sha256": "638491d139ff00b38f2271485eb7997318d3b88cb157d72e3e9efe37f33ed9d0",
@@ -5677,8 +5610,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.destruction.blast_types#withering_break": {
    "text_sha256": "a7a9f48cb07511def8f57fbe78a4e9ab69f330a965879b27832c18f190aa9641",
@@ -5741,8 +5673,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.disease.coughing_breath_1_cp_on_fever_seed_hit": {
    "text_sha256": "9144f4c6f0d49362616418366e124ad476be2170dfa1db814f2cc89cdb79c680",
@@ -5919,8 +5850,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.disease.infection_of_the_cultivation_breath_quarantine_citadel#infection_of_the_cultivation_breath": {
    "text_sha256": "90570badf6cc8013935ebad3e6354d81a1eb352a8e048bf6af5b1fae1d8be35f",
@@ -6008,7 +5938,6 @@
    "target": null,
    "min_cp_cost": 1,
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Forbidden",
     "Nascent Soul"
@@ -6083,7 +6012,6 @@
    },
    "target": null,
    "min_cl": 5,
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#thousand_symptom_plague": {
@@ -6228,7 +6156,6 @@
    },
    "target": null,
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -6403,8 +6330,7 @@
     "concentration": true
    },
    "target": null,
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath": {
    "text_sha256": "526bbd26de6a42b53ce3a4756240529283198ffc6265bf4742f9085f6fb03ab3",
@@ -6562,8 +6488,7 @@
    "target": {
     "kind": "creature",
     "text": "Up to PB allies within 30 feet"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.music.choruses_echoes_counter_harmonies#shared_measure": {
    "text_sha256": "526bbd26de6a42b53ce3a4756240529283198ffc6265bf4742f9085f6fb03ab3",
@@ -6605,8 +6530,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.music.core_concertos_heart_sound_palace#soul_stirring_refrain": {
    "text_sha256": "4c84fe914f325f1ff8c6a8ce32e46bc873a9c2bf9fe00967c32329872c3b34ba",
@@ -6707,8 +6631,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.music.harmonic_meridian_opening_war_song#war_song": {
    "text_sha256": "eed12ca0c1cbc5f584216b311a906d7dceb7bcedb067c729ff0521660f1402a7",
@@ -6798,8 +6721,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp": {
    "text_sha256": "6789f7d4bf3f028bbbdbe46b26e206989240177d3a8e3d8d7139730ad922dae6",
@@ -6950,8 +6872,7 @@
     "amount": 1,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.poison.venom_sovereign_incarnation_apex_attrition#virulent_presence": {
    "text_sha256": "e396ca26f806b988065c87c638d3d5a45b230bc13d4e4f11f009e7485273d596",
@@ -7075,8 +6996,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.radiance.foundation_exorcism_dawn_arts#dawn_step": {
    "text_sha256": "89bba3075ec9bf06aff437bd57ee04b7cc20fa8a1e0405a35aa595a1a6d3e93d",
@@ -7129,8 +7049,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.radiance.expose_false_form_mark_revelation_1_cp_on_dawnmark": {
    "text_sha256": "e34da49e98bb367fe82a88a085223d9117db72f3ccd242205f05e5ce865363aa",
@@ -7215,8 +7134,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.radiance.heavenly_radiance": {
    "text_sha256": "c3451878c5faf35d4dc136531571fee72d2850eace644d5a3d4c78b409909b13",
@@ -7391,7 +7309,6 @@
    },
    "target": null,
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7804,8 +7721,7 @@
    },
    "target": {
     "text": "One willing creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.shadow.clinging_silhouette_imprint_1_cp": {
    "text_sha256": "c06f1befef162affd104ddecda6a005888d7232f82ceb75896ae1b794b76e4f2",
@@ -7830,7 +7746,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -7978,8 +7893,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.lingering_trace_imprint_1_cp": {
    "text_sha256": "0a3b92f8e1fe0faa91f807b2d311e2614a5de17f01c832984ec5422bebbd970e",
@@ -8022,8 +7936,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.shadow_fang": {
    "text_sha256": "1d0b1cbce35ce54da72dfd673011be31c49fe8fd68ab0cd3975faa3b376947bd",
@@ -8119,8 +8032,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.shadow.shadow_ambush_binding_lurks#shadow_lurk": {
    "text_sha256": "bf276cb51972c8ee9e69d3c0a9bc2fc91afe497a2d04b38642ce60b647b8addb",
@@ -8241,8 +8153,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.silhouette_veil_bonus_action_conc_1_min_2_cp": {
    "text_sha256": "db81645fb3fcec46ddd3627e3fc9fbeb6743a078de59ed9dbcc1eca5bab2d192",
@@ -8322,8 +8233,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.force.immovable_anchor_pressure_sense#pressure_sense": {
    "text_sha256": "ca3f275b5fc4e8b2d17cd97a6df4ce340cda1a212093c141f5e4dba9cafef2cf",
@@ -8345,8 +8255,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.shadow.core_shadow_arts#long_road_between_lanterns": {
    "text_sha256": "53d01725289f5a1a934442bd6063e048c3ddfec645573b7c895f59ea255ffa0e",
@@ -8406,8 +8315,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   }
  }
 }

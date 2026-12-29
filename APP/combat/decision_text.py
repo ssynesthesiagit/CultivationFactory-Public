@@ -733,15 +733,11 @@ def build_decision_text(engine: Any, context: dict, prompt: dict, actors: dict, 
     unresolved_cost = bool(re.search(r"\bCP\b", str(cost)) and not pool)
     printed = plain(text)
     limits = "\n".join(line for line in printed.splitlines() if re.search(r"Use Limit:|once|only one|cannot|no more than|per round|per turn", line, re.I))
-    riders = row.get("riders") or []
-    effects = row.get("effects") or []
     notes = []
     if str(context.get("checkpoint", "")).startswith("TYPED:D20_PENDING"):
         notes.append("This table asks before the d20 is rolled. It applies the bonus to an ally's roll or the penalty to an enemy's roll automatically.")
     if unresolved_cost:
         notes.append("The printed resource cost is not compiled for this prompt; the table does not charge that cost automatically.")
-    if riders or any(e.get("type") in ("rider", "recorded_modifier") for e in effects):
-        notes.append("Some printed effects are recorded for the GM; the table does not apply those effects automatically.")
     if row.get("option_labels") and not prompt.get("choice") and not metadata.get("selected_mode"):
         selected = int(row.get("option") or 0)
         labels = row["option_labels"]

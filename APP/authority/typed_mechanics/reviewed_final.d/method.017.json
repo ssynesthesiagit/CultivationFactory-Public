@@ -78,8 +78,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.017.great_circulation_split_the_paving": {
    "text_sha256": "479ba8f7096af01413cddede04433818f530435db043452366a04e349747c821",
@@ -103,7 +102,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

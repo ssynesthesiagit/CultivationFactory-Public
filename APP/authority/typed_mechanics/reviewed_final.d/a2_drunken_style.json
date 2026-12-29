@@ -41,8 +41,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.drunken_style.staggering_shove_borrowed_momentum#borrowed_momentum": {
    "text_sha256": "8b5b5b5fc89a4783b6f68c52cc6895c2310ef9ac716bcb2975dbc7e9e15b87f3",
@@ -131,8 +130,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_DRUNKEN_STYLE_WRONG_HAND_STRIKE": {
    "text_sha256": "8608a7a38ce348911fbe37cf94d7f7dd14b1c8693f1ece48c79116fafd37ac4e",
@@ -151,7 +149,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

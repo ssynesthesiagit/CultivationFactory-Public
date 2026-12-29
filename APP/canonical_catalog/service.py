@@ -10,7 +10,8 @@ from typing import Any, Callable, Mapping
 from app.core import FoundryError
 from aspect_component_authority import build_aspect_automatic_component_authority
 from combat.realm_bands import REALMS
-from rule_files import rule_json
+from factory_authoring.body_refining_variants import authored_insights
+from rule_files import rule_json, rule_sha256
 
 
 CANONICAL_STATUS = "CAT3_P1R_CANONICAL_CATALOG_SOURCE_READY_FOR_INDEPENDENT_REVIEW"
@@ -18,38 +19,6 @@ AUTHORITY_RELATIVE_PATH = Path("catalog_authority") / "cat3" / "generated" / "ca
 EXPECTED_SCHEMA = "Tianxia.CAT3.CanonicalCatalogAuthority.v1"
 EXPECTED_ASPECTS = 85
 REALM_ENTRY_CL = dict(REALMS)
-
-
-def _authored_insights() -> list:
-    """Body Refining supplements. A stale authority pin is a build error, surfaced by name, never an empty list.
-
-    This is the strict lookup: it is called only where a Body Refining Insight id is resolved, so the
-    named build error cannot break an unrelated character's catalog (BRS1F25 lead review).
-    """
-    try:
-        from factory_authoring.body_refining_variants import authored_insights
-
-        return authored_insights()
-    except ValueError as exc:
-        raise FoundryError(
-            "CANONICAL_BODY_REFINING_PIN_STALE",
-            "The Body Refining version authority does not verify against its pinned hash or source. Update the pin in factory_authoring/body_refining_variants.py to the checked-in authority.",
-            details={"cause": str(exc), "authority": "authority/Tianxia_Body_Refining_Variants_R1.json"},
-            status_code=500,
-        ) from exc
-
-
-def _supplement_listing() -> list:
-    """Body Refining supplements for a catalog listing, or none while the authority pin is stale.
-
-    A listing serves every character's Grow screen, so it must not fail over a Body Refining build
-    error: the CAT3 records are still served, the supplements are simply absent, and get_insight keeps
-    naming CANONICAL_BODY_REFINING_PIN_STALE whenever a Body Refining Insight is actually looked up.
-    """
-    try:
-        return _authored_insights()
-    except FoundryError:
-        return []
 
 
 def _normalize_name(value: str) -> str:
@@ -89,6 +58,33 @@ def structural_realm_requirement(predicate: Mapping[str, Any], talent: Mapping[s
                         ("clause_id", "alternative_id", "scope", "source_provenance"))):
             matches.append(REALM_ENTRY_CL[realm])
     return matches[0] if len(matches) == 1 else None
+
+
+def _printed_catalog(document):
+    """Each entry's words come from the printed rules; the catalogue file holds none."""
+    from bible_sections import STORE_PATH, section_store
+    from factory_authoring.insight_sources import insight_body
+    app = STORE_PATH.parents[2]
+    rules = rule_json(app / "authority/typed_mechanics/rules_text.json")
+    sections = section_store(STORE_PATH)
+    for row in document["aspects"] + document["talents"] + document["insights"]:
+        row["source_provenance"]["source_file_sha256"] = rule_sha256(app / row["source_provenance"]["source_path"])
+    for row in document["aspects"]:
+        row["full_exact_source_text"] = sections[row["source_provenance"]["source_path"]]["1"]["text"]
+    for row in document["talents"]:
+        row["full_exact_source_text"] = text = rules[row["canonical_talent_id"]]
+        row["full_description"] = text.partition(row["exact_heading"])[2].strip("\n #")
+    for row in document["insights"]:
+        row["raw_source_record"]["full_rules_text"] = insight_body(rules[row["record_id"]])
+    for row in document["aspect_base_ability_authority"]:
+        row["full_description"] = rules[row["candidate_record_id"]]
+    for row in document["automatic_base_abilities"]:
+        if key := row.get("description_id"):
+            row["full_description"] = rules[key]
+    for aspect in document["aspects"]:
+        for row in aspect["automatic_base_abilities"] + aspect["resolved_automatic_base_abilities"]:
+            row["player_rules_text"] = rules[row["candidate_record_id"]]
+    return document
 
 
 def _base_ability_row(row: dict[str, Any]) -> dict[str, Any]:
@@ -143,7 +139,7 @@ class CanonicalCatalogAuthorityService:
             self._loaded = cached
             return cached
         try:
-            document = rule_json(self.authority_path)
+            document = _printed_catalog(json.loads(self.authority_path.read_bytes()))
         except (OSError, json.JSONDecodeError) as exc:
             raise FoundryError(
                 "CANONICAL_CATALOG_AUTHORITY_INVALID",
@@ -282,7 +278,6 @@ class CanonicalCatalogAuthorityService:
             "unresolved_acquisition_talent_count": counts.get("unresolved_acquisition_talents", 0),
             "fencing_alias_target": data["alias_to_id"].get(_normalize_name("Fencing")),
             "harvesting_alias_target": data["alias_to_id"].get(_normalize_name("Harvesting and Gathering")),
-            "authority_commitment_sha256": data["document"]["registry_commitment_sha256"],
             "raw_catalog_preserved": True, "owner_projection_ready": True,
         }
 
@@ -316,7 +311,6 @@ class CanonicalCatalogAuthorityService:
                 "source_path": row["source_provenance"].get("source_path"),
                 "source_hash": row["source_provenance"].get("source_file_sha256"),
                 "source_anchor": row["source_provenance"].get("source_anchor"),
-                "source_record_commitment_sha256": row.get("record_commitment_sha256"),
             },
         )
         result["automatic_base_ability_package"] = deepcopy(row.get("automatic_base_ability_package") or {
@@ -392,7 +386,7 @@ class CanonicalCatalogAuthorityService:
         # Source-backed supplements fill missing printed records, never replace
         # an existing CAT3 Insight or alter its prerequisites.
         existing = data["insight_by_id"]
-        supplements = [row for row in _supplement_listing() if row["canonical_insight_id"] not in existing]
+        supplements = [row for row in authored_insights() if row["canonical_insight_id"] not in existing]
         rows = [
             self._insight_row(row, include_full=True)
             for row in [*data["insights"], *supplements]

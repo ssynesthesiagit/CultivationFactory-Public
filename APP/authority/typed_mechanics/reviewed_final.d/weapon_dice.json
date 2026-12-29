@@ -106,8 +106,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.body.sun_piercing_bow_body.feature.sun_chasing_line": {
    "area": {
@@ -222,7 +221,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "replaces_attack": 1
   },
   "tianxia.subpath.body.still_water_draw_body.feature.one_breath_three_horizons": {
@@ -363,7 +361,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "replaces_attack": 2
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.crescent_reaping_circle": {
@@ -532,7 +529,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "replaces_attack": 1,
    "range": {
     "kind": "self"

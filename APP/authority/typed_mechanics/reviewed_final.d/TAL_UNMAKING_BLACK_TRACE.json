@@ -309,8 +309,7 @@
    },
    "target": {
     "text": "One creature or object you can see"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

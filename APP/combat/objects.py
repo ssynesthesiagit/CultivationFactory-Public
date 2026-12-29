@@ -362,7 +362,7 @@ def object_actions(info: dict[str, Any]) -> list[Any] | None:
                 else (row.display_name if row is not None else "Unarmed Strike"))
         base = {"typed": {"effects": [{"type": "object_attack", "count": int((attack or {}).get("count") or 1)}],
                           "object_weapon": dict(typed["weapon"]), "object_weapon_source": _id, "object_weapon_group": group, "object_melee": not typed.get("range_ft"), "mundane": typed.get("mundane"),
-                          "numbers": dict(typed.get("numbers") or {}), "duration": {"kind": "instant"}, "riders": [],
+                          "numbers": dict(typed.get("numbers") or {}), "duration": {"kind": "instant"},
                           "source": "object_attack", **({"aspect": typed["aspect"]} if typed.get("aspect") else {})},
                 "expected_damage": 0, "player_only": True, "object_attack": True, "basic": True,
                 "description": f"Use your Action to make {name} attacks against a reachable object or structure, applying its defenses and damage rules."}

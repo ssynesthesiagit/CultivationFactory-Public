@@ -14,7 +14,6 @@
    "cost": null,
    "duration": null,
    "target": null,
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "range": null,
@@ -74,8 +73,7 @@
    "target": {
     "kind": "any_creature",
     "text": "One legal workpiece"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.bell_ringing_body_shot_meridian": {
    "text_sha256": "281836240dfe02904515672ae2a23ac0114e2f41208fed5c0788d3e1a7b727a5",
@@ -164,8 +162,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#driving_heel": {
    "text_sha256": "1995b44a405287b74aabe7c3fe220b2cfcb64e7f851dc16c59665286b90ade1a",
@@ -266,8 +263,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#rising_knee": {
    "text_sha256": "53dc3cde08edcbd29b590867f1787a9026132b49c29794b69a9c85321be28667",
@@ -364,8 +360,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#wrist_trapping_hand": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -459,8 +454,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351",
-   "automation_coverage": "FULL"
+   "text_sha256": "f0f02748dafa8accee44be653050eaa0821fbbb11aad6d3f20d4f70ad52f8351"
   },
   "tianxia.talent.iron_fist.iron_forearm_guard_reaction_0_cp": {
    "text_sha256": "0c9f9498d684b13980a2b636a903cee2f0bbd7bdd097602ab0dfc865c9be1ced",
@@ -502,8 +496,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.empty_palm_stops_the_blade_guard_prereq_iron_forearm_guard_expend_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -660,7 +653,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "7bb0da2f8fe42df001b1c04c18cb682504ed8dd998d91d589f6437e40fd662e5",
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.iron_fist.fists_ring_like_bells_action_15_ft_cone_expend_focus": {
@@ -785,8 +777,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.meridian_sealing_palm_meridian_expend_focus_on_hit_vs_opened_foe": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -986,8 +977,7 @@
      }
     ]
    },
-   "text_sha256": "24d5a8bd2fc03f21478b21fb2576fd37a364ca42989e06b6250fbffb002074f9",
-   "automation_coverage": "FULL"
+   "text_sha256": "24d5a8bd2fc03f21478b21fb2576fd37a364ca42989e06b6250fbffb002074f9"
   },
   "tianxia.talent.iron_fist.meridian_lock_meridian_prereq_meridian_sealing_palm": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1030,7 +1020,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "9ce41f9d59ed2985c3463ea90159f96ca7c7077c6a8b9a805463b2b83f31db87",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1337,8 +1326,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "9975838e01a124b3b47d094953893bc5830e17b5bd119735ce8a3845f350f726",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "TAL_IRON_FIST_FLOWING_COMBINATION": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1431,7 +1419,6 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "text_sha256": "01c2021f14cc914f3d4f0c81b14076c4297a432faef65edc8267fca3e92ca6d6",
-   "automation_coverage": "FULL",
    "use_limit": null
   },
   "TAL_IRON_FIST_HAMMER_AND_ANVIL_RHYTHM": {
@@ -1519,8 +1506,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "7d0ab6ef4691b5b75c5aee43e72fa978463088f55452d40a98e3a8569517ecc6",
-   "automation_coverage": "FULL"
+   "text_sha256": "7d0ab6ef4691b5b75c5aee43e72fa978463088f55452d40a98e3a8569517ecc6"
   },
   "TAL_IRON_FIST_CRANE_STEP_COMBINATION": {
    "text_sha256": "ac000d23a23e6ece08de0044c64dff5f8ad6b9a02f1f09e822fca080c82e1079",
@@ -1595,8 +1581,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.iron_fist_breaks_the_weapon_guard_meridian_prereq_empty_palm_stops_the_blade_reaction_expend_focus": {
    "text_sha256": "578c753deb28c1d8f66beb013a15bfb72aae067ff54f3951323e6ef337c8d5c7",
@@ -1627,7 +1612,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Strike the attacker",
@@ -1704,8 +1688,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.iron_fist.form_talents_apply_1_form_per_unarmed_strike#iron_elbow_clinch": {
    "text_sha256": "326a96aac7d6e69f10af77c93cb9309edaf344329ae9dd4d4dec07481f4c6b74",
@@ -1784,8 +1767,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "SMOKE_BASE_SMOKE_RESPONSES": {
    "text_sha256": "c77834b1a6d7339acefee7b9fc9f379753ce492543e2803b6e5c89fa6bb93e7d",
@@ -1831,7 +1813,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Slip the Chimney Path",
@@ -1923,8 +1904,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

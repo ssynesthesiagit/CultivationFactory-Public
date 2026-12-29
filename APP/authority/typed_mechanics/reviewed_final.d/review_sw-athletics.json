@@ -111,7 +111,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Volley",
     "Nascent Soul"
@@ -243,7 +242,6 @@
     "kind": "ranged",
     "special_attack": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -327,8 +325,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#hook_the_giant_s_knee": {
    "text_sha256": "74f03ba19264b5ca1f1e3c30161d62fc81cd1fbe37c6fb0114b85003dd9b4daf",
@@ -410,8 +407,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.splitting_step_low_chop_movement_hew#low_chop": {
    "text_sha256": "293b39f35aee76abb0e8ed4085d43685fdf9d79a94072f62b78491c6a4f3a86c",
@@ -558,8 +554,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.headsman_s_mandate_execution": {
    "text_sha256": "e3a62fa2ad2b7e51beec7d007012b1ffcc55f94df48f9a510ec532d9f14e32dd",
@@ -697,7 +692,6 @@
     "kind": "melee",
     "special_attack": true
    },
-   "automation_coverage": "FULL",
    "replaces_attack": true,
    "range": {
     "kind": "feet",
@@ -788,8 +782,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#sever_the_standard": {
    "text_sha256": "bb82d78a6f3259a14ea1d5c18ea5204cae1f739c72bb46f1a1c7015db65d5274",
@@ -890,7 +883,6 @@
     "text": "an enemy banner, command focus, or war drum",
     "requires_state": "commanding"
    },
-   "automation_coverage": "FULL",
    "weapon_delivery": {
     "family": "axe",
     "kind": "melee",
@@ -1252,8 +1244,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.moon_cleaver_return_one_axe_opens_the_gate": {
    "text_sha256": "00befbf0d22d41012a041784894aecdb3542ea2fe5e2a2034c5cb4fda2673332",
@@ -1287,7 +1278,6 @@
     "kind": "thrown",
     "special_attack": false
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Moon-Cleaver Return",
@@ -1546,8 +1536,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.law_of_the_falling_tree_biting_wheel_kata_hew": {
    "text_sha256": "02e2a2c653fc89434afd632b5fef0e36d93a3cd5e557d18a27f58714ccdfc161",
@@ -1742,7 +1731,6 @@
    "notes": [
     "Not typed in this row: Biting Wheel Kata (authority/bible/02_aspects_of_the_dao/05_axes.md:142)."
    ],
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Law of the Falling Tree",
@@ -1988,7 +1976,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": null,
    "range": null,
    "area": null,
@@ -2027,7 +2014,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "replaces_attack": true,
    "range": {
     "kind": "reach",
@@ -2127,7 +2113,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Authority",
     "Split",
@@ -2209,8 +2194,7 @@
    },
    "notes": [
     "Not typed in this row: Returning Axe Line (authority/bible/02_aspects_of_the_dao/05_axes.md:102)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility#root_hewing_passage": {
    "text_sha256": "65c644f3ba791bc1dfdba3f8a1d9fcfab3ae93d98b77e67d408fe47738da204b",
@@ -2300,7 +2284,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -2345,7 +2328,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Tumbling Recovery: roll",

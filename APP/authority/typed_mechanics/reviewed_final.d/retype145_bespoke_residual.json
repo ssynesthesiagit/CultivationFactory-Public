@@ -112,8 +112,7 @@
     "concentration": false
    },
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   }
  }
 }

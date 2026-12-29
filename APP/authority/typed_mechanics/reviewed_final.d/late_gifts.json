@@ -2,7 +2,6 @@
  "schema": "TianxiaFoundry.ReviewedFinalMechanics.v1",
  "mechanics": {
   "tianxia.subpath.body.adamant_thunderbolt_body.feature.ground_the_ward": {
-   "automation_coverage": "FULL",
    "text_sha256": "01cd4fed7f0fd00ed3c853b2e4b566284317c1d4117b3e7e8a0670a233be1fb9",
    "activation": {
     "economy": "passive",
@@ -99,7 +98,6 @@
    ]
   },
   "tianxia.subpath.body.adamant_thunderbolt_body.feature.lightning_strikes_the_breach": {
-   "automation_coverage": "FULL",
    "text_sha256": "112ee217a49f778e0c845962c3b27a055dd2d06e2c0977cdf03bdc36b26ba1d0",
    "activation": {
     "economy": "passive",
@@ -157,7 +155,6 @@
    ]
   },
   "tianxia.subpath.body.black_thorn_demon_body.feature.a_forest_in_every_wound": {
-   "automation_coverage": "FULL",
    "text_sha256": "ef8970410a2a8d38644f22c28a6cc66897419ff48605eb0ced0f57826d894263",
    "activation": {
     "economy": "reaction",
@@ -341,11 +338,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.bojutsu.feature.between_the_ends": {
-   "automation_coverage": "FULL",
    "text_sha256": "5e028d9bf7be4dd921e52baf2e926d4ce096d878c296e401795913d7c8eba387",
    "activation": {
     "economy": "passive",
@@ -554,8 +549,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.bone_monarch.feature.shared_marrow": {
    "text_sha256": "df0a9415533a641b34695e0bc946e28ddcde841976afb132d17f76b5e83e3ff8",
@@ -644,11 +638,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.bone_monarch.feature.the_throne_walks": {
-   "automation_coverage": "FULL",
    "text_sha256": "4826083e961f0471b09cd3dc44893878fadda952c25cc1d999fc56e50b7ce1cd",
    "activation": {
     "economy": "passive",
@@ -723,7 +715,6 @@
    ]
   },
   "tianxia.subpath.body.drunken_fist.feature.pass_the_cup": {
-   "automation_coverage": "FULL",
    "text_sha256": "44dc352c865892c423eee416e3015c448c036ca8014ed9e9d8f5ac14f0a0c2ad",
    "activation": {
     "economy": "passive",
@@ -810,7 +801,6 @@
    "options": []
   },
   "tianxia.subpath.body.drunken_fist.feature.wrong_foot": {
-   "automation_coverage": "FULL",
    "text_sha256": "a31bc69e1c0380666e21cc41d5a8d8ec6cec9a41ed0161bc7ec02cdc8ca4e3c8",
    "activation": {
     "economy": "passive",
@@ -1017,8 +1007,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.eight_gates_of_the_heaven_defying_body.feature.eight_doors_slam_shut": {
    "text_sha256": "a9d7e0f68733499acb4c76d44855d604a623768e17733a346df9f5a234b2b721",
@@ -1135,8 +1124,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.five_viscera_immortal_furnace.feature.medicine_on_the_breath": {
    "text_sha256": "d9ac6091f66b043819534a3fd56badddc9354e31e7696ac6be6870da937d3cc1",
@@ -1240,11 +1228,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.five_viscera_immortal_furnace.feature.the_outer_circuit": {
-   "automation_coverage": "FULL",
    "text_sha256": "b8d753cf6227d437a6f5f91ac82703d5a40a8fb40396643094fe6de4a562aac4",
    "activation": {
     "economy": "passive",
@@ -1402,7 +1388,6 @@
    "options": []
   },
   "tianxia.subpath.body.flesh_crucible.feature.a_fistful_of_soldiers": {
-   "automation_coverage": "FULL",
    "text_sha256": "705931f228cdf9beec182c977f6746be5b00e92071189e0b3cd6f3d58d697d2f",
    "activation": {
     "economy": "passive",
@@ -1505,11 +1490,9 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.goruden.feature.a_thousand_golden_faces": {
-   "automation_coverage": "FULL",
    "text_sha256": "aaaad28c3161bde3bbb3ca2f01cacabbc8d208b525ad77c664c9a8ead3b31da1",
    "activation": {
     "economy": "reaction",
@@ -1797,8 +1780,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.learn_from_the_wound": {
    "text_sha256": "8d0d67a9ff981a0221d3bf070143cd2447f85fe3af565793be95e912b025f0ad",
@@ -1927,11 +1909,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.heaven_answering_adaptive_body.feature.outgrow_the_lesson": {
-   "automation_coverage": "FULL",
    "text_sha256": "6c2a9c446302ceca0644b017f0df5a1936285618350ff46e150165aa0f5dd2d7",
    "activation": {
     "economy": "passive",
@@ -2224,8 +2204,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.heaven_binding_chain_body.feature.reel_in_the_prison": {
    "text_sha256": "2e83bec44ab66ac7b23f45f1fe8126c9d42c9dd3de29dd7cecf2d7886541c768",
@@ -2315,8 +2294,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.a_second_mouth": {
    "text_sha256": "2cf3b0411d5c229c94db707181a154de08eea4204bc4a9226dd48df9a5704873",
@@ -2367,11 +2345,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.heaven_devouring_maw_body.feature.chew_the_elements_together": {
-   "automation_coverage": "FULL",
    "text_sha256": "48ce81538ff0012a10e6d597615983824a00f3e3b00b3234dbc30636cbb24873",
    "activation": {
     "economy": "passive",
@@ -2671,8 +2647,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.heaven_thunder_drum_body.feature.the_answering_beat": {
    "text_sha256": "2806722bd18994692cdc1ce70cf6af385fda05d84132a0d1d28cd73a0d015027",
@@ -2745,11 +2720,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.hundred_beast_scripture.feature.shed_the_skin": {
-   "automation_coverage": "FULL",
    "text_sha256": "e5a598c841293b29d160c8b55f8ce8fec91a8f34e45fe040c61307981003f815",
    "activation": {
     "economy": "passive",
@@ -3236,11 +3209,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.hundred_hand_battle_mandala.feature.seven_spokes_of_the_wheel": {
-   "automation_coverage": "FULL",
    "text_sha256": "892ae9a2029e9aeddd6248274634f336d62403510a4f2bd461c4c9cb8e9148c6",
    "activation": {
     "economy": "passive",
@@ -3562,8 +3533,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.hundred_venom_body.feature.draw_the_poison": {
    "text_sha256": "93306310d303a5072cf50c153794ceb9a46c4ce4c4cedea1d4e112bba1f1d1db",
@@ -3690,8 +3660,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.hundred_venom_body.feature.three_sovereigns_at_war": {
    "text_sha256": "fbcbfd5fcb91ec02907b9f3468604ddfcd8a61de779f301707772a86264c33d6",
@@ -3806,11 +3775,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.iron_shirt.feature.a_bell_without_a_clapper": {
-   "automation_coverage": "FULL",
    "text_sha256": "9fe19282b92c720155eba5593b74859c33566a4d8594daf92dee77bea3eace74",
    "activation": {
     "economy": "passive",
@@ -3944,8 +3911,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.jigoku.feature.scars_that_open_inward": {
    "text_sha256": "4ba7687fed0f0fa50080d4c96930d0d0fe7c76e021d8471520352bf0c094ee25",
@@ -4065,8 +4031,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.jigoku.feature.swallow_the_furnace": {
    "text_sha256": "f3e9fca639414f515106efd496bde21532c2765528d1dec8421bdc1312bca076",
@@ -4166,11 +4131,9 @@
      }
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.jujutsu.feature.borrow_the_charge": {
-   "automation_coverage": "FULL",
    "text_sha256": "072bba7ce26d67ca2b1bcd782a74e334042eff40221c32e3386a93c364347220",
    "activation": {
     "economy": "passive",
@@ -4295,7 +4258,6 @@
    ]
   },
   "tianxia.subpath.body.jujutsu.feature.offer_the_sleeve": {
-   "automation_coverage": "FULL",
    "text_sha256": "d3bd5e55ab996bfbfdb1f3814584208e6c5a25c728d5195eb78d86d5f4668320",
    "activation": {
     "economy": "passive",
@@ -4659,11 +4621,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.karate.feature.the_instant_before": {
-   "automation_coverage": "FULL",
    "text_sha256": "58bbffd84b17fc801ba5f60339c9365492bd81393c7bea19c36ccd04a342c9a1",
    "activation": {
     "economy": "reaction",
@@ -4780,8 +4740,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.kensei.feature.five_cuts_in_the_scabbard": {
    "text_sha256": "f10493925fcfbe69b45278dbd8575340ed3a92d598eb4901813325c6caf21618",
@@ -5075,8 +5034,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.kukishin.feature.leave_the_soul_behind": {
    "text_sha256": "828ed084e13cd4c4aea07b408c10feb052f23882b0c28d52d9570ac4b2cd3322",
@@ -5196,11 +5154,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.kukishin.feature.the_space_between_ribs": {
-   "automation_coverage": "FULL",
    "text_sha256": "b1411f570a23ae8ff8a069825b65d568b46d74298342e5de3661c8066ed94cb1",
    "activation": {
     "economy": "passive",
@@ -5346,7 +5302,6 @@
    ]
   },
   "tianxia.subpath.body.mantis_style.feature.cut_at_the_weakest_joint": {
-   "automation_coverage": "FULL",
    "text_sha256": "676dd9d7a1c535e4cd9034ba8bd8bc74680ba040836c0cf057cc99c95d334d9a",
    "activation": {
     "economy": "passive",
@@ -5578,7 +5533,6 @@
    ]
   },
   "tianxia.subpath.body.mantis_style.feature.the_second_hook": {
-   "automation_coverage": "FULL",
    "text_sha256": "9c9774513c32c2d2b4807b8548e9b431a787389d946bdb45eb9e5687954896b8",
    "activation": {
     "economy": "passive",
@@ -5632,7 +5586,6 @@
    ]
   },
   "tianxia.subpath.body.nine_star_meridian_body.feature.a_star_in_reserve": {
-   "automation_coverage": "FULL",
    "text_sha256": "9b465c17ea582a2f0fee31097923a5710c0f4fad0ebc62ac502b636c0daa4a2f",
    "activation": {
     "economy": "passive",
@@ -5829,8 +5782,7 @@
      "own": "Reserved Star"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.oni_blood.feature.bite_the_mask": {
    "text_sha256": "b9f48e0fa5f55eaef4fa8bef55ca81eb1416bae62e158d12dca7a1f129b9343f",
@@ -5898,8 +5850,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.oni_blood.feature.the_hunger_changes_hosts": {
    "text_sha256": "79167b3dad65a83742598d632e8d5583823e2eef36be8991e58210048cff5ea6",
@@ -6090,8 +6041,7 @@
      "foe_is": "bloodied"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.leave_the_ashes_running": {
    "text_sha256": "b94f7ef96d8fc4901dda4163d31810fc7fa9562d6d45b416684ef09d98984978",
@@ -6166,8 +6116,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.phoenix_rebirth_body.feature.nest_of_living_coals": {
    "text_sha256": "24185de55a06478ae28ff2100313decd647bdff6083d4ec0d6cf51f78912611c",
@@ -6297,8 +6246,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.returning_heaven_momentum_body.feature.keep_the_change": {
    "text_sha256": "6f108ccf665285bbcf7e025bfc1fd91a232f980e17f746d2fbce77887cbefc27",
@@ -6358,8 +6306,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.returning_heaven_momentum_body.feature.the_road_doubles_back": {
    "text_sha256": "c6fa653efb607a3fe0e2ecb88e19c8b6366e5d446b42c2f6d154b7898f6000fc",
@@ -6591,8 +6538,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.ryujin.feature.ride_the_fork": {
    "text_sha256": "9582ffa65d259f81d93835e1adb0420e7c1d83b1921417883bd89b9e726f077e",
@@ -6709,8 +6655,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.ryujin.feature.thunder_follows_lightning": {
    "text_sha256": "cc1893375ee866620b3a7d1b1f2bac618c731a1b794e249fde478a1bc5ba5476",
@@ -6850,11 +6795,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.seven_coiled_serpent_spine.feature.unwind_the_spine": {
-   "automation_coverage": "FULL",
    "text_sha256": "25aab1cf2d977bb9179f497f15f000ed031b1f0bcd37d593ed195dc2e51958ef",
    "activation": {
     "economy": "passive",
@@ -6969,7 +6912,6 @@
    ]
   },
   "tianxia.subpath.body.seven_coiled_serpent_spine.feature.wind_around_the_prey": {
-   "automation_coverage": "FULL",
    "text_sha256": "fbfc75d43fd42da2e7ae47a02b64f181569134b42f4212688854a52cd09fb5ee",
    "activation": {
     "economy": "passive",
@@ -7126,11 +7068,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.shinobi.feature.the_wrong_assassin": {
-   "automation_coverage": "FULL",
    "text_sha256": "75378ca0715b7c2b225f4f35b8a00169c967b8d6bed0d91e616d3084037936b4",
    "activation": {
     "economy": "reaction",
@@ -7270,7 +7210,6 @@
    ]
   },
   "tianxia.subpath.body.sky_treading_tendon_school.feature.climb_the_falling_man": {
-   "automation_coverage": "FULL",
    "text_sha256": "4d916690c4d8ca301d6a1edd9cdd261beea8487f91f1da4260c609d34952c383",
    "activation": {
     "economy": "passive",
@@ -7432,11 +7371,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.still_water_draw_body.feature.cut_across_the_wake": {
-   "automation_coverage": "FULL",
    "text_sha256": "dec474ff400957962532c9a722b42a2cb7e98d84890e6c09937ec26472dc2bc0",
    "activation": {
     "economy": "passive",
@@ -7667,11 +7604,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.stone_fist.feature.find_the_mortar": {
-   "automation_coverage": "FULL",
    "text_sha256": "1fc150708a8d096cbbc3590eb0e47951dc8b7247585e2a5ce66bc5f877faa3e7",
    "activation": {
     "economy": "passive",
@@ -7731,7 +7666,6 @@
    ]
   },
   "tianxia.subpath.body.stone_fist.feature.through_the_breach": {
-   "automation_coverage": "FULL",
    "text_sha256": "c411f7595bcd11844cee43885ea3fd0534e8f81706343923224fa3ffae7319db",
    "activation": {
     "economy": "passive",
@@ -7916,8 +7850,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.sumo.feature.straw_boundary": {
    "text_sha256": "3e88ac612cd2d0f14959b89bde99758b3d897b44c5dc5c1a1b69bb4102c30eea",
@@ -8048,8 +7981,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.body.sun_piercing_bow_body.feature.a_constellation_drawn_taut": {
    "text_sha256": "b1bbed2eba6f2779d25b3fba775b8e674563052168a32779946d46a6b4e75c34",
@@ -8099,8 +8031,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.sun_piercing_bow_body.feature.nail_the_horizon": {
    "text_sha256": "0a77d894c36917ab1d0f6fb6d67b2fbf197d026fa7c82c38763ea98d3a2a2f7a",
@@ -8140,11 +8071,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.the_empty_skin_feeds": {
-   "automation_coverage": "FULL",
    "text_sha256": "a0dcf4825358a925395448674cd1ebf34a7ccfeb1379b3f1d08e949eb1af3082",
    "activation": {
     "economy": "passive",
@@ -8332,7 +8261,6 @@
    ]
   },
   "tianxia.subpath.body.ten_thousand_parasite_vessel.feature.the_shell_hatches": {
-   "automation_coverage": "FULL",
    "text_sha256": "2cb849ebb150f30e6f94951eaa94e70a9ff848e0e72c6c8c63ca2423b943ea8f",
    "activation": {
     "economy": "passive",
@@ -8579,11 +8507,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.thousand_eyed_calamity_body.feature.the_last_eye_shuts": {
-   "automation_coverage": "FULL",
    "text_sha256": "571821a98393c5b26efa5148ef66cc726af8872aef70f616144c292eaa0186b1",
    "activation": {
     "economy": "passive",
@@ -8796,7 +8722,6 @@
    ]
   },
   "tianxia.subpath.body.thousand_fold_steel_body.feature.quench_both_faces": {
-   "automation_coverage": "FULL",
    "text_sha256": "be443c78fc3cfcd92980575232572a688f7f196c2e5d8f1e8264e09ee0702c30",
    "activation": {
     "economy": "passive",
@@ -9154,11 +9079,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.vermilion_gate_guardian_body.feature.bar_the_four_roads": {
-   "automation_coverage": "FULL",
    "text_sha256": "445ea9e7f19ad9e1b8aa490eb97d7ff450365c75f705dea8b2e6ad84d899ca10",
    "activation": {
     "economy": "passive",
@@ -9276,7 +9199,6 @@
    "options": []
   },
   "tianxia.subpath.body.vermilion_gate_guardian_body.feature.the_posts_are_paired": {
-   "automation_coverage": "FULL",
    "text_sha256": "61d6c1c4d62aaad99cc6e657db6acd0fde7312109da8310a5d8d81e8cd1da138",
    "activation": {
     "economy": "passive",
@@ -9314,7 +9236,6 @@
    "options": []
   },
   "tianxia.subpath.body.white_elephant_sovereign_body.feature.remember_the_raised_hand": {
-   "automation_coverage": "FULL",
    "text_sha256": "0718388c194799817b1c2c73db31372d5f5088552ee9ebf8be1f4fefefea099e",
    "activation": {
     "economy": "passive",
@@ -9555,11 +9476,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.the_reed_bends_back": {
-   "automation_coverage": "FULL",
    "text_sha256": "0e6c21032541854990a4d9302733606945a465ca9ca8bee8eb9ce74a36eddf38",
    "activation": {
     "economy": "passive",
@@ -9640,7 +9559,6 @@
    ]
   },
   "tianxia.subpath.body.white_heron_crescent_body.feature.two_banks_of_the_river": {
-   "automation_coverage": "FULL",
    "text_sha256": "c9a3322a810dfa26356af63c3e9abb7482d5630efb9692e27f1392b444f76019",
    "activation": {
     "economy": "passive",
@@ -9712,7 +9630,6 @@
    ]
   },
   "tianxia.subpath.body.yamabushi.feature.beneath_the_falls": {
-   "automation_coverage": "FULL",
    "text_sha256": "c1943e0f16ddac6f332c9034337b6cb523e222488bfa511b5af38a72cc3aa83a",
    "activation": {
     "economy": "passive",
@@ -9908,11 +9825,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.abyssal_depths_cultivator.feature.the_moon_between_its_jaws": {
-   "automation_coverage": "FULL",
    "text_sha256": "c73ff74b74efe5a70bfa939a523d1bd83ee426b9de79967101d8a8043505c3e4",
    "activation": {
     "economy": "passive",
@@ -10129,8 +10044,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.alchemical_cultivator.feature.medicine_in_the_smoke": {
    "text_sha256": "c3988b6062f4aec190403f5cce929cc34af087317fe32fff05aeff0c31819571",
@@ -10430,8 +10344,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.alchemical_cultivator.feature.the_cauldron_boils_over": {
    "text_sha256": "c2e93815fe058f11a03c5bd57add685baef9d1df532d437d519d3c9eb512370e",
@@ -10631,8 +10544,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.artifact_cultivator.feature.the_empty_slot_answers": {
    "text_sha256": "7775800be2559d492eee0a24aa8a49a9ccc4afd2a8e95af5e233b866515a285b",
@@ -10692,11 +10604,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.artifact_cultivator.feature.treasures_in_conjunction": {
-   "automation_coverage": "FULL",
    "text_sha256": "6acc6be7ee214d7d4d5b16c950434168499d9869defd2bee227c30a76cd028d9",
    "activation": {
     "economy": "passive",
@@ -10884,8 +10794,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.banner_cultivator.feature.take_up_the_standard": {
    "text_sha256": "7cb13236da593d5185f3c8fb3e3d371aabb82d01940e25f9bf495be392b81df7",
@@ -10976,7 +10885,6 @@
    "options": []
   },
   "tianxia.subpath.qi.bell_tower_cultivator.feature.give_the_intruder_a_bell": {
-   "automation_coverage": "FULL",
    "text_sha256": "773f121c3db90f332f7cb0eef3047680c5a735775ec35761ce97c1a9956aca10",
    "activation": {
     "economy": "passive",
@@ -11147,11 +11055,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.a_mouth_in_every_current": {
-   "automation_coverage": "FULL",
    "text_sha256": "718a7997276a78d3d233e733f9fb04f07578788ce1094adf668bad6f804f934e",
    "activation": {
     "economy": "passive",
@@ -11357,11 +11263,9 @@
      "prefer": "all"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.the_moon_waits_for_the_second_pulse": {
-   "automation_coverage": "FULL",
    "text_sha256": "739e155ee226f1e64d63b9a1c9f0dcf33c2cdb125631ceee3356c9acda548907",
    "activation": {
     "economy": "passive",
@@ -11438,7 +11342,6 @@
    "options": []
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.the_wound_signs_again": {
-   "automation_coverage": "FULL",
    "text_sha256": "80a96a0322eeb1eb1ab176bbf80a2445d21261a4daab45527db7eaaf0721a10a",
    "activation": {
     "economy": "passive",
@@ -11509,7 +11412,6 @@
    "options": []
   },
   "tianxia.subpath.qi.bloodline_cultivator.feature.blood_recognizes_blood": {
-   "automation_coverage": "FULL",
    "text_sha256": "32e308b61fc6beaeddaacfc1fddb7f425481981d3927500b93ddd8630a7a0c85",
    "activation": {
     "economy": "passive",
@@ -11802,11 +11704,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.calamity_banner_cultivator.feature.the_procession_takes_up_the_cry": {
-   "automation_coverage": "FULL",
    "text_sha256": "c8ad7e712d8b4be10c4296a01066579b050c98c40d8e14d0857bad99947f2685",
    "activation": {
     "economy": "passive",
@@ -12094,7 +11994,6 @@
    "options": []
   },
   "tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.refine_it_on_the_way_down": {
-   "automation_coverage": "FULL",
    "text_sha256": "92137b5e3d861b5b59bef31a70a6e6a10717f8856d00a4066d4ce91a13ee75e6",
    "activation": {
     "economy": "passive",
@@ -12162,7 +12061,6 @@
    ]
   },
   "tianxia.subpath.qi.calamity_devouring_tribulation_vessel.feature.two_disasters_meet": {
-   "automation_coverage": "FULL",
    "text_sha256": "0fd3a4d9c157990a03a9bd174895b8636d0e1c224ad0cbc51268e7bf760e55e0",
    "activation": {
     "economy": "passive",
@@ -12330,8 +12228,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.calligraphy_cultivator.feature.the_last_stroke_of_heaven": {
    "text_sha256": "eb6c91a60dcc75a2101b920f858ad27c16f8ad0318b0ba8490f655fd75e80f7e",
@@ -12436,8 +12333,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.cinder_heart_cultivator.feature.a_hearth_in_every_hand": {
    "text_sha256": "5fd8cf147fbf017275b9100c72fa3c1ce083a77c65ce42b84bfc05e2db070565",
@@ -12598,11 +12494,9 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.cinder_heart_cultivator.feature.borrowed_ember": {
-   "automation_coverage": "FULL",
    "text_sha256": "775c6ba4eab60ce16d8ca4a47edd170a43f11210b2a095c3aa03551246142eaa",
    "activation": {
     "economy": "passive",
@@ -12723,8 +12617,7 @@
      "option": "Carrying a creature"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.cloud_walker.feature.empty_the_sky": {
    "text_sha256": "a5e19b2244a219bbf5bfbd46dcf1512bc1f50b1c82b8f38132965dcefd76c76f",
@@ -12789,8 +12682,7 @@
      },
      "while": "cloud_immortal"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.cremation_cinder_heart.feature.fire_finds_the_missing_page": {
    "text_sha256": "152283dff3dfc82d6bf9f1589fb0a0ca4ab802c8af4ae2216004a9577cef4604",
@@ -12854,11 +12746,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.cremation_cinder_heart.feature.kindle_the_prison": {
-   "automation_coverage": "FULL",
    "text_sha256": "9bb514aba0fb2c0b15dd1997717b67dd1bde983bced6fdc9090caf7f34cb526c",
    "activation": {
     "economy": "passive",
@@ -13031,8 +12921,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.culinary_cultivator.feature.seconds_for_the_front_line": {
    "text_sha256": "03be6dc40f21c8ede0e9b17bb39b382f7b236182693d582dca99a9618cb86608",
@@ -13188,11 +13077,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.the_fourth_pillar": {
-   "automation_coverage": "FULL",
    "text_sha256": "b929eadf71b7b84529e19ebada97233f997328f98cfc2df324fa7ec393d49427",
    "activation": {
     "economy": "passive",
@@ -13228,7 +13115,6 @@
    ]
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.write_along_the_chain": {
-   "automation_coverage": "FULL",
    "text_sha256": "7044cdbf6ff61686231f83257a4113f37ddd44e7eb770301a7e8dcb3f0be8b36",
    "activation": {
     "economy": "bonus_action",
@@ -13438,11 +13324,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.the_king_walks_the_cellblock": {
-   "automation_coverage": "FULL",
    "text_sha256": "033b30f2ebecac56d9d82b0f4fd16eea49b5413fce79056e8bbb3d99d807c391",
    "activation": {
     "economy": "passive",
@@ -13669,8 +13553,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.devil_heart_second_furnace.feature.the_devil_pays_the_difference": {
    "text_sha256": "235476b675e77a4812444e12d530fef5163497161d95660e56be4c718d0b4fa5",
@@ -13767,11 +13650,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.divination_cultivator.feature.both_ends_of_the_thread": {
-   "automation_coverage": "FULL",
    "text_sha256": "e9d87c52dd855e529e47ac288843e8596aca6dad230c946f679b875a8183a9b2",
    "activation": {
     "economy": "passive",
@@ -13903,11 +13784,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.dragon_vein_geomancer.feature.lay_the_road_as_you_go": {
-   "automation_coverage": "FULL",
    "text_sha256": "7ffb24dc74583b1403794f959d3fa3c73255ff637c9002f9e7486dd920e459ce",
    "activation": {
     "economy": "passive",
@@ -13983,7 +13862,6 @@
    ]
   },
   "tianxia.subpath.qi.dragon_vein_geomancer.feature.the_province_moves_as_one": {
-   "automation_coverage": "FULL",
    "text_sha256": "578a4e0e61e57243b582f7134950ad5e0c7edb98a2e08178aa2741b6d7c9d839",
    "activation": {
     "economy": "passive",
@@ -14176,11 +14054,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.dream_qi_cultivator.feature.pass_the_waking_cup": {
-   "automation_coverage": "FULL",
    "text_sha256": "4aa235bdd4ac613d972adbd7710c03e3499bccc50fe8275954226a96ea011311",
    "activation": {
     "economy": "passive",
@@ -14347,11 +14223,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.dust_cultivator.feature.grit_in_the_seams": {
-   "automation_coverage": "FULL",
    "text_sha256": "4de2cdd534e2412c343b9c0677bb46edc5bf99c6733be7b2c3303321e89e73ed",
    "activation": {
     "economy": "passive",
@@ -14531,7 +14405,6 @@
    ]
   },
   "tianxia.subpath.qi.emotion_cultivator.feature.one_heart_beats_for_many": {
-   "automation_coverage": "FULL",
    "text_sha256": "c04ddc5ee2e7406e6bfa703c7b61704b031abfb3cf2acc8a8549bf3c4db1934d",
    "activation": {
     "economy": "passive",
@@ -14628,7 +14501,6 @@
    "options": []
   },
   "tianxia.subpath.qi.emotion_cultivator.feature.relief_is_contagious": {
-   "automation_coverage": "FULL",
    "text_sha256": "081b8be923c051bd467eaadea750547d10219525deb9ab3239f5edfe67e896e6",
    "activation": {
     "economy": "passive",
@@ -14940,11 +14812,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.empyreal_administrator.feature.the_guard_draws_the_saber": {
-   "automation_coverage": "FULL",
    "text_sha256": "356516d81d2e2265678d02174c492f9856c9d27401fda7452698d87dcdd42bf5",
    "activation": {
     "economy": "passive",
@@ -15006,7 +14876,6 @@
    ]
   },
   "tianxia.subpath.qi.five_elements_cultivator.feature.five_hands_of_one_body": {
-   "automation_coverage": "FULL",
    "text_sha256": "7175b59e062034bdd5518917d0352c4a863d8c4a5d8b910343450d7d28b495de",
    "activation": {
     "economy": "passive",
@@ -15174,7 +15043,6 @@
    ]
   },
   "tianxia.subpath.qi.five_elements_cultivator.feature.the_wheel_turns_itself": {
-   "automation_coverage": "FULL",
    "text_sha256": "05b0c56723d5e09ec170fca5916e1f3c9d4e55bc525cfb0b060de52efcccba78",
    "activation": {
     "economy": "passive",
@@ -15242,7 +15110,6 @@
    ]
   },
   "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.cut_down_the_next_standard": {
-   "automation_coverage": "FULL",
    "text_sha256": "2d46f6ef3ce47cd7b06c06bde014a522a2e3389c29a2a4299b6b3f5e02041f55",
    "activation": {
     "economy": "passive",
@@ -15334,11 +15201,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.go_stone_cultivator.feature.sacrifice_at_the_cutting_point": {
-   "automation_coverage": "FULL",
    "text_sha256": "79e3e806c1cacad8dbe1c5a247e58c17afceab337ec0147f5d257459e83eee97",
    "activation": {
     "economy": "passive",
@@ -15472,11 +15337,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.harvest_cultivator.feature.graft_the_rootstock": {
-   "automation_coverage": "FULL",
    "text_sha256": "327d6d7b7ef2354a553710aacef6eece595825e53d0c7417531c0a6e95c794bd",
    "activation": {
     "economy": "passive",
@@ -15795,8 +15658,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.heart_stealing_emotion_cultivator.feature.a_court_for_every_heart": {
    "text_sha256": "148c413425daf26ffa47bffc238efc0cd9f33612065f54193b1cabdd9d7cae39",
@@ -15865,8 +15727,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.heart_stealing_emotion_cultivator.feature.pick_the_lock_with_its_own_key": {
    "text_sha256": "f55c111b25da4236b3851753c6ceeba3acbc1c27c6e4fb5dc222eae55033b1eb",
@@ -15973,11 +15834,9 @@
      "applies_to": "target"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.hearthfire_cultivator.feature.a_place_by_the_fire": {
-   "automation_coverage": "FULL",
    "text_sha256": "6373f61c370dfa8a301a35ca0182c2cc1000e403eef88797739262956dff2301",
    "activation": {
     "economy": "passive",
@@ -16164,8 +16023,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.strike_the_fault": {
    "text_sha256": "4631e2fb6c6087e3759c9241f835fdfac893fe6b8a29098abd85aa41d539f768",
@@ -16263,8 +16121,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.the_crater_rings_again": {
    "text_sha256": "da02bd3c8907f98b91137855bad746d28f59bb0e03dffaf49aa999076ab6c090",
@@ -16337,8 +16194,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.empty_the_cauldron": {
    "text_sha256": "876433e4bff611df2b0970911db5355e15fdb61a14227948dc621100b30fc343",
@@ -16426,8 +16282,7 @@
      "distance_ft": 90
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.heaven_devouring_black_cauldron.feature.season_the_shell": {
    "text_sha256": "6ba7869032b468fcb1e6ffd39211c72e37a12dd7fb30798eaa64e294fda4e7bf",
@@ -16473,11 +16328,9 @@
      "within_ft": 30
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.heaven_splitting_conceptual_severance.feature.cut_along_the_fold": {
-   "automation_coverage": "FULL",
    "text_sha256": "9de867297becc533706a76f6412c78789b31b851162e592f681704d830febe65",
    "activation": {
     "economy": "passive",
@@ -16613,8 +16466,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.flash_between_seals": {
    "text_sha256": "50f4043a0e82d15b2e8e1ce5e15100b708f472c46046703d27e97f25d959d4b3",
@@ -16705,8 +16557,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.nine_bolts_one_sentence": {
    "text_sha256": "7436fe88ae384886ad43fa94c60c3788cd6b3ea9eb2b7b829e04612640fde8b2",
@@ -16768,11 +16619,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.hidden_thunder_draw_saber_cultivator.feature.catch_the_thunder_in_the_sheath": {
-   "automation_coverage": "FULL",
    "text_sha256": "dfc0b9e2ecff3efc80f5aaad9c32190050581aea6223aeb4218bb6d483039fbd",
    "activation": {
     "economy": "passive",
@@ -16888,7 +16737,6 @@
    ]
   },
   "tianxia.subpath.qi.hidden_thunder_draw_saber_cultivator.feature.the_duel_lasts_one_cut": {
-   "automation_coverage": "FULL",
    "text_sha256": "1503b7da88ddb218869271a913e38f9713293080d3368346b6a90180472e8d4a",
    "activation": {
     "economy": "passive",
@@ -16942,7 +16790,6 @@
    ]
   },
   "tianxia.subpath.qi.incense_cultivator.feature.a_second_breath": {
-   "automation_coverage": "FULL",
    "text_sha256": "9b04f6c89c15a44278b040d17ef92f4b0fbc18786387e382d3c08b547cc48b3b",
    "activation": {
     "economy": "passive",
@@ -17441,11 +17288,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.iron_cloth_cultivator.feature.catch_the_sword_arm": {
-   "automation_coverage": "FULL",
    "text_sha256": "63e1f506a529251df2220b4dea7a164bd24de5fd6cb9b0f16435d8a4c9159f18",
    "activation": {
     "economy": "passive",
@@ -17698,8 +17543,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.iron_rain_cavalry_saber_cultivator.feature.close_the_pincers": {
    "text_sha256": "dfc46344557c73aedd44e11c7bfab69d9aedaf0c61f611a444d6067f4488f7e9",
@@ -17854,8 +17698,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.karma_thread_cultivator.feature.follow_the_wound_back": {
    "text_sha256": "f522b1a00c80889ec44fdf22191e0842d6c332e814137fdfb1c1a2a1720b6fb4",
@@ -17971,11 +17814,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.karma_thread_cultivator.feature.the_victim_bears_the_fruit": {
-   "automation_coverage": "FULL",
    "text_sha256": "23a208f493265754125dd3d892a76f1d24fead05af50d650d244a4adafc46ee1",
    "activation": {
     "economy": "passive",
@@ -18251,8 +18092,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.kiai_master.feature.one_throat_for_an_army": {
    "text_sha256": "a7163a99a2e5a3918c2e509b9d41717a370be776a4e3a93342ddc3314865d236",
@@ -18346,8 +18186,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.kiln_cultivator.feature.break_the_great_kiln": {
    "text_sha256": "601d2079652b8f1da7f62dfb3804481d4ae87ffcb4de2c5d73969334ead8eec6",
@@ -18492,11 +18331,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.kiln_cultivator.feature.fired_twice": {
-   "automation_coverage": "FULL",
    "text_sha256": "f90135bc44143a1e7ee755ad944bf812beb8e4e8e1fd86d1f65ecd4890ae10cb",
    "activation": {
     "economy": "passive",
@@ -18676,8 +18513,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.kite_cultivator.feature.haul_on_the_signal": {
    "text_sha256": "7c250e3aba9e2725057396b4c0d528917bc25cc5d284c92b64a181cb9e0b88e6",
@@ -18758,11 +18594,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.lantern_keeper.feature.light_at_the_far_end": {
-   "automation_coverage": "FULL",
    "text_sha256": "bde5df9b99be20cc42ca61b317edc8efead252755189ae4c7eab2c918df42b60",
    "activation": {
     "economy": "passive",
@@ -18879,11 +18713,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.living_quicksilver_immortal_embryo.feature.a_court_of_different_faces": {
-   "automation_coverage": "FULL",
    "text_sha256": "94a28d7b54273ccf0feb5fb38e881b55ab0dab1c0de1b89e6d72be4747c2a6c2",
    "activation": {
     "economy": "passive",
@@ -19287,8 +19119,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.mantra_cultivator.feature.keep_the_chant": {
    "text_sha256": "8c5073580232793a71ccc17643eb01a6fb84a6cf7510bb22e9f295ca31c4d3f7",
@@ -19530,8 +19361,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.mantra_cultivator.feature.the_final_chorus": {
    "text_sha256": "3f5aa5efcdf538260a3270d95e4ed9fa2819688e2daa9201f021e70da02ec314",
@@ -19581,8 +19411,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.mason_cultivator.feature.a_fortress_in_one_course": {
    "text_sha256": "1d1b6fbed2ddb28afedbb1808f8f51812a60043e72824e19b13229c047d1a906",
@@ -19653,11 +19482,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.mason_cultivator.feature.lay_the_lintel": {
-   "automation_coverage": "FULL",
    "text_sha256": "950c6deb0a489c6aee94fca21540960fd753f32e65aae5337024accb65669d73",
    "activation": {
     "economy": "reaction",
@@ -19724,7 +19551,6 @@
    "options": []
   },
   "tianxia.subpath.qi.mercurial_cultivator.feature.pour_off_the_alloy": {
-   "automation_coverage": "FULL",
    "text_sha256": "3c3ad809028653e9ead33167739a5d9cd8d65aaf072a7698408ae23450e0e472",
    "activation": {
     "economy": "passive",
@@ -19965,8 +19791,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.meridian_physician.feature.draw_the_poison_on_the_first_beat": {
    "text_sha256": "1ded1c571146f22ea0096fe549bf72a800c04af6e9349794741b3277f052896d",
@@ -20135,8 +19960,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.meridian_physician.feature.nine_needles_nine_lives": {
    "text_sha256": "ef7c33ac9156ad30b94e4cc8c9d50cb3a12a72fd9ca95fd4b05f11115a39e3d6",
@@ -20246,11 +20070,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.mirror_cultivator.feature.silver_on_both_sides": {
-   "automation_coverage": "FULL",
    "text_sha256": "beba1db55eb5c8f608434f02cdbd441d632ad2efb1a94538d9a7ae797c657ba1",
    "activation": {
     "economy": "passive",
@@ -20439,8 +20261,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.hold_the_divide": {
    "text_sha256": "a1638ffae13f9c883b929888e0bf9804c34c375fb96317c7dd7ab1feec18c2bf",
@@ -20571,11 +20392,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.the_far_side_falls": {
-   "automation_coverage": "FULL",
    "text_sha256": "0b3e114ac41db51b928df0de6b9f9426493145507c3343be29a828345fa91710",
    "activation": {
     "economy": "passive",
@@ -20720,11 +20539,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.mountain_core_cultivator.feature.the_wall_stands_up": {
-   "automation_coverage": "FULL",
    "text_sha256": "85b00d6790721cf5d709ca5aa12ad3c1d96c90d9a9c5dff9729f674b8a06753e",
    "activation": {
     "economy": "passive",
@@ -20855,8 +20672,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.the_dream_finds_another_sleeper": {
    "text_sha256": "2200b937c50352ac8361469d5c4d471cb6e6bd16e46b3b2fe4c0cab274565720",
@@ -20945,11 +20761,9 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.the_ninth_art": {
-   "automation_coverage": "FULL",
    "text_sha256": "15499de7239840696d91eee44fdcefdfd5de530ff7eaf2d8536c25d806eef6c4",
    "activation": {
     "economy": "bonus_action",
@@ -21153,8 +20967,7 @@
      ],
      "needs": "not curriculum_technique"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.ninpo_adept.feature.leave_the_killer_behind": {
    "text_sha256": "fe1aaacf689e5220c0b0517c2c1fa59b449f59a64378a14462d963c6c160b619",
@@ -21362,8 +21175,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.oath_ledger_cultivator.feature.every_signature_stands": {
    "text_sha256": "a4f2adcd4dd3e7ab2c1052c33862ec7f051d3ea445f784a59247c873517a7a08",
@@ -21426,11 +21238,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.oath_ledger_cultivator.feature.the_beneficiary_collects": {
-   "automation_coverage": "FULL",
    "text_sha256": "6e5a7a6a2ac1f4dd7a40fe5d8ab07371fe923807dcc17d4355dcf8642201c3df",
    "activation": {
     "economy": "passive",
@@ -21543,7 +21353,6 @@
    "options": []
   },
   "tianxia.subpath.qi.onmyoji.feature.a_slip_beneath_the_wing": {
-   "automation_coverage": "FULL",
    "text_sha256": "f93a492614d761b21f03ed02aa84edef016430f9c7191ea542943bf89abfb91d",
    "activation": {
     "economy": "passive",
@@ -21732,8 +21541,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.orbiting_shield_warden.feature.catch_between_two_shields": {
    "text_sha256": "7f58ae02706ad888fa9f1c2419e431d9d2e3a418a619cc47531c540c4b6c9dce",
@@ -21808,8 +21616,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.orbiting_shield_warden.feature.turn_the_shields_inward": {
    "text_sha256": "548b5aa284e468d4f8ef5f4ccdecb2c35c0a80b99d093543151eb62366fb1ad7",
@@ -21874,11 +21681,9 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.painting_cultivator.feature.the_beast_belongs_in_the_landscape": {
-   "automation_coverage": "FULL",
    "text_sha256": "d6a9bbdfc8aa2ea396052026cedecd0a71deeee218246610463257bf54fcf161",
    "activation": {
     "economy": "passive",
@@ -22460,8 +22265,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.paper_cultivator.feature.a_dragon_in_the_crease": {
    "text_sha256": "8993bb2cc36ffceaa116fe52aa324cfc273b50ba12d24514fba347d351e2f8ae",
@@ -22556,8 +22360,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.paper_cultivator.feature.a_flock_of_false_bodies": {
    "text_sha256": "54d750eb315fd8f421d1bbdb95f17f1bb635faffe35e4eaf16a2ab0183b5afae",
@@ -22671,8 +22474,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.poison_cultivator.feature.draw_out_the_rot": {
    "text_sha256": "cc409f8c61870e148844956212e12fd9206a357bd83ea83bc20bb71b00bb025d",
@@ -22816,11 +22618,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.poison_cultivator.feature.the_cure_opens_the_pores": {
-   "automation_coverage": "FULL",
    "text_sha256": "4367be4a4ec0ab151eec6396d75c4e7b46c25c040655ecaeec6a445f26e3f205",
    "activation": {
     "economy": "passive",
@@ -22887,7 +22687,6 @@
    "options": []
   },
   "tianxia.subpath.qi.puzzle_cultivator.feature.a_door_for_every_answer": {
-   "automation_coverage": "FULL",
    "text_sha256": "6d84affd77f3769a9232451a8313b71734dcc616b1dae4352976c86a8bb09abe",
    "activation": {
     "economy": "passive",
@@ -22994,7 +22793,6 @@
    ]
   },
   "tianxia.subpath.qi.puzzle_cultivator.feature.four_rooms_one_key": {
-   "automation_coverage": "FULL",
    "text_sha256": "13765a839c70168a3d7d29581318739cdb2e43170a88bdfbeb9b83b007917f7e",
    "activation": {
     "economy": "passive",
@@ -23052,7 +22850,6 @@
    ]
   },
   "tianxia.subpath.qi.raincaller_cultivator.feature.a_curtain_for_every_roof": {
-   "automation_coverage": "FULL",
    "text_sha256": "a006eaad447cbd27fd1fe2d520293a977ba0d3cbd626de342d5b8395e3c4cca6",
    "activation": {
     "economy": "passive",
@@ -23187,8 +22984,7 @@
      "own": "Monsoon Wall"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.riverway_cultivator.feature.ferry_to_the_door": {
    "text_sha256": "061e764767b2e595fb74e091d6ac1013a91aeaecae0bca5d30057af56f4eff92",
@@ -23245,11 +23041,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.riverway_cultivator.feature.the_river_takes_both_banks": {
-   "automation_coverage": "FULL",
    "text_sha256": "fa64ee42ca9ea6e92088eb166438b9673b99ac8ab049bdbdb1a6e56a8e0dce0a",
    "activation": {
     "economy": "passive",
@@ -23317,7 +23111,6 @@
    "options": []
   },
   "tianxia.subpath.qi.saber_wind_cultivator.feature.ride_the_crescent": {
-   "automation_coverage": "FULL",
    "text_sha256": "3b509edaeb49a8c58965b3bf81d96787b10b9a4edaeaccf375173df620d02ed0",
    "activation": {
     "economy": "passive",
@@ -23376,7 +23169,6 @@
    "options": []
   },
   "tianxia.subpath.qi.saber_wind_cultivator.feature.turn_at_the_hundredth_step": {
-   "automation_coverage": "FULL",
    "text_sha256": "7becc47994c6ffe48acdf2379c3434a8fe1af07e62aae577743c2f286434190b",
    "activation": {
     "economy": "passive",
@@ -23486,8 +23278,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.samsara_wheel_cultivator.feature.three_lives_at_the_wheel": {
    "text_sha256": "aa5514d208e0fd12e97791a0a89a173fdcfbd16d9efba324986dd143abf20d39",
@@ -23551,11 +23342,9 @@
      },
      "for_event": "own_turn_start"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.shugenja.feature.an_offering_of_ground": {
-   "automation_coverage": "FULL",
    "text_sha256": "98f406a5938ef22627eca09d397c48adc9232e7b7666246b67859b14dd2e1e9c",
    "activation": {
     "economy": "passive",
@@ -23696,11 +23485,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.sigil_scribe.feature.the_second_stroke": {
-   "automation_coverage": "FULL",
    "text_sha256": "018934d6ae843c5a5f6160f05fa1f23a28886bfa671b93f36d590a1acbb4f750",
    "activation": {
     "economy": "passive",
@@ -23837,8 +23624,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.a_satellite_takes_the_crack": {
    "text_sha256": "8962614cba56a6bb37ccb88956d798231f9323d4188692ab0f18518d8acdc426",
@@ -23897,11 +23683,9 @@
     }
    ],
    "options": [],
-   "once_group": "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.artifact_flesh",
-   "automation_coverage": "FULL"
+   "once_group": "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.artifact_flesh"
   },
   "tianxia.subpath.qi.soul_bound_artifact_cultivator.feature.the_treasure_wields_its_bearer": {
-   "automation_coverage": "FULL",
    "text_sha256": "d54640753e2b4aac95166a405357963a1589783451016999b58345e7239a5e5a",
    "activation": {
     "economy": "reaction",
@@ -24158,8 +23942,7 @@
      "give_to": "Contract beneficiary"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.soul_collateral_contract_cultivator.feature.the_anchor_holds_the_balance": {
    "text_sha256": "c39f4a962deed445da0589a7d0ea4e96457a25bae4aef39344781b1d341f4f45",
@@ -24417,8 +24200,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.sound_cultivator.feature.a_requiem_in_two_parts": {
    "text_sha256": "f550627e34ab52c6ee4f0b36d3a8fe21858e8c71db1fafcab21fb103e6199e33",
@@ -24572,8 +24354,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.sound_cultivator.feature.the_rest_between_notes": {
    "text_sha256": "9732ab0865bab51571e98898e897e4bb592a7866b04b8cac8cbc60a8fd641341",
@@ -24676,11 +24457,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.one_road_through_nine_gates": {
-   "automation_coverage": "FULL",
    "text_sha256": "999d5f2617b6e6259b3d2a3fb283c808e47648570e99ec06241de49c9381e942",
    "activation": {
     "economy": "passive",
@@ -24742,7 +24521,6 @@
    ]
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.pin_the_first_and_last": {
-   "automation_coverage": "FULL",
    "text_sha256": "0724cf81032db26c0f3a0d8e6a4545139acbe163c49854cfe181653f2a4c38c3",
    "activation": {
     "economy": "passive",
@@ -24796,7 +24574,6 @@
    ]
   },
   "tianxia.subpath.qi.spirit_bow_cultivator.feature.draw_the_string_at_both_ends": {
-   "automation_coverage": "FULL",
    "text_sha256": "e39ca75bb010db3b256c927b9a1f876fd4c710ff98a1ac45d2912b3ef96b3cbb",
    "activation": {
     "economy": "passive",
@@ -24949,8 +24726,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.a_constellation_of_siege_lines": {
    "text_sha256": "4082d5fe4843147ce39d51596d93c1e9c217e7f2585638212a3dc5df897c725f",
@@ -25081,11 +24857,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.star_piercing_greatbow_cultivator.feature.pin_the_far_rank": {
-   "automation_coverage": "FULL",
    "text_sha256": "af3e3ad9da91fca419d5e48c5aecfeefe0d05f4d60f03dfb8a16e7f3f928acfa",
    "activation": {
     "economy": "passive",
@@ -25373,8 +25147,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.storm_soul_cultivator.feature.the_wind_left_behind": {
    "text_sha256": "6d07917aab416479601c9b6886ed452bde98fd19a15d9ef1a3acc4c69b4c9c38",
@@ -25450,11 +25223,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.tea_sage_cultivator.feature.a_second_steeping": {
-   "automation_coverage": "FULL",
    "text_sha256": "c342d9c8e08e47feeeafb39231867b466d119cd7623f2a24d5b97172dffbe34f",
    "activation": {
     "economy": "passive",
@@ -25547,7 +25318,6 @@
    ]
   },
   "tianxia.subpath.qi.tea_sage_cultivator.feature.bitter_leaves_return": {
-   "automation_coverage": "FULL",
    "text_sha256": "664e0f61d4e5843af7ff01308d82d8576cb8dd32c998df10e03adf22029c450f",
    "activation": {
     "economy": "passive",
@@ -25794,8 +25564,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.subpath.qi.ten_thousand_sword_array_cultivator.feature.the_mark_is_the_center": {
    "text_sha256": "de69c338370f919d88d7c2b10373b6131815b60dcd0270f091ef5fde8b75d41c",
@@ -25934,11 +25703,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.tribulation_vessel.feature.temper_on_the_scar": {
-   "automation_coverage": "FULL",
    "text_sha256": "10933a2086caeb29d84ced20bd11c81b50f94edd13a2f16a5227f874acfc17ff",
    "activation": {
     "economy": "passive",
@@ -26608,11 +26375,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.the_parry_counts": {
-   "automation_coverage": "FULL",
    "text_sha256": "ed1658f6ba9d002628a2673012d4f6109824f6d061cf5faa9a9540ad6da4a305",
    "activation": {
     "economy": "passive",
@@ -26676,7 +26441,6 @@
    ]
   },
   "tianxia.subpath.qi.twin_tide_paired_saber_cultivator.feature.the_wave_comes_back": {
-   "automation_coverage": "FULL",
    "text_sha256": "5eb9512dd058097278e55fbaa18f0974dc4530d01f1c4524a0b277473f4c9f46",
    "activation": {
     "economy": "passive",
@@ -26743,7 +26507,6 @@
    "options": []
   },
   "tianxia.subpath.qi.venomous_poison_cultivator.feature.a_kingdom_under_the_skin": {
-   "automation_coverage": "FULL",
    "text_sha256": "1373d8613786476b9295b1dd282cb5dc749073020fe06ff6ba94420c97b1e508",
    "activation": {
     "economy": "passive",
@@ -27244,11 +27007,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.void_touched_cultivator.feature.a_hole_the_shape_of_a_man": {
-   "automation_coverage": "FULL",
    "text_sha256": "69eec967e66e562a11b63861e66102816885cf287104932bd22d3c0557735960",
    "activation": {
     "economy": "passive",
@@ -27384,7 +27145,6 @@
    ]
   },
   "tianxia.subpath.qi.void_touched_cultivator.feature.the_hand_you_left_behind": {
-   "automation_coverage": "FULL",
    "text_sha256": "1c7cdd93579ee678cb17690d40ad7e5db0ae1b2699350df1ee3863a064976f50",
    "activation": {
     "economy": "passive",
@@ -27469,7 +27229,6 @@
    ]
   },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.palm_behind_the_wheel": {
-   "automation_coverage": "FULL",
    "text_sha256": "4b5725fba3be877374daa09affc5b5194c499a6991bf795004cd71b01304926a",
    "activation": {
     "economy": "passive",
@@ -27573,7 +27332,6 @@
    ]
   },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.the_other_half_of_the_wound": {
-   "automation_coverage": "FULL",
    "text_sha256": "2227ffc510986fec54f3fbaa7bf08102bfaefeab61b9f6232a252bfe8ecf3ad0",
    "activation": {
     "economy": "passive",
@@ -27616,7 +27374,6 @@
    ]
   },
   "tianxia.tradition.spirit.ancestral_channeler.feature.the_old_guard_changes_hands": {
-   "automation_coverage": "FULL",
    "text_sha256": "98049d7c41a3e413b23ab9a238a751629b65ab8a1496bde3d3fc23411c79e236",
    "activation": {
     "economy": "passive",
@@ -27863,8 +27620,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.black_current_walker.feature.the_river_runs_uphill": {
    "text_sha256": "dfac820ee5bbc073ee8c39b1c66ed5781f539bcd1622b6578394b5b8ebac0c37",
@@ -27981,8 +27737,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.boundary_walker.feature.the_door_opens_elsewhere": {
    "text_sha256": "fecad22a16edfe19f00d118d3b0dd62e3b33479a3db407cbfbab1a0f2dff906b",
@@ -28018,8 +27773,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.boundary_walker.feature.the_jailer_walks_both_ways": {
    "text_sha256": "edccc3f1c0b9ed450ec9b4a0acf5afe365fd64190511ca98736f9e4576ab6825",
@@ -28051,8 +27805,7 @@
      "expires_on": "END_OF_CURRENT_TURN"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.candlemaker.feature.a_life_for_three_flames": {
    "text_sha256": "a0f4a73a354d3ffec4796517c2691cd5f358a0b4ce01ddd8b7bb12b780db8e67",
@@ -28153,11 +27906,9 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.candlemaker.feature.feed_the_wick": {
-   "automation_coverage": "FULL",
    "text_sha256": "2f57939dcd5625c9d9b2babb00cfe85e51b69eb66afdb81cd67bf74185d464be",
    "activation": {
     "economy": "passive",
@@ -28294,8 +28045,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.choir_of_the_unopened_eye.feature.the_third_side_closes": {
    "text_sha256": "2716863c00213166d8e5d3704bd4e95fdf6f6370f7d45ebfb681a9752d964f3f",
@@ -28464,11 +28214,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.north_against_north": {
-   "automation_coverage": "FULL",
    "text_sha256": "5b2d54de5dcd48010052e086fc16cb7e99136e39a2f172c9dbefb8a157c54f3d",
    "activation": {
     "economy": "passive",
@@ -28633,7 +28381,6 @@
    "options": []
   },
   "tianxia.tradition.spirit.compass_breaking_hand.feature.the_needle_swings_back": {
-   "automation_coverage": "FULL",
    "text_sha256": "38beff1499e3f52a8503152c960084ec2d4003d63ecb7d8cd160a254052542dd",
    "activation": {
     "economy": "passive",
@@ -28911,8 +28658,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.dream_eater.feature.eat_the_hour_before_dawn": {
    "text_sha256": "74c797f5ecb878caa60218475415f388c399136c6d48108977c26b0087f679c8",
@@ -29016,11 +28762,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.dreamweaver.feature.a_miss_in_two_dreams": {
-   "automation_coverage": "FULL",
    "text_sha256": "e49a9ca2a429d69f53f7ccb103616146cebb9b1047e5bb7e958cb1143d0d17c3",
    "activation": {
     "economy": "passive",
@@ -29136,7 +28880,6 @@
    ]
   },
   "tianxia.tradition.spirit.dreamweaver.feature.the_next_sleeper": {
-   "automation_coverage": "FULL",
    "text_sha256": "d4772bc0868abbc1d10a3e91939d6be1447297dbc540b3f41d06706a0782ad01",
    "activation": {
     "economy": "passive",
@@ -29244,11 +28987,9 @@
       "group_failures": 2
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.echo_scribe.feature.strike_the_repeated_line": {
-   "automation_coverage": "FULL",
    "text_sha256": "b8004e1cfbe0d366148dc0127468b7f06c944141478f329b5ffb5d0eb088e421",
    "activation": {
     "economy": "passive",
@@ -29319,7 +29060,6 @@
    ]
   },
   "tianxia.tradition.spirit.echo_step_disciple.feature.a_footfall_left_unspent": {
-   "automation_coverage": "FULL",
    "text_sha256": "c6df00ce1ddc410f2cda966553642320f958c9afc81636b2ad52db93288fac40",
    "activation": {
     "economy": "passive",
@@ -29432,7 +29172,6 @@
    },
    "effects": [],
    "options": [],
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -29489,7 +29228,6 @@
    ]
   },
   "tianxia.tradition.spirit.equal_measure_scripture.feature.both_pans_full": {
-   "automation_coverage": "FULL",
    "text_sha256": "6e2c548f78d3e74578842dcc3ef9d773dbbe13b403aeee1c53dbf3740d66045f",
    "activation": {
     "economy": "passive",
@@ -29728,11 +29466,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.exorcist.feature.bell_of_the_empty_house": {
-   "automation_coverage": "FULL",
    "text_sha256": "814a6c9a5fd0a3c913161b8e1d231054ec1d1130c9705aae2128fe9d97e4def5",
    "activation": {
     "economy": "passive",
@@ -29909,11 +29645,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.fate_reader.feature.keep_the_discarded_die": {
-   "automation_coverage": "FULL",
    "text_sha256": "a8acf580fbd6e333b962052d5c41cd35c0515c5348f2ab9f3bdfb426b3e18ea5",
    "activation": {
     "economy": "passive",
@@ -29989,7 +29723,6 @@
    ]
   },
   "tianxia.tradition.spirit.fate_reader.feature.stake_the_ending": {
-   "automation_coverage": "FULL",
    "text_sha256": "9172427abee8f7933d1537486846377b945d5470b7952aa5c6377c9b5c5e1ec3",
    "activation": {
     "economy": "passive",
@@ -30074,7 +29807,6 @@
    ]
   },
   "tianxia.tradition.spirit.grief_eater.feature.let_the_empty_chairs_speak": {
-   "automation_coverage": "FULL",
    "text_sha256": "0a929104af0e75fdd5ed480a730fdb2c0bf40a523d5f98218e4b21aac84f5d37",
    "activation": {
     "economy": "passive",
@@ -30184,7 +29916,6 @@
    "options": []
   },
   "tianxia.tradition.spirit.grief_eater.feature.sorrow_comes_to_supper": {
-   "automation_coverage": "FULL",
    "text_sha256": "b9d207d56e52c7c714b0f344bc5dfe0d0d4af18ae2ada7432515f533622f18ba",
    "activation": {
     "economy": "passive",
@@ -30452,8 +30183,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.halo_eater.feature.fill_the_vacant_halo": {
    "text_sha256": "65acd84e4b5919248cbef244e4597778d85754a1abb646b44a688913b4d5c32b",
@@ -30556,8 +30286,7 @@
     }
    ],
    "options": [],
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "tianxia.tradition.spirit.heartbinder.feature.everyone_who_answered": {
    "text_sha256": "3e5f250150c98b704b0973805a9db5d45f78c34df5bafc4849189c090a041b44",
@@ -30684,11 +30413,9 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.heartbinder.feature.take_my_place": {
-   "automation_coverage": "FULL",
    "text_sha256": "ae54527111d75c5e785f88e0bd47523be00378733de904106a3e0bf06c007bd3",
    "activation": {
     "economy": "passive",
@@ -30797,7 +30524,6 @@
    ]
   },
   "tianxia.tradition.spirit.inner_soul_gate_ascetic.feature.breathe_through_the_hurt": {
-   "automation_coverage": "FULL",
    "text_sha256": "2b49172f5c7a84736dbf2931869196b5a66697e1d65ee93eac87c49cbee33b49",
    "activation": {
     "economy": "passive",
@@ -30935,8 +30661,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.knot_weaver.feature.pull_both_ends": {
    "text_sha256": "ed9e4de5e5528ce57f262bb3f5f1fa568d137ff80b02ceaf6f45789fc6b20e1a",
@@ -31004,11 +30729,9 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.knot_weaver.feature.splice_the_living_thread": {
-   "automation_coverage": "FULL",
    "text_sha256": "a283f076e83d7756b3198531bf4856ee0a962eeeaa644bd90c23bf16cf7db0b0",
    "activation": {
     "economy": "passive",
@@ -31307,11 +31030,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.last_inch_palm.feature.peel_the_fingers_apart": {
-   "automation_coverage": "FULL",
    "text_sha256": "697115c4c663631405f31626a65cb79da20290913a60e9f56b9512b6d8b0c981",
    "activation": {
     "economy": "bonus_action",
@@ -31392,7 +31113,6 @@
    "options": []
   },
   "tianxia.tradition.spirit.law_of_near_and_far.feature.every_road_ends_at_one_door": {
-   "automation_coverage": "FULL",
    "text_sha256": "316b52fdabf5e6eab91a608d9ee2474aaa3c0ddec50dfa4b408fad616b761838",
    "activation": {
     "economy": "passive",
@@ -31473,8 +31193,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.one_wound_for_the_whole_room": {
    "text_sha256": "b83bc64364d8c778c5c04b793759cbfc99d199db42b80003ab86dd64ea8cd000",
@@ -31519,11 +31238,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.mercy_flayer.feature.return_the_incision": {
-   "automation_coverage": "FULL",
    "text_sha256": "41957e7b535f92cdbdc2615421a82567099872a58155115aac639359ed547bfa",
    "activation": {
     "economy": "passive",
@@ -31748,8 +31465,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.miko.feature.the_shrine_sends_for_you": {
    "text_sha256": "fe9aef23e9e07755127bcf57525dfd71a8f68bcc7e6ffdac2174b2a76f516d13",
@@ -31798,8 +31514,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.strike_the_silver_side": {
    "text_sha256": "f8646ff77e6f0bda95696aa63a68c09b595a7d265fffe8e22520b750e2bb4453",
@@ -31872,8 +31587,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.mirror_speaker.feature.the_prisoner_s_portrait": {
    "text_sha256": "abf4157089ccd957b352bb90ed826a17f407f7ca2d033743c32c3baad281290c",
@@ -31947,11 +31661,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.mudang.feature.change_masks_on_the_beat": {
-   "automation_coverage": "FULL",
    "text_sha256": "15b9e6873f6b3994ead3e0fe303b9ff2c188206965b9ee68ec240541e2f012af",
    "activation": {
     "economy": "passive",
@@ -32006,7 +31718,6 @@
    "options": []
   },
   "tianxia.tradition.spirit.mudang.feature.dance_of_the_carried_village": {
-   "automation_coverage": "FULL",
    "text_sha256": "24a8f9e98a6def2e924e5528c88eafe20a686dda50a03a1122f71198d34dc07a",
    "activation": {
     "economy": "passive",
@@ -32306,11 +32017,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.mushroom_dreamwalker.feature.where_the_third_spore_falls": {
-   "automation_coverage": "FULL",
    "text_sha256": "8081d6c8317ffab1145ef3d6813cabd41e2f6db661cba4cf8b882c45b583d95e",
    "activation": {
     "economy": "passive",
@@ -32404,7 +32113,6 @@
    ]
   },
   "tianxia.tradition.spirit.plain_truth_fist.feature.a_name_cut_in_stone": {
-   "automation_coverage": "FULL",
    "text_sha256": "0d51184d90485315dfc255eac8c60b60318f8daea68580a891180b5a052d13ca",
    "activation": {
     "economy": "passive",
@@ -32976,8 +32684,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.leave_the_skin_standing": {
    "text_sha256": "2a3c64798ff51b9276d9244f6987d972e9194a50a86310dbae6449d31a0d0e1f",
@@ -33052,8 +32759,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.seraphic_molter.feature.the_shape_that_climbs_out": {
    "text_sha256": "11c0f5ffaabfed3d818c3af8f13cbf1a52665f3d0e98506354ca2949410eddde",
@@ -33115,8 +32821,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.the_scythe_has_two_edges": {
    "text_sha256": "9ace22ce20e243bcd5ce5f98c05cb64e48e2784bcad80fa9ab5069a7d55d222a",
@@ -33219,8 +32924,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.soul_warden_necromancer.feature.wake_beside_the_fallen": {
    "text_sha256": "ac5e9d5793da2da81fae4ec33a02b5b9619356d48c38c76c1771fa812f421cbe",
@@ -33419,8 +33123,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.soulstring_dancer.feature.pass_the_leading_string": {
    "text_sha256": "2edbbc1917866272e7bf800a74b2da11e9f0845c4ff22b7b155d3a84604d9778",
@@ -33498,8 +33201,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.soulstring_dancer.feature.the_whole_cast_bows": {
    "text_sha256": "85f214d5afba9c542368cf05285b51bdb38c6241d8f2fceda43627fc3faad71e",
@@ -33597,8 +33299,7 @@
       "same_use": "tianxia.tradition.spirit.soulstring_dancer.feature.theater_of_strings+final_choreography"
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.sovereign_will.feature.the_herald_takes_the_floor": {
    "text_sha256": "90fe1865f6b3b8e767dd880e6285e511a9f1e988c282bccb69ec35ff6491db4e",
@@ -33681,11 +33382,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.sovereign_will.feature.tribute_of_the_court": {
-   "automation_coverage": "FULL",
    "text_sha256": "50a1f535fc48a91cc3c313b2de2bc123f8bfe1eba8e919bd1606f78730f2a5eb",
    "activation": {
     "economy": "passive",
@@ -33948,11 +33647,9 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.thrum_of_the_grave.feature.fault_beneath_the_march": {
-   "automation_coverage": "FULL",
    "text_sha256": "3d896c888538128f3c898769313ae8c61f1305cad735e7d06c571ea07fd3ae4f",
    "activation": {
     "economy": "passive",
@@ -34141,8 +33838,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.tradition.spirit.unwritten_footprint.feature.a_witness_too_late": {
    "text_sha256": "9c5e1139a9235302f7aea48a92cb3eb066ca45cd86d51e63086540fadb84c5c0",
@@ -34237,8 +33933,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.well_of_hours.feature.a_second_paid_in_full": {
    "text_sha256": "c41ca22705c3fd2c9aa499e76065724faa00b598a915585339d6d12c8a6a1112",
@@ -34360,11 +34055,9 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.well_of_hours.feature.draw_from_the_well": {
-   "automation_coverage": "FULL",
    "text_sha256": "90b47498c9f7fc3ee4fcbc3a8108e2cdbac65915b83b43efafbe7a451bc8dd98",
    "activation": {
     "economy": "passive",
@@ -34596,8 +34289,7 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.tradition.spirit.yokai_channeler.feature.the_mask_bites_first": {
    "text_sha256": "ac16ea9d73a88c6d6d21b611a6856e3e01e91e9a8d2f1434ee54ce5f31064598",
@@ -34753,8 +34445,7 @@
      "only_with": "tianxia.tradition.spirit.yokai_channeler.feature.yokai_mask#jorogumo"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   }
  }
 }

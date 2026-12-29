@@ -38,8 +38,7 @@
     "amount": 1,
     "concentration": false
    },
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.talent.source.dragon_vein_mantle_world_nailing_seals#world_nail_source_seal": {
    "text_sha256": "1abcdcb83de37c48574789ebd5a0289a00896484f630d0d2af992221f8894afe",
@@ -79,7 +78,6 @@
     "concentration": false
    },
    "options": [],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -119,8 +117,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#pulse_through_the_seam": {
    "text_sha256": "4d6f4814dfb981bb0cd237ca8f9155211ed3d83050b37462637eb633115e9ba0",
@@ -135,7 +132,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

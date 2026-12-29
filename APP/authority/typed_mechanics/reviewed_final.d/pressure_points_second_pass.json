@@ -108,8 +108,7 @@
    },
    "target": {
     "text": "One willing creature"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

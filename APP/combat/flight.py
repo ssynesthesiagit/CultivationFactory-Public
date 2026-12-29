@@ -1154,7 +1154,7 @@ def compile_expertise(info: dict[str, Any]) -> dict[str, Any] | None:
             skill = canonical_skill_name(row["skill"])
             grants.setdefault(skill, (str(row["ability"]), source))
             source_skills.setdefault(source, set()).add(skill)
-        if owned and len(owned) == len(effects) and not mechanic.get("riders") and not mechanic.get("modifier"):
+        if owned and len(owned) == len(effects) and not mechanic.get("modifier"):
             handled.append(source)
     if not grants:
         return None

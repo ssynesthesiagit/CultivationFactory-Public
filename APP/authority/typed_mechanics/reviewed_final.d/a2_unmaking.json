@@ -23,8 +23,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "8e18bff4ae0038402404e5a624e0718b898143f172f6b55a6666a08d58480384",
-   "automation_coverage": "FULL"
+   "text_sha256": "8e18bff4ae0038402404e5a624e0718b898143f172f6b55a6666a08d58480384"
   },
   "insight.ruin-safe-grip": {
    "effects": [
@@ -61,7 +60,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "edde9b79fdb6bacd5a76506cbf6104fb204cb98a3322d9a0693125d08d64c1d7",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "from_cl": 10,

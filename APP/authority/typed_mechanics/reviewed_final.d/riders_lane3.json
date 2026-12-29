@@ -79,8 +79,7 @@
     }
    ],
    "text_sha256": "89cec56789c0e57ec337a8a593a14c4159bbe286b47ea35dc4714ebf9d544ae7",
-   "mode": "FULL",
-   "automation_coverage": "FULL"
+   "mode": "FULL"
   },
   "tianxia.talent.alchemy.restorative_energy_treacherous_pills_uncommon_recipes#smoke_of_returning_breath": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -254,7 +253,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "free": true,
    "answers": [
     {
@@ -638,7 +636,6 @@
      "label": "90-foot line"
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Hew",
     "Nascent Soul"
@@ -704,8 +701,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#poleaxe_gate": {
    "text_sha256": "86eb3ee6b1e0036494e5c1f332ee7325c0fa7aa056d096dc848364e9ae692f19",
@@ -766,8 +762,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.axes.hewing_intent_realm_evolution": {
    "text_sha256": "8da28099cb0d95e3bec8e2c235bc6b89b73b4ae8660a4f0815b0ef30ebee0817",
@@ -803,8 +798,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.axes.cleaving_arc_hew": {
    "text_sha256": "e9c2de4bd21f170d0089df27031e024576f06579f54c60008c948e2a586b695a",
@@ -917,8 +911,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "BEAUTY_BASE_TURN_THE_BLADE_ASIDE": {
    "text_sha256": "310e690536fa16fca670a7ff7f5a2022170cbf89eced7298286453660a0a4962",
@@ -1028,8 +1021,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#aura_of_unapproachable_elegance": {
    "text_sha256": "c64a1ae7b915292830d2fd497ff5addad12c4d5b6344cb6928aaad207990ecdf",
@@ -1128,8 +1120,7 @@
     "concentration": false
    },
    "target": null,
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.beauty.beauty_beyond_form_court_authority_miracle": {
    "text_sha256": "196b4063ca875c124f1291cdf2b84bc2b5c1e623d5babb82fdea7647ba11d9aa",
@@ -1390,7 +1381,6 @@
     "text": "Up to 2 × PB creatures that can perceive you"
    },
    "min_cl": 17,
-   "automation_coverage": "FULL",
    "prerequisite": "CL 17+, Sovereign of Unbearable Grace, perfected presence scripture",
    "tags": [
     "Court Authority Miracle",
@@ -1459,7 +1449,6 @@
    "target": {
     "text": "One creature that can perceive you"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1549,8 +1538,7 @@
     "requires_mark": "Beauty Mark"
    },
    "text_sha256": "75fd4f4e3b6d06817560e251bb3a326d6f67c582be91ae2b6119c69a48e2acb0",
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.beauty.envious_glance": {
    "activation": {
@@ -1621,8 +1609,7 @@
     "text": "One creature bearing your Beauty Mark",
     "requires_mark": "Beauty Mark"
    },
-   "text_sha256": "d601490cc6f531d44e8a1b323550a0dc606411852fcb9653a62daab9deb3f287",
-   "automation_coverage": "FULL"
+   "text_sha256": "d601490cc6f531d44e8a1b323550a0dc606411852fcb9653a62daab9deb3f287"
   },
   "tianxia.talent.beauty.court_of_one_lotus_gaze_pacification#lotus_gaze_pacification": {
    "activation": {
@@ -1683,8 +1670,7 @@
     "text": "One creature that can perceive you"
    },
    "text_sha256": "f7e6b0e65ea212299c192b640d9facc130c4e4c634c6af432caa4c842db0d96a",
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.beauty.tears_like_pearls": {
    "activation": {
@@ -1739,8 +1725,7 @@
    "target": {
     "text": "One creature that can perceive you"
    },
-   "text_sha256": "cfe277b544251f19b19c7078744da80adea0e351cd89e359da01bfab70dffef0",
-   "automation_coverage": "FULL"
+   "text_sha256": "cfe277b544251f19b19c7078744da80adea0e351cd89e359da01bfab70dffef0"
   },
   "tianxia.talent.beauty.captive_audience": {
    "activation": {
@@ -1848,8 +1833,7 @@
     "text": "Enemies in the cone"
    },
    "text_sha256": "86c64c5055b23aa8497bc92d741bb85e70a66102b5ea954a52c353159c74bd67",
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.beauty.face_that_halts_the_army": {
    "activation": {
@@ -1932,8 +1916,7 @@
     "text": "Up to PB enemies"
    },
    "text_sha256": "61960fb90a8cc993d41f2d5fd546d18210e10405f958bba27a09e7804be4f5f7",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.beauty.lotus_court_aura_beauty_domain": {
    "activation": {
@@ -2068,8 +2051,7 @@
    },
    "target": null,
    "text_sha256": "f334e57150fe927f013376bb6fd332a900e034fc8fec74113563fa11c985be01",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.beauty.domain_of_the_perfect_moment": {
    "activation": {
@@ -2268,7 +2250,6 @@
    "target": null,
    "text_sha256": "b76594255b1dc8a4fdebf9c02a1426c2e69f475cc09c4e6bd7fcb6a09f981d88",
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2308,7 +2289,6 @@
     "requires_mark": "Beauty Mark"
    },
    "text_sha256": "d6f40cfc112934b41d15a11c8e4120849d6f1edff18b90c3dbe20907960edbe0",
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Stop or Wait",
@@ -2519,8 +2499,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "532a49b0a16ec5869477a780e5c44b5bf94088d12ab06d5e032fec95230540a4",
-   "automation_coverage": "FULL"
+   "text_sha256": "532a49b0a16ec5869477a780e5c44b5bf94088d12ab06d5e032fec95230540a4"
   },
   "tianxia.talent.beauty.grace_that_shames_the_cruel": {
    "activation": {
@@ -2629,8 +2608,7 @@
    },
    "target": null,
    "text_sha256": "4b9bc638ed117feec61d3ca0af0cd5f46ea65f3aead0aca11a22d0c7ea35a0eb",
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.beauty.aura_of_unapproachable_elegance_jewel_mind_reflection#jewel_mind_reflection": {
    "activation": {
@@ -2703,8 +2681,7 @@
    },
    "target": null,
    "text_sha256": "4df209f78e3e24c76300b37dc1baf66d1771f4035442fda9855a8cda69a80547",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.beauty.world_adorning_gesture_radiant_rivalry_name_written_in_silk#radiant_rivalry": {
    "activation": {
@@ -2746,8 +2723,7 @@
    },
    "target": null,
    "text_sha256": "febb602bf0982609c7d4b639c718f2809abd0bf9f44127ecc5bfbdf2d8852b90",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.beauty.awe_before_violence_beauty_in_motion#beauty_in_motion": {
    "activation": {
@@ -2813,7 +2789,6 @@
    "target": null,
    "text_sha256": "19459823bfd5bfa499ee688bbcdd58b053b1e15868170721d080eb8758099eac",
    "min_cl": 5,
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.beauty.social_perception_craft#unapproachable_poise": {
@@ -2865,8 +2840,7 @@
      }
     ]
    },
-   "text_sha256": "41171061f2c4d451c516f096088a0cd1c871a0e84d12fee0ef02b28d3c36c521",
-   "automation_coverage": "FULL"
+   "text_sha256": "41171061f2c4d451c516f096088a0cd1c871a0e84d12fee0ef02b28d3c36c521"
   },
   "tianxia.talent.axes.splitting_step_low_chop_movement_hew#splitting_step": {
    "activation": {

@@ -77,8 +77,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.131.great_circulation_a_crust_thin_as_paper": {
    "text_sha256": "d78a1f5d4b25cd89430331ea4ded0e383cf5aa5621594f0cf8f75986ebd16ec9",
@@ -123,7 +122,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

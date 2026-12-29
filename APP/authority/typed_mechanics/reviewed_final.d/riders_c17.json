@@ -145,8 +145,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.alchemy.refinement_foundations_refinement#bitter_dregs": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -213,8 +212,7 @@
      }
     ]
    },
-   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0",
-   "automation_coverage": "FULL"
+   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
   },
   "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -324,8 +322,7 @@
      }
     ]
    },
-   "text_sha256": "ae1a7d8ff50539f6a0a054e8120baa8ed89fb5ca99817fe99f4b88f59d4fa0f0",
-   "automation_coverage": "FULL"
+   "text_sha256": "ae1a7d8ff50539f6a0a054e8120baa8ed89fb5ca99817fe99f4b88f59d4fa0f0"
   }
  }
 }

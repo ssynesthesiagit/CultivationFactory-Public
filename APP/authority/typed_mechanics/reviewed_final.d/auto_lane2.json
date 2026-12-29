@@ -58,8 +58,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_end_of_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sniper.shift_position_bonus_action": {
    "text_sha256": "16c385c457ab88ade23136df309e92c6a80476cf55aaf512f9daaffe28a2b210",
@@ -84,8 +83,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wrestling.rest_hold_bonus_action_set_speed_0": {
    "text_sha256": "c5030c70a59e84876e28de38b274239ce03d99e1ee59648314ba1bf78dd33ac2",
@@ -135,7 +133,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -251,7 +248,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -291,7 +287,6 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "FULL",
    "while_active": null
   },
   "tianxia.subpath.qi.paper_cultivator.feature.paper_dragon": {
@@ -344,7 +339,6 @@
      }
     ]
    ],
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "no_action",

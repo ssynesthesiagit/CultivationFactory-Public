@@ -100,8 +100,7 @@
    "target": {
     "text": "a Formation node, ward, Barrier, or non-Secret ongoing effect, or a Construct/creature"
    },
-   "text_sha256": "e39db74bb5b09065924a527551dafa8a835a289fc4b935586ee31657ceaff9e5",
-   "automation_coverage": "FULL"
+   "text_sha256": "e39db74bb5b09065924a527551dafa8a835a289fc4b935586ee31657ceaff9e5"
   },
   "tianxia.talent.pressure_points.core_meridian_arts#technique_closing_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -206,7 +205,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a17a5ce0c9f20db06253b57775a25d88ead5858ca666b4da4a96e228a6567130",
-   "automation_coverage": "FULL",
    "offered_as": [
     "Seal"
    ]
@@ -332,8 +330,7 @@
      }
     ]
    },
-   "text_sha256": "c927ffd9a145a169e4b9c3f66996fb871917988aee0e3c8f9f97338c9b4e2da8",
-   "automation_coverage": "FULL"
+   "text_sha256": "c927ffd9a145a169e4b9c3f66996fb871917988aee0e3c8f9f97338c9b4e2da8"
   },
   "tianxia.talent.glass.thousand_pane_palace_flaw_within_the_golden_technique_glass_coffin#flaw_within_the_golden_technique": {
    "effects": [
@@ -451,7 +448,6 @@
    },
    "target": null,
    "text_sha256": "0c6867ec4d997f41af978d75d577f9d8c53b0d0ff3aef5c27960bcec0df24176",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -512,8 +508,7 @@
    "text_sha256": "b6315e9dc37276cd426661e7120ac295993ba6c1d1d35f94fa439952148672c3",
    "notes": [
     "Not typed in this row: Eclipse of the Black Sun (Action, 120 ft, 40-ft sphere, 12 CP, 1/LR) (authority/bible/02_aspects_of_the_dao/15_dark.md:145)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.axes.mountain_felling_axe_body_sovereign_incarnation": {
    "activation": {
@@ -607,7 +602,6 @@
    "range": null,
    "area": null,
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -971,7 +965,6 @@
    "structure_source": "model_v2",
    "text_sha256": "f43e58de62915e197078430fa95a6e6709529fb78522f5296fb5e78a1801adb0",
    "preparation_time": "1 hour",
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Bone General (authority/bible/02_aspects_of_the_dao/16_death.md:112)."
    ]
@@ -1012,8 +1005,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "6a4bd41a765638d37d87521fa734daf7f4e999101135029c785b9dc1e3168792",
-   "automation_coverage": "FULL"
+   "text_sha256": "6a4bd41a765638d37d87521fa734daf7f4e999101135029c785b9dc1e3168792"
   },
   "tianxia.talent.death.strategic_projects_nascent_soul#legion_of_the_restless_dead": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1115,8 +1107,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "57236146f0b3d9b2b99d412de537cc4591bf83fb90254dd065cf04576c3d2424",
-   "preparation_time": "1 hour",
-   "automation_coverage": "FULL"
+   "preparation_time": "1 hour"
   }
  }
 }

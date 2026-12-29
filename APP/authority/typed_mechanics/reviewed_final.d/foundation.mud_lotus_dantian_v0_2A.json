@@ -60,8 +60,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.mud_lotus_dantian_v0_2A.lotus_root_recovery": {
    "text_sha256": "e67aaf6f265bfe0bf4d508d05cea1a40da4016fa717ee1db220e347504afbe36",
@@ -147,7 +146,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.mud_lotus_dantian_v0_2A.refined_lotus_recovery": {
@@ -172,7 +170,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -209,7 +206,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -313,8 +309,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.mud_lotus_dantian_v0_2A.mud_lotus_reserve": {
    "text_sha256": "85db99a60f416f39e810bf4da8d343ff46bc7ff92f8b9b370a173e790a3fcaf5",
@@ -337,8 +332,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.mud_lotus_dantian_v0_2A.generate_lotus_dew": {
    "text_sha256": "bc1a7de4b4b8b1d87714f14bb01adc4aab8fb46670cc15a70e6393c836939c33",
@@ -361,8 +355,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.mud_lotus_dantian_v0_2A.humble_medicine_witness": {
    "text_sha256": "661f36dbe36d5dc953a9acd403eeb23afd7d7b7ece448c426b1f055867ea8644",
@@ -385,8 +378,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

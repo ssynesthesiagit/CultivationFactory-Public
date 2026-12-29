@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.winter_locked_channels.generate_banked_frost": {
    "text_sha256": "c36b42291312219ff3620cf3a569dc9bb4151d2415a58fcba0f25a3fbaa251ae",
@@ -45,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.winter_locked_channels.numb_the_fingers": {
    "text_sha256": "1786dcfb1d7e13892fef0394cc15a4a428e3ed3565908516cc0f529805a29911",
@@ -103,7 +101,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.winter_locked_channels.ice_under_silk": {
@@ -149,7 +146,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "allow_self_source": true
   },
   "foundation.winter_locked_channels.lock_the_ford": {
@@ -235,8 +231,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.winter_locked_channels.refined_blue_ice": {
    "text_sha256": "9dc6c89cfa2041ff92c82d729db653a853caccde7c746956b8b127f027ce93aa",
@@ -260,7 +255,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -293,7 +287,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -402,8 +395,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

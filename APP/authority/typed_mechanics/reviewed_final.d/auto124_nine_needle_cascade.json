@@ -193,7 +193,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "offered_as": [],
    "upgrades": [
     {

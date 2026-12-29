@@ -129,7 +129,6 @@ def _typed_texts(mechanic: dict[str, Any]) -> str:
     parts = [str((mechanic.get("activation") or {}).get("trigger") or "")]
     description = mechanic.get("description")
     parts.append(" ".join(description) if isinstance(description, list) else str(description or ""))
-    parts += [str(row) for row in mechanic.get("riders") or []]
     parts += _evidence_texts(mechanic.get("effects") or [])
     parts += _evidence_texts(mechanic.get("options") or [])
     return "\n".join(part for part in parts if part)
@@ -153,7 +152,7 @@ def special_ids() -> frozenset[str]:
         if not isinstance(text, str):
             continue
         mechanic = mechanics.get(key) or {}
-        if str(mechanic.get("coverage") or "") == "FULL" and _PRINTED.search(_typed_texts(mechanic)):
+        if _PRINTED.search(_typed_texts(mechanic)):
             out.add(key)
         elif _PRINTED.search(text):
             out.add(key)

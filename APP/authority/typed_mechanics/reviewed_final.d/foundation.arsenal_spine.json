@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.arsenal_spine.generate_woken_edge": {
    "text_sha256": "c644ccbd813ee001340d1ebebeae17ae254b42024e959612dfa8eae3c4c3c244",
@@ -45,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.arsenal_spine.old_steel": {
    "text_sha256": "bda62a62800fd7dfd3875e6e5c0400d6a40385a4b3f46c04640391c97504c304",
@@ -110,7 +108,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.arsenal_spine.crossed_guards": {
@@ -156,7 +153,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "allow_self_source": true
   },
   "foundation.arsenal_spine.leave_the_weapon": {
@@ -228,8 +224,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.arsenal_spine.refined_deep_grooves": {
    "text_sha256": "ae262c8d67d9d13a34a151b8cb6b36fe909edd05156b2e30c517f4349a26fe61",
@@ -253,7 +248,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -286,7 +280,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -393,8 +386,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

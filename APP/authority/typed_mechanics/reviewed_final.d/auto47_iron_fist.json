@@ -45,8 +45,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "a053243f1e0c2e8ee2f9ac3fc38dabac47ee362a705b0d63bede504463a9e038",
-   "automation_coverage": "FULL"
+   "text_sha256": "a053243f1e0c2e8ee2f9ac3fc38dabac47ee362a705b0d63bede504463a9e038"
   }
  }
 }

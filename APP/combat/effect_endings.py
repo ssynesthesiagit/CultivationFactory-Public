@@ -1622,6 +1622,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     is among the ``records`` of the user's ``recorded_in`` state.
     ``remember: true`` lets a later repeat_save with ``conditions: "ended"`` repeat only the condition actually ended in this use."""
     from . import typed_executor
+    from .area_safety import resists_cleansing
 
     if "source_cl_at_most_mine" in eff or eff.get("source_cl_below_mine"):  # at_most false: only what a higher Cultivation Level put there
         eff = {**eff, "max_source_cl": int(ctx.numbers.get("cl") or 1) + int(eff.get("source_cl_over") or 0) - bool(eff.get("source_cl_below_mine"))}
@@ -1725,7 +1726,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
         ended, bearers = 0, {}
         base = eff
         for kind, key, item in eligible:
-            if not may_change(ctx, holder, item):
+            if not may_change(ctx, holder, item) or resists_cleansing(ctx, base, item, ctx.engine.state.actors.get(item.source_actor_id)):
                 continue
             eff = base
             beaten: list[Any] = []

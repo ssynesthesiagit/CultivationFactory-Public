@@ -128,7 +128,7 @@ def unprinted_numbers():
                 named.setdefault(name, set()).update(printed)
         levels = printed.union(*(found for name, found in REALM_LEVELS.items() if re.search(rf"\b{name}\b", text)))
         typed = typed_numbers([record.get(part) for part in (
-            "effects", "options", "modifier", "riders", "area", "range", "cost", "duration", "use_limit", "activation", "target")])
+            "effects", "options", "modifier", "area", "range", "cost", "duration", "use_limit", "activation", "target")])
         missing = {number for number, is_level in typed if number not in (levels if is_level else printed)}
         if missing:
             result[record_id] = missing

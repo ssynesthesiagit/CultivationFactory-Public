@@ -92,8 +92,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "min_cl": 3,
-   "automation_coverage": "FULL"
+   "min_cl": 3
   }
  }
 }

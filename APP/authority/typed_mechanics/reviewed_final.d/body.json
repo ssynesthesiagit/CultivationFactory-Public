@@ -74,8 +74,7 @@
    "typing_status": "reviewed_final",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "7ff8d32abf6d51fe219859c06abaf37406bd1b9186d4d6f9fef20bc0cc00b4fa",
-   "automation_coverage": "FULL"
+   "text_sha256": "7ff8d32abf6d51fe219859c06abaf37406bd1b9186d4d6f9fef20bc0cc00b4fa"
   },
   "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#ashen_blindfold": {
    "text_sha256": "f0fbd281cefb98896d20c776ca0b370bf4d69d226811dfd7a605dfc6449bd90d",
@@ -127,8 +126,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

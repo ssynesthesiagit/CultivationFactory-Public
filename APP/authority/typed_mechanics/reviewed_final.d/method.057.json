@@ -37,8 +37,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.057.great_circulation_pocket_the_odds": {
    "text_sha256": "130aef0b4e82429a71d5fd6449e8f9401d27cb70421fce84ea65071f6c50d220",
@@ -62,7 +61,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -107,8 +107,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.105.great_circulation_turn_the_pole": {
    "text_sha256": "e3caaf3619740ab588d8eab7206c7c784aadbeeff80a326cb84193cdc545a803",
@@ -132,7 +131,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

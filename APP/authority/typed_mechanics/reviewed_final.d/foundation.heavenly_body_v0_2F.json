@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavenly_body_v0_2F.generate_heavenly_integrity": {
    "text_sha256": "b6cd88853d228540c1103eb0f9bf4cc98f91921c35a980a55d4f5e868ac51f09",
@@ -45,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavenly_body_v0_2F.integrity_guard": {
    "text_sha256": "4028d9e1c711c8d08e085f4e9cd750238d8acfdc9b395572a59ad41b9cdfbd53",
@@ -94,8 +92,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavenly_body_v0_2F.integrity_rejection": {
    "text_sha256": "f33386f39930b3e1030d5467fcf13862970ff793396000961e81afae9889fb0c",
@@ -118,8 +115,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.heavenly_body_v0_2F.integrity_strike": {
    "text_sha256": "c4805a1be1f07366cbf063758f5f92a2ec738ba96e1bb12ea0e1873ad7f6a56d",
@@ -187,7 +183,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.heavenly_body_v0_2F.refined_jade_gold_guard": {
@@ -212,7 +207,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -267,7 +261,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -357,8 +350,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

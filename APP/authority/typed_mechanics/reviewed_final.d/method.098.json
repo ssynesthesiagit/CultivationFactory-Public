@@ -96,8 +96,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.098.great_circulation_swallow_the_pearl": {
    "text_sha256": "71da1d85a40debbb7fb0cc96b188550f7715a09cc43a87f3b068c62b1b4981eb",
@@ -121,7 +120,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

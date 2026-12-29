@@ -103,8 +103,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.036.great_circulation_sound_the_bridge": {
    "text_sha256": "55c1cfaeeb3f2aa8eb8b503192e4a90259faefe264bcc5f22ffb3c916d86aee4",
@@ -128,7 +127,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -21,8 +21,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.shield.core_shield_mastery#orbiting_shield_disc": {
    "text_sha256": "9c8f68a28732be152fa1ec38cdf06428d60369b0470dcf6550429b9ae43e90e0",
@@ -55,7 +54,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -92,7 +90,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -135,7 +132,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -228,7 +224,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "SHIELD_BASE_SHIELD_TRAINING": {
@@ -246,8 +241,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

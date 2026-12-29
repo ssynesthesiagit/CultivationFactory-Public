@@ -189,8 +189,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.blacksmith.seven_hammer_revision_quench": {
    "text_sha256": "2d0a43d82a9505fae4858a473068a644ef92458708f3d72fc9b519a65a443481",
@@ -209,7 +208,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },

@@ -107,8 +107,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.stars.core_stellar_arts#star_piercing_line": {
    "text_sha256": "77745fbc196366b6499f6dcbade9f21825a2a4b39ec35cf2af91847c622bb567",
@@ -190,8 +189,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.yang.summer_pressure_no_shelter_for_stagnation": {
    "text_sha256": "88f27261bba814f68df3e30a8733636ad76dd2d0c2903618e2a7438800acc04a",
@@ -259,8 +257,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "WATER_BASE_WATER_LASH": {
    "text_sha256": "4b63289647ac6af12cc9c49c05faea34fa3c2c81f772e81a81d141867e9d089a",
@@ -389,8 +386,7 @@
     "text": "One creature or object"
    },
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.water.living_current_water_pressure#water_whip": {
    "text_sha256": "12cc9499b097a00d0c989a63b44389e458807b367882f0db50e2696016837f99",
@@ -484,7 +480,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -506,7 +501,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "15-Foot Cone",
@@ -767,8 +761,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "WATER_BASE_WATER_INITIATION": {
    "text_sha256": "68a5572ad3e56606fc5a08d2b3b0977e7fe4a1751fa6fc2b8792ebc72ff91dff",
@@ -785,8 +778,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.living_current_water_pressure#mirror_water_reply": {
    "text_sha256": "fbb3cb5a709a698e6f67ab6e64bd1f664d037d068043b003a9a8a39a2babacb6",
@@ -883,7 +875,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -1019,8 +1010,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "WATER_BASE_SHAPE_CURRENT": {
    "text_sha256": "38a5f97315258f15db4eea55f2e9b442d482ac4a0b155831b255742608b6a074",
@@ -1629,8 +1619,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.cleansing_water_action_30_ft_0_cp": {
    "text_sha256": "e61a446c919ae69aa2a4a3caca90985a6417f7c7aef8d0380955e6dc1ca9fa4e",
@@ -1714,8 +1703,7 @@
    "range": {
     "kind": "feet",
     "feet": 30
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.living_current_water_pressure#drown_the_flame": {
    "text_sha256": "71e8c404f1d727afdf2907b02cc245e51ca9cf1fb7f31d874a517be44540f152",
@@ -1759,7 +1747,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -1801,8 +1788,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.water.living_current_water_pressure#crushing_current": {
    "effects": [
@@ -1867,8 +1853,7 @@
     "requires_mark": "Soaked",
     "text": "1 Soaked foe or enemy in your Basin"
    },
-   "text_sha256": "81f135fa1f8a73258785fdca3f93d553b910ef51a40b49c12bc965b696ab4b57",
-   "automation_coverage": "FULL"
+   "text_sha256": "81f135fa1f8a73258785fdca3f93d553b910ef51a40b49c12bc965b696ab4b57"
   },
   "tianxia.talent.water.core_oceanic_arts#river_cuts_the_gate": {
    "text_sha256": "531494a0afe293e5d0dea47e74d36123ebfdbf10f0b68e176563bbb1f3a635ce",
@@ -1934,7 +1919,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 90
@@ -1998,8 +1982,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "EARTH_BASE_WEIGHT_SEEKING_CLOD": {
    "text_sha256": "de5c598182e70287491388eefa75656dd5295c7121700b5945ff235070331d62",
@@ -2083,8 +2066,7 @@
     "text": "One creature or object"
    },
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.earth.earthen_handhold_bonus_action_1_min": {
    "text_sha256": "037e717dc56f04dd698e274ef3721524aef655c4150914e78052093bd6f690cb",
@@ -2125,7 +2107,6 @@
     "kind": "minutes",
     "amount": 1
    },
-   "automation_coverage": "FULL",
    "area": {
     "shape": "cube",
     "size_ft": 10,
@@ -2151,7 +2132,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2273,8 +2253,7 @@
    },
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.magma.cinderglass_shards_bonus_action_1_cp": {
    "effects": [
@@ -2361,8 +2340,7 @@
    "duration": {
     "kind": "instant"
    },
-   "text_sha256": "d4661ae8f137fad542288fc00c532e89329b8f1698eb6548fbddc1a26e3ee997",
-   "automation_coverage": "FULL"
+   "text_sha256": "d4661ae8f137fad542288fc00c532e89329b8f1698eb6548fbddc1a26e3ee997"
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#eruption_strike": {
    "text_sha256": "a63744690bf3285a784ee515e8bddad0164a5a1d989edc5ddccd592c1cbfa40e",
@@ -2381,7 +2359,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -2530,8 +2507,7 @@
    "duration": {
     "kind": "permanent"
    },
-   "text_sha256": "9ecfc002687b2a1d49ca3097a64893ff1e1b48ec166b6b3a30781205a9c270f1",
-   "automation_coverage": "FULL"
+   "text_sha256": "9ecfc002687b2a1d49ca3097a64893ff1e1b48ec166b6b3a30781205a9c270f1"
   },
   "tianxia.talent.magma.core_volcanic_cataclysms#boiling_ash_sky": {
    "text_sha256": "70e0c94a863111fef5f07e636dbe97c3cd4d69845b45ec86631ba8fd48be63fd",
@@ -2647,8 +2623,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.ice.glacier_wall_frozen_meridian_bind_crystal_step#glacier_wall": {
    "text_sha256": "c1b12f6d6a6e0ff34e95f54a002962fcc760713e70d6249a16db4ca664eff43d",
@@ -2687,8 +2662,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.magma.volcanic_control_siege_arts#blackglass_rampart": {
    "text_sha256": "1be093e8ed733cb56ad6439c1a46b4a2f9eb3e5d30308cf0f808b0219fad8925",
@@ -2761,8 +2735,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.earth.humble_wall_action_30_ft_1_min_1_cp": {
    "text_sha256": "31afe93187f056159f29ae023a6ad55bb95bd863e90605e2fcc3e3fd620c5699",
@@ -2814,8 +2787,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "area": null,
-   "automation_coverage": "FULL"
+   "area": null
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#stone_lung_shelter": {
    "text_sha256": "2676dda6f2ada005399e385072b2468453aeb7af1e0a02cc2bb6bfb26f43bb30",
@@ -2865,7 +2837,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "area": {
     "shape": "cube",
     "size_ft": 10,
@@ -2887,8 +2858,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "GLASS_BASE_FAULTLINE_STRIKE": {
    "text_sha256": "a54c10e5daf50d45c5a054a9e5462eed9a1b30a73c864926c74eaa63069fc62f",
@@ -2986,8 +2956,7 @@
    },
    "target": {
     "text": "One creature or object"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "GLASS_BASE_GLASS_SHARD": {
    "text_sha256": "7f50958e7adef0b549d7ed6887f043414534099b7705fa84b42bfd94cf3a9e22",
@@ -3080,8 +3049,7 @@
     "text": "One creature or object"
    },
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "GLASS_BASE_CORE_REFRACTION_RESPONSES": {
    "text_sha256": "cd01e1c925870078e3708c4a527cda28bcdb3f802af358fe320c6f8dea3709ec",
@@ -3103,7 +3071,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "use_limit": null
   },
@@ -3147,7 +3114,6 @@
    },
    "target": null,
    "text_sha256": "ef5b8cb614b954475a044abccde5b6dcb9cb6fb595eec2ed62883690b2430848",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3292,8 +3258,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_WAX_CLINGING_SEAL": {
    "text_sha256": "62a33c0e54768adb9969133d8bda7c7b89383fcc3f1f97ef872a903fece7eaa8",
@@ -3310,8 +3275,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_WAX_FLOWING_WAX_STEP": {
    "text_sha256": "7881e3a5ad1ada35608405663a1fc82c8b9e784cb9369ddde0f520eef8932682",
@@ -3384,8 +3348,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.gale_push_drawing_breath_vector#drawing_breath": {
    "text_sha256": "89dcf0ab42173df8adea7c5e0e13b1d76e023fd5ddc348154810ccf7e1f73315",
@@ -3489,8 +3452,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.gale_push_drawing_breath_vector#gale_push": {
    "text_sha256": "4c563041c75f97edc599614fb8fa7e373e25b4abdf3ccc604b24dac53f0b3378",
@@ -3604,8 +3566,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.pressure_break_vector": {
    "text_sha256": "bf2f4e5833581fb1ce17d1ae63637f254791bb1d4137f0f77da3533e6a467919",
@@ -3723,8 +3684,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting#breath_stealing_palm": {
    "text_sha256": "71fc00feba9ccf86d53db083635c4e80fb9a2822e157e9f308fbfbf9f8ee410f",
@@ -3868,8 +3828,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.air.wind_borne_body_sky_step_sky_step#wind_borne_body": {
    "text_sha256": "019a136cb5e31211cd9757c4e8b867c62b2c9de63033115d353b13c98945b2ae",
@@ -3952,8 +3911,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#chain_bolt": {
    "text_sha256": "764e3ccc2fe31f474615daf0dd93fe8712b6762cf7c7692bfe8cd4b24d9896e4",
@@ -4118,14 +4076,12 @@
    },
    "target": {
     "text": "One creature you can see"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts": {
    "text_sha256": "ff805a731bca87ee04e96ba03f80cc6b084d4fa350dd3db7c750c4a02c757883",
    "effects": [],
    "modifier": null,
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -4486,7 +4442,6 @@
    "target": {
     "text": "Yourself, one weapon you are holding, or one 5-foot space you can see"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {

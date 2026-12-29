@@ -64,7 +64,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "creature",
     "relation": "enemy"
@@ -128,7 +127,6 @@
     "kind": "special",
     "text": "Until the end of the current turn"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -163,7 +161,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Return the Living",

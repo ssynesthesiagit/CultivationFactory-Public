@@ -42,8 +42,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.033.great_circulation_hold_the_pose": {
    "text_sha256": "85e37daf35c930a828ca9ac1156e44c94a020b4b0c1051d86f303240a06d84cf",
@@ -67,7 +66,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

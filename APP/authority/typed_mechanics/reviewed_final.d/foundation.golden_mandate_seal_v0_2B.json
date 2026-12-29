@@ -29,8 +29,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.golden_mandate_seal_v0_2B.golden_writ_rebuke": {
    "text_sha256": "34ffe61597814320adcd8e422231223dee6f0097fd66d3b55646cc0d9eab1eb5",
@@ -97,7 +96,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.golden_mandate_seal_v0_2B.golden_seal_bearing": {
@@ -154,8 +152,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.golden_mandate_seal_v0_2B.refined_imperial_writ_meridians": {
    "text_sha256": "b6165fada951ec7c7669a0f02bc70796828512f6ae764e70cd5751c5727df5c5",
@@ -179,7 +176,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -226,7 +222,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -358,8 +353,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.golden_mandate_seal_v0_2B.golden_mandate_vessel": {
    "text_sha256": "bfa8af15be4671caf0033c01e2028645b920965e086615ad9639db0f8801693c",
@@ -382,8 +376,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.golden_mandate_seal_v0_2B.generate_edict_seal": {
    "text_sha256": "525b6f33ac53c2359b2a7be5ccb967e1072e345f71990912342bad2596a983f1",
@@ -406,8 +399,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

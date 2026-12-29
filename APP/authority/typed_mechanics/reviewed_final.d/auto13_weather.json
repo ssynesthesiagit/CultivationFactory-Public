@@ -43,7 +43,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -84,7 +83,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -388,7 +386,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "trigger": null,
    "upgrades": [
     {
@@ -497,7 +494,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -780,8 +776,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.weather.core_stormlord_arts#pressure_cracking_shroud": {
    "text_sha256": "1048126692a052a491af6d4177b5e73a761771394c94ff0fc03a5ce38172d984",
@@ -799,7 +794,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1135,7 +1129,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null
   },
   "WEATHER_BASE_CLOUD_SHROUD": {
@@ -1168,7 +1161,6 @@
    "target": {
     "text": "One creature or unattended object"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Wind (one strike)",

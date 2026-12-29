@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_bitter_heartfire_v0_2B.generate_bitter_heartfire": {
    "text_sha256": "a78d316209d7c3406ea18bcb0c6d1371a300702dc03b61325deb46b2560b33d8",
@@ -45,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_bitter_heartfire_v0_2B.bitter_return_strike": {
    "text_sha256": "b19d610ddfeeb9f5c274404e0ff1f0e7c45b91add08ff30a200ccbebfe16fb6d",
@@ -133,7 +131,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.nine_bitter_heartfire_v0_2B.refuse_the_bitter_lesson": {
@@ -157,8 +154,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_bitter_heartfire_v0_2B.heartfire_surge": {
    "text_sha256": "07af715de8c768a8100a6566fffc1fac78d49d7a7b3753e4e38700f660c5503d",
@@ -224,8 +220,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.nine_bitter_heartfire_v0_2B.refined_nine_coals_remember": {
    "text_sha256": "184bcb7ac20a8005daec94ae2e0133de2862cce76a46bdeac6f79ab6b5cf76b9",
@@ -249,7 +244,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -282,7 +276,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -387,8 +380,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

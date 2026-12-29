@@ -1457,16 +1457,16 @@ def test_olddataodrc15_rows_carry_the_bible_forms():
         return authority[mid]
     def costs(mid):
         return [(c.get("resource"), c.get("amount")) for group in mech(mid).get("cost") or [] for c in group]
-    def rider_text(mid):
-        return " ".join(mech(mid).get("riders") or []) + " " + str(mech(mid).get("notes") or "")
+    def notes(mid):
+        return str(mech(mid).get("notes") or "")
 
     for mid in ("tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath", "tianxia.talent.shadow.grasping_silhouette_imprint_1_cp_on_shadow_mark"):
         types = {r.get("type") for r in _move_rows(mid)}
         assert not types & {"music_mark", "shadow_grasping", "menu"}, (mid, types)
-    # Player-facing rider text states the effect; it never carries pipeline workflow.
+    # Player-facing text states the effect; it never carries pipeline workflow.
     for mid in ("tianxia.talent.force.immovable_anchor_pressure_sense#pressure_sense", "tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath",
                 "tianxia.talent.shadow.grasping_silhouette_imprint_1_cp_on_shadow_mark"):
-        assert "STOPPED" not in rider_text(mid) and "Karpal" not in rider_text(mid), mid
+        assert "STOPPED" not in notes(mid) and "Karpal" not in notes(mid), mid
     lullaby = mech("tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath")
     assert costs("tianxia.talent.music.choruses_echoes_counter_harmonies#lullaby_of_settled_breath") == [("cp", 2)]
     assert lullaby["area"]["shape"] == "sphere" and lullaby["area"]["size_ft"] == 15
@@ -2043,7 +2043,7 @@ def _probe_retype256_awe_before_violence_declaration_bar():
 
     mechanics = _named_c_mechanics()
     awe = mechanics["tianxia.talent.beauty.awe_before_violence_beauty_in_motion#awe_before_violence"]
-    assert awe["typing_status"] == "reviewed_final" and awe["coverage"] == "FULL", awe.get("coverage")
+    assert awe["typing_status"] == "reviewed_final"
     row = awe["effects"][0]
     assert row["type"] == "condition" and row["condition"] == "awe_before_violence" and row["applies_to"] == "self"
     assert row["duration"] == "concentration"
@@ -5514,8 +5514,6 @@ def test_engpush196_trampling_line_options_and_limit_are_the_general_forms():
     mechanic = _rr7_mechanic(
         "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#trampling_line")
     assert mechanic["typing_status"] == "reviewed_final"
-    assert mechanic["coverage"] == "FULL"
-    assert mechanic["riders"] == []
     modifier = mechanic["modifier"]
     assert modifier["targets"] == ["Overrun"] and modifier["when"] == "success"
     assert modifier["limit"] == "once_per_turn"
@@ -5630,7 +5628,6 @@ def test_retype111_roll_mode_rows_do_what_the_printed_clause_says():
     # Magma Armor (Bible 45_magma.md) prints no benefit against forced movement or
     # Prone, so its row carries no Advantage of that kind.
     mechanic = _rr7_mechanic("tianxia.talent.magma.lava_burst_magma_armor#magma_armor")
-    assert mechanic["coverage"] == "FULL" and not mechanic.get("riders")
     assert not [r for r in mechanic["effects"] if r["type"] == "check_against"]
 
     # Venom Furnace (Body Compendium, Hundred-Venom Body CL3): "Advantage on saving
@@ -6894,7 +6891,6 @@ def test_retype176_unspoken_intention_success_branch_is_typed_save_with_spiritua
     mechanics = _named_c_mechanics()
     row = mechanics[mechanic_id]
     assert row["typing_status"] == "reviewed_final", mechanic_id
-    assert row["coverage"] == "FULL", mechanic_id
     assert row["activation"]["economy"] == "reaction", mechanic_id
     assert row["activation"]["trigger_events"] == [
         {"kind": "creature_turn_start", "range_ft": 60, "requires_mark": "Resonance Mark"}], mechanic_id

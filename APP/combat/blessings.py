@@ -65,7 +65,7 @@ def install(engine: Any) -> None:
                 "economy": "NONE" if row.get("economy", "no_action") == "no_action" else row["economy"].upper(),
                 "target_kind": {"ally": "ALLY_OR_SELF", "enemy": "HOSTILE_ENTITY"}.get(row.get("target"), "SELF"), "range_ft": row.get("range_ft") or 0,
                 "parameters": {"typed": {**own, "giver": action.owner_id, "area": None, "effects": effects,
-                                         "duration": {"kind": "instant"}, "riders": []},
+                                         "duration": {"kind": "instant"}},
                                "blessing": {**row, "giver": action.owner_id}, "expected_damage": 0, "player_only": True, "free_primary": True,
                                "description": "Your Reaction: end the blessing for this effect." if row.get("release") and not row.get("economy") else ""}})
 

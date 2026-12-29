@@ -67,7 +67,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.needle_point_nerves.turn_the_point": {
@@ -115,8 +114,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.needle_point_nerves.touch_the_thought": {
    "text_sha256": "922e1c7555eb75dbf0b47cc581ad49bc244446dc2b764d876d01bb478662d7b6",
@@ -167,8 +165,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.needle_point_nerves.refined_through_the_knot": {
    "text_sha256": "d5813c36587e4f0247298ee108463c0fb429739b7b7652780be4d8ce8658bbee",
@@ -192,7 +189,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -225,7 +221,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -355,8 +350,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.needle_point_nerves.fine_branches": {
    "text_sha256": "23db32f7f06db678a0714d2b02fa476fb9fe22e6fdba960aee7415c273f0fc3c",
@@ -379,8 +373,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.needle_point_nerves.between_the_fibres": {
    "text_sha256": "463c42802b6427b4d77b3e5271ba4422124d54bb07f7dc644a45681eb6220a9d",
@@ -403,8 +396,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.needle_point_nerves.generate_true_point": {
    "text_sha256": "fd5d6d51a118540c8f37e1141e273446816677ae877f91578913c36a88755186",
@@ -427,8 +419,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

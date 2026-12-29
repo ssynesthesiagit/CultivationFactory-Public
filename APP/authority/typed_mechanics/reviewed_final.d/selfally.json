@@ -90,8 +90,7 @@
    "duration": {
     "kind": "until_start_of_your_next_turn"
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.body.drunken_fist.feature.heavenly_drunk": {
    "modifier": null,
@@ -260,7 +259,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -451,8 +449,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

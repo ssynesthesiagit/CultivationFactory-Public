@@ -752,7 +752,7 @@ def _button_of_its_own(record: dict[str, Any], kind: str = "talent") -> bool:
     from .factory_compiler import _every_row
 
     activation = record.get("activation") or {}
-    return record.get("kind") == kind and record["coverage"] == "FULL" and activation.get("economy") in ("action", "bonus_action") \
+    return record.get("kind") == kind and activation.get("economy") in ("action", "bonus_action") \
         and not record.get("split_into") and not activation.get("requires_state") \
         and not any(record.get(part) for part in ("upgrades", "modifier", "answers", "while_active", "state")) \
         and "secret" not in f"{record['name']} {record.get('tags')}".lower() and bool(record.get("effects") or record.get("options")) \

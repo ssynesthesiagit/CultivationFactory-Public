@@ -64,7 +64,7 @@ def _plain_zone_effects(value):
 def _picks_enemies(row):
     """An effect that finds the creatures it strikes by itself, whomever its ability is aimed at."""
     return isinstance(row, dict) and row.get("type") == "extra_targets" and row.get("who") != "ally" and (
-        row.get("who") == "hostile" or any(e.get("type") in _AGAINST for e in _effects(row["effects"])))
+        row.get("who") == "hostile" or any(e.get("type") in _AGAINST for e in _effects(row.get("effects") or [])))
 
 
 def _found(engine, actor, action, rows, foes):

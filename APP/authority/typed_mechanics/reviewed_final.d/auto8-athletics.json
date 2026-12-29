@@ -17,8 +17,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.athletics.afterimage_motion": {
    "text_sha256": "ede4fc922ed51cb1f302a3691ed443b0cf01fbff924d11c9e0322f7f7f9726f2",
@@ -55,7 +54,6 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Afterimage",
@@ -169,7 +167,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Swift Movement (authority/bible/02_aspects_of_the_dao/04_athletics.md:42)."
    ]
@@ -209,7 +206,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Mobility (authority/bible/02_aspects_of_the_dao/04_athletics.md:47)."
    ],
@@ -314,8 +310,7 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.athletics.moving_target_motion": {
    "text_sha256": "29f671e34a919010bd51e150e3fba40d924145fe2ef12fad0f79fb4cb3bfba33",
@@ -398,8 +393,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.athletics.heaven_treading_body_sovereign_evolution": {
    "text_sha256": "a75ad39a8f573139d7ac714c16b792c9996996f6b54531b53ac09dad427cef2e",
@@ -426,8 +420,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 15,
-   "automation_coverage": "FULL"
+   "min_cl": 15
   },
   "tianxia.talent.athletics.polearm_vaulter_rope_swing_adept_unwilling_boost_technique#polearm_vaulter_rope_swing_adept": {
    "text_sha256": "a2561f0388df8d07afafbf6a0fafee98a5695a5f643264783c36c1cfa8b0c3af",
@@ -447,7 +440,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Pole-vault",
@@ -506,8 +498,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.athletics.powerful_wings_technique": {
    "text_sha256": "8178f96d42b77f79e433716a3a5be600cedc61272b5faea14c24d73b7a2c992b",
@@ -524,8 +515,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.athletics.helicopter_descent_technique": {
    "text_sha256": "b5420765c14d4d05f980a55e66db848f4d5e280cc4fafea85bfaf223f716adc5",
@@ -577,7 +567,6 @@
     "kind": "instant"
    },
    "min_cl": 5,
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -633,7 +622,6 @@
     "kind": "instant"
    },
    "min_cl": 10,
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -743,8 +731,7 @@
     "amount": 1,
     "concentration": false
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.athletics.dizzying_tumble_sudden_flank_motion#dizzying_tumble": {
    "text_sha256": "902f9e76a068b6168efd64eecd033f1c2bfed3c7e52fac74b48bd2cda17032aa",
@@ -792,8 +779,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.athletics.meridian_threading_dash_terrain_glide_focus_evolution": {
    "text_sha256": "188759a013f82d4758dc8d0d87c03016f6a6a83f1e0b97aae7d0d94c1c4d66f5",
@@ -941,7 +927,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ]
@@ -1066,8 +1051,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.athletics.one_breath_ten_thousand_steps_sovereign_burst": {
    "text_sha256": "bfae96c5f545f1957019c0aae8403d5a3ce644fd0ea4b41dd339844acc9734ee",
@@ -1178,7 +1162,6 @@
     "kind": "until_end_of_turn"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Sovereign Burst",
     "Nascent Soul"

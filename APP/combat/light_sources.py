@@ -211,7 +211,7 @@ def state_light_actions(info: dict[str, Any]) -> list[Any] | None:
                             "description": f"{verb} {entry['name']}'s light (no action)." if entry.get("toggle") else
                                            f"{verb} {entry['name']}'s light (no action; once on your turn while you have its required resource).",
                             "typed": {"effects": [{"type": "printed_light_toggle", "mechanic": entry["mechanic"], "enabled": enabled}],
-                                      "numbers": info["numbers"], "duration": {"kind": "instant"}, "riders": []},
+                                      "numbers": info["numbers"], "duration": {"kind": "instant"}},
                             "expected_damage": 0}))
     return out or None
 

@@ -51,7 +51,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c94a59aaf396a0962744bd474493c8908836e81b1684510b5b2f4dc8fdb757eb",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -135,8 +134,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "insight.unshaken-rhythm": {
    "effects": [],
@@ -160,8 +158,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "7999ad341bf719ca75ea011c883dc00684737e9a648661ecb547558efa5873cb",
-   "automation_coverage": "FULL"
+   "text_sha256": "7999ad341bf719ca75ea011c883dc00684737e9a648661ecb547558efa5873cb"
   }
  }
 }

@@ -28,7 +28,11 @@ def _text_sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _insight_source_rows(catalog: dict[str, Any]) -> list[dict[str, Any]]:
+def insight_body(text: str) -> str:
+    return text.partition("\n")[2].strip()
+
+
+def _insight_source_rows(catalog: dict[str, Any], printed) -> list[dict[str, Any]]:
     result: list[dict[str, Any]] = []
     seen: set[str] = set()
     for row in catalog.get("insights") or []:
@@ -38,12 +42,12 @@ def _insight_source_rows(catalog: dict[str, Any]) -> list[dict[str, Any]]:
         if not isinstance(raw, dict):
             raise ValueError("Cultivation Insight catalogue lacks a source record")
         key = row.get("canonical_insight_id") or row.get("record_id")
-        text = raw.get("full_rules_text")
+        text = printed(row)
         provenance = row.get("source_provenance") or {}
         if not isinstance(key, str) or not key.startswith("insight.") or key in seen:
             raise ValueError("Cultivation Insight source has an invalid or duplicate canonical ID")
         if not isinstance(text, str) or not isinstance(provenance, dict) \
-                or not all(provenance.get(field) for field in ("source_file", "source_file_sha256", "source_record_sha256")):
+                or not provenance.get("source_file"):
             raise ValueError(f"Cultivation Insight lacks selected printed source authority: {key}")
         seen.add(key)
         result.append({
@@ -53,9 +57,7 @@ def _insight_source_rows(catalog: dict[str, Any]) -> list[dict[str, Any]]:
             "insight_selectable": row.get("selectable") is True and raw.get("selectable") is True,
             "source": {
                 "path": provenance["source_file"], "line": provenance.get("source_line"),
-                "file_sha256": provenance["source_file_sha256"],
                 "record_id": key,
-                "record_sha256": provenance["source_record_sha256"],
                 "anchor": provenance.get("source_anchor") or f"record:{key}",
                 "text_sha256": _text_sha(text),
             },
@@ -63,9 +65,16 @@ def _insight_source_rows(catalog: dict[str, Any]) -> list[dict[str, Any]]:
     return result
 
 
-def catalog_insight_sources(catalog: dict[str, Any]) -> list[dict[str, Any]]:
+def catalog_insight_sources(catalog: dict[str, Any], source_line) -> list[dict[str, Any]]:
     """Expose every canonical printed entry, including nonselectable history."""
-    return _insight_source_rows(catalog)
+    from non_aspect_authority.subpath_excerpts import bible_section_at_line
+
+    def printed(row):
+        source = row["source_provenance"]
+        source["source_line"] = source_line(source)
+        return bible_section_at_line(source["source_path"].removeprefix("authority/bible/"), source["source_line"]).text
+
+    return _insight_source_rows(catalog, printed)
 
 
 @lru_cache(maxsize=None)
@@ -74,4 +83,6 @@ def current_insight_sources(app: Path) -> dict[str, dict[str, Any]]:
     catalog = json.loads((app / CATALOG_PATH).read_bytes())
     if not isinstance(catalog, dict) or not isinstance(catalog.get("insights"), list):
         raise ValueError("Cultivation Insight catalogue has an invalid shape")
-    return {row["id"]: row for row in _insight_source_rows(catalog)}
+    from rule_files import rule_json
+    rules = rule_json(app / "authority/typed_mechanics/rules_text.json")
+    return {row["id"]: row for row in _insight_source_rows(catalog, lambda r: insight_body(rules[r["record_id"]]))}

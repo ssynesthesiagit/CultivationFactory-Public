@@ -56,8 +56,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.tide_moon_vessel_v0_2B.tide_moon_interposition": {
    "text_sha256": "3b2b6dd4d9dd9402fae22afb2f352269596e9e61cda9d74ce067b48f871ac7a4",
@@ -114,8 +113,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.tide_moon_vessel_v0_2B.moon_disc_descent": {
    "text_sha256": "1cb6ef3db3b63ee41360053e0c5c56b31840a9086f9e500d902334e689def382",
@@ -182,7 +180,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.tide_moon_vessel_v0_2B.deep_water_bearing": {
@@ -247,8 +244,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.tide_moon_vessel_v0_2B.refined_high_moon": {
    "text_sha256": "3e0b6e1d192be400d3f82c31548e7f0cfcad18f4089d0589006400ef42efc437",
@@ -272,7 +268,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -318,7 +313,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -451,8 +445,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.tide_moon_vessel_v0_2B.generate_moon_sea_radiance": {
    "text_sha256": "f8d512942305629b9b5a2ca8e1edf72fee43c57241c7fb44767234f405bc26e8",
@@ -475,8 +468,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

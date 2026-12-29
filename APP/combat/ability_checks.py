@@ -754,7 +754,7 @@ def escape_choices(info: dict[str, Any]) -> list[Any] | None:
                 economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="SELF",
                 parameters={"typed": {"effects": [{"type": key, "bonus": bonus,
                     "check_ability": ability, "check_skill": skill}], "numbers": info["numbers"],
-                    "duration": {"kind": "instant"}, "riders": []}, "expected_damage": 1,
+                    "duration": {"kind": "instant"}}, "expected_damage": 1,
                     "requires_condition": held, "basic": True, "scoped_check_sources": sources,
                     "scoped_check_hazards": list(hazards)}))
     return out

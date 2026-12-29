@@ -47,8 +47,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "cfda304df9b613a4fe54d5ff5a0014482bc835e1e67ba8b24d76eed0273553ea",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.iron-blood-circulation": {
    "effects": [
@@ -84,8 +83,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "4c60fcca895278ef3d91c1ab1e78769b41df5c0cf6394d376ed5d6169e9870a2",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.legacy-iron-bones": {
    "effects": [],
@@ -110,8 +108,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "c6b78a59fe3657e2028d02b78b1e80b58aa0f8e5b9ebbe2d4806758e5cf82ff1",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.legacy-soul-ward": {
    "effects": [],
@@ -134,8 +131,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "169413dd702e3071fb7b5e48c63e805c452cd998a27f268c4c5c27148420738f",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.lightning-scarred-meridians": {
    "effects": [
@@ -176,8 +172,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "b615554ff805beb09ed0adfa9f64ee0012a1eebc56b6d1d8911cd82cbfbe5d04",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.legacy-tempered-organs": {
    "effects": [
@@ -217,8 +212,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "e216cdf5a1d36d8de2d9a37372dc28424105c3582ecbf419c50a826ca50773ca",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.legacy-iron-shirt": {
    "effects": [
@@ -256,8 +250,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1f95417c897d9c4a9aac9cfe73bb800a10c15e1924e77e70e1ecc75c8b64382f",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.legacy-threads-of-intent": {
    "effects": [
@@ -309,8 +302,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "2f69dbf1b53fa108fe3e227cecadee17d383dc07fa173e28e9c2314ee8c1a915",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.legacy-dream-cage": {
    "effects": [
@@ -376,8 +368,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "50ffa12759032686e78792f132887c80bd2d658b7a9215824c35b6c21d319297",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.hook-master": {
    "effects": [],
@@ -441,7 +432,6 @@
    "min_cp_cost": null,
    "text_sha256": "ef68be5f1529841a25172810ca4e9b64b35c96340a090c83f0a4f76258e99259",
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -562,8 +552,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "a3a14ae53864afd03fc49ca1b497c8bf0a772e2e899719f3c50746d1f59f69bc",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "insight.legacy-titans-grip": {
    "effects": [],
@@ -588,8 +577,7 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "e12f88ca789d2c37c430281d6df4905e23a8e8e470337d1a013699ad7d8cccf0",
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

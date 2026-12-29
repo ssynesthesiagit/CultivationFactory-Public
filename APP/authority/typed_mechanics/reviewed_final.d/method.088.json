@@ -68,8 +68,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.088.great_circulation_spirit_becomes_skin": {
    "text_sha256": "d71efce77d476685e14a3cf26db88b7b789e7fcc7f9277df18d98f90b043b22a",
@@ -93,7 +92,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

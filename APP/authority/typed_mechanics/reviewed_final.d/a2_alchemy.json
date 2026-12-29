@@ -45,8 +45,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "insight.medicine-saint": {
    "effects": [],
@@ -70,7 +69,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "1ad1a268150f0603f7bbd792baf8aa8015a4276c344ca3019f94fa6d1d5333d4",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

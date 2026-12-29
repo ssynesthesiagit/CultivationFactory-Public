@@ -62,8 +62,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.027.great_circulation_leave_the_peel": {
    "text_sha256": "a7edb6fed6ddb6c96f4147a75c5fdab9b67f805ea1e263233d342558e84b97f3",
@@ -87,7 +86,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

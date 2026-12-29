@@ -76,7 +76,6 @@
    ],
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -307,7 +306,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Moon's Pull around your Domain Armament",
@@ -995,8 +993,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.black_sea_leviathan_womb.feature.gate_of_the_inner_sea": {
    "text_sha256": "2ed413db643c4c5df2cf670b78071545422268e10ebde26a9f893a8ffbb833e2",
@@ -1168,7 +1165,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Inner-Sea Passage",
@@ -1509,7 +1505,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Leviathan Emergence",
@@ -2240,7 +2235,6 @@
    "target": {
     "kind": "one_creature"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Rewrite the Boundary",
@@ -2634,7 +2628,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Final Cremation",
@@ -2891,8 +2884,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.heaven_sealing_edict": {
    "text_sha256": "8862a68efed26a83a3f3790617455053ca43ae68576b391e559bf5e53fa3e716",
@@ -3482,8 +3474,7 @@
    },
    "target": {
     "kind": "one_creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.prison_of_law": {
    "text_sha256": "229b04ca27070e529f1c4c3ac2a12252ca0026e8b866ea9fdf8f69133b9cee5c",
@@ -3897,8 +3888,7 @@
    },
    "target": {
     "kind": "one_creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.dragon_vein_geomancer.feature.imperial_dragon_vein": {
    "text_sha256": "b7ffd41a6973f9f52f6f49eb37e4f6aa045a1238e27c8e673c0a7b0d1af4b9c7",
@@ -4697,7 +4687,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [],
    "while_active": [
     {
@@ -4869,8 +4858,7 @@
     "kind": "point",
     "text": "One point within range"
    },
-   "min_cl": 14,
-   "automation_coverage": "FULL"
+   "min_cl": 14
   },
   "tianxia.subpath.qi.emotion_cultivator.feature.weather_of_the_heart": {
    "text_sha256": "dad4ceeefc1bc7b36bf33b7dbadc59fe3e2ea679344de078bbecbeb649fc1c1f",
@@ -6401,7 +6389,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Change to Weather of Rage",
@@ -8517,8 +8504,7 @@
    },
    "use_limit": "once_per_scene",
    "target": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "tianxia.subpath.qi.formation_breaking_halberd_cultivator.feature.field_of_the_broken_array": {
    "text_sha256": "6b3a8a752459238453326f2faf62edb4ebb1e3c3518d595f61bee7592ab2da6a",
@@ -8634,7 +8620,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Break the Boundary",
@@ -8895,7 +8880,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "General's Hook",
@@ -9218,7 +9202,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Place a temporary Stone",
@@ -10194,7 +10177,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -10676,7 +10658,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Harvest of Restoration",
@@ -10972,7 +10953,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Hearthward Reduction",
@@ -11285,7 +11265,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Division",
@@ -11572,8 +11551,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.incense_cultivator.feature.palace_of_ten_thousand_scents": {
    "text_sha256": "6a2191cd128686b578b0316efefacdceb293e65732ff876ef0e156f7eb67e8c2",
@@ -13496,7 +13474,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Palace",
@@ -13965,8 +13942,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.iron_cloth_cultivator.feature.thousand_ribbons": {
    "text_sha256": "13675475c3fb77f223058a83acb90cfa282d4f1db857e81bc9bbe4923f46b8e5",
@@ -14114,8 +14090,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.karma_thread_cultivator.feature.chain_of_cause_and_effect": {
    "text_sha256": "96fc1dcadca67a733e1475b64c3fb279755a10400b8bfa687400546342398928",
@@ -16620,8 +16595,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.karma_thread_cultivator.feature.heavenly_ripening_of_karma": {
    "text_sha256": "85a692312110b22dede522329f332ae3a714fdfb86005db7abee0b9e0417c13b",
@@ -17211,7 +17185,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Fruit Cannot Escape the Seed: judge its Burden",
@@ -19825,7 +19798,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Kiln Aftereffect",
@@ -20035,7 +20007,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Festival Signal (first ally)",
@@ -20413,7 +20384,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Sky Signal",
@@ -20618,7 +20588,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -21063,8 +21032,7 @@
    },
    "target": {
     "text": "Yourself"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.mantra_cultivator.feature.mantra_of_silence": {
    "text_sha256": "503a044a0084e4bb2d3d4a19cb766f38adb78fda868677418b9cddd24464c8ae",
@@ -21157,8 +21125,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.mason_cultivator.feature.raise_the_imperial_bastion": {
    "text_sha256": "0c59b65839a272974d78eb81f04f6b24375d37944368b1a3a26a491b85814d7b",
@@ -21228,7 +21195,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Raise a Bastion Section",
@@ -22250,7 +22216,6 @@
     "count": 1,
     "text": "One creature"
    },
-   "automation_coverage": "FULL",
    "while_active": [],
    "upgrades": null
   },
@@ -22376,7 +22341,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move your Smoke Veil up to 30 feet",
@@ -26688,7 +26652,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Immediate Witness: the Law honored",
@@ -27207,7 +27170,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Heaven records a Fulfillment",
@@ -27712,8 +27674,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.onmyoji.feature.onmyodo_grandmaster": {
    "text_sha256": "7c05dc832d470d801bd8445cc8a8abc40fb4b012fc6b005ae8400f0a10be88e3",
@@ -28029,8 +27990,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.orbiting_shield_warden.feature.nine_shields_seal_heaven": {
    "text_sha256": "aa7f962c7e2e18652c361cecf1dcaa505b979109f1f2bb53f9da5a2f2036c7eb",
@@ -28350,7 +28310,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Heavenly Intercession",
@@ -28619,8 +28578,7 @@
     "kind": "enemy",
     "count": 1,
     "text": "One creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.poison_cultivator.feature.toxic_cloud": {
    "text_sha256": "39defa377f36c07a8d01c0979661867aaaa4319bacdeee6aac2e8640bae7f0fc",
@@ -29022,7 +28980,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move the Toxic Cloud",
@@ -34110,7 +34067,6 @@
     "count": 1,
     "text": "One creature"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Pattern Key: a Maze Riddle ends",
@@ -43531,8 +43487,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.puzzle_cultivator.feature.puzzle_wall": {
    "text_sha256": "3fcdcb6d7448ceda9320163ef87ca6974e4a8ddd214401ce62042bb4694bec8b",
@@ -48297,7 +48252,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Rearrange the Wall",
@@ -48387,8 +48341,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.raincaller_cultivator.feature.monsoon_sovereign": {
    "text_sha256": "c6ceaba50cf9b978e39347f941817a71983d3a391f2bd0137b649b7cff3001e6",
@@ -48476,7 +48429,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "no_action",
@@ -48886,8 +48838,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.riverway_cultivator.feature.imperial_river_field": {
    "text_sha256": "7212b917d2662bdccf286fed1b10bc4662ecd38230103705d4784bb52a73a1c8",
@@ -49002,7 +48953,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Command the Current",
@@ -49259,7 +49209,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": null
   },
   "tianxia.subpath.qi.samsara_wheel_cultivator.feature.ten_thousand_lives_domain": {
@@ -49731,7 +49680,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Great Wheel of Rebirth",
@@ -50223,7 +50171,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move both swords inside the field",
@@ -51438,7 +51385,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "pick_of": "tianxia.subpath.qi.venomous_poison_cultivator.feature.living_venom_dantian"
   },
   "tianxia.subpath.qi.void_touched_cultivator.feature.hollow_field": {
@@ -51801,8 +51747,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.subpath.qi.yin_yang_cultivator.feature.taiji_field": {
    "text_sha256": "0d813e79804824ccbf25d7c47c0be0e63b6fb79056785759bfb44ae40187a4c2",
@@ -52050,7 +51995,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "upgrades": []
   },
   "tianxia.subpath.qi.alchemical_cultivator.feature.explosive_pill": {
@@ -52574,8 +52518,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   }
  }
 }

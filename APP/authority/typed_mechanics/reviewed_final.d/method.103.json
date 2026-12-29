@@ -122,8 +122,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.103.great_circulation_walk_on_steam": {
    "text_sha256": "119db7424c901db8a2aa11924013277904ec68ab2444928016155cb66b2f88ad",
@@ -147,7 +146,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

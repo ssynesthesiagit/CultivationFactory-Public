@@ -103,8 +103,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.beastmastery.accomplice_bonus_action": {
    "text_sha256": "e4f2e3bebfe1320c8bf372d29afa6aac39b7bbdb70ac9aa0554ed02e871eea19",
@@ -121,7 +120,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30

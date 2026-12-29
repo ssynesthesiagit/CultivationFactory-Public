@@ -200,8 +200,7 @@
     "source": "printed_action_type",
     "trigger": null,
     "button": true
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

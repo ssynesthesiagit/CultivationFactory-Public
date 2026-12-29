@@ -125,7 +125,6 @@
     "Not typed in this row: Francisca Opening (authority/bible/02_aspects_of_the_dao/05_axes.md:72).",
     "Not typed in this row: Bark-Splitting Cast (authority/bible/02_aspects_of_the_dao/05_axes.md:73)."
    ],
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -270,8 +269,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "7daa96a43fff9021dc95e57810ae2b4387a16d46f921b34290166ff9a37d497b",
-   "automation_coverage": "FULL"
+   "text_sha256": "7daa96a43fff9021dc95e57810ae2b4387a16d46f921b34290166ff9a37d497b"
   },
   "BEASTMASTERY_BASE_TAMER_PACKAGE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -311,7 +309,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "f840ff3fd344b9864e5b677fb68128d7e44408cda91f810dfdc0ba9efce4a400",
-   "automation_coverage": "FULL",
    "modifier": null,
    "options": null
   },
@@ -427,8 +424,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0",
-   "automation_coverage": "FULL"
+   "text_sha256": "be3675aa6827fabfb5740cd096be7129dc53850d1bc652e73e6308fd22b2fdd0"
   },
   "tianxia.talent.barrage.distracting_shot_mixed_barrage_blitz#mixed_barrage": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -470,7 +466,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "622d72814e1726568fac88457f4eeb3086147f006719e735e26e128780fefc9d",
-   "automation_coverage": "FULL",
    "options": null
   },
   "tianxia.talent.barrage.spinning_shot_blitz": {
@@ -510,8 +505,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "68025caa1349a633e2b358a3e8160206c7f0b1f7a1cc636ceb547dd3dec50ccf",
-   "automation_coverage": "FULL"
+   "text_sha256": "68025caa1349a633e2b358a3e8160206c7f0b1f7a1cc636ceb547dd3dec50ccf"
   },
   "TAL_BEASTMASTERY_DEFENSIVE_RIDER": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -563,7 +557,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "ecc4cfd0195a7a44440bf3da976dfc1981d64c48a91c081abc5380f2dc072af4",
-   "automation_coverage": "FULL",
    "modifier": null,
    "options": null,
    "free": true
@@ -607,7 +600,6 @@
    "notes": [
     "Not typed in this row: Mass Tame (authority/bible/02_aspects_of_the_dao/07_beastmastery.md:126)."
    ],
-   "automation_coverage": "FULL",
    "options": null,
    "after": null
   },
@@ -657,7 +649,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "7daaec36d6b44e94fe6970b3f4a3cebbd22119804fe4acc001d556f194ef3c52",
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Shove: Push 5 ft",
@@ -766,7 +757,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "fa8d0a59a7e432fd818606687b0e567ce13e6da012368f9e1429ff6de422b60b",
-   "automation_coverage": "FULL",
    "options": null
   },
   "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised": {
@@ -810,7 +800,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "b26d18c9393064fca869efc6b3a0f8f849781878814dc184b6184432933541c8",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -890,8 +879,7 @@
     "martial_focus": true,
     "effects": []
    },
-   "text_sha256": "5737a3d697da75c631175d3e1bbafc99b88d4d18b660e937c08c3dfd9e56d65f",
-   "automation_coverage": "FULL"
+   "text_sha256": "5737a3d697da75c631175d3e1bbafc99b88d4d18b660e937c08c3dfd9e56d65f"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#combo_maneuvers": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -931,8 +919,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "974ace4321968c8162bddb9d0fda61d4da94a4a1875887f7f130dc6e2587c014",
-   "automation_coverage": "FULL"
+   "text_sha256": "974ace4321968c8162bddb9d0fda61d4da94a4a1875887f7f130dc6e2587c014"
   },
   "tianxia.talent.dual_wielding.pair_talents_modify_or_replace_paired_strike#following_strike": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1024,8 +1011,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "7254b03e2c24bf425c1645a26a6e80f832dda27aa58391b08922b8110f5471cb",
-   "automation_coverage": "FULL"
+   "text_sha256": "7254b03e2c24bf425c1645a26a6e80f832dda27aa58391b08922b8110f5471cb"
   },
   "TAL_DUAL_WIELDING_PAIRED_RHYTHM": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1075,8 +1061,7 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "432eca648049a5ad9579d22e791e269abe160d6f5cbfd86e3c9f173cb9653111",
-   "automation_coverage": "FULL"
+   "text_sha256": "432eca648049a5ad9579d22e791e269abe160d6f5cbfd86e3c9f173cb9653111"
   },
   "TAL_DUAL_WIELDING_TANDEM_OFFENSIVE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1117,8 +1102,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "83882c7d706288dfbd7b919052ce6c52fde989a8565c0583f0d0495694afc4c3",
-   "automation_coverage": "FULL"
+   "text_sha256": "83882c7d706288dfbd7b919052ce6c52fde989a8565c0583f0d0495694afc4c3"
   },
   "TAL_FLOWING_RIVER_GATHER_THE_CURRENT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1156,8 +1140,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "63b8f1291d2c03b88a968e2361e1bdf9c908c1ca24a5b47b6808d89bdea0398f",
-   "automation_coverage": "FULL"
+   "text_sha256": "63b8f1291d2c03b88a968e2361e1bdf9c908c1ca24a5b47b6808d89bdea0398f"
   },
   "tianxia.talent.flowing_river.reed_in_storm_patient_water_focus#patient_water": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1241,8 +1224,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "26011075f30438ee791a418a38395a3c7790411d5d5404efe3591ae2ad402e4e",
-   "automation_coverage": "FULL"
+   "text_sha256": "26011075f30438ee791a418a38395a3c7790411d5d5404efe3591ae2ad402e4e"
   },
   "tianxia.talent.flowing_river.soft_body_hard_floor_current_carries_the_ally_river_crossing_two_currents#two_currents_meet": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1308,8 +1290,7 @@
     "group": "Response",
     "martial_focus": true
    },
-   "text_sha256": "17b9c85e3038f41336537d8675c57515ce5b9ff93e81a4eda613a8c0f8623974",
-   "automation_coverage": "FULL"
+   "text_sha256": "17b9c85e3038f41336537d8675c57515ce5b9ff93e81a4eda613a8c0f8623974"
   },
   "tianxia.talent.iron_fist.medicine_of_the_closed_gate_meridian_prereq_medicine_proficiency_1_min_dc_15_medicine": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1347,8 +1328,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8",
-   "automation_coverage": "FULL"
+   "text_sha256": "76dc270597952667273d968e4ca49eaf5fdb9b79ab3957f11f3eac53d5305cf8"
   },
   "tianxia.talent.beastmastery.lookout_mount_training": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1385,7 +1365,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "815e1b6058add8bda7b30d3954c9230ebbf5183f49d87a8cd8dd9b614520176e",
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "after": null
@@ -1441,7 +1420,6 @@
     "effects": []
    },
    "text_sha256": "15b12934bf0da701fe20229977000cd054a77b5ef8b68cd534715eb31c64c202",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1489,8 +1467,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "1100fe1c4b19cfcd522c2473d551d6b26e37a876c25ff752f0100250ea5cc4c4",
-   "automation_coverage": "FULL"
+   "text_sha256": "1100fe1c4b19cfcd522c2473d551d6b26e37a876c25ff752f0100250ea5cc4c4"
   },
   "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1544,7 +1521,6 @@
     "effects": []
    },
    "text_sha256": "9eb259685a9c52811631787544d79aeecb9c46142a5fa7bdc3e1bf843f9454bf",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1723,8 +1699,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1",
-   "automation_coverage": "FULL"
+   "text_sha256": "e3e7fa2a62fbabc30b624368d20825e273540c913e7e0dc31d29d39aa52f87a1"
   }
  }
 }

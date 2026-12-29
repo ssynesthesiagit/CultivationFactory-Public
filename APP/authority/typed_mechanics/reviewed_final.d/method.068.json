@@ -64,8 +64,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.068.great_circulation_follow_the_sigh": {
    "text_sha256": "547810dd06a7cc43e13c7cc7a8d18afc80fee0051f89431f8ccbc9511f9f5cda",
@@ -113,8 +112,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

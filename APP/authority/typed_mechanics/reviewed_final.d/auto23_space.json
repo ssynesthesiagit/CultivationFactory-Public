@@ -42,7 +42,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -148,8 +147,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.space.core_dimensional_arts#spatial_severance": {
    "text_sha256": "aec3007cdd1c5d797f3e93f78ee2f66ff53f831f99abaf264513b751eb3ec38e",
@@ -236,8 +234,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.space.void_between_worlds#cast_beyond_the_threshold": {
    "range": {
@@ -331,7 +328,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "same_use": "tianxia.talent.space.void_between_worlds"
   },
   "tianxia.talent.space.short_swap_action_30_ft_1_cp_bonus_action_for_2_cp_at_cl_10": {
@@ -366,7 +362,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -438,7 +433,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -465,7 +459,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -662,7 +655,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -756,8 +748,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.space.core_dimensional_arts#phase_step": {
    "text_sha256": "e207b49c474407c22e02ef51c7fda0fb7bfc47dc7d18e6ee6e7e56ab3e24f7b0",
@@ -837,8 +828,7 @@
     "concentration": false,
     "kind": "special",
     "text": "Until the end of your current turn."
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

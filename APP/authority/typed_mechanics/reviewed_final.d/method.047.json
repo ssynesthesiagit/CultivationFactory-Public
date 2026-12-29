@@ -39,8 +39,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.047.great_circulation_take_a_bow": {
    "text_sha256": "fb3edde93324c8fb69780489f8be648c522f3d1636989fdd019ccab01e007657",
@@ -64,7 +63,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

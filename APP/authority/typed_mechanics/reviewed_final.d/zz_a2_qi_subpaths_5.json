@@ -154,7 +154,6 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "59e811eefaf09746fc80253a39038c085ce808faed5792b1ffdc6d04781c2a49",
-   "automation_coverage": "FULL",
    "requires_hearing": true
   },
   "tianxia.subpath.qi.sound_cultivator.feature.healing_melody": {
@@ -287,8 +286,7 @@
    "min_cp_cost": null,
    "min_cl": 6,
    "weapon_delivery": null,
-   "text_sha256": "b8b3b052b6374bc3695eb8bbbc2c02fcb0ae84e550f2c97a391044126095845a",
-   "automation_coverage": "FULL"
+   "text_sha256": "b8b3b052b6374bc3695eb8bbbc2c02fcb0ae84e550f2c97a391044126095845a"
   },
   "tianxia.subpath.qi.sound_cultivator.feature.shattering_note": {
    "effects": [
@@ -392,8 +390,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "dfbaaf2889388f635948c899a6246acd360509c1acb0ac126f0c68448d26a378",
-   "automation_coverage": "FULL"
+   "text_sha256": "dfbaaf2889388f635948c899a6246acd360509c1acb0ac126f0c68448d26a378"
   },
   "tianxia.subpath.qi.sound_cultivator.feature.requiem_of_the_heavens": {
    "effects": [],
@@ -562,8 +559,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "0363c8d82dd9037d93da8a2692e2f2507e53bd49261eeef67d5027fecf6e3d64",
-   "automation_coverage": "FULL"
+   "text_sha256": "0363c8d82dd9037d93da8a2692e2f2507e53bd49261eeef67d5027fecf6e3d64"
   },
   "tianxia.subpath.qi.sound_cultivator.feature.song_of_fear": {
    "effects": [
@@ -654,8 +650,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "f1c89be2bf02c3b35445a4f5c1fdfa0e6d1575d21740170d9a4fce883e5a0f29",
-   "automation_coverage": "FULL"
+   "text_sha256": "f1c89be2bf02c3b35445a4f5c1fdfa0e6d1575d21740170d9a4fce883e5a0f29"
   },
   "tianxia.subpath.qi.cloud_walker.feature.cloud_step": {
    "effects": [
@@ -714,8 +709,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "2d3287414a8e3369025d9765aaef4fe554318ab760d6fb9d5c84cdecc79a1252",
-   "automation_coverage": "FULL"
+   "text_sha256": "2d3287414a8e3369025d9765aaef4fe554318ab760d6fb9d5c84cdecc79a1252"
   },
   "tianxia.subpath.qi.cloud_walker.feature.cloud_immortal": {
    "effects": [
@@ -839,8 +833,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "f40eb10e8e1cde42311e82bfacf2b9cac753463c9c8dcab480b42207431f760c",
-   "automation_coverage": "FULL"
+   "text_sha256": "f40eb10e8e1cde42311e82bfacf2b9cac753463c9c8dcab480b42207431f760c"
   },
   "tianxia.subpath.qi.cloud_walker.feature.light_as_a_feather": {
    "effects": [
@@ -891,8 +884,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "f31e5d0d9bf66ce179f36fd61824bde17b0f4a45dd93cacf1dea528cb660289c",
-   "automation_coverage": "FULL"
+   "text_sha256": "f31e5d0d9bf66ce179f36fd61824bde17b0f4a45dd93cacf1dea528cb660289c"
   },
   "tianxia.subpath.qi.cultivator_of_seals.feature.chains_of_qi": {
    "effects": [
@@ -1011,8 +1003,7 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "text_sha256": "2f1e1c178c7cda0050756cab13816fd69c0df9af4f2b13a598bddbfcda473ace",
-   "automation_coverage": "FULL"
+   "text_sha256": "2f1e1c178c7cda0050756cab13816fd69c0df9af4f2b13a598bddbfcda473ace"
   },
   "tianxia.subpath.qi.demon_prison_seal_cultivator.feature.demon_king_behind_the_seal": {
    "effects": [
@@ -1305,7 +1296,6 @@
    "min_cl": null,
    "weapon_delivery": null,
    "text_sha256": "9fa6b8340cdc18c398f0d19e38740c477adbc7591123a1b745b46843e004a01b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -71,7 +71,6 @@
    "duration": {
     "kind": "until_end_of_turn"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -101,8 +100,7 @@
    },
    "notes": [
     "Not typed in this row: Invisible Blade Current (authority/bible/02_aspects_of_the_dao/01_air.md:172)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.air.sky_road_wind_gate_geometry_current_sky_step#wind_gate_geometry": {
    "text_sha256": "d79b92b2eb37c41185b6f36f3e1e8a2a4101faa85f2da218566e9e1c4533ba9b",
@@ -145,7 +143,6 @@
     "amount": 10,
     "concentration": true
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }

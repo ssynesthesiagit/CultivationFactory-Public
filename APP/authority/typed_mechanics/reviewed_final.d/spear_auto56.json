@@ -131,8 +131,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.spear_light_seed_spear_qi_action_60_ft_line_5_ft_wide_2_resource": {
    "text_sha256": "48f4c097039d62c9aa47889064da4517a0a995d6592f17cf5f5e33afc665e21c",
@@ -248,8 +247,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.core_piercing_supremacy#heaven_piercing_spear_light": {
    "text_sha256": "78fda6fcab80000bd4452d19b6ca547c3cdb6450bfca2b0ce35176e1554dd4b9",
@@ -373,8 +371,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.sovereign_army_breaking_arts#world_transfixing_point": {
    "text_sha256": "ca1cb5ea9f20140220958f7e1fed3a765c07bf753f92e3b3b57ea5d7ad886348",
@@ -487,7 +484,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -616,7 +612,6 @@
     "kind": "minutes"
    },
    "name": "Spear-Sovereign Zenith *(Martial Mastery Apex — Grounded Dragon-Spear)*",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -937,8 +932,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.charges_nets_spear_light#spear_wall_formation": {
    "text_sha256": "c95e4393562f8a7736ff076f1188c65849753c57790a20ade7f0f6e5c74e0e28",
@@ -1113,7 +1107,6 @@
     "kind": "minutes"
    },
    "min_cl": 7,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1221,8 +1214,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.sovereign_army_breaking_arts#ten_thousand_spear_shadows": {
    "text_sha256": "1a46dcda672f46e3588e94cfbfaba357f93444eca16c0d93da80756fd48dd4f4",
@@ -1374,7 +1366,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

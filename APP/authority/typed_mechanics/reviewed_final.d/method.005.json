@@ -82,8 +82,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.005.great_circulation_drown_the_face": {
    "text_sha256": "a8dd8258260929f59462ade83d44847bb124fb78f64f5cb645f5297c3432d08c",
@@ -107,7 +106,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

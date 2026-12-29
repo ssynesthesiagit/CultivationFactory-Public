@@ -132,7 +132,6 @@
    },
    "target": null,
    "text_sha256": "7440e358cbc68f190a21ac4da9e65a247138b410985cb67d35d25f39e4a6195e",
-   "automation_coverage": "FULL",
    "answers": null
   },
   "tianxia.talent.jester.setups_roles_acrobatics#painted_exit": {
@@ -199,8 +198,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "349eae30a3bdea1e9581a9c538225a98cecda2a792c70251dc241c2c1f4d14b3",
-   "automation_coverage": "FULL"
+   "text_sha256": "349eae30a3bdea1e9581a9c538225a98cecda2a792c70251dc241c2c1f4d14b3"
   },
   "tianxia.talent.jester.recluse_at_court_incarnation_court_trickster_apex": {
    "effects": [
@@ -341,7 +339,6 @@
    },
    "target": null,
    "text_sha256": "4b1c0c773245c3a232253a9dd892a112acd2865389e5ded69822b1217fd32054",
-   "automation_coverage": "FULL",
    "name": "Recluse-at-Court Incarnation *(Court Trickster Apex — Grounded)*",
    "answers": null,
    "tags": [
@@ -517,7 +514,6 @@
    },
    "target": null,
    "text_sha256": "9f84a3ac2ea8d938f21e8f00bb05d666f1ac60f2f409c2c68f0deab089fb01eb",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -576,7 +572,6 @@
    },
    "target": null,
    "text_sha256": "af71870a7fd5cc099deae39e132917c332e54ae94a44a7471748fa51f1daee80",
-   "automation_coverage": "FULL",
    "answers": null
   },
   "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#chain_of_consequence": {
@@ -673,8 +668,7 @@
     "requires_mark": "Debt Imprint",
     "text": "One creature carrying at least three of your Debt Imprints"
    },
-   "text_sha256": "676a3befbbceb26486b9ce6874bde2b6cf219a1b99b080885530bcf1ee11f81b",
-   "automation_coverage": "FULL"
+   "text_sha256": "676a3befbbceb26486b9ce6874bde2b6cf219a1b99b080885530bcf1ee11f81b"
   },
   "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#debt_written_on_bone": {
    "effects": [
@@ -794,8 +788,7 @@
     "text": "One creature with your Debt Imprint",
     "requires_mark": "Debt Imprint"
    },
-   "text_sha256": "010a242a60304d584f9201405244a84ac38ddf42c98d0faa47ea43158ded1f9a",
-   "automation_coverage": "FULL"
+   "text_sha256": "010a242a60304d584f9201405244a84ac38ddf42c98d0faa47ea43158ded1f9a"
   },
   "tianxia.talent.karma.harm_returned_karmic_mirror_burden_of_deeds#karmic_mirror": {
    "effects": [
@@ -876,7 +869,6 @@
    },
    "target": null,
    "text_sha256": "f4fdb49c922cd15ff80a21de5c7444742680642ec77a8cb00b28319790bddf9c",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -1061,8 +1053,7 @@
    "target": {
     "requires_mark": "Grace Imprint"
    },
-   "text_sha256": "b0e84df166ab9242522030ef57e9bfcc148dc61ad93a06daecc04fb1ad9c1e82",
-   "automation_coverage": "FULL"
+   "text_sha256": "b0e84df166ab9242522030ef57e9bfcc148dc61ad93a06daecc04fb1ad9c1e82"
   },
   "tianxia.talent.karma.shared_merit_bonus_action_60_ft_1_cp_1_grace": {
    "effects": [
@@ -1174,8 +1165,7 @@
     "text": "One ally with your Grace Imprint",
     "requires_mark": "Grace Imprint"
    },
-   "text_sha256": "684d5e8f9596886a323d36f58b030e94ba7df7a0db75cf2e2a7e1617ce283790",
-   "automation_coverage": "FULL"
+   "text_sha256": "684d5e8f9596886a323d36f58b030e94ba7df7a0db75cf2e2a7e1617ce283790"
   },
   "tianxia.talent.karma.borrowed_tomorrow_mandate_of_heaven_no_lie_before_the_ledger#borrowed_tomorrow": {
    "effects": [],
@@ -1262,7 +1252,6 @@
    },
    "target": null,
    "text_sha256": "c0f6b955a7759e5150e3dbb50d8d364f69b1c260e92c907e8a0e8fd6da24edb6",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1315,7 +1304,6 @@
    },
    "target": null,
    "text_sha256": "78b751faca74b0e6500071b98e9f96e9752f4f87b8f1135a3a23f83c233e9704",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1450,8 +1438,7 @@
     ],
     "mark_count": 2
    },
-   "text_sha256": "d2a7b8dc1a36c0623b6cc290ed6df997f7595b58413ae3440d9550ec31d14f36",
-   "automation_coverage": "FULL"
+   "text_sha256": "d2a7b8dc1a36c0623b6cc290ed6df997f7595b58413ae3440d9550ec31d14f36"
   },
   "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#ten_thousand_debts_return_to_source": {
    "effects": [
@@ -1555,7 +1542,6 @@
     "requires_mark": "Debt Imprint"
    },
    "text_sha256": "28d22e9e86006bd7b94eaa2bd2ca22961c40287e7841b0357443faa8fc6d58d2",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1633,7 +1619,6 @@
    "target": null,
    "text_sha256": "798ae0828968edbd641a0b83b122a092955c7f050461bd4d92a8c31c36bf696a",
    "name": "Karma-Sovereign Incarnation *(Court Arbiter Apex — Grounded)*",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1935,8 +1920,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "88a2b61ead239867405c9df8d5ad630bfaa253612465516c4e761aceddb9fff3",
-   "automation_coverage": "FULL"
+   "text_sha256": "88a2b61ead239867405c9df8d5ad630bfaa253612465516c4e761aceddb9fff3"
   },
   "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_invigorate": {
    "effects": [
@@ -2009,8 +1993,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "1640c0ef04fda8c9d3f4e86c371777efa565fb4d23c7ff1670d306121c940310",
-   "automation_coverage": "FULL"
+   "text_sha256": "1640c0ef04fda8c9d3f4e86c371777efa565fb4d23c7ff1670d306121c940310"
   },
   "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_mend": {
    "effects": [
@@ -2076,8 +2059,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "dcf15e4f8f49310e7c5d03f0b192e9fa0732da67f405ff82e357290daa2560a4",
-   "automation_coverage": "FULL"
+   "text_sha256": "dcf15e4f8f49310e7c5d03f0b192e9fa0732da67f405ff82e357290daa2560a4"
   },
   "tianxia.talent.life.life_domain_hall_of_returning_breath_immortal_sanctuary_apex": {
    "effects": [],
@@ -2315,7 +2297,6 @@
    "text_sha256": "383ea22d8ba1c5c4e9f7eb3a5d5c641f2629a7bed092aca3e9c482c392789e98",
    "min_cl": 15,
    "name": "Life Domain: Hall of Returning Breath *(Immortal Sanctuary Apex — Grounded)*",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -2466,8 +2447,7 @@
    },
    "target": null,
    "text_sha256": "f659e9cb1fcc2cd18e76b49397c363dd6cb57b07029799f401956223f4a8b313",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#soul_in_the_body_treatment": {
    "effects": [],
@@ -2513,8 +2493,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "d45bfb58d72882b40e31f91ae150a0ad7e137b6bda2873b6df2ddeec8ed9841d",
-   "automation_coverage": "FULL"
+   "text_sha256": "d45bfb58d72882b40e31f91ae150a0ad7e137b6bda2873b6df2ddeec8ed9841d"
   }
  }
 }

@@ -185,8 +185,7 @@
    },
    "target": {
     "text": "One creature with a mind, soul, animating spirit, or equivalent spiritual identity"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.spirit_awakening.feature.domain_pressure": {
    "text_sha256": "5f439912f9723401b4a8faa0d402f61eb2a81dee8c88f579fa8e15df1abf02f7",
@@ -437,8 +436,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.path.spirit_awakening.feature.spiritual_sense": {
    "text_sha256": "8104c8f4fedb4914639d38a8ea0389f156c4833ceaa0ef1dc7e80af05e816f06",
@@ -452,7 +450,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Read the Spirit",
@@ -529,8 +526,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.spirit_awakening.feature.domain_manifestation": {
    "text_sha256": "cd5c5ad0bec2220aed13120f93468fc83f5a75bf9f92a1cd072077a5b71193a5",
@@ -703,7 +699,6 @@
     "kind": "special",
     "text": "The scene"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -808,7 +803,6 @@
     "text": "One Tiny nonliving object"
    },
    "preparation_time": "10 minutes",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "action",
@@ -1149,7 +1143,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "unless_state": "astral_projection",
    "while_active": [
     {
@@ -1303,7 +1296,6 @@
     "kind": "special",
     "text": "The scene"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once per scene",
    "while_active": [
     {
@@ -1519,7 +1511,6 @@
   "tianxia.path.qi_cultivation.feature.qi_sensing": {
    "text_sha256": "e7e5183aedf2ff2900b47790043109cbe5de2e6d49fdfc87eacc33ff8e2104e0",
    "range": null,
-   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -1582,8 +1573,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.spirit_awakening.feature.subpath_feature": {
    "text_sha256": "e4982c0b00e46a657e422138f5f38b14eeed057759a947d54a1b21e62194cca7",
@@ -1600,8 +1590,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.nine_heavens_gaze": {
    "text_sha256": "63136d8ee428e4d470a56b9a70787cca59ea92d4b063da14dc8c831f37442d4a",
@@ -1646,7 +1635,6 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1698,8 +1686,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.second_golden_core_form": {
    "text_sha256": "9ec4d4444108f2ee9f4faadea11d40e8e3c088ffeedb3e05afacd32fbccdcf66",
@@ -1716,8 +1703,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.immortal_of_qi": {
    "text_sha256": "0ae5339d6c1b77b9292864f8b713bdc9bd4ab0acb4ba1a46e4cf9277cc14b856",
@@ -1769,7 +1755,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1847,8 +1832,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

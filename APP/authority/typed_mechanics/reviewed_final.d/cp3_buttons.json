@@ -84,8 +84,7 @@
       "kind": "until_start_of_your_next_turn"
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#heaven_opening_judgment": {
    "text_sha256": "46be843c3bd6baa85dc6c5d656f05a01ae37ef5f6c390a1bf66d8a384cbe7cfa",
@@ -344,7 +343,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -419,8 +417,7 @@
      "direction": "away",
      "distance_ft": 25
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.glass.heaven_reveals_the_single_faultline_shattering_counter_miracle": {
    "text_sha256": "1aef76273524d172f3501a82ee06180ea1b20f18ce893a3a8d520b008acad01b",
@@ -540,7 +537,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Shattering Counter Miracle",
     "Nascent Soul"
@@ -664,7 +660,6 @@
     "kind": "self",
     "feet": 0
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -789,7 +784,6 @@
      "actor": "severed_from_karma"
     }
    ],
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Sever a creature's karma",
@@ -1062,7 +1056,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1222,8 +1215,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.thread.hundred_line_weaving_severing_silk_looms#severing_silk": {
    "text_sha256": "54ce3ed9f2fb0cc2a83fc7cb1f033f878a27c2bf7b82231faf1fd8cd3718d2ea",
@@ -1293,7 +1285,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "replaces_attack": true
   },
   "tianxia.talent.thread.sovereign_thread_arts#borrowed_limb_scripture": {
@@ -1387,7 +1378,6 @@
      "on_success": []
     }
    ],
-   "automation_coverage": "FULL",
    "target": {
     "kind": "enemy",
     "requires_mark": "Thread Line",
@@ -1467,7 +1457,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "target": {
     "kind": "ally_or_self"
    },
@@ -1541,8 +1530,7 @@
     "shape": "sphere",
     "size_ft": 30,
     "centered_on_self": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.music.song_of_the_forgotten_name_grand_harmonic_severance_rally": {
    "text_sha256": "990ce8000dff5bf82d8cc645b078b74de73356948de1d8b4cca4809a213e42c6",
@@ -1711,7 +1699,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

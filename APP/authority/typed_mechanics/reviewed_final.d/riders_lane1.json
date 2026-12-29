@@ -223,8 +223,7 @@
    },
    "text_sha256": "e5f438bc0bf79e3f766ffca01bd0f186914e023d0503553ee7f48f01c95eaf55",
    "min_cl": 5,
-   "notes": [],
-   "automation_coverage": "FULL"
+   "notes": []
   },
   "ASH_TAL_ASHEN_BURIAL": {
    "text_sha256": "59927604acd41ab85547eb2f32694bef9eb89946915b93664bfff1d528566b6b",
@@ -377,8 +376,7 @@
    "target": {
     "text": "One creature"
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.fire.heaven_piercing_flame_lance": {
    "effects": [
@@ -505,7 +503,6 @@
    },
    "target": null,
    "text_sha256": "960954f06538682ccd142378d23be1172bd4c7d29d465717f324ccea45eea0fb",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -589,8 +586,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6485fbd24e13c6780730fa0742be1e5556e3b35ce29a37ffef2c9f931040fa3d",
-   "automation_coverage": "FULL"
+   "text_sha256": "6485fbd24e13c6780730fa0742be1e5556e3b35ce29a37ffef2c9f931040fa3d"
   },
   "tianxia.talent.source.vein_circuits_dragon_pins_anti_teleportation#root_cutting_pulse": {
    "effects": [
@@ -669,8 +665,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f317263898bb4d664c3c13217287f5792dc6fff07b661de147f58aa6b22c8469",
-   "automation_coverage": "FULL"
+   "text_sha256": "f317263898bb4d664c3c13217287f5792dc6fff07b661de147f58aa6b22c8469"
   },
   "tianxia.talent.magma.obsidian_skin_bonus_action_1_min_1_cp": {
    "effects": [
@@ -758,8 +753,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "5168aa55b933a3aef511d5f6b943f38867c387d9b77e166ef7c61ba5906e8fc4",
-   "automation_coverage": "FULL"
+   "text_sha256": "5168aa55b933a3aef511d5f6b943f38867c387d9b77e166ef7c61ba5906e8fc4"
   },
   "tianxia.talent.water.court_of_the_endless_tide_domain": {
    "effects": [
@@ -897,7 +891,6 @@
    },
    "target": null,
    "text_sha256": "0862609e0667283abd2e3911ee1d9a21f3997b198c1ed027570f032bdc891e6d",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1583,8 +1576,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "1b756ba4e63473d45f216751bdf7b3cfb859c489c44189a7921d920bb7eb8d40",
-   "automation_coverage": "FULL"
+   "text_sha256": "1b756ba4e63473d45f216751bdf7b3cfb859c489c44189a7921d920bb7eb8d40"
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley": {
    "text_sha256": "9f621434f3e9aadb88bebfe0052941aeaa381cdf60b9fb0d8f5fe1751482735f",
@@ -1613,7 +1605,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Weapon attack (2 CP)",
@@ -2026,7 +2017,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -2094,7 +2084,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2204,7 +2193,6 @@
    "target": {
     "text": "Creatures in the pillar"
    },
-   "automation_coverage": "FULL",
    "area": {
     "shape": "cylinder",
     "size_ft": 20,
@@ -2282,7 +2270,6 @@
     "concentration": true
    },
    "target": null,
-   "automation_coverage": "FULL",
    "area": {
     "size_ft": 15,
     "shape": "sphere"

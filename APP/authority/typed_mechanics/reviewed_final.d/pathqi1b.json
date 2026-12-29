@@ -191,7 +191,6 @@
     "requires_mark": "Depth Mark",
     "mark_count": 3
    },
-   "automation_coverage": "FULL",
    "upgrades": [],
    "while_active": [
     {
@@ -512,7 +511,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "feet",
@@ -1031,7 +1029,6 @@
     }
    ],
    "area": null,
-   "automation_coverage": "FULL",
    "pick_of": "tianxia.subpath.qi.bloodline_cultivator.feature.ancestral_bloodline_awakening",
    "use_limit": null,
    "answers": [
@@ -1480,7 +1477,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "answers": [
     {
@@ -1584,7 +1580,6 @@
     "kind": "one_creature",
     "requires_mark": "Demon-Mark"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Kneel",
@@ -2116,7 +2111,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 90
@@ -2409,7 +2403,6 @@
     }
    ],
    "modifier": null,
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,
@@ -2450,8 +2443,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.dragon_vein_geomancer.feature.read_the_dragon_vein": {
    "text_sha256": "728efe587119096b588b321325942817e6fcc626cd0145c25a3b13c667974170",
@@ -2500,7 +2492,6 @@
     "amount": 8,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -2654,7 +2645,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "one_creature"
    }
@@ -3143,7 +3133,6 @@
     "kind": "instant"
    },
    "options": null,
-   "automation_coverage": "FULL",
    "range": null,
    "weapon_delivery": null,
    "while_active": [
@@ -3321,7 +3310,6 @@
     "button": true
    },
    "duration": null,
-   "automation_coverage": "FULL",
    "use_limit": "once_per_turn",
    "range": {
     "kind": "self"
@@ -3715,7 +3703,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "answers": [
@@ -4189,7 +4176,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null
   },
@@ -4551,7 +4537,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": null
   },
   "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.ninefold_heavenly_sentence": {
@@ -4570,7 +4555,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Ninefold Flash",
@@ -5702,7 +5686,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -6189,7 +6172,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 120
@@ -9923,7 +9905,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": null,
    "trigger": null
   },
@@ -10151,7 +10132,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": null,
    "options": [
     {
@@ -10438,7 +10418,6 @@
    "duration": {
     "kind": "until_removed"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Exchange Substance",
@@ -10644,7 +10623,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Quicksilver Conversion",
@@ -10829,7 +10807,6 @@
    "range": {
     "kind": "self"
    },
-   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "keep_kind",
@@ -11048,7 +11025,6 @@
     "kind": "instant"
    },
    "use_limit": "text:once per scene",
-   "automation_coverage": "FULL",
    "options": [],
    "range": {
     "kind": "self"
@@ -11170,7 +11146,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -11762,7 +11737,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 5
@@ -12007,7 +11981,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "while_active": [
     {
@@ -12427,7 +12400,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -15244,7 +15216,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Warrior of a Fallen Age",
@@ -18028,7 +17999,6 @@
     "text": "One party in breach, 1 Claim"
    },
    "options": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Claim Transfer",
@@ -18356,7 +18326,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "enemy",
     "requires_state": [
@@ -21322,7 +21291,6 @@
    "duration": {
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Root Against Heaven",
@@ -23576,7 +23544,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "creature",
     "text": "Each creature you choose in the area"
@@ -28939,7 +28906,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Refine the Antidote",

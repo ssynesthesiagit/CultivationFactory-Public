@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.weak_reed_tendons_v0_2B.generate_reed_flex": {
    "text_sha256": "a6ddd0ae77591187a7557d6c87c8a468312f990bd437911171a8eb56d08d85bb",
@@ -46,8 +45,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.weak_reed_tendons_v0_2B.reed_slip": {
    "text_sha256": "0ad94c09ebbfabfd80b83634785a6a7d46e421ab325ff35ccdd4cc48d987f23c",
@@ -103,7 +101,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.weak_reed_tendons_v0_2B.bend_without_breaking_guard": {
@@ -149,8 +146,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.weak_reed_tendons_v0_2B.reed_recovery": {
    "text_sha256": "f14f7ef0798d74b05dc32399fdf8ce653c1f486f13d481a035ff873ca72db861",
@@ -180,8 +176,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.weak_reed_tendons_v0_2B.refined_river_reed_flexibility": {
    "text_sha256": "ff540728e9f18b3373507247beff462ed2e7363b0ed8b0fc0021cccad5691147",
@@ -205,7 +200,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -238,7 +232,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -331,8 +324,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

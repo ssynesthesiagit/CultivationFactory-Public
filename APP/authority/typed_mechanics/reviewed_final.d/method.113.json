@@ -77,8 +77,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.113.great_circulation_carry_the_tired": {
    "text_sha256": "4ea792f9d894599d1f96ab664583ca3824262c79937ea10014ccf270892097de",
@@ -102,7 +101,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

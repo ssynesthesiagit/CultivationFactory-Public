@@ -97,8 +97,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.096.great_circulation_seal_the_mouth": {
    "text_sha256": "9bd595fa4bbd50389f91abceb023715f1a46f1178e0a78d83e9fcb513abcc9df",
@@ -122,7 +121,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

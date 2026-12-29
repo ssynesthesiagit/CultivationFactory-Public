@@ -29,7 +29,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "A creature",
@@ -228,7 +227,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "area": {
     "shape": "cube",
     "size_ft": 5
@@ -281,8 +279,7 @@
    "target": {
     "any_side": true,
     "text": "One creature, object, or Active Qi Pattern"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_QIWEAVING_TURBULENT_FIELD": {
    "text_sha256": "0c139f643972c025342e53e619d4be9ad4dfb23ebea45171af6926534d46877c",
@@ -380,8 +377,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#borrow_the_ally_s_arm": {
    "duration": {
@@ -401,8 +397,7 @@
     "trigger_events": null
    },
    "text_sha256": "16adfe945193289c26fe30c1909be525f8aef54f5c922c288af5d343c3e5f5ef",
-   "effects": [],
-   "automation_coverage": "FULL"
+   "effects": []
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#reeling_silk_body": {
    "effects": [
@@ -486,8 +481,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null,
-   "automation_coverage": "FULL"
+   "min_cl": null
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#stitch_the_falling_body": {
    "duration": {
@@ -560,8 +554,7 @@
      "distance_ft": 10,
      "no_opportunity_attacks": true
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare": {
    "text_sha256": "a6b3d433b729b85a4c5ef01b701a38457e4142f2d17ba78cabbdd0e97f17736b",
@@ -729,8 +722,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.formations.gate_pulse_prepared_mastery#formation_step": {
    "text_sha256": "3c8c580245d220b36c6df2ab3eeb0eadd9182ff43dfead25f83a012d1cac27e0",
@@ -755,7 +747,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "self",
     "from_inside": "array",
@@ -830,8 +821,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.beastmastery.double_team_reaction": {
    "text_sha256": "6419a0cd6332b08c08fd127632e7acaa3182f7129c63ddaa093dfd7bdfbf1035",
@@ -873,7 +863,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "feet",
@@ -947,7 +936,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": null,
    "area": null,
@@ -1161,7 +1149,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "upgrades": null,
    "tags": [
     "Sovereign Form",
@@ -1191,7 +1178,6 @@
     "concentration": false,
     "kind": "hours"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Creature",
@@ -1272,8 +1258,7 @@
    "text_sha256": "1d188d1594d1750c59a592131b9b0070fc8eb756cf31073924941a2f8d6297b1",
    "effects": [],
    "modifier": null,
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.talent.ink.marks_corrections#concealing_script": {
    "text_sha256": "3a39cede7c2844268bd97787a18d96139958d3385bf6f3952a8e42c1f95db6e7",
@@ -1304,8 +1289,7 @@
    },
    "target": {
     "text": "an object, door, page, or 5-ft wall section"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.ink.scripture_prison_black_seal_edict_living_illustration#black_seal_edict": {
    "text_sha256": "e8ad52a4c0cef63f82d06ee9e80d2e0e0fccc243ba885ceee5933be4e816f3a2",
@@ -1457,8 +1441,7 @@
    "target": {
     "text": "One creature bearing one of your Ink Marks.",
     "requires_mark": "Ink Mark"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.talismans.talisman_spirits_bombs_permanent_jade#demon_subduing_tag": {
    "text_sha256": "18cc12c577c6070c907cf7cd81befc2155bfccd36cec66770b42ea96351b2352",
@@ -1549,8 +1532,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

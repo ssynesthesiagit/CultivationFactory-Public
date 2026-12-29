@@ -113,8 +113,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.087.great_circulation_a_light_at_every_bend": {
    "text_sha256": "473980f5678c3fb41b5e44341bc6a050ff8fcb6f6fada081b52b12db2146c988",
@@ -138,7 +137,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -173,8 +173,7 @@
     "family": "axe",
     "kind": "melee",
     "special_attack": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_AXES_CAST_AXE": {
    "text_sha256": "824a6aef90db16fc0aab29f6061339d2acffe3d7521680cd03d837a031f1bee1",
@@ -335,8 +334,7 @@
     "family": "axe",
     "kind": "thrown",
     "special_attack": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#close_haft_strike": {
    "text_sha256": "62fd1420ec1ee0e4610aa29bce4319ef907af2608d0ce71a12374c253d6ead8b",
@@ -569,8 +567,7 @@
     "family": null,
     "kind": "melee",
     "special_attack": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#armor_joint_hook": {
    "text_sha256": "7447c537686689371e685151899cfaae1a4e16a3b653f69840644f3227d116b4",
@@ -633,8 +630,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.axe_and_shield_press_bearded_hook_method#axe_and_shield_press": {
    "text_sha256": "40abe0a72476c4c58f0476166fb235f321ff69f8d7a7a2298b97d3cef89187a1",
@@ -707,8 +703,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.bearded_hook_shield_catching_beard_hook_split": {
    "text_sha256": "fd48d0a0b6d41f2191118bd825ca38fa828d207d81d9cca40f32c5ba3fb279fc",
@@ -810,7 +805,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Bearded Hook (authority/bible/02_aspects_of_the_dao/05_axes.md:56)."
    ]
@@ -902,8 +896,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.deep_bite_execution_mark_bite_execution#deep_bite": {
    "text_sha256": "0466e097b579cf3234116f19d693d7795c5d905fae93469903e7a9f8dd3b99eb",
@@ -972,8 +965,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#two_handed_commitment": {
    "text_sha256": "84f88ccfd0e2dfc692a95eed98d0c96a671a61bd1ef7b03138083792d33c4a7c",
@@ -1032,8 +1024,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "SPEAR_BASE_SPEAR_THRUST": {
    "text_sha256": "c8b94f0b2cb89c9a3c9487efd04d8485fa0c57183f9151b9d3e98fcc19db2873",
@@ -1190,7 +1181,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "weapon_delivery": {
     "kind": "melee",
     "family": "spear",
@@ -1356,7 +1346,6 @@
      ]
     ]
    },
-   "automation_coverage": "FULL",
    "duration": {
     "kind": "instant",
     "amount": null,
@@ -1382,7 +1371,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1470,7 +1458,6 @@
   },
   "tianxia.talent.spear.charges_nets_spear_light#dragon_spear_charge": {
    "text_sha256": "65f6389ba58e5727ba61cf13be53e531df17013da4915abae55ace23959c317c",
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "action",
     "trigger": null,
@@ -1657,7 +1644,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "weapon_delivery": {
     "kind": "melee",
     "family": "spear",
@@ -1799,8 +1785,7 @@
       }
      ]
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.spear.pursuit_spear_1_turn_after_moving_10_ft_toward_a_foe_and_hitting": {
    "text_sha256": "e1566109e1ae5e867829982b6fc838085a8523baccbe0b37434c13a5981ff464",
@@ -1945,7 +1930,6 @@
      }
     ]
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_turn"
   },
   "tianxia.talent.spear.shaft_reversal_1_turn_on_spear_hit": {
@@ -2041,7 +2025,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shaft Reversal: Shove",
@@ -2164,7 +2147,6 @@
      "duration": "instant"
     }
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "reach",
     "feet": 5
@@ -2311,8 +2293,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.dual_wielding.dual_opportunity_guard_1_round": {
    "text_sha256": "eeeb7787d0b402507fcf0796575749789b4f211faed2f708b87cb6cd1cfdec90",
@@ -2373,7 +2354,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#black_claw_manifestation": {
@@ -2475,8 +2455,7 @@
    "target": {
     "kind": "self"
    },
-   "text_sha256": "58043f27d857559b37832b823ddf87e95b6d3fe4386d8c285a28fd1811dfd938",
-   "automation_coverage": "FULL"
+   "text_sha256": "58043f27d857559b37832b823ddf87e95b6d3fe4386d8c285a28fd1811dfd938"
   },
   "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#bloodless_devouring": {
    "text_sha256": "5ad8a5fd8ccb7f21273f5dc928780a28725735f65189006fe827436040f3d2b6",
@@ -2631,7 +2610,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_turn"
   },
   "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#demon_court_retainer": {
@@ -2671,7 +2649,6 @@
     "kind": "instant"
    },
    "prerequisite": "CL 5+",
-   "automation_coverage": "FULL",
    "free": true,
    "while_active": [
     {
@@ -2847,8 +2824,7 @@
    },
    "target": null,
    "text_sha256": "c0409b6fda587ef3b07bfdc57e78cae820d40f53dec0dbec6ec6f4a37e99a337",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#consume_fear_refine_command": {
    "text_sha256": "bcce18127d90f818f006a44107c28ad271ba568844c370fc3ea41755426f9423",
@@ -2870,7 +2846,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3065,8 +3040,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.daemonic_cultivation.demonic_technique_theft_parasite": {
    "text_sha256": "e7642a7c21dca27c690f492204b9f01ea7aa96ac0cf8802debf24d58c1f606b3",
@@ -3198,8 +3172,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law#corrupt_the_righteous_law": {
    "text_sha256": "a6a6a7812e8fa28e0712ee3823b7b6417acadff310e6e2105654095835d77342",
@@ -3377,8 +3350,7 @@
    "range": {
     "kind": "feet",
     "feet": 60
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.daemonic_cultivation.hunger_refining_breath_hunger": {
    "effects": [
@@ -3492,8 +3464,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b3cee8b5c5f018594cc27f23823494df2e6a92d89a92e6c4a4172166ef595af2",
-   "automation_coverage": "FULL"
+   "text_sha256": "b3cee8b5c5f018594cc27f23823494df2e6a92d89a92e6c4a4172166ef595af2"
   },
   "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#demon_mark": {
    "text_sha256": "88cd831d01c65d3809600530b680ab1655b97d7c93578a95efc539fc7cacf4dc",
@@ -3584,8 +3555,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.daemonic_cultivation.parasite_meridian_needle_parasite": {
    "text_sha256": "56acde78e7ac900743f937572d9a4b6a37c3a26cb169b2b6cb28c91d30b21139",
@@ -3627,7 +3597,6 @@
     "kind": "instant"
    },
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Weapon attack",
@@ -3988,7 +3957,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "upgrades": [
     {
@@ -4394,7 +4362,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -4424,8 +4391,7 @@
      "on_miss": []
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus": {
    "text_sha256": "4a4ca728a647c1d38877a8c298ff0c72ad245493ae4494b71d169e7b039a0137",
@@ -4481,7 +4447,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.shield.sacrificial_shield_deflect": {
@@ -4508,7 +4473,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true,
    "use_limit": "once_per_long_rest"
   },
@@ -4529,7 +4493,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -4570,7 +4533,6 @@
     "modifies": null
    },
    "modifier": null,
-   "automation_coverage": "FULL",
    "name": "Greater Deflect",
    "cost": [
     [
@@ -4634,7 +4596,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -4766,7 +4727,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "offered_as": [
     "Standard"
    ],
@@ -4920,8 +4880,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.death.harvest_the_fallen_grave_tax_ghostly_retinue#harvest_the_fallen": {
    "text_sha256": "0c844ecf5179628f69deff908056d1fc8a157da965081bdd84176a808953437e",
@@ -5012,8 +4971,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.death.bone_ward_last_breath_witness#last_breath_witness": {
    "text_sha256": "96310b350aafacd1d8edb371624371a7a805e33b11760bb97647b99c7c8ba9ee",
@@ -5037,8 +4995,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.disease.epidemic_surge_symptom_cascade_plague_eruption#epidemic_surge": {
    "modifier": null,
@@ -5129,8 +5086,7 @@
      ]
     }
    ],
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.disease.fever_symptom_1_cp_on_fever_seed_hit": {
    "modifier": {
@@ -5243,8 +5199,7 @@
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/18_disease.md:53"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.disease.living_plague_soul_plague_method#living_plague": {
    "modifier": null,
@@ -5332,8 +5287,7 @@
      "watcher": "any_creature",
      "own_summon": "living_plague"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.disease.plague_bearing_body_bonus_action_1_min_3_cp": {
    "modifier": null,
@@ -5453,8 +5407,7 @@
      ]
     }
    ],
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL": {
    "modifier": null,
@@ -5618,8 +5571,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.disease.thousand_symptom_plague_world_of_pestilence#world_of_pestilence": {
    "modifier": null,
@@ -5737,7 +5689,6 @@
     }
    ],
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -5779,7 +5730,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shed the Harmless Token",
@@ -5860,7 +5810,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "trigger": "When you Raise the Quarantine Veil in Outbreak Mode",
@@ -5938,8 +5887,7 @@
      ],
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:78"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.sabers.sovereign_saber_arts#battlefield_beheading_line": {
    "text_sha256": "7930a5545325fd6c8ccf1226becaa8a039609a7e17fddecf05e1c8761509ac6a",
@@ -6036,7 +5984,6 @@
      "evidence": "APP/authority/bible/02_aspects_of_the_dao/57_sabers.md:97"
     }
    ],
-   "automation_coverage": "FULL",
    "tags": [
     "Execution",
     "Nascent Soul"
@@ -6123,7 +6070,6 @@
     }
    ],
    "modifier": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.sabers.battleline_arcs_execution_presence#horse_cutting_arc": {
@@ -6224,8 +6170,7 @@
      "origin": "model_v2"
     }
    ],
-   "options": null,
-   "automation_coverage": "FULL"
+   "options": null
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#bloodless_butcher_s_lesson": {
    "text_sha256": "1c330aa33de0587396387f128787d2ec7600f5e83402efc576654b1ab403cfe6",
@@ -6293,8 +6238,7 @@
      }
     ],
     "effects": []
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.battleline_arcs_execution_presence#crescent_through_the_shield_wall": {
    "text_sha256": "fc9007abf0787d9b4687d1eb2bc49cbee72bcc19cd7b24aebac02f67d1efe773",
@@ -6356,7 +6300,6 @@
     }
    ],
    "modifier": null,
-   "automation_coverage": "FULL",
    "duration": {
     "kind": "until_start_of_your_next_turn",
     "amount": null,
@@ -6455,8 +6398,7 @@
       ]
      }
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.battleline_arcs_execution_presence#execution_platform_presence": {
    "text_sha256": "474333ad6ef6f3924f47477a66441d3ce02ef3fc485472d9adfbb2285088c3f3",
@@ -6535,8 +6477,7 @@
      "kill_ally_consent": true
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.sabers.shield_hacking_rhythm_entry_1_momentum_on_hit": {
    "text_sha256": "dd92f63aa01ebed453854f9a8c757782ad57f8c98ae63a0f7a5cfa4955361d45",
@@ -6608,8 +6549,7 @@
       "on_success": []
      }
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sabers.cleaves_hewing_entries_cruel_edges#banner_cleaving_advance": {
    "text_sha256": "fc757069d445d50e036a0d5c6bad3b4541bb9c198e734924d3c83befd43af759",
@@ -6660,8 +6600,7 @@
      ]
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.the_piercing_needle.exploit_talents_apply_1_exploit_per_fatal_thrust#leg_slash": {
    "text_sha256": "fb4ca2568156aaefa98bc6e3f44d896904c93109f18239b00057485ffc62122d",
@@ -6692,8 +6631,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_piercing_needle.lunge_thrust_1_turn": {
    "text_sha256": "8c53290b3ce6c76be72e2891d514ebb9dcfb7f089f413818b18d351193c5502f",
@@ -6712,7 +6650,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "modifier": {
     "targets": [
@@ -6771,7 +6708,6 @@
    },
    "cost": [],
    "options": null,
-   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "ac_bonus",
@@ -6915,7 +6851,6 @@
      "on_success": []
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "trigger_reading": null
@@ -6961,8 +6896,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_FENCING_READ_FOE": {
    "text_sha256": "9d53e6ee3c62347c3f6e4940c334bfb1f206f9674b85a5b2ab02cfd26b5ee052",
@@ -6979,7 +6913,6 @@
    },
    "cost": null,
    "duration": null,
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "range": null,
@@ -7047,8 +6980,7 @@
      "actor": "weapon_bound"
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.axes.haft_guard_guard": {
    "text_sha256": "bad1aa121195b0eb6e19feaa10a29b3de016320aca98f4539c5e792c94925ab9",
@@ -7293,8 +7225,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.disease.weakening_sickness_parasite_seed_symptom#parasite_seed": {
    "text_sha256": "c5c5ed52995305b4f25a1eb8a8969d222cdd2b04bc24278f06446c48233422f4",
@@ -7512,8 +7443,7 @@
     }
    ],
    "options": null,
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   }
  }
 }

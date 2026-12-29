@@ -57,7 +57,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.spilled_wine_meridians.keep_my_seat": {
@@ -111,8 +110,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.spilled_wine_meridians.refined_through_the_kitchen": {
    "text_sha256": "86bc136bd16a10cd3b07dbe3e20e1ca4a72012825ac7f5757af1517e835f28c7",
@@ -136,7 +134,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -168,7 +165,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -276,8 +272,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.spilled_wine_meridians.long_way_home": {
    "text_sha256": "996b6a8eed5a14ea42f4e80269aca406b6c5fa715a2661bbefbf69f67bb4b374",
@@ -300,8 +295,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.spilled_wine_meridians.generate_loose_measure": {
    "text_sha256": "2f2691bdef099e2820e873650b656d5975271fc71aedf581d7e4550742ef31e7",
@@ -324,8 +318,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

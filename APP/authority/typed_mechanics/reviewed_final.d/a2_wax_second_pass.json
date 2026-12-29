@@ -121,8 +121,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.wax.quiet_seal_waxen_trail_seal_talents": {
    "text_sha256": "1be6f965e24526a3795dc43bdf454e3d02dd772fd33188c889ad9d61ed67e424",
@@ -139,7 +138,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Not typed in this row: Quiet Seal (authority/bible/02_aspects_of_the_dao/80_wax.md:105)."
    ],

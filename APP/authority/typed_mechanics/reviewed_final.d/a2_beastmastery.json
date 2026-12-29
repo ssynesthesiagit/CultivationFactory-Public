@@ -16,7 +16,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": null,
    "area": null,
@@ -44,8 +43,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#shared_saddle_rhythm": {
    "text_sha256": "194b30fe8ff238c8f84e08654ccf3f554ea04e659fd2185349cc0e6f913675e3",
@@ -121,7 +119,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": null,
    "area": null,
@@ -285,8 +282,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

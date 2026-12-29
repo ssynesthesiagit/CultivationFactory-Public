@@ -14,7 +14,6 @@ def _typed_row(effect_id: str, mechanic: dict[str, Any], printed: dict[str, str]
     return {
         "talent_id": effect_id, "aspect_id": mechanic["aspect_id"],
         "display_name": mechanic.get("name") or effect_id,
-        "record_hash": source_hash,
         "source": {"source_id": "typed_mechanics_authority", "path": binding["path"],
                    "source_hash": source_hash},
         "published_text": printed.get(effect_id, ""),

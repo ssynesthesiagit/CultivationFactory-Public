@@ -28,7 +28,7 @@ def _techniques(realms, max_cp=None):
 
     out = []
     for key, record in authority_mechanics().items():
-        if record.get("kind") not in ("base_ability", "talent") or not record.get("aspect_id") or record.get("coverage") != "FULL" \
+        if record.get("kind") not in ("base_ability", "talent") or not record.get("aspect_id") \
                 or (record.get("activation") or {}).get("economy") not in ("action", "bonus_action", "reaction", "no_action") \
                 or "secret" in f"{record['name']} {record.get('tags')}".lower() or _realm(record) not in realms \
                 or max_cp and max((part.get("amount") or 0 for way in record.get("cost") or [] for part in way if part.get("resource") == "cp"), default=0) > max_cp:

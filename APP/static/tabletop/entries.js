@@ -151,15 +151,11 @@ export function copiesOf(entry, refuse) {
   return [refuse.carried ? rows.filter(row => refuse.carried.has(copySource(row))).length : rows.length, rows.length];
 }
 
-/** Whether a press does nothing but spend: the table runs none of the ability's lines. */
-export const byHand = row => row.detail?.gm_riders > 0 && row.tags?.length === 0;
-
 /** What a row does as [kind, words], always in this order. The action type is named only where the section does not. */
 export function facts(row, section = "") {
   const d = row.detail || {};
   const usual = sectionOf(row) === section || (section === "attacks" && row.economy === "ACTION");
   return [["hit", d.to_hit && `${d.to_hit.replace("-", "−")} to hit`], ["save", d.save], ["damage", d.damage], ["range", d.range],
     ["area", d.area], ["attacks", d.attacks > 1 && `${d.attacks} attacks`], ["cost", d.cost],
-    ["type", !usual && row.kind !== "combo" && ECONOMY_LABELS[row.economy]], ["when", row.modifier?.precondition],
-    ["by-hand", byHand(row) && "Not automated"]].filter(([, words]) => words);
+    ["type", !usual && row.kind !== "combo" && ECONOMY_LABELS[row.economy]], ["when", row.modifier?.precondition]].filter(([, words]) => words);
 }

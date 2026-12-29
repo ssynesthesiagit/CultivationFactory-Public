@@ -53,8 +53,7 @@
      "with 5280 spirit"
     ]
    },
-   "text_sha256": "1dccfdc99e5d40cf1844eea7245d1361a15def4fd48b212e5284d363457b660b",
-   "automation_coverage": "FULL"
+   "text_sha256": "1dccfdc99e5d40cf1844eea7245d1361a15def4fd48b212e5284d363457b660b"
   },
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#hosted_battle_form": {
    "effects": [
@@ -219,8 +218,7 @@
    "target": {
     "kind": "self"
    },
-   "text_sha256": "d6ff01a9b2c112bc970b1a2abbf5d0307b289408e146c9d668ec51e135cf2af7",
-   "automation_coverage": "FULL"
+   "text_sha256": "d6ff01a9b2c112bc970b1a2abbf5d0307b289408e146c9d668ec51e135cf2af7"
   },
   "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#guardian_spirit_posture": {
    "effects": [],
@@ -313,8 +311,7 @@
     "kind": "ally",
     "self": true
    },
-   "text_sha256": "588ad79000e1c115357d52f52d02b70b0fe277b88c39b491d879665af2fcecda",
-   "automation_coverage": "FULL"
+   "text_sha256": "588ad79000e1c115357d52f52d02b70b0fe277b88c39b491d879665af2fcecda"
   },
   "tianxia.talent.spirit_companions.spirit_recall_bonus_action_60_ft_120_ft_foundation_300_ft_core": {
    "effects": [
@@ -387,8 +384,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8c89cbcb1b91c1eef381b3a8976f8b154fecf065ba22c3f1dce8c1b2c8e2bb20",
-   "automation_coverage": "FULL"
+   "text_sha256": "8c89cbcb1b91c1eef381b3a8976f8b154fecf065ba22c3f1dce8c1b2c8e2bb20"
   },
   "STARS_BASE_STARBOLT": {
    "effects": [
@@ -496,8 +492,7 @@
    },
    "text_sha256": "9af51857463539506a6e37ebdd7f6656fc5813a0dafcdfdcbb133bfc46183157",
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#comet_spear": {
    "effects": [
@@ -624,8 +619,7 @@
    },
    "target": null,
    "text_sha256": "bce0f26766e809bb44fa928a6592afeee125f382f1d8c54fcb8d1f258507c040",
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.stars.core_stellar_arts#falling_star": {
    "effects": [
@@ -795,8 +789,7 @@
    },
    "target": null,
    "text_sha256": "bd60966c7876f2336a5c8199af2a37691539284767c5df523fd0a0b257d58aa2",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.stars.comets_anchors_seven_star_steps#meteor_shower": {
    "effects": [
@@ -944,8 +937,7 @@
    },
    "target": null,
    "text_sha256": "be50c2e4aa36f25cec153bbd11eb371405c7f60548abdeb848fcf912492464ea",
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.stars.cold_star_mantle_bonus_action_30_ft_conc_1_min_2_cp": {
    "effects": [
@@ -1007,8 +999,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "9e5a0dc5e9a92c1ae45ec7d1fb977e54db699c7eaa41a41fd6b124d2981d4f77",
-   "automation_coverage": "FULL"
+   "text_sha256": "9e5a0dc5e9a92c1ae45ec7d1fb977e54db699c7eaa41a41fd6b124d2981d4f77"
   },
   "tianxia.talent.stars.sovereign_celestial_arts#star_name_seal": {
    "effects": [
@@ -1073,7 +1064,6 @@
     "requires_mark": "Stellar Mark"
    },
    "text_sha256": "7e1a5f248c24e9b2c80538957a07bdf8d14cee3ed1fd4c6a4742c340d7ca5b22",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1228,7 +1218,6 @@
    "target": null,
    "text_sha256": "2a5e9d8f2846b5b1ede479d6d8d2fc19145e9d4ba92ec901464182bbbde200bb",
    "min_cl": 17,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1345,8 +1334,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "605ba64e1abff7cfc0eae2a3aefc865d95d7aeb0bd6334a8e31fc56b0945dac9",
-   "automation_coverage": "FULL"
+   "text_sha256": "605ba64e1abff7cfc0eae2a3aefc865d95d7aeb0bd6334a8e31fc56b0945dac9"
   },
   "tianxia.talent.stars.night_sight_meridian_bonus_action_1_hour_1_cp": {
    "effects": [
@@ -1396,8 +1384,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "31009410d92eca6209a91717e99381c72b2911c739340b5cdd8959eb8dacdb1a",
-   "automation_coverage": "FULL"
+   "text_sha256": "31009410d92eca6209a91717e99381c72b2911c739340b5cdd8959eb8dacdb1a"
   },
   "tianxia.talent.sword.flying_sword_technique_flying_sword_bonus_action_30_ft_conc_1_min_2_cp": {
    "effects": [],
@@ -1429,8 +1416,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "2a7eda9010f279115dadc254b5c89eae1349cbad0a5c3551179aae33a440682b",
-   "automation_coverage": "FULL"
+   "text_sha256": "2a7eda9010f279115dadc254b5c89eae1349cbad0a5c3551179aae33a440682b"
   },
   "tianxia.talent.stars.heavenly_star_soul_realm_feature_star_sovereign_incarnation_sovereign_form#star_sovereign_incarnation": {
    "effects": [
@@ -1564,7 +1550,6 @@
    },
    "target": null,
    "text_sha256": "73fb6accae0ab372b57aacb675c3ae1c3784a7a5768f3ebc586520d7cf3e1484",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1673,8 +1658,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "4438fb1a4598e758b9ccc5df47a9711d4a3f60d5747bc9b2bac619412a1d0501",
-   "automation_coverage": "FULL"
+   "text_sha256": "4438fb1a4598e758b9ccc5df47a9711d4a3f60d5747bc9b2bac619412a1d0501"
   },
   "tianxia.talent.stars.star_palace_seed_realm_feature_cl_10_court_of_the_celestial_compass_domain#court_of_the_celestial_compass": {
    "effects": [
@@ -1870,8 +1854,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "a52f2ef7bfec60eb2b6100b007e7f2bd2f5fc67893a423e55a31d8d3a46f70f6",
-   "automation_coverage": "FULL"
+   "text_sha256": "a52f2ef7bfec60eb2b6100b007e7f2bd2f5fc67893a423e55a31d8d3a46f70f6"
   },
   "tianxia.talent.stars.sovereign_celestial_arts#world_beneath_the_constellations": {
    "effects": [
@@ -2015,7 +1998,6 @@
    },
    "target": null,
    "text_sha256": "a7eb1c62952aaf0720b23660bdabbe7fb960f562572c9b70f7690aea31692618",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2212,7 +2194,6 @@
    },
    "target": null,
    "text_sha256": "a4449d7447667e8eecfcc45725f43e1e058de81481d9b20f03218c928ea93c29",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2362,8 +2343,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "091093cdf338544533b702c2a3b71af45a6fab83e92bcf2bf230e1421a9b3a6a",
-   "automation_coverage": "FULL"
+   "text_sha256": "091093cdf338544533b702c2a3b71af45a6fab83e92bcf2bf230e1421a9b3a6a"
   },
   "SWORD_BASE_SWORD_BEYOND_HAND": {
    "effects": [
@@ -2458,8 +2438,7 @@
    "target": null,
    "text_sha256": "f170b9aaf27151df852bfc5d4f65713fc23b086efe0838abcc815142d776ca8c",
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "SWORD_BASE_SWORD_IN_HAND": {
    "effects": [
@@ -2558,8 +2537,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "8e8462d1af6f493377d246930604710bbcfa882077af9f8f30c4869bc6d0ebb6",
-   "automation_coverage": "FULL"
+   "text_sha256": "8e8462d1af6f493377d246930604710bbcfa882077af9f8f30c4869bc6d0ebb6"
   },
   "tianxia.talent.sword.core_sword_souls_crescents#sword_prison": {
    "effects": [
@@ -2757,8 +2735,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "f230fb99148dce31bd53fdb07e65a94ca85253e3f6d01e78d7d222a3afac5363",
-   "automation_coverage": "FULL"
+   "text_sha256": "f230fb99148dce31bd53fdb07e65a94ca85253e3f6d01e78d7d222a3afac5363"
   },
   "tianxia.talent.sword.sword_sovereign_incarnation_sovereign_form": {
    "effects": [
@@ -2895,7 +2872,6 @@
    },
    "target": null,
    "text_sha256": "c2ff8b86c795c6947c695d17450a642c025088ea922e69d9c216a469561c1a27",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3258,7 +3234,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent": {
@@ -3415,8 +3390,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#sword_rain_descent": {
    "activation": {
@@ -3532,8 +3506,7 @@
    ],
    "modifier": null,
    "options": null,
-   "text_sha256": "d64fb8aeb0d52676fdb9254c668dad6ee4b788e3b84de6a5505e90392d600c79",
-   "automation_coverage": "FULL"
+   "text_sha256": "d64fb8aeb0d52676fdb9254c668dad6ee4b788e3b84de6a5505e90392d600c79"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#sword_qi_step": {
    "activation": {
@@ -3606,8 +3579,7 @@
    ],
    "modifier": null,
    "options": null,
-   "text_sha256": "8056551eae833d0507d7e033ce080fcca732a868e5f25217a6b76486f4e08e33",
-   "automation_coverage": "FULL"
+   "text_sha256": "8056551eae833d0507d7e033ce080fcca732a868e5f25217a6b76486f4e08e33"
   },
   "tianxia.talent.sword.edge_against_edge_hand_1_round": {
    "activation": {
@@ -3661,7 +3633,6 @@
    "modifier": null,
    "options": null,
    "text_sha256": "168ac8944f3e66c3660b9eeb73f71b8d74967f577ad0408ea9e216d926a8eea8",
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.sword.sword_guard_hand_reaction_when_you_adjacent_ally_takes_damage_from_a_foe_in_reach_1_cp_stamina_or_focus": {
@@ -3739,8 +3710,7 @@
    ],
    "modifier": null,
    "options": null,
-   "text_sha256": "57e84600926e94e8235a7c11628d09ffd1a920b34362869c92cda5636907425b",
-   "automation_coverage": "FULL"
+   "text_sha256": "57e84600926e94e8235a7c11628d09ffd1a920b34362869c92cda5636907425b"
   },
   "tianxia.talent.sword.sword_pressure_domain_sword_intent_manifestation#sword_intent_manifestation": {
    "activation": {
@@ -3928,8 +3898,7 @@
    ],
    "modifier": null,
    "options": null,
-   "text_sha256": "6e8656ef1b4644cf6cadbd5b856187bda11eb2993a43b46630e62e30205efcb2",
-   "automation_coverage": "FULL"
+   "text_sha256": "6e8656ef1b4644cf6cadbd5b856187bda11eb2993a43b46630e62e30205efcb2"
   },
   "tianxia.talent.sword.severing_flying_formations_sword_step#iron_sword_body": {
    "activation": {
@@ -3951,7 +3920,6 @@
    "effects": [],
    "options": null,
    "text_sha256": "98877890cb1af8b700466a9ca50a148079842d1025e4fb372dcda8faea9c10ab",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3997,8 +3965,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "fc256a962a82e69d5095ca604bf1f5f9a9f5d97b836633d4a1943f3158cd8bae",
-   "automation_coverage": "FULL"
+   "text_sha256": "fc256a962a82e69d5095ca604bf1f5f9a9f5d97b836633d4a1943f3158cd8bae"
   }
  }
 }

@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.seven_star_sword_heart_v0_2B.generate_star_intent": {
    "text_sha256": "8861e405f2609c0ac257e82003c1cc2e8b35b26add6b7e58c5f1c08b51d55148",
@@ -58,8 +57,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.seven_star_sword_heart_v0_2B.seven_star_correction": {
    "text_sha256": "6c68bb394f550ea2a32de3d6c013a03dcfacc89c64c7581cd6ffac70cf982fa3",
@@ -121,8 +119,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.seven_star_sword_heart_v0_2B.sword_heart_line": {
    "text_sha256": "d0572231a4c4b4be946ffa11361a840fa15df37ee15fe64b456a4ce84fb93217",
@@ -174,7 +171,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.seven_star_sword_heart_v0_2B.star_refusal_guard": {
@@ -220,8 +216,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.seven_star_sword_heart_v0_2B.refined_seven_star_alignment": {
    "text_sha256": "fdbae4c38657a1fc2f95ae51b3480d15b76472232e895a381987a98b10e4a7b2",
@@ -245,7 +240,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -317,8 +311,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.seven_star_sword_heart_v0_2B.perfected_seven_star_sword_court": {
    "text_sha256": "0b121bb47b107907f2f8a07683c46b00edab41d564638579e6ee1a7c963fb3b4",
@@ -404,8 +397,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

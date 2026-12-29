@@ -81,8 +81,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.129.great_circulation_room_on_the_pole": {
    "text_sha256": "0537a51c0ad332bd3588d940f848da861ab3773f643857c4a2ce26c007e1d58a",
@@ -106,7 +105,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

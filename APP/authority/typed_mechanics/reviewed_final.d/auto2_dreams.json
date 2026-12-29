@@ -6,7 +6,6 @@
    "effects": [],
    "options": null,
    "modifier": null,
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "reaction",
     "requirement": null,

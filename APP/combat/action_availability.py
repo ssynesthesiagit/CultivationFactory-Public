@@ -142,7 +142,7 @@ is an Aspect-wide one on the user and stays where it is.)
 
 Which ability. The printed "same named spell, Aspect talent, forged technique, monster action, or cultivation ability" is the
 printed ability a compiled action resolves (source_expressions.mechanic_of): an action compiled from a typed mechanic (it carries
-``coverage`` / ``typing_status``). The table's own buttons (Dash, Hide, escapes, Attack an object, weapon and unarmed attacks,
+``ability``). The table's own buttons (Dash, Hide, escapes, Attack an object, weapon and unarmed attacks,
 summon commands) are not named abilities and are never locked. What a creature has used is read from the fight's own
 INTENT_ACCEPTED events, so nothing extra is stored to remember it.
 
@@ -186,7 +186,7 @@ ACTIVATION = "condition:typed.ability_lockout_activation"
 def key_of(action: Any) -> str:
     """The printed ability a compiled action resolves, or "" for the table's own buttons and attacks."""
     typed = ((getattr(action, "parameters", None) or {}).get("typed") or {}) if action is not None else {}
-    if not (typed.get("coverage") or typed.get("typing_status")):
+    if not typed.get("ability"):
         return ""
     return mechanic_of(action)
 

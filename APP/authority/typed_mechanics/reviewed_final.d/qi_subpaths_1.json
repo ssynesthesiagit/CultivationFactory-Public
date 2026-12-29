@@ -174,7 +174,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -224,7 +223,6 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Reverse the Decoction",
@@ -1431,8 +1429,7 @@
       "kind": "ally_or_self"
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

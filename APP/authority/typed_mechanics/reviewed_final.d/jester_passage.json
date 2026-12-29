@@ -19,7 +19,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "modifier": null,
    "activation": {
     "economy": "passive",

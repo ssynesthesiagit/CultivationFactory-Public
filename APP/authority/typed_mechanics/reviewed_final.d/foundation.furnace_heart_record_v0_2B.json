@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.furnace_heart_record_v0_2B.generate_furnace_heat": {
    "text_sha256": "03ff9b250381ad260d39002fd4429ae1292f382e809a8c5a3e2a0c63c96b4dfb",
@@ -45,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.furnace_heart_record_v0_2B.banked_coals": {
    "text_sha256": "331246d8ae7e3d06aefd2aeec9da6320bbd5b08037176a29e6e207c8be9fb4ee",
@@ -124,8 +122,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.furnace_heart_record_v0_2B.furnace_guard": {
    "text_sha256": "afa40ea4400e75b782600647884beaf731fe96a19bf72b75a4d0cd35313e9bdb",
@@ -169,8 +166,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.furnace_heart_record_v0_2B.venting_strike": {
    "text_sha256": "1f9e976a41e42bdb04526d7da86961dbc7f260350a56a1cbfb22f09f923acdd2",
@@ -241,7 +237,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.furnace_heart_record_v0_2B.medicine_furnace": {
@@ -266,7 +261,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -305,7 +299,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -415,8 +408,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

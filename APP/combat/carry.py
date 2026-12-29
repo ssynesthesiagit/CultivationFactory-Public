@@ -522,7 +522,7 @@ def attack_equipment_action(ctx: Any) -> Any:
 
 def require_attack_hands(ctx: Any, target: Any, effect: dict[str, Any]) -> bool | None:
     from .weapon_delivery import is_weapon_hit
-    if not is_weapon_hit(ctx, effect):
+    if not is_weapon_hit(ctx, effect) or effect.get("floats"):  # a floating weapon needs no hand
         return None
     # A Grapple/Shove action can retain weapon Extra Attacks. Check each actual
     # packet, even though its opening unarmed option needs no weapon grip.
@@ -745,7 +745,7 @@ def handling(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, str]:
         if row.get("release_area") and not item.get("attuned"):
             continue
         if "release" in ways and can_drop(engine, actor, key) and (
-                item.get("shield") or weapon and engine.action_catalog[weapon].parameters["typed"].get("proficient")
+                item.get("shield") or weapon and (row.get("release_area") or engine.action_catalog[weapon].parameters["typed"].get("proficient"))
                 or row.get("release_area") and not weapon and not item.get("body_slot")):
             found["release"][key] = f"Release {item['name']}"
         if "store" in ways and (row.get("exchange_spent") or len(away) < by_cl(row["slots_by_cl"], level, 0)) and can_drop(engine, actor, key) \
@@ -777,10 +777,14 @@ def handle_item(ctx: Any, row: dict[str, Any]) -> None:
             continue
         while choices:
             most = by_cl(row["slots_by_cl"], {"cl": cultivation_level(engine, subject)}, 0) if row.get("any") else 1
+            if row.get("release_area") and row["release_area"].get("moves_ft") and "release" in row["ways"]:
+                most -= sum((c.data.get("floats") or {}).get("as") == row["as"] for c in subject.conditions.values())
+                if not most:
+                    break
             optional = bool(row.get("any") or row.get("kit"))
             picked = ask(engine, ctx.intent, checkpoint_id(engine, "handle_item", ctx.source, subject.entity_id), subject, CHOICE + "handle_item",
-                         list(choices), labels=choices, minimum=int(not optional), maximum=min(most, len(choices)), default_count=int(not row.get("any")),
-                         allow_decline=optional, automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|", "don|", "call|", "fall|"))],
+                         list(choices), labels=choices, minimum=int(not optional), maximum=min(most, len(choices)), default_count=most if row.get("release_area") else int(not row.get("any")),
+                         allow_decline=optional, automatic_options=[choice for choice in choices if choice.startswith(("draw|", "retrieve|", "don|", "call|", "fall|", "release|"))],
                          prompt=row["as"] if row.get("release_area") else f"{ctx.action.display_name}: {'choose what you put into it before the fight.' if row.get('any') else 'choose the item.'}")
             for way, key in (choice.split("|", 1) for choice in picked):
                 if row.get('exchange_spent'):
@@ -820,13 +824,18 @@ def _handle(ctx: Any, subject: Any, way: str, key: str, row: dict[str, Any]) -> 
             from .typed_executor import duration_expiry
 
             profile = {"counts_as": row["as"], "item": item["item_id"], "key": key, "floats": floats}
-            identity["lends_origin"] = {"type": "origin_choice", "area": item["name"], "of": [item["item_id"], key]}
+            identity["lends_origin"] = {"type": "origin_choice", "area": item["name"], "of": [item["item_id"], key], "moves_ft": area.get("moves_ft")}
             zones._create(ctx, {**area, "name": item["name"], "profile": profile}, subject.position)
             expires = duration_expiry(engine, area["duration"], source=subject, holder=subject)
         engine._apply_condition(subject, STORED, ctx.source, subject.entity_id, expires_on=expires, unavoidable=True, data={
             **identity, "item_key": key, "item_name": item["name"], "held_by": "stored", "floats": floats, "label": f"{item['name']} {'floats on its own' if floats else 'is stored away'}",
             **({"disables_action": weapon} if weapon else {})})
     elif way in ("retrieve", "call", "fall"):
+        if row.get("release_area"):
+            from . import zones
+            for zone in zones.owned(engine, subject, row["as"]):
+                if zone.trigger_profile["profile"]["key"] == key:
+                    zones.remove(engine, zone, "RECALLED")
         _remove(engine, subject, next(iid for iid, held in subject.conditions.items() if held.condition_id == STORED and held.data["item_key"] == key),
                 ctx.source, ctx.actor.entity_id)
         if way == "fall" or weapon and len(free_hands(engine, subject)) < resting_hands(engine.action_catalog[weapon]) or not free_hands(engine, subject):
@@ -854,7 +863,8 @@ def floating(ctx: Any, name: str) -> dict[str, Any]:
 
 def floating_blow(ctx: Any, effect: dict[str, Any]) -> tuple[Any, dict[str, Any]]:
     """An attack whose damage row names a floating item ("floats": "domain_armament") is made with the real weapon released as it:
-    the higher of both dice, the weapon's damage types and enhancement, and what the weapon itself does on a hit."""
+    the higher of both dice, the weapon's damage types and enhancement, and what the weapon itself does on a hit.
+    An "attack_kind" of weapon is that weapon's normal attack."""
     from dataclasses import replace
     from .typed_amounts import effect_dice
 
@@ -867,6 +877,9 @@ def floating_blow(ctx: Any, effect: dict[str, Any]) -> tuple[Any, dict[str, Any]
     blade = typed["weapon"]
     dice = max(own, {key: blade["damage"][key] for key in ("count", "sides")}, key=lambda dice: dice["count"] * (dice["sides"] + 1))
     swing = next(one for one in typed["effects"] if one["type"] == "attack")
+    if effect["attack_kind"] == "weapon":  # the weapon's own normal attack, Extra Attack included
+        return (replace(ctx, typed={**ctx.typed, "weapon": blade, "weapon_source_id": weapon, "numbers": typed["numbers"]}),
+                {**swing, "floats": row["floats"]})
     blow = {**row, "dice": dice, "dice_by_cl": None, "types_from": None, "flat": int(row.get("flat") or 0) + int(typed.get("magic_bonus") or 0),
             "damage_types": [kind.lower() for kind in blade.get("damage_types") or [blade["damage_type"]]]}
     return replace(ctx, typed={**ctx.typed, "weapon_source_id": weapon}), {**effect, "on_hit": [

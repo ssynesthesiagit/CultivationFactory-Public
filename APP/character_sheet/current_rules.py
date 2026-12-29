@@ -65,7 +65,7 @@ def _printed_section(record_id: str, name: str) -> str | None:
         aspect = CanonicalCatalogAuthorityService(APP)._load()["aspect_by_id"].get(record_id)
         return aspect and bible_opening_at_line(
             aspect["source_provenance"]["source_path"].removeprefix("authority/bible/"),
-            aspect["source_provenance"]["source_line"])
+            1)
     # Backgrounds: the authority file the installed catalog is built from. The table's sheet has no catalog database.
     if record_id.startswith("tianxia.background."):
         for row in _authority("non_aspect_authority/authority/Background_Core_Authority_v1.json")["backgrounds"]:

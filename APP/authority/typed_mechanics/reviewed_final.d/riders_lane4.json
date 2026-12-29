@@ -316,7 +316,6 @@
    "target": {
     "text": "One creature, object, weapon, surface, or unattended item within range."
    },
-   "automation_coverage": "FULL",
    "replaces_attack": 1
   },
   "THREAD_BASE_THREADED_STRIKE": {
@@ -469,8 +468,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.thread.garrote_thread_action_5_ft_or_10_ft_on_tethered_foe_1_cp_or_focus": {
    "text_sha256": "6892483a9d6fb4242573f7079cb2e19d42f1a7698e3587e353726552531e9b68",
@@ -563,7 +561,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "5 ft",
@@ -777,7 +774,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -836,8 +832,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#binding_sleeve_method": {
    "effects": [],
@@ -947,8 +942,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null,
-   "automation_coverage": "FULL"
+   "min_cl": null
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#counter_archer_s_breath": {
    "text_sha256": "d98eff959a02b4c5b45919ec24ea0903282d8f4693952c054df1e46d3770d4c0",
@@ -996,7 +990,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1155,8 +1148,7 @@
     "amount": 1,
     "concentration": false,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sniper.snipe_talents_apply_1_to_a_snipe_shot#hindering_projectile": {
    "text_sha256": "77dddf50c122955113c30762a73721c86f3cfac30f579a1438b59978ddf5599b",
@@ -1221,8 +1213,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.sniper.sovereign_marksmanship#falling_star_execution": {
    "text_sha256": "f1e11eabc60060dc63670acae019045fd39da183660483437c9044a860f5f05a",
@@ -1380,8 +1371,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_SNIPER_FAR_SHOT": {
    "effects": [],
@@ -1403,8 +1393,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "0b3d28fd2e448965c5968c42e58a420a84df0ad770a6b362cc0e48f7c937df52",
-   "automation_coverage": "FULL"
+   "text_sha256": "0b3d28fd2e448965c5968c42e58a420a84df0ad770a6b362cc0e48f7c937df52"
   },
   "METAL_BASE_WEIGHT": {
    "text_sha256": "1b9dde65ef7ac456a79192034a353bce0c77124e3dc2a55fa6968dc29cf3eb04",
@@ -1569,8 +1558,7 @@
    },
    "target": {
     "text": "a metal-armored enemy"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "METAL_BASE_SHARPEN": {
    "text_sha256": "b0f63a3b14e1c80da99b393cfeef4cdf3a54a924cd94e8c0ed0e4525854bea0a",
@@ -1627,8 +1615,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#armor_splitting_cut": {
    "text_sha256": "5d283a5b79155a9f4a1fffd1514f4181ab7297153eb52c717535e4e4086e83d3",
@@ -1725,7 +1712,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.metal.conductor_s_palm_reaction_1_cp": {
@@ -1812,8 +1798,7 @@
     "kind": "instant",
     "amount": null,
     "concentration": false
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.metal.core_metal_supremacy#dissonant_bell_break": {
    "text_sha256": "a792cb3bb7f5f0814ad46dd4e6784611eebe48a9129cf786d7b51b460a276ae7",
@@ -2050,8 +2035,7 @@
    },
    "target": {
     "text": "a Huge or smaller creature"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#magnet_step": {
    "text_sha256": "7644699317d159a356015543e7415e4ecc8e2abc33b8ae99f78e1f04b1d4de31",
@@ -2123,8 +2107,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.metal.loadstone_tug_bonus_action_30_ft_1_cp": {
    "text_sha256": "8ef73f12c4919709876ffe9777a3e21e73239d946d8c719b416a1bf51468571a",
@@ -2249,8 +2232,7 @@
    },
    "target": {
     "text": "One enemy carrying metal or wearing metal armor"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.metal.control_magnetism_resonance_arts#ore_root_snare": {
    "text_sha256": "b373f93291ae4f3ab3a4ec186168e9eb01586fece07f408caeddec6ecffe4532",
@@ -2435,7 +2417,6 @@
     "concentration": false
    },
    "target": null,
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2590,8 +2571,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.metal.ring_the_flaw_action_30_ft_0_cp": {
    "text_sha256": "8e0c6a2edb12ab84b0a60f366c5eb98f86bd95765e680b520513058b7ace52b2",
@@ -2646,8 +2626,7 @@
    },
    "target": {
     "text": "An enemy's armor, weapon, or construct shell"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

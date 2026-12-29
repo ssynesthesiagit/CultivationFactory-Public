@@ -155,8 +155,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.ink.world_as_canvas_heaven_sealing_writ_grand_scriptures#world_as_canvas": {
    "text_sha256": "bfcdfd1ad33bcefec00ae650d8347d80389d0ce773970d5d8768b5f76c7d7a63",
@@ -334,7 +333,6 @@
     ]
    ],
    "use_limit": "once_per_long_rest",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Raise a Scripture Wall (World as Canvas)",
@@ -681,7 +679,6 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60

@@ -57,8 +57,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.100.great_circulation_the_coppice_comes_up": {
    "text_sha256": "468a7b572301628aacc002667844e4007cc88f2d6042cffcaac352d3f1e20ee2",
@@ -82,7 +81,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

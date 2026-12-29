@@ -81,7 +81,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "feet",
@@ -224,7 +223,6 @@
     "Not typed in this row: Call Across the Wild Worlds (Action, Expend Martial Focus, 1/LR) (authority/bible/02_aspects_of_the_dao/07_beastmastery.md:148).",
     "Not typed in this row: Sovereign Pack Mind (Bonus Action, Expend Martial Focus, 1 min, 1/LR) (authority/bible/02_aspects_of_the_dao/07_beastmastery.md:149)."
    ],
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self",
     "feet": 0

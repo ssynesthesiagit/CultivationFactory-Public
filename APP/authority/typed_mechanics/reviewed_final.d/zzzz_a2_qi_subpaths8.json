@@ -447,7 +447,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -1183,8 +1182,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.shugenja.feature.terrain_attunement": {
    "text_sha256": "3b91d1b2d31a93c7f50c2796ded7469a70e5466062f797d456266370c35afab7",
@@ -1725,7 +1723,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "self"

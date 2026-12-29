@@ -52,7 +52,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null
   },
   "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#seal_breaking_warmth": {
@@ -116,7 +115,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -175,8 +173,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_YANG_KINDLED_RESPONSES#complete_step": {
    "text_sha256": "030914f2cce6fe80fb13330d44deab3cdfce4a39742309935d1488da152649d6",
@@ -203,7 +200,6 @@
    ],
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "no_action",
     "requirement": null,
@@ -300,7 +296,6 @@
    ],
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "action",
     "requirement": null,

@@ -43,8 +43,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.iron_oath_skin_v0_2B.iron_oath_guard": {
    "text_sha256": "0ed8bfa7353ac7ec1322244b752da1e6399dda519d053def3c882296184e4733",
@@ -91,8 +90,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.iron_oath_skin_v0_2B.oath_mark_strike": {
    "text_sha256": "1ba55279e98dde688e8bc9cda8add14f2574fe0187bbee0e3823500600c601b5",
@@ -160,7 +158,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.iron_oath_skin_v0_2B.iron_interposition": {
@@ -185,7 +182,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -226,7 +222,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -333,8 +328,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.iron_oath_skin_v0_2B.oath_skin_frame": {
    "text_sha256": "06d4903400583641f45abab16249211e6746609b2b0288243d159552bca6d68a",
@@ -357,8 +351,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.iron_oath_skin_v0_2B.generate_guarding_iron": {
    "text_sha256": "6e2957694fec87cbb781bebd840954ac2b0af4ed4aed8f771638d25fd36f47b5",
@@ -381,8 +374,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.iron_oath_skin_v0_2B.stand_fast_witness": {
    "text_sha256": "8087a557b7f12763f87048de9fa1b7c9e676355bff357b4517c2060079bf81e8",
@@ -405,8 +397,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

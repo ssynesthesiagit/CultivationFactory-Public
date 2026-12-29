@@ -81,7 +81,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "modifier": null
   },
@@ -182,8 +181,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.calligraphy_cultivator.feature.great_character": {
    "text_sha256": "23fdc8fbb95c4c4691c192580876204576547d52e780c8d309c8a50d55050621",
@@ -541,8 +539,7 @@
         }
        ]
       }
-     ],
-     "riders": []
+     ]
     }
    ],
    "area": null,
@@ -567,8 +564,7 @@
       "resource": "qi"
      }
     ]
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.calligraphy_cultivator.feature.heaven_s_script": {
    "text_sha256": "f7a7eb4977f0adf072a26ab4194b123e90df487360984ba447b6bc053058708b",
@@ -902,8 +898,7 @@
         }
        ]
       }
-     ],
-     "riders": []
+     ]
     }
    ],
    "area": null,
@@ -930,7 +925,6 @@
     ]
    ],
    "use_limit": "text:once per scene",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Move one Gate 30 feet",
@@ -1314,8 +1308,7 @@
       "resource": "qi"
      }
     ]
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

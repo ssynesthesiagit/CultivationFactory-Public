@@ -82,8 +82,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.028.great_circulation_stop_the_pulse": {
    "text_sha256": "45067ec7b70dd996ea92467725d9bbcf850a32bd13049444385c49a2d80a9ace",
@@ -107,7 +106,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

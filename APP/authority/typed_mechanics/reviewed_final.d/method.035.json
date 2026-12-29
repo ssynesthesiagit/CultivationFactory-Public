@@ -47,8 +47,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.035.great_circulation_part_the_clouds": {
    "text_sha256": "7ec7e8abccce357e07031b88adf55559a99d70fe397732d8a097cc10e62b7e07",
@@ -72,7 +71,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

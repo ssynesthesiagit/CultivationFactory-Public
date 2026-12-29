@@ -139,7 +139,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "conducts": [
     {
      "family": "bow",
@@ -1637,7 +1636,6 @@
     "source": "model_v2",
     "trigger": null
    },
-   "automation_coverage": "FULL",
    "options": null,
    "while_active": [
     {
@@ -1808,7 +1806,6 @@
     "kind": "instant"
    },
    "use_limit": "once_per_round",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Storm Opening",
@@ -2267,7 +2264,6 @@
    ],
    "modifier": null,
    "options": null,
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2766,7 +2762,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Venom Possession",
@@ -3006,7 +3001,6 @@
    },
    "duration": null,
    "prerequisite": "CL 15+, Heaven-Defying Pill.",
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "range": null,

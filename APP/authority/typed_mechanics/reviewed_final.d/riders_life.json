@@ -33,7 +33,6 @@
    "target": {
     "text": "One living creature"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -167,8 +166,7 @@
     "concentration": false,
     "kind": "instant"
    },
-   "min_cl": 5,
-   "automation_coverage": "FULL"
+   "min_cl": 5
   },
   "tianxia.talent.life.restorative_mend": {
    "text_sha256": "cc9a01103f55b4ff5f938b162ccd9fa88ca3afc0f6a4da633f95c04cecc09166",
@@ -313,8 +311,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

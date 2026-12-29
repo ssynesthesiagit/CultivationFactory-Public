@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.true_blackblood_physique_v0_2C.generate_blackblood_pressure": {
    "text_sha256": "9d4c162a3ec7fb6519fb13c8ea6cb1c339e9f3db686bb323ad2a12a46b37f4e9",
@@ -45,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.true_blackblood_physique_v0_2C.blackblood_guard": {
    "text_sha256": "52ca87599f696725d0261833974c92c6c3778f3690968ebc78a6ad511e8aa8d3",
@@ -92,7 +90,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "allow_self_source": true
   },
   "foundation.true_blackblood_physique_v0_2C.blackblood_refusal": {
@@ -124,8 +121,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.true_blackblood_physique_v0_2C.blackblood_return": {
    "text_sha256": "bbfc948ead0974d90e4217e94d5bc08845d61e63c067bbeea34fe9c0324a0b39",
@@ -181,7 +177,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.true_blackblood_physique_v0_2C.refined_clotted_iron_blood": {
@@ -206,7 +201,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -239,7 +233,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -350,8 +343,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

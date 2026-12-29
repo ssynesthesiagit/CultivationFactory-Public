@@ -33,8 +33,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.body_refining.feature.ability_score_improvement_or_cultivation_insight": {
    "text_sha256": "4453f1113ae3f210f99b681e8c268eb1f79e764428b19d2d7d07def2bfc7e7bb",
@@ -51,8 +50,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.ability_score_improvement_or_cultivation_insight": {
    "text_sha256": "0da14f764a25292908442e6c878eab49cb45dc58471eac46940ca4853e268a1e",
@@ -69,8 +67,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.body_refining.feature.stomping_step": {
    "text_sha256": "a4e45c7fed6852515e63de49fa578d02a95e5ce1e16ff4710d74094de435b6e7",
@@ -111,8 +108,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.equipment.proficiencies_mobility#armor_ease": {
    "text_sha256": "81fc8e6ab6d3181fc3ef0bb7b0535669437d7a49c09d08e1ddf94a8d9d24c998",
@@ -130,8 +126,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.body_refining.feature.meridian_reinforcement": {
    "text_sha256": "e4606cc7eb43ed1b3f8baa58188b68686df245bf04d2a4733f80e7b1d353f3c0",
@@ -241,8 +236,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "TAL_BERSERKER_HEAVEN_CRUSHING_EXERTION": {
    "text_sha256": "44c725d073b620a029c3d24b49aeed90be6d13ed52b9920d8e24a9e32bfecd0e",
@@ -317,7 +311,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "weapon_delivery": {
      "kind": "melee",

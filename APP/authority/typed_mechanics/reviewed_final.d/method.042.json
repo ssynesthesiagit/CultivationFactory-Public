@@ -65,8 +65,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.042.great_circulation_swallow_the_spoon": {
    "text_sha256": "0e599c3aee60e3f6c363ed54d286ca801e660d73014d8a0ec7ca54752d7c3d0f",
@@ -90,7 +89,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

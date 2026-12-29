@@ -220,10 +220,6 @@ TYPED_ROWS_VS_BIBLE = [
     # Dawn Ward: the Bible bullet (55_radiance.md:48) prints 1d10 + key mod (3d8 at CL 10) and
     # Disadvantage on an Unclean attacker's next attack.
     ("tianxia.talent.radiance.dawn_ward_ward_reaction_when_you_or_ally_within_30_ft_is_hit_1_cp", "02_aspects_of_the_dao/55_radiance.md", "Dawn Ward", None, ("dawn_ward",)),
-    # FULLCOV1: stamped FULL (its reviewed_final row carried riders: []
-    # before that field was stripped). The Bible entry is a ### heading
-    # (01_air.md:57), so this row pins coverage and GM lines, not a bullet.
-    ("tianxia.talent.air.cutting_wind_cutting", "02_aspects_of_the_dao/01_air.md", "Cutting Wind", None, ("full_stamped",)),
 ]
 
 _typed_mechanics_cache = None
@@ -348,17 +344,6 @@ def test_typed_rows_carry_their_bible_line(talent_id, bible_path, name, option_l
         assert dice_for_cl(table, 10) == {"count": 8, "sides": 8}
         assert dice_for_cl(table, 15) == {"count": 10, "sides": 8}
 
-    if "full_stamped" in checks:
-        # FULLCOV1: a stamped reviewed_final mechanic builds as FULL with
-        # no rider GM lines, so the table does not dump its Bible entry
-        # as manual clauses (factory_compiler._gm_lines keys that dump
-        # off non-FULL coverage).
-        from combat.factory_compiler import _gm_lines as shown_gm_lines
-
-        assert record["typing_status"] == "reviewed_final", talent_id
-        assert record["coverage"] == "FULL", talent_id
-        assert not record.get("riders"), talent_id
-        assert shown_gm_lines(record.get("riders"), record, record.get("effects") or []) == [], talent_id
 
 
 def test_olddata_landed_fate_glass_clauses():
@@ -500,7 +485,8 @@ def test_base_ability_printed_as_bold_bullet_in_base_section_is_kept():
     catalog_path = TYPED_APP / "catalog_authority/cat3/generated/catalog_authority.v1.json"
     if not catalog_path.is_file():
         pytest.skip("the generated catalog is not part of the public export")
-    catalog = json.loads(catalog_path.read_bytes())
+    from canonical_catalog.service import CanonicalCatalogAuthorityService
+    catalog = CanonicalCatalogAuthorityService(TYPED_APP)._load()["document"]
     by_id = {
         row.get("runtime_component_id") or row.get("candidate_record_id"): row
         for row in catalog["aspect_base_ability_authority"]

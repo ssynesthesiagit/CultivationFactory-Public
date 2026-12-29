@@ -41,8 +41,7 @@
      "evidence": "APP/authority/bible/05_cultivation_insights/02_aspect_cultivation_insights.md:3077",
      "origin": "reviewed"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "insight.anchored-soul": {
    "effects": [
@@ -100,8 +99,7 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "0d2242824896d9f3db7fcf553191ccc0894f7b44567c25c638235d08b4cc350f",
-   "min_cl": 8,
-   "automation_coverage": "FULL"
+   "min_cl": 8
   }
  }
 }

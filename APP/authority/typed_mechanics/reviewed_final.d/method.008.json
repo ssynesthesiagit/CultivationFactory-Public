@@ -79,8 +79,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.008.great_circulation_water_finds_the_source": {
    "text_sha256": "7650cb3d9a4c9e9daf9073559a7cd25fb4565510cb21cf2f596e230786ac167b",
@@ -104,7 +103,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

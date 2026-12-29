@@ -52,7 +52,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.sword_bones_v0_2B.sheath_bone_guard": {
@@ -98,8 +97,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.sword_bones_v0_2B.severing_clarity": {
    "text_sha256": "b72aec5944cd881906824f66f06a3711943cb2fc28cacc4d3c57e32778c22713",
@@ -130,8 +128,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.sword_bones_v0_2B.refined_tempered_severance": {
    "text_sha256": "bdbf2f96dff9d7ece44db7e23986c0b9b22943fc5c5065379392a2fec76f4c45",
@@ -155,7 +152,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -187,7 +183,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -219,7 +214,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -339,8 +333,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.sword_bones_v0_2B.sword_bone_frame": {
    "text_sha256": "7e93e61ccf238d09f1fd36daf0fa64716f721b4ab0f699e7b84a482cd1cd89a4",
@@ -363,8 +356,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.sword_bones_v0_2B.generate_severance_edge": {
    "text_sha256": "a33099e10a99adeae9d45b4ad5e098c5d4838018a614d559a121495152132cd1",
@@ -387,8 +379,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

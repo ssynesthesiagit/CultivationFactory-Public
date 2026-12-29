@@ -25,7 +25,6 @@ def prepare_rows(kind, *, allies=False, gated=True):
         action["target_kind"] = "SELF"
         typed = action["parameters"]["typed"]
         typed["range"] = {"kind": "self"}
-        typed["riders"] = []
         if allies:
             # Real ally resolution must filter the returned list, not ctx.targets
             # (which contains no allies for this self-targeted action).

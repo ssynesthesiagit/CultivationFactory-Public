@@ -19,8 +19,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes#identify_rhythms": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -53,7 +52,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.the_hidden_eye.hidden_focus_120_ft": {
@@ -86,7 +84,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "self",
     "requires_condition": "hidden"
@@ -130,7 +127,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -153,8 +149,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_hidden_eye.stealth_surge_research_stalker": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -174,14 +169,12 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.sovereign_awareness_stalker_evolutions#true_sight",
    "text_sha256": "0339d80aca0955b64fa56b8e1d73ef873db136052aaae938a3bc86c61b1bcb24",
-   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -221,7 +214,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -261,7 +253,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -434,7 +425,6 @@
     "kind": "enemy",
     "text": "One creature"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -443,7 +433,6 @@
    "schema": "TianxiaFoundry.TypedMechanic.v1",
    "mechanic_id": "tianxia.talent.the_hidden_eye.cooperative_stealth_60_ft",
    "text_sha256": "a6f10e207085da0410cb8406e9a653cae2a0a5a000ae007be87bf6de267ee287",
-   "automation_coverage": "FULL",
    "effects": [],
    "activation": {
     "economy": "passive",
@@ -484,7 +473,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_long_rest",
    "range": {
     "kind": "feet",

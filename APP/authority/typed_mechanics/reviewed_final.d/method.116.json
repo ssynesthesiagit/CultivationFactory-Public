@@ -91,8 +91,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.116.great_circulation_leave_the_last_stitch_out": {
    "text_sha256": "3e07d5fb83ac8e825ea40d0c45d6c056960ddffa4182b848c64fe90839480a65",
@@ -116,7 +115,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

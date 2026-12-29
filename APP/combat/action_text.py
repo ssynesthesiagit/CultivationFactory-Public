@@ -181,7 +181,7 @@ def action_display(row):
     # A forged technique is the same: forged_from credits the talent it was forged from, whose card describes a
     # different delivery; the forged-technique provider writes this button's own rule and names the source.
     if (compiled.startswith("summon.") or typed.get("own_card_text")
-            or typed.get("typing_status") == "forged" or typed.get("forged_from")):
+            or typed.get("forged_from")):
         # own_card_text: the row names its own printed Basic Pattern in its words, which must not be replaced by the shared Set/Pulse card.
         return None
     for record in (typed.get("option_from"), typed.get("source"), typed.get("option_of"), compiled):
@@ -979,7 +979,7 @@ def forged_told(technique: dict[str, Any], mechanic: dict[str, Any], numbers: di
     """What a forged technique does for the character with these numbers, in the words of its fight button."""
     from .forged import reached
 
-    typed = {**mechanic, "effects": reached(mechanic["effects"], numbers["cl"]), "numbers": numbers, "area": mechanic.get("area") or {}, "duration": mechanic.get("duration") or {}, "riders": [],
+    typed = {**mechanic, "effects": reached(mechanic["effects"], numbers["cl"]), "numbers": numbers, "area": mechanic.get("area") or {}, "duration": mechanic.get("duration") or {},
              "trigger": (technique.get("table_choices") or {}).get("trigger") if technique["action_type"] == "reaction" else ""}
     return forged_lines({"range_ft": (mechanic.get("range") or {}).get("feet"), "economy": technique["action_type"]}, typed)
 
@@ -1024,17 +1024,13 @@ def technique_text(row: dict[str, Any]) -> str:
     price = {**row, "costs": [cost for cost in row["costs"] if not str(cost[0]).startswith("resource:uses.")]}
     does = sorted([*forged_lines(row, typed), typed["made_from"]], key=lambda line: line.startswith("Duration:"))  # a field of the card ends its text
     lines = [action and f"Action type: {action}.", _cost_line(price), typed.get("use_limit") and f"Limit: {typed['use_limit']}.", _reach_line(row, typed), typed.get("picture"), *does]
-    extras = [str(rider).strip() for rider in (typed.get("riders") or [])
-              if str(rider).strip() and "'" not in str(rider)[:40]]   # drop record dict dumps
-    if extras:
-        lines.append("This technique also: " + "; ".join(extras) + ".")
     return "\n".join(filter(None, lines))
 
 
 def forged_ability_text(row: dict[str, Any]) -> str | None:
     """The forged ability's own rule. Inert for every non-forged button."""
     typed = (row.get("parameters") or {}).get("typed") or {}
-    if str(typed.get("typing_status") or "") != "forged" or not typed.get("forged_from"):
+    if not typed.get("forged_from"):
         return None
     return technique_text(row) or None
 
@@ -1560,13 +1556,12 @@ def _install(engine: Any) -> None:
     for key, words, economy in ((SELF_ACTION, "Action", EconomyKind.ACTION), (BONUS_ACTION, "Bonus Action", EconomyKind.BONUS_ACTION)):
         engine.action_catalog[key] = ActionDefinition(
             source_definition_id=key, display_name="Break free", target_kind="SELF", **{**common, "economy": economy},
-            parameters={"typed": {"effects": [{"type": "escape_option_attempt"}], "numbers": {}, "duration": {"kind": "instant"}, "riders": []},
+            parameters={"typed": {"effects": [{"type": "escape_option_attempt"}], "numbers": {}, "duration": {"kind": "instant"}},
                         "expected_damage": 0, "escape_option": "self",
                         "description": f"Use your {words} to try to end a hold on you, as the hold's own text allows (a check or a repeated save)."})
     engine.action_catalog[HELP_ACTION] = ActionDefinition(
         source_definition_id=HELP_ACTION, display_name="Help a creature next to you break free", target_kind="ALLY_OR_SELF", range_ft=5,
-        **common, parameters={"typed": {"effects": [{"type": "escape_option_attempt"}], "numbers": {}, "duration": {"kind": "instant"},
-                                        "riders": []},
+        **common, parameters={"typed": {"effects": [{"type": "escape_option_attempt"}], "numbers": {}, "duration": {"kind": "instant"}},
                               "expected_damage": 0, "escape_option": "help",
                               "description": "Use your Action to try to free an ally next to you from a hold whose text lets another creature help."})
 

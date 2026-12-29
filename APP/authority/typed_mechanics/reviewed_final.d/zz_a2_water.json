@@ -24,7 +24,6 @@
     "amount": null,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -84,8 +83,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "27c3357d4b88338a93b740a72e350df1204fdca65e32785d545c2c9603309938",
-   "automation_coverage": "FULL"
+   "text_sha256": "27c3357d4b88338a93b740a72e350df1204fdca65e32785d545c2c9603309938"
   },
   "insight.tide-court-footwork": {
    "effects": [
@@ -129,7 +127,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "fd06197074764d572a939d87ce2b1f257e8670b95ae2bcd929bb03427d3f6251",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

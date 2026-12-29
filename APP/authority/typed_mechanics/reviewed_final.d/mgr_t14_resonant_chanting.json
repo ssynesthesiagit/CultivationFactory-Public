@@ -5,7 +5,6 @@
    "text_sha256": "7f3b6e1c69f982c6f3b111da68b0109c1c9c049babcd919af10bdf6eae77a5fa",
    "effects": [],
    "modifier": null,
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "modifies": null,

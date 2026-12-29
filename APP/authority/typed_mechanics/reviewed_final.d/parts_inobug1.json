@@ -105,8 +105,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch": {
    "text_sha256": "82b0224b904a36b1bb94926e71799fd418d7b1a2db304f483bbb1fa15491cb0d",
@@ -169,8 +168,7 @@
      "unless": "cinder_sovereign"
     }
    ],
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.barrage.intercepting_shot_guard": {
    "text_sha256": "9c9b8ed1c88b0e9297dbd6ed790ff570a183dcc734cb7640e891a7d98ac2e2de",
@@ -229,8 +227,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

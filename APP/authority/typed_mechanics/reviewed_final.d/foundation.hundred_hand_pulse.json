@@ -43,8 +43,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_hand_pulse.generate_quick_beat": {
    "text_sha256": "8e0477b6cd5019d266e7fadb938a76f6bfc70fae34bdf600abed52f23b461cda",
@@ -68,8 +67,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_hand_pulse.knock_through": {
    "text_sha256": "3202c27dc816b8c64d349b7dc2eaf65c776955bdede2a5716f6233950bc88173",
@@ -130,7 +128,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.hundred_hand_pulse.catch_the_return": {
@@ -176,8 +173,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.hundred_hand_pulse.steal_the_interval": {
    "text_sha256": "6c4dc0e8f2532ec0394b5b1f650051e9161257cfb8535e961cf2c03e4ac3e9c8",
@@ -244,7 +240,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.hundred_hand_pulse.refined_double_knock": {
@@ -269,7 +264,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -302,7 +296,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -400,8 +393,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

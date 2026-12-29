@@ -155,7 +155,6 @@
     "kind": "instant"
    },
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -348,7 +347,6 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -607,7 +605,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "while_active": [
     {
@@ -1741,7 +1738,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "range": {
     "kind": "self"
@@ -2210,7 +2206,6 @@
      }
     ]
    ],
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2803,8 +2798,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.fire.court_of_the_living_flame_fire_domain": {
    "text_sha256": "e99e908af9b5db0c181aaea41077d93be7297d1aa0573052a15284c5ce4e5f49",
@@ -3066,8 +3060,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.space.spatial_domain": {
    "text_sha256": "e4ae8fdb70be6dc7aba3d90cd643e337ffb8536a3a50ccac26c3adb524c74386",
@@ -3159,7 +3152,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "spatial_domain",
@@ -3305,7 +3297,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "state": "spatial_domain",
@@ -3478,7 +3469,6 @@
     }
    ],
    "options": null,
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "action",
     "requirement": null,
@@ -3759,8 +3749,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

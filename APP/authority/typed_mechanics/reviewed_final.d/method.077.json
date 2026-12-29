@@ -87,8 +87,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.077.great_circulation_pour_off_the_dregs": {
    "text_sha256": "92245f4e9a871c90add46b5160c504a700b9328271b2739a63905dc89b8741b9",
@@ -112,7 +111,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -10,7 +10,6 @@
      }
     ]
    ],
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "feet",
@@ -99,7 +98,6 @@
     "amount": 1
    },
    "preparation_time": null,
-   "automation_coverage": "FULL",
    "use_limit": null,
    "range": {
     "kind": "self"
@@ -144,7 +142,6 @@
    ],
    "after": "event",
    "min_cp_cost": 1,
-   "automation_coverage": "FULL",
    "activation": {
     "trigger": "When a visible enemy within 60 ft hits with an attack, forces a save, heals, spends CP, or casts a spell",
     "trigger_reading": [
@@ -191,8 +188,7 @@
       "kind": "until_end_of_your_next_turn"
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.iron_fist.sovereign_empty_hand_techniques#sky_shattering_hundred_strike_barrage": {
    "text_sha256": "52622e11b7c390adc3e0de9e6cee18a6b51dd16723b01162f13e2b4c9aeb40d7",
@@ -200,7 +196,6 @@
     "kind": "feet",
     "feet": 60
    },
-   "automation_coverage": "FULL",
    "effects": [
     {
      "type": "movement",
@@ -352,7 +347,6 @@
    },
    "cost": [],
    "use_limit": null,
-   "automation_coverage": "FULL",
    "effects": []
   }
  }

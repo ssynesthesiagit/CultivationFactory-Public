@@ -37,8 +37,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "fd982e435459c003313cbdba5dc1b50c353f384f106e71afa9d5116a8eab1d44",
-   "automation_coverage": "FULL"
+   "text_sha256": "fd982e435459c003313cbdba5dc1b50c353f384f106e71afa9d5116a8eab1d44"
   },
   "insight.red-execution-discipline": {
    "effects": [
@@ -187,7 +186,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "53e8f25f4631c7b211c2428a968247e76600855d9631c9f76d69f7c5e73417a6",
-   "automation_coverage": "FULL",
    "free": null
   },
   "insight.resonance-breaker": {
@@ -361,8 +359,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "1f40c4a2eebd36a89660e825c167c2360ad564db1c1587dc8b71eb05435c7181",
-   "automation_coverage": "FULL"
+   "text_sha256": "1f40c4a2eebd36a89660e825c167c2360ad564db1c1587dc8b71eb05435c7181"
   },
   "insight.qi-devourer": {
    "effects": [
@@ -421,8 +418,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "82b3fba215febd0272cd1abafad5948569e9b28071b84af096a2335c3eb0ceb4",
-   "automation_coverage": "FULL"
+   "text_sha256": "82b3fba215febd0272cd1abafad5948569e9b28071b84af096a2335c3eb0ceb4"
   },
   "insight.red-sash-pursuer": {
    "effects": [],
@@ -447,7 +443,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "5e0905502c858fcca2ab8a1fe38b7b5b17d705efaa990b26c3a030754a2dea6e",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -531,8 +526,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "e94cbe9b0e953980cb26018342723712ca934f5252f1d2a771a284ead0ee6e56",
-   "automation_coverage": "FULL"
+   "text_sha256": "e94cbe9b0e953980cb26018342723712ca934f5252f1d2a771a284ead0ee6e56"
   },
   "insight.silent-foundation": {
    "effects": [],
@@ -556,8 +550,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "01dae51e663374585c9ac356c15b6a22227a725c79714a76d62348fc7392cf29",
-   "automation_coverage": "FULL"
+   "text_sha256": "01dae51e663374585c9ac356c15b6a22227a725c79714a76d62348fc7392cf29"
   },
   "insight.shieldhook-adept": {
    "effects": [
@@ -599,8 +592,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c7025a01073a4514a3a29bcd376e1ca9e8ee360bed89ef8f890d6ca8fcfaf253",
-   "automation_coverage": "FULL"
+   "text_sha256": "c7025a01073a4514a3a29bcd376e1ca9e8ee360bed89ef8f890d6ca8fcfaf253"
   },
   "insight.sand-born-footwork": {
    "effects": [
@@ -648,8 +640,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "5c5e0be84f3a093919234327c8fd8f7d14b1f74e5e1d42bc5806afb2e2738b73",
-   "automation_coverage": "FULL"
+   "text_sha256": "5c5e0be84f3a093919234327c8fd8f7d14b1f74e5e1d42bc5806afb2e2738b73"
   },
   "insight.refined-golden-bell": {
    "effects": [],
@@ -674,7 +665,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "84ba3772fa804b4262b1aaa6fe1ada4dd401adf29de37b0406556679e4c177a3",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -777,7 +767,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "080fd68bcf5553ffb3fb90f22d0055b5bf5c7ad768a5f84d7d9014f91bf8e81d",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -889,7 +878,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "8319e4ea1443edf790783d90f1ea7dd5d8b713e59452df2315f98953ae3ae4d1",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "from_cl": 12,
@@ -982,7 +970,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "a71049fc935e6e4fb454c08b4e68378923a4c0e8d676fb146bc36ebc9710973d",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1057,8 +1044,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "5e72807afca140f55e5746ad4842df9256cc8275ccf9f59287b8864c36894f95",
-   "automation_coverage": "FULL"
+   "text_sha256": "5e72807afca140f55e5746ad4842df9256cc8275ccf9f59287b8864c36894f95"
   },
   "insight.qi-tempered-concentration": {
    "effects": [],
@@ -1082,8 +1068,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "f56798ade8ab8516149c7f4308c190ce746608aa19528ab4f4301ce63a8b42e4",
-   "automation_coverage": "FULL"
+   "text_sha256": "f56798ade8ab8516149c7f4308c190ce746608aa19528ab4f4301ce63a8b42e4"
   },
   "insight.patient-trigger": {
    "effects": [],
@@ -1107,8 +1092,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "2f2799ea24b64cda41b967bb82371836e5e5149246fccb3c71a87b12f7ef6255",
-   "automation_coverage": "FULL"
+   "text_sha256": "2f2799ea24b64cda41b967bb82371836e5e5149246fccb3c71a87b12f7ef6255"
   }
  }
 }

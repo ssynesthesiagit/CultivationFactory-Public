@@ -24,7 +24,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Earth Glide",
@@ -230,7 +229,6 @@
    "target": {
     "text": "The triggering creature"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "name": "Corrective Pour: Redirect the Breath",
    "pick_of": "tianxia.subpath.qi.tea_sage_cultivator.feature.precision_infusions",
@@ -651,8 +649,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.spear_meridian_cultivator.feature.spear_conduction": {
    "text_sha256": "41b2743e874c447e6249d2e8bc898ae27710bcd400b8a713afaa6956cfca1856",
@@ -950,7 +947,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "conducts": [
     {
@@ -1593,7 +1589,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": null,
    "modifier": null
   },
@@ -1717,7 +1712,6 @@
     "kind": "hours",
     "amount": 8
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -2170,8 +2164,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.transcendent_synthesis": {
    "text_sha256": "bd13bfb827e98caf4cf08aa8c24f1ac774a927ff541f2d24bab898253a8421ec",
@@ -2246,7 +2239,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "use_limit": "once_per_scene",
    "holds": {
     "state": "transcendent_state",
@@ -2365,7 +2357,6 @@
     "amount": 8,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -2451,7 +2442,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -3003,7 +2993,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3829,7 +3818,6 @@
    "target": {
     "kind": "one_creature"
    },
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "Functional Seal: Teleportation",
@@ -11525,7 +11513,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -12244,7 +12231,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "area": null,
    "upgrades": []
   },
@@ -12596,7 +12582,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Patron Spirit's Favor: Widen",
@@ -12720,7 +12705,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 30
@@ -12854,7 +12838,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "ignores_half_cover": true
   },
@@ -13296,7 +13279,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "conducts": [
     {
@@ -13355,7 +13337,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -14219,8 +14200,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.kiai_master.feature.heaven_s_roar": {
    "text_sha256": "57f514fe81eb2e8f844f3ae3f8311ad2b5adfd5e22c7dcc20607e440db8eb124",
@@ -14387,8 +14367,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.spirit_bow_cultivator.feature.heaven_sundering_arrow": {
    "text_sha256": "b5399728373a41f9e8bbfd32ad086aa88a555085c5b7ec572884bb9b25beb245",
@@ -14599,8 +14578,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.mantra_cultivator.feature.primordial_syllable": {
    "text_sha256": "8f8375e65ec17339aeef9e4d6d861d0f7ac4526054ae420a5153827f1f7271e9",
@@ -14734,7 +14712,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -15186,7 +15163,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -15549,8 +15525,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.subpath.qi.harvest_cultivator.feature.accelerated_growth": {
    "text_sha256": "c927f694982c5819a49af99d450e7609cdfdad2bdb347954e1b6e15c6676ce5e",
@@ -15712,7 +15687,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "upgrades": [
     {
@@ -16372,7 +16346,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "ally_or_self",
     "allow_self": true
@@ -16435,7 +16408,6 @@
     "kind": "instant",
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -16601,7 +16573,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shield-Step Escort",
@@ -17038,7 +17009,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": []
   },
   "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.mountain_cutting_line": {
@@ -17174,8 +17144,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.mountain_cleaving_greatblade_cultivator.feature.heaven_weight_descent": {
    "text_sha256": "1b981ea1d9511a9b38e2c58d7b021275a2a780cb3d11e7a67df23a6abd2d0b81",
@@ -17326,7 +17295,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "weapon_delivery": {
     "kind": "melee",
     "family": "greatblade"
@@ -17534,8 +17502,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.heaven_anvil_maul_cultivator.feature.earthshaking_blow": {
    "text_sha256": "247be74a0aa44161dca569e9b8446e6c11085b2b043795830dfd49124d759abe",
@@ -17693,7 +17660,6 @@
    "duration": {
     "kind": "until_dispelled"
    },
-   "automation_coverage": "FULL",
    "target": null,
    "range": {
     "kind": "self"
@@ -17850,7 +17816,6 @@
    "duration": {
     "kind": "until_dispelled"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "while_active": [
     {
@@ -18162,7 +18127,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": null,
    "target": {
     "kind": "one_creature"
@@ -18776,7 +18740,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": null,
    "answers": null
   },
@@ -18903,8 +18866,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.poison_cultivator.feature.essence_rot": {
    "text_sha256": "3e3b814f7ae768bc32206bb83f227cba7621229fd05e73b90a72d601acf21096",
@@ -19066,8 +19028,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.art_rotation": {
    "text_sha256": "a4ab71eadb0d577c6e7393aa2edba99703e69143e307b4ea26391cbc87794064",
@@ -19288,7 +19249,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "options": [],
    "pick_of": "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.nine_arts_curriculum"
   },
@@ -19328,7 +19288,6 @@
    "duration": {
     "kind": "until_removed"
    },
-   "automation_coverage": "FULL",
    "text_sha256": "119798485ac6cdf544506857e4dbbf38d5d2a0e5e32f3699051fb07a06bf5418"
   },
   "tianxia.subpath.qi.nine_arts_transcendent_cultivator.feature.split_meridian_focus": {
@@ -19374,8 +19333,7 @@
     "amount": null,
     "concentration": false
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   }
  }
 }

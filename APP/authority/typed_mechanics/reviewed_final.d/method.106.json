@@ -65,8 +65,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.106.great_circulation_out_through_the_other_door": {
    "text_sha256": "a289c9e383266d6d786f7f250aa05fc2793f2129f322214221ba80c9cd6b845b",
@@ -136,8 +135,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

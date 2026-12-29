@@ -42,7 +42,6 @@ def _component_source(row: dict[str, Any]) -> dict[str, Any]:
     identity_keys = {
         "path", "anchor", "source_hash", "source_path", "source_anchor",
         "source_file_sha256", "source_authority_sha256",
-        "source_record_commitment_sha256", "source_matrix_record_commitment_sha256",
         "source_pack", "source_section", "source_version", "source_column",
         "source_line", "source_line_start", "source_line_end",
     }
@@ -72,7 +71,6 @@ def _canonical_component(parent_aspect_id: str, row: dict[str, Any]) -> dict[str
         "source": _component_source(row),
         "source_component_name": row.get("source_component_name") or row.get("display_name") or component_id,
         "source_record_id": row.get("source_row_id") or row.get("candidate_record_id") or component_id,
-        "source_record_commitment_sha256": row.get("record_commitment_sha256") or row.get("source_record_commitment_sha256"),
     }
     owner_ruling = row.get("owner_ruling")
     if isinstance(owner_ruling, dict):

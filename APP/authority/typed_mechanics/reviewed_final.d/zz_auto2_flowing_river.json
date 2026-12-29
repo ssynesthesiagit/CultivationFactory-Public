@@ -17,7 +17,6 @@
    ],
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "no_action",
     "trigger": null,
@@ -111,7 +110,6 @@
    ],
    "modifier": null,
    "options": [],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "passive",
     "trigger": null,

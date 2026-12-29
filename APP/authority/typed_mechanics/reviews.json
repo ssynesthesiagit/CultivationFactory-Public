@@ -49,7 +49,6 @@
         "evidence": "make one ranged Cultivation Attack against one creature or object within range"
       }
     ],
-    "riders": [],
     "activation": {
       "economy": "action",
       "source": "reviewed"
@@ -60,8 +59,7 @@
     },
     "note": "Destruction Dice from Core Destruction Rules (CL 1-4 one, 5-10 two, 11-16 three, 17+ four; d8 unless a Blast Type says otherwise).",
     "reviewer": "claude",
-    "reviewed_on": "2026-09-25",
-    "automation_coverage": "CORE_WITH_RIDERS"
+    "reviewed_on": "2026-09-25"
   },
   "tianxia.path.body_refining.feature.stomping_step": {
     "text_sha256": "b0540399fe8db89d12e14f00c4005610b2627a1365e6a3216f95366ef70d8d37",
@@ -73,7 +71,6 @@
         "evidence": "Take either the Dash action"
       }
     ],
-    "riders": [],
     "activation": {
       "economy": "bonus_action",
       "source": "reviewed"
@@ -101,8 +98,7 @@
         "formula": "key_ability_modifier",
         "evidence": "reduce that damage by PB + cultivation ability modifier"
       }
-    ],
-    "riders": []
+    ]
   },
   "tianxia.talent.air.empty_lung_edict_ten_thousand_arrow_reversal": {
     "text_sha256": "a1b1b5e9557513faa008734b210643edd9bb8dacc0c38196ddcbdc04dcbfc1cd",
@@ -114,7 +110,6 @@
         "evidence": "Make an Air Check against the highest attack roll ... Success: Negate the volley"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -134,7 +129,6 @@
         "evidence": "Move up to half your Speed ... must end closer to the triggering creature"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -152,14 +146,12 @@
         "evidence": "add your Fate Die to the roll; subtract your Fate Die from the roll"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.force.kinetic_reservoir_unbroken_brace_rebounding_passage": {
     "text_sha256": "effddd264b868dff1472a70fbde6efe785a425441cc9868d3c5084a9e5c88b5c",
@@ -172,7 +164,6 @@
         "evidence": "The target succeeds on the saving throw instead."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -190,14 +181,12 @@
         "evidence": "Roll a d20. On an 11 or higher, the attack targets the double instead of you ... the attack misses you"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.monkey_style.trickster_reversals_stances": {
     "text_sha256": "bcd6020d25072c35ec2f03dc82a7398d01d6c13d075ccd1a4ed7cab76e26b2ef",
@@ -211,7 +200,6 @@
         "evidence": "Move up to half your Speed without provoking opportunity attacks"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -223,7 +211,6 @@
     "text_sha256": "865b8393968189e1d6ae9821975e604acc5ae8149c8667e3ceaceffcaaf3d234",
     "decision": "corrected",
     "effects": [],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -241,7 +228,6 @@
         "evidence": "Use Unweave Pattern against the triggering technique ... On a success, the technique fails"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -261,7 +247,6 @@
         "evidence": "spend the Reaction restored by Counterstrike to regain Martial Focus"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -279,14 +264,12 @@
         "evidence": "Attempt Dirty Trick against the attacking creature ... Success: ... You suffer no damage or additional effect from the triggering attack"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.scoundrel.sovereign_heists": {
     "text_sha256": "e2081310c5c711589edc73f83a6ceca8c0aac2c8cd2296490a6434f102b4047d",
@@ -299,7 +282,6 @@
         "evidence": "Turn the triggering success into a failure."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -319,7 +301,6 @@
         "evidence": "The ally benefits from your Active Defense against the triggering attack"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -339,7 +320,6 @@
         "evidence": "Apply Active Defense against the triggering attack"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -362,14 +342,12 @@
         "evidence": "Reduce the triggering damage: 1d8 + Path key ability modifier"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.the_hidden_eye.research_talents_combat_payoffs_vs_analyzed_foes": {
     "text_sha256": "321a7961759f50e5a70b9a441db9b6519fe23549dccdf88a198f6f639f08a7f0",
@@ -382,7 +360,6 @@
         "evidence": "Move up to half your Speed directly toward or directly away from the triggering creature"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -394,14 +371,12 @@
     "text_sha256": "263d3782f1774af244a489229aa7cfa89099a4d5491229e0dd806ae3328bf933",
     "decision": "corrected",
     "effects": [],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts": {
     "text_sha256": "292a1691899502a0ae7fe089bcd7fd903a6a4cd78de915b3cc3c0f6cca9fbef7",
@@ -415,7 +390,6 @@
         "evidence": "Until the end of the current turn, the creature cannot use that Speed"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -427,14 +401,12 @@
     "text_sha256": "ba7f66ea90d110d4ea09da7726423b31cfad8da94c0637f08a210c709e7d4fcc",
     "decision": "corrected",
     "effects": [],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "TAL_TRAP_TRAPPER_S_RECOVERY": {
     "text_sha256": "80cafe89163f64621a490dc76ce118349c2cc90dc0fe62e8dd553cf9c201d27f",
@@ -448,7 +420,6 @@
         "evidence": "Regain Martial Focus."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -460,14 +431,12 @@
     "text_sha256": "f7789a573380612941f79599987445810eb33054ba531557faffae5a40ec6455",
     "decision": "corrected",
     "effects": [],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#four_season_reversal": {
     "text_sha256": "1efd54b8d461d91b01ac538c0a59e152c5dba8116512ce46729ee32a1cd5c0c5",
@@ -480,14 +449,12 @@
         "evidence": "reverse your body's season"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching": {
     "text_sha256": "d96596df4818c5d8ada37e83023eb5e46db8424e73a4a2d7ffce5ecfec43bf95",
@@ -508,7 +475,6 @@
         "evidence": "Attempt to Grapple the triggering creature."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -520,14 +486,12 @@
     "text_sha256": "3cac6c8d58d25bf6351721f798116f5515c9a262f22ac9216cb7f426f0621931",
     "decision": "corrected",
     "effects": [],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "RIDERS_ONLY"
+    }
   },
   "tianxia.path.spirit_awakening.feature.soulward_response": {
     "text_sha256": "3c2527a0b936f2e65a8cc394c71a4a9c1eb39d13b946d4b3a623285bf4b0fac8",
@@ -541,7 +505,6 @@
         "evidence": "Add your Proficiency Bonus to the saving throw, potentially turning failure into success."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -564,14 +527,12 @@
         "evidence": "Reduce the triggering damage by 2d8 + Constitution modifier"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.subpath.qi.divination_cultivator.feature.rewrite_fate": {
     "text_sha256": "27f81024afb2db13693258e62f0939d01fda1552a819345c113dce503775565a",
@@ -583,7 +544,6 @@
         "evidence": "Choose the immediate outcome: the attack hits/misses, the saving throw succeeds/fails"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -595,14 +555,12 @@
     "text_sha256": "7076816094ea3d522ecf2ce38bbc0af434930c84f2c3be0388619c27cfde308c",
     "decision": "corrected",
     "effects": [],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.beastmastery.the_first_pact_beneath_heaven": {
     "text_sha256": "2010072d486b442b48325f6f2273cfd5f529136ceff56978552f583de4dfa982",
@@ -615,7 +573,6 @@
         "evidence": "the protected creature drops to 1 HP instead of 0 HP"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -635,7 +592,6 @@
         "evidence": "Increase your AC against that attack by your Proficiency Bonus."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -652,7 +608,6 @@
         "evidence": "Redirect all damage those allies would take from the triggering effect to yourself."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -672,14 +627,12 @@
         "evidence": "Move up to your Speed ... do not provoke opportunity attacks"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.karma.fate_deferred": {
     "text_sha256": "ceefde8ae3987f2a97687ee70a5b9f3509daad92e2d46d6f8f88e5fded5fc8ad",
@@ -692,7 +645,6 @@
         "evidence": "Delay the damage until the end of the target's next turn"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -714,7 +666,6 @@
         "evidence": "The triggering creature takes Psychic damage equal to half the triggering damage"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -736,7 +687,6 @@
         "evidence": "The ally gains Resistance to all damage dealt by the triggering attack."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -755,7 +705,6 @@
         "evidence": "The protected creature drops to 1 HP instead of 0 HP."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -774,7 +723,6 @@
         "on": "saving throw"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -792,20 +740,17 @@
         "evidence": "On a success, redirect the effect toward its source"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.weapons.empty_hand_full_armory": {
     "text_sha256": "0da25271f0ab0431649824049b8c352ab8b30b28a89b40b314dfd40dc21d2a51",
     "decision": "corrected",
     "effects": [],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
@@ -824,14 +769,12 @@
         "evidence": "The target remains at a minimum of 1 Hit Point if the trigger was reduction to 0 Hit Points."
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "note": "Typed from the printed rules text; its trigger runs.",
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
-    },
-    "automation_coverage": "CORE_WITH_RIDERS"
+    }
   },
   "tianxia.talent.barrage.intercepting_shot_guard": {
     "text_sha256": "50d6ad8b35bce8d96c3f9ab6154edd6618749d7b4f86fdc9b8577f2cc5507ddb",
@@ -843,7 +786,6 @@
         "evidence": "make an attack against the incoming attack; if your attack roll equals or exceeds the triggering attack roll, negate it"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "activation": {
       "economy": "reaction",
@@ -862,14 +804,12 @@
         "evidence": "make an attack against the incoming attack; if your attack roll equals or exceeds the triggering attack roll, negate it"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
     },
-    "note": "The printed effect negates the incoming attack.",
-    "automation_coverage": "CORE_WITH_RIDERS"
+    "note": "The printed effect negates the incoming attack."
   },
   "tianxia.talent.sniper.intercepting_shot_reaction_via_ready": {
     "text_sha256": "67692292960ff262697040fbe90bea03ceacfab547a816b7fd88a0ff6b918d25",
@@ -881,14 +821,12 @@
         "evidence": "make an attack against the incoming attack; if your attack roll equals or exceeds the triggering attack roll, negate it"
       }
     ],
-    "riders": [],
     "replaces_parser": true,
     "activation": {
       "economy": "reaction",
       "source": "reviewed"
     },
-    "note": "The printed effect negates the incoming attack.",
-    "automation_coverage": "CORE_WITH_RIDERS"
+    "note": "The printed effect negates the incoming attack."
   },
   "tianxia.talent.ash.soot_in_the_lungs_ashfall_talent": {
     "text_sha256": "271f74c9f38b7fb99d645be939fbc8a2bbb0bf83b7d61947500e33f82cf663fb",
@@ -918,7 +856,6 @@
         ]
       }
     ],
-    "riders": [],
     "activation": {
       "economy": "passive",
       "requirement": null,
@@ -988,7 +925,6 @@
         ]
       }
     ],
-    "riders": [],
     "activation": {
       "economy": "passive",
       "requirement": null,
@@ -1021,9 +957,7 @@
         "evidence": "standing from Prone costs only 5 feet of movement"
       }
     ],
-    "riders": [],
     "reviewer": "minimax",
-    "reviewed_on": "2026-10-04",
-    "automation_coverage": "CORE_WITH_RIDERS"
+    "reviewed_on": "2026-10-04"
   }
 }

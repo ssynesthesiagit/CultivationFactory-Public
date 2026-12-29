@@ -53,8 +53,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "be33e56865c111ee2c461d102320c1bfba9c66b59ac2ed1657de216f62c4cfdf",
-   "automation_coverage": "FULL"
+   "text_sha256": "be33e56865c111ee2c461d102320c1bfba9c66b59ac2ed1657de216f62c4cfdf"
   },
   "insight.mandate-breaker": {
    "effects": [],
@@ -79,7 +78,6 @@
    "options": [],
    "min_cp_cost": null,
    "text_sha256": "c4f42ad66adc6df39b2f736a721a9d93a35bb1250240ed4dada1c037cf05bc76",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -177,7 +175,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

@@ -16,7 +16,6 @@
    "text_sha256": "0f862a1c9b2d668dd2072b522a8dabc8b5cde0646e419e8db888811faeb28188",
    "cost": null,
    "duration": null,
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "range": null,
@@ -348,7 +347,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },

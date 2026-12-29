@@ -53,8 +53,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.058.great_circulation_borrow_the_breath": {
    "text_sha256": "8851d444d7bf40282308036aa0cb3d4e367243b574ac19c2d668e74d4a954a8d",
@@ -78,7 +77,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

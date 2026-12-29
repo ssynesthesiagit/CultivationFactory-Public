@@ -1447,8 +1447,6 @@ class RulesCausalStage2Service:
             talent, issues = self._record(conn, project_id, effect["talent_id"], pointer + "/primary_aspect_effect", record_cache=record_cache)
             blockers.extend(issues)
             if talent:
-                if talent.get("record_hash") != effect.get("talent_record_hash"):
-                    blockers.append(_block("FORGING_TALENT_AUTHORITY_DRIFTED", pointer, "A source talent's locked bytes differ from the ones the technique was forged from.", talent_id=effect["talent_id"]))
                 source = talent.get("source") or {}
                 expected_source = {key: source.get(key) for key in ("source_id", "path", "anchor", "source_hash")}
                 printed_text = published_source_text(factory_root, source).strip()

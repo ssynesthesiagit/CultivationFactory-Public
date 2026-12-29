@@ -297,8 +297,7 @@
    },
    "target": {
     "text": "One creature that can hear and understand you"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

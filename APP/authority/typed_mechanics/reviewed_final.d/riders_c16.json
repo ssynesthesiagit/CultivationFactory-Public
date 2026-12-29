@@ -33,7 +33,6 @@
     "concentration": false
    },
    "effects": [],
-   "automation_coverage": "FULL",
    "options": null,
    "modifier": null,
    "after": null,
@@ -89,7 +88,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "926484b0dc58d8196a1a9112696f6f3143f5c36f6bc1d3ff5b0b5e93aa93240d",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -172,8 +170,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "ae4f50a7ef6c7ac10e25c1c002500e831011769583ae83bd214d3933735d0eca",
-   "automation_coverage": "FULL"
+   "text_sha256": "ae4f50a7ef6c7ac10e25c1c002500e831011769583ae83bd214d3933735d0eca"
   },
   "TAL_BRUTE_GREATER_BRUTE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -217,8 +214,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "a0b3104590323d8cd240dd4e528e069a0c2fcbe93e092956e99e2424fe9ea01f",
-   "automation_coverage": "FULL"
+   "text_sha256": "a0b3104590323d8cd240dd4e528e069a0c2fcbe93e092956e99e2424fe9ea01f"
   },
   "TAL_BRUTE_HUMILIATE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -286,7 +282,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "468b8b4d3dff808918a9db87ea863b447959fa03834fb5d289d494db963544b0",
-   "automation_coverage": "FULL",
    "tags": [
     "Manhandle"
    ]
@@ -328,7 +323,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "df129a76eda9f76888beb30bb82e48c8870622ce829c56d7c81859da88ff68ef",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -437,8 +431,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "521bbaf3f5124194b74fee8d8b7fd1e801e6a5f1b7298c8a9adcdc25dd2b5b42",
-   "automation_coverage": "FULL"
+   "text_sha256": "521bbaf3f5124194b74fee8d8b7fd1e801e6a5f1b7298c8a9adcdc25dd2b5b42"
   },
   "tianxia.talent.brute.throw_focus": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -511,7 +504,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "db368cdc1afa8925997d7b56e6839d65ec83d1d6f60d67e542d6b0e55fc1cedc",
-   "automation_coverage": "FULL",
    "tags": [
     "Manhandle"
    ]
@@ -553,7 +545,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "a23d406cb18ec641fb26761b39bbaf3c4f927a92f317d97a6f4fa4fbe937c9d4",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -635,7 +626,6 @@
    "after": "condition_applied",
    "min_cp_cost": null,
    "text_sha256": "ebf9772ede800c694c8c23b063875cfd83630ea3eb52983758ef65b2bde77065",
-   "automation_coverage": "FULL",
    "free": true,
    "optional": true
   },
@@ -683,7 +673,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "8d4d69adbfa5d4bb92b9aaf9570d0e21643923dffa1d9db2c2f49d4edb3b59e1",
-   "automation_coverage": "FULL",
    "zone_pair": {
     "zone": "GUARDIAN_BASE_PATROL_PRACTICE",
     "any": true
@@ -792,7 +781,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "952d4f2f2bcb7531c48e5ef16858f3d0632d3e11d39d7fa4e3c4339973907df8",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -850,8 +838,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "55534cbeeec666077c5f1fc98ebc594d5c7a6512426702826e57522ca0c72091",
-   "automation_coverage": "FULL"
+   "text_sha256": "55534cbeeec666077c5f1fc98ebc594d5c7a6512426702826e57522ca0c72091"
   },
   "TAL_GUARDIAN_DURABLE": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -924,7 +911,6 @@
    "after": "condition_applied",
    "min_cp_cost": null,
    "text_sha256": "cded015331bb0443005af130e87cbb94577729937c3268eb96c8eb11ca51325a",
-   "automation_coverage": "FULL",
    "free": true,
    "optional": true
   },
@@ -999,7 +985,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "912222f112a709b30547565fbc8413cd1a2a40a8331caf1d753e9a6535e135c4",
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.guardian.take_the_blow_guardian_s_reprisal_punishment_returned#punishment_returned": {
@@ -1080,7 +1065,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "0d3c069f8b16c7f3b603e0e4e4b8053efa3d02053459a11b713181fd63290568",
-   "automation_coverage": "FULL",
    "free": true
   },
   "tianxia.talent.guardian.singularity_patrol_cl_7": {
@@ -1162,8 +1146,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "a3b79730d0fdde78b461f9212061ff2bc53d762351f53907a471389467e45d2a",
-   "automation_coverage": "FULL"
+   "text_sha256": "a3b79730d0fdde78b461f9212061ff2bc53d762351f53907a471389467e45d2a"
   },
   "TAL_GUARDIAN_STAND_STILL": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1225,8 +1208,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "6689f0c4c7254c8bd6e60187e7d9826934359ca8552c729c5a35e30b418b92df",
-   "automation_coverage": "FULL"
+   "text_sha256": "6689f0c4c7254c8bd6e60187e7d9826934359ca8552c729c5a35e30b418b92df"
   },
   "tianxia.talent.guardian.steel_hedge_zone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1273,8 +1255,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "73129ca5c477de98d1a32bacc9b27709a8e0025cfcf907aa51b704c668b6b7b0",
-   "automation_coverage": "FULL"
+   "text_sha256": "73129ca5c477de98d1a32bacc9b27709a8e0025cfcf907aa51b704c668b6b7b0"
   },
   "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1379,8 +1360,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "0f18a6fab3b9832ed8383b8fa763e93ddb2a9febce9317d61938e337690221cd",
-   "automation_coverage": "FULL"
+   "text_sha256": "0f18a6fab3b9832ed8383b8fa763e93ddb2a9febce9317d61938e337690221cd"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1492,8 +1472,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "8007bbf6a555f775f76a58f7a0d49c8406eb3f329f668367e79d5a3bd832da2d",
-   "automation_coverage": "FULL"
+   "text_sha256": "8007bbf6a555f775f76a58f7a0d49c8406eb3f329f668367e79d5a3bd832da2d"
   },
   "TAL_VERDANT_GROWTH_FEED_THE_ROOT": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1530,8 +1509,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "6da112dfc549021a510eed29b8648a8e3e25154549c721c6bf7e9c62c8184eca",
-   "automation_coverage": "FULL"
+   "text_sha256": "6da112dfc549021a510eed29b8648a8e3e25154549c721c6bf7e9c62c8184eca"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#forest_remembers_the_path": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1571,7 +1549,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "e013f93f073dab9b802bac905cc2af67410ca92df4f1b43c92013053dcd94d4b",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Forest Remembers the Path: where it was",
@@ -1797,8 +1774,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "aeb24472d032bc2761d1173662444c4bba67fe978eb615a9b697ba3eb822e89a",
-   "automation_coverage": "FULL"
+   "text_sha256": "aeb24472d032bc2761d1173662444c4bba67fe978eb615a9b697ba3eb822e89a"
   },
   "tianxia.talent.verdant_growth.medicinal_sprout_bloom": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1837,7 +1813,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "9f13e78225efb13779cc0694d03eba9e1c4bb9679691b534598969aa8637fb3c",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1905,7 +1880,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "6ed0a12cfd86dbff8fc14397548ec9495638575c424d64ffbcba17b2030f8c7a",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Shelter: Reed Screen",
@@ -1994,7 +1968,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "4f163496a2605540b854d176172a446d54c3833dee7a457195625caa0dc4fba2",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2044,7 +2017,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "68a4f1323b6f572f073878c439723e007e15986dc73cfd6679c164d811233a02",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2197,7 +2169,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "08cba0519dfc536773dbde47fe9863ea7dc0f5b03d7e25598da7a825a82eee30",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2276,8 +2247,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "7335f617713e8064139aa6290d2a9e850693eddb136f601a6c503253333305cb",
-   "automation_coverage": "FULL"
+   "text_sha256": "7335f617713e8064139aa6290d2a9e850693eddb136f601a6c503253333305cb"
   },
   "tianxia.talent.verdant_growth.thorned_warning_thorn": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2403,7 +2373,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "74a0af08749df86505b01246294c18308fbfef8f6207b538b77278e9b6f119f4",
-   "automation_coverage": "FULL",
    "keeps_compiling": true,
    "upgrades": [
     {
@@ -2462,7 +2431,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "b8a58ee25b10808208adb9201226c9c558179f4bbf12560e785f18a9ef675b78",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Thorn Crown Reversal (3 Marks)",
@@ -2618,7 +2586,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "dc0544750b2439caa63cc7db09c23e5786b462f4cb72e1581c80f50c2fe7badf",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2706,7 +2673,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "ae8402e0267d3a2a32a7c413ecf9cb0d9e0b2fc90947898e5b12504298a3250c",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3125,8 +3091,7 @@
    "modifier": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "dcba589e9482709635893357261aec834a15ee42312f6a7935b6bd8f1e661709",
-   "automation_coverage": "FULL"
+   "text_sha256": "dcba589e9482709635893357261aec834a15ee42312f6a7935b6bd8f1e661709"
   },
   "tianxia.talent.guardian.clear_path_zone": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3184,8 +3149,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "c98b1bd7fd535440295fae709246339811a7a08f9d8d6043e7d4a2a4c68529f2",
-   "automation_coverage": "FULL"
+   "text_sha256": "c98b1bd7fd535440295fae709246339811a7a08f9d8d6043e7d4a2a4c68529f2"
   },
   "tianxia.talent.verdant_growth.core_botanical_mastery#branching_answer_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3241,8 +3205,7 @@
    "options": null,
    "after": null,
    "min_cp_cost": null,
-   "text_sha256": "f288cde82c96e888ba303365ecd77ea429da7ee833059e8ede1009633acae967",
-   "automation_coverage": "FULL"
+   "text_sha256": "f288cde82c96e888ba303365ecd77ea429da7ee833059e8ede1009633acae967"
   },
   "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#rooted_lineage_scripture": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -3299,7 +3262,6 @@
    "after": null,
    "min_cp_cost": null,
    "text_sha256": "14777bc6946cd5c1d969b9ff2dd3c36aefc86bcce73792461fc12ae1f5681548",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

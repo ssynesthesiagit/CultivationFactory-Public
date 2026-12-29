@@ -63,7 +63,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.woodcutters_shoulders.take_the_weight": {
@@ -109,8 +108,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.woodcutters_shoulders.refined_seasoned_handle": {
    "text_sha256": "92413d08fd4d447d220fc54a14275bd113d964a3877378721864db3a5fa1c699",
@@ -134,7 +132,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -167,7 +164,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -279,8 +275,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.woodcutters_shoulders.winter_back": {
    "text_sha256": "4e6a130324d5907e221ddfc918ee8fb2996ab8c5a76c8bfedee5add078e7082d",
@@ -303,8 +298,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.woodcutters_shoulders.generate_clean_notch": {
    "text_sha256": "b8045a1553ea7a0e27bd9cfd3d20a15dcc2739b8e60c647591e6a843ce2d16d6",
@@ -327,8 +321,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

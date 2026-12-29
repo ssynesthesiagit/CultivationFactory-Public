@@ -30,7 +30,6 @@ from factory_authoring.trigger_mechanics import seal_trigger_events  # noqa: E40
 from non_aspect_authority.subpath_excerpts import bible_line_span, bible_section, bible_section_at_line, bible_sections
 from tools.typed_mechanics_helpers import (
     _FINAL_FIELDS,
-    _coverage,
     heading_tags,
     load_finals,
     sources,
@@ -70,7 +69,7 @@ def resource_definitions() -> dict[str, dict]:
 REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # Whole typed records checked against their printed text by hand (the fielded characters' abilities are reviewed one by one).
 # Applied last: a record's listed
-# fields (effects, options, modifier, activation, riders, range, area, cost, use_limit, duration) replace whatever the
+# fields (effects, options, modifier, activation, range, area, cost, use_limit, duration) replace whatever the
 # passes above produced, but only while its text_sha256 still matches the printed text.
 # "weapon_delivery": a reviewed entry may null the text-derived delivery (weapon_delivery below) when only one printed option is an
 # attack, so the rest of the ability is not made a weapon attack (Ancestral Ascension's Warrior Authority).
@@ -80,8 +79,6 @@ REVIEWS = APP / "authority/typed_mechanics/reviews.json"
 # reviewed_final row stays complete. ``notes`` holds what the reviewer wants recorded
 # about the record rather than a rule the Game Master still has to rule on: a sentence
 # saying the fight already applies the benefit, or why a printed line is out of scope.
-# It never becomes a rider, so it can never contradict the manual clauses, and coverage
-# counts riders only -- an annotation is not an unapplied rule.
 # ``free``: a printed no-action trigger that costs neither an action nor the Reaction (Wax-Tempered Body's Yielding Wax);
 # combat/factory_compiler.py compiles it as a free generic row instead of leaving it a passive rider.
 # ``zone_pair``: an augment that lets one area carry two of its talents at once, by id: {"zone": <the area's mechanic id>,
@@ -128,7 +125,6 @@ def merge(mechanic: dict, review: dict | None, source_text: str | None = None) -
     mechanic = {**mechanic, "effects": parser_effects}
     if review:
         added = [{**effect, "origin": "reviewed"} for effect in review.get("effects", [])]
-        mechanic["riders"] = [r for r in review.get("riders", []) if not isinstance(r, str)]  # rider prose is not stored; coverage stamp below counts it
         if review.get("activation"):
             mechanic["activation"] = {**mechanic["activation"], **review["activation"]}
         for key in ("range", "area", "cost"):  # a review may also correct what the parser read from the header
@@ -143,7 +139,6 @@ def merge(mechanic: dict, review: dict | None, source_text: str | None = None) -
         from factory_authoring.typed_mechanics import apply_cl_scaling
 
         apply_cl_scaling(mechanic, source_text)
-    mechanic["coverage"] = (review or {}).get("automation_coverage") or _coverage(mechanic, typed=bool(mechanic["effects"]))
     mechanic["typing_status"] = status
     return mechanic
 
@@ -226,7 +221,6 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
                 line = next(i for i, text in enumerate((APP / source["path"]).read_text(encoding="utf-8").split("\n"), 1) if text.strip() == run)
                 source = {**source, "line": line, "end_line": line}
             effects = [{**effect, "origin": "reviewed"} for effect in ability.get("effects") or []]
-            riders = [r for r in (ability.get("riders") or []) if not isinstance(r, str)]  # rider prose is not stored; coverage stamp counts it
             own = [lines[i] for i in ability.get("text_lines", []) if i >= len(heading)]
             header = header_mechanics(part_header(heading, own), "\n".join(own))
             if "requirement" in ability:
@@ -234,8 +228,8 @@ def apply_splits(mechanics: dict, texts: dict) -> None:
             mechanics[child_id] = {
                 "mechanic_id": child_id, "name": ability["name"], "kind": parent.get("kind"), "aspect_id": parent.get("aspect_id"),
                 **header, "range": header["range"] or {"kind": "self"},
-                "effects": effects, "riders": riders, "description": [], "source": source, "split_of": parent_id,
-                "coverage": ability.get("automation_coverage") or _coverage({"effects": effects, "riders": riders}), "typing_status": "checked", "structure_source": "reviewed",
+                "effects": effects, "description": [], "source": source, "split_of": parent_id,
+                "typing_status": "checked", "structure_source": "reviewed",
                 **{key: copy.deepcopy(ability[key]) for key in ("modifier", "free", "once", "once_group", "requires_self_mark", "after", "zone_pair") if key in ability},
             }
             children.append(child_id)
@@ -266,10 +260,6 @@ def restructure(mechanic: dict, source_text: str, reviewed: bool) -> dict:
     if mechanic.get("modifier"):
         mechanic["modifier"] = {**mechanic["modifier"], "effects": fix_misread_effects(
             drop_cost_restatement(mechanic["modifier"].get("effects") or [], mechanic.get("cost")), adds_to_technique=False)}
-    previous_coverage = mechanic.get("coverage")
-    mechanic["coverage"] = _coverage(mechanic, typed=bool(mechanic["effects"] or (modifier and modifier.get("effects"))))
-    if previous_coverage == "CORE_WITH_RIDERS" and mechanic["coverage"] == "FULL":
-        mechanic["coverage"] = previous_coverage  # stamped at merge; rider prose no longer stored
     return mechanic
 
 
@@ -328,6 +318,11 @@ def compile_catalog_sections(sections: dict) -> None:
     for heading in bible_sections(background_book, level=3):
         if re.match(r"^\d+\. ", heading):
             register_bible_section(sections, background_book, heading, heading)
+
+    for aspect in json.loads(CATALOG.read_bytes())["aspects"]:
+        path = aspect["source_provenance"]["source_path"]
+        register_bible_section(sections, path.removeprefix("authority/bible/"), 1, aspect["canonical_aspect_id"])
+        sections[path]["1"]["aspect_id"] = aspect["canonical_aspect_id"]
 
     packet_headings = {
         "25_fire.md": {
@@ -434,8 +429,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
     The optional final pass binds both exact owner text and the entire preceding
     mechanic. It cannot replace a later Aspect review or consume its own output.
     """
-    catalog_bytes = CATALOG.read_bytes()
-    catalog = json.loads(catalog_bytes)
+    catalog = json.loads(CATALOG.read_bytes())
     aspect_names = {row["canonical_aspect_id"]: row["canonical_aspect_name"] for row in catalog["memberships"]}
     mechanics: dict[str, dict] = {}
     finals = load_finals()
@@ -450,8 +444,8 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
             # as manual text, with no parser effects or activation.
             mechanics[row["id"]].update({
                 "activation": {"economy": "passive", "trigger": None, "requirement": None, "source": "manual_review_required"},
-                "effects": [], "riders": [row["text"]], "description": [row["text"]],
-                "coverage": "RIDERS_ONLY", "typing_status": "manual_review_required",
+                "effects": [], "description": [row["text"]],
+                "typing_status": "manual_review_required",
                 **({"insight_selectable": row["insight_selectable"]} if "insight_selectable" in row else {}),
             })
             # The printed Duration, Concentration and Area headers are read even though the Insight's effects stay
@@ -568,31 +562,13 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         if mechanics[key].get("kind") not in MANUAL_KINDS:
             _save_marks_on_the_saver(mechanics[key])  # a reviewed entry is read the same way
         mechanics[key]["typing_status"] = "reviewed_final"
-        # Reviews can explicitly withdraw automation without being labelled as
-        # an implemented core merely because the entry was reviewed. Preserve
-        # the legacy classification for reviews that do not declare coverage.
-        coverage = final.get("automation_coverage")
-        if coverage is not None and coverage not in {"FULL", "CORE_WITH_RIDERS", "RIDERS_ONLY"}:
-            raise ValueError(f"invalid reviewed coverage for {key}: {coverage}")
-        computed_coverage = _coverage(mechanics[key], typed=True)
-        if computed_coverage == "FULL" and mechanics[key].get("coverage") == "CORE_WITH_RIDERS":
-            computed_coverage = mechanics[key]["coverage"]  # stamped upstream; rider prose no longer stored
-        mechanics[key]["coverage"] = coverage or computed_coverage
-        if coverage == "FULL":
-            # A stamped-FULL reviewed_final row is reviewed as having
-            # no riders, but _FINAL_FIELDS no longer carries riders, so the
-            # parser's leftover rider lines are still attached to the mechanic
-            # and the coverage recomputes below demote it to CORE_WITH_RIDERS.
-            # Drop those parser riders; nested riders in the reviewed fields
-            # still count, so a FULL stamp over a rider-carrying tree demotes.
-            mechanics[key]["riders"] = []
     for key, mechanic in list(mechanics.items()):
         for choice_id, spec in ((mechanic.get("version") or {}).get("choices") or {}).items():
             mechanics[choice_id] = {
                 "mechanic_id": choice_id, "name": spec["name"], "kind": "talent", "aspect_id": mechanic.get("aspect_id"),
                 "activation": {"economy": "passive"}, "effects": copy.deepcopy(spec.get("effects") or []),
-                "riders": [], "description": [], "duration": {"kind": "instant"}, "source": mechanic["source"],
-                "choice_of": key, "coverage": "FULL", "typing_status": "reviewed_final", "structure_source": "reviewed",
+                "description": [], "duration": {"kind": "instant"}, "source": mechanic["source"],
+                "choice_of": key, "typing_status": "reviewed_final", "structure_source": "reviewed",
                 **{field: copy.deepcopy(spec[field]) for field in ("upgrades", "answers") if field in spec},
             }
     # A modifier printed "spend 1 CP, 1 Stamina, or expend Martial Focus" is paid one way, not all of them: modifier_from_text reads
@@ -627,21 +603,12 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
           f"their printed words settle {dict(Counter(direction for _key, _row, direction, _why in looked if direction))}; left "
           f"{dict(Counter(why for _key, _row, direction, why in looked if not direction))}", file=sys.stderr)
     # "Reduce forced movement affecting you by 10 feet" typed as free movement for the user: the engine reduces a push
-    # only from a forced_moved reaction, so a standing reduction becomes a GM line and the wrong row goes.
+    # only from a forced_moved reaction, so remove the wrong movement row.
     reductions = {key: rows for key, mechanic in mechanics.items() if mechanic.get("kind") not in MANUAL_KINDS
                   if (rows := movement_that_reduces_forced_movement(mechanic))}
-    for key in reductions:
-        mechanic = mechanics[key]
-        previous = mechanic.get("coverage")
-        mechanic["coverage"] = _coverage(mechanic, typed=bool(mechanic.get("effects") or mechanic.get("typing_status") == "reviewed_final"
-                                                                 or (mechanic.get("modifier") or {}).get("effects")))
-        if previous == "CORE_WITH_RIDERS" and mechanic["coverage"] == "FULL":
-            # Rider prose is no longer stored, so a recompute here would
-            # upgrade a stamped partial label to FULL on strings being gone alone.
-            mechanic["coverage"] = previous
     print(f"forced movement reductions: {sum(len(rows) for rows in reductions.values())} movement rows that only reduce forced movement "
           f"taken out of {len(reductions)} mechanics", file=sys.stderr)
-    untyped_talents = sorted(row["canonical_talent_id"] for row in catalog["talents"] if not row.get("full_exact_source_text"))
+    untyped_talents = sorted(row["canonical_talent_id"] for row in catalog["talents"] if not texts.get(row["canonical_talent_id"]))
     # Harmful area recipients: the printed permission is read here, once, from the final rows, and sealed on each area
     # record. Compile and execution read only the seal, so the printed wording cannot change who a harmful area
     # affects (combat/area_recipients.py seal_mechanic_areas). It runs after every rewrite above (CL dice, option splits).
@@ -652,15 +619,15 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         seal_roll_targets(mechanics_by_key)
         seal_built_areas(mechanics_by_key, texts)
 
+    for row in mechanics.values():
+        row["source"].pop("file_sha256", None)
     drop_source_pointers(mechanics)
     seal_areas(mechanics)
     result = {
         "schema": "TianxiaFoundry.TypedMechanicsAuthority.v1",
         "release": "R1",
         "parser": PARSER_VERSION,
-        "catalog_sha256": hashlib.sha256(catalog_bytes).hexdigest(),
         "owner_rulings": {
-            "partial": "2026-09-24: automate the typed core; untyped parts are GM-adjudicated riders.",
             "typing": "2026-09-24: deterministic parser first, then the local model for what it leaves.",
         },
         "aspect_names": dict(sorted(aspect_names.items())),
@@ -669,17 +636,6 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         "mechanics": dict(sorted(mechanics.items())),
     }
     seal_trigger_events(result["mechanics"], _latest_rows(TRIGGER_READINGS))
-    # Reviews and late passes can add riders after the initial classification.
-    # Preserve explicit partial labels, but a FULL record must have no rider in
-    # any option, modifier, trigger or outcome of its final tree.
-    for mechanic in result["mechanics"].values():
-        if mechanic["coverage"] == "FULL":
-            mechanic["coverage"] = _coverage(mechanic, typed=True)
-    # A split record is only its parts (the compiler uses them instead), so it is as finished as they are.
-    for mechanic in result["mechanics"].values():
-        if mechanic.get("split_into"):
-            parts = {result["mechanics"][part]["coverage"] for part in mechanic["split_into"]}
-            mechanic["coverage"] = "FULL" if parts == {"FULL"} else "RIDERS_ONLY" if parts == {"RIDERS_ONLY"} else "CORE_WITH_RIDERS"
     from combat.on_hit_data import seal_on_hit
 
     seal_on_hit(result["mechanics"])
@@ -689,31 +645,7 @@ def build(*, source_rows: list[dict] | None = None) -> dict:
         # The families its heading names, then those a review adds: a line under "### Manhandle Talents" prints no tag of its own.
         if tags := list(dict.fromkeys([*heading_tags(texts.get(key) or "", texts.get(mechanic.get("split_of")) or ""), *(mechanic.get("tags") or [])])):
             mechanic["tags"] = tags
-    # Rider prose is not stored authority text: a GM clause
-    # reads its Bible entry at compile time through status_text.printed_rules
-    # (combat/factory_compiler._gm_lines). Coverage labels above were computed
-    # with the riders present and stay unchanged, so a CORE_WITH_RIDERS row
-    # does not silently become FULL when its strings go. Non-string rider
-    # rows (typed rider effects) are kept. Reviewer ``notes`` annotations are
-    # likewise not pin text or typed fields, so they do not
-    # reach the stored authority either; the compiler already treats a
-    # missing notes list as no annotations.
-    def _strip_rider_prose(node: Any) -> None:
-        if isinstance(node, dict):
-            for field, value in list(node.items()):
-                if field == "riders" and isinstance(value, list):
-                    node[field] = [row for row in value if not isinstance(row, str)]
-                    _strip_rider_prose(node[field])
-                else:
-                    _strip_rider_prose(value)
-        elif isinstance(node, list):
-            for item in node:
-                _strip_rider_prose(item)
-
-    for key, mechanic in result["mechanics"].items():
-        _strip_rider_prose(mechanic)
-        if (finals.get(key) or {}).get("riders"):  # a review's own short words for what the table leaves to the players, shown in place of the whole entry
-            mechanic["riders"] = list(finals[key]["riders"])
+    for mechanic in result["mechanics"].values():
         if isinstance(mechanic.get("description"), list):
             mechanic["description"] = [row for row in mechanic["description"] if not isinstance(row, str)]
         mechanic.pop("notes", None)

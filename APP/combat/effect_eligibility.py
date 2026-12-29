@@ -548,7 +548,7 @@ def toggle_actions(info: dict[str, Any], row: dict[str, Any], *, carry: bool = F
             display_name=f"Choose {row.get('name')}: {label}", owner_id=info["actor_id"], economy=EconomyKind.NONE,
             resolution_kind="TYPED", target_kind="SELF",
             parameters={"setting_only": True, "typed": {"effects": [{"type": "menu_pick", "menu": row["id"], "option": label}], "numbers": info["numbers"],
-                                  "duration": {"kind": "instant"}, "riders": [], **({"min_cl": int(row["min_cl"])} if row.get("min_cl") else {})},
+                                  "duration": {"kind": "instant"}, **({"min_cl": int(row["min_cl"])} if row.get("min_cl") else {})},
                         "expected_damage": 0, "player_only": True, "menu_toggle": row["id"], "menu_option": label,
                         **({"menu_row": row} if carry else {}),
                         "description": f"{row.get('label') or 'Choose'} for your next {row.get('name')} (free; it stays until you change it). "

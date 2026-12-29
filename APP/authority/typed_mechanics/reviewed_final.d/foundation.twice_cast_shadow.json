@@ -45,8 +45,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twice_cast_shadow.burden_caught_in_lamplight": {
    "text_sha256": "5b0cce7e89e5d4ab57fab7e4404ec2b347693243ea79dbb745ab96de1668f2a8",
@@ -86,8 +85,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twice_cast_shadow.generate_spare_outline": {
    "text_sha256": "6d28137fe9129a22122dbf64e6e2dceac5087e319affa7613af4c032e70c8dc6",
@@ -111,8 +109,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twice_cast_shadow.cut_the_wick": {
    "text_sha256": "4f3954defde2d7f72af71833a83ad8d1e73288a7b3122f90b78c4fa252f0792b",
@@ -169,7 +166,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.twice_cast_shadow.fold_flat": {
@@ -215,8 +211,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twice_cast_shadow.take_my_place": {
    "text_sha256": "66796b1d49611c99213bc8cc7d4bfdf617449d38022e6811b468cce7aa235dbb",
@@ -264,8 +259,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.twice_cast_shadow.refined_paper_thin": {
    "text_sha256": "d367bd43f541d31eed4c596d3091812ef69051c0e624bd6486972abc753d5a09",
@@ -289,7 +283,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -322,7 +315,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -422,8 +414,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

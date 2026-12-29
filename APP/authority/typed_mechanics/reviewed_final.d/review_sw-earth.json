@@ -39,8 +39,7 @@
     "concentration": false
    },
    "target": {},
-   "text_sha256": "853280cf3e6d70e7a7f7612f25b4b9a7b5573f3780b65d1b56bf2d743f04e1e9",
-   "automation_coverage": "FULL"
+   "text_sha256": "853280cf3e6d70e7a7f7612f25b4b9a7b5573f3780b65d1b56bf2d743f04e1e9"
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#earth_carries_the_fallen": {
    "effects": [],
@@ -93,7 +92,6 @@
    },
    "target": null,
    "text_sha256": "b6b3b9ec24fdb91c87a553d8fa9c7ecfac6f1b84a3cdb613ee4d6c8e0fdf1207",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Earth Carries the Fallen",
@@ -227,8 +225,7 @@
     "Not typed in this row: Stone-Lung Shelter (Action, 10 min, 1 CP) (authority/bible/02_aspects_of_the_dao/22_earth.md:83).",
     "Not typed in this row: Terraced Ascent (Action, 60 ft, 10 min, 1 CP) (authority/bible/02_aspects_of_the_dao/22_earth.md:84).",
     "Not typed in this row: Doorstone Seal (Action, Touch, 1 hour, 1 CP) (authority/bible/02_aspects_of_the_dao/22_earth.md:85)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.earth.raise_the_load_bearing_wall_the_grave_refuses_the_step#raise_the_load_bearing_wall": {
    "effects": [
@@ -284,8 +281,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "09c8fd8f4e66d47b3a85755dd35c8c7e00ffcf825d098626d4551bd2dd748d87",
-   "automation_coverage": "FULL"
+   "text_sha256": "09c8fd8f4e66d47b3a85755dd35c8c7e00ffcf825d098626d4551bd2dd748d87"
   },
   "tianxia.talent.earth.burden_of_ten_thousand_steps_earth_carries_the_fallen_seal_the_fault_below#seal_the_fault_below": {
    "effects": [
@@ -349,7 +345,6 @@
    },
    "target": null,
    "text_sha256": "54c1bd6e3475768c8bc699d2acf0122b874ec301ff95672ef4361a820ae9a0a2",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -448,8 +443,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "d6c06883732d7e1c312b9e40c1a57b4150834edde1af55af9f7fff7ec753f26a",
-   "automation_coverage": "FULL"
+   "text_sha256": "d6c06883732d7e1c312b9e40c1a57b4150834edde1af55af9f7fff7ec753f26a"
   },
   "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#terraced_ascent": {
    "effects": [
@@ -493,8 +487,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f2dea9be8eb1206087ae932efb6dac273216dc9f9a6a04ba8d3742ac616c92be",
-   "automation_coverage": "FULL"
+   "text_sha256": "f2dea9be8eb1206087ae932efb6dac273216dc9f9a6a04ba8d3742ac616c92be"
   },
   "TAL_EARTH_THE_WORLD_RESTS_ON_MY_PALM": {
    "effects": [
@@ -857,7 +850,6 @@
    },
    "target": null,
    "text_sha256": "a9825a569370e696489284bf4201c957174adddcf47df4917867269f80762822",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "The Ground Bears the Innocent",
@@ -944,7 +936,6 @@
    },
    "target": null,
    "text_sha256": "bf60f4fca31b8c6e22571ff94d39a5723807b135562c8047ac9e31b5195f5685",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1002,8 +993,7 @@
    "target": {
     "text": "Self"
    },
-   "text_sha256": "20a7e8ffd52263f4dbd0878cf469e59cbe993c8ec4551995cd353491eec2c90a",
-   "automation_coverage": "FULL"
+   "text_sha256": "20a7e8ffd52263f4dbd0878cf469e59cbe993c8ec4551995cd353491eec2c90a"
   },
   "tianxia.talent.equipment.breath_aligned_armor_qi_conductive_lacing_brigandine_robe#brigandine_robe_scripture": {
    "effects": [
@@ -1046,8 +1036,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f4633aacc472c5f5877b638cb522e5abdfc78eebbd24ecca2c0a91b2eeaa0921",
-   "automation_coverage": "FULL"
+   "text_sha256": "f4633aacc472c5f5877b638cb522e5abdfc78eebbd24ecca2c0a91b2eeaa0921"
   },
   "tianxia.talent.equipment.mountain_pattern_shell_iron_rain_readiness_guard#iron_rain_readiness": {
    "effects": [
@@ -1129,8 +1118,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "ef709d8546f0c618def8af754324ac1f98420261d530051a55d610de9ebe1d7e",
-   "automation_coverage": "FULL"
+   "text_sha256": "ef709d8546f0c618def8af754324ac1f98420261d530051a55d610de9ebe1d7e"
   },
   "tianxia.talent.equipment.lamellar_flow_guard": {
    "effects": [
@@ -1206,8 +1194,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "38aff951a36189f292551c1946ec2f49391ce9f7cfa4ff95580509e4917be59a",
-   "automation_coverage": "FULL"
+   "text_sha256": "38aff951a36189f292551c1946ec2f49391ce9f7cfa4ff95580509e4917be59a"
   },
   "tianxia.talent.equipment.mirror_bright_armor_guard": {
    "effects": [
@@ -1279,7 +1266,6 @@
    },
    "target": null,
    "text_sha256": "2bb9d1431421c80ac6b2b61e410110a3254552a3f6dee0607eba1cb2eb4af25f",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1582,7 +1568,6 @@
    },
    "target": null,
    "text_sha256": "8c20ef4729b3d131389c742877bbb431d84793d8cdbbab01b46c8b4c2c9afa72",
-   "automation_coverage": "FULL",
    "answers": null,
    "tags": [
     "Sovereign Battle-Dress Form",
@@ -1670,8 +1655,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "b0af307a525c3c4afcdc557b8a08e5fcab04d6aff32cb039ae97092d430cf262",
-   "automation_coverage": "FULL"
+   "text_sha256": "b0af307a525c3c4afcdc557b8a08e5fcab04d6aff32cb039ae97092d430cf262"
   },
   "tianxia.talent.fate.chain_of_misfortune_execration_word_name_in_red_ink_auspices#chain_of_misfortune": {
    "effects": [
@@ -2003,8 +1987,7 @@
     "kind": "enemy",
     "text": "One creature"
    },
-   "text_sha256": "a7cda7f5b918b584504e4b47a6dc98f9c1aa0b15e3329b3124a68f279af7cb62",
-   "automation_coverage": "FULL"
+   "text_sha256": "a7cda7f5b918b584504e4b47a6dc98f9c1aa0b15e3329b3124a68f279af7cb62"
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict": {
    "effects": [
@@ -2083,8 +2066,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "634016e282bee90709bc2d0e7ac58bde1e172ec658080f385787e9ccdb8442a0",
-   "automation_coverage": "FULL"
+   "text_sha256": "634016e282bee90709bc2d0e7ac58bde1e172ec658080f385787e9ccdb8442a0"
   },
   "tianxia.talent.fate.court_of_the_heavenly_ledger_fate_domain": {
    "effects": [
@@ -2172,8 +2154,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "90cfe393c089f7b112408d5a4abfc1a89dbd271b40e28a041509ddd73655badc",
-   "automation_coverage": "FULL"
+   "text_sha256": "90cfe393c089f7b112408d5a4abfc1a89dbd271b40e28a041509ddd73655badc"
   },
   "tianxia.talent.fate.words#exorcising_name": {
    "effects": [],
@@ -2282,8 +2263,7 @@
     "kind": "any_creature",
     "text": "a possessed/dominated target"
    },
-   "text_sha256": "cf192a40066a2144cc87bc528cc40e30a9750cf87ce3d21c57dfc3daeed333bd",
-   "automation_coverage": "FULL"
+   "text_sha256": "cf192a40066a2144cc87bc528cc40e30a9750cf87ce3d21c57dfc3daeed333bd"
   },
   "tianxia.talent.fate.fate_sovereign_incarnation_court_authority_apex": {
    "effects": [
@@ -2359,7 +2339,6 @@
    },
    "target": null,
    "text_sha256": "0ef495450abdb6360834bd39b7891f970ac4d4793a15ecca60fa693509df7900",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2660,7 +2639,6 @@
    },
    "target": null,
    "text_sha256": "ad1c258176b371a675ea710609d102a46c742e634d9320eb928cd034e574b7a0",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -3193,8 +3171,7 @@
    "target": {
     "text": "One creature"
    },
-   "text_sha256": "6fa20085479f4169fd84555c31dc1e147674e04111924fc947da7b2eddcc4eb4",
-   "automation_coverage": "FULL"
+   "text_sha256": "6fa20085479f4169fd84555c31dc1e147674e04111924fc947da7b2eddcc4eb4"
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#misfortune_edict": {
    "effects": [
@@ -3290,8 +3267,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "53b35d33789e32e4852ff97220f09b18221909e17f024adca4da4a7f08291bbf",
-   "automation_coverage": "FULL"
+   "text_sha256": "53b35d33789e32e4852ff97220f09b18221909e17f024adca4da4a7f08291bbf"
   },
   "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#serendipity_edict": {
    "effects": [
@@ -3384,8 +3360,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "a662e68120fb1e0f7ec658cf883ec551bedcdf733b7ab08bc43cc4dd4f44a744",
-   "automation_coverage": "FULL"
+   "text_sha256": "a662e68120fb1e0f7ec658cf883ec551bedcdf733b7ab08bc43cc4dd4f44a744"
   },
   "tianxia.talent.fate.auspices_action_in_combat_or_10_min_rite_touch_conc_1_hour_1_cp#red_thread_auspice": {
    "effects": [
@@ -3465,7 +3440,6 @@
     "text": "One willing creature"
    },
    "text_sha256": "4ae44488bf2b16d9e579fff6e837394e5c1c3662b408d5db3708e0a086584bba",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Ledger Override: swap places",
@@ -3621,7 +3595,6 @@
    },
    "target": null,
    "text_sha256": "f7ea671ffa6218214becf2cd31705be04e8b762b03f91dab4d200cfd6b97af6a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

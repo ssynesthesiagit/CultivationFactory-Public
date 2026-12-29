@@ -134,8 +134,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "TAL_FLOWERS_PETAL_DART": {
    "text_sha256": "8f9c4233ec723d385dd96101fe24e0862174b7f352e2bb302b18a159496c88ec",
@@ -242,8 +241,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "TAL_SPACE_SPATIAL_EDGE": {
    "text_sha256": "36f8bac39b076cea78436f6c7305c3a494ef0a33fbc4b46b4d13b71f906fb007",
@@ -330,8 +328,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   }
  }
 }

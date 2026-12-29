@@ -57,8 +57,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.056.great_circulation_sun_in_the_sights": {
    "text_sha256": "22ab400806b1d8125e8837e928a9091babf0a3e48044b0fee3813e35079cfff8",
@@ -82,7 +81,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

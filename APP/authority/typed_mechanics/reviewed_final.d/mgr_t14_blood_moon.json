@@ -159,7 +159,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Read the Execution Line",
@@ -541,8 +540,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.execution_threshold": {
    "text_sha256": "287fcb33485bdcfa13965cca722000a93327c2a0cf0855d9fa0a15245be93b85",
@@ -788,7 +786,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "weapon"
    },
@@ -848,7 +845,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1864,7 +1860,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "target": {
     "kind": "one_creature",
     "requires_mark": "Blood-Moon Mark",

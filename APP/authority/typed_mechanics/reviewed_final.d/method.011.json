@@ -62,8 +62,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.011.great_circulation_feed_the_pack": {
    "text_sha256": "772818dca08dc1d88716df4d89cf225d92c19159199f64e9cc7e894d4cc62724",
@@ -87,7 +86,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

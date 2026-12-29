@@ -117,8 +117,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.123.great_circulation_wake_in_another_bed": {
    "text_sha256": "0af03c81fee3912abd6f4f08dac77afb5763d3072c1cff94411cce1c41e7cde1",
@@ -158,8 +157,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

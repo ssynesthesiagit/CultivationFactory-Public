@@ -40,7 +40,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "f9c68d42bd11d6782ce57e39b56a1659d420c9f625a19a4b6fc12546dcbcf9eb",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -90,8 +89,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "56cd7c9c312ed015e52fb9ae5486bc2c6f44d51296c7e515627a4c94307914a2",
-   "automation_coverage": "FULL"
+   "text_sha256": "56cd7c9c312ed015e52fb9ae5486bc2c6f44d51296c7e515627a4c94307914a2"
   },
   "insight.ice-sure-footwork": {
    "effects": [],
@@ -116,7 +114,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "c45c2fe216869c94c2eee45bd54b856de7c9cf6244f09f92d928839eba41b9af",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -169,7 +166,6 @@
    "options": null,
    "min_cp_cost": null,
    "text_sha256": "7ca43beb15df6b68e1eaa11e53d81805572de00016bd5ad4956244723fe4483b",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -336,8 +332,7 @@
    },
    "target": null,
    "after": null,
-   "min_cp_cost": null,
-   "automation_coverage": "FULL"
+   "min_cp_cost": null
   },
   "tianxia.talent.ice.world_fang_icefall_palace_walls_frozen_trajectory#world_fang_icefall": {
    "text_sha256": "d4acd17f842dde1a2f4ebbda076fee3f583736124a12e6c8bc94013e9efef127",
@@ -452,7 +447,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

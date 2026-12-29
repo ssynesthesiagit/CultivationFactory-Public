@@ -85,8 +85,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.104.great_circulation_shelter_under_the_bell": {
    "text_sha256": "a9eee48d805c39c4b641766e963be08842405aca3b2de05552030cb876370b86",
@@ -110,7 +109,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

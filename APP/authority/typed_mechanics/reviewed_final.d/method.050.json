@@ -135,8 +135,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.050.great_circulation_a_hill_in_flower": {
    "text_sha256": "e6d1f3b8e59628a1248a80ced82f31e8b6910d614ea99a6645ca5d65e388bae7",
@@ -160,7 +159,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

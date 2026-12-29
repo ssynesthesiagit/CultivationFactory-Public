@@ -185,8 +185,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.chains.drag_the_mountain_gate": {
    "text_sha256": "55d0b22b9c3ae23eb5bea7c2b91f575be30f3e6515e6325d61404aeb86beffb7",
@@ -313,8 +312,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.chains.world_bound_in_chains_heaven_dragging_chain#heaven_dragging_chain": {
    "text_sha256": "4e0cba56a0741331cfdd9a269f43d8f15f49b887c5138187dab0d55be05090b6",
@@ -450,7 +448,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]

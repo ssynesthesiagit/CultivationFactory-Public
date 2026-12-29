@@ -81,8 +81,7 @@
     ],
     "one_a_turn": "apply_modulation"
    },
-   "text_sha256": "79f05bdcfd2e1d07b70d2f4bb7d66a1abe3946f83d5a3526fd10c2226a3d158d",
-   "automation_coverage": "FULL"
+   "text_sha256": "79f05bdcfd2e1d07b70d2f4bb7d66a1abe3946f83d5a3526fd10c2226a3d158d"
   },
   "tianxia.talent.qiweaving.foundation_weave_arts#stabilizing_circuit": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -123,7 +122,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "59904cceac2336cd046e968618bed23d16dd5ea010d702bc16904bbd3542c0be",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -233,8 +231,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "4a822ec82bef36372dc4b3dc2f8534f73a2aae44fd0f95637da975c8da3f75cf",
-   "automation_coverage": "FULL"
+   "text_sha256": "4a822ec82bef36372dc4b3dc2f8534f73a2aae44fd0f95637da975c8da3f75cf"
   },
   "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#through_the_wrong_door": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -292,7 +289,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "1d4ac9c10b394e600055265b7e2ebd2df60a3e43346a2e52460c1f27e30e8f75",
-   "automation_coverage": "FULL",
    "weapon_delivery": null,
    "upgrades": [
     {
@@ -375,8 +371,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "7b72e3bc6e7497673571a6d96ccefed98b874af952f9ddc0381c2538c366a277",
-   "automation_coverage": "FULL"
+   "text_sha256": "7b72e3bc6e7497673571a6d96ccefed98b874af952f9ddc0381c2538c366a277"
   },
   "tianxia.talent.sniper.sovereign_marksmanship#phasic_shot": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -453,8 +448,7 @@
     "through_solid": true,
     "user_requires_state": "aimed_line|not moved 10|inside court of the unerring line"
    },
-   "text_sha256": "a5b81f5d37641e399c0e4edd824b918b936964b4d3fc6ae2513d57a7e24759b1",
-   "automation_coverage": "FULL"
+   "text_sha256": "a5b81f5d37641e399c0e4edd824b918b936964b4d3fc6ae2513d57a7e24759b1"
   },
   "TAL_SOUND_HARMONIC_WEAKNESS": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -563,8 +557,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "0833849d5cd9c2088058d53aee993cc1161b7ef446bc68e9ec49178231ff3cda",
-   "automation_coverage": "FULL"
+   "text_sha256": "0833849d5cd9c2088058d53aee993cc1161b7ef446bc68e9ec49178231ff3cda"
   },
   "tianxia.talent.space.folded_reach_bonus_action_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -670,8 +663,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "adc5374268d311cfc908bb990847cd1bcfdcc8f65e7d08bcef4d9042132dbf52",
-   "automation_coverage": "FULL"
+   "text_sha256": "adc5374268d311cfc908bb990847cd1bcfdcc8f65e7d08bcef4d9042132dbf52"
   },
   "tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -866,8 +858,7 @@
      ]
     }
    ],
-   "text_sha256": "f5a299b32e2e938c4a7bca8056e515102e126aa466caf0b0ded1474623bafd1d",
-   "automation_coverage": "FULL"
+   "text_sha256": "f5a299b32e2e938c4a7bca8056e515102e126aa466caf0b0ded1474623bafd1d"
   },
   "TAL_SPEAR_THE_POINT_THAT_PINNED_HEAVEN_TO_EARTH": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -1343,7 +1334,6 @@
     }
    ],
    "text_sha256": "7214208550a565ed39e131ab812c0243c0b04e8768416af72918103fcd9286f1",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1415,7 +1405,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c10c352c6913988b08dce0c96c0e555071f8a26324b18b2a9d4f9e5c3b91a46a",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1649,7 +1638,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "a1991370085e39c5114c913f87aed72541d26c2ab6c3877a8ef3c411414b3739",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1749,7 +1737,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "bfba177a97593219c50e9475accff6d09def3f6815bb581985376f0259f6f822",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1939,8 +1926,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "1336f33c74c6b9ed26b3bc0f683aba66572cb367cf11895e6612908f6022b91e",
-   "automation_coverage": "FULL"
+   "text_sha256": "1336f33c74c6b9ed26b3bc0f683aba66572cb367cf11895e6612908f6022b91e"
   },
   "tianxia.talent.warleader.layered_orders_tactical_mastery#deadly_herdsman": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2028,7 +2014,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "11cff565d8edf9bfe931aae6b6b0bc27fcc3124dcbb1466206a08c5aa756e21a",
-   "automation_coverage": "FULL",
    "offered_as": [
     "Standard"
    ]
@@ -2120,8 +2105,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "afc6fdab70f67427b51a99977cf905f0101e2ea454312ef70535225be911b62b",
-   "automation_coverage": "FULL"
+   "text_sha256": "afc6fdab70f67427b51a99977cf905f0101e2ea454312ef70535225be911b62b"
   },
   "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2171,7 +2155,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "777c88cb47c40aa3c04027436540c5c2e6751e2b3a5ab4e7236d3fd028b13452",
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "From a Basin",
@@ -2270,7 +2253,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "cc0d7e5ca0e63535a71d98b55aafed9b7c99be75727494f985bc55ff8b140da5",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2356,7 +2338,6 @@
    "typing_status": "checked",
    "structure_source": "reviewed",
    "text_sha256": "8d95d5abb672e098986a617cdf3eac5a049d8e8eb39f66b4f07c71e443658355",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -2397,8 +2378,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "63461d1958b3e470d354629a40eae4e0156ff26970d37adcc3698932fff6109f",
-   "automation_coverage": "FULL"
+   "text_sha256": "63461d1958b3e470d354629a40eae4e0156ff26970d37adcc3698932fff6109f"
   },
   "TAL_QIWEAVING_UNWEAVE_PATTERN": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -2442,7 +2422,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "8919137741fbdc1eaea218c3c2dc31853f0e6c15a4000b01a94e306c9bb44579",
-   "automation_coverage": "FULL",
    "options": [
     {
      "label": "A pattern on a creature",

@@ -44,8 +44,7 @@
    "after": null,
    "min_cp_cost": null,
    "weapon_delivery": null,
-   "min_cl": null,
-   "automation_coverage": "FULL"
+   "min_cl": null
   },
   "tianxia.talent.thread.binding_knot_action_or_replace_1_attack_1_cp_or_focus": {
    "effects": [
@@ -114,7 +113,6 @@
    "weapon_delivery": null,
    "min_cl": null,
    "text_sha256": "79066b9de8c555688251577779885377be605991ef461166933e4ff8cf1b1d7b",
-   "automation_coverage": "FULL",
    "replaces_attack": true
   }
  }

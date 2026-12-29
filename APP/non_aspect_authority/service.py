@@ -1582,7 +1582,7 @@ class NonAspectAuthorityService:
         return self._persist_state(project_id, state)
 
     EVIDENCE_TYPES = {
-        "method_access", "subpath_access", "ap_award", "background_choice", "talent_acquisition_provenance", "equipment_authority",
+        "method_access", "subpath_access", "ap_award", "background_choice",
     }
 
     AUTHORITY_EVENT_SCHEMA = "TianxiaFoundry.AdvancementEvent.v3"
@@ -1591,8 +1591,6 @@ class NonAspectAuthorityService:
         "subpath_access": "non_aspect_restricted_access",
         "ap_award": "non_aspect_ap_award",
         "background_choice": "non_aspect_background_choice",
-        "talent_acquisition_provenance": "canonical_talent_acquisition_provenance",
-        "equipment_authority": "canonical_talent_equipment_authority",
     }
 
     def _validate_authority_targets(self, authority_type: str, targets: dict[str, Any]) -> dict[str, Any]:
@@ -1607,14 +1605,6 @@ class NonAspectAuthorityService:
             "subpath_access": {"path_id": str, "selection_id": str},
             "ap_award": {"method_id": str, "target_cl": int},
             "background_choice": {"background_id": str, "route_ids": list},
-            "talent_acquisition_provenance": {
-                "canonical_content_id": str, "binding_type": str, "binding_id": str,
-                "catalog_record_commitment_sha256": str, "character_id": str, "issuance_route": str,
-            },
-            "equipment_authority": {
-                "canonical_content_id": str, "binding_type": str, "binding_id": str,
-                "catalog_record_commitment_sha256": str, "character_id": str, "issuance_route": str,
-            },
         }
         spec = exact.get(authority_type)
         # How a Method was learned is a note beside its id, and may say more or less.
@@ -1658,30 +1648,6 @@ class NonAspectAuthorityService:
             # Lists in evidence semantics are sets unless the registered schema
             # explicitly defines positional meaning. Canonicalize before hashing.
             targets = {**targets, "route_ids": sorted(targets["route_ids"])}
-        if authority_type in {"talent_acquisition_provenance", "equipment_authority"}:
-            if targets["binding_type"] not in {"predicate", "clause"}:
-                raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Catalog evidence must bind one exact predicate or clause.")
-            if targets["issuance_route"] not in {"initial_character_finalization", "post_creation_acquisition"}:
-                raise FoundryError("NS1R_AUTHORITY_ISSUANCE_ROUTE_INVALID", "Catalog evidence issuance route is not accepted.")
-            if not re.fullmatch(r"[a-f0-9]{64}", targets["catalog_record_commitment_sha256"]):
-                raise FoundryError("NS1R_AUTHORITY_TARGET_SCHEMA_INVALID", "Catalog record commitment must be an exact SHA-256 digest.")
-            from canonical_catalog.service import CanonicalCatalogAuthorityService
-            try:
-                talent = CanonicalCatalogAuthorityService(self.root).get_talent(targets["canonical_content_id"])
-            except FoundryError as exc:
-                if exc.code in {"CANONICAL_TALENT_NOT_FOUND", "CANONICAL_LEGACY_NON_TALENT"}:
-                    raise FoundryError(
-                        "NS1R_AUTHORITY_TARGET_UNKNOWN",
-                        "Authority event references an unknown canonical catalog record.",
-                        details={"canonical_content_id": targets["canonical_content_id"]},
-                    ) from None
-                raise
-            if talent["record_commitment_sha256"] != targets["catalog_record_commitment_sha256"]:
-                raise FoundryError("NS1R_AUTHORITY_TARGET_STALE", "Catalog evidence targets a stale canonical Talent commitment.")
-            predicate = next((row for row in talent["typed_prerequisites"] if row["predicate_id"] == targets["binding_id"]), None)
-            clause = next((row for row in talent["prerequisite_clauses"] if row["clause_id"] == targets["binding_id"]), None)
-            if (targets["binding_type"] == "predicate" and predicate is None) or (targets["binding_type"] == "clause" and clause is None):
-                raise FoundryError("NS1R_AUTHORITY_TARGET_RELATIONSHIP_INVALID", "Catalog evidence binding is not present on the committed Talent record.")
         return deepcopy(targets)
 
     def _locked_target_bindings(self, conn, project_id: str, targets: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1707,7 +1673,6 @@ class NonAspectAuthorityService:
             "selection_id",
             "foundation_id",
             "background_id",
-            "canonical_content_id",
         ):
             if field in targets and (
                 not isinstance(targets[field], str) or not targets[field].strip()
@@ -1818,29 +1783,6 @@ class NonAspectAuthorityService:
                     bid,
                     {"background_id": bid, "route_id": route_id, "relationship": route},
                 )
-        if isinstance(targets.get("canonical_content_id"), str):
-            cid = targets["canonical_content_id"]
-            from canonical_catalog.service import CanonicalCatalogAuthorityService
-            try:
-                talent = CanonicalCatalogAuthorityService(self.root).get_talent(cid)
-            except FoundryError:
-                raise FoundryError(
-                    "NS1R_AUTHORITY_TARGET_UNKNOWN",
-                    "Authority event references an unknown canonical catalog record.",
-                    details={"canonical_content_id": cid},
-                ) from None
-            add(
-                "canonical_talent",
-                cid,
-                cid,
-                {
-                    "canonical_content_id": cid,
-                    "binding_type": targets.get("binding_type"),
-                    "binding_id": targets.get("binding_id"),
-                    "catalog_record_commitment_sha256": targets.get("catalog_record_commitment_sha256"),
-                },
-            )
-
         from project_store.service import ProjectStore
 
         store = ProjectStore(self.db)
@@ -1998,62 +1940,6 @@ class NonAspectAuthorityService:
         bindings.sort(key=lambda r:(r["role"],r["record_id"],r["relationship_id"],r["relationship_hash"]))
         return bindings
 
-    INITIAL_CATALOG_CREATION_AUTHORITY = "TRUSTED_SERVER_INITIAL_CHARACTER_CREATION"
-    INITIAL_TALENT_ACQUISITION_KINDS = {
-        "sect_trial_talent_acquisition",
-        "ai_bootstrap_talent_acquisition",
-        "level_talent_acquisition",
-        "new_aspect_bonus_talent_acquisition",
-        # A known-Aspect Talent learned through creation training is the same
-        # kind of server-committed initial acquisition as the training bonus
-        # above (build 35: Secret Formula trained at CL17 had no provable
-        # source).  The event binding checks below are unchanged.
-        "creation_training_talent_acquisition",
-    }
-
-    def _validate_initial_talent_acquisition_source(
-        self,
-        conn,
-        project_id: str,
-        source_identity: str,
-        targets: dict[str, Any],
-    ) -> dict[str, Any]:
-        """Re-prove a server-committed Talent acquisition as initial evidence."""
-        from contracts.canonical import canonical_event_hash
-        row = conn.execute(
-            "SELECT sequence_no,event_hash,event_json,contract_status FROM events WHERE project_id=? AND event_id=?",
-            (project_id, source_identity),
-        ).fetchone()
-        if row is None:
-            raise FoundryError("NS1R_EVIDENCE_SOURCE_NOT_FOUND", "The initial Talent acquisition event does not exist.")
-        event = json.loads(row["event_json"] or "{}")
-        content_id = targets.get("canonical_content_id")
-        valid = bool(
-            row["contract_status"] == "valid"
-            and event.get("schema_version") == self.AUTHORITY_EVENT_SCHEMA
-            and event.get("project_id") == project_id
-            and event.get("event_id") == source_identity
-            and int(event.get("sequence") or -1) == int(row["sequence_no"])
-            and event.get("event_hash") == row["event_hash"]
-            and canonical_event_hash(event) == row["event_hash"]
-            and event.get("event_type") == "acquire"
-            and (event.get("advancement") or {}).get("kind") in self.INITIAL_TALENT_ACQUISITION_KINDS
-            and (event.get("subject") or {}).get("content_type") == "talent"
-            and (event.get("subject") or {}).get("record_id") == content_id
-            and content_id in (event.get("created_records") or [])
-        )
-        if not valid:
-            raise FoundryError(
-                "NS1R_INITIAL_CATALOG_ACQUISITION_SOURCE_INVALID",
-                "Initial provenance must bind the exact current server-committed Talent acquisition event.",
-                status_code=409,
-            )
-        return {
-            "source_hash": row["event_hash"],
-            "event_sequence": int(row["sequence_no"]),
-            "project_revision": int(event["project_revision"]),
-        }
-
     def commit_authority_event(
         self, project_id: str, authority_type: str, targets: dict[str, Any], *,
         amount_awarded: int | None = None, idempotency_key: str,
@@ -2062,17 +1948,6 @@ class NonAspectAuthorityService:
         from contracts.canonical import ZERO_HASH, canonical_event_hash
         from project_store.service import ProjectStore
         targets=self._validate_authority_targets(authority_type, targets)
-        if (
-            authority_type in {"talent_acquisition_provenance", "equipment_authority"}
-            and targets.get("issuance_route") == "initial_character_finalization"
-        ):
-            raise FoundryError(
-                "NS1R_INITIAL_CATALOG_EVIDENCE_ISSUANCE_FORBIDDEN",
-                "Initial catalog evidence cannot be issued for a finished character.",
-                status_code=403,
-            )
-        if authority_type in {"talent_acquisition_provenance", "equipment_authority"} and targets["character_id"] != project_id:
-            raise FoundryError("NS1R_EVIDENCE_CHARACTER_BINDING_INVALID", "Canonical catalog evidence must bind this project's canonical character identity.")
         if authority_type == "ap_award":
             if not isinstance(amount_awarded, int) or amount_awarded <= 0:
                 raise FoundryError("NS1R_AP_AWARD_SOURCE_INVALID", "AP awards require a positive exact event amount.")
@@ -2154,30 +2029,8 @@ class NonAspectAuthorityService:
         project_id: str,
         source_kind: str,
         source_identity: str,
-        expected_evidence: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         if source_kind == "PROJECT_EVENT":
-            if (
-                isinstance(expected_evidence, dict)
-                and expected_evidence.get("creation_authority") == self.INITIAL_CATALOG_CREATION_AUTHORITY
-            ):
-                targets = self._validate_authority_targets(
-                    str(expected_evidence.get("authority_type") or ""),
-                    json.loads(expected_evidence.get("targets_json") or "{}"),
-                )
-                source = self._validate_initial_talent_acquisition_source(
-                    conn, project_id, source_identity, targets,
-                )
-                return {
-                    "authority": {
-                        "authority_type": expected_evidence["authority_type"],
-                        "targets": targets,
-                        "amount_awarded": None,
-                        "creation_authority": self.INITIAL_CATALOG_CREATION_AUTHORITY,
-                    },
-                    "source_hash": source["source_hash"],
-                    "event_sequence": source["event_sequence"],
-                }
             row = conn.execute("SELECT sequence_no,event_hash,event_json FROM events WHERE project_id=? AND event_id=?", (project_id, source_identity)).fetchone()
             if row is None:
                 raise FoundryError("NS1R_EVIDENCE_SOURCE_NOT_FOUND", "The project event used as evidence does not exist in this project.")
@@ -2264,15 +2117,13 @@ class NonAspectAuthorityService:
             if not record["valid"] or record["revoked_at"]:
                 raise FoundryError("NS1R_EVIDENCE_REVOKED", "Evidence is no longer valid.")
             stored_targets = json.loads(record["targets_json"])
-            if record["authority_type"] in {"talent_acquisition_provenance", "equipment_authority"} and stored_targets.get("character_id") != project_id:
-                raise FoundryError("NS1R_EVIDENCE_CHARACTER_BINDING_INVALID", "Catalog evidence is not bound to this project's canonical character identity.")
             if authority_type and record["authority_type"] != authority_type:
                 raise FoundryError("NS1R_EVIDENCE_TYPE_MISMATCH", "Evidence authority type does not match the operation.")
             if targets and any(stored_targets.get(k) != v for k, v in targets.items()):
                 raise FoundryError("NS1R_EVIDENCE_TARGET_MISMATCH", "Evidence targets do not match the operation.")
             if record["source_kind"] == "PROJECT_EVENT":
                 source = self._source_authority_semantics(
-                    conn, project_id, record["source_kind"], record["source_identity"], record,
+                    conn, project_id, record["source_kind"], record["source_identity"],
                 )
                 if source["source_hash"] != record["source_hash"] or int(source["event_sequence"]) != int(record["event_sequence"]):
                     raise FoundryError("NS1R_EVIDENCE_SOURCE_STALE", "Evidence no longer resolves to its exact project event.")

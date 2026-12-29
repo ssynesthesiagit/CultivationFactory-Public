@@ -362,6 +362,8 @@
  {"id": "tianxia.mortal.gear.chain", "numbers": [13, 18], "reason": "5.5e SRD equivalent, 01/12:21"},
  {"id": "tianxia.mortal.gear.manacles", "numbers": [13], "reason": "5.5e SRD equivalent, 01/12:21"},
  {"id": "tianxia.mortal.gear.rope", "numbers": [15], "reason": "5.5e SRD equivalent, 01/12:21"},
+ {"id": "tianxia.treasure.wondrous.152.storm_gathering_banner", "numbers": [2, 5, 11], "reason": "Severe weather uses severity 2; the cloth banner uses cloth AC 11 and a Small fragile object’s 5 HP (2024 object rules)"},
  {"id": "tianxia.treasure.wondrous.160.ninefold_tribulation_shelter", "numbers": [99], "reason": "99: Total Cover"},
- {"id": "tianxia.treasure.wondrous.187.nine_sun_calamity_shelter", "numbers": [99], "reason": "99: Total Cover"}
+ {"id": "tianxia.treasure.wondrous.187.nine_sun_calamity_shelter", "numbers": [99], "reason": "99: Total Cover"},
+ {"id": "tianxia.treasure.wondrous.213.three_star_command_ring", "numbers": [5], "reason": "Normal melee weapon reach measured from the linked sword"}
 ]

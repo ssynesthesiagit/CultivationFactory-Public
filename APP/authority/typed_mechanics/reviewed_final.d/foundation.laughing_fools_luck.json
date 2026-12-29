@@ -30,8 +30,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.laughing_fools_luck.bow_to_the_house": {
    "text_sha256": "340cfbcc4514a4290affb6f977036af459a718e4b41fc0660e54b3133a6214c4",
@@ -63,8 +62,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.laughing_fools_luck.wrong_pocket": {
    "text_sha256": "e16d82f5a7e1dd4e68754f4f9269146cfd160ba868ea617c3e4b850be6ecfc29",
@@ -141,8 +139,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.laughing_fools_luck.refined_a_heavy_purse": {
    "text_sha256": "b1c67dfeb4c4ae21cf7af3b8ff8cc01025da2c8321668e18f875f11ee0c5b345",
@@ -166,7 +163,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -198,7 +194,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -319,8 +314,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.laughing_fools_luck.penny_whistle": {
    "text_sha256": "bd8bac1658967e1fc63d9668533744a6da5e6bcf1296efe04f42b0d3ea48d1d3",
@@ -343,8 +337,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.laughing_fools_luck.thick_skin_for_jokes": {
    "text_sha256": "8b56157603c0210e6db569ec0a974ac22977dbe943d0146dd42480a66b516333",
@@ -367,8 +360,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.laughing_fools_luck.generate_loose_change": {
    "text_sha256": "8d77fba09b96d280acc090b7a337a24771f182605c582a8ca5d47c0d2876f4da",
@@ -391,8 +383,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

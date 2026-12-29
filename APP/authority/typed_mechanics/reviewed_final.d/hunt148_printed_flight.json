@@ -403,7 +403,6 @@
     "concentration": true,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Immortal Lotus Seed",
@@ -559,8 +558,7 @@
    },
    "target": {
     "kind": "self"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.dust_cultivator.feature.primordial_dust": {
    "text_sha256": "b97cee001db6c4904d9f27c7de2c96ea84cb6d3f3f7be7bc540e124130bc56b9",
@@ -727,7 +725,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "upgrades": null
   },
   "tianxia.subpath.qi.heaven_thunder_storm_soul.feature.living_heavenly_tribulation": {
@@ -1583,7 +1580,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -1929,7 +1925,6 @@
      ]
     }
    ],
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "economy": "no_action",
@@ -2196,7 +2191,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }
@@ -2300,8 +2294,7 @@
     "amount": null,
     "concentration": false,
     "kind": "until_start_of_next_turn"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.subpath.qi.tribulation_vessel.feature.calamity_tempering": {
    "text_sha256": "39feedd79c5fee8b68ef249d225d7dbc48d4ea7ea0839be7455f9324de437d98",
@@ -2320,7 +2313,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [],
    "upgrades": [
     {
@@ -3420,7 +3412,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -4149,7 +4140,6 @@
     "concentration": false,
     "kind": "minutes"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },
@@ -4393,7 +4383,6 @@
     "amount": 1,
     "concentration": false
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    },

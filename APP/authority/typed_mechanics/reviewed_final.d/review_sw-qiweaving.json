@@ -58,8 +58,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "6d4fd0f219d917fbda56467dfae8f99134b5d73cbeee629d63cdee116f10a873",
-   "automation_coverage": "FULL"
+   "text_sha256": "6d4fd0f219d917fbda56467dfae8f99134b5d73cbeee629d63cdee116f10a873"
   },
   "tianxia.talent.qiweaving.meridian_grammar_counterweave": {
    "effects": [
@@ -122,7 +121,6 @@
    },
    "target": null,
    "text_sha256": "6afa31f2972da57e2b9749dbdcce59f02c8565d8cf6c7cfc4b6feb8eccf306cd",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -247,7 +245,6 @@
     "one_a_turn": "apply_modulation"
    },
    "text_sha256": "598c99833b24fc3802e92bcb581010c61a38305b44ddbcc693d937dd7cf1fe08",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -648,7 +645,6 @@
    },
    "target": null,
    "text_sha256": "7798cfb1bf97a5097331c1d33b27d8a84bcad129647e08102928b4371074da37",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -872,8 +868,7 @@
    },
    "target": null,
    "text_sha256": "2aa4e426e305d72bba0421e2cab8d6de48abd2e07f7608d4bfc0e2644a987b1f",
-   "min_cl": 10,
-   "automation_coverage": "FULL"
+   "min_cl": 10
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#crown_of_the_unblinking_sun": {
    "effects": [
@@ -915,7 +910,6 @@
    },
    "target": null,
    "text_sha256": "5fd71b62e54743824fb5aad19eba79a37aa20e70a821d97023cffb59fdb0b98e",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1003,8 +997,7 @@
    "target": {
     "text": "One willing creature"
    },
-   "text_sha256": "0262f69b2ba39ba21f4793d40702437c2cb5a06caedc185e583d566867cb6674",
-   "automation_coverage": "FULL"
+   "text_sha256": "0262f69b2ba39ba21f4793d40702437c2cb5a06caedc185e583d566867cb6674"
   },
   "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#purifying_radiance": {
    "effects": [],
@@ -1195,8 +1188,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "86713742cec3f8dda7f67e4bde3e1a206ee5322f7726ab1b845920410377b7c2",
-   "automation_coverage": "FULL"
+   "text_sha256": "86713742cec3f8dda7f67e4bde3e1a206ee5322f7726ab1b845920410377b7c2"
   },
   "tianxia.talent.radiance.searing_halo_aura_bonus_action_conc_1_min_1_cp": {
    "effects": [
@@ -1324,8 +1316,7 @@
     "concentration": true
    },
    "target": null,
-   "text_sha256": "a370118c120091e52c5a55411f69055af756e2c80f479daafad847c2df793190",
-   "automation_coverage": "FULL"
+   "text_sha256": "a370118c120091e52c5a55411f69055af756e2c80f479daafad847c2df793190"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#sever_the_possessing_shadow": {
    "effects": [
@@ -1427,7 +1418,6 @@
     "kind": "any_creature"
    },
    "text_sha256": "c500b60ff82894374642a0d046f1c4f7ac2f6ffdf138b16e5feb76a62f4f3c1f",
-   "automation_coverage": "FULL",
    "tags": [
     "Purification",
     "Nascent Soul"
@@ -1526,8 +1516,7 @@
    "target": {
     "text": "creatures in the area"
    },
-   "text_sha256": "db890a7f62ad64aa8c7f65d3219bb276407ea14f3dd7ae2326154febd2b0b3c0",
-   "automation_coverage": "FULL"
+   "text_sha256": "db890a7f62ad64aa8c7f65d3219bb276407ea14f3dd7ae2326154febd2b0b3c0"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#resurrection_of_the_morning_breath": {
    "effects": [
@@ -1640,7 +1629,6 @@
    },
    "text_sha256": "3e7bf2fbbfd310c72f79dc1416423ab1a2ecddb1137ff233921be0c4f9c90ddf",
    "min_cl": 15,
-   "automation_coverage": "FULL",
    "tags": [
     "Ward",
     "Nascent Soul"
@@ -1716,8 +1704,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "f855759692f2a8a98480896e2304726506c89ed2b696e795bfb3f7ee0d0d6227",
-   "automation_coverage": "FULL"
+   "text_sha256": "f855759692f2a8a98480896e2304726506c89ed2b696e795bfb3f7ee0d0d6227"
   },
   "tianxia.talent.radiance.sovereign_dawn_arts#world_of_revealed_morning": {
    "effects": [
@@ -1858,7 +1845,6 @@
    },
    "target": null,
    "text_sha256": "3dd94db6c71fac99003f6b6ee250ec163eed194eed2476458499689b943b9308",
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -1963,7 +1949,6 @@
    },
    "target": null,
    "text_sha256": "8083c972e93095592a41cb88f31e7535c09de5f27c5fa518e455cfe7293b5f12",
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -2044,7 +2029,6 @@
    },
    "target": null,
    "text_sha256": "fa21eb345a8f8e09a306234f018781011651fcdedc7b41824ecfc0a00d7b3fed",
-   "automation_coverage": "FULL",
    "tags": [
     "Counter"
    ]
@@ -2116,8 +2100,7 @@
     "concentration": false
    },
    "target": null,
-   "text_sha256": "9ef726e0518be02828906cefadb7800f7de695950485f91912cf255b68b3e282",
-   "automation_coverage": "FULL"
+   "text_sha256": "9ef726e0518be02828906cefadb7800f7de695950485f91912cf255b68b3e282"
   },
   "tianxia.talent.retribution.violent_pressure_bonus_action_when_preparing_counterstrike": {
    "effects": [],
@@ -2146,7 +2129,6 @@
    },
    "target": null,
    "text_sha256": "851a8c4b86a4a9d394851b59d88f398c24ea5d6d8acd5d4454c0328933394a9b",
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Violent Pressure",
@@ -2213,7 +2195,6 @@
    },
    "target": null,
    "text_sha256": "e47bc0a7388ab4187a2c63e050fa972fbf8cacc45aecb586e01e631150350f6a",
-   "automation_coverage": "FULL",
    "tags": [
     "Counter"
    ]
@@ -2271,7 +2252,6 @@
    },
    "target": null,
    "text_sha256": "ec73ae36a19310e99b5b505f0a30e7f74c6ff09168848ec68775b5e91f5f0896",
-   "automation_coverage": "FULL",
    "tags": [
     "Counter"
    ],

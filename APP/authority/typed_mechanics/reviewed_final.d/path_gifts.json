@@ -72,8 +72,7 @@
      "effects": "$decree"
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.path.body_refining.feature.judgment_by_hand": {
    "text_sha256": "ddd4a329ae0250fbe579572076d76e0d7ae8275c4df25158dc56d1e22fd71b87",
@@ -131,8 +130,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.path.body_refining.feature.the_ground_walks_with_you": {
    "text_sha256": "85d5eb637ba85c8478be61abe105bc697a660c5fc189b70898bccdcc577093f6",
@@ -247,8 +245,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.path.body_refining.feature.what_struck_you_breaks": {
    "text_sha256": "8f6fc5fe5e028d790fe49ade3b32ff9306052eeccc18dc8d7904791e5591066c",
@@ -291,8 +288,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.path.qi_cultivation.feature.four_swords_four_horizons": {
    "text_sha256": "406c73e756d510a1ae89e74f12655d4fe920224ed90171d40b0c32bb4aebb347",
@@ -363,8 +359,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.path.qi_cultivation.feature.the_core_never_empties": {
    "text_sha256": "cdefea1acca218e7742a18c4087c3147c38304d65097a6f8123809f8291b4813",
@@ -451,11 +446,9 @@
       ]
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.path.qi_cultivation.feature.the_decree_rides_the_blade": {
-   "automation_coverage": "FULL",
    "text_sha256": "bc2a7cf550a1ce6df60a5ecf7dc0dc8208afd7958d66d3cb8fd4b4f720d1c7d5",
    "activation": {
     "economy": "passive",
@@ -646,8 +639,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.path.spirit_awakening.feature.every_name_in_the_world": {
    "text_sha256": "a7b8fc1504acdf05c2331b576abfdbb63df03dfbbdb73a65bb5ba350e21ee213",
@@ -742,8 +734,7 @@
      ]
     }
    ],
-   "options": [],
-   "automation_coverage": "FULL"
+   "options": []
   },
   "tianxia.path.spirit_awakening.feature.one_will_under_one_sky": {
    "text_sha256": "084dfba40b84719308f6fb2a178192e482c293dcb37b0f6c870d41b4c9ea2370",
@@ -785,8 +776,7 @@
       }
      }
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.path.spirit_awakening.feature.the_fragment_stands_in": {
    "text_sha256": "2ef9984b3fc35f134d6cdd44222e2a5a291d33169d88ce08cd7afa78dedccacb",
@@ -871,8 +861,7 @@
     }
    ],
    "options": [],
-   "free": true,
-   "automation_coverage": "FULL"
+   "free": true
   },
   "tianxia.path.spirit_awakening.feature.the_herald_of_the_decree": {
    "text_sha256": "6d8d8dc0867b54186012402417dd7780e4211afd72c62658a538be30060680a4",
@@ -985,8 +974,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

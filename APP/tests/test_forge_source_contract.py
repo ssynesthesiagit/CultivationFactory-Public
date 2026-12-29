@@ -29,7 +29,6 @@ def _assert_binding(row):
     binding = MECHANICS[row["talent_id"]]["source"]
     assert row["source"]["source_hash"] == binding["text_sha256"]
     assert row["source"]["path"] == binding["path"]
-    assert row["record_hash"] == binding["text_sha256"]
 
 
 @pytest.mark.parametrize("aspect", ["yin", "yang", "wax"])

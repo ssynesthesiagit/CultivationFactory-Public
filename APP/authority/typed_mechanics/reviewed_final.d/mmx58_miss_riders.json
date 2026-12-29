@@ -76,8 +76,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.weapons.weapon_guard_reaction_when_hit_in_melee": {
    "text_sha256": "654cec1a17da995705b29f398f423d3fcd29e84a367b3f9c0ffcba34a7b68d10",
@@ -143,8 +142,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

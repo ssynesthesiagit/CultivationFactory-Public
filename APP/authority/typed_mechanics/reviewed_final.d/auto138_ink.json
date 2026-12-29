@@ -19,7 +19,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -166,7 +165,6 @@
    "min_cp_cost": null,
    "text_sha256": "3acfab1a567cca253e57db90774d8856a71756e2a66307cc788e0c271fc0b308",
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

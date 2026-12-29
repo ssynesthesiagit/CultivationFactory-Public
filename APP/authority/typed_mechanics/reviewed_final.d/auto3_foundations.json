@@ -47,8 +47,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.body_refining.feature.body_tempering": {
    "text_sha256": "1d32a8c99d507d77ff6ce76ed461d88ab6d465989187c0d584a8bb91bce480f4",
@@ -96,8 +95,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.body_refining.feature.stamina_guard": {
    "text_sha256": "30e35783255b059fadeaa697a5dba82e87570fb3748b79a2ec2403630f94d607",
@@ -147,8 +145,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.nascent_soul": {
    "text_sha256": "287231b8861c3b58b2ae3fd8d0dd277762fd9a1273a0342de362b43819dc706e",
@@ -200,7 +197,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "while_active": [
     {
      "name": "Nascent Armament Conduction",
@@ -283,8 +279,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.body_refining.feature.tempered_response": {
    "text_sha256": "040e0707cbf0b32cec014a1efb379540c28b29c486e91bc39f494cf30271d16c",
@@ -313,8 +308,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.cultivated_response": {
    "text_sha256": "6ef0d5a93d8a26844eafa9ddcd9fe152cd15d37329569f43a532999c18258289",
@@ -408,8 +402,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.path.qi_cultivation.feature.qi_armor": {
    "text_sha256": "f523a4cf694523e2e22ed56be8f5c0ccca4b76713ea28dd0431f51ddb4994b69",
@@ -448,8 +441,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

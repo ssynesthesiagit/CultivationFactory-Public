@@ -59,8 +59,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.097.great_circulation_split_the_hanging_silk": {
    "text_sha256": "a5127d492dfa171783174d3616d0f37e66fbcbd2982d6a4a449c3b6e59ce0eb7",
@@ -84,7 +83,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

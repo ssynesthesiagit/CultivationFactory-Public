@@ -21,8 +21,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.three_courts_concord.call_the_court": {
    "text_sha256": "13da0ef5d422159e9b7805e97966f383a290cd77c27c48e6ed188a643e4a1aa5",
@@ -126,8 +125,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.three_courts_concord.burden_split_vote": {
    "text_sha256": "f66a54c6cf28330fdfe001160b9bf74c05135e647badcd62555892d84e57c9ba",
@@ -172,8 +170,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.three_courts_concord.generate_joint_seal": {
    "text_sha256": "c7464c41605a57f028443b4009b8038e49ad979fbdd9fff32c4acc9d6f247b5a",
@@ -197,8 +194,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.three_courts_concord.deliver_judgement": {
    "text_sha256": "2e6949e3b29ac0169b43c4b5c7cb7989a6ca35331e41c2edea95193d5e200197",
@@ -266,7 +262,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "free": true
   },
   "foundation.three_courts_concord.adjourn_the_blow": {
@@ -314,8 +309,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.three_courts_concord.writ_of_release": {
    "text_sha256": "16505b34ce49ab50a2afaad26443ad6fc0223632428172ce3db9ceaebc130ee2",
@@ -380,8 +374,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "foundation.three_courts_concord.refined_red_ink": {
    "text_sha256": "e92a2a56bbe3dc102947d12acce3453193400517d6467779611e235b0579a594",
@@ -405,7 +398,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -438,7 +430,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -538,8 +529,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   }
  }
 }

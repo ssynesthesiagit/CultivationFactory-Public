@@ -90,8 +90,7 @@
    "after": null,
    "min_cp_cost": null,
    "min_cl": null,
-   "weapon_delivery": null,
-   "automation_coverage": "FULL"
+   "weapon_delivery": null
   },
   "method.030.great_circulation_spit_out_the_ash": {
    "text_sha256": "5a6e9cd53b95dcd08b53a35fbbb7d5e04d3b981fd5f0b8d89b6967786cfed9e6",
@@ -115,7 +114,6 @@
    "min_cp_cost": null,
    "min_cl": null,
    "weapon_delivery": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [

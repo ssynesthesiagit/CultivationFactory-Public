@@ -53,7 +53,6 @@
     "concentration": false,
     "kind": "instant"
    },
-   "automation_coverage": "FULL",
    "notes": [
     "Merged from sub-bullet rows (one key per pin card)."
    ],
@@ -196,8 +195,7 @@
     "Merged from sub-bullet rows (one key per pin card).",
     "Not typed in this row: Vigilant Sharpshooter (authority/bible/02_aspects_of_the_dao/06_barrage.md:61).",
     "Not typed in this row: Quick-Draw Arsenal & Scavenger (authority/bible/02_aspects_of_the_dao/06_barrage.md:62)."
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

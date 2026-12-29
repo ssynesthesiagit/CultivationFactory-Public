@@ -176,8 +176,7 @@
    },
    "target": {
     "text": "One creature or unattended object you can see"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.conductive_strike_0_cp_1_turn_on_weapon_or_unarmed_hit": {
    "text_sha256": "79f5dda595b0ebf3e7c1bf1b56395aba74ea2e406cf68290c86a60d652c2e5bf",
@@ -351,8 +350,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#crackling_arrow": {
    "text_sha256": "f5fdd45ace4c1024b70f96825dd4ce8c540096bdd2b511d92faaeb129a0395c5",
@@ -448,8 +446,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.crackling_arrow_charged_needle_0_cp_or_1_charge#charged_needle": {
    "text_sha256": "f5fdd45ace4c1024b70f96825dd4ce8c540096bdd2b511d92faaeb129a0395c5",
@@ -555,8 +552,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.static_guard_reaction_when_hit_in_melee_0_cp_or_1_charge": {
    "text_sha256": "3a9c94ea9622ef33e1cb9b91d8c7de7e17dbe3a4e3f77adb0cbb25b17f421573",
@@ -597,8 +593,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.ozone_reading_arc_primer": {
    "text_sha256": "7f1a8a92a695429a609f31b60f88071814c6fa5e8be4abf14a8d4cbca2af3748",
@@ -701,8 +696,7 @@
      "Conductive",
      "Charged"
     ]
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.sovereign_thunder_techniques#one_circuit_under_heaven": {
    "text_sha256": "01fd669c7b6dd2bfb689130ec0b9721a7701b0a5ee0ab804b07bc5c2e01018e5",
@@ -784,7 +778,6 @@
     "size_ft": 120,
     "centered_on_self": true
    },
-   "automation_coverage": "FULL",
    "tags": [
     "Nascent Soul"
    ]
@@ -821,7 +814,6 @@
     "amount": 1,
     "concentration": true
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "feet",
     "feet": 60
@@ -900,8 +892,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.core_circuit_storm_techniques#storm_heart_engine": {
    "text_sha256": "a034f5b4c2e8697a1b425f0a53340d8c37d9acd3f6784917299673b645dbc369",
@@ -961,8 +952,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body": {
    "text_sha256": "163bbae15f53808197e2f0baaf28bc50037760664fccb5cad955eca13f2127f6",
@@ -1106,8 +1096,7 @@
     "kind": "minutes",
     "amount": 1,
     "concentration": true
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.court_of_charged_paths_domain": {
    "activation": {
@@ -1238,8 +1227,7 @@
     "amount": 1,
     "concentration": true,
     "kind": "minutes"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.lightning.current_beyond_the_skin_chain_bolt#current_beyond_the_skin": {
    "text_sha256": "01510f5a19989ae104ecdb129033330100163cc5209c9d6473b743a24116ec74",
@@ -1266,8 +1254,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.ice.immortal_winter_crucible_glacial_architect_apex": {
    "text_sha256": "15987132a982c7e3893c5d7e3e8551ee43c2262427e00463f53e9ab4da553146",
@@ -1324,7 +1311,6 @@
      }
     }
    ],
-   "automation_coverage": "FULL",
    "activation": {
     "economy": "bonus_action",
     "requirement": null,
@@ -1582,8 +1568,7 @@
      ],
      "difficult": "hostile"
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   },
   "tianxia.talent.lightning.spark_lattice_preservation_spark_instrument_method": {
    "text_sha256": "5dd24bc9687d92fa196e915f63998ca400314b1709480aaccf672469fc5e3135",
@@ -1626,7 +1611,6 @@
    "target": null,
    "after": null,
    "min_cp_cost": null,
-   "automation_coverage": "FULL",
    "upgrades": [
     {
      "of": [
@@ -1808,8 +1792,7 @@
       }
      ]
     }
-   ],
-   "automation_coverage": "FULL"
+   ]
   }
  }
 }

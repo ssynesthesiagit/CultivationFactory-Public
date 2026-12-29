@@ -47,8 +47,7 @@
    "target": {
     "kind": "any_creature",
     "text": "One creature, object, surface, or point you can see"
-   },
-   "automation_coverage": "FULL"
+   }
   },
   "tianxia.talent.chains.chain_prison_chain_web_prison#chain_prison": {
    "text_sha256": "5a764b2d79d0d7d3b688a0fa19e9a9be48d58e3ac336bdf2b9f40b64d02dcd10",
@@ -169,8 +168,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.shackling_chain_tether_prison": {
    "text_sha256": "493748003ff53d061ee22422d07fb7468b0435407c7ab7ef723823c5e719199d",
@@ -309,8 +307,7 @@
     "amount": 1,
     "concentration": true
    },
-   "target": null,
-   "automation_coverage": "FULL"
+   "target": null
   },
   "tianxia.talent.chains.chain_utility_mastery#manacle_method": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -449,8 +446,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "2a0e68f3fc475951c126cd9314b73f66e75a587d266a3cbe4eb45ca39ee31bb2",
-   "automation_coverage": "FULL"
+   "text_sha256": "2a0e68f3fc475951c126cd9314b73f66e75a587d266a3cbe4eb45ca39ee31bb2"
   },
   "tianxia.talent.chains.heavenly_anchor_meridian_chain_lock_oath_lock_chain_prisoner_s_bell#prisoner_s_bell": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -490,8 +486,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "c538a26e2f80adca03f12bb5b1051d9567a9bd9a71f511a281dc22cf427fda8e",
-   "modifier": null,
-   "automation_coverage": "FULL"
+   "modifier": null
   },
   "tianxia.talent.flowing_river.no_center_under_heaven_absolute_deflection_apex": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -605,7 +600,6 @@
    "structure_source": "model_v2",
    "modifier": null,
    "text_sha256": "20292c4620c683855cc658edf84def6e5066aa7a19b2c78c8f91ee3fe05fac0f",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "activation": {
@@ -676,8 +670,7 @@
    },
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
-   "text_sha256": "4e792d9cf568b711429b54be50b248fc2734997d5d8756f4a8cef931b7262384",
-   "automation_coverage": "FULL"
+   "text_sha256": "4e792d9cf568b711429b54be50b248fc2734997d5d8756f4a8cef931b7262384"
   },
   "TAL_DUAL_WIELDING_CRITICAL_FOLLOW_UP": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -730,8 +723,7 @@
     "precondition": "",
     "effects": []
    },
-   "text_sha256": "25dc97d8997f7b32c177bfb481efb51ce115b4d67f6d9e777b6526f27bbfd33d",
-   "automation_coverage": "FULL"
+   "text_sha256": "25dc97d8997f7b32c177bfb481efb51ce115b4d67f6d9e777b6526f27bbfd33d"
   },
   "TAL_YIN_WOUND_THAT_REFUSES_DAWN": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -794,8 +786,7 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "modifier": null,
-   "text_sha256": "a6a5b711b154e25210f2bb7a8a116d4d761116ff6e9d737c2d8fa5b50717e756",
-   "automation_coverage": "FULL"
+   "text_sha256": "a6a5b711b154e25210f2bb7a8a116d4d761116ff6e9d737c2d8fa5b50717e756"
   },
   "tianxia.talent.pressure_points.core_meridian_arts#reversing_pulse": {
    "schema": "TianxiaFoundry.TypedMechanic.v1",
@@ -870,7 +861,6 @@
    "typing_status": "model_v2_unchecked",
    "structure_source": "model_v2",
    "text_sha256": "089e3815432902efeb459fa1bfe0812c394b8ed76cdec627ee3cf56833cc75bd",
-   "automation_coverage": "FULL",
    "answers": [
     {
      "name": "Reversing Pulse",
@@ -1001,7 +991,6 @@
    "once": "round",
    "once_group": "TAL_YIN_SPENDING_A_WANING_MARK",
    "text_sha256": "bb4d0f2c618e94353df7bb765641d5b7f59230466ad937be8f8a0f4c5f9441f7",
-   "automation_coverage": "FULL",
    "use_limit": "once_per_round",
    "optional": true,
    "answers": [
@@ -1090,8 +1079,7 @@
     "amount": null,
     "concentration": false,
     "kind": "instant"
-   },
-   "automation_coverage": "FULL"
+   }
   }
  }
 }

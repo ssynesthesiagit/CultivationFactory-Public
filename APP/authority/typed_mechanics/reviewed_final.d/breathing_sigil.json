@@ -33,7 +33,6 @@
    "duration": {
     "kind": "until_removed"
    },
-   "automation_coverage": "FULL",
    "range": {
     "kind": "self"
    }

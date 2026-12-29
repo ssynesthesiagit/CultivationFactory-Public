@@ -467,7 +467,7 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
                               # Typed range is projectile delivery; catalog range also stores melee reach.
                               "object_melee": typed.get("range_ft") is None, "object_weapon_group": group,
                               "object_weapon": dict(typed.get("weapon") or {}), "object_weapon_source": source, "mundane": typed.get("mundane"), "numbers": dict(typed.get("numbers") or {}),
-                              "duration": {"kind": "instant"}, "riders": [], "source": "wall_attack"},
+                              "duration": {"kind": "instant"}, "source": "wall_attack"},
                     "expected_damage": value, "any_cell": True, "ai_empty_area_filter": False, "wall_attack": True, "basic": True}))
     out.extend(paid_attacks(info, out[-1], group))
     owned = info.get("owned_ids") or []
@@ -476,7 +476,7 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
             out.append(ActionDefinition(
                 source_definition_id=f"action:typed.{info['short']}.{key}", display_name=label, owner_id=info["actor_id"],
                 economy=EconomyKind.NONE, resolution_kind="TYPED", target_kind=kind, range_ft=120 if kind == "CELL" else None,
-                parameters={"typed": {"effects": [{"type": key}], "numbers": info["numbers"], "duration": {"kind": "instant"}, "riders": []},
+                parameters={"typed": {"effects": [{"type": key}], "numbers": info["numbers"], "duration": {"kind": "instant"}},
                             "expected_damage": 0, "player_only": True, **({"any_cell": True} if kind == "CELL" else {}), "wall_plan": key}))
     return out or None
 
@@ -915,6 +915,22 @@ def repair(ctx: Any, eff: dict[str, Any]) -> None:
             run_effects(ctx, eff["whole"])
         return
     if not amount:
+        return
+    if name := eff.get("transfer"):
+        gates = zones.owned(engine, ctx.actor, name)
+        def choose(prompt, choices):
+            labels = {z.zone_id: z.trigger_profile["name"] for z in choices}
+            return ask(engine, ctx.intent, checkpoint_id(engine, "repair", ctx.source, prompt), ctx.actor,
+                       "choice:needle.repair", list(labels), labels=labels, prompt=prompt)[0]
+        damaged = [z for z in gates if z.trigger_profile.get(WALL_KEY)]
+        if damaged and len(gates) > 1:
+            target = engine.state.zones[choose("Mend which structure?", damaged)]
+            donor = engine.state.zones[choose("Take HP from which structure?", [z for z in gates if z != target])]
+            cap = min(amount, target.trigger_profile[WALL_KEY], hit_points_left(donor, donor.center))
+            hp = int(ask(engine, ctx.intent, checkpoint_id(engine, "repair", ctx.source, "hp"), ctx.actor,
+                "choice:needle.repair", [str(i) for i in range(cap, 0, -1)], prompt="How many HP?")[0])
+            mend(engine, target, hp)
+            _damage(engine, donor, donor.center, hp, ctx.source, "transfer")
         return
     if eff.get("of") == "struck":
         zone, dealt = engine._struck

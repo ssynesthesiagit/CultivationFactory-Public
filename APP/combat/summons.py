@@ -104,7 +104,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
         typed = {"effects": [{"type": "attack", "attack_kind": "natural", "count": strikes, "on_hit": on_hit, "on_miss": []}],
                  "numbers": numbers, "weapon": {"ability_modifier": bonus, "damage": {"count": count, "sides": sides, "modifier": bonus},
                                                  "damage_type": kinds[0], "damage_types": kinds},
-                 "duration": {"kind": "instant"}, "range_ft": None, "riders": [], "source": source_id}
+                 "duration": {"kind": "instant"}, "range_ft": None, "source": source_id}
         expected = (count * (sides + 1) // 2 + bonus) * strikes
         for improvement in extra:
             if state := improvement.get("owner_numbers"):
@@ -131,7 +131,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
             parameters={"typed": {**({"area": special["area"]} if special.get("area") else {}), "effects": json.loads(json.dumps(special.get("effects") or [special["effect"]])),
                                   "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"],
                                               **{key: _value(value, names) for key, value in (special.get("numbers") or {}).items()}}, "weapon": None,
-                                  "duration": {"kind": "instant"}, "range_ft": special.get("range_ft"), "riders": [], "source": source_id},
+                                  "duration": {"kind": "instant"}, "range_ft": special.get("range_ft"), "source": source_id},
                         "expected_damage": 0, "player_only": True, **dict(special.get("parameters") or {})}))
     reactions = []
     guard = next((row["guard"] for row in extra if row.get("guard")), None)
@@ -146,7 +146,7 @@ def _creature_bundle(*, owner_id: str, short: str, entity_id: str, group: str, c
             parameters={"typed": {"effects": [{"type": "condition", "condition": "guarding", "applies_to": "self",
                                                "expires_on": "START_OF_SELF_NEXT_TURN"}],
                                   "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]}, "weapon": None, "duration": {"kind": "instant"},
-                                  "riders": [], "source": "tianxia.talent.death.deathless_guard_corpse_command"}, "expected_damage": 0}))
+                                  "source": "tianxia.talent.death.deathless_guard_corpse_command"}, "expected_damage": 0}))
         reactions.append({"block": "generic", "feature_id": "tianxia.talent.death.deathless_guard_corpse_command", "name": "Deathless Guard", "kind": "ally_damaged",
                           "costs": [], "range_ft": int(guard.get("range_ft") or 5), "requires_condition": "condition:typed.guarding",
                           "numbers": {"pb": pb, "cl": cl, "key_mod": names["key"]},
@@ -908,7 +908,7 @@ def owner_actions(bundle_summons: list[dict[str, Any]], *, owner_id: str, short:
             # own_card_text: the command names its own text (combat/action_text.py); "source" is the summoning talent,
             # kept for engine tracing, and must not be printed as this button's card.
             parameters={"typed": {"effects": [{"type": "command_summons", "group": key}, *record.get("on_command", ())], "numbers": numbers, "weapon": None,
-                                  "duration": {"kind": "instant"}, "riders": [], "source": record["source"], "own_card_text": True},
+                                  "duration": {"kind": "instant"}, "source": record["source"], "own_card_text": True},
                         # The whole group acts on one command (five Corpse Servants valued as one
                         # lost every turn to a single Bonded Spirit and stood Dodging all fight).
                         "summon_command": key,
