@@ -57,7 +57,7 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 - **Iron Courtesy:** Wis/Cha check on first meeting a spirit to avoid accidentally tripping its most obvious Taboo for the scene.
 - **Minor Spirit Agreements:** Maintain **`PB` local minor agreements** (1/LR each for a district rumor, intruder warning, safe passage, omen, or trail clue).
 - **Shared Senses *(Action, 1 mile; Conc 1 min at Foundation; no self-blinding at Core)*:** See and hear directly through a bonded spirit.
-- **Spirit Intercession *(Reaction within 30 ft)*:** Impose **Disadvantage** on an attack targeting your spirit, vessel, or shrine (spend 1 CP or gain 1 Strain if it still hits).
+- **Spirit Intercession *(Reaction, 30 ft)*:** Impose Disadvantage on an attack against an ally (on hit spend 1 CP or gain 1 Strain).
 - **Spirit Recall *(Bonus Action, 60 ft; 120 ft Foundation; 300 ft Core)*:** Instantly pull a willing bonded spirit back into its vessel or your side without Opportunity Attacks.
 - **Spirit Speech & Vessel Mark:** Communicate across language barriers via impressions (use key ability on 1 social check vs Read spirits); spend 10 min + 1 CP to consecrate any object, blade, mask, or shrine as a durable **Spirit Vessel**.
 
@@ -76,10 +76,10 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 - **Spirit-Ridden Weapon:** Host a willing spirit inside a weapon, shield, or armor—channeling item-bound Nature Expressions directly through your strikes.
 - **Oath Written in Incense:** Swear a formal **Oath** with a Covenant spirit—while upheld, reduce **Bond Strain by 1** after every Long Rest and gain `+1` to its Save DC.
 - **Bind the Violent Ghost, Break the Cruel Seal & Punishing Seal *(Restricted)*:** Advantage binding spirits that attacked you unprovoked; Action Cultivation Check to loosen another binder's cruel seal for 1 min; Reaction to jolt a disobeying bound spirit for **`1d8 + key mod` Psychic or Force damage** (`+1` Strain).
-- **Independent Counsel *(1/SR)*:** Add `+PB` (or `+PB/2` if proficient) on a check in your spirit's domain.
+- **Independent Counsel *(1/fight)*:** Add `PB` to a check (half if trained).
 - **Shrine Anchor:** Anchor a bonded spirit to a 1-mile shrine.
-- **Sympathetic Vessel *(Reaction, 1 CP)*:** Grant your hosted spirit Advantage vs banishment/hostile binding (or impose Disadvantage on the hostile check).
-- **Warding Name *(Reaction, 1 CP)*:** Call a spirit's Warding Name to resist forced dismissal, banishment, or trapping beyond a boundary.
+- **Sympathetic Vessel *(Reaction, 1 CP)*:** You or your spirit within 120 ft resist possession or banishment with Advantage.
+- **Warding Name *(Reaction, 1 CP)*:** A spirit within 120 ft rerolls against possession, banishment or forced movement.
 
 ---
 
@@ -106,7 +106,7 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 - **Avatar Hosting *(Sovereign Form, Bonus Action or Action, Conc 1 min, 5 CP)*:** Merge seamlessly with a willing Major Spirit Bond as one radiant/terrifying Avatar:
   - **Fly 60 ft (Hover)** (or spirit's signature movement), **+3 AC**, **Resistance to 2 Nature damage types + B/P/S**, and unleash **1 Major Nature Expression per turn** as a **Bonus Action** without separate commands.
   - Gain **Advantage** on saves against mental/spiritual control and deal **`+3d10` Nature damage** once per turn.
-- **Spirit Domain: Court Between Breaths *(Action, 60-ft Emanation, Conc 1 min, 5 CP)*:** Spirits become visible, your bonded spirits manifest free, hostile spirits have Disadvantage possessing or resisting exorcism, and enemies starting inside take **`4d8` Psychic/Radiant/Nature** spirit-pressure.
+- **Spirit Domain: Court Between Breaths *(Action, 60-ft Emanation, Conc 1 min, 5 CP)*:** Reveal spirits. Allies resist possession outright. Use *Manifest the Spirit Nature* free once a turn. Foes start turns inside taking **`4d8` Psychic/Radiant/Nature**.
 - **Sovereign Nature Expression:** Teach a bonded spirit **1 Core Formation talent** from its active Nature Aspects (or a Nascent expression for a Great Spirit avatar with GM approval).
 - **Great Spirit Covenant:** Enter a solemn covenant with an ancient mountain god, ancestor sovereign, or city tutelary spirit—gaining a lesser avatar as a Major Bond, a sacred Shrine Anchor, or 1 campaign-level divine answer.
 - **Ninefold Spirit Court:** Hold **3 Major Bonds** and **`2 × PB` Minor Agreements**; 1/LR perform a 10-min rite to guard a sect hall, scout an entire valley, or guide refugees cleanly through haunted lands.
@@ -124,7 +124,7 @@ Call a bonded spirit to unleash one of its **Spirit Nature Expressions** (starti
 Choose one willing Major Spirit Bond—your bond transcends mastery, hosting, or servitude into true dual sovereignty:
 - You and the spirit each swear an Oath; while both hold, **Bond Strain drops by 1 every Long Rest** and **cannot reach Crisis (3)** from ordinary combat overuse.
 - **Dual Dao Convergence (1/Short Rest, No Action):** When you or your spirit takes an Action, the other immediately acts **simultaneously** (unleashing a full Nature Expression or attack at **-3 CP**, min 0) and both of you gain **Immunity to banishment, possession, and forced separation** until the end of your next turn.
-- Once per week, if either you or your spirit would be **killed or erased**, the other absorbs half the shock—leaving **both alive at `50 HP`** in a burst of shared Nature Qi centered on the threatened partner (**`12d10` Nature damage** to enemies within 30 ft, Constitution save for half).
+- Once per week, when you or your spirit would fall to 0 HP, the fallen partner keeps **50 HP** and the other heals **50 HP**. Foes within 30 ft of the fallen take **`12d10` Nature** (Constitution save for half).
 
 ---
 

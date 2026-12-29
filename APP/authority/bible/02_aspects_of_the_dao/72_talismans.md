@@ -74,12 +74,12 @@ Roll an Intelligence/Calligrapher's check to read any visible talisman, ward tag
 - **Advanced Talisman Crafting *(Realm Evolution)*:** Craft **Uncommon and Rare** talismans, and reverse-engineer found Common/Uncommon tags in 8 hours (`DC + 2`).
 - **Battle Stroke Scripture *(Bonus Action, 1 min, 3 CP)*:** Cast **Emergency Stroke** as a **Bonus Action** for 1 minute.
 - **Reusable Talisman:** Craft **reusable jade talismans** storing Common or Uncommon formulae (1 charge/dawn; max `PB` maintained).
-- **Talisman Recall *(Bonus Action, 120 ft, 1 CP)*:** Whisk your crafted talisman back to your hand (Str save if held by an enemy).
-- **Remote Activation:** Activate any of your crafted talismans remotely within **60 feet** (Wis save if worn by an unwilling foe).
+- **Talisman Recall *(Bonus Action, 1 CP)*:** Call your crafted talisman back to your hand from up to 120 ft, or a sketched Common tag.
+- **Remote Activation:** Use your touch talismans at **60 ft**, even on foes.
 - **Binding Talisman *(Uncommon Formula, Action, 30 ft or thrown 20/60 ft)*:** Str save or **Restrained** for 1 minute (repeat Str save at end of turn; `-10 ft` Speed on save).
 - **Ghost-Warding Talisman *(Uncommon Formula, Action/Triggered, Touch, 1 hour)*:** Undead, ghosts, and possessing spirits have Disadvantage on attacks/possession vs the warded door, weapon, or ally (`+2d8` Radiant burn if they strike it).
 - **Qi Storage Talisman *(Uncommon Formula, Bonus Action, Touch)*:** Store up to **`PB` CP** during crafting—activating restores that CP to the bearer.
-- **Talisman Array *(1-min setup, 15-ft radius, 3 CP + up to PB talismans)*:** Choose one mode: **Reinforced Effect** (same family; consume supporting tags when one triggers for one boost per supporting tag—`+1` damage die, `+1` healing die, `+5 ft` radius, `+1` round duration, `+1` stored Save DC [max `+2`], `+30 ft` range, or Disadvantage on one target's first save) or **Layered Array** (up to three compatible talismans from different families, resolving each once in an order chosen when built).
+- **Talisman Array *(1-min setup, 15-ft radius, 3 CP + up to PB talismans)*:** **Reinforced Effect:** Spend supporting tags for an extra damage or healing die, `+5 ft` radius, `+1` Save DC (max `+2`), `+30 ft` range or Disadvantage on one target's first save. **Layered Array:** Fire up to three different talismans together in your chosen order.
 - **Formula Copyist:** Halve copying time and gain Advantage spotting trapped or tampered formulae.
 
 ---
@@ -134,7 +134,7 @@ Use *Emergency Stroke* to write a known Common formula that takes an Action or B
 
 ### The Last Stroke Is a Door *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 120 ft | **Cost:** 12 CP
-Unfold one prepared Action talisman into a 40-foot-long, 20-foot-high *Talisman Wall* with `10 × CL` HP. It lasts 1 minute. The first time each ally touches it, that ally may pass through and regain `6d10` HP. When the wall breaks or expires, activate the original talisman from any point along the wall for free, then expend it normally.
+Fold a prepared Action talisman into a **40-by-20-ft wall** (AC 15, `10 × CL` HP) for 1 minute. It is Difficult Terrain for enemies. Each ally heals `6d10` HP on first entry. When the wall breaks or expires, the talisman fires from it for free.
 
 ---
 

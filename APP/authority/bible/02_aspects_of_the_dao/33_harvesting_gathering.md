@@ -70,7 +70,7 @@ Preserve up to **`PB + key mod`** Lots against spoilage: **7 days** (Mortal), **
 ### Beast-Core Dressing, Hazardous Harvest & Spirit-Sealing Wax
 **Prerequisite:** CL 5+
 - **Beast-Core Dressing (*Simple Beast Dressing*):** Extract Uncommon (DC 15) and Rare (DC 18) beast cores, monster galls, spirit bones, and venom pearls from slain magical beasts.
-- **Hazardous Harvest (1 CP/Stamina):** Gain **Resistance** to one site/creature elemental or poison hazard during a harvest or battle against that creature type (1 minute).
+- **Hazardous Harvest (1 CP/Stamina):** Gain **Resistance** to Acid, Cold, Fire, Lightning or Poison for 1 minute.
 - **Spirit-Sealing Wax:** Seal Common/Uncommon spiritual Lots to double duration, repair minor Bruised Lots, or mask their aura/scent.
 - **Hidden Herb Scent:** Detect direction of spirit herbs/materials within **120 feet** (**1 mile** on a 10-minute survey).
 - **Ingredient Compatibility:** Tag a Lot's optimal use (Alchemy, poison, talisman ink, forging) granting **`+1`** on its first check in that category.
@@ -111,7 +111,7 @@ Preserve up to **`PB + key mod`** Lots against spoilage: **7 days** (Mortal), **
 - **Heavenly Material Recognition:** Identify Legendary and Secret materials (dragon blood jade, phoenix ash, star dew, tribulation wood) and read the exact karmic or guardian price required to claim them.
 - **Sovereign Clean Cut (*Jade Knife*, 8 CP):** On Very Rare/Legendary harvests, success creates a **Pure Lot**, beat-by-5 creates a **Perfect Lot**, fail by ≤ 5 still yields a **Normal Lot**, and deep failure lets you spare the source unharmed.
 - **Sovereign Beast Dressing (*Beast-Core Dressing*):** Safely carve Very Rare/Legendary beast cores, dragon scales, and spirit marrow (DC 22+, Pure on beat-by-5).
-- **Sovereign Harvester's Focus (Bonus Action, 8 CP, 1 min, 1/LR):** Enter apex wilderness-harvest clarity (grounded mountaineer's stride—no flight): **`+20 ft` Speed**, **Climb & Swim Speed equal to Speed**, **Immunity** to natural/environmental hazards and Difficult Terrain, **Resistance** to Poison/Acid/Necrotic, auto-*Read the Sign* on all visible foes within 60 ft (`+4d8` bonus damage on first hit per turn), and *Harvester's Anatomical Cut* costs **1 CP**.
+- **Sovereign Harvester's Focus (Bonus Action, 8 CP, 1 min, 1/LR):** Gain **+20 ft Speed**, Climb and Swim at full Speed, ignore Difficult Terrain and resist Acid, Cold, Fire, Lightning, Necrotic and Poison. Against foes within 60 ft, deal `+4d8` on your first hit each turn and use *Harvester's Anatomical Cut* for **1 CP**.
 
 ### Secret-Realm Expeditions & Grand Preservation
 **Prerequisite:** CL 15+

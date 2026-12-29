@@ -186,7 +186,8 @@
          ],
          "on_success": []
         }
-       ]
+       ],
+       "is": "breath_dependent"
       }
      ]
     }
@@ -1514,6 +1515,16 @@
           "repeat_save": {
            "ability": "WIS",
            "when": "end"
+          },
+          "condition_data": {
+           "rule": {
+            "loses_senses": [
+             "blindsight",
+             "tremorsense",
+             "spiritual_sense",
+             "scent"
+            ]
+           }
           }
          }
         ],

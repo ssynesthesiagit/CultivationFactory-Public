@@ -68,8 +68,8 @@ Whip a cutting lash of pressurized sand from yourself or any Sand Terrain/Source
 - **Sand Needle Volley *(Action, 90 ft, 1 CP)*:** Target up to **3 enemies** within 10 feet of Sand Terrain: Dex save (`3d8` Piercing, half on save; `5d8` CL 10) + `-10 ft` Speed until your next turn.
 - **Glass Edge Scripture:** Your Scouring talents may deal **Slashing or Piercing**; damaging a Buried foe coats it in razor glass so its first 5+ ft move deals **`PB + key mod` Piercing**.
 - **Dune Wall *(Action, 60 ft, 30 ft long × 10 ft high, Conc 1 min, 1 CP)*:** Packed dune granting **Three-Quarters Cover** whose spaces count as Deep Sand Terrain.
-- **Desert Skin Method *(Bonus Action, 1 min, 1 CP)*:** Gain **Fire Resistance** vs heat/mundane flame, Advantage vs heat/thirst Exhaustion, and ignore hostile Sand Terrain.
-- **Sand Mirror Mirage *(Bonus Action, 1 CP)*:** Attack rolls against you have **Disadvantage** until your next turn while near Sand Terrain or bright heat/dust.
+- **Desert Skin Method *(Bonus Action, 1 min, 1 CP)*:** Gain **Fire Resistance** and Advantage vs Exhaustion. Ignore Sand Terrain.
+- **Sand Mirror Mirage *(Bonus Action, 1 CP)*:** Until your next turn, attacks against you have **Disadvantage**.
 - **Sand Burrow Step *(Bonus Action, 1 CP)*:** Sink into Sand Terrain and emerge **30 feet** away on another sand/dust/earth patch (no Opportunity Attacks).
 - **Thousand-Grain Grip *(Reaction, 0 CP)*:** When a Buried foe tries to escape or move 5+ feet, impose **Disadvantage** on its check/save and deal **`PB + key mod` Slashing** if it fails.
 
@@ -88,7 +88,7 @@ A moving desert court of singing dunes and mirages surrounds you:
 - **Dune Sea Advance *(Bonus Action, 90 ft, 1 CP)*:** Surge up to **6 Sand Terrain squares** **30 feet** through enemies—Str save or **`3d8` Bludgeoning/Slashing** + pushed **10 feet** + **Buried**.
 - **Glass Prison *(Action, 60 ft, Conc 1 min, 2 CP)*:** Flash-fuse sand around a Buried/Deep-Sand target: Dex save or **Restrained** inside razor glass, taking **`3d8` Piercing damage (minimum `CL` Piercing, no save)** at the start of each turn and the first time each turn it attacks, casts, or attempts to escape (AC 15, `8 × CL` HP to shatter).
 - **Erosion Scripture *(Action, 90 ft, 2 CP)*:** Grind stone, armor, weapons, or Barriers—deal **`6d8` Slashing** (double vs structures/Barriers, ignoring nonmagical Resistance), corrode an enemy's armor/shield by **`-2 AC`** until the end of your next turn (Con save), OR use **Anchor Scour** (roll a Cultivation Check against a formation anchor, Barrier surface, or ongoing terrain effect; on a success, suppress one 5-foot section or one minor anchor benefit until the start of your next turn).
-- **Sand Clone Decoy *(Bonus Action, 30 ft, 1 CP)*:** Raise a sand silhouette—if an attack misses you, redirect it onto the decoy, shift **15 feet** freely, and burst the decoy into **Storming Sand**.
+- **Sand Clone Decoy *(Bonus Action, 1 CP)*:** On the first miss against you before your turn, burst into **Storming Sand** in your space and shift **15 feet** freely.
 - **Devouring Dune Mouth *(Action, 90 ft, 15-ft radius, Conc 1 min, 3 CP)*:** Enemies entering/starting turn make a Str save or are pulled **10 feet** inward, **Buried**, and take **`4d8` Bludgeoning**; as a **Bonus Action** each turn while active, compress the dune to force every Buried enemy inside to repeat the Str save or take **`3d8` Bludgeoning**.
 - **Sand Memory Witness *(10-min Ritual, 1 CP)*:** Ask up to **3 questions** about physical events that disturbed a 30-ft cube of sand/dust within the last 24 hours.
 - **Glass Mirage Reflection *(Reaction, 2 CP)*:** When targeted by an attack/single-target technique near Sand Terrain, Wis save or the attack strikes a mirage 10 feet away and **misses automatically**.
@@ -100,7 +100,7 @@ A moving desert court of singing dunes and mirages surrounds you:
 ### Sand-Sovereign Incarnation *(Desert Architect Apex — Dune Burrower)*
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 5 CP | **1/Long Rest**
 Your body becomes a flowing monarch of golden dunes and obsidian glass (subterranean & dune-wave mastery—no arbitrary sky-flight):
-- **Burrow 60 ft** through sand, dirt, and stone (with **Tremorsense 90 ft**), **+20 ft Speed** gliding across dunes, **+3 AC**, and **Resistance to B/P/S and Fire damage**.
+- Gain **Burrow 60 ft** through sand, dirt and stone, **Tremorsense 90 ft**, **+20 ft Speed**, **+3 AC** and **Resistance to B/P/S and Fire damage**.
 - **Scouring Hand** deals **`5d10 + key mod` Slashing/Piercing**, targets **two enemies** per Action, and erodes **`−1 AC`** until your next turn.
 - Spaces within **15 feet** of you automatically become **Storming Sand Terrain** (enemies starting turn inside take **`3d8` Slashing** and are **Buried** on a failed Str save).
 - Once per round when hit, dissolve partially into grains to **halve the damage** and shift **15 feet** freely.

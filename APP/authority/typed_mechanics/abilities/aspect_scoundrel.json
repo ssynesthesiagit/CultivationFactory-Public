@@ -2095,7 +2095,48 @@
    "amount": null,
    "concentration": false
   },
-  "effects": []
+  "effects": [
+   {
+    "type": "choose_effects",
+    "name": "Hidden Tool Cache",
+    "count": 1,
+    "options": [
+     {
+      "label": "Grappling hook: 10 extra feet",
+      "effects": [
+       {
+        "type": "speed",
+        "flat": 10,
+        "applies_to": "self",
+        "duration": "until_end_of_turn"
+       }
+      ]
+     },
+     {
+      "label": "Padded sleeve: temporary HP",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "formula": "pb",
+        "applies_to": "self"
+       }
+      ]
+     },
+     {
+      "label": "Smoke pellet: step 5 feet freely",
+      "effects": [
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 5,
+        "no_oa": true,
+        "label": "Smoke pellet"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "tianxia.talent.scoundrel.hide_in_the_opening": {
   "activation": {

@@ -143,7 +143,7 @@ When you or an ally rolls damage with a marked weapon, reroll up to `PB` damage 
 
 ### Unmake by Knowing & Ring-Test the Artifact
 **Prerequisite:** CL 10+
-- **Unmake by Knowing (Action, 2 CP + 1 Mark):** On a workpiece you analyzed with *Read the Flaw*, win Smith's Tools vs target DC to deal **`7d8` Force damage** (to Constructs/Barriers/objects) and **suppress one non-artifact magical property** until the end of your next turn (or end of scene on unattended gear).
+- **Unmake by Knowing (Action, touch, 2 CP + 1 Forge Mark):** Deal **`7d8` Force** to an object or Barrier. Against a foe, beat its Save DC with Smith's Tools to suppress an item until your next turn ends and deal that damage if it's a Construct.
 - **Ring-Test the Artifact (2 CP):** *Read the Flaw* on an artifact or spirit weapon reveals three deep properties (strongest role, what angers/pleases it, curses, or dormant spirit state).
 - **Dragon-Bellows Method (*Furnace Discipline*, CL 12+):** Shift controlled forge heat between **Clean Flame** (Advantage on checks to clear impurity, rust, poison residue, or corruption from a workpiece), **Hungry Flame** (halve mundane forging time, though a failed check adds a flaw), **Quiet Flame** (forge without noticeable smoke, sparks, or noise past 10 feet), or **Roaring Flame** (`+2d8` Fire damage on your next *Forge-Strike* or *Set Edge* hit).
 - **Anvil Remembers the Disciple (*Apprentice's Anvil*):** Training 1 hour with an ally grants them one free `+PB` bonus to an attack, check, or damage reduction that day.
@@ -177,7 +177,7 @@ Read and strike the hidden seam of a creature's gear, Construct, Formation, Barr
 
 ### The First Hammer That Named Iron *(Immortal Craft & Sundering Miracle)*
 **Prerequisite:** CL 17+, *Incarnation of the Living Forge*, *Ring-Test the Artifact*, forge inheritance scripture | **Action (combat) or 8-Hour Rite (craft)** | **Cost:** 10 CP | **Use Limit:** Once per week
-- **In Combat (60-ft Forge-Wave):** Strike the anvil of the world—every enemy within 60 feet makes a Constitution save: **Fail** = **`16d10` Force/Fire damage** (Constructs and Barriers take **`18d10`**, ignoring Resistance/Immunity), non-artifact Barriers shatter instantly, and worn/held non-artifact weapons or armor suffer **`−3` AC / `−3` attack** until repaired. Simultaneously, every allied weapon within 60 feet gains **+3** and ignores Resistance for 1 minute.
+- **In Combat (60-ft Forge-Wave):** Shatter Barriers. Enemies within 60 ft save (Constitution) or take **`16d10` Force/Fire** (**`18d10`** through Resistance and Immunity for Constructs) and suffer **−3 AC and attack** until repaired. Allies in the wave gain **+3 to attacks and damage** and ignore Resistance for 1 minute.
 - **In Crafting (GM-gated story milestone):** Permanently bestow **Perfect Temper** (elevate an item's tier), **Reforging of Broken Fate** (restore a shattered/dishonored treasure), **Birth-Cry of the Item Spirit**, or **Sever the False Shape** (purge a major curse or corruption).
 
 ---

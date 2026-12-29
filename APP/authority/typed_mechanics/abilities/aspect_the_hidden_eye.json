@@ -292,6 +292,127 @@
            "kind": "hours",
            "amount": 24
           }
+         },
+         {
+          "type": "rider_menu",
+          "id": "characteristics",
+          "label": "Characteristics",
+          "count": 2,
+          "options": [
+           {
+            "id": "ac",
+            "label": "Armor Class",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "ac"
+              ]
+             }
+            ]
+           },
+           {
+            "id": "wounds",
+            "label": "HP tier",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "wounds"
+              ]
+             }
+            ]
+           },
+           {
+            "id": "saves",
+            "label": "Highest / lowest save",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "saves"
+              ]
+             }
+            ]
+           },
+           {
+            "id": "defenses",
+            "label": "Damage defenses",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "defenses"
+              ]
+             }
+            ]
+           },
+           {
+            "id": "speeds",
+            "label": "Speeds",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "speeds"
+              ]
+             }
+            ]
+           },
+           {
+            "id": "creature_type",
+            "label": "Creature type",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "creature_type"
+              ]
+             }
+            ]
+           },
+           {
+            "id": "systems",
+            "label": "Active school",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "systems"
+              ]
+             }
+            ]
+           },
+           {
+            "id": "attack",
+            "label": "Primary attack mode",
+            "effects": [
+             {
+              "type": "read_creature",
+              "applies_to": "target",
+              "facts": [
+               "attack"
+              ]
+             },
+             {
+              "type": "mark",
+              "mark": "Primary Attack Mode",
+              "applies_to": "target",
+              "duration": {
+               "kind": "hours",
+               "amount": 24
+              }
+             }
+            ]
+           }
+          ]
          }
         ]
        }
@@ -1215,6 +1336,127 @@
              "kind": "hours",
              "amount": 24
             }
+           },
+           {
+            "type": "rider_menu",
+            "id": "characteristics",
+            "label": "Characteristics",
+            "count": 2,
+            "options": [
+             {
+              "id": "ac",
+              "label": "Armor Class",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "ac"
+                ]
+               }
+              ]
+             },
+             {
+              "id": "wounds",
+              "label": "HP tier",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "wounds"
+                ]
+               }
+              ]
+             },
+             {
+              "id": "saves",
+              "label": "Highest / lowest save",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "saves"
+                ]
+               }
+              ]
+             },
+             {
+              "id": "defenses",
+              "label": "Damage defenses",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "defenses"
+                ]
+               }
+              ]
+             },
+             {
+              "id": "speeds",
+              "label": "Speeds",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "speeds"
+                ]
+               }
+              ]
+             },
+             {
+              "id": "creature_type",
+              "label": "Creature type",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "creature_type"
+                ]
+               }
+              ]
+             },
+             {
+              "id": "systems",
+              "label": "Active school",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "systems"
+                ]
+               }
+              ]
+             },
+             {
+              "id": "attack",
+              "label": "Primary attack mode",
+              "effects": [
+               {
+                "type": "read_creature",
+                "applies_to": "target",
+                "facts": [
+                 "attack"
+                ]
+               },
+               {
+                "type": "mark",
+                "mark": "Primary Attack Mode",
+                "applies_to": "target",
+                "duration": {
+                 "kind": "hours",
+                 "amount": 24
+                }
+               }
+              ]
+             }
+            ]
            }
           ]
          }

@@ -174,7 +174,7 @@ Choose an enemy inside one of your Edicts or bearing one of your Curse Words. It
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Fortune-Tempered Body *(Body Refining, requires Insight)*:** Use your Body Refining key ability and Stamina; express Fate strictly as impossible body reflexes, lucky glancing wounds, and survival twists.
-- **Mandate-Bound Astrologer:** Cannot use Curse talents except against oathbreakers, attackers of your institution, or lawful targets. **Benefit:** Reduce CP cost of *Sense the Ledger*, *Bound Edict*, *Consecrated Ground*, and *Golden Road* by **1 CP** (min 1) for sworn charges.
+- **Mandate-Bound Astrologer:** Reserve Curse, Harm, Binding and Open/Close Words for lawful targets. **Benefit:** *Sense the Ledger*, *Bound Edict*, *Consecrated Ground* and *Golden Road* cost **1 CP** less (min 1).
 - **Severed Ledger Heretic:** Cannot learn ally Auspices, *Purity Edict*, *Undo Harm*, *Soothe Word*, or *Golden Road*. **Benefit:** Foes failing saves vs your Curse talents lose 5 ft Speed and **cannot take Reactions** until your next turn.
 
 ---

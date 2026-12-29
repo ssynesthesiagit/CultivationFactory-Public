@@ -41,7 +41,7 @@ Make a **Hunger Check** (DC 12 Common / 15 Notable / 18 Mighty; `+2` Corrupted):
 
 ### Digestive Mantle
 **Bonus Action** | **Duration:** 1 minute | **Cost:** 1 CP + 1 Satiety
-Ignite stored Satiety into a tailored combat state: gain **`2 × PB + key mod` Temporary HP** plus **one basic Mantle benefit** matching the meal's source:
+Ignite stored Satiety to gain **`2 × PB + key mod` Temporary HP** and choose **one basic Mantle benefit**:
 - **Beast Strength:** Advantage on Athletics/STR checks and **`+1d6` bonus melee/unarmed damage** (`+2d6` CL 10, `+3d6` CL 15; 1/turn).
 - **Thick Hide:** Reduce incoming physical damage by **`PB`** (`2 × PB` at CL 5 with Bone Satiety) once per round.
 - **Predator Step:** **`+10 ft` Speed**, ignore nonmagical difficult terrain, and add **`+PB` damage** once per turn after moving at least 10 feet toward a target.
@@ -78,7 +78,7 @@ Ignite stored Satiety into a tailored combat state: gain **`2 × PB + key mod` T
 ## Core Formation Realm Talents (CL 10+)
 
 - **Hundred-Flavour Mantle & Three-Course Battle Body *(Mantle)*:** Spend `+1` Satiety on activation to run a primary + 2-round secondary Mantle benefit (*Hundred-Flavour*); Bonus Action + 1 Satiety mid-fight to swap Mantle benefits and gain `PB` Temp HP (`PB`/LR, *Three-Course*).
-- **Devour the Venom, Keep the Fang *(Mantle)*:** Venom/acid/corrupted Satiety grants Resistance to Acid, Poison, or Necrotic (Reaction + 1 CP extends it and grants `PB` Temp HP).
+- **Devour the Venom, Keep the Fang *(Mantle)*:** Venom Satiety grants Acid, Poison or Necrotic Resistance (Reaction + 1 CP to resist all three until the end of your next turn and gain `PB` Temp HP).
 - **Predator-King Digestion *(Beast-Course)*:** *Predator Step* adds full Climb or Swim Speed, and once per Mantle add **`+3d8` damage** on a hit against a Bloodied foe.
 - **Cauldron Stomach, Feast After the Hunt, Demon Meat Without Madness & Inner Banquet Furnace:** `+2` max Satiety + carry 1 over Long Rest (*Cauldron Stomach*); mark slain monsters within 60 ft for `-1 CP` / Advantage (*Feast*); cut demon-beast Impurity by 1 and mask visible demonic signs (*Without Madness*); 3 CP Short Rest banquet grants `PB` allies **`2 × PB` Temp HP** and CON save Advantage (*Inner Banquet*).
 
@@ -133,7 +133,7 @@ If the damage matches an *Elemental Gut* type, gain Resistance to it for this hi
 
 ### The Last Course Bites *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** Melee reach | **Cost:** 10 CP
-End your *Digestive Mantle* early to make a melee Cultivation Attack. On a hit deal `30d10` Acid or Force damage. For each different basic Mantle benefit you gave up, choose a different effect until your next turn. Halve the target's Speed, strip its Reactions or give it Disadvantage on attacks. On a miss recover one Satiety of your choice spent on that Mantle.
+End your *Digestive Mantle* early to make a melee Cultivation Attack. On a hit deal `30d10` Acid or Force damage. For each different basic benefit you gave up, choose one until your next turn: halve the target's Speed, strip its Reactions or give it Disadvantage on attacks. On a miss recover 1 Satiety spent on that Mantle.
 
 ---
 

@@ -29,7 +29,7 @@
 
 ### Celestial Orientation & Draw the Star Line
 - **Celestial Orientation:** Passively know if you have a valid Sky Reference, whether the sky is distorted/false, and the direction of your nearest Star Anchor within 1 mile (10-min ritual, 1 CP: detailed astral reading for 8 hours).
-- **Draw the Star Line (Bonus Action, 30 ft, 1 CP):** Link yourself to a Star Anchor, marked target, or open-sky square—making it **Aligned** until turn end and letting you move along it without Difficult Terrain.
+- **Draw the Star Line (Bonus Action, 30 ft, 1 CP):** Trace a shining path. You are **Aligned** and ignore Difficult Terrain until turn end.
 
 ### Starbolt
 **Action** | **Range:** 90 ft | **Cost:** 0 CP
@@ -53,7 +53,7 @@ Cha save or target bears your **Stellar Mark** for **1 minute** (repeat Cha save
 - **Falling Spark *(Action, 60 ft, 10-ft radius, 2 CP)*:** Dex save (`2d6` Radiant/Force, `4d6` CL 11, `6d6` CL 17; half on save) + **no Reactions** until your next turn (`+PB` damage if Aligned).
 - **Starlight Ward *(Reaction when you/ally within 30 ft takes damage, 1 CP)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 11, `3d8` CL 17; add **`+PB`** if Aligned).
 - **Star Map *(10-min Ritual, 24 hours, 1 CP)*:** Weave an animated constellation map of roads, mountains, portals, and Star Anchors; holding it counts as **Aligned**.
-- **Guiding Star *(Bonus Action, 90 ft, 1 CP)*:** Mark a creature/ally/point with a shining star—allies gain **`+1d4`** (`+2` hit) on their next attack or navigation check toward it (unwilling: Cha save for Stellar Mark).
+- **Guiding Star *(Bonus Action, 90 ft, 1 CP)*:** Cha save or gain a **Stellar Mark** until your next turn. Each ally gains **`+2`** on its next attack against that foe.
 - **Star-Needle Aim *(Bonus Action, 1 CP)*:** Your next *Starbolt* or ranged attack ignores **Half Cover** vs Stellar Marked foes (or gains `+2` to hit vs unmarked foes).
 - **Night-Sight Meridian *(Bonus Action, 1 hour, 1 CP)*:** 60-ft Darkvision, no Dim Light Perception penalty, Advantage spotting Star Anchors and celestial anomalies.
 - **Warning Star *(1-min Ritual, 8 hours, 1 CP)*:** Guard a 20-ft radius camp/doorway—telepathically pings you up to **1 mile** away if an uninvited creature enters.

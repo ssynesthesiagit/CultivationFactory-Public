@@ -49,10 +49,10 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Dissonant Pulse *(1/turn when dealing Sound damage, 1 CP)*:** Con save or choose: **Disadvantage on next Concentration save**, **no Reactions**, **`-10 ft` Speed**, or extend **Resonance** through end of next turn.
 - **Harmonic Weakness:** Damaging an object, Construct, Barrier, or structure marks it—the next hit it takes before your next turn adds **`+1d6`** (`1d8` CL 5, `1d10` CL 10, `2d8` CL 15) Thunder damage.
 - **Muffle Footfall *(Bonus Action, 30 ft, 10 min, 1 CP)*:** Target's steps, breath, and armor go silent (Advantage on Stealth vs hearing).
-- **Echo Position *(Bonus Action, 60 ft, 1 CP)*:** Project a decoy sound-position—hearing-reliant foes must pass a Wis save or swing/track the wrong square (Disadvantage on 1 attack).
-- **Bell-Shell Guard *(Reaction when you/ally within 30 ft takes Thunder damage, Deafened, or sonic Concentration loss, 1 CP/Focus)*:** Reduce Thunder damage by **`1d8 + key mod`** (`2d8` CL 10) or grant an immediate save reroll.
+- **Echo Position *(Bonus Action, 60 ft, 1 CP)*:** Cast your footsteps astray. One foe saves (Wisdom) or has Disadvantage on its next attack by the end of your next turn.
+- **Bell-Shell Guard *(Reaction, 1 CP/Focus)*:** When you or an ally within 30 ft take Thunder damage, reduce it by **`1d8 + key mod + PB`** (`2d8` CL 10).
 - **Shatter Vessel *(Action, 60 ft, 1 CP)*:** Deal **`3d8 + PB` Thunder** to a fragile object, lock, bottle, bell, or brittle barrier section (if destroyed, choose whether enemies within 5 feet take **`1d8` shrapnel** damage or become **Deafened** until the end of your next turn).
-- **Carrying Bell:** Attune a chime/bell/bowl on a Long Rest—doubles *Carry Voice* range, grants Advantage on *Read the Vibration* vs walls/locks, and 1/SR fires a quiet *Resonant Note*.
+- **Carrying Bell:** Attune a bell on a Long Rest. Double *Carry Voice* range and gain Advantage reading walls and locks. In a quiet hall, send a note only its bearer hears.
 - **Body Resonance Strike *(Body Refining or GM approval, 1 Stamina/CP on melee/unarmed hit)*:** Add **`+1d6` Thunder** (`+2d6` CL 11) and apply **Resonance** vs armored/armed/Construct foes.
 - **Counter-Chant *(Reaction within 60 ft when foe casts Verbal spell or uses Voice/chant, 2 CP)*:** Opposed Sound Check—on success, crack its voice (impose Disadvantage on its attack/check, grant Advantage on saves vs it, or force a Concentration save).
 - **Tremor Listening & Silent Step Between Notes:** Touching floors/walls extends *Read the Vibration* to **120 feet** along connected surfaces; *Silent Step* shifts **5 feet** (`10 ft` in *Dampen Sound*) silently after Dodge/Disengage/Focus.
@@ -92,8 +92,8 @@ Choose **Ringing Court** or **Silent Court** when raised:
 - **Sonic Cage *(Prereq: Resonance Field, Action, 90 ft, Conc 1 min, 6 CP)*:** Target 1 creature bearing **Resonance**: Con save or **Restrained** by screaming rings (taking **`3d8` Thunder** at start of each turn; `-10 ft` Speed on save).
 - **Soul-Echo Hearing *(0 CP)*:** Hear possession, lies under coercion, and spiritual strain in a creature's voice or heartbeat.
 - **Name-Striking Tone *(Action, 60 ft, 5 CP)*:** Shout a target's known name/title for **`6d8` Psychic/Thunder** (Wis save for half) + **Frightened** or **no Reactions**.
-- **Resonance Mirror *(Prereq: Echo Decoy, Reaction, 60 ft of you or decoy, 4 CP)*:** When a sound-tracking enemy within 60 feet of you or your decoy makes an attack, it makes a Wis save or the attack hits your decoy echo instead and **misses**.
-- **Shatter the Chant *(Prereq: Counter-Chant, Reaction within 90 ft, 5 CP)*:** Opposed Sound Check vs a Verbal/Voice/Music technique to **cancel it outright** or grant all targets Advantage + Resistance.
+- **Resonance Mirror *(Prereq: Echo Decoy, Reaction, 60 ft, 4 CP)*:** When an enemy attacks you or an ally, it saves (Wisdom) or strikes an echo instead and **misses**.
+- **Shatter the Chant *(Prereq: Counter-Chant, Reaction, 90 ft, 5 CP)*:** Beat a vocal technique with a Sound Check to cancel it or give saves Advantage and allies in range Resistance this turn.
 - **Bell That Breaks the Formation *(Prereq: Harmonic Weakness, Action, 120 ft, 6 CP)*:** Deal **`8d10` Thunder** (ignoring Resistance/hardness) to a Barrier, Formation Anchor, or gate-bell—destroying ordinary temporary Barriers outright.
 
 ---

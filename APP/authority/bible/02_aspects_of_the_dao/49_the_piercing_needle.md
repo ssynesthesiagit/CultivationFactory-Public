@@ -82,7 +82,7 @@ Drive your point straight through the seam in its guard:
 - **Vital Point *(Exploit, 2 Stamina/CP)*:** Maximize your *Fatal Thrust* bonus dice (`+12` Foundation, `+18` Core, `+24` Nascent) and target takes **`PB` Bleed** at the start of its next turn.
 - **Three-Step Feint *(Feint, Prereq: Expert Feint)*:** When you *Feint* as a Bonus Action, Feint up to **two enemies** within reach simultaneously (each resolves saves separately).
 - **Crane-Wing Advance *(Footwork)*:** Move up to **15 feet** with *Footwork*; ending within 5 feet of a creature prevents it from making Opportunity Attacks against you for the rest of the turn.
-- **Returning Point *(Footwork)*:** Once per turn after applying an *Exploit*, step **5 feet** freely without Opportunity Attacks from that creature.
+- **Returning Point *(Footwork)*:** 1/turn on a Needle hit with Advantage or against a Feinted foe, step **5 ft** without provoking.
 
 ### Guard & Thrust Arts
 **Prerequisite:** CL 5+
@@ -168,8 +168,8 @@ Catch its weapon on your point. The attacker makes a **Dexterity save**. On a fa
 ## Heavenly Emperor Realm Talents (CL 31+)
 
 ### A Second Heartbeat *(Heavenly Emperor Realm, CL 31+)*
-**Trigger:** an enemy passes a save against one of your Exploits | **Cost:** 9 CP | **Use Limit:** once per turn
-Make a Needle weapon attack against that enemy with Advantage. On a hit, deal `34d10` Piercing damage in place of the weapon’s normal damage and apply a different Exploit you know for free. On a miss, immediately *Feint* that enemy for free.
+**Trigger:** a foe saves against your Needle art | **Cost:** 9 CP | **Use Limit:** once per turn
+Make a weapon attack against that foe with Advantage. On a hit deal `34d10` Piercing instead of weapon damage and apply any Exploit you know for free. On a miss, *Feint* that foe for free.
 
 ---
 

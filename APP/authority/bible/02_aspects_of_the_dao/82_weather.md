@@ -64,7 +64,7 @@
 - **Mantle of Clear Skies:** Grant an ally weather-sheltering peace—treats hazardous weather as **1 severity lower** (`2 lower` at Core) without weakening your own buffs.
 - **Weather Road:** Mantled allies ignore Difficult Terrain and obscurement in your Gathered Weather (matching Sign grants **`+10 ft` Speed**).
 - **Sudden Shift *(Bonus Action, 1 CP)*:** Pivot your active Gathered Weather into another Sign you know.
-- **Rain-Follows-Mantle Method *(Reaction)*:** When a Mantled ally moves 20+ ft, leave a 10-ft trail of matching Severity 1 weather behind them for 1 round.
+- **Rain-Follows-Mantle Method *(Reaction)*:** When a Mantled ally moves 20+ ft, matching Severity 1 weather blooms within 10 ft of them for 1 round.
 - **Lightning Chooses the Rod *(Thunder Sign, 1/round)*:** When your Thunder-Shrouded foe takes Lightning/Thunder damage, jump the Shroud free to another enemy within 30 ft.
 - **Shelter-Piercing Draft:** Your Gathered Weather pours smoothly through open doorways, windows, ruins, and courtyards.
 
@@ -95,9 +95,9 @@ Heaven itself pivots around your breath:
 **Prerequisite:** CL 15+
 - **Nascent Weather Mandate *(Prereq: Core Weather Field)*:** Combat *Gather Weather* expands to **120-ft radius**; spend `+8 CP` for **Severity 4 Calamity Weather** (automatically shelter up to **`PB` allies**).
 - **Typhoon-Haboob Gate *(Wind 4 + Rain 4 or Dry 4)*:** Enemies starting turn inside make a Str save (**Typhoon**: `5d8` Bludgeoning + hurled 20 ft + Prone; **Haboob**: `5d8` Slashing + Blinded 1 round; half damage on save).
-- **Blizzard-Sun Furnace Mandate *(Cold 4 or Heat 4)*:** Damage from this mandate cannot be healed until the creature leaves the severity 4 area or the severity drops below 4. **Blizzard Mandate**: heavily obscured + Con save (`5d8` Cold + Speed 0 until the start of its next turn; half damage and Speed −10 ft on save); **Sun Furnace Mandate**: blinding glare + Con save (`5d8` Fire + cannot regain HP until the start of its next turn + 1 temporary Exhaustion on fail; half damage on save).
+- **Blizzard-Sun Furnace Mandate *(Cold 4 or Heat 4)*:** Foes cannot regain HP inside at Severity 4. Both skies are heavily obscured. **Blizzard:** Con save or `5d8` Cold and Speed 0 until its next turn (half damage and Speed −10 ft on save). **Sun Furnace:** Con save or `5d8` Fire, no healing until its next turn and 1 temporary Exhaustion (half damage on save).
 - **Heaven Breaks the Banner *(Prereq: Stormlord's Finger, +6 CP in Severity 3+ Storm)*:** Drop a sky-splitting bolt in a 10-ft radius—Dex save (`15d10` Lightning/Thunder, half on save; **double damage** to objects, siege engines, ordinary buildings, and unattended metal structures) + **Stunned** until end of next turn.
-- **Four-Season Reversal *(Prereq: Twin-Season Conjunction, Reaction, 1/LR)*:** Flip your season (Cold↔Heat, Rain↔Dry, Wind↔Stillness, Thunder↔Silence)—gain **Immunity** to the triggering elemental/weather hit and burst **`6d10` opposite-element damage** back in 20 ft.
+- **Four-Season Reversal *(Prereq: Twin-Season Conjunction, Reaction, 1/LR)*:** Negate the hit of an element or the weather and burst its opposite back at everyone else within 20 ft for **`6d10`**: Cold turns to Fire, Fire to Cold, Necrotic to Cold or Bludgeoning, Lightning, Thunder or wind to Force.
 - **Decree of Clear Heaven *(Action, 300 ft, 120-ft radius, 9 CP)*:** Drop any weather category by **3 severity steps** instantly (contesting hostile Weather casters cleanly) and clear the skies.
 
 ---
@@ -106,8 +106,8 @@ Heaven itself pivots around your breath:
 
 ### The Sky Answers One Breath
 **Prerequisite:** CL 17+, *Nascent Weather Mandate*, GM approval | **Action** | **Range:** 1 mile | **Area:** 120-ft radius | **Duration:** Concentration, up to 1 minute | **Cost:** 15 CP | **1/Week**
-Summon an instantaneous **Severity 4 Sovereign Tempest** uniting Wind, Thunder, and your choice of Rain, Cold, Heat, or Dry across a **120-ft radius** (sparing all chosen allies):
-- **Initial Cataclysm:** Every enemy in the 120-ft radius makes a Constitution or Dexterity saving throw (whichever is worse for the chosen Signs): **`18d10` Lightning + Cold/Fire/Bludgeoning damage** (ignoring ordinary Resistance), hurled **30 feet**, knocked **Prone**, and **Deafened/Blinded** for 1 round (half damage on save).
+Call all six Signs together in a **Severity 4 Sovereign Tempest** across a **120-ft radius**, sparing your allies:
+- **Initial Cataclysm:** Enemies save Constitution or Dexterity (whichever is worse) or take **`18d10` Lightning/Cold/Fire/Bludgeoning** ignoring ordinary Resistance, fly **30 feet** back, fall **Prone** and are **Deafened and Blinded** for 1 round. On a save take half damage only.
 - **Sovereign Sky:** For 1 minute you gain **Fly 80 ft (Hover)**, **Immunity to Lightning, Thunder, Cold, and Fire**, and every Bonus Action call a free **Stormlord's Finger** (`6d10` Lightning) inside the storm.
 
 ---
@@ -123,7 +123,7 @@ Once per round, when an enemy fails a *Cloud Shroud* save, you may end the Shrou
 
 ### Spend the Season *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 180 ft | **Cost:** 12 CP
-Choose a *Gather Weather* field of Severity 2 or higher in range. Lower its Severity by one to strike enemies inside for `34d10` damage of one active Sign’s type. Each makes a **Constitution save** for half damage. On a failure also apply that Sign’s *Cloud Shroud* for 1 round without Concentration or further initial damage.
+Choose a Sign at Severity 2+ within 180 ft. Enemies in range under that Sign at Severity 2+ take `34d10` of its damage type (**Constitution save** for half). On a failure apply its Shroud effect for 1 round. Lower one matching field by one step.
 
 ---
 

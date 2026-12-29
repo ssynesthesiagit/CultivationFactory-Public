@@ -63,7 +63,7 @@ Create **Frost Lattice** spaces on surfaces in range: **`2` spaces** (Mortal), *
 
 ### Shatter Bloom & Ice Coffin
 **Prerequisite:** CL 5+ | **Action** | **Range:** 60 ft
-- **Shatter Bloom (2 CP):** Detonate up to `PB` Lattice Spaces simultaneously; creatures in or within 5 ft of any chosen space save (Dexterity): **Fail** = **`5d6 + 2 × key mod` Cold or Piercing** (`7d6 + 2 × key mod` CL 10, `9d6 + 2 × key mod` CL 15) and fall **Prone** (max 1 hit per foe); **Success** = half damage and remain standing.
+- **Shatter Bloom (2 CP):** Shatter the Lattice beneath or beside enemies in range. Each such enemy saves once (Dexterity): **Fail** = **`5d6 + 2 × key mod` Cold or Piercing** (`7d6` CL 10, `9d6` CL 15, same bonus) and fall **Prone**; **Success** = half damage only.
 - **Ice Coffin (3 CP, Conc 1 min, marked target on/by Lattice):** Strength save: **Fail** = **`4d8` Cold** and **Restrained** inside an ice shell (Cover from outside; Action Strength save to break; repeats save end of turn); **Success** = half damage and Speed halved.
 
 ### Glacier Wall, Frozen Meridian Bind & Crystal Step
@@ -116,8 +116,8 @@ Become the sovereign axis of absolute winter (gliding across instant crystal bri
 **Prerequisite:** CL 15+
 - **World-Fang Icefall (Action, 150 ft, 30-ft × 60-ft cylinder, 6 CP):** Rain colossal crystal spears (turns ground to Lattice). Enemies save (Dexterity): **Fail** = **`12d10` Cold/Piercing**, **Prone**, Speed halved, and **Fracture Marked**; **Success** = half damage.
 - **Palace Where Footsteps Become Walls (*Ice Domain*, +2 CP):** When a foe moves 10+ ft in your Domain, raise `PB` free *Glacier Wall* panels along its path until your next turn.
-- **Frozen Trajectory Seal (Reaction, 4 CP):** When a projectile or line crosses within 5 ft of your Lattice, subtract **`1d10`** from the attack roll (or add **`+1d10`** to an ally's save); causing a miss/pass freezes and shatters the attack for **`4d8` Cold** back at the source.
-- **Winter Palace Remembers the Intruder:** Foes breaking your Ice stay marked in memory for 1 minute—auto-gaining a Fracture Mark whenever touching your Lattice.
+- **Frozen Trajectory Seal (Reaction, 120 ft, 4 CP):** For you or an ally, subtract `1d10` from a ranged attack passing within 5 ft of your Lattice or add `1d10` to a Dex save beside it. A miss or pass sends **`4d8` Cold** back.
+- **Winter Palace Remembers the Intruder:** For 1 minute after breaking a structure, foes gain a Fracture Mark on moving or starting a turn by your Lattice.
 
 ---
 
@@ -127,7 +127,7 @@ Become the sovereign axis of absolute winter (gliding across instant crystal bri
 **Prerequisite:** CL 17+, *Immortal Winter Crucible*, crystal-winter scripture | **Action** | **Area:** 120-ft-radius sphere | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Flash-freeze every surface, liquid, and wall within 120 feet into one continuous **Frost Lattice**:
 - All enemies inside make a Constitution save on activation: **Fail** = **`15d10` Cold/Piercing damage** (ignores Resistance) and **Petrified in living crystal** for 1 minute (repeat Con save at end of each turn; allies may also break the ice); **Success** = `5d10` Cold and Speed halved.
-- For 1 minute, enemies inside automatically bear your **Fracture Mark**, cannot teleport without passing a Charisma save, and you may detonate any section as a Bonus Action for **`5d8` Cold**.
+- For 1 minute foes inside bear your **Fracture Mark** and need a Charisma save to teleport. As a Bonus Action, blast enemies in a 5-ft radius within 120 ft for **`5d8` Cold**.
 
 ---
 

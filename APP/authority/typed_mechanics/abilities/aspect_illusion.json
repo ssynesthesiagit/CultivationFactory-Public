@@ -1827,6 +1827,17 @@
     "dc": "technique_save_dc",
     "on_fail": [
      {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "psychic"
+      ],
+      "dice": {
+       "count": 4,
+       "sides": 8
+      }
+     },
+     {
       "type": "ongoing",
       "condition": "consensus_lie",
       "condition_label": "Consensus Lie: a shared False Premise",
@@ -1838,6 +1849,9 @@
         "against": [
          "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#consensus_lie"
         ]
+       },
+       "check_mode": {
+        "Investigation": "DISADVANTAGE"
        }
       }
      },
@@ -2009,14 +2023,6 @@
        "ability": "INT",
        "when": "end"
       }
-     },
-     {
-      "type": "mark",
-      "mark": "Phantom Prison",
-      "applies_to": "target",
-      "duration": {
-       "kind": "concentration"
-      }
      }
     ],
     "on_success": [
@@ -2028,10 +2034,9 @@
    },
    {
     "type": "on_event",
-    "event": "teleported",
-    "by": "enemy",
+    "event": "creature_save_failed",
+    "by": "self",
     "on": "enemy",
-    "mark": "Phantom Prison",
     "effects": [
      {
       "type": "damage",
@@ -2041,9 +2046,14 @@
       "dice": {
        "count": 3,
        "sides": 8
-      }
+      },
+      "applies_to": "target"
      }
-    ]
+    ],
+    "of": [
+     "tianxia.talent.illusion.phantom_prison_illusory_army_consensus_lie#phantom_prison"
+    ],
+    "subject": "phantom_prison"
    }
   ],
   "target": {

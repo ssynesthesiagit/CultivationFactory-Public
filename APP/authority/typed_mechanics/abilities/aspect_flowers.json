@@ -482,20 +482,76 @@
       ]
      },
      {
-      "type": "mark",
-      "applies_to": "target",
-      "mark": "Blossom",
-      "duration": {
-       "kind": "one_hour"
-      }
-     },
-     {
-      "type": "escape_option",
-      "guards": [
-       "mark:Blossom"
+      "type": "if_target_state",
+      "of": "self",
+      "states": [
+       "lotus_garden"
       ],
-      "kind": "certain",
-      "name": "Pluck Blossom"
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Blossom",
+        "duration": {
+         "kind": "one_hour"
+        }
+       },
+       {
+        "type": "escape_option",
+        "guards": [
+         "mark:Blossom"
+        ],
+        "kind": "certain",
+        "name": "Pluck Blossom"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "if_target_state",
+        "of": "self",
+        "states": [
+         "not dart_planted"
+        ],
+        "effects": [
+         {
+          "type": "choose_effects",
+          "name": "Petal Dart",
+          "count": 1,
+          "allow_decline": true,
+          "options": [
+           {
+            "label": "Plant a Blossom",
+            "effects": [
+             {
+              "type": "mark",
+              "applies_to": "target",
+              "mark": "Blossom",
+              "duration": {
+               "kind": "one_hour"
+              }
+             },
+             {
+              "type": "escape_option",
+              "guards": [
+               "mark:Blossom"
+              ],
+              "kind": "certain",
+              "name": "Pluck Blossom"
+             },
+             {
+              "type": "state",
+              "name": "dart_planted",
+              "label": "Blossom planted",
+              "duration": "turn",
+              "applies_to": "self"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
      }
     ],
     "on_miss": []

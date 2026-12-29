@@ -95,7 +95,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 - **Bone Bastion (*Bone Ward*, Action, 30 ft, Conc 1 min, 3 CP):** Raise a 15-ft-long, 10-ft-high bone barricade (Three-Quarters Cover, AC 15, HP `5 × CL`).
 - **Ghost Lantern (Action, 30 ft, 1 hour, 3 CP):** Floating lantern (`AC 14`, `1 HP`, Speed 30 ft, Immune to Poison and Psychic damage; Bonus Action moves 30 ft; 20-ft Dim Light) reveals invisible ghosts, possession signs, and undead traces; Advantage on saves vs Frightened inside.
 - **Deathly Passage (Bonus Action, 60 ft, 2 CP):** Teleport adjacent to any corpse, undead, 0-HP creature, your *Ghost Lantern*, or your servant within range.
-- **Soul Hook *(Forbidden, Action, 60 ft, Conc 1 min, 4 CP)*:** Ghost, undead, or possessing spirit saves (Charisma) or takes **`4d8` Necrotic**, Speed drops to **0** (tethered within 10 ft), and cannot phase or possess (repeats save end of turn).
+- **Soul Hook *(Forbidden, Action, 60 ft, Conc 1 min, 4 CP)*:** Ghost, undead or possessing spirit saves (Charisma) or takes **`4d8` Necrotic** and loses Speed, teleportation and Reactions (repeat at turn end).
 
 ---
 
@@ -113,8 +113,8 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 
 ### Mortality Seal, Soul Funeral & Command the Unquiet
 **Prerequisite:** CL 10+ | **Action** | **Range:** 60 ft
-- **Mortality Seal (Conc 1 min, 6 CP):** Constitution save: **Fail** = **`5d8` Necrotic**, **cannot regain HP or Temp HP**, regeneration suppressed, and its first cheat-death effect fails (repeats save end of turn); **Success** = half damage and no healing until your next turn.
-- **Soul Funeral (Action, 60 ft, Target: undead, ghost, or possessing entity, 5 CP):** Charisma save: **Fail** = **`8d8` Radiant or Necrotic**, no Reactions until the start of your next turn, and forced out of any possessed host; **Success** = half damage.
+- **Mortality Seal (Conc 1 min, 6 CP):** Constitution save: **Fail** = **`5d8` Necrotic**, no healing, Temp HP, regeneration or cheating death (repeat at turn end); **Success** = half damage and no healing until your next turn.
+- **Soul Funeral (Action, 60 ft, 5 CP):** An undead, ghost or possessing entity saves (Charisma): **Fail** = **`8d8` Radiant or Necrotic**, fall **Prone**, lose Reactions until your next turn and leave any possessed host; **Success** = half damage.
 - **Command the Unquiet (Conc 1 min, 6 CP):** Target undead or ghost saves (Charisma; contested check if controlled by another) or becomes **Charmed** and obeys your commands.
 
 ### Harvest the Fallen, Grave Tax & Ghostly Retinue
@@ -132,7 +132,7 @@ Your Corpse Servant can take the Guard action to use its Reaction reducing damag
 Assume a sovereign funerary mantle:
 - **Fly Speed 60 feet (Hover)**; **Immunity** to Necrotic, Poison, Frightened, and Exhaustion; **Resistance** to Cold and non-cultivated weapons.
 - **Funerary Aura (20 ft):** Enemies starting their turn within 20 feet make a Constitution save: **Fail** = **`4d8` Necrotic damage** and cannot regain HP until the start of their next turn; **Success** = half damage.
-- *Withering Hand* deals **`6d10 + key mod` Necrotic/Cold**, blocks healing until your next turn, commands one adjacent undead servant to make a free attack, and may be used **once per turn without using an Action**.
+- Once per turn use *Withering Hand* without an Action. It deals **`6d10 + key mod` Necrotic/Cold** plus **`3d8` Necrotic** and blocks healing until your next turn.
 - Commanding all your undead servants costs **no Bonus Action**; servants within 60 feet gain **`+2d8` Necrotic damage** and Resistance to all damage except Radiant.
 
 ### No Return Edict
@@ -145,7 +145,7 @@ Pronounce a final sentence (Constitution save):
 **Prerequisite:** CL 15+
 - **Throne of Borrowed Bones (*Bone General*, Bonus Action, 60 ft, 1 min, 6 CP):** Perceive, speak, and originate Death talents from one *Corpse Servant* or *Grave Formation*.
 - **Black Procession Road (*Deathly Passage*, Action, 1 mile, Conc 1 min, 10 CP):** Link two grave-signs/corpses/servants up to 1 mile apart as a bidirectional death-road portal for you, allies, and servants.
-- **Soul Treasury *(Forbidden, Reaction, 60 ft, Trigger: Creature dies, 10 CP, 24 hours, 1/LR)*:** Hold a parting soul in stasis (prevents resurrection/passage; ask up to 3 questions; releases after 24 hours).
+- **Soul Treasury *(Forbidden, Reaction, 60 ft, 10 CP, 1/LR)*:** When a creature falls to 0 HP, hold its soul for 24 hours. It cannot pass on or return; ask it up to 3 questions.
 
 ### Strategic Projects *(Nascent Soul)*
 - **Legion of the Restless Dead *(Forbidden, 1 hour, 15 CP, 24 hours, 1/Week)*:** Raise a strategic battlefield host to guard a pass, dig fortifications, or delay an army.
@@ -182,9 +182,9 @@ Choose up to three enemies in range bearing your Grave Mark. A different undead 
 ## Optional Cultivation Variants *(Choose at Most One)*
 
 - **Funeral Keeper Scripture:** Cannot use Forbidden Death talents. **Benefit:** Gain **Funerary Preservation**, **Quiet Burial**, or **Soul Funeral** free, plus `+PB` on checks guarding corpses or souls.
-- **Corpse-Tethered Scripture:** Non-corpse Death talents need a bone/ash/funerary token in hand or cost `+1 CP`. **Benefit:** Gain **Corpse Courier** (and **Corpse Servant** free at CL 5).
+- **Corpse-Tethered Scripture:** Bind a funerary token to your hand. **Benefit:** Gain **Corpse Courier** and, at CL 5, **Corpse Servant** free.
 - **Silent Grave Scripture:** Cannot learn blast/damage Death talents (*Corpse Explosion, Grave Tax, No Return Edict*). **Benefit:** Gain **Speak with the Departed** and **Quiet Burial** free; cast all Rites/Ghost talents silently.
-- **Hungry Grave Scripture *(Forbidden)*:** First CP Death talent after Long Rest costs `+1 CP` unless a creature died within 60 ft. **Benefit:** Reaction on deaths within 30 ft to gain **`CL` Temp HP** and reduce your next Death talent cost by **2 CP**.
+- **Hungry Grave Scripture *(Forbidden)*:** Feed the grave a name after each Long Rest. **Benefit:** When a creature within 30 ft drops to 0 HP, spend a Reaction to gain **`CL` Temp HP** and cut your next Death talent's cost by **2 CP**.
 - **Bound Retinue Scripture:** *Withering Hand* is touch/melee or delivered through servants only (no personal range). **Benefit:** *Lesser Corpse Servants* last 24 hours (gain **Corpse Servant** free at CL 5); commanding servants grants one **`CL` Temp HP**.
 - **Gravebound Locus Scripture:** More than `CL` miles from your shrine/tomb adds `+1 CP` to Death talents. **Benefit:** Inside your locus, reduce Death talent costs by **1 CP** (min 1) and gain **Mausoleum of Quiet Souls** free at CL 15.
 

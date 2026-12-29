@@ -43,7 +43,7 @@ You are proficient with quarterstaffs, staffs, and improvised weapons (dealing a
 
 ## Mortal Realm Talents (CL 1+)
 
-- **Vaulting Strike *(Opener/Link)*:** Move, jump, or vault at least 10 feet (or off an adjacent creature/pillar) before attacking: gain **Advantage** on the attack and deal **`+1d8` Bludgeoning** (`+2d8` CL 5, `+3d8` CL 11).
+- **Vaulting Strike *(Opener/Link, 1/turn)*:** Once you have moved, jumped or vaulted at least 10 feet this turn, your next attack has **Advantage** and your next melee hit deals **`+1d8` Bludgeoning** (`+2d8` CL 5, `+3d8` CL 11).
 - **Tail-Qi Hook *(Link)*:** Hook an enemy's ankle with your foot, staff, or a whipping lash of Qi: Dex save or pulled **10 feet** toward you and **Speed reduced by 10 feet** until end of turn.
 - **Laughing Trip *(Finish)*:** Str or Dex save or target falls **Prone** and cannot stand using less than half its Speed (deals `+PB` damage if it was already off-balance).
 - **Snatch and Scatter *(Finish, 1 Stamina/CP)*:** Force a Str save or disarm one held weapon/focus and flick it **15 feet** away (or catch it in your own free hand).
@@ -84,7 +84,7 @@ Floating cloud-stones, bending staff-echoes, and golden laughter turn rigid batt
 - **Hundred-Handed Trickster (Action, 20-ft radius, 5 Stamina/CP):** Spin and bounce between every enemy in 20 feet, delivering a whirlwind of staff blows: each enemy makes a Dex save (`7d8 + key mod` Bludgeoning, half on save) + you may apply *Laughing Trip* or *Snatch* to up to **`PB` targets**.
 - **Golden Hoop Staff (Passive + 4 Stamina/CP Surge):** Your staff ignores Resistance to nonmagical B/P/S and deals **double damage to Barriers and structures**. Spend **4 Stamina/CP** on a hit to swell it to pillar-size: **`+5d8` Bludgeoning** in a **15-ft-wide, 30-ft-long line** behind the target (Str save for half and knocked Prone).
 - **Monkey Catches the Moon (Reaction, 4 Stamina/CP):** Catch any ranged attack, boulder, or spell projectile aimed within 15 feet of you (reducing damage by `5d10 + key mod + CL`) and hurl it straight back at the sender using your attack roll.
-- **Heaven-Bridge Swing (Action or Capering Footwork add-on, 60 ft, 2 Stamina/CP):** Extend your staff into a giant pole-vaulting sweep—cross **60 feet** in one arc, striking up to **3 enemies** along the path for **`5d8 + key mod` Bludgeoning** each (Dex save or knocked **20 feet** away); after spending a Monkey Link created by this swing, your next melee attack before the end of your turn deals **`+PB` bonus Bludgeoning damage**.
+- **Heaven-Bridge Swing (Action or Capering Footwork add-on, 2 Stamina/CP):** Vault up to **60 feet** in a line on your giant staff and strike up to **3 enemies** along it for **`5d8 + key mod` Bludgeoning** each (Dex save or hurled **20 feet** back). This opens a Chain. If you then spend a Monkey Link this turn, your next melee hit deals **`+PB` Bludgeoning**.
 - **Laughing Theft of Timing (Reaction, 4 Stamina/CP):** When an enemy within 30 feet takes a Bonus Action or prepares a reaction/stance, force a Wis save or **steal its momentum**—canceling its Bonus Action/stance and granting yourself an immediate extra **Attack** or **30-ft leap**.
 
 ---
@@ -110,8 +110,8 @@ A golden headband of wild Qi blazes around your brow and somersault-clouds gathe
 ## Secret Inheritance (CL 17+)
 
 ### Seventy-Two Earthly Transformations
-**Prerequisite:** CL 17+, *Great Sage Equal to Heaven*, GM approval | **Action or Bonus Action** | **Cost:** 10 Stamina/CP | **1/Long Rest**
-Master the legendary art of seventy-two miraculous shifts. For **10 minutes** (No Concentration), as a **Bonus Action** at any time during the duration you may shift seamlessly between forms without losing your cultivation stats, HP, or Way of the Monkey abilities:
+**Prerequisite:** CL 17+, *Great Sage Equal to Heaven*, GM approval | **Bonus Action** | **Cost:** 10 Stamina/CP | **1/LR**
+Take a form for **10 minutes** without Concentration. Shift again as a Bonus Action to start the ten minutes anew. Keep your cultivation, HP and Monkey arts:
 - **Colossal War-Ape (Huge):** `+4d10` melee damage, 25-ft reach, Advantage on Str checks, shatter stone/walls on contact.
 - **Golden Cicada / Sparrow / Fish (Tiny):** Fly/Swim 90 ft, Advantage on Stealth, slip through 1-inch gaps, shed tracking/locks.
 - **Three-Headed, Six-Armed Dharma Form:** Make **2 extra attacks** per Attack action and take **2 Reactions** per round (1 per trigger).

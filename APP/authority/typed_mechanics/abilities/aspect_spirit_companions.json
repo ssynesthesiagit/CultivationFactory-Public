@@ -650,7 +650,34 @@
      }
     ],
     "name": "Court Between Breaths",
-    "applies_to": "enemies_in_area"
+    "applies_to": "enemies_in_area",
+    "inside": [
+     {
+      "who": "ally",
+      "id": "court_shelter",
+      "name": "Court Between Breaths",
+      "rule": {
+       "condition_immunities": [
+        "possessed"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "name": "court_between_breaths",
+    "applies_to": "self",
+    "duration": "concentration",
+    "label": "Court Between Breaths",
+    "free_use": [
+     {
+      "of": [
+       "Manifest the Spirit Nature"
+      ],
+      "once": "turn"
+     }
+    ]
    }
   ],
   "tags": [
@@ -1662,6 +1689,17 @@
         ]
        }
       ]
+     },
+     {
+      "type": "on_summon",
+      "summon": "spirit",
+      "effects": [
+       {
+        "type": "healing",
+        "formula": "50",
+        "applies_to": "target"
+       }
+      ]
      }
     ]
    },
@@ -1674,7 +1712,8 @@
      "modifies": null,
      "trigger_reading": {
       "kind": "ally_drop_to_zero",
-      "range_ft": 5280
+      "range_ft": 5280,
+      "subject_relation": "own_summon"
      }
     },
     "free": true,
@@ -1724,6 +1763,11 @@
         ]
        }
       ]
+     },
+     {
+      "type": "healing",
+      "formula": "50",
+      "applies_to": "self"
      }
     ],
     "subject_relation": "own_summon"

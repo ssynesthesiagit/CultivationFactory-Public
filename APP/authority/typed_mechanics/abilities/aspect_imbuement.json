@@ -4379,6 +4379,11 @@
        {
         "type": "drop_item",
         "applies_to": "target"
+       },
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_end_of_your_next_turn"
        }
       ],
       "on_success": []
@@ -4772,7 +4777,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 4,
+       "count": 6,
        "sides": 10
       },
       "damage_types": [

@@ -59,7 +59,7 @@ Make a **Scoundrel Check** (Disadvantage if tightly secured or two-handed unless
 - **Focusing Thievery *(Bonus Action)*:** Succeeding on *Dirty Trick* or *Steal* **regains Martial Focus**.
 - **Grifter's Hands:** Gain **Expertise** in Sleight of Hand.
 - **Master Thief *(expend Focus)*:** Ignore Disadvantage on securely fastened or two-handed *Steal* attempts, and **catch disarmed items** directly in your free hand.
-- **Hidden Tool Cache *(Bonus Action, 1/SR)*:** Pull any plausible Tiny mundane tool/prop you "prepared earlier" (chalk, wire, oil flask, mirror, grappling hook, caltrops) straight from your sleeve.
+- **Hidden Tool Cache *(Bonus Action, 1/SR)*:** Draw a hook (+10 ft Speed this turn), padded sleeve (`PB` Temp HP) or smoke pellet (step 5 ft freely). Outside a fight, draw any plausible Tiny mundane tool.
 
 ---
 
@@ -97,7 +97,7 @@ The entire battlefield turns into a rigged shell game where nothing stays where 
 - **Steal Heart *(expend Focus on Steal)*:** Wis save or target is **Charmed** by you for 1 minute (ends if harmed; 1/LR per target).
 - **Steal Equipment *(Prereq: Master Thief, expend Focus)*:** *Steal* **worn gear** straight off an enemy—cloaks, belts, shields, helms, quivers, component pouches, rings, or worn talismans.
 - **Steal Talent *(Prereq: Steal Skill, when using Steal Skill, 1/LR per target)*:** Wis save or for **1 minute** the target **loses 1 observed Aspect talent or martial technique** and **you can use it**.
-- **Steal Momentum *(Reaction within 60 ft, expend Focus, 1/round)*:** Scoundrel Check vs target's Save DC—stop a moving/charging/teleporting enemy after 5 feet and **steal the rest of its movement** immediately for yourself (no Opportunity Attacks).
+- **Steal Momentum *(Reaction, 60 ft, expend Focus, 1/round)*:** Beat a foe's Save DC with a Scoundrel Check to steal its movement after 5 ft, or cancel a teleport and step your Speed freely.
 - **Rigged Escape *(Reaction when Grappled, Restrained, Prone, or Opportunity-Attacked, expend Focus)*:** Dash **30 feet** freely, stand free, repeat escape with Advantage, **or swap places** with a willing ally within 30 feet.
 - **Everything in the Wrong Place *(Action, 30-ft Emanation, expend Focus, 1/SR)*:** Up to **`PB` enemies** make a Dex save or suffer your choice of: lose 1 held item, slide 15 feet, fall Prone, or suffer an **Exploited Opening** + **`4d8` Bludgeoning/Slashing** chaos damage.
 
@@ -116,7 +116,7 @@ Phantom sleeves drift behind you like laughing smoke—every pocket, weapon, and
 **Prerequisite:** CL 15+
 - **Strip the Battlefield Bare *(Action, 60-ft Emanation, Expend Focus, 1/LR)*:** Every enemy in 60 feet makes a Dex save or suffers **two** consequences: lose 1 held/worn item, fall Prone, Speed 0 until end of next turn, no Reactions, or **`6d10` Slashing/Bludgeoning** backfire from their own tangled gear.
 - **Steal Ongoing Technique *(Action, Empty-Sleeve range, Expend Focus, 1/LR per target)*:** Scoundrel Check vs Save DC—**rip an active non-Secret buff, Aegis, or transformation right off an enemy** and put it on yourself for its remaining duration.
-- **Empty-Handed Theft of Heaven *(Reaction, Expend Focus, 1/LR)*:** When an enemy activates a weapon technique, talisman, or focus within Empty-Sleeve range, Scoundrel Check vs Save DC to **steal the activation itself**—aiming its strike or effect at a target of your choice.
+- **Empty-Handed Theft of Heaven *(Reaction, 60 ft, expend Focus, 1/LR)*:** Beat a foe's Save DC with a Scoundrel Check to turn its weapon technique, talisman or item activation back on it.
 - **Steal the Decisive Moment *(Reaction within 60 ft, Expend Focus, 1/LR)*:** When a creature succeeds on an attack, check, or saving throw, declare an audacious cheap trick—**turn their success into a failure** and bank Advantage on your next d20 roll.
 - **The Dao of Shameless Survival *(Reaction, Expend Focus, 1/LR)*:** When you would drop to 0 HP, fail a save, or be targeted by an attack—drop to **1 HP + `25` Temp HP**, turn the failed save into a **success**, vanish **60 feet** away before the blow lands, **or redirect** a single-target attack onto another enemy within reach.
 
@@ -136,7 +136,7 @@ You reach past steel and armor and rob a sovereign of the very reasons their pow
 ## Void Realm Talents (CL 21+)
 
 ### Hide in the Opening *(Void Realm, CL 21+)*
-Once per round, when a willing ally hits through your **Exploited Opening**, you may swap places with that ally and become **Hidden** until you attack or your next turn ends. Your first successful *Dirty Trick* while Hidden this way also knocks its target **Prone**.
+Once per round when an ally hits a foe bearing your **Exploited Opening**, swap with that ally if you wish. Stay **Hidden** until you attack or your next turn ends. Your first successful *Dirty Trick* while Hidden also trips its target.
 
 ---
 
@@ -158,7 +158,7 @@ Reach through its sleeve into its reserve. The technique resolves normally. The 
 ### Cultivation Insights
 - **Light Fingers (Scoundrel, CL 4+):** Draw/stow 2 items on Initiative; 1/Short Rest use *Steal* as a **Bonus Action** for 0 Focus.
 - **Shameless Retreat (*Cut and Run*, CL 6+):** 1/Short Rest move your **full Speed** (and stand from Prone free) on *Cut and Run*.
-- **Hidden-Sleeve Adept (*Hidden Tool Cache*, CL 6+):** Use *Hidden Tool Cache* **2/Short Rest** and pull ordinary adventuring consumables (bandages, oil, smoke pellets, flares).
+- **Hidden-Sleeve Adept (*Hidden Tool Cache*, CL 6+):** Use the Cache **2/Short Rest**. In camp produce ordinary adventuring supplies.
 - **Empty-Sleeve Prodigy (*Empty-Sleeve Hand*, CL 8+):** Extend *Empty-Sleeve Hand* by **`+15 ft`**, bounce *Ranged Trickery* off unattended objects, and 1/SR roll an *Empty-Sleeve* check with **Advantage**.
 - **Crooked-Court Custodian (*Court of Ten Thousand Empty Sleeves* + Formations, CL 12+):** Seed Scoundrel trickery into vaults, escape networks, safehouses, and rigged Formations.
 

@@ -48,7 +48,7 @@ Flick a razor-sharp shard of Metal Qi or iron needle at one creature or object (
 - **Loadstone Tug (Bonus Action, 30 ft, 1 CP):** Force one enemy carrying metal or wearing metal armor to make a Str save or be **pulled/pushed 15 feet** (or drop one unsecured metal weapon on a failed save by 5+).
 - **Ring the Flaw (Action, 30 ft, 0 CP):** Strike a tuning resonance at an enemy's armor, weapon, or construct shell: Con save or **`2d6` Thunder** + **-2 AC** until the start of your next turn (constructs have Disadvantage).
 - **Ore-Sense Breath:** Sense buried ore veins, metal traps, locks, and armed creatures within **60 feet** (even through 1 foot of stone or wood).
-- **White Tiger Glance (Bonus Action, 30 ft, 1 CP):** Lock lethal intent onto a Bloodied enemy—your next Metal or weapon attack against it before turn end has **Advantage** and crits on **19–20**.
+- **White Tiger Glance (Bonus Action, 30 ft, 1 CP):** Your next attack this turn against a chosen Bloodied enemy has **Advantage** and crits on **19–20**.
 - **Conductor's Palm (Reaction, 1 CP):** Redirect a melee metal weapon attack that misses you into another enemy within 5 feet, or catch a metal projectile (reducing damage by `1d10 + key mod + CL`).
 
 ---
@@ -65,7 +65,7 @@ Flick a razor-sharp shard of Metal Qi or iron needle at one creature or object (
 - **Iron Filings Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 2 CP):** Fill the air with whirling magnetized iron dust (lightly obscured): enemies entering or starting their turn inside take **`3d8` Slashing** (Dex save for half) and have Speed halved.
 - **Meridian Nail (Action, 60 ft, 2 CP):** Ranged Cultivation Attack (`3d8 + key mod` Piercing) + Con save or target's **Speed becomes 0** and it cannot benefit from flying/teleportation until it spends a Bonus Action to pull the nail out (taking `1d8` Piercing).
 - **Armor-Splitting Cut (1 CP on hit):** Add **`+3d6` Slashing**, **ignore Resistance to Slashing or Piercing damage** from mundane armor, hide, shell, shield, or non-artifact objects on the triggering hit, and permanently crack non-artifact armor/shields (`-2 AC` until repaired) or strip **-2 AC** from natural armor/Barriers until the end of your next turn.
-- **Magnet Step (Bonus Action, 1 CP):** Launch yourself up to **30 feet** directly toward or away from any Large metal object, metal-armored creature, or anchored metal weapon (no Opportunity Attacks).
+- **Magnet Step (Bonus Action, 1 CP):** Launch yourself up to **30 feet** straight toward or away from a creature in metal armor or wielding metal, without provoking Opportunity Attacks.
 - **Bell-Metal Counter (Reaction when attacked in melee, 2 CP):** Ring a golden-bell shockwave: reduce triggering damage by **`2d8 + key mod`** and force enemies within 10 feet to make a Con save or take **`3d6` Thunder** and be pushed 10 feet.
 - **Ore-Root Snare (Action, 60 ft, 15-ft radius, 2 CP):** Spike iron-ore roots up from stone or earth: Str save or **Restrained** for 1 min (repeat Str save at end of turn) and **`2d8` Piercing**.
 
@@ -100,7 +100,7 @@ Your flesh becomes indestructible celestial bronze-and-starlight metal surrounde
 - **Domain of Ten Thousand Blades (Action, 60-ft Emanation, Conc 1 min, 8 CP):** Fill the air with ten thousand orbiting blades: enemies take **`5d8` Piercing or Slashing** on entry/turn start (Dex save for half), cannot benefit from non-artifact shields, and you may fire **3 blade volleys** (`3d10` each) as a Bonus Action each turn.
 - **White Tiger Killing Star (Action, 120 ft, 8 CP):** Single-target execution beam of pure golden killing-Qi: Con save (`13d10` Slashing + Force, half on save; if target is Bloodied, deals **`+4d10`** and ignores Resistance; kills outright if dropped to 0 HP).
 - **Mountain-Ore Dictate (Action, 120 ft, 8 CP):** Tear raw metal out of the earth or ruins to raise a **60-ft metal fortress wall** (`AC 18`, `25 × CL` HP) or crush a **30-ft radius** under collapsing iron pillars (Dex save, `11d10` Bludgeoning + Restrained).
-- **Bell of Shattered Weapons (Action, 60-ft radius, 8 CP):** Enemies make a Con save or take **`9d10` Thunder**, drop all held metal weapons (non-artifact metal weapons shatter or become bent `-2`), and lose Concentration.
+- **Bell of Shattered Weapons (Action, 60-ft radius, 8 CP):** Con save or foes take **`9d10` Thunder** and lose Concentration. Metal wielders also drop their weapons and attack at Disadvantage through your next turn.
 - **Heaven-Piercing Nail (Action, 150 ft, 8 CP):** Impale one creature with a colossal sky-nail: Str save (`12d10` Piercing, half on save) + pinned to the ground (**Restrained**, Fly Speed 0, teleportation blocked until freed via Action Str save).
 
 ---

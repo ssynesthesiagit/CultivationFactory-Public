@@ -5632,6 +5632,10 @@
       ]
      },
      {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
       "type": "condition",
       "condition": "restrained",
       "applies_to": "target",

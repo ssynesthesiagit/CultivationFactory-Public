@@ -2515,7 +2515,7 @@
           "lightning"
          ],
          "dice": {
-          "count": 5,
+          "count": 6,
           "sides": 8
          }
         }
@@ -4721,11 +4721,11 @@
       "result": "is shattered",
       "options": [
        {
-        "label": "It was no network's core",
+        "label": "Let the thunder die",
         "effects": []
        },
        {
-        "label": "It was the core of an active network: arcs lash out",
+        "label": "Arc to up to three foes",
         "effects": [
          {
           "type": "extra_targets",
@@ -4887,7 +4887,7 @@
       "type": "damage",
       "applies_to": "target",
       "dice": {
-       "count": 10,
+       "count": 12,
        "sides": 8
       },
       "damage_types": [
@@ -4907,7 +4907,7 @@
       "type": "half_damage",
       "applies_to": "target",
       "dice": {
-       "count": 10,
+       "count": 12,
        "sides": 8
       },
       "damage_types": [

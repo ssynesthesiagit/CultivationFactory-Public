@@ -88,7 +88,7 @@ Choose one Mandate family when activating:
 
 ### Mass Mandate, True Tempering & Heavy-Light Field
 **Prerequisite:** CL 10+
-- **Referential Mandate (*Court of Ten Thousand Mandates*):** Designate up to **3 Vessels** at once by a visible criterion (such as "all swords" or "all red robes") when applying your Court's free Mandate or targeting Imbue/Fray.
+- **Referential Mandate (*Court of Ten Thousand Mandates*):** Spread one Imbue among three allies. Your Court's free Mandate may Imbue three allies or Fray three enemies.
 - **Mass Mandate (+2 CP):** Apply one Imbue or Fray to up to **`PB` targets** at once (uses half Load, rounded up).
 - **True Tempering Command (*Tempered Equipment*):** Add a signature upgrade to *Temper*: **Hungry Edge** (`+key mod` damage 1/turn), **Guardian Shell** (`−PB` damage 1/round), **Steady Tool** (floor 10 on checks), **Hidden Quality** (concealed Mandate), or **Sect Mark** (the Vessel displays your sect, clan, personal, or scripture mark and grants Advantage on checks to be recognized as legitimate by allies who know it).
 - **Heavy-Light Field (*Lighten and Burden*, Action, 60 ft, 20-ft sphere, Conc 1 min, 3 CP):** **Light Field** (half weight, Advantage jumping, safe slow fall) or **Heavy Field** (enemy difficult terrain, `4d8` Force and **Prone** on failed Strength save).
@@ -122,9 +122,9 @@ Speak an absolute renaming edict across the battlefield—enemies save (Wisdom) 
 - You may instead declare one of the following **Renaming Edicts** across the area until the end of your next turn:
   - **All Blades Remember Hunger:** Willing allies' weapons count as magical, bypass Resistance to Bludgeoning, Piercing, and Slashing damage, and add **`+CL` bonus damage** once before the edict ends; hostile weapons must save or become **Dull**.
   - **All Armor Forgets Mercy:** Willing allies' armor and shields reduce incoming damage by **`PB + key mod`**; hostile armor and shields must save or lose magical AC bonuses until the end of your next turn.
-  - **All Weight Obeys My Palm:** Pick up, down, inward, outward, or toward a visible point; unsecured objects and creatures failing a Strength save fall or slide up to **60 feet** that way, taking collision damage as appropriate.
+  - **All Weight Obeys My Palm:** Pick a compass bearing, up, down, inward or outward. Each creature failing a Strength save falls or slides up to **60 feet** that way, suffering collisions.
   - **All Voices Are Mine to Permit:** Willing allies speak, issue commands, and use verbal techniques across noise, silence, or distance inside the area; hostile creatures must save or be unable to speak clearly, supply Verbal components, or speak command words until the end of your next turn.
-  - **All Vessels Wake and Bow:** Unattended objects up to Large size animate until the end of your next turn to carry out one simple order (attended items save through their bearer; magic items and artifacts resist via opposed Cultivation Checks).
+  - **All Vessels Wake and Bow:** Call every enemy's gear to heel. Each foe saves (Wisdom) or drops a held item and loses Reactions through your next turn. Outside a fight, unattended objects up to Large obey one simple order until the end of your next turn.
   - **All Weakness Becomes Obvious:** Until the end of your next turn, you and allies inside know each perceivable enemy's lowest ability score, and its first saving throw with that ability before the edict ends suffers **Disadvantage**.
   - **All False Nature Is Denied:** Pick one ongoing enhancement, degradation, polymorph, item buff, weight change, speed alteration, false vigor, or animated-object effect on each enemy in the area and roll one Imbuement Check against the highest relevant DC to suppress all chosen effects until the end of your next turn.
 
@@ -134,7 +134,7 @@ Speak an absolute renaming edict across the battlefield—enemies save (Wisdom) 
 
 ### The Reverse Inscription *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an enemy within 60 feet passes its save against your Fray Mandate | **Cost:** 4 CP
-Turn the rejected command over. Place the paired Imbue on an eligible willing Vessel within 60 feet. It lasts until the end of your next turn without Concentration or Mandate Load. If you imbue a weapon, its next hit during that time deals an extra `4d10` Force damage.
+Turn the rejected command into an Imbue on a willing ally within 60 feet, free of Concentration and Load through your next turn. Its next weapon hit deals **`6d10` extra Force**.
 
 ---
 

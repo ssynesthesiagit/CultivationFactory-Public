@@ -172,14 +172,14 @@ Choose one:
 - **Invisible Blade Current:** *Wind Lash* fired from an active Air Current attacks with **Advantage** unless the target has Blindsight or Wind-Sense.
 
 ### Turn the Hundred Arrows *(Guard)*
-**Prerequisite:** CL 10+, *Arrow-Turning Breath* | **Reaction** | **Trigger:** Ranged attacks target creatures inside your Air Current or within 30 ft | **Cost:** 1 CP
-Impose **Disadvantage** on up to **your PB** incoming ranged attacks this turn; every missed projectile drops harmlessly or can be flung back up to 30 feet.
+**Prerequisite:** CL 10+, *Arrow-Turning Breath* | **Reaction** | **Trigger:** A ranged attack targets you or an ally within 30 ft | **Cost:** 1 CP
+Give the defender `PB + key` Temp HP. That shot and hostile shots through your 30-ft aura suffer Disadvantage this turn.
 
 ---
 
 ### Gale-Command Banner & Storm-Eye Stillness *(Domain, CL 10+)*
 - **Gale-Command Banner:** Anchor an Air Current to a carried or planted banner, fan, pennant, or sail so the Current moves with or centers on it until broken or sealed.
-- **Storm-Eye Stillness:** At the start of each turn inside your *Cyclone Prison* or *Court of the Four Winds*, designate a 10-ft-radius calm eye where allies ignore Difficult Terrain and projectile Disadvantage from your Air talents.
+- **Storm-Eye Stillness:** Start your turn in your *Cyclone Prison* or *Court of the Four Winds* to open a **15-ft eye** around you. Allies inside ignore Difficult Terrain and shoot freely.
 
 ## Nascent Soul Realm Talents (CL 15+)
 
@@ -198,7 +198,7 @@ Cleaves the sky in a razor-edged storm. Creatures in the line make a Dexterity s
 
 ### Storm Without Direction *(Storm)*
 **Prerequisite:** CL 15+ | **Action** | **Area:** 60-ft aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
-Unleash chaotic crosswinds across the battlefield. Enemies cannot gain Advantage on ranged attacks, flying enemies treat the entire area as difficult terrain, and once per turn on entry/turn start enemies make a Strength save: **Fail** = **`8d8` Slashing/Bludgeoning damage** and hurled 20 feet; **Success** = half damage. At the start of each of your turns, also pick one shifting wind law until the start of your next turn:
+Unleash chaotic crosswinds. Foes cannot gain Advantage on ranged attacks and flying foes face Difficult Terrain. Once a turn on entry or starting inside, foes save (Strength): **Fail** = **`8d8` Slashing/Bludgeoning** and hurled 20 ft; **Success** = half damage. Once on your turn choose a wind law until your next turn (No Action):
 - **No Straight Line:** Ranged attacks passing through the area suffer **Disadvantage**.
 - **No Steady Foot:** Hostile creatures moving more than half their Speed must pass a Dexterity save or fall **Prone** when that movement finishes.
 - **No Safe Breath:** Breath-dependent enemies have **Disadvantage** on Constitution saves made to keep Concentration.
@@ -226,8 +226,8 @@ Command the atmosphere across an entire valley or city. Choose up to **three dec
 - **Uncontested Skies:** Ground all hostile lower-CL flyers for 1 minute while granting all chosen allies **Fly Speed 60 feet (Hover)** for 1 minute.
 - **Voice of Heaven:** Speak one decree heard clearly by every creature within the mile (enemies must make a Wisdom save or become **Frightened** for 1 minute).
 - **The Breath Returns:** Breath-dependent enemies in the area make a Constitution save: **Fail** = unable to speak, shout, chant, issue commands, or activate breath-dependent techniques until the end of your next turn; **Success** = unable to take **Reactions** until the start of your next turn.
-- **The Arrows Lose Their Road:** Until the start of your next turn, mundane ranged weapon attacks, thrown weapons, volleys, and non-Secret physical projectile techniques within the area fail against targets you designate.
-- **The World Turns Sideways:** Name one horizontal direction; hostile creatures and unanchored unattended objects in the area are driven **60 feet** that way (a creature may make a Strength save to cut the push to **30 feet**).
+- **The Arrows Lose Their Road:** Until your next turn chosen creatures ignore Bludgeoning, Piercing and Slashing damage from ranged attacks, even Secret arts.
+- **The World Turns Sideways:** Drive foes **60 feet** in one horizontal direction (Strength save for **30 feet**). Loose objects tumble with the wind.
 
 ---
 

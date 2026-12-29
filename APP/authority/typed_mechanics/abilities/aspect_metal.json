@@ -782,7 +782,7 @@
   ],
   "target": {
    "kind": "any_creature",
-   "requires_state": "metal_armor"
+   "requires_state": "metal_armor|wielding metal"
   }
  },
  "tianxia.talent.metal.control_magnetism_resonance_arts#meridian_nail": {
@@ -2636,6 +2636,16 @@
         "type": "condition",
         "applies_to": "target",
         "condition": "disarmed"
+       },
+       {
+        "type": "ongoing",
+        "applies_to": "target",
+        "condition": "ringing_grip",
+        "condition_label": "Ringing grip: Disadvantage on attacks",
+        "duration": "until_end_of_your_next_turn",
+        "rule": {
+         "attacks_have": "DISADVANTAGE"
+        }
        }
       ]
      },

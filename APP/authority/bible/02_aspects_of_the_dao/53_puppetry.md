@@ -99,12 +99,12 @@ Glowing red silk lines descend from the sky, turning the battlefield into your s
 ### Core Stagecraft & Substitutions
 **Prerequisite:** CL 10+
 - **Marionette Substitution Body *(Substitute; Prereq: Substitute Harm Body, Reaction, 3 CP)*:** When targeted by an attack or harmful effect, **swap places** instantly with an active vessel within 60 feet—the vessel eats the attack instead.
-- **Enemy String Hook *(Tension, Projected, 2 CP on hit)*:** Deepen a Tension Mark into a **String Hook**—until the end of your next turn, the foe cannot move farther from your vessel without passing a Str save (Action to rip it out).
-- **Ten Thousand Fingers Scripture *(Thread)*:** *Thread the Object* manipulates up to **`PB` objects** in a 20-ft cube simultaneously.
+- **Enemy String Hook *(Tension, Projected, 2 CP)*:** Hit a Tension-marked foe with *Puppet Strike* or *Needle Rain* to tether it through your next turn. It can save (Str) at turn start or tear free as an Action.
+- **Ten Thousand Fingers Scripture *(Thread)*:** *Thread the Object* moves `PB` Tiny objects anywhere within 30 ft.
 - **Iron-Coffin Puppet Shell *(Vessel)*:** Your vessel carries 1 willing Medium/Small ally inside with **Three-Quarters Cover** (Bonus Action to open/close; no Restraint if custom-fitted on a Long Rest).
 - **Puppet Drinks the Blow *(Substitute, Reaction)*:** Spend a Tension Mark when any creature within 5 feet of your vessel takes damage—reduce the damage by **`3d8 + key mod`** (vessel takes half the reduced amount).
 - **Red Thread Command Seat *(Vessel, Thread, CL 12+)*:** Meditate inside a suspended palanquin/rig—gain **`+120 ft` control range** and **`+1` active vessel** while seated.
-- **Borrowed Body Performance *(Thread, Substitute, CL 12+, Action)*:** See, hear, speak, and take Help/Search/Study/Utilize actions directly through your vessel's eyes.
+- **Borrowed Body Performance *(Thread, Substitute, CL 12+, Action)*:** Help against a foe beside your vessel and gain `PB` Temp HP. Speak and see through it.
 
 ---
 
@@ -120,8 +120,8 @@ Your fingertips trail golden-crimson threads and discarded frames snap to attent
 ### Sovereign Marionette Arts
 **Prerequisite:** CL 15+
 - **Heaven's Spare Body *(Substitute; Prereq: Marionette Substitution Body, 8 CP, 1/LR)*:** When dropped to **0 HP**, shatter an active vessel within control range to drop to **1 HP** (plus `25` Temp HP) and swap places with its splintered remains.
-- **Red Thread World-Puppet Array *(Prereq: Puppet Theater Domain)*:** Anchor *Puppet Theater Domain* to banners, pillars, or terrain—expanding it to a **60-ft Emanation**, making spaces within 5 feet of vessels Difficult Terrain for foes, and dealing **`3d8` Slashing/Force** (1/round) when an enemy fails a Puppetry save inside.
-- **Soul-Thread Warning *(Spirit Awakening / GM permission, Reaction)*:** Sense hostile intent before an enemy acts—shift a vessel half its Speed adjacent to them, applying a **Tension Mark** before their Action resolves.
+- **Red Thread World-Puppet Array *(Prereq: Puppet Theater Domain)*:** Carry the Theater with you as a **60-ft Emanation**. Foes find Difficult Terrain within 5 ft of vessels. Once a round deal `3d8` Slashing/Force to a foe failing a Puppetry save inside.
+- **Soul-Thread Warning *(Spirit Awakening, GM permission, Reaction)*:** When a foe within 60 ft starts its turn within 20 ft of a vessel, shift a vessel 20 ft and give the foe a Tension Mark.
 - **Forbidden Corpse-Puppet Method *(Forbidden — GM Permission, Vessel)*:** Raise a humanoid corpse (as a non-undead vessel) retaining one **Body Memory**: *Soldier's Arm* (`+1` die step on *Puppet Strike*), *Runner's Feet* (`+15 ft` Speed), *Guard's Spine* (`+2 AC` & `PB` DR), *Scholar's Posture* (mimics natural gait/stature), *Laborer's Grip* (Advantage on saves to maintain a Grapple created by *Grasping Marionette*), or *Speaker's Jaw* (use *Voice Through the Doll* through it with Advantage on Performance checks to unsettle or warn).
 
 ---

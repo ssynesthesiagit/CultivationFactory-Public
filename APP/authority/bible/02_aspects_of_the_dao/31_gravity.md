@@ -49,7 +49,7 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 11). Willing 
 ### Weight Arts
 - **Anchor Stance:** While *Body Heavying* on solid ground, reduce forced movement by **10 feet** (reducing to 0 lets you Reaction-regain Martial Focus; share with 1 adjacent ally at CL 5).
 - **Feather Body:** *Body Lightening* improves to **`+15 ft` Speed**, ignore first **30 ft of falling**, stand for 5 ft, and cross fragile rooftops/branches.
-- **Mountain Body:** *Body Heavying* improves to **`4×` carry capacity**, **`+PB` damage** on your first Unarmed Strike/Slam/Shove each turn, and Advantage bracing doors/charges.
+- **Mountain Body:** While Heavy, carry **`4×`** as much, add **`PB` Bludgeoning** to your first Unarmed hit or successful Shove each turn and brace with Advantage.
 - **Heavy Weapon Body:** *Heavying Blow* dice upgrade from `d6` to **`d8`** with two-handed weapons or grounded Unarmed Strikes.
 - **Light-Body Flurry:** After moving 10+ ft in *Body Lightening*, use *Lightening Blow* for **0 CP** (1/Short Rest; refreshes on Initiative at CL 5+).
 - **Falling Hammer:** Falling/descending 10+ ft before a melee hit triggers *Weighted Strike* freely with **`+1d6` Force** (`+2d6` CL 11) and ignores the first 30 ft of fall damage.

@@ -2772,6 +2772,14 @@
       "applies_to": "self",
       "light": "RADIANCE_BASE_GLOW",
       "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "resistance",
+      "applies_to": "self",
+      "damage_types": [
+       "cold"
+      ],
+      "duration": "until_start_of_your_next_turn"
      }
     ]
    },

@@ -1172,7 +1172,7 @@
   "activation": {
    "economy": "action",
    "trigger": null,
-   "requirement": "Target carries at least one of your Debt Imprints or has broken one of your Oath talents"
+   "requirement": null
   },
   "cost": [
    [
@@ -1236,8 +1236,7 @@
    }
   ],
   "target": {
-   "kind": "creature",
-   "requires_mark": "Debt Imprint"
+   "kind": "enemy"
   }
  },
  "tianxia.talent.karma.chain_of_consequence_trial_of_the_ledger_judgment_writ#trial_of_the_ledger": {

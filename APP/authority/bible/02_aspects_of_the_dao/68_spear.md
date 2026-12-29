@@ -123,7 +123,7 @@ Whenever you step toward an enemy with *Spear Thrust*, you may draw one willing 
 
 ### A Line Between Two Hearts *(Heavenly Emperor Realm, CL 31+)*
 **Action** | **Range:** 150 ft | **Cost:** 11 CP
-Join two enemies bearing your **Spear Intent** with a 10-foot-wide line of Spear Light. Both and all enemies between them make a **Dexterity save** for `34d10` Force damage, half on a success. If either chosen enemy failed, you may pull it within 5 feet of the other. All struck gain Spear Intent until the end of your next turn.
+Join two foes bearing your **Spear Intent** with a 10-ft-wide line. Both and foes between save (Dexterity) for `34d10` Force, half on success. Pull any already marked foe that fails toward the nearest other mark. All struck gain Spear Intent through your next turn.
 
 ---
 

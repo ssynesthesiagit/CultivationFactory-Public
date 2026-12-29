@@ -66,9 +66,9 @@ Fire a weighted strand, hook, or Qi filament at a creature, object, or surface (
 - **Threaded Weapon Orbit *(Bonus Action, 1 min, 1 CP or Focus)*:** Keep 1 weapon hovering/whipping on a silk line—attack enemies within **15 feet** of you or the weapon.
 - **Borrow the Ally's Arm *(Reaction when a tethered ally misses a melee attack or fails Str/Dex check, 1 CP)*:** Tug their sleeve cleanly to add **`+PB`** to the roll (turning misses into hits).
 - **Stitch the Falling Body *(Reaction, 1 CP or Focus)*:** Catch a falling/shoved/Prone ally within Thread range—cut fall damage by **`5 × CL`**, negate Prone, and swing them 10 feet to safety.
-- **Binding Sleeve Method:** *Binding Knot* can impair a weapon hand (Disadvantage), foot (`-15 ft`), wing (`-20 ft` Fly; falls if Fly reaches 0 without Hover), or **Tail or Balance** (Disadvantage on Dexterity saves) until the target escapes as normal.
+- **Binding Sleeve Method:** While *Binding Knot* holds, bind a hand (Disadvantage on attacks), foot (Disadvantage on Str saves), wing (no flight) or tail (Disadvantage on Dex saves).
 - **Needle-Thread Physician:** *Surgeon's Stitch* adds `+PB` healing and treats mundane poisons/wounds.
-- **Thread Through the Crowd *(Bonus Action, 1 CP)*:** Zip **20 feet** cleanly between two tethered targets without Opportunity Attacks.
+- **Thread Through the Crowd *(Bonus Action, 1 CP)*:** With two tethers nearby, zip **20 ft** straight to either without provoking.
 
 ---
 

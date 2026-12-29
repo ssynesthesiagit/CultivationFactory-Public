@@ -68,7 +68,7 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 
 ### First & Second Ruin Forms
 **Prerequisite:** CL 5+
-- **First Ruin Form: External Vessel Mandate *(Bonus Action, 1 min, 1 CP)*:** Bind Way of Unmaking to 1 held weapon/implement—1/turn add **`+2d8` Ruin** on hit, and roll a d6 whenever it would gain Crack (`5–6` negates the Crack).
+- **First Ruin Form: External Vessel Mandate *(Bonus Action, 1 min, 1 CP)*:** Add **`+2d8` Ruin** on a weapon hit 1/turn. Whenever your vessel would gain Crack, roll a d6: `5–6` negates it.
 - **Second Ruin Form: Black Palm Vessel *(Prereq: Black-Vein Palm, Bonus Action, 1 min, 1 CP)*:** Your Unarmed Strikes deal **Ruin damage**, add **`+2d10` Ruin** (1/turn), and Internal *Ruin Channel* adds **`+PB`**.
 
 ### Foundation Ruin & Anti-Structure Arts
@@ -94,7 +94,7 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 **Prerequisite:** CL 10+
 - **Lattice Unraveling *(Action, 90 ft, 2 CP)*:** Unmaking Check vs a Formation node, ward, Barrier, or non-Secret ongoing effect to **suppress it** until your next turn (on a failed check, the effect is not suppressed but still takes **`4d10` Ruin damage** if it has HP or structure, and you gain **1 Black Vein Strain**)—or blast a Construct/creature directly for **`8d10` Ruin** + Disadvantage on its next check.
 - **Hollowing Field *(Action, 90 ft, 20-ft radius, Conc 1 min, 2 CP)*:** Enemies entering/starting turn make a Con save or take **`5d8` Ruin** (half on save) and **cannot regain HP** until your next turn. Objects, Barriers, temporary qi structures, and summoned constructs inside have **Vulnerability to your Ruin damage**.
-- **Unmake the Answer *(Reaction within 60 ft when foe creates a Barrier, shield, summon, or defensive buff, 2 CP)*:** Unmaking Check—on success, the defense starts **Cracked** and shatters after absorbing its very first hit; if you succeed by **5 or more**, also deal **`5d10` Ruin damage** to the effect or its creator (your choice if both are legal targets).
+- **Unmake the Answer *(Reaction, 60 ft, 2 CP)*:** When a foe raises a Barrier, shield, summon or defensive buff, make an Unmaking Check. On success the defense **Cracks** and breaks on its first hit. Beat the DC by **5** to shatter it at once or deal **`5d10` Ruin** to its creator.
 - **Execution Through the Fault *(2 CP + Overdraw vs Bloodied foe)*:** Replace normal Overdraw with **`+10d8` Ruin**, then suffer **Ruin Backlash**. If this drops the target to **0 HP**, clear **2 Black Vein Strain** (otherwise you cannot heal until end of next turn).
 - **Crack the Name of the Tool *(Spirit Awakening or GM permission)*:** Damaging a summon, puppet, clone, or spirit vessel forces a Wis save or Disadvantage on attacks, form-maintenance saves, and command checks until end of next turn.
 
@@ -111,7 +111,7 @@ Fire a thin black fault-line at one visible creature or object (ranged **Cultiva
 **Prerequisite:** CL 15+
 - **Unbody the False Vessel *(Action, 120 ft, 4 CP)*:** Target 1 summon, puppet, clone, spirit projection, construct, or temporary body—Con or Wis save (`14d10` Ruin, half on save; dropping it to 0 HP ends the sustaining spell/technique instantly). If sustained by a visible caster, master, owner, or summoner within 120 feet, that creature also takes **`PB`d10 Ruin damage** on a failed save.
 - **Black Star Vessel *(Prereq: Fourth Ruin Form)*:** When suffering *Ruin Backlash*, embrace the black star until end of next turn: keep your Strain, your Ruin damage **ignores Resistance**, add **`+8d10` Ruin** once before it fades, but you **cannot regain HP** and have Disadvantage on saves until it ends.
-- **Sever the Mountain's Memory *(Action Touch, 4 CP)*:** Unmaking Check against a gate, wall section, fortress barrier, bridge support, or mountain seal—deal **`24d10` Ruin** and collapse 1 core structural function. *(Inflicts 2 Black Vein Strain.)*
+- **Sever the Mountain's Memory *(Action Touch, 4 CP)*:** Strike a gate, wall section, fortress barrier, bridge support or mountain seal for **`24d10` Ruin**. Gain 2 Black Vein Strain.
 
 ---
 

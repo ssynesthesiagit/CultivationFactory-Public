@@ -28,7 +28,7 @@
 
 ### Set the Scene
 **Bonus Action** | **Range:** 60 ft | **Duration:** Until start of your next turn
-Name one visible/audible creature as your **Foil** (max 1 Foil at a time; 3 during Incarnation) and declare **1 Proposition**:
+Choose a creature you see or hear as your **Foil** until your next turn. Make **1 Proposition**:
 - **Come Closer:** Fulfilled when the Foil willingly moves 5+ ft toward you or enters your reach.
 - **Strike the Fool:** Fulfilled when the Foil makes an attack roll against you.
 - **Ignore the Fool:** Fulfilled when the Foil attacks or targets another creature while able to perceive you.
@@ -36,7 +36,7 @@ Name one visible/audible creature as your **Foil** (max 1 Foil at a time; 3 duri
 
 ### Deliver the Punchline
 **Reaction** | **Trigger:** Your Foil fulfills your declared Proposition
-Trigger **1 compatible Punchline talent** you know against the Foil (forced movement never triggers Propositions).
+Answer the Foil with **one learned Punchline** matching its act (never on forced movement).
 
 ---
 
@@ -71,7 +71,7 @@ Trigger **1 compatible Punchline talent** you know against the Foil (forced move
 **Prerequisite:** CL 5+
 - **Mock-Praise Scripture *(Setup)*:** Declare **two different Propositions** on *Set the Scene*.
 - **Too Proud to Stop *(Setup, CL 7+)*:** Skipping a Punchline keeps *Set the Scene* active; the Foil's second trigger lets you deliver a Punchline **without spending your Reaction** (1/round).
-- **Painted Exit *(Pratfall, CL 7+, Bonus Action, Expend Focus)*:** Move half your Speed freely through hostile spaces without Opportunity Attacks (optionally landing Prone).
+- **Painted Exit *(Pratfall, CL 7+, Bonus Action, expend Focus)*:** Move half Speed, optionally falling Prone. Pass foes freely this turn.
 - **You Meng's Borrowed Robes (*Borrowed Expression*) & Fool's Diplomacy (*Words Without Offense*):** Study 10 min for a convincing role (make a familiar foe hesitate, imposing Disadvantage on its attack); use Performance for Influence via satire/allegory.
 
 ---
@@ -93,7 +93,7 @@ Trigger **1 compatible Punchline talent** you know against the Foil (forced move
 **Prerequisite:** CL 10+
 - **The Audience Chooses the Hero *(Ignore the Fool)*:** Grant the targeted ally **`+3 AC`**, Advantage on Dexterity saves, and **`2 × PB` Temp HP** until your next turn (Foil turns **Flustered** if it misses/fails).
 - **Thousand Faces, One Mistake (*You Meng's Borrowed Robes*):** Adopt a public archetype (cringing coward, officious inspector, arrogant noble) granting Advantage on Deception/Performance and **`+2d8` Psychic** when the Foil falls for it.
-- **Dongfang Shuo's Court-Hermit Step *(CL 12+, Reaction, Expend Focus)*:** When missed, passing a save, or resolving a Punchline, tumble up to your **full Speed** freely through enemy spaces.
+- **Dongfang Shuo's Court-Hermit Step *(CL 12+, Reaction, expend Focus)*:** On a miss against you, save success or Punchline, tumble your Speed. Pass foes freely this turn.
 - **Borrowed Action, Honest Consequence *(CL 12+, Ignore the Fool or Show Your Hand)*:** Take an immediate free **Dash, Disengage, Dodge, Help, Hide, Search, Study, or Utilize** action as part of your Reaction.
 
 ---

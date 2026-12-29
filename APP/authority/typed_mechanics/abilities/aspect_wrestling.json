@@ -37,6 +37,24 @@
      "forced_movement"
     ],
     "actor": "held"
+   },
+   {
+    "type": "on_event",
+    "event": "escape_failed",
+    "by": "enemy",
+    "on": "self",
+    "to": "actor",
+    "actor": "held",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "pb",
+      "damage_types": [
+       "bludgeoning"
+      ]
+     }
+    ]
    }
   ]
  },

@@ -101,7 +101,7 @@ The battlefield becomes a live circuit of ionized air and dancing arcs:
 - **Lightning Prison Bars (Action, 60 ft, 2 CP, Conc 1 min):** Erect a 15-ft-radius cage of lethal arcs; crossing it forces a Dex save (`5d8` Lightning + pushed back inside on fail).
 - **Storm-Heart Engine *(Passive, 0 CP)*:** Convert all stored Charge (`+2d8` Lightning per Charge spent) into a single devastating strike.
 - **Spirit-Circuit Shock *(Action, 60 ft, 1 CP)*:** Jolt a spirit/possessor within 60 feet with Psychic-Lightning (`6d8` + Wis save or ejected/Stunned 1 round).
-- **Thunderhead Lattice (Action, 60 ft, 30-ft radius, Conc 1 min, 0 CP):** Fill the area with hovering lightning nodes; enemies moving more than 5 feet inside make a Dexterity save or take **`5d8` Lightning damage** (half on save), and any creature that opens, disturbs, or breaks a node in place takes **Lightning damage equal to your CL**.
+- **Thunderhead Lattice (Action, 60 ft, 30-ft radius, Conc 1 min, 0 CP):** Fill the sky with sparks. Enemies moving over 5 ft inside save (Dexterity) or take **`6d8` Lightning** (half on success).
 - **Thousand-Spark Volley (Action, weapon range or 120 ft [whichever is lower] for 2 CP, or 30-ft cone for 5 CP):** Make one ranged weapon attack or ranged Cultivation Attack against a target (**Hit:** attack's normal damage **`+3d8` Lightning** and target becomes Conductive, then up to **`PB`** secondary enemies within 20 feet make a Dexterity save or take **`2d8` Lightning** and lose Reactions until start of next turn [half damage on save]; **Miss:** choose one secondary enemy within 20 feet to take **`PB` Lightning**)—or spend **5 CP** to blast a **30-ft cone** of conductive darts (Dexterity save for **`6d8` Piercing + Lightning**, half on save).
 - **Sky-Fire Nerve Net (Bonus Action, 60 ft, Conc 1 min, 0 CP):** Link up to **`PB`** willing allies so each can share a 15-foot lightning teleport step once per round at the start of its turn.
 
@@ -119,10 +119,10 @@ Become living heavenly lightning—your hair floats in ozone coronas and your ve
 
 ### Sovereign Thunder Techniques
 **Prerequisite:** CL 15+
-- **One Circuit Under Heaven (Action, 120 ft, 3 CP):** Every **Conductive** enemy within 120 feet makes a Dex save or takes **`10d8` Lightning** + Stunned until the end of your next turn (half damage, not Stunned on save); chosen Conductive objects, constructs, Barriers, and Formation Nodes take **`2 × CL` Lightning damage automatically (no save)**.
+- **One Circuit Under Heaven (Action, 3 CP):** Each Conductive enemy within 120 feet saves (Dexterity) or takes **`12d8` Lightning** and is Stunned through your next turn (half damage only on success).
 - **Thunder That Answers First (Reaction on Initiative or hostile ambush, 3 CP):** Act **before** the triggering ambush or take an immediate extra Reaction to cast *Lightning Lash* or *Flash Step* with Advantage.
-- **Formation-Extinguishing Edict (Action, 120 ft, 3 CP):** Shatter any non-Secret Formation, Ward, or Barrier within range automatically (opposed Cultivation Check vs Secret defenses) and deal **`10d10` Thunder** in a **30-ft radius** around its collapsed core (Con save for half); if you exceed a contested check by 5+ (or shatter an active network core), arcs also lash up to **3 connected nodes, constructs, or creatures within 60 feet** for **`4d8 + key mod` Lightning** each.
-- **Lightning Wings of the Heavenly Body (Passive, 0 CP):** Permanent **+15 ft Speed**, Immunity to Paralyzed from lightning/nerve shock, **60-ft Fly Speed (Hover)** while *Lightning-God Body*, *True Lightning-God Mantle*, or *Lightning Sovereign Incarnation* is active, and once per turn when you move at least 30 feet before hitting with a Lightning attack or Conductive Strike, add **`+2d8` Lightning damage** without spending CP.
+- **Formation-Extinguishing Edict (Action, 120 ft, 3 CP):** Shatter a Formation, Ward or Barrier. All within 30 ft of its core save (Constitution) or take **`10d10` Thunder**, half on success. You may arc **`4d8 + key mod` Lightning** to up to three foes within 180 ft of you.
+- **Lightning Wings of the Heavenly Body (Passive):** Gain **+15 ft Speed** and Immunity to Paralyzed. Fly **60 ft (Hover)** during *Lightning-God Body*, *True Lightning-God Mantle* or *Lightning Sovereign Incarnation*. Once a turn move at least 30 ft then hit with Lightning for **`+2d8` Lightning**.
 - **World-Nerve Judgment (Action, 150 ft, 3 CP):** Call a vertical heavenly pillar (`20-ft radius, 120-ft tall`): Dex save or **`15d10` Lightning/Thunder** + Paralyzed 1 round (half damage, no Paralyzed on save).
 - **Return Stroke Through the Void (Reaction, 2 CP):** Teleport up to **120 feet** to intercept a ranged attack or technique aimed at an ally, absorbing it with Resistance and returning **`6d10` Lightning** to the caster.
 
@@ -149,7 +149,7 @@ The sky and earth snap into one instantaneous circuit. Choose up to **`PB` point
 
 ### Catch the Loose End *(Void Realm, CL 21+)*
 **Reaction** | **Trigger:** an enemy passes its save against one of your Lightning arcs | **Cost:** 4 CP
-Catch the arc in your palm. Gain 2 Charge and fire *Lightning Lash* at that enemy, using the previous target of the arc as your point of origin. On a hit, apply both Circuit Secondary Effects and add `4d10` Lightning damage.
+Catch the arc in your palm. Gain 2 Charge and fire *Lightning Lash* at that enemy. On a hit apply both Circuit Secondary Effects and add `4d10` Lightning.
 
 ---
 

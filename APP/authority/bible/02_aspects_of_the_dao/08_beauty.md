@@ -158,9 +158,9 @@ Wisdom save:
 ### Sovereign of Unbearable Grace *(Court Presence Apex — Grounded)*
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Walk with such composed spiritual perfection that every blade hesitates before touching you (pure grounded presence—no flight):
-- **`+3 AC`** against any creature that can see you, **Immunity** to Charmed and Frightened, and **Resistance** to Psychic damage and non-cultivated weapon attacks.
+- Gain **`+3 AC`**, **Immunity** to Charmed and Frightened, and **Resistance** to Psychic damage and non-cultivated weapon attacks.
 - *Catch the Eye* deals **`5d10 + key mod` Psychic damage**, may target **two creatures** at once, and imposes Disadvantage on their next attack against anyone other than you.
-- Any creature within 30 feet that sees you for the first time on its turn automatically gains your **Beauty Mark** (no save); *Turn the Blade Aside* costs **0 CP** once per round.
+- Foes who perceive you on entering or starting within 30 ft gain your **Beauty Mark** (no save); *Turn the Blade Aside* costs **0 CP** once per round.
 
 ### Domain of the Perfect Moment
 **Prerequisite:** CL 15+ | **Action** | **Area:** 60-ft emanation | **Duration:** Concentration, up to 1 minute | **Cost:** 5 CP

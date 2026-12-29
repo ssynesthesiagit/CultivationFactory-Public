@@ -4367,7 +4367,56 @@
      "from_cl": 1
     }
    ]
-  }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.blacksmith.spirit_listening_tap_weapon_birth_preparation_sect_armorer_s_ledger#sect_armorer_s_ledger"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "initiative",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Forge Mark",
+         "applies_to": "self",
+         "stacking": "PB",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "extra_targets",
+         "count": "pb+key+1",
+         "who": "ally",
+         "choose": false,
+         "sight": false,
+         "range_from_user": false,
+         "exclude_self": true,
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Forge Mark",
+           "applies_to": "target",
+           "stacking": "PB",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ],
+       "by": "self"
+      }
+     ]
+    }
+   }
+  ]
  },
  "version.blacksmith.spirit_smith_scripture": {
   "activation": {
@@ -4415,7 +4464,56 @@
      "from_cl": 1
     }
    ]
-  }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.blacksmith.field_repair_portable_forge_kit#portable_forge_kit"
+    ],
+    "set": {
+     "effects": [
+      {
+       "type": "on_event",
+       "event": "initiative",
+       "effects": [
+        {
+         "type": "mark",
+         "mark": "Forge Mark",
+         "applies_to": "self",
+         "stacking": "PB",
+         "duration": {
+          "kind": "minutes",
+          "amount": 1
+         }
+        },
+        {
+         "type": "extra_targets",
+         "count": "pb+1",
+         "who": "ally",
+         "choose": false,
+         "sight": false,
+         "range_from_user": false,
+         "exclude_self": true,
+         "effects": [
+          {
+           "type": "mark",
+           "mark": "Forge Mark",
+           "applies_to": "target",
+           "stacking": "PB",
+           "duration": {
+            "kind": "minutes",
+            "amount": 1
+           }
+          }
+         ]
+        }
+       ],
+       "by": "self"
+      }
+     ]
+    }
+   }
+  ]
  },
  "version.blacksmith.blood_quench_scripture": {
   "activation": {

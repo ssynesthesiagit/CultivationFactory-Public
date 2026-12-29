@@ -834,7 +834,9 @@
       "applies_to": "target",
       "duration": "concentration",
       "rule": {
-       "speed_zero": true
+       "speed_zero": true,
+       "no_teleport": true,
+       "no_reactions": true
       },
       "repeat_save": {
        "ability": "CHA"
@@ -1355,6 +1357,17 @@
        "amount": "none",
        "applies_to": "target",
        "duration": "until_start_of_your_next_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": 3,
+        "sides": 8
+       },
+       "damage_types": [
+        "necrotic"
+       ]
       }
      ]
     }
@@ -2477,6 +2490,11 @@
       "distance_ft": 0,
       "on": "",
       "duration": "until_start_of_next_turn"
+     },
+     {
+      "type": "condition",
+      "condition": "prone",
+      "applies_to": "target"
      }
     ],
     "on_success": [
@@ -3117,13 +3135,11 @@
     "name": "Soul Treasury",
     "activation": {
      "economy": "reaction",
-     "trigger": "A creature dies within 60 feet",
+     "trigger": "A creature within 60 feet drops to 0 HP",
      "trigger_reading": {
       "kind": "any_drop_to_zero",
-      "range_ft": 60,
-      "where": {
-       "on": "enemy"
-      }
+      "any_subject": true,
+      "range_ft": 60
      }
     },
     "cost": [

@@ -54,12 +54,12 @@ Choose one: reduce forced movement by **15 feet**, grant **Advantage** vs Prone,
 Strength save: **Fail** = **Restrained** until the start of your next turn (and takes **`1d8 + key mod` Bludgeoning**); **Success** = **Bound** until your next turn.
 
 ### Pulling Chain & Restraining Hook *(Tether, Lash)*
-- **Pulling Chain (Action, 60 ft, 1 CP):** Strength save: **Fail** = pull **15 feet** toward you or an anchor and deal **`1d8 + key mod`**; **Success** = pull 5 feet.
+- **Pulling Chain (Action, 60 ft, 1 CP):** Str save: pull 15 ft to you, **`1d8 + key mod`** damage, no Reactions until its turn; save: pull 5 ft only.
 - **Restraining Hook (Reaction, 30 ft, 1 CP):** Trigger: An enemy moves 10+ feet or leaves your reach/Tether. Strength save: **Fail** = Speed drops to **0** this turn; **Success** = `−10 ft` remaining Speed.
 
 ### Iron Link Guard & Hooked Step
 - **Iron Link Guard (Reaction, 30 ft, 1 CP):** Trigger: A visible creature is hit by an attack. Reduce damage by **`1d10 + key mod`** (`2d10` Foundation, `3d10` Core, `4d10` Nascent Soul).
-- **Hooked Step (Bonus Action, 30 ft, 1 CP):** Zip **15 feet** along a chain toward a surface, ally, or enemy (no Opportunity Attacks from others; unwilling foe saves Strength or you may also pull it 5 feet).
+- **Hooked Step (Bonus Action, 30 ft, 1 CP):** Zip **15 ft** toward a creature without provoking Opportunity Attacks. On a failed Str save you may pull a foe 5 ft.
 
 ### Chain Utility & Mastery
 - **Chain Bridge (Action, 60 ft, 1 hour, 1 CP):** Span up to 60 feet with a stable chain bridge, ladder, or rescue line.
@@ -134,7 +134,7 @@ Manifest a Medium humanoid Chain Clone (**AC `14 + PB`**, **HP `6 × CL`**, Spee
 ### Chain-Warden Incarnation *(Chain-Sovereign Incarnation — Grounded Anchor Apex)*
 **Prerequisite:** CL 15+ | **Bonus Action** | **Duration:** 1 minute (no Concentration) | **Cost:** 10 CP | **Use Limit:** Once per Long Rest
 Anchor yourself to the earth with radiating iron-and-gold links that haul the sky down to you (no flight—instead pull yourself or enemies across taut 60-ft chain lines):
-- **Chain-Reel Stride (Bonus Action, 0 CP):** Reel yourself up to **60 feet** toward any anchored surface, wall, or Bound creature (ignoring Difficult Terrain and Opportunity Attacks); **`+3 AC`**; **Resistance** to B/P/S and Force; **Immunity** to Prone and forced movement.
+- **Chain-Reel Stride (Bonus Action, 0 CP):** Reel yourself up to **60 feet** in any direction, ignoring Difficult Terrain and Opportunity Attacks; **`+3 AC`**; **Resistance** to B/P/S and Force; **Immunity** to Prone and forced movement.
 - *Chain Lash* deals **`6d10 + key mod` Bludgeoning, Slashing, or Force** and strikes **two enemies** (60-ft range) and once per turn forces a Strength save to pull 20 ft, knock **Prone**, set Speed to 0, or strip Reactions.
 - **Imprisoning Presence:** Enemies starting their turn within 20 feet save (Strength) or take **`3d8` Force** and become **Bound** until their next turn.
 
@@ -146,7 +146,7 @@ Anchor yourself to the earth with radiating iron-and-gold links that haul the sk
 ### Chain the Falling Star, Seal the Crossing Gate & Prison of Nine Gates
 **Prerequisite:** CL 15+
 - **Chain the Falling Star (Reaction, 120 ft, 6 CP):** Catch up to 5 willing allies or 1 Huge vehicle/object falling or being displaced—halt all fall/displacement damage and pull them up to 30 feet to safety.
-- **Seal the Crossing Gate (Action, 120 ft, 20-ft sphere, Conc 1 min, 10 CP):** Enemies inside cannot teleport, turn Incorporeal, enter the Ethereal Plane, or use portals without passing a Charisma save; failures take **`5d8` Force**.
+- **Seal the Crossing Gate (Action, 120 ft, 20-ft sphere, Conc 1 min, 10 CP):** Foes inside cannot Dash. To teleport they must pass a Charisma save or stay put and take **`5d8` Force**.
 - **Prison of Nine Gates *(Project, 30 days, 15 CP + 2,500 GT / 25 LSS)*:** Construct a permanent sect dungeon, containment vault, or oath-bound prison compound.
 - **Thousand-Mile Prisoner Line *(Ritual, Touch, 7 days, 10 CP)*:** Brand a restrained/condemned captive (Charisma save) to track their exact direction and distance across the plane.
 

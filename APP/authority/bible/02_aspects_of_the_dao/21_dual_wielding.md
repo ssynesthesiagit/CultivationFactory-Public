@@ -70,8 +70,8 @@ Spin your paired weapons into a razor vortex. Enemies in the area make a Dexteri
 
 ### Three-Sword Style
 **Prerequisite:** CL 5+
-Wield a **third** one-handed melee weapon (in a tail, extra limb, telekinetic grip, or clenched in your teeth—cannot speak verbal incantations while held in teeth):
-- Once per turn when you hit with both weapons of your Qualifying Pair, make **1 additional attack** with your third weapon (no extra Action; uses ability mod for damage).
+Hold a third one-handed melee weapon in your teeth, a tail, an extra limb or a telekinetic grip. It strikes with your leading weapon's damage:
+- Once per turn after both blows of your Qualifying Pair hit, make **one free weapon attack** with full damage.
 
 ### Mirror-Parry Reversal *(Guard)*
 **Prerequisite:** CL 5+ | **Reaction** | **Trigger:** A creature within reach hits or misses you with a melee attack | **Cost:** Expend Martial Focus *(or 2 CP)*
@@ -121,7 +121,7 @@ Unleash an uninterrupted storm of alternating cuts. Enemies in the area make a D
 
 ### One Intent, Two Horizons
 **Prerequisite:** CL 17+, *Twin-Moon Tempo Zenith*, twin-moon inheritance scripture | **Action** | **Range:** 60 ft | **Cost:** Expend Martial Focus + 12 CP | **Use Limit:** Once per week
-Step in two simultaneous cutting arcs through a target (or up to **three enemies** along a 60-ft path, ending in an open space within 60 feet without Opportunity Attacks):
+Strike one foe or up to **three enemies** in range, then blink to an open space within 60 feet if you wish:
 - Make **one twin-blade strike** against each target (or concentrate both horizons on **one target** for **`19d10 + both weapons' damage` Force/Slashing**, ignoring Resistance; split across 2–3 targets for **`10d10`** each).
 - Each struck target makes a Constitution save or is **Stunned** until the end of your next turn (half damage on a miss).
 

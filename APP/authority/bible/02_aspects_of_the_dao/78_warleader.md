@@ -20,7 +20,7 @@
 - **Key Ability & Command Range:** Default **Charisma** (Spirit Awakening may use **Wisdom**, Qi may use **Intelligence**, Body Refining may use **your Body Refining key ability** on the frontline). **Command Range** is **30 feet** (`60 ft` in *Court of Moving Banners*, `120 ft` with *Ten Thousand Banners Doctrine*). Conscious allies in range who can see or hear you are **Commanded** (including yourself).
 - **Martial Focus:** Way of the Warleader uses **Martial Focus** for heavy Shouts and Domains (regain via *Focusing Tactics* or Short Rest).
 - **Standards:** Raise 1 **Standard** as a **Bonus Action** (lasts until start of your next turn; maintain 2 with *Layered Orders*, 3 with *Ten Thousand Banners*).
-- **Momentum Marks:** Hold up to **`PB` Momentum Marks**. Earn **1 Momentum Mark** (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on **Command Responses**:
+- **Momentum Marks:** Hold up to **`PB` Momentum Marks**. Gain 1 per turn when your side uses Help, strikes your called objective or hits a foe hemmed in under your Standard. Spend Momentum (No Action, 1/round) on **Command Responses**:
   - **Step on My Count (1 Mark):** When an ally starts/ends turn or is missed, they shift **5 feet** (`10 ft` at Nascent) with no Opportunity Attacks.
   - **Brace the Line (1 Mark):** When an ally is hit or fails a damage Dex/Con save, reduce damage by **`PB + key mod`** (or turn the hit into a **miss** if `+2 AC` would miss).
   - **Strike on My Count (1 Mark):** When an ally hits, add **`+PB`** (`+2×PB` at Nascent) to their damage roll.
@@ -48,7 +48,7 @@
 ### Command, Shout & Focus Talents
 - **Battlefield Coordination *(1 Mark)*:** Ignore 1 source of Disadvantage on an ally's attack, check, or save.
 - **Coordinated Aid:** Ally using **Help** grants a bonus Momentum Mark; spend 1 Mark so an ally can **Help as a Reaction**.
-- **Reactive Position *(1 Mark)*:** Two adjacent Commanded allies **swap places** when one is attacked or shoved (if out of reach/range, the attack misses).
+- **Reactive Position *(1 Mark)*:** Swap an attacked ally with an adjacent ally. That attack has **Disadvantage**.
 - **Call Attention *(Shout)*:** Allies gain Stealth Advantage and the first foe attacking an ally instead of you has **Disadvantage**.
 - **Focusing Cry *(Shout, expend Focus)*:** Up to **`PB/2` (rounded up) allies** immediately **regain Martial Focus**.
 - **Rallying Speech / Harangue / Rousing Claxon *(Shouts, expend Focus, 1/SR per ally)*:** 1-min Advantage vs Charmed/Frightened (*Rallying*); immediate repeat save vs an ongoing effect (*Harangue*); **`PB` Temp HP** + treat Exhaustion 1 level lower for 1 hour (*Rousing*).
@@ -103,7 +103,7 @@ When two Commanded allies have the same hostile creature within reach, each gain
 - **Ten Thousand Banners Doctrine *(Prereq: Layered Orders)*:** Run **3 Standards simultaneously** (1 Primary + 2 Secondary), and while holding Focus your Command Range is **120 feet**.
 - **Army Moves as One *(Bonus Action, expend Focus, 1/SR)*:** Up to **`PB` Commanded allies** immediately spend their Reaction to **move half Speed freely, Dodge, Help, or make 1 full weapon/unarmed/Cultivation Attack**.
 - **Unending Loyalty *(Prereq: Recall Spirit, Legion Unending)*:** *Recall Spirit* works on allies dead up to **1 minute**, raising them with **`2 × CL + key mod` HP** to fight on for 1 hour (until truly healed/revived).
-- **Imperial Mandate of the Living Line *(Prereq: Court of Moving Banners)*:** Inside your Domain, Commanded allies are **Immune to Frightened**, 1/round spend a Command Response for **0 Momentum** on a failed save, *Step on My Count* moves **10 ft**, and *Strike on My Count* adds **`+2 × PB` damage**.
+- **Imperial Mandate of the Living Line *(Prereq: Court of Moving Banners)*:** In Court allies ignore Frightened. Once per round Brace free against save damage. *Step on My Count* moves **10 ft**; *Strike on My Count* adds `2 × PB` damage.
 - **General's Soul-Standard:** When dropped to **0 HP**, expend Focus + all Momentum to stay standing and commanding through the end of your next turn (free Standard + free Command Response).
 
 ---
@@ -140,7 +140,7 @@ Choose an enemy threatened by two allies under *Press the Opening*. Spend up to 
 - **Quiet Strategist Scripture:** Trade *Frightful/War Shouts* for *Verbal Commands* or *Courier's Dash* free + 1 bonus opening Momentum Mark after 1-min briefing.
 - **Iron Banner Scripture:** Gain *Shieldbrothers* or *Ironclad Line* free (earn Momentum when allies block damage/attacks); allies must stay adjacent/on the called battleline to benefit.
 - **Mercy Standard Scripture:** Trade damaging/cruel Shouts for *Harangue* or *Rallying Speech* free (earn Momentum cleansing ally debuffs).
-- **Bannerbound Scripture:** Gain *Banner-Signal Doctrine* free and **`+10 ft` Command Range** while displaying your banner/drum/fan; losing the focus pauses Standards until recovered or re-voiced with an Action.
+- **Bannerbound Scripture:** Gain *Banner-Signal Doctrine*. Display your banner, drum or fan for **40 ft** base Command Range. If lost, recover it or re-voice Standards as an Action.
 
 ---
 

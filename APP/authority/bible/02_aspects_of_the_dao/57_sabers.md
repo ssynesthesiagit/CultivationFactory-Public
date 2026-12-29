@@ -47,7 +47,7 @@
 - **Forward Cut *(Entry, Action, 0 CP)*:** Make a saber attack; if you moved 10+ feet toward the target this turn, add **`+PB` Slashing** (and step 5 feet freely if target is Guard Pressured).
 - **Guard-Cutting Parry *(Parry, Reaction when hit in melee, 0 CP)*:** Reduce incoming melee weapon damage by **`1d8 + PB`** (`2d8 + PB` CL 5, `3d8 + PB` CL 11); if reduced to 0 (or attack misses), shift **5 feet** freely. At CL 5+, spend **1 CP/Stamina** to also make the attacker **Guard Pressured**.
 - **Red Trail Pursuit *(Pursuit, Reaction when a foe you hit this round moves away, 0 CP)*:** Chase up to **half your Speed** and make **1 saber attack** if you reach it (no Opportunity Attacks from targets bearing your Saber Wound).
-- **Hard Draw Cut *(Entry, Bonus Action when drawing a sheathed saber)*:** Your next saber hit this turn deals **`+PB` Slashing** (and applies 1 Saber Wound with *Cruel Edge*).
+- **Hard Draw Cut *(Entry, Bonus Action on a turn you draw a saber)*:** Next saber hit this turn deals **`+PB` Slashing** (+1 Wound with *Cruel Edge*).
 - **Wrap the Head, Return the Edge *(Parry, Reaction when melee attack misses you or is reduced by Guard-Cutting Parry, 1 Momentum)*:** Make **1 counter-saber attack** that also marks the attacker **Guard Pressured**.
 - **Shield-Hacking Rhythm *(Entry, 1 Momentum on hit)*:** Str save or target loses its Shield AC bonus, Parry, or temporary AC guard until the start of your next turn.
 - **Short Saber Infighting *(Entry)*:** On a close-saber hit within 5 feet, automatically attempt a **Shove** as part of the Action—success marks the target **Guard Pressured**.

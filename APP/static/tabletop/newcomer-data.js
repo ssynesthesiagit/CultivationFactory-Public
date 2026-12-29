@@ -142,9 +142,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Last Inch Control (Black Vein, 1/turn): Con save vs your own Save DC when gaining Black Vein Strain—on success, take PB Ruin self-damage instead of gaining Strain."
     },
     {
-      "source": "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#devouring_dregs",
-      "name": "Devouring Dregs",
-      "text": "Foundation Ruin & Anti-Structure Arts\nRequires: CL 5+\n- Devouring Dregs: Dropping a foe or shattering a target with Overdraw immediately clears 1 Black Vein Strain or 1 Crack (emits a visibly taboo black-vein flare on living targets)."
+      "source": "tianxia.talent.unmaking.sovereign_ruin_arts#sever_the_mountain_s_memory",
+      "name": "Sever the Mountain's Memory",
+      "text": "Sovereign Ruin Arts\nRequires: CL 15+\n- Sever the Mountain's Memory (Action Touch, 4 CP): Strike a gate, wall section, fortress barrier, bridge support or mountain seal for 24d10 Ruin. Gain 2 Black Vein Strain."
     }
   ],
   "Black-Wax Seal": [
@@ -375,9 +375,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Veil & Outbreak Talents\nRequires: CL 5+\n- Plague Cloud (+2 CP on Outbreak Mode): Lightly obscured spore cloud; failed saves also add 1 Contagion Token (and halve healing at CL 10+)."
     },
     {
-      "source": "tianxia.talent.disease.purging_breath_action_touch_1_cp",
-      "name": "Purging Breath",
-      "text": "Quarantine & Physician Talents\n- Purging Breath (Action, Touch, 1 CP): Grant an immediate repeat save vs an Infection Effect, remove 1 Contagion Token, suppress Sickened, or grant Advantage on the next Disease save before Short Rest."
+      "source": "tianxia.talent.disease.spreading_infection_1_round_2_cp",
+      "name": "Spreading Infection",
+      "text": "Veil & Outbreak Talents\nRequires: CL 5+\n- Spreading Infection (1/round, 2 CP): When a token-bearing foe starts its turn within 120 ft, another foe within 10 ft of it saves (Constitution) or gains 1 Contagion Token."
     }
   ],
   "Corruption": [
@@ -729,9 +729,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Surface & Combat Talents\n- Polished Warning (Reaction): Angle a Glass Surface when targeted for +2 AC (if it misses, place a Faultline Mark on the attacker)."
     },
     {
-      "source": "tianxia.talent.glass.mirror_bright_witness_reaction",
-      "name": "Mirror-Bright Witness",
-      "text": "Surface & Combat Talents\n- Mirror-Bright Witness (Reaction): Flare a foe's Faultline Mark when it hits an ally, granting the ally +2 AC (if it misses, the attacker loses Reactions)."
+      "source": "tianxia.talent.glass.lens_of_the_honest_crack_bonus_action_60_ft",
+      "name": "Lens of the Honest Crack",
+      "text": "Precision & Utility Talents\n- Lens of the Honest Crack (Bonus Action, 60 ft): Watch one creature. Its first act before your next turn gives it a Faultline Mark."
     }
   ],
   "Favor": [
@@ -946,12 +946,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT#feed",
       "name": "Feed the Root",
-      "text": "- Feed the Root (Passive, 1/turn): Placing a Growth Mark near a Living Claim grants that Claim 1 Root Feed (spendable like a Growth Mark)."
+      "text": "- Feed the Root (Passive, 1/turn): Place a Growth Mark near a Living Claim to gain 1 Root Feed."
     },
     {
-      "source": "tianxia.talent.verdant_growth.staff_becomes_branch_graft",
-      "name": "Staff Becomes Branch",
-      "text": "- Staff Becomes Branch (Graft): Wooden staffs, spears, bows, shields, and fans count as Living Mediums; 1/turn hitting with a wooden weapon applies 1 Growth Mark."
+      "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT",
+      "name": "Feed the Root",
+      "text": "Sow Living Claim & Feed the Root\n- Feed the Root (Passive, 1/turn): Place a Growth Mark near a Living Claim to gain 1 Root Feed."
     }
   ],
   "Guarding Iron": [
@@ -1348,14 +1348,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Momentum Mark": [
     {
-      "source": "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks",
-      "name": "Momentum Marks",
-      "text": "- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:"
+      "source": "tianxia.talent.warleader.coordinated_aid",
+      "name": "Coordinated Aid",
+      "text": "Command, Shout & Focus Talents\n- Coordinated Aid: Ally using Help grants a bonus Momentum Mark; spend 1 Mark so an ally can Help as a Reaction."
     },
     {
-      "source": "WARLEADER_BASE_MOMENTUM_MARKS",
-      "name": "Momentum Marks",
-      "text": "- Momentum Marks: Hold up to PB Momentum Marks. Earn 1 Momentum Mark (1/turn) when a Commanded ally benefits from your Standard, strikes your called objective, uses Help, or rallies. Spend Momentum (No Action, 1/round) on Command Responses:\n - Step on My Count (1 Mark): When an ally starts/ends turn or is missed, they shift 5 feet (10 ft at Nascent) with no Opportunity Attacks.\n - Brace the Line (1 Mark): When an ally is hit or fails a damage Dex/Con save, reduce damage by PB + key mod (or turn the hit into a miss if +2 AC would miss).\n - Strike on My Count (1 Mark): When an ally hits, add +PB (+2×PB at Nascent) to their damage roll."
+      "source": "tianxia.talent.warleader.warleader_domain_court_of_moving_banners_domain",
+      "name": "Warleader Domain: Court of Moving Banners",
+      "text": "Warleader Domain: Court of Moving Banners (Domain)\nRequires: CL 10+\nBonus Action\n60-ft Emanation\nDuration: 1 minute\nCost: Expend Focus (or 4 CP/Stamina)\n1/Short Rest\n- Command Range expands to the full 60-ft Domain and your active Standard persists with 0 Bonus Actions.\n- Gain +1 bonus Momentum Mark whenever you earn Momentum (max PB), and trigger 2 Command Responses per round."
     }
   ],
   "Monkey Link": [
@@ -1698,12 +1698,12 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT#feed",
       "name": "Feed the Root",
-      "text": "- Feed the Root (Passive, 1/turn): Placing a Growth Mark near a Living Claim grants that Claim 1 Root Feed (spendable like a Growth Mark)."
+      "text": "- Feed the Root (Passive, 1/turn): Place a Growth Mark near a Living Claim to gain 1 Root Feed."
     },
     {
       "source": "TAL_VERDANT_GROWTH_FEED_THE_ROOT",
       "name": "Feed the Root",
-      "text": "Sow Living Claim & Feed the Root\n- Feed the Root (Passive, 1/turn): Placing a Growth Mark near a Living Claim grants that Claim 1 Root Feed (spendable like a Growth Mark)."
+      "text": "Sow Living Claim & Feed the Root\n- Feed the Root (Passive, 1/turn): Place a Growth Mark near a Living Claim to gain 1 Root Feed."
     }
   ],
   "Ruin Trace": [
@@ -1720,14 +1720,14 @@ Object.assign(RESOURCE_RULES, {
   ],
   "Saber Wound": [
     {
-      "source": "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber",
-      "name": "Hard Draw Cut",
-      "text": "- Hard Draw Cut (Entry, Bonus Action when drawing a sheathed saber): Your next saber hit this turn deals +PB Slashing (and applies 1 Saber Wound with Cruel Edge)."
-    },
-    {
       "source": "SABERS_BASE_CRUEL_EDGE_METHOD",
       "name": "Cruel Edge Method",
       "text": "Five Saber Methods (Choose 1 When Learning Way of the Saber)\n- Cruel Edge Method: Once per turn when dealing Slashing damage with Way of the Saber, apply 1 Saber Wound (max 2 on target)."
+    },
+    {
+      "source": "tianxia.talent.sabers.red_trail_pursuit_pursuit_reaction_when_a_foe_you_hit_this_round_moves_away_0_cp",
+      "name": "Red Trail Pursuit",
+      "text": "- Red Trail Pursuit (Pursuit, Reaction when a foe you hit this round moves away, 0 CP): Chase up to half your Speed and make 1 saber attack if you reach it (no Opportunity Attacks from targets bearing your Saber Wound)."
     }
   ],
   "Satiety": [
@@ -1737,9 +1737,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Marrow-Furnace Pulse (Mantle): Once per turn when spending CP during Mantle, gain PB Temp HP (or +PB damage with Demon-Beast Satiety for +1 Impurity at end)."
     },
     {
-      "source": "tianxia.talent.hunger.devour_the_venom_keep_the_fang_mantle",
-      "name": "Devour the Venom, Keep the Fang",
-      "text": "- Devour the Venom, Keep the Fang (Mantle): Venom/acid/corrupted Satiety grants Resistance to Acid, Poison, or Necrotic (Reaction + 1 CP extends it and grants PB Temp HP)."
+      "source": "tianxia.talent.hunger.beast_bone_broth_predator_s_course",
+      "name": "Beast-Bone Broth & Predator's Course",
+      "text": "- Beast-Bone Broth & Predator's Course: Store bone/shell meals as Bone Satiety (unlocks Thick Hide at 2 × PB at CL 5); Predator Step adds +10 ft jump and Advantage tracking Bloodied foes."
     }
   ],
   "Scripture Ash": [
@@ -1834,7 +1834,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "SMOKE_BASE_SMOKE_TRACE",
       "name": "Smoke Trace",
-      "text": "- Smoke Trace: Residue clinging to a creature, object, or space that passes through, attacks through, or casts inside your Smoke Veil (hold up to PB active Traces, lasts until the end of your next turn, place 1/round for free)."
+      "text": "- Smoke Trace: Catch a creature passing or attacking through your Smoke Veil (up to PB Traces, 1 free per round). Its Trace lasts through your next turn."
     }
   ],
   "Sorrow Burden": [
@@ -1961,7 +1961,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.stars.guiding_star_bonus_action_90_ft_1_cp",
       "name": "Guiding Star",
-      "text": "- Guiding Star (Bonus Action, 90 ft, 1 CP): Mark a creature/ally/point with a shining star—allies gain +1d4 (+2 hit) on their next attack or navigation check toward it (unwilling: Cha save for Stellar Mark)."
+      "text": "- Guiding Star (Bonus Action, 90 ft, 1 CP): Cha save or gain a Stellar Mark until your next turn. Each ally gains +2 on its next attack against that foe."
     }
   ],
   "Stolen Radiance": [
@@ -2199,7 +2199,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.talent.death.throne_of_borrowed_bones_black_procession_road_soul_treasury",
       "name": "Throne of Borrowed Bones, Black Procession Road & Soul Treasury",
-      "text": "Throne of Borrowed Bones, Black Procession Road & Soul Treasury\nRequires: CL 15+\n- Throne of Borrowed Bones (Bone General, Bonus Action, 60 ft, 1 min, 6 CP): Perceive, speak, and originate Death talents from one Corpse Servant or Grave Formation.\n- Black Procession Road (Deathly Passage, Action, 1 mile, Conc 1 min, 10 CP): Link two grave-signs/corpses/servants up to 1 mile apart as a bidirectional death-road portal for you, allies, and servants.\n- Soul Treasury (Forbidden, Reaction, 60 ft, Trigger: Creature dies, 10 CP, 24 hours, 1/LR): Hold a parting soul in stasis (prevents resurrection/passage, ask up to 3 questions, releases after 24 hours)."
+      "text": "Throne of Borrowed Bones, Black Procession Road & Soul Treasury\nRequires: CL 15+\n- Throne of Borrowed Bones (Bone General, Bonus Action, 60 ft, 1 min, 6 CP): Perceive, speak, and originate Death talents from one Corpse Servant or Grave Formation.\n- Black Procession Road (Deathly Passage, Action, 1 mile, Conc 1 min, 10 CP): Link two grave-signs/corpses/servants up to 1 mile apart as a bidirectional death-road portal for you, allies, and servants.\n- Soul Treasury (Forbidden, Reaction, 60 ft, 10 CP, 1/LR): When a creature falls to 0 HP, hold its soul for 24 hours. It cannot pass on or return; ask it up to 3 questions."
     },
     {
       "source": "tianxia.talent.scoundrel.heaven_s_treasury_was_never_locked",

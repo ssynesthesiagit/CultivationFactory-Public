@@ -54,7 +54,7 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 - **Venomous Strike (1/turn on Poison/coated hit, 1 CP):** Add **`+1d6` Poison/Acid** (`+2d6` CL 10, `+3d6` CL 15) and Con save or **Poisoned** until the start of its next turn (Disadvantage on next attack even on save).
 - **Poison Sense:** Passively detect obvious poison, venom wounds, tainted food/air, and toxic residues within **30 feet**.
 - **Bitter Trace:** Forego the saving throw secondary effect on *Deliver the Dose* to place **1 subtle Dose Mark automatically on a hit** (undetected without diagnosis).
-- **Mild Inoculation:** After a Short or Long Rest, grant yourself or 1 ally **Advantage** on their next poison save (plus **Poison Resistance** vs a toxin matching your Antidote Profile).
+- **Mild Inoculation:** At Initiative give yourself or one ally Advantage on the next poison save. *Appraise the Venom* grants them Poison Resistance for 1 hour.
 - **Irritating Dust (Action, 30 ft, 10-ft radius, 1 CP):** Con save or enemies lose **Reactions** and suffer Disadvantage on Perception until the start of your next turn.
 
 ---
@@ -65,7 +65,7 @@ Spend **2 Dose Marks** on a target to lodge a **Minor Ingrained Toxin** (Con sav
 **Prerequisite:** CL 5+
 - **Toxic Cloud (Action, 60 ft, 15-ft radius, Conc 1 min, 3 CP):** Enemies entering or starting their turn inside make a Con save or take **`3d8` Poison/Acid** (`5d8` CL 10, `7d8` CL 15) and become **Poisoned** until the start of their next turn (half damage on save).
 - **Paralytic Dose (2 CP on failed save vs *Deliver the Dose*):** Target's **Speed becomes 0**, it **cannot take Reactions**, and it has **Disadvantage on Dexterity saves** until the start of your next turn (1 CP if the hit already spent CP).
-- **Corrosive Dose (2 CP on Poison/Acid damage):** Add **`+2d6` Acid** (`+3d6` CL 10, `+4d6` CL 15) and Con save or **`-2 AC`** + suppress ordinary Poison/Acid Resistance until the start of your next turn (`-1 AC` even on save).
+- **Corrosive Dose (2 CP on a Poison/Acid technique hit or coated weapon hit):** **`+2d6` Acid** (`3d6` CL 10, `4d6` CL 15); Con save or **−2 AC** and no Poison/Acid Resistance until your next turn (save: −1 AC).
 
 ### Delayed, Lingering & Venom-Body Arts
 **Prerequisite:** CL 5+

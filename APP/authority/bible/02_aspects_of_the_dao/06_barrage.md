@@ -55,7 +55,7 @@ Forgo your Bonus Action shot (or spend 1 CP at CL 5+) to bend one attack's path 
 
 ### Blowback Barrage & Mobile Barrage *(Blitz)*
 - **Blowback Barrage:** Hitting the same target **2+ times** in one Barrage forces a Strength save or pushes it **10 feet** (colliding with a solid obstacle knocks it **Prone**).
-- **Mobile Barrage:** Move up to **15 feet** between your Action and Bonus Action attacks without provoking Opportunity Attacks from struck targets.
+- **Mobile Barrage:** Once on your turn after a weapon hit move **15 ft** freely past foes hit this turn.
 
 ### Vigilant Sharpshooter & Quick-Draw Arsenal *(Arsenal)*
 - **Vigilant Sharpshooter:** While holding Martial Focus, make **Opportunity Attacks with ranged/thrown weapons** against enemies moving within 15 feet.
@@ -83,7 +83,7 @@ Blanket the zone in falling steel. Enemies inside make a Dexterity save:
 Hitting the same enemy **2+ times** in one Barrage forces a Dexterity save: **Fail** = **Restrained** (pinned to terrain/armor) until the start of your next turn; **Success** = Speed halved.
 
 ### Intercepting Shot *(Guard)*
-**Prerequisite:** CL 5+ | **Reaction** | **Trigger:** A ranged attack passes within 30 ft | **Cost:** Expend Martial Focus *(or 1 CP)*
+**Prerequisite:** CL 5+ | **Reaction** | **Trigger:** A ranged attack targets you or an ally within 30 ft | **Cost:** Focus or 1 CP
 Shoot the incoming projectile out of the air (ranged attack vs triggering attack roll):
 - **Match or Beat:** **Negate the attack completely** (or reduce a supernatural projectile's damage by `2 × weapon roll + PB`).
 

@@ -133,11 +133,11 @@ Cloak yourself or a willing creature in roaring flame:
 
 ### White-Hot Focus *(Overheat Talent)*
 **Prerequisite:** CL 5+ | **Bonus Action** | **Cost:** 2 CP
-Empower your next Fire talent this turn with one boost, then take normal **Overheat** self-damage after it resolves:
-- Gain **Advantage** on one attack roll; or
-- Give one target **Disadvantage** on its saving throw; or
-- Add **`2 × key mod`** to one Fire damage roll; or
-- **Ignore Fire Resistance** against one target (does not ignore Immunity).
+Choose one boost this turn. Take **Overheat** after your next Fire talent this turn:
+- **Advantage** on your next attack; or
+- **Disadvantage** on one target’s next save (120 ft); or
+- Add **`2 × key mod`** to your next Fire damage roll; or
+- **Ignore Fire Resistance** against one target within 120 ft.
 
 ### Wildfire Trail *(Conflagration Talent)*
 **Prerequisite:** CL 5+ | **Cost:** +3 CP *(paid when casting Conflagration)*
@@ -156,7 +156,7 @@ Melt straight through one object, Barrier, door, wall section, or Construct:
 ### Court of the Living Flame *(Fire Domain)*
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft-radius aura centered on you | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 Establish a Fire Domain that moves with you.
-- **You and Allies:** Gain **Resistance to Fire damage**, ignore your Fire Terrain, add **your PB** to your first Fire damage roll each turn, and gain **+10 feet Speed** while moving toward a Burning or Kindled creature.
+- **You and Allies:** Gain **Resistance to Fire damage** and **+10 feet Speed**, ignore your Fire Terrain and add **your PB** to your first Fire damage roll each turn.
 - **Enemies:** Treat Fire Terrain as difficult terrain, cannot benefit from Invisibility while Burning, and take **+PB extra Fire damage** the first time each turn they take Fire damage. When an enemy starts its turn inside, it makes a Dexterity save:
   - **Fail:** Take **`3d8` Fire damage**, become **Burning**, and choose one: **cannot take Reactions**, **pushed 10 feet**, or **loses Fire Resistance** until the start of its next turn.
   - **Success:** Half damage and becomes **Kindled**.
