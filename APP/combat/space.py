@@ -7,6 +7,7 @@ the projection. No state or ability ownership is stored here.
 from . import volume_queries
 from .gate2_runtime_models import Position
 from fractions import Fraction
+from functools import cache
 from typing import NamedTuple
 
 
@@ -54,6 +55,47 @@ def _volume(anchor, footprint=None):
     height = max(max(cx for cx, _ in cells) - min(cx for cx, _ in cells) + 1,
                  max(cy for _, cy in cells) - min(cy for _, cy in cells) + 1)
     return tuple((cx, cy, cz) for cx, cy in cells for cz in range(z, z + height))
+
+
+def heights(cells):
+    """By square of the map, the heights taken by any of these cells, one bit each."""
+    found = {}
+    for x, y, z in cells:
+        found[x, y] = found.get((x, y), 0) | 1 << z
+    return found
+
+
+def touching(footprint, marks):
+    """Whether a body standing at a cell reaches a marked height; ``marks`` gives a square's heights as ``heights`` does.
+    A search asks this of every cell of the air, so the squares under a body are put together once."""
+    body, under = (1 << max(footprint.width_cells, footprint.height_cells)) - 1, {}
+
+    def touches(cell):
+        x, y, z = cell
+        if (x, y) not in under:
+            bits = 0
+            for square in footprint.occupied_cells((x, y)):
+                bits |= marks(square)
+            under[x, y] = bits
+        return bool(under[x, y] >> z & body)
+    return touches
+
+
+def room(grid, footprint, occupied, top):
+    """``grid.volume_legal`` for one body, up to anchor height ``top``, while nothing moves."""
+    tall, taken, roofs = max(footprint.width_cells, footprint.height_cells), heights(occupied), grid.roof_geometry.by_cell
+
+    def marks(square):
+        if not grid.in_bounds(square):
+            return -1
+        solid = sum(1 << z for z in range(top + tall) if grid.terrain_at((*square, z), "BLOCKED")) if square in grid.blocked else 0
+        return solid | taken.get(square, 0)
+
+    @cache
+    def slabs(x, y):
+        return {roof.walk_ft for square in footprint.occupied_cells((x, y)) for roof in roofs.get(square, ()) if roof.solid_at(*square)}
+    touches = touching(footprint, cache(marks))
+    return lambda cell: not touches(cell) and not (roofs and any(cell[2] * 5 < at < (cell[2] + tall) * 5 for at in slabs(*cell[:2])))
 
 
 def gap(anchor, footprint, other, other_footprint=None):
