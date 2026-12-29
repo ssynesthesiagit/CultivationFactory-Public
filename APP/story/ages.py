@@ -6,7 +6,7 @@ import re
 from . import atlas, country, mortal, roads
 
 SECRET = "For you alone, until they learn to read it: {name}. {meaning} Who can teach them: {teacher}"
-LESSON = "{name}. {who} {wanted} People say: {told} What the signs mean: {signs}"
+LESSON = "{name}. {who} {wanted} People say: {told} What the signs mean: {signs} The trail ends at {last}."
 
 
 @lru_cache(None)
@@ -43,12 +43,24 @@ def layers(seed, site):
     return out
 
 
+def discovery(hero, land, key):
+    """A trace, a lesson and the leads found at a site belong to the same age."""
+    return hero["data"].setdefault("stones", {}).setdefault(land, {}).setdefault(key, {})
+
+
 def known(hero, land, key):
     return hero["data"].get("stones", {}).get(land, {}).get(key, {}).get("read", False)
 
 
+def trace(hero, land, key, gate):
+    """One way to the last place can be known before the whole age is understood."""
+    ways = discovery(hero, land, key).setdefault("ways", [])
+    if gate not in ways:
+        ways.append(gate)
+
+
 def lesson(hero, land, age):
-    hero["data"].setdefault("stones", {}).setdefault(land, {}).setdefault(age["key"], {})["read"] = True
+    discovery(hero, land, age["key"])["read"] = True
     return LESSON.format(**(age | {"signs": " ".join(f"{see} {sense}" for see, sense in age["signs"])}))
 
 
@@ -69,7 +81,7 @@ def observe(scene, marks, one):
     for hero in scene.living:
         for layer in one["ages"]:
             age, sign = every(land)[layer["key"]], str(layer["sign"])
-            seen = hero["data"].setdefault("stones", {}).setdefault(land, {}).setdefault(age["key"], {})
+            seen = discovery(hero, land, age["key"])
             places = seen.setdefault(sign, [])
             if one["site"] in places:
                 continue
@@ -88,6 +100,8 @@ def journal(hero):
         for key, seen in entries.items():
             age, read = every(land)[key], seen.get("read")
             signs = [f"{see} {meaning}" if read else see for n, (see, meaning) in enumerate(age["signs"]) if read or str(n) in seen]
+            if read or seen.get("ways"):
+                signs.append("The trail leads to " + age["last"] + ".")
             out.append(dict(name=age["name"] if read else "Unknown builders", land=mortal.region(land)["name"], about=" ".join(signs)))
     return out
 
@@ -103,7 +117,7 @@ def page(scene, one):
         age = every(one["land"])[layer["key"]]
         see, meaning = age["signs"][layer["sign"]]
         read = known(scene.actor, one["land"], layer["key"])
-        out.append(f"{see} " + (f"{scene.actor['name']} recognises {age['name']}. {meaning}" if read else SECRET.format(**age, meaning=meaning)))
+        out.append(f"{see} " + (f"{scene.actor['name']} recognises {age['name']}. {meaning} These signs lead to {age['last']}." if read else SECRET.format(**age, meaning=meaning)))
     return " ".join(out)
 
 
@@ -141,4 +155,6 @@ def find(scene, marks, one, choice):
         world.set("found", world.setting("found", {}) | {title: road | {"mouth": place["id"]}})
     road = atlas.found(scene)[title]
     world.learns(scene.ids, road["mouth"])
-    return f"They have found {title}. {road['about']} They are still outside. " + ("It has been stripped already." if "shut" in road else "Show the way down. Stop at the entrance.")
+    for hero in scene.living:
+        trace(hero, land, age["key"], layer["sign"] % 3)
+    return f"They have found {title}. {road['about']} A mark points the way to {age['last']}. They are still outside. " + ("It has been stripped already." if "shut" in road else "Show the way down. Stop at the entrance.")

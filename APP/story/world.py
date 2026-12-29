@@ -34,7 +34,7 @@ def counted(number: int) -> str:
 
 
 # How long news takes to reach people elsewhere, by how far it carries. "here" stays with those who saw it.
-NEWS_DELAY = {"town": HOUR, "region": 3 * DAY, "world": 14 * DAY}
+NEWS_DELAY = {"town": HOUR, "region": 3 * DAY, "rumour": 3 * DAY, "world": 14 * DAY}
 SPAN = 1_000_000  # the things of each world are numbered from here on, so that a number alone says which world it is in
 GONE = {"dead", "destroyed", "used up", "gone"}
 
@@ -268,7 +268,9 @@ class World:
         if exact := [row for row in rows if plain(row["name"]) == wanted]:
             return self.thing(min(exact, key=order)["id"])
         words = set(wanted.split())
-        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (words <= have or have <= words and (row["kind"] != "place" or wanted.startswith(plain(row["name"])))) and "keeper" not in self.thing(row["id"])["data"]]
+        home = near and self.town(near)
+        partly = [row for row in rows if (have := set(plain(row["name"]).split())) and (
+            words <= have and (row["kind"] != "place" or not near or self.town(row["id"]) == home) or have <= words and (row["kind"] != "place" or wanted.startswith(plain(row["name"])))) and "keeper" not in self.thing(row["id"])["data"]]
         here = [row for row in partly if near is not None and row["place"] == near]
         found = min(here or (partly if len(partly) == 1 else []), key=order, default=None)
         return found and self.thing(found["id"])
@@ -327,9 +329,11 @@ class World:
         towns, found = towns or (self.town(who["place"]),), []
         for row in self.rows(  # what stays in a town is known in that town alone
                 f"WITH RECURSIVE inside(id) AS (SELECT id FROM thing WHERE id IN ({','.join('?' * len(towns))}) UNION SELECT thing.id FROM thing JOIN inside ON thing.place=inside.id WHERE kind='place') "
-                "SELECT *, place IN inside AS near FROM event e WHERE (reach='world' OR region=? AND (reach='region' OR reach='town' AND place IN inside)) AND at>? "
+                "SELECT *, place IN inside AS near FROM event e WHERE (reach='world' OR region=? AND (reach IN ('region', 'rumour') OR reach='town' AND place IN inside)) AND at>? "
                 "AND NOT EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?) AND NOT EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?) ORDER BY id=? DESC, id DESC LIMIT 60",
                 *towns, who["region"], self.now - 60 * DAY, who["id"], who["id"], self.setting(f"since {who['region']}", [0])[-1]):
+            if row["reach"] == "rumour" and (row["near"] or any(one["reach"] == "rumour" for one in found)):
+                continue
             if row["at"] + (HOUR if row["near"] else NEWS_DELAY[row["reach"]]) <= self.now:
                 found.append(row)
         return found[:1] + random.Random(f"{who['id']} {self.now}").sample(found[1:], max(0, min(limit, len(found)) - 1))

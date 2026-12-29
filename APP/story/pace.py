@@ -190,7 +190,7 @@ def beat(scene, words: str, ask) -> dict:
         left = 0
     if left == 1 and not (ASKS.search(words) and words not in scene.offered().get("choices", [])):  # whoever has a question of their own gets their answer first
         end = {"order": SETTLED.format(name=name) + signs.end(scene), "ends": True}
-        return end | ({"left": 0} if {"spring", "grove", "vein", "site"} & scene.place["data"].keys() else {"onward": True})
+        return end | ({"left": 0} if {"spring", "grove", "vein", "site", "vast"} & scene.place["data"].keys() else {"onward": True})
     if left == 2:
         return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
     if not left:  # what they left behind has no more to do with them
@@ -474,7 +474,7 @@ def wakes(scene, marks: list[dict], dawn: str = "") -> str:
     """What the morning brings to whoever has slept. Whoever has said what they do in the morning has begun the day already."""
     if scene.city.get("title") in scene.world.setting("ruins", []):
         return "They wake among the ruins. The streets are still empty."
-    if {"spring", "grove", "vein"} & scene.place["data"].keys():
+    if {"spring", "grove", "vast", "vein"} & scene.place["data"].keys():
         return "They are still here. Show what has changed overnight."
     if scene.actor["data"].get("school") == scene.world.now // DAY:
         return f"It is the first morning at school. Show the other new pupils getting ready, and let one of them tell {scene.actor['name']} where they are all going for the first lesson, which has not begun yet."

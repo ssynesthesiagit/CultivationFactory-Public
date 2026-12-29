@@ -347,7 +347,7 @@ function follow() {
   const box = document.querySelector("#scroll"), rest = document.querySelector("#rest"), y = one => one.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
   let start = document.querySelector("#now").firstElementChild || [...document.querySelectorAll("#lines > :is(.passage, .aside-answer)")].at(-1);
   if (!start) return;
-  while (start.previousElementSibling?.matches(".said, .roll")) start = start.previousElementSibling;
+  while (start.previousElementSibling?.matches(".said, .roll, .landscape, .arrive:has(+ .landscape)")) start = start.previousElementSibling;
   rest.style.height = `${Math.max(0, y(start) - 16 + box.clientHeight - y(rest))}px`;
   box.scrollTop = y(start) - 16;
   held = box.scrollTop; follows = true;
@@ -597,7 +597,10 @@ function drawn(lines) {
     else if (line.kind === "roll") out.push(rolled(line.data));
     else if (line.data?.type === "dao") out.push(el("div", { className: "turning" }, el("p", {}, line.text.split(":")[0]), el("p", { className: "dao" }, line.data.dao)));
     else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to wake, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
-    else if (line.data?.type === "go") out.push(el("p", { className: "arrive" }, line.text));
+    else if (line.data?.type === "go") {
+      out.push(el("p", { className: "arrive" }, line.text));
+      if (line.data.painting) out.push(landscape(line.data.painting));
+    }
     else {
       const mark = el("span", { className: `mark ${line.data?.type || ""}` }, line.data?.type === "death" ? `${line.text} (rolled ${line.data.die})` : line.text);
       if (out.at(-1)?.className === "marks") out.at(-1).append(mark); else out.push(el("p", { className: "marks" }, mark));
@@ -1260,7 +1263,84 @@ function nearby(busy) {
 
 let road = "", abroad = false;
 const REALMS = [1, 5, 10, 15, 20, 21, 26, 31, 36, 40];  // the level at which each begins
+/** A section through the ground. Only the chambers this traveller remembers are inked in. */
+const landscape = src => el("img", { className: "landscape", src, alt: "" });
+
+function quarters({ title, painting, rooms, ways, offers }) {
+  const here = view.place.name, top = Math.min(...rooms.map(room => room.depth)), levels = Math.max(...rooms.map(room => room.depth)) - top + 1;
+  const rows = Array.from({ length: levels }, (_, i) => rooms.filter(room => room.depth === i + top));
+  const gap = level => Math.max(70, 114 - level * 8), edges = [16];
+  rows.forEach((row, i) => edges.push(edges[i] + gap(top + i)));
+  const width = 22 + 116 * Math.max(3, ...rows.map(row => row.length)), height = edges.at(-1) + 12;
+  const ink = (tag, attrs, text) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text) node.textContent = text;
+    return node;
+  };
+  const paper = ink("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": `${title}. You are in ${here}.` });
+  const chart = el("div", { className: "burrows" }, paper);
+  if (width > 370) paper.style.minWidth = `${width * .9}px`;
+  chart.style.height = `min(52dvh, ${height}px)`;
+  const colours = ["#87b4a1", "#d89672", "#b09cc7", "#8ea7ce", "#b8aa84"];
+  const holders = [...new Set(rooms.map(room => room.side))], colour = side => colours[holders.indexOf(side) % colours.length];
+  const points = new Map(), routes = new Set();
+  const seam = i => {
+    let d = `M0 ${edges[i]}`;
+    for (let x = 0; x < width; x += 64) d += ` q32 ${9 * Math.sin(x * .03 + i)} 64 ${5 * Math.cos(x * .04 + i)}`;
+    return d;
+  };
+  rows.forEach((row, i) => {
+    const y = (edges[i] + edges[i + 1]) / 2;
+    const d = seam(i);
+    paper.append(ink("path", { d: d + ` V${height} H0 Z`, fill: "#100e17", opacity: i ? .105 : Math.min(.6, .08 * top) }),
+      ink("path", { d, class: "stratum" }), ink("text", { x: 12, y: y + 4, class: "depth" }, String(i + top)));
+    row.forEach((room, j) => {
+      const x = 20 + (j + .5) * (width - 20) / row.length;
+      points.set(room.name, { x, y: y + 8 * Math.sin(i * 19 + j * 3.8), room });
+    });
+  });
+  const spot = points.get(here);
+  ways.filter(way => !points.has(way.to)).forEach(({ status, exit }, i, unseen) => {
+    const angle = i * 2 * Math.PI / unseen.length + .25;
+    const x = Math.max(14, Math.min(width - 14, spot.x + Math.cos(angle) * 84)), y = spot.y + Math.sin(angle) * 40;
+    const d = `M${spot.x} ${spot.y} Q${(spot.x + x) / 2} ${y + 4} ${x} ${y}`;
+    paper.append(ink("path", { d, class: "tunnel" }), ink("path", { d, class: `thread ${status}` }),
+      ink("text", { x, y: y + 4, class: "depth" }, exit ? "↑" : "?"));
+  });
+  for (const [name, a] of points) for (const [to, status] of Object.entries(a.room.ways)) {
+    const b = points.get(to), key = [name, to].sort().join("|");
+    if (routes.has(key) || to === here && b.room.ways[name]) continue;
+    routes.add(key);
+    const long = Math.abs(a.y - b.y) < 20 && Math.abs(a.x - b.x) > 180;
+    const mid = (a.y + b.y) / 2 - (long ? 54 : 12);
+    const d = `M${a.x} ${a.y} C${a.x + 12} ${mid} ${b.x - 16} ${mid} ${b.x} ${b.y}`;
+    paper.append(ink("path", { d, class: "tunnel" }), ink("path", { d, class: `thread ${name === here ? status : "past"}` }));
+  }
+  for (const [name, { x, y, room }] of points) {
+    const tint = colour(room.side), r = Math.min(54, 37 + name.length), h = 22 + name.length % 7;
+    const hollow = ink("g", { transform: `translate(${x} ${y})` });
+    const d = `M${-r} 3 Q${-r - 3} ${-h} -13 ${-h} C9 ${-h - 5} ${r - 3} ${-h + 1} ${r} -3 Q${r + 3} ${h} 8 ${h} Q${-r + 4} ${h + 5} ${-r} 3Z`;
+    hollow.append(ink("title", {}, `${name} · ${room.side}`), ink("path", { d, fill: "var(--cf-panel)" }), ink("path", { d, fill: tint, "fill-opacity": ".2", stroke: name === here ? "var(--cf-gold-text)" : tint, "stroke-width": name === here ? 2.6 : 1.2 }));
+    const lines = [""];
+    for (const word of name.split(" ")) {
+      if (lines.at(-1) && lines.at(-1).length + word.length > 13) lines.push("");
+      lines[lines.length - 1] += (lines.at(-1) ? " " : "") + word;
+    }
+    lines.forEach((line, i) => hollow.append(ink("text", { y: 4 + (i - (lines.length - 1) / 2) * 13, "font-size": Math.min(12, 3.2 * r / line.length, 1.8 * h / lines.length) }, line)));
+    paper.append(hollow);
+  }
+  requestAnimationFrame(() => chart.scrollTo(spot.x * paper.clientWidth / width - chart.clientWidth / 2, spot.y * paper.clientHeight / height - chart.clientHeight / 2));
+  const go = (text, key, style) => upright() && button(text, () => send("vast", key), style);
+  const paths = ways.map(({ to, how, status, price }) => el("li", { className: "entry" }, el("strong", {}, to), el("p", {}, how),
+    status === "shut" ? el("p", { className: "muted" }, "Shut for now") : status === "held" ? el("div", { className: "act-row" }, price ? go(`Pay ${price} CC`, "Pay for " + to) : null, go("Fight the guard", "Fight for " + to))
+      : go(status === "earn" ? "Try to earn passage" : "Go this way", to)));
+  return [el("h2", {}, title), painting && landscape(painting), chart,
+    group(here, paths), group("While you are here", offers.map(([key, how]) => el("li", { className: "entry" }, go(key, key), el("p", { className: "muted" }, how))))];
+}
+
 function map() {
+  if (view.vast.rooms) return quarters(view.vast);
   const { roads, halls, cities, wilds, camps, springs, groves, veins, forbidden, crossings, stays, region, map: sheet, standing, you: { level, max_hp, trial } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => REALMS.filter(from => from <= level).length, busy = trial === "climbing" || !upright();
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
   const sea = region.key === "ocean", days = many => many === 1 ? "a day" : `${many} days`;
@@ -1274,9 +1354,9 @@ function map() {
   }
   const about = el("section", { className: "group", id: "place" }), painted = new Set(sheet.painted);
   const mark = one => el("button", { type: "button", title: painted.has(one.title) && sheet.charted ? "" : one.title, ariaLabel: one.level === undefined ? one.title : `${one.title}, level ${one.level}`, onclick: () => choose(one),
-    className: one.forbidden ? "stamp forbidden" : one.peace || one.grove || one.rich ? "stamp wild" : one.band ? "stamp" : one.bad ? "stamp wild" : one.level === undefined ? `city ${one.house ? "seat" : ""} ${one.here ? "here" : ""}` : `stamp ${one.plant ? "herb" : one.board ? "hall" : ""} ${realm(one.level) > realm(level) ? "over" : one.level > level ? "above" : ""}` }, one.forbidden ? "禁" : one.peace ? "◈" : one.rich ? "泉" : one.grove ? "✳" : one.band ? "△" : one.bad ? "▲" : one.level ?? "");
+    className: one.vast ? "stamp vast" : one.forbidden ? "stamp forbidden" : one.peace || one.grove || one.rich ? "stamp wild" : one.band ? "stamp" : one.bad ? "stamp wild" : one.level === undefined ? `city ${one.house ? "seat" : ""} ${one.here ? "here" : ""}` : `stamp ${one.plant ? "herb" : one.board ? "hall" : ""} ${realm(one.level) > realm(level) ? "over" : one.level > level ? "above" : ""}` }, one.vast ? "✦" : one.forbidden ? "禁" : one.peace ? "◈" : one.rich ? "泉" : one.grove ? "✳" : one.band ? "△" : one.bad ? "▲" : one.level ?? "");
   const stops = Array.from({ length: 24 }, () => el("i", { className: "stop" }));  // where a camp stands in the course of the year
-  const every = [...cities, ...roads, ...halls, ...wilds, ...camps, ...springs, ...groves, ...veins, ...forbidden], marks = new Map(every.map(one => [one, mark(one)]));
+  const every = [...cities, ...roads, ...halls, ...wilds, ...camps, ...springs, ...groves, ...veins, ...forbidden, ...view.vast.places], marks = new Map(every.map(one => [one, mark(one)]));
   const walk = one => one.walk ? button(`${sea ? "Sail" : "Walk"} there, ${one.walk}`, () => send("travel", one.title), "primary") : button(`Travel by way of ${one.town}`, () => send("travel", one.title), "primary");
   const goes = one => one.here ? el("p", { className: "muted" }, view.wall.text || "You are here.") : on ? el("p", { className: "muted" }, on.title === one.title ? "You are there." : "First comes what you have begun.") : !standing ? el("p", { className: "muted" }, "Nobody sets out who has the trial still ahead.") : stays && !one.shut ? el("p", { className: "muted" }, stays)
     : busy || one.shut ? null : one.grove || one.rich ? walk(one) : set(one.plant ? "gather" : one.riddle ? "fathom" : one.level === undefined ? "travel" : one.board ? "hall" : "errand", one);
@@ -1322,20 +1402,23 @@ function map() {
     road = one.title;
     for (const [each, stamp] of marks) stamp.ariaCurrent = String(each === one);
     stops.forEach((stop, season) => { stop.hidden = !one.camp; if (one.camp) laid(stop, one.camp.stops[season]); });
-    const card = one.rich ? [el("p", {}, one.rich + ". " + one.terms), el("p", {}, "From " + one.town + ", " + one.by + "."),
+    const card = one.vast ? [el("p", {}, one.by), ...one.entries.map(([i, hint]) => el("div", { className: "entry" }, el("p", {}, hint),
+      on || busy || !standing || stays ? null : set("vast", { ...one, title: one.title + " / " + i })))] : one.rich ? [el("p", {}, one.rich + ". " + one.terms), el("p", {}, "From " + one.town + ", " + one.by + "."),
       one.veil !== null && el("p", {}, "Veil strength " + one.veil + ". " + one.hours + " hours left this season."), goes(one),
       one.here && !busy && !stays && el("div", { className: "act-row" }, view.seats.map(choice => button(choice, () => send("vein", choice))))] : one.forbidden ? [el("p", {}, one.said), one.gate && el("p", {}, one.gate), el("p", {}, `Outside ${one.town}.`),
       ...one.here ? [standing && !busy && !on && !stays && one.wait ? button("Wait until it opens", () => send("depth", "wait")) : one.enter && standing && !busy && !on && !stays ? button("Go in", () => send("errand", one.title), "primary") : goes(one)] : [...ways(one), on || !standing || stays ? goes(one) : null]] : one.grove ? [el("p", {}, `${one.km} km from ${one.town}: ${one.by}.`), goes(one)] : one.bad ? roam(one) : one.ways ? [...ways(one), ...tells(one), on || !standing || stays ? goes(one) : null] : [
       one.here ? null : !one.days ? el("p", { className: "muted" }, "It lies right before you.") : el("p", { className: "muted" }, sea ? ship(one) : `The way there: ${one.by}. Fresh horses and boats take ${days(one.days)} and cost ${one.fare}${one.plant || one.band || one.peace ? "" : ", there and back"}${one.poor ? ", which is more than you have" : ""}. On foot it is ${days(one.walk)}.`),
       ...tells(one), ...opens(one), ...one.beast ? hunts(one) : [], goes(one)];
-    about.replaceChildren(...[el("h2", {}, one.title), el("p", {}, one.about), ...card].filter(Boolean));
+    // A town and a place inside it share a pin at every zoom.
+    const together = sheet.charted ? every.filter(other => other !== one && other.at[0] === one.at[0] && other.at[1] === one.at[1]) : [];
+    about.replaceChildren(...[el("h2", {}, one.title), ...together.map(other => button(`Also here: ${other.title}`, () => choose(other), "quiet")), el("p", {}, one.about), ...card].filter(Boolean));
   };
   choose(every.find(one => one.title === road) || every.find(one => one.title === on?.title) || every.find(one => one.title === view.place.name) || every.find(one => one.here) || every[0]);
   const local = nearby(busy || on || stays);
   if (sheet.charted) return [which, chart(region.key, sheet.size, sheet.spot, [...countryside(), ...stops, ...every.map(one => laid(marks.get(one), one.at))]), local, about,
     el("p", { className: "muted" }, `A large red seal marks a forbidden land. 泉 marks a place rich in qi. A diamond is a spring where you are welcome, a star a place with a power of its own. A filled triangle is wild country, a hollow one a crew’s camp. A dot is a town, and a square is one that lives by a ${view.region.tribe}. A number is a dangerous place and says its level, which stays what it is, however far you come. Gold is above you. Red is a whole realm above you.`), roads.some(one => one.level === "?") ? el("p", { className: "muted" }, "A question mark is a place that is on nobody's map but yours, or the ground of a beast. Nobody can tell you how dangerous it is.") : null, roads.some(one => one.plant) ? el("p", { className: "muted" }, "A leaf is a plant that holds qi, for eating or for selling.") : null, halls.length ? el("p", { className: "muted" }, "A stamp that hangs from a beam is a school with a signboard.") : null];
   const rows = (title, some) => group(title, some.sort((one, two) => (one.days ?? 0) - (two.days ?? 0)).map(one => el("li", { className: "heard" }, marks.get(one), el("button", { type: "button", className: "quiet", onclick: () => { choose(one); about.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, el("span", {}, el("strong", {}, one.title), one.house && el("small", {}, one.house.sect)), el("span", {}, one.here ? "You are here" : one.grove || one.rich ? one.walk || one.town : !one.days ? "Right before you" : sea ? days(one.days) : `${days(one.days)}, or ${one.walk} on foot`)))));
-  return [which, el("p", {}, `You have no map of this land, only the names that you have heard. ${sheet.none}`), local, about, rows("Towns", cities), rows("Forbidden lands", forbidden), rows("Springs", springs), rows("Places rich in qi", veins), rows("Groves", groves), rows("Wild country", wilds), rows("Crews’ camps", camps), rows("Dangerous places", roads.filter(one => !one.plant)), rows("Plants that hold qi", roads.filter(one => one.plant)), rows("Schools with a signboard", halls)];
+  return [which, el("p", {}, `You have no map of this land, only the names that you have heard. ${sheet.none}`), local, about, rows("Towns", cities), rows("Vast places", view.vast.places), rows("Forbidden lands", forbidden), rows("Springs", springs), rows("Places rich in qi", veins), rows("Groves", groves), rows("Wild country", wilds), rows("Crews’ camps", camps), rows("Dangerous places", roads.filter(one => !one.plant)), rows("Plants that hold qi", roads.filter(one => one.plant)), rows("Schools with a signboard", halls)];
 }
 
 /** The Ways, versions and arts that they have come across: what is theirs, what stands open, and what does not yet. */
@@ -1373,6 +1456,7 @@ function journal() {
     const note = one => one.state || where(one);
     list.replaceChildren(...[
       ...view.journal ? cultivation(match) : [],
+      group("What you found", view.country.findings.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
       group("Old stones", view.country.stones.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name + ", " + one.land), el("p", {}, one.about)))),
       group("Roads learned by heart", view.lanes.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", { className: "verse" }, one.about.replaceAll(" / ", "\n")), button("Recite", () => suggest(`I recite the road to ${one.name}: ${one.about}`))))),
       group("Kept in mind", view.known.filter(one => one.pinned && match(one)).map(one => row(one, one.about))),

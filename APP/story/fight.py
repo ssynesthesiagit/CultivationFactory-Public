@@ -456,6 +456,10 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
         for each in count:
             each["data"]["fought"] = world.now
         for each in ours:
+            for foe in beaten:
+                if side := foe["data"].get("side_of"):
+                    world.feels(side, each["id"], -2, "beat one of their guards")
+                    each["data"].setdefault("passed", {})[str(place["id"])] = side
             rival = min(world.bond(foe["id"], each["id"]) for foe in beaten) <= HATE
             marks += standing.gain(each, GAIN["rival" if rival else "fight"] * sum(map(level, count)) // len(winners))
             marks += insight.beaten(each, sum(map(level, count)) // len(winners), f"{listed(beaten)} at {place['name']}")

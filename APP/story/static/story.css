@@ -399,3 +399,18 @@ button.row:hover strong { color: var(--cf-link-hover); }
 @media (pointer: coarse) { button, input:not([type=checkbox]), select, textarea, .tick { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } }
 .journal-lists .verse { white-space: pre-line; }
+
+/* The parts of a vast place that somebody has walked. */
+.stamp.vast { --edge: var(--cf-gold-text); color: var(--edge); rotate: 45deg; }
+.sheet > .stamp.vast::before { transform: rotate(-45deg) translate(17px, 12px); pointer-events: none; }
+.landscape { display: block; width: 100%; height: auto; }
+.burrows { overflow: auto; max-height: 52dvh; background: var(--cf-bg); border-block: 1px solid var(--cf-line); }
+.burrows svg { display: block; width: 100%; }
+.burrows text { fill: var(--cf-text); font-family: var(--cf-font-display); text-anchor: middle; }
+.burrows .depth { fill: var(--cf-muted); font-size: 12px; }
+.burrows .stratum, .burrows .tunnel, .burrows .thread { fill: none; stroke: var(--cf-line-strong); stroke-linecap: round; }
+.burrows .stratum { opacity: .55; stroke-width: .8; }
+.burrows .tunnel { stroke-width: 5; opacity: .28; }
+.burrows .thread { stroke: var(--cf-muted); stroke-width: 1.4; opacity: .6; }
+.burrows .shut { stroke-dasharray: 3 6; }
+.burrows .open { stroke: var(--cf-gold-text); stroke-width: 3; opacity: 1; }

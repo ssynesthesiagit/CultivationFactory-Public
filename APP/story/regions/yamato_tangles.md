@@ -1,0 +1,542 @@
+Districts of this land. Each seat has a visible sign and one reading for each possible truth.
+Days in the clock count from the last change. The last end comes without help. Next names a story that begins when this one ends.
+
+## The Shade on the Free Road
+Ground: f h . | Level: 1 5 | Days: 23
+Seats: shrine rope walks, paper envoy pools, ash broom fields, return gift lofts, last night debt ground, bamboo blade coppice
+Seen: A bad fortune tied to a tree here comes true for the first person its shadow touches in sunlight. At {walks} a man sits in the sun with a broken leg. He can read the slip that did it from where he sits. All along the road into {town} the trees are white with paper. Nine carriers have died. The steward of {house} offers six cash a night, supper and a long pair of tongs. The work is to take the slips down. Last night the hands cleared half a mile. This morning the trees were white again.
+Truth A: The keeper of the toll path at {coppice} pays people to bring him the slips that pilgrims tie up at other shrines. His men hang them along the free road before dawn. He has bought the use of the toll path for ten years with money borrowed from the carriers themselves. He thought the trees would give a few people boils. Now the lenders want their money back and the keeper has begun asking for particular slips.
+Truth B: The paper men at {pools} have orders to put back every prayer the wind takes down. Their maker taught them to tell a prayer by the knot. The new shrine attendant uses that knot for bad luck too. The paper men go down into the old well of the Red Spring Bathers where the night hands tip the slips. They fetch up the dry ones first. There are sixty years of bad wishes in the mud below.
+Truth C: The cedar at {walks} has kept every misfortune tied to it since the road was made. Now the kami of the tree is giving them back. The road builders cut its great root into lengths for the steps up to {lofts}. Each length sends a shoot up through the nearest tree at dawn. It comes out among the branches with a year's worth of slips tied to it. Sweep the earth off a step and one can see the root trying to grow back towards the stump.
+People:
+### Sumi
+head of the night hands | fields | 0 none | she, 46
+Wants: The free road open before the rice needs sweeping. Knows: How to take a slip off from below by moonlight. Hides: She sells the tongs for a copper to each new hand although the steward pays for them. Says to a stranger: "You get your supper first." If pressed: She turns out her bag and puts the coppers towards a cart.
+### Taisuke
+keeper of the toll path | coppice | 3 body | he, 37
+Wants: A hundred paying loads a day. Knows: Every bundle carried up either path. Hides: His largest creditor died under a slip about a fall from a high place. He has the man's carrying pole. Says to a stranger: "It's a copper either way. Coming down you can ride." If pressed: He opens his night book at the page for the first death and tries to buy the page opposite.
+### Nao
+maker of paper servants | pools | 8 spirit | she, 62
+Wants: Her little porters home before the guards find them abroad. Knows: Wet the fold behind a knee and a porter sits down. Hides: She let one follow the steward for a week to learn what he pays other makers. Says to a stranger: "They keep things in their hats." If pressed: She unfolds the one that followed him.
+### Rokuhei
+steward's spearman | ground | 9 body | he, 29
+Wants: The creditors to walk home in daylight and be seen doing it. Knows: The steward will lose his place over one more death. Hides: His orders allow him to shut both paths. Says to a stranger: "Stand by me. I can lift the tree." If pressed: He will kill anyone he catches hanging a death over the road.
+### Natsu
+shrine attendant | walks | 0 none | she, 18
+Wants: To take the old priest's place. Knows: A slip casts no shadow through a roof of wet straw. Hides: She tied her own bad fortune high up to keep it off the priest. Says to a stranger: "I can get us a ladder. You go up." If pressed: She will spend the whole night tying sample knots.
+### Kengo
+packer of gifts | lofts | 1 body | he, 55
+Wants: Eight hundred boxes of oranges down before they spoil. Knows: The old road lies under the packing floor. Hides: His lads sold the cut ends of the steps for firewood. Says to a stranger: "Take two. Eat the soft one first." If pressed: He lends the roof mats and lets the hands sleep among the boxes.
+Strands:
+- walks | The lowest slip is caught under the rope round the cedar. | A: The back bears a toll reckoning in Taisuke's hand. B: A paper hand is still fastening the prayer knot. C: The paper grows straight out of a twig below the cut. | pools, coppice
+- pools | Little wet footprints cross the well cover. | A: Nao's spy watched Taisuke weighing slips for two sellers. The weights are in its hat. B: A line of porters passes slips up from the well. Give one a different knot and it drops it. C: The spy has brought back a chip of root bearing a bad fortune in bud. | lofts, ground
+- fields | Sumi keeps yesterday's slips between two roof mats. | A: Each bears a different shrine stamp and the same price in bamboo charcoal. B: Every slip has the prayer knot. One has been down the well often enough to go red. C: Each has a little heel of living wood. All the heels turn uphill together. | walks, lofts
+- lofts | A porter has dug out three of the new steps. | A: Under them lie bundles from six shrines addressed to the toll keeper. B: The hollow rings with the rattle of paper feet coming up from the well. C: Set two steps end to end and the cut closes. The nearest white twig goes bare. | coppice, pools
+- ground | A lender offers ten cash for the slip that killed her partner. | A: The other half of it is an order for a fatal fall. She knows the toll keeper's seal. B: She can show the same tear in a slip she put down the well twice. C: Her partner cut the first step. His slip has the nick of his axe in the wood. | fields, walks
+- coppice | A boy earns his breakfast counting loads by lantern light. | A: He counted twenty bundles in and twenty men out with ladders. Taisuke paid each man himself. B: His count includes a thousand little men each with a single slip on his head. C: His chalk marks show the white branches spreading from the steps in both directions. | ground, fields
+Clock:
+- 3 | Travellers wait for dark. A mat by the path costs six cash. | none
+- 4 | The orange carts turn back. Buyers from {town} take the last sound fruit. | price oranges 4
+- 4 | A slit opens in the mat above Kengo. He falls dead among the boxes. | dead Kengo
+- 5 | Rokuhei puts his spear across the road. Even the night hands have to go round. | shut
+- 7 | The sweepers leave to earn their food elsewhere. Ash lies a finger deep on the rice. | empty 2
+Ends:
+- The carriers go up at noon. | Find the source and stop the purchases, teach the porters a new knot or join the root. Work a season without wages to repay the hands for roofing the road while it was cleared. | The rice came in. The steward still takes credit for paying every hand. | A shrine outside {town} asks for a night crew to take down a single slip as big as a sail.
+- A copper each way. | Buy the toll keeper's debt for the carriers and fence off the free road. | The carriers eat well. Farmers carry baskets over the ridge to avoid paying them. | A farmer has learnt to lay steps in a living tree.
+- The trees come down. | Get Rokuhei to clear the road with axes under cover of straw. | The hillside slipped in the rains. The road runs through the houses below on planks. | At {town} every buyer of cheap firewood has brought back the change.
+- The road belongs to the shade. | Leave the night hands to clear the same trees over and over. | Deer lie dead along five miles of paving. Only the toll path gets swept. | A lord offers gold for a branch to hang over a siege ladder.
+
+## A Hand Flat on the Earth
+Ground: h m f | Level: 21 28 | Days: 10
+Seats: board challenge clearing, hot mud recovery pits, crater potato banks, empty lantern slope, shrine rope walks, bamboo blade coppice
+Seen: In the old trial of endurance both Body Refiners grow another fifty feet each dawn they stay on their feet. One bare palm laid flat on earth in surrender brings both back to their own size. On the sixth morning the two champions can see over the castle. A belt joins them back to back. Thirty men died when one heel slipped into the hot pits. A party of twelve Body Refiners went up the nearer leg with iron hooks. One came down alive. She says the woman up there is crying. Each tear takes the tiles off a house.
+Truth A: The judge drove a little ivory pin into the heel of each palm at the inspection. The pins grew with the champions. Now they stick out as far as a spear. Both champions have tried to yield. The judge won enough on a trial lasting six days to buy the slopes for a school. He thought a pin would break at the first serious slap. He has sent the only puller who knows the trick out to sea.
+Truth B: By the letters exchanged before the bout the losing clan must give up every spring on its side of the ridge. Both masters told their champions the stake was a silver cup. At the fifth dawn the champions grew tall enough to read the victory banners laid out on the castle roof. Each now holds the other up on purpose. Both want the letters burnt in sight of the ring. Each master thinks the other is about to give way.
+Truth C: The champions stand barefoot on a single red floor buried under the valley. Each time a palm goes down the dry clay of the Red Yards takes the blow. The palm has to touch plain earth. The woman tried in the stream bed and felt the clay move. She caught the man by the belt before he could try there too. The water has nearly eaten through the gravel to a floor full of blows from two giants.
+People:
+### Chisato
+champion of {house} | clearing | 28 body | she, 41
+Wants: To put both knees down and go home to her school. Knows: If both go down on their backs they sleep at their full height until someone turns a palm to earth. Hides: Her left knee has gone soft. Says to a stranger: "Come round to my good ear." If pressed: She will open her hand for a climber even if it costs her the bout.
+### Tokiharu
+champion of {foe} | banks | 29 body | he, 48
+Wants: To keep his feet off the farms. Knows: His master signals with strips of white cloth. Hides: His belt has split halfway through under Chisato's thumb. Says to a stranger: "Put your head against my tooth. I'll talk low." If pressed: He lowers one shoulder to let somebody cross.
+### Masae
+retired champion | pits | 24 body | she, 68
+Wants: Another attempt up the leg before her ribs set. Knows: How to climb in the shelter of a tendon when the muscle jumps. Hides: She cut the first party's line when the dead began dragging her down. Says to a stranger: "Try to hold my wrist while I shake it." If pressed: She shows where she left the hooks.
+### Kiyomichi
+judge of the ring | coppice | 13 body | he, 60
+Wants: A verdict before anybody counts his bets. Knows: The soil of a field carried up in a basket has served for a surrender before. Hides: He took money to admit both men who dressed the palms without a second search. Says to a stranger: "Fetch me a handprint and I'll tell you if it counts." If pressed: He will kill a witness who can cost him his seat.
+### Etsu
+mistress of the western school | walks | 26 body | she, 58
+Wants: Chisato down alive even if the house puts her out. Knows: The words of both letters. Hides: She has packed her best pupils off to a school belonging to {foe}. Says to a stranger: "I'll lend you my back as far as the knee." If pressed: She orders a surrender in front of the lord.
+### Genkichi
+master of the eastern school | slope | 25 body | he, 65
+Wants: A victory his pupils can live on for a generation. Knows: The old ring once ran to the far lip of the crater. Hides: He sent the signal to throw Chisato towards the empty shrine. Six hundred people have taken shelter there since. Says to a stranger: "He can see white from there. Give me your coat." If pressed: He offers his title for proof that a throw would kill both champions.
+Strands:
+- clearing | A handprint the size of a threshing floor lies beside the post. | A: A deep hole in its heel holds a curl of ivory with the judge's blue wax on it. B: The fingers have written the sign for a spring in the dust. C: Scrape the print with a heel and red clay comes up. A drop of sweat knocks a tree over. | pits, walks
+- pits | Masae came back with a strip of palm dressing round her ribs. | A: Inside is a drawing of the pin. Turn the thick end left before pulling. B: Chisato drew a pair of burning letters on the cloth with a bloody nail. C: The dressing holds red crumbs. Even the steam sets them off. | coppice, banks
+- banks | Tokiharu keeps his right hand open above a bare patch of field. | A: From the ridge one can see daylight between a white spike and its socket. B: He points from the drinking trough to the western banner and shuts his fist. C: He has scraped down to the red. Farther uphill the farmers dig brown soil by the load. | slope, clearing
+- slope | The shrine roof is laid out on the rock in white tiles. | A: Genkichi has spelt out the name of the puller. The man's boat is still in sight. B: The tiles offer half the springs back. Two enormous heads shake together. C: From here the white shell marks of the old yard can be seen round the whole valley. | walks, pits
+- walks | Etsu has hung both letters from the high rope. | A: The inspection fees include a pair of ivory grips for each champion, paid to the judge. B: The letters grant the springs outright. The seals match those on the banners. C: The judge has certified a depth of good earth. His test pit runs through a single patch of brown. | clearing, coppice
+- coppice | The judge has a little ring for settling disputed falls with dolls. | A: All four hands have pinholes. A bag of practice pins lies among his winnings. B: A model spring has a movable fence. The two masters used it to agree the stakes. C: Under a dusting of earth the dolls stand on red clay. The judge has been trying the basket trick. | banks, slope
+Clock:
+- 1 | Tokiharu moves one foot clear of the fields. The wind off his heel strips the roofs at {banks}. | empty 1
+- 1 | The iron buckle scrapes the ridge. Sparks rain into {coppice}. | burnt coppice
+- 1 | Chisato's knee bends. Etsu gets beneath it and holds it for the length of a bow. | dead Etsu
+- 2 | The ridge gives under Tokiharu. The road ends at a drop of six hundred feet. | shut
+- 5 | The belt parts. Both champions fall across the valley. Their backs cover the springs. | empty 6
+Ends:
+- Two hands go down together. | Climb between the champions. Pull the pins, get the grants burnt or find the patch of plain soil. Brace a tray of earth against your own back for both palms at once. The weight ruins your shoulders for heavy work. | Both schools draw water in turn. Neither master will teach you the use of your arms again. | The pupils who left have opened a school for people who can fight only with their feet.
+- The west wins. | Get Tokiharu's palm flat first and let the judge certify it. | The western school charges for every bucket. Chisato spends her purse buying water for her old opponent's farms. | The eastern pupils challenge a different western school each dawn.
+- They fall uphill. | Clear the shrine and persuade Genkichi to guide the throw with white cloth before the belt parts. | The farms live below two great sleeping bodies. A turn in the night sends hot stones into the fields. | A party from {town} is climbing to the mouth with a cart of sleeping draught.
+- The valley is full. | Let the belt break over the springs. | People climb ladders up a sleeping man's back to reach the one spring that still runs between his ribs and the hill. Both houses still send a judge to watch the hands. | On the other side of the range a new spring has boiled through a castle floor.
+
+## Keep the Tray Level
+Ground: f . h | Level: 5 12 | Days: 36
+Seats: return gift lofts, hundredth year shed, return loan muster, last night debt ground, paper envoy pools, hot mud recovery pits
+Seen: While you carry a laden tray from the old feast service nobody can see you or anything you carry. A captain at the kitchen door wants a fresh face to go in with the soup and look for the shinobi who killed seven cooks at the last peace supper. His side has offered to serve all twelve hundred guests this time. At practice a woman drops a bowl. For an instant the whole file shows in the soup on the floor. Every server has a short spear tucked under one arm.
+Truth A: The captain had the seven cooks killed because they knew every guest by sight. He means to put seven men of his own in the places of the seven envoys of {foe}. The real envoys will go out on trays through the door for dirty dishes. The substitutes will offer up the heads of forty village speakers as the price of peace. The lord has already had the forty measured for their funeral coats.
+Truth B: The cooks belonged to a village of shinobi. Otoha hired them to find out who sold her company's winter rations. When they brought her the proof, the captain tried to hire them to kill her. They refused to take money against their first client. He had them killed. At the toast the file is to bar the exits. The other files will spear Otoha and her whole company of {house} sitting nearest the doors. He has hired mourners to blame the men of {foe}.
+Truth C: The captain serves the two lords together. At the last supper seven cooks refused to serve a dish to the Shogun's inspector. They smelt the poison. This time the captain has orders to clear the entire table of witnesses, including the servers. Your tray has a little cup under it for your drink afterwards. The inspector has come to hear how the two houses divide the farms of every clan that accepts their peace.
+People:
+### Muneyasu
+the captain | lofts | 16 body | he, 49
+Wants: Every guest in the seat on his drawing. Knows: An empty tray leaves the bearer in full view. Hides: He sent the seven cooks down to the cutting room one at a time. Says to a stranger: "Keep an orange on the corner till you're back." If pressed: He offers you the file to command. He kills anyone who goes to the inspector first.
+### Chiyo
+shinobi hired as a scullion | pits | 13 body | she, 33
+Wants: The cooks washed and buried under their own names. Knows: A wet floor shows every hidden foot. Hides: The woman who got the cooks their places is her mother. Says to a stranger: "I can get one of us in with the hot towels." If pressed: She stops her heart for a prayer and lets you carry her in as the eighth cook.
+### Heiichi
+repairer of trays | shed | 0 none | he, 74
+Wants: All the lacquer back in its boxes. Knows: The trays came out of the long halls of the Hosts of the Whales. A servant could clear the bones without disturbing the guest. Hides: He has made a dozen ordinary trays to the same pattern. Says to a stranger: "Feel under the rim. Real ones have teeth marks." If pressed: He will change a whole stack for one service ring on his arm.
+### Otoha
+leader of the returning company | muster | 10 body | she, 28
+Wants: Her people seated together where they can speak up for one another. Knows: The castle sent the company barley husks all winter. Hides: She broke into the captain's stores and fed a hundred people for a week. Says to a stranger: "I brought my own spoon." If pressed: She takes the doors with sixty of her best.
+### Senzaburo
+needle seller and go-between | ground | 2 body | he, 56
+Wants: His tenth and leave to move away. Knows: Who paid for each place in the kitchen. Hides: He kept the clients' seals in the ends of his needle cases. Says to a stranger: "I remember what a person wanted mending." If pressed: He lets you match a seal to a case behind a screen.
+### Yae
+onmyoji to the visiting house | pools | 12 spirit | she, 44
+Wants: A peace her brother can come home under. Knows: Paper ears can follow a tray by the knock of a lid. Hides: Her brother serves in the file. He sent her the order of dishes. Says to a stranger: "Put this under your collar. Keep talking." If pressed: She will unfold the listener in the lord's own room if you get her brother out.
+Strands:
+- lofts | The captain has had the floor marked with the shapes of the tables. | A: Seven men walk the route backwards carrying rolls of matting the weight of the envoys. B: The spear points all face the benches by the exits. C: The inspector's place and the servers' bench have the same little cup drawn beside them. | shed, ground
+- shed | Fresh lacquer covers the undersides of the largest trays. | A: Scrape it back to find an envoy's height beside each pair of carrying straps. B: Marks for spear rests match the spacing of the loan company's stools. C: Each cup socket holds a pinch of the same bitter dust as the inspector's cup. | muster, pools
+- muster | Otoha has caught a tailor taking measurements while people sleep. | A: He carries the funeral order for forty speakers, dated before the envoys set out. B: He has mourning bands for a whole company and a copy of the captain's sale of barley to his shop. C: He is fitting a server's coat for the man who will take away the inspector's cup. Both lords have paid him. | ground, pits
+- ground | Seven needle cases lie open on the lender's mat. | A: Each case holds a fee for a man of the right height to pass for an envoy. B: The first hire bears Otoha's seal. The captain's money for the second is still wrapped for return. C: Two seals stand side by side on the order to empty the inspector's table. | pools, lofts
+- pools | A paper ear keeps tapping the same tune against a bowl. | A: Seven stand-ins rehearse the demand for heads to the beat of a fan. B: Hired mourners practise the cry that names {foe} as the killers of the loan company. C: A cook counts the drops for the inspector and then counts out a dose for every server. | pits, shed
+- pits | In the hot room Chiyo has spread out seven aprons. | A: Each pocket holds a portrait for recognising one envoy. The captain has cut out the faces on his copies. B: Inside the hems lie the seven refusals to take a fee for killing Otoha's people. C: The stains on the bibs kill the flies that settle there. Chiyo saw the captain pour the dish away. | lofts, muster
+Clock:
+- 6 | The captain calls up the porters. Sacks of gift rice split in the rain for want of hands to bring them in. | price rice 2
+- 8 | A file goes through {ground} with covered trays. Senzaburo is found under the mats. | dead Senzaburo
+- 10 | Muneyasu reserves the road for the guests. Every house must send a server. | shut
+- 9 | Three nights before the feast the captain burns the old aprons and the room round them. | burnt pits
+- 3 | The first guest gets up at the toast. The doors stay shut till morning. Outside, the two escorts draw steel. | war
+Ends:
+- Everyone sees the servers. | Get the intended victims out by the scullery. Trade the trays or tip every load in sight of both escorts. Testify against the captain and accept the bar of a prisoner and the loss of your place. | The villages still send speakers. Both houses refuse rice to anybody who took the side. | The dismissed servers set up a kitchen on the road to Ise and need a guard for their first guests.
+- The file takes the kitchen. | Let Chiyo in and take Muneyasu alive for the masked council in return for its protection. | The feast is safe. The council now names every cook in both castles. | Someone has offered the needle sellers a season's pay to learn where the council eats.
+- The rival house gets the trays. | Give Yae the service and a clear path to the head table in exchange for the company's lives. | The visiting lord dictates the peace. People stand ankle deep in water to receive a guest. | The new lord's servants have taken to walking on the beams.
+- The toast goes round. | Hold your post or leave the captain his files and the seating plan. | Both escorts have spent a year killing the wrong people. At every supper the first bowl goes to an empty place. | A survivor recognises a server at a wedding in {town}.
+
+## Supper Below the Boats
+Ground: ~ = | Level: 7 15 | Days: 154
+Seats: surf rank kitchen, paired breath rocks, strait chain benches, pine sight islands, whale share steps, drowned shell street
+Seen: Eat from the head end of a silver salmon caught under the northern ice and you can breathe only water. A bite from the tail of the same fish gives you back the air. The pilots of the Northern Steppe use them to swim under the floes. This year {house} bought half their catch to train divers. Both crews tried their fish at the same tide. The tails failed. Twenty islanders died on the walk to the sea. At {kitchen} the cooks lower a pot on a rope. A thousand people sit on the bottom waiting for a meal. Across the ice a camp of pilots has sent a man to ask for its tails back.
+Truth A: Both crews brought their fish to {benches} to be salted. The chain captain took the first tail in every ten for passage. His clerk slid the rest along to fill the gaps. He made up the weight at the end with ordinary salmon. The pilots went north with half the jars. The missing tenth went on a different boat to pay for seal oil. The first nine tails here fit the second to tenth heads. Keep counting and the matches start turning up on the other shore.
+Truth B: Kiyoe bought every tail from the salters and had them carried to a store on the Northern Steppe. The tails delivered to both crews are painted. She wants a company of a thousand to strip the drowned houses of pearl shell. She has promised to send for one tail for every basket of shell brought up. She keeps the pilots' tails as well so their families will drive the long route to the store for nothing.
+Truth C: The pilots put both crews' fish in a length of the Great Net to keep them cold under the ice. When they pulled it up they forgot to give it a share. It kept every fresh tail and gave them the tails of last winter's catch instead. The pilots had saved the matching heads in salt. They are still in the store up the coast. The net is fast to a sledge runner on the ice with all the fresh tails in its meshes.
+People:
+### Tomoe
+cook of the outer rank | kitchen | 2 body | she, 38
+Wants: To feed the swimmers before the first cold current. Knows: How to wrap barley in weed so it holds together under water. Hides: She kept the very first pair to try on herself. Says to a stranger: "Pull twice when they want seconds." If pressed: She opens the crock and lets a pilot look at the cut.
+### Yosaku
+chain captain | benches | 17 body | he, 52
+Wants: The strait open to the oil boats. Knows: The tally for every load that paid in fish. Hides: His clerk fled on a northbound sealer with the spare seals. Says to a stranger: "We took our lawful share." If pressed: He will kill to stop an armed party boarding a ship under his flag. He lets cooks go aboard with the stores.
+### Hisa
+leader of the pearl divers | rocks | 12 body | she, 31
+Wants: To keep the new swimmers out of the oyster beds. Knows: The shelf where a person can sleep tied to a stone without rolling into the deep. Hides: She rented the shelf to the steward before anybody fell ill. Says to a stranger: "Even asleep they need water through the mouth." If pressed: She gives up her own bed and leads a party down to the street.
+### Shunpei
+interpreter from the ice boats | islands | 4 body | he, 25
+Wants: A relief crew for the camp where his wife drives dogs. Knows: The way from the floes to the inland store and the price of a fresh team. Hides: The pilots have seized six island boats as surety. Says to a stranger: "On the fifth week the dogs smell home." If pressed: He offers the six crews as guides if the captain will release the oil.
+### Kiyoe
+steward of the shore | steps | 18 body | she, 59
+Wants: Enough pearl shell to pay for the lord's year at Hoshigura. Knows: The marks on the jars that went north. Hides: She has already sold the shell off the roofs at {street} to three different buyers. Says to a stranger: "A good swimmer can make a gold piece before breakfast." If pressed: She gives one buyer the names of the other two and calls the guard.
+### Iwata
+pilot sent by the northern camp | street | 9 body | he, 47
+Wants: To bring the proper tails back to both crews. Knows: Each fish has a different ring of little bones at the cut. Hides: He ate a head to go down and count the living. His own tail has failed. Says to a stranger: He scratches "Bring me a clean board" on a shell. If pressed: He lays the bones in order on the seabed.
+Strands:
+- kitchen | Tomoe's first tail has a row of seven little bones. The head has six. | A: The second head fits the first tail. The gap widens by one at every tenth pair. B: The silver comes off on a wet finger. The bones are those of a river fish. C: The tail has a year's salt in it and the square burn of a net float. | rocks, benches
+- rocks | A diver has sewn the empty wrappers into a sail. | A: Read across the rows to see which numbers paid the toll. B: A layer of silver paint inside each fold matches the steward's pots. C: Last winter's catch marks show through the new paper where the tails lay. | steps, street
+- benches | The chain comes up with a fish basket on the hook. | A: The clerk's tally under the lid records every shift along the row and the boat that took the missing tenth. B: The basket is a pattern for a jar in the northern store. Kiyoe's seal is burnt into the handle. C: A torn mesh grips the bottom. Set out equal heaps and it takes one before letting go. | islands, kitchen
+- islands | A sealer offshore has the camp's red distress cloth tied round her mast. | A: Her master saw the clerk trade the tenth for oil. He can point out the camps that took it. B: She carries a demand for rice from the guards at Kiyoe's store. C: Her crew saw fresh silver tails thrashing in a net tied to a broken runner on the ice. | street, steps
+- steps | The oil buyers lay their freight tallies along a whale jaw. | A: The fish paid for exactly six holds of oil. The buyer has the clerk's copy. B: A second freight bill allows one tail for every basket of shell and bears the steward's thumb mark. C: The buyers refused a net that offered them a catch a year old. They kept the branded float. | benches, rocks
+- street | Iwata has a line of fish bones laid out on a lintel. | A: The first nine fit one place along. He has already sent three swimmers up breathing. B: No two sorts will fit. He has drawn the route to the guarded store in shell dust. C: Seven tails fit the old heads he brought for the voyage. He points to the extra heap on a carving of the Partners. | kitchen, islands
+Clock:
+- 14 | The swimmers move into the drowned houses. The cooks buy every roll of edible weed. | price barley 3
+- 28 | Six empty boats drift in under the distress cloth. Yosaku lifts the chain against the north. | shut
+- 35 | A cold current comes through the houses. Iwata gives up his sheltered bed to a sick swimmer. | dead Iwata
+- 35 | The families on shore go north to bargain for tails. Whole streets stand open to the rain. | empty 2
+- 42 | Kiyoe's buyers fight over the first shell boat. The crews of {foe} land and take both benches. | ruler
+Ends:
+- Two suppers on dry ground. | Match the cuts. Go by sealer and dog sledge to the Northern Steppe. Recover the traded tenth, open the guarded store or give the net its extra heap. Pledge seven winters of your own service to get fresh teams for the journey back with both sets sorted. | The two crews eat together ashore. The pilots still keep a boat against your return. | A sledge has come in carrying jars of silver roe that somebody wants hatched in a castle moat.
+- A town under the strait. | Take Hisa's lines and Tomoe's kitchen down to the street and bargain for the shell rights in the swimmers' own names. | The swimmers own the oyster beds. Their kin see them through the bottoms of boats fitted with glass. | The first underwater toll bar goes up across the deep channel.
+- The islanders go first. | Give Yosaku the oil to hire the fastest teams. Bring home only the tails that fit the islanders and leave the pilots to find the rest. | Most families here are whole. The ice camps turn island ships away even in a storm. | Six captains ask for help cutting their boats out of the ice.
+- The buyers divide the bottom. | Let the cold current and the quarrel over shell take their course. | The survivors work for a bowl lowered on a cord. The new lord charges them for the cord. | A swimmer comes up through a well inside the castle with a knife in his teeth.
+
+## The Day They Took the Gate Apart
+Ground: f . h | Level: 6 14 | Days: 62
+Seats: hundredth year shed, ancestor board wood, return loan muster, bamboo blade coppice, shrine rope walks, last night debt ground
+Seen: Open one door made from the great gate halfway and all the others swing halfway open too, from the smallest cupboard to the armoury. A hundred years ago today the victors cut up the outer leaves of a beaten castle's gate. Every household that had sent a fighter got a board to hang on its door. This morning the gate woke up. A bride opened her new house to her mother. Both leaves of the armoury swung back and the prisoners walked out of the punishment room. A guard slammed the armoury shut. In six villages eleven people died between a door and its frame. Now something holds the doors a finger's breadth apart.
+Truth A: The foot belongs to a woman of {foe} who bought the smallest door, on a box that once held a lord's false teeth. She has slipped an iron shoe into the gap. Each night she opens the box a little wider and measures the corresponding gap at the armoury. When a man can get his shoulders through, the descendants of the beaten garrison will go in and take back their swords. They have spent a hundred years learning the cuts with bamboo.
+Truth B: The gate remembers the last man it shut out. He was the carpenter who hung it. He died knocking while his sons held the bar inside. At the wedding his great-granddaughter wore his clogs. Now one clog sticks out from under the door of her house no matter where she puts it away. The gate wants the carpenter carried in by his sons. All three have boards in the same wood. The sons stand a shelf above their father because they died in service.
+Truth C: A century ago the victors left one leaf of the inner gate lying flat over the pit where the defeated lord kept his silver. A crew from {house} has found it under the roots. They have a timber jack under one corner. Every night they lift it a little higher. Their captain says the other doors will come free when the lid goes right over. He has laid out props for his own street against the moment it falls back.
+People:
+### Iku
+mistress of woken tools | shed | 11 spirit | she, 70
+Wants: To give the gate a proper greeting before someone cuts it up again. Knows: The hinge pins come out only when a door stands wide open. Hides: She lifted hers off at the wedding. On the floor it still shudders at a knock. Says to a stranger: "Put your ear on the board. I'll do the knocking." If pressed: She brings out the old iron pins and a mallet.
+### Hironobu
+captain of the armoury | muster | 18 body | he, 50
+Wants: The swords inside until his lord can send for them. Knows: The beaten families still have a roll of every blade by length. Hides: He ordered the guard to slam the door and let him take the blame. Says to a stranger: "We can keep it shut if the farms can." If pressed: He will kill to keep an armed band out. He lets an unarmed reader count the blades.
+### Tane
+bride and maker of clogs | wood | 1 body | she, 26
+Wants: Her mother out of the house before the gap shuts on her chair. Knows: The carpenter's mark on all the wedding wood. Hides: Her mother's people served inside the gate and her father's people died outside. Says to a stranger: "If we take off the arms she'll go through sideways." If pressed: She lends the wedding clogs and comes along in her socks.
+### Yukinari
+teacher of the beaten families | coppice | 16 body | he, 55
+Wants: His grandfather's sword to lay beside him at his funeral. Knows: Which young people would follow him into the armoury. Hides: He made them practise drawing steel in a room full of sleeping men. Says to a stranger: "You can see the whole defeat from here." If pressed: He offers to bring his pupils without hilts if the captain will meet them outside.
+### Chika
+buyer of pledges for {foe} | ground | 6 body | she, 42
+Wants: A place on the council of the beaten families. Knows: Who has sold a share in a door for ready cash. Hides: She owns the deeds to the wedding house and the old castle ground. Says to a stranger: "I buy the wood. You keep the house." If pressed: She offers a deed in exchange for a seat beside Yukinari.
+### Kunitomo
+keeper of the castle trees | walks | 7 body | he, 63
+Wants: The last timbers left under the shrine. Knows: The slope of the old cedar slips and how to move a heavy door on brine. Hides: He takes a fee for letting treasure hunters work between the roots. Says to a stranger: "Mind where the red peg points." If pressed: He wets the slip and sends a visitor under the wall in a punt.
+Strands:
+- shed | A line of black grease appears on the edge of Iku's door at dusk. | A: It smells of shoe oil. Press paper against it to get the nail pattern of a little iron sole. B: Under the grease is the carpenter's mark cut backwards as it stands on the sole of a clog. C: There are chips of toothed oak in it from the jack. | wood, walks
+- wood | The bride's mother has drawn the opening at every meal on the wall. | A: Each increase is one tooth on the clasp of Chika's box. B: The gap widens every time she moves the father's board nearer the sons. C: It stays still on the nights the diggers take off for rain. | ground, shed
+- muster | A boy pushes a bamboo strip under the armoury door each night. | A: He carries the width back to Chika for the fitting of a shoulder frame. B: The strip comes out with three sets of knocks on it. Tane knows the family call. C: The end comes back dented with the face of the beaten lord's silver coin. | coppice, wood
+- coppice | Yukinari's pupils practise getting through a low frame. | A: Chika pays a copper for each pupil who fits and keeps the box at her feet. B: Behind the frame two pupils carry a third on a door in the funeral march of the gate keepers. C: Men of {house} borrowed the frame to shore up a pit. A trail of shavings leads there. | walks, ground
+- walks | A punt has run uphill along the buried cedar road. | A: It carried a smith to fit a shoe to a box. He kept the iron last. B: At the old threshold three pairs of wet footprints stop on opposite sides of the bar. C: Under the wall the captain's men are counting the teeth left on their jack. | shed, muster
+- ground | Chika has bought up the old carpenter's effects. | A: Her bill includes a lock box. Follow the answering creak when anyone tries a door. B: His burial order says his sons must fetch him in. Neither ever came outside again. C: The plan of the silver pit is missing. The receipt for it bears the seal of a captain of {house}. | muster, coppice
+Clock:
+- 8 | A buyer pays a silver tael apiece for tent cloth. People sleep in the lanes. | price cloth 3
+- 12 | The gap admits a thin man. Hironobu finds two old retainers inside and puts their bodies on the steps. | none
+- 15 | The armoury guard drags carts across the road to stop the families coming down. | shut
+- 13 | Somebody tries fire on a door at {shed}. The sheds go up together. | burnt shed
+- 14 | Yukinari brings his pupils to fetch the swords. Hironobu meets them with the blades of their own fathers. | war
+Ends:
+- The gate gets its hinges back. | Find the shoe, carry the father in between his sons or shore up the lid. Take the doors off their pins and lead the families in hanging the great gate again. Give the house your sword arm in service for ten years to secure timber for new doors. | Each family turns its own key. The two clans take turns guarding an empty gateway. | The gate has turned on its pins towards a second castle whose owners deny there was ever a siege.
+- The armoury stands open. | Get Yukinari inside and match the blades to his roll before the guard can rally. | The beaten families have their steel. The farmers leave their doors propped wide to show that they have none. | A pupil has drawn a blade that bears the line of the ruling family.
+- Every household gets a bar. | Get the families to sell Chika their doors. Have the guard bar the armoury from within while her men open the doors and take them off their pins. | The captain is safe. A family behind a straw curtain pays Chika a copper a night for a watchman. | The watchmen ask her to hang a board on the tax office door before collection day.
+- The second defeat. | Leave the old score to the pupils and the guard. | The armoury has a new step made of bamboo hilts. Every surviving pupil has a prison bar on the right arm. | The pupils' younger kin are building a gate across the captain's road home.
+
+## There Is Room by the Fire
+Ground: = f ~ | Level: 3 10 | Days: 18
+Seats: candle boat meadow, ancestor board wood, paper envoy pools, wing sorting marsh, return gift lofts, shrine rope walks
+Seen: When a dead guest here calls for somebody they miss, that person comes to supper too, however long they have been dead. On the first evening of the summer visit an old woman asked for the sister she lost at sea. This morning there are thirty thousand dead in a valley of six thousand living. At {lofts} a man sits between his two grandmothers rubbing his hands over a stove. The water in the kettle has frozen solid. Five old people died of cold last night. The lord of {house} has sent all his winter bedding and come down to collect his mother. She has gone to look for hers.
+Truth A: The dead have come for a wedding. A young boatman and a carver died the day before they were to marry, seven summers ago. This year both families gave them new name boards and set them side by side for the first time. Each side has called in its kin for the introductions. Nobody knows which family should welcome the other. In life the couple had agreed to build their own house on the shore. The posts are still there.
+Truth B: The guests are trying to get a woman home. A boat of the Cedar Pilots came up out of the mud with a passenger still sitting in it. She died before there were family boards here. All she can tell anyone is the name of her daughter. Each guest calls for somebody a little older who might know the name. The boat has been going round a knot in the cedar under {meadow} for more than a thousand years. Her daughter lies buried just beyond the bend.
+Truth C: A deaf man who folded boats for the dead all his life died this spring. His friends want him to have the finest sending off the valley has ever seen. They have called back everyone he ever folded a boat for. He made tens of thousands. Each new arrival asks where the folder is. He is sitting in the rushes trying to fold boats for all of them. He can see the long queue and thinks his successor has fallen ill.
+People:
+### Orie
+folder of candle boats | meadow | 0 none | she, 22
+Wants: To get every guest afloat before the end of the third night. Knows: Her late teacher's way of folding six boats from one sheet. Hides: She has been afloat twice already to lead the way and come back for the stragglers. Her fingers will hardly bend. Says to a stranger: "Hold this edge down with your chin." If pressed: She shows how to make one big boat out of the little ones.
+### Tatsunosuke
+carver of name boards | wood | 3 body | he, 57
+Wants: To give the oldest guests a place in a household before they sail. Knows: Which names have worn off the family stands. Hides: He has used up a year's supply of cedar cutting boards for strangers. Says to a stranger: "You can fit a couple on one if they agree." If pressed: He takes down his own family stand and shows the plan scratched underneath.
+### Mio
+onmyoji | pools | 14 spirit | she, 72
+Wants: To learn what the guests came for while there are still people who can answer them. Knows: Each one asks a single question. Hides: She has found her old teacher in the crowd and spent a precious hour with him. Says to a stranger: "Write down the first thing they ask. Leave room for the answer." If pressed: She lends her paper porters to carry the living uphill.
+### Fumihiko
+keeper of the geese | marsh | 1 body | he, 36
+Wants: The beds of rushes left standing until the young birds can swim. Knows: Where the ice is thinnest and a boat can get out. Hides: He has plucked his breeding birds to stuff coats for the sick. Says to a stranger: "Walk behind the gander. He'll go round the holes." If pressed: He gives up one bed and helps carry the rushes.
+### Kisa
+captain of the lord's litter | lofts | 15 body | she, 47
+Wants: The living up to the warm barns before dark. Knows: How long a person can carry a cold passenger against the chest. Hides: She has given the lord's place to a woman too stiff to sit up. Says to a stranger: "Take the light end. I'll go backwards." If pressed: She will kill to keep a rush of carts off the footpath while the sick cross.
+### Bunji
+keeper of the shrine path | walks | 6 body | he, 81
+Wants: One warm room left below for those too frail to climb. Knows: The names the shore families used before the castle came. Hides: He can no longer make the climb himself. Says to a stranger: "You can have my blanket when the sun gets here." If pressed: He leads a party through the back of the shrine to the old shore.
+Strands:
+- meadow | The first hundred boats have all come back to the same post. | A: The post has a socket for a marriage lintel. The boats lie in two family colours. B: A blade dipped beside it strikes the rim of a cedar punt travelling in a circle. C: Each boat has been folded again by a left handed master. Follow the discarded corners into the rushes. | wood, marsh
+- wood | The newest boards have turned in their stands to face the shore. | A: Two stand together. Underneath is a drawing of the house the couple meant to build. B: The oldest stand shows a girl beside a grave at the turn of a slip. Bunji can read her name. C: The folder's board has a list of gifts on the back. Each year he gave the village a whole fleet. | walks, lofts
+- pools | Mio's porters have sorted the questions into six heaps. | A: In every heap the top sheet asks which side should go in first. The two names are always the same. B: The same girl's name comes back in six ways of writing it. C: Every heap asks for the man who could make six boats at once. | meadow, wood
+- marsh | The geese keep a lane open through the ice. | A: At the far end two ranks of guests hold up the ends of a wedding curtain. B: Beneath the ice a woman goes by again and again holding a girl's little coat. A straight shaving will carry the punt past the knot. C: A man among the rushes feels each fold against his lip as Orie was taught to do. He never turns at a call. | pools, walks
+- lofts | The dead have piled their travelling bundles by the stove. | A: Inside are pairs of bowls and two sets of everything a new household needs. B: Each bundle holds a different little coat for the passenger to recognise. C: Unwrap any one and a boat comes out with the same left handed fold. The guests are saving them for a single passenger. | marsh, pools
+- walks | Below the shrine the guests part to let a litter through. | A: They leave two places in it and point to the bare posts. B: They want the passenger carried over the knot to a grave. Bunji can show the way by land. C: They point to a folding stool in the rushes. A guest taps the litter rail in the hand signs of the deaf. | lofts, meadow
+Clock:
+- 1 | On the second evening a quilt buys a pearl. The lord sleeps under a mat. | price cloth 4
+- 1 | The third night ends. The boats drift back empty. The first families carry their sick uphill. | empty 1
+- 3 | Ice joins the banks. Fumihiko takes the geese over it and closes the path behind him. | shut
+- 5 | Bunji gives his blanket to the last passenger. Kisa finds him seated in the morning sun. | dead Bunji
+- 8 | The last stove goes out. The guests sit waiting in a white valley. | empty 4
+Ends:
+- The guests see one another off. | Put up the wedding lintel and welcome both sides, guide the punt to the grave or take the folder out in his own fleet. Give the guests your place at your family fire for seven summers so the last stragglers have a door home. | All the farms are warm. Each summer your people lay your supper outside and shut the door. | A guest at your empty place brings word of a household across the water that has had no visitors for years.
+- The living take the high road. | Carry the sick up with Kisa and give the dead the lower houses for as long as they need. | The families share barns. In the valley the dead light the stoves every evening with careful hands and no heat. | A farmer has gone down to teach his grandfather how to grow barley on ice.
+- The fleet goes early. | Join the little boats into a raft, cut the rushes for a tow and get the waiting guests aboard before they can call the rest. | Most homes are warm. The geese have gone and a handful of guests still stand beside every hearth asking the same question. | An island down the coast has received a raft full of people asking to be taken back.
+- The long visit. | Let the third night pass and the fires go out without finding what the guests need. | The valley stays white in summer. The survivors come down once a year with baskets of hot stones to sit with their families. | The first basket to come back uphill has a warm hand inside it.
+
+## The Man Who Dropped His Wife
+Ground: . f h | Level: 1 4 | Days: 19
+Seats: return gift lofts, hundredth year shed, ash broom fields, bamboo blade coppice, paper envoy pools, return loan muster
+Seen: Every morning at sunrise your hands do the last thing you saw the wooden bridegroom do on stage. They go on doing it each sunrise until you see him do something else. For years the bridegroom ended with his hands folded in his lap. Now the bridegroom drops his wife into the river. Half the district went to the wedding play. Six roofers have let go of their ladders and died. The lord of {house} has paid for three more shows. At each the crowd saw him fold his hands and bow. At dawn the milk seller opened both hands again. She offers you three cash to walk behind her with the pails until someone finds out why.
+Truth A: The players take a bow with the bridegroom on their shoulders. As the curtain falls, his left hand opens first and then his right. Tsuru works the left hand. Denji works the head and the right hand. They do it on purpose. The lord took their stage for a rice store last winter. They want him to see what a lost morning costs. They told the man who works the feet they would stop as soon as they got the stage back. The lord gave it back yesterday. Now they want the rent for the winter too.
+Truth B: The old bridegroom lost his nose on the first night. The head player put a new puppet into the wedding coat for the bow. He has used it ever since. The real bridegroom is at {shed} with his face in a vice. A priest has come to burn him. The head player tells the priest the crowd has seen him bow. He fears that a lord who has paid three times for the wrong man will have the players put in the stocks.
+Truth C: From most seats the crowd can see the dresser packing the bridegroom away on stage after the bow. The dresser opens his hands to get the rings off. At the old stage a painted river hid the work. The lord kept the river to hang over his rice bins. The dressers have tried leaving the rings on. The pawnbroker who owns them stands at the back and makes a terrible fuss.
+People:
+### Kiku
+milk seller | fields | 0 none | she, 39
+Wants: Six villages to get their morning milk before it turns. Knows: A cord round the elbows will hold up a yoke. Hides: She still charges the farmers for the milk she drops. Says to a stranger: "Have a drink now. It'll all be down there in a minute." If pressed: She lends both carts for a stage.
+### Denji
+head player | shed | 2 body | he, 58
+Wants: The lord to renew the players' pass for next year. Knows: The old figure has a tooth of whale bone under the tongue. Hides: He has ordered a second bridegroom so he can play two fairs at once. Says to a stranger: "My man has never missed a bow." If pressed: He lets you work the head while he watches from the benches.
+### Tsuru
+player of the left hand | lofts | 6 body | she, 35
+Wants: A winter's pay for everyone who lost work. Knows: The right hand follows the left by half a beat. Hides: The right hand player has given her his share of the company for a bed and meals. Says to a stranger: "The bride weighs more than I do." If pressed: She offers to show the last scene from behind for a written promise of wages.
+### Kanta
+dresser | coppice | 0 none | he, 22
+Wants: His pledge money back from the owner of the rings. Knows: The case has room for a man under the tray of heads. Hides: He sleeps there to save two cash a night. Says to a stranger: "Lie on your side. Mind the noses." If pressed: He can get one person behind the curtain at any show.
+### Rin
+painter of scenery | pools | 0 none | she, 67
+Wants: Her river back without a grain of rice caught in the folds. Knows: How to put up a screen in a wind. Hides: She has been selling views of the play through holes in the side cloth. Says to a stranger: "For a copper you get the whole wedding and half the divorce." If pressed: She names all the people who saw the show from the side.
+### Yoshitada
+lord's master of works | muster | 9 body | he, 51
+Wants: Three hundred roofers back on the castle before the rains. Knows: A man can handle tiles safely after sunrise. Hides: He ordered the early start that killed the six. Says to a stranger: "I can find you a place on the ground." If pressed: He will kill anyone who tries to burn the old figure before his men get another look.
+Strands:
+- lofts | Two players rehearse in front of a polished gift tray. | A: Both open their hands inside the bow. They stop when the landlord brings out his purse. B: The figure in the tray has a smooth mouth. The players ask Denji when the nose will be done. C: Both fists stay shut until Kanta reaches for the rings in full view of the tray. | shed, fields
+- shed | A priest has laid out the heads due for burning. | A: Under the mat lies a demand for rent signed with two open hands. The priest carried the first one. B: One head has a peg for a nose and a white tooth. Make it wave to a volunteer before dawn. C: The priest saw the bow from a seat behind a post. He could see the packing bench only when he stood up. His hands still fold in his lap. | pools, coppice
+- fields | Kiku has lined up six customers by the way their hands move at dawn. | A: All six open the left a little early. One saw only the bow through a gap in a cart. B: The man who came only for the second show can hold a cup. His wife went to both and drops hers. C: The short people in the back row all fold their hands. The tall ones saw over the bench. | muster, pools
+- coppice | Kanta keeps a purse of broken rings in the case. | A: Beside it lie the hand players' shares of the rent already paid for the first week. B: One set fits only the new hands. The old pair went to the mender still on the fingers. C: Pull a ring and all five fingers spread. Try it out of sight of the benches. | lofts, muster
+- pools | Rin's customers can say exactly when the curtain touched the ground. | A: Two saw Tsuru signal her partner to let go as the cloth came down. B: They saw Denji change heads and bodies behind the river bank. C: All could see the bow. None saw the rings come off and all can work at dawn. | coppice, shed
+- muster | The roofers have put up a little stage to try the last scene again. | A: The hand players offer a closed fist for every week of back pay. B: Denji brings a figure with the maker's chalk still on the soles. A roofer remembers carving it just before the wedding play. C: From the highest beam a man can see straight into the open case after the bow. | fields, lofts
+Clock:
+- 2 | The first crew waits on the ground till sunrise. The lord docks a day's pay. | none
+- 3 | Rain soaks the open roofs. The villages buy up every length of cloth for covers. | price cloth 3
+- 4 | Kanta reaches for a rope as a gust takes the stage roof at dawn. His hands spread wide. | dead Kanta
+- 4 | Yoshitada holds the company at the toll bar. Travellers camp on the road to see the next performance. | shut
+- 6 | The wet beams come down. The lord puts his household into the nearest farms and sends the farmers away. | empty 3
+Ends:
+- The bridegroom goes to bed. | Settle the wages, fetch the old figure or hang the river. Show every village the bridegroom putting his hands together under his cheek. Work as a dresser for the full year's tour without pay to buy the extra performances. | The roofs are sound. Every morning a thousand pairs of hands go up to one cheek. | A woman wants the bridegroom to teach a whole valley a signal for help.
+- The early shift ends. | Get the roofers and the milk sellers to sell only after sunrise. Use the carts to take the stage away. | People get another hour in bed. The boats that go out on the early tide take their crews from another bay. | The old crews have occupied the landing with their families.
+- A private showing. | Give Yoshitada the true figure and a screen. Take the fee for letting his men in alone. | The lord has a dry bed. A farmer pays a day's wages to watch a puppet put down a cup. | The pawnbroker offers twice the fee for the bride.
+- The players lose their pass. | Let the roof fall and the company break up. | Three villages sleep in the rice store. At dawn a man comes round to pick up what people have dropped. | Yesterday he found the head of the bridegroom wrapped in a fresh order for his arrest.
+
+## The Iron Rain
+Ground: ~ | Level: 22 28 | Days: 8
+Seats: iron sand kneeling beach, paired breath rocks, drowned shell street, strait chain benches, pine sight islands, whale share steps
+Seen: The deeper the black stone goes into the sea, the harder it pulls every piece of iron towards it. The Fishers of Mountains used to lower it a foot to clean iron grit out of their pools. It has gone down past the roofs at {street}. Yesterday the nails came out of every boat in the bay. Today swords are coming over the ridge from fifty miles inland. The governor has ordered the whole province to lie flat. From the pines you can see where his first rescue party got to. A bronze diving bell lies on its side. A thousand spearheads have gone in through the open bottom. The strongest man in the province got both feet inside before a ship's anchor cut him in two. Beside it two bare men are still paying out rope.
+Truth A: The governor has promised the Shogun a province without a single unlawful sword. His two best swimmers are letting down the stone. He told them the fishing villages had hidden steel in their boats. He says the rain will stop when a white flag goes up at {benches}. His signalman died on the first day. The governor has taken the spare flag away. He can still see the tips of swords above the wall of a castle belonging to {foe}.
+Truth B: A great raft of pumice broke loose over the pearl beds. Sixty divers are shut in the dark below it. They breathe through reeds pushed up between the lumps of stone. Their waist cords all lead to one iron ring on the bottom. The two men lowered the stone to clear a patch of iron sand for a new bed. Now they are letting it down farther to drag the ring along the seabed and pull the divers out under the edge. Their chief has told them the ring is moving. She has felt the line give. Most of the slack comes from the diving harnesses tearing away.
+Truth C: When the shell buyers took up the last tile under the stone it rolled into a spiral pool. Every sword that comes in tips it a little farther down the stair. The two men are paying out a line to a third man who went in with an oak lever. His pulls for more rope still come at regular intervals. He died at the first bend. His sleeve is caught on the stone. Each time it turns it winds in another length of rope. The buyers who stripped the shell tiles off the stair have shown the rescuers a plan with a solid floor.
+People:
+### Isamu
+commander of the shore | benches | 30 body | he, 61
+Wants: To get the governor's son out of the bronze bell. Knows: Which of his orders the swimmers will take by flag. Hides: The boy was dead when he last looked in. Says to a stranger: "Bring me the belt if you can't get him loose." If pressed: He will kill to keep anyone from dropping the passage chain on the bell.
+### Shino
+chief of the divers | rocks | 27 body | she, 43
+Wants: Every diving pair counted on the surface. Knows: How to take a breath under the stone lip of the pool. Hides: She sent the bell down the narrow way to save an hour. Says to a stranger: "Feel along my arm till you find your line." If pressed: She cuts the marks of rank off the ropes and puts the deepest pair first.
+### Tokubei
+buyer of roof shell | street | 23 body | he, 55
+Wants: His men paid before the governor takes the shell. Knows: A thumb hole gives access to the back of the stair. Hides: He sold the same roof to both castles. Says to a stranger: "Get on the house side of the wall." If pressed: He opens the passage under the tiles and goes through ahead of you.
+### Aya
+mistress of the sand | beach | 29 body | she, 76
+Wants: The stone on dry ground before it draws the iron out of the hills. Knows: How the fishers floated it up in a cradle of sealed jars. Hides: She sold the lifting jars to a distiller for her pension. Says to a stranger: "Take that needle out of your collar." If pressed: She wades out to intercept a load of ploughshares with a millstone.
+### Sohei
+maker of the governor's charts | islands | 19 body | he, 38
+Wants: A second witness to the point where the first iron fell. Knows: How to take a depth from two lines of flying blades. Hides: He marked a safe lane for the bell on the strength of one sighting. Says to a stranger: "Keep the tree between you and home." If pressed: He climbs the bare side of the pine with a long white sleeve.
+### Kame
+mistress of the oil yard | steps | 17 body | she, 49
+Wants: To keep the oil sheds standing until the town is clear. Knows: Which distiller has thirty thousand empty jars. Hides: She took the governor's gold to fit the bell with an iron lip. Says to a stranger: "That smell is the oil coming through the staves." If pressed: She empties the vats and gives you the whole yard for lashing jars together.
+Strands:
+- beach | A rope drawn tight across the wash boards jumps under a bare foot. | A: Each jump follows a flash from the governor's mirror. The rope runs to the lowering drum. B: The jumps come in pairs. Shino taught the divers that call for air. C: A jerk sends up black grit and splinters of oak at the interval between steps down the spiral. | islands, rocks
+- rocks | Shino has put a white shell beside each rope still in use. | A: Two shells carry the shore commander's flag signs for lower and raise. B: Sixty cords run under the pumice. Pull one up and the torn harness comes first. C: One shell keeps sliding forward. A swimmer looking under the ledge can see the lever turning over. | street, steps
+- street | A strip of bronze from the bell lies across the diving path. | A: Sheltered behind it, a runner holds a slate ordering the descent to continue until the last castle is bare. B: Below the strip the iron ring has cut a groove a hand long. The divers need another hundred yards. C: Behind it an open stair drops through the floor on the buyers' plan. One dead hand comes round again. | benches, beach
+- benches | A signalman lies face down with his fist shut. | A: He holds the torn corner of the white flag. His relief saw the governor take the other. B: In his hand is a cord tied with sixty knots. His last signal to the men was that the ring had begun to move. C: His fist holds a curl of oak. He was marking the time of each turn on the bench. | steps, islands
+- islands | Sohei has drawn the path of the stone on thin paper. | A: Each stop falls exactly under a flag position. The last depth is marked with the crest of {foe}. B: The line follows the edge of the raft. Below it a row of hands reaches out of the dark. C: Lay the paper over the old survey. The turns match the spiral all the way down. | rocks, benches
+- steps | The first loads of rescue gear have come back for repairs. | A: The swimmers sent back a white rag with a request for leave to raise the stone. The governor has written a refusal. B: Every spare harness has gone out to the same ring. A diver has drawn the way under the raft in oil. C: A sling marked for a flat lift has been shredded on the teeth of the stair. The buyer's original plan shows all three bends. | beach, street
+Clock:
+- 1 | The hoes go over the hills. Farmers pay a silver piece for a sound digging stick. | none
+- 1 | A flying axe strikes sparks from the paving in the oil yard. Fire runs the length of {steps}. | burnt steps
+- 2 | The passage chain parts. Sohei sees the end coming and pushes his apprentice down the trunk. | dead Sohei
+- 2 | Iron tears out of the mountain road in sheets. Both ends of the pass fall away. | shut
+- 2 | The iron in the cliffs comes down. The province loses its six ports in one tide. | empty 6
+Ends:
+- The stone sits in the sun. | Raise the white signal, cut the divers free under the raft or wedge the stone from behind the stair. Take the jar cradle down through the iron. Hold the stone off the jars with your back all the way up. You will need sticks to walk on land again. | Boats come in under wooden pegs. The governor has taken all the recovered steel as his due. | A line of veterans on sticks is going up to ask him for their swords.
+- The iron goes east. | Hitch the stone to the passage chain and haul it over the shallow shelf towards the empty cape. | The towns keep their roofs. A hundred miles of fishing ground bristle with steel and the crews live on imported grain. | A ship from the Empire has begun dredging up whole suits of armour.
+- The bell comes first. | Take Isamu through the shell passage. Use the last lift of the shore drum to bring the bell and the lowering party up together. Abandon the stone. | The governor has his son in a fine tomb. Families camp inland above a coast of broken rock. | They have found the first vein of iron running under the tomb.
+- The cliffs follow the knives. | Leave the swimmers to their rope. | The governor holds court on a potato farm. He pays a gold tael for an iron needle and has yet to mend his sleeve. | The first ship to round the new headland has stuck fast by its anchor a mile out.
+
+## What Our School Teaches
+Ground: f h . | Level: 6 12 | Days: 43
+Seats: board challenge clearing, return loan muster, hot mud recovery pits, bamboo blade coppice, shrine rope walks, last night debt ground
+Seen: Win a board cut from the great cedar here and you take the master's skill away in your own two hands. Give the board back and the skill goes back too. A pupil who has beaten nine masters needs a porter. His teacher says the nine can still teach from memory. At {pits} a woman who taught a hundred pupils how to set a neck begs you to hold her fingers in the right place. Her last two patients died. Tomorrow the pupil faces the woman who teaches people how to stand alone at the edge of a forest. She guards six farms herself.
+Truth A: The teacher has sold the nine masters their own boards back. She takes payment at {ground} and tells each buyer the carrier has run away. The school owes the lord of {house} three years of rice. She means to send you out of the district with the boards once the tenth payment comes in. A party with orders to recover stolen property waits above the pass. They have a good drawing of you.
+Truth B: The teacher wants the farms. The lord gives a house and first rice to whoever keeps the beasts out of each village. The school has offered to do it for the whole valley in return for the land under the houses as well. The lord refused. The teacher has had the champion strip the valley of every skill that keeps a wounded guard alive. She expects a different answer after the next few funerals.
+Truth C: The teacher wants a place in the castle for her son, the champion. She has promised the lord a man who can do ten masters' work. The steward wants to see him do all ten things in one day. The boy has been trying at night. When he tries to mend a neck his hands begin the stroke for splitting a breastplate. The teacher knows. She sends him patients from villages where the school has already taken the board.
+People:
+### Teru
+the teacher | clearing | 17 body | she, 54
+Wants: Her school safe inside the lord's lands for the rest of her life. Knows: Who can read the back of a board by touch. Hides: She had the cedar cut into a hundred boards and offered them free to the poorest schools. Says to a stranger: "We even supplied the hanging cord." If pressed: She orders you to burn the backs clean and will kill to stop the beaten masters getting a hearing.
+### Minoru
+the champion | muster | 14 body | he, 26
+Wants: One morning when his hands know only what he learnt himself. Knows: A master can accept a board by laying one finger on its name as the winner offers it. Hides: He has asked the forest guard to break his sword in the first exchange she gets. Says to a stranger: "Tie my sleeves together before I sleep." If pressed: He offers you the whole bundle to take round in his name.
+### Fusa
+teacher of bone setting | pits | 4 body | she, 63
+Wants: Her senior pupil back from the castle sickroom. Knows: The pupil's hands still remember everything. Hides: She sent the girl away for daring to correct her in public. Says to a stranger: "Show me where you would put the thumb." If pressed: She makes the lowest bow of apology in front of her patients.
+### Iori
+maker of practice blades | coppice | 3 body | he, 47
+Wants: To stop supplying swords to a school his neighbours hate. Knows: The place to nick a bamboo blade so it breaks on the first hard parry. Hides: He takes a fee for carrying letters in the hollow grips. Says to a stranger: "We can agree on the length over tea." If pressed: He hands over the undelivered grips for the price of a season's fuel.
+### Mitsu
+the one who stands | walks | 16 body | she, 45
+Wants: To hold the forest edge until two new guards finish their training. Knows: Her best pupil must face Minoru before she can. Hides: She can no longer see well enough to fight by day. Says to a stranger: "Ask him to come after supper." If pressed: She lets you stand in the dark beside her and count what comes out.
+### Heisuke
+speaker for the farms | ground | 0 none | he, 60
+Wants: The masters at work by the time the loan company comes home. Knows: All the terms the steward has offered Teru. Hides: He gave her the names of the masters who could be beaten for fear she would start with his wife. Says to a stranger: "I can bring a witness from every house." If pressed: He sits down in public opposite the teacher with his left sleeve rolled up.
+Strands:
+- clearing | Teru chalks a price beside the tenth empty hook. | A: The figure is the sum still due on the rice. Nine receipts hang inside her sleeve. B: It is the rent of the six guard houses. The marks beneath divide the gardens among pupils. C: It is a year's allowance for one castle officer. Below it stand ten little drawings of hands at work. | ground, coppice
+- muster | Minoru has a fresh coat waiting beside his mat. | A: Inside is a pass for one man returning alone after handing a thief over to the guards. B: The back carries the school's claim to every watch along the trees. C: The cuffs undo at a pull for a display of ten arts. The steward has marked the order inside. | pits, clearing
+- pits | A widow asks the school to pay for her husband's funeral. | A: Her people paid Teru to restore Fusa's hands before the treatment. They have the witness here. B: Her husband stood guard until he was hurt. Teru's pupils have already measured his garden. C: Her account of the treatment matches the opening of the breastplate stroke. She saw Teru guide the boy's elbow. | walks, ground
+- coppice | The blade maker has a rack of grips for the high road. | A: One holds the carrier's likeness and the order to take no prisoners. B: Six hold notices for the doors of the guard houses. The tenants must leave at the next death. C: One invites the steward to a trial on ten living subjects. | muster, walks
+- walks | Two strangers are watching the guard at work. | A: They follow you back down and ask the toll keeper to compare your face with a drawing. B: They stake out the limits of the school estate behind her as she fights. C: They time each kill for the steward. They have allowed the boy the length of one incense stick for this part. | clearing, pits
+- ground | Heisuke's witnesses sit in two rows with a place between. | A: All nine masters bring a crossing cut for payment. Each names you as the thief Teru described. B: One row heard the lord refuse the land. The other heard Teru promise to come again when six houses stood vacant. C: The steward's clerk has brought families here to give leave for the trial. None has been told about the deaths. | coppice, muster
+Clock:
+- 1 | Mitsu's best pupil loses at noon. At dusk the forest guard comes down without her board. | beasts 2
+- 5 | A litter now costs more than a horse. The patients buy bamboo to drag themselves home. | none
+- 8 | Mitsu stands her watch with a lantern in each hand. In the morning the two lamps are still alight. | dead Mitsu
+- 12 | The farm families move behind the muster wall. | empty 3
+- 17 | Teru takes the last boards up to the castle. The forest reaches across the road behind her. | shut
+Ends:
+- Our school comes down. | Get Minoru to offer back every board. Bring the receipts, the stakes or the trial order before the lord. Challenge Teru for the school's board. Hand it to the bereaved families and pledge your next seven years of wages for the burials. | The teachers work again. Your old companions sleep on the road and turn their backs when you pass. | They have found a master willing to teach them how to win the board back from the families.
+- A school without masters. | Bring Fusa's pupil home and put all nine sets of pupils to work under Mitsu's two guards. Let Teru take the boards. | The valley gets by. The old masters must ask leave to sit in their own schoolrooms. | One has asked you to second her in a challenge to her pupil.
+- One man takes every watch. | Get the steward to hold Minoru to all the duties he has won. Keep the boards under the farmers' seals. | Every house has a cord to pull beside the champion's bed. He has begun sleeping on his feet. | A whole village has pulled at once and nobody can find him.
+- The bundle goes uphill. | Carry the boards as ordered until Teru releases you or sends you over the pass. | The lord has ten fine names above his stable. People take a sick neighbour round the long side of the mountain. | A cutter has offered your old school ninety more names.
+
+## Six Weeks Down a Plank
+Ground: ~ = | Level: 9 17 | Days: 31
+Seats: strait chain benches, whale share steps, pine sight islands, surf rank kitchen, wing sorting marsh, iron sand kneeling beach
+Seen: When the rice ship lets down her gangplank cut from the last landing of the Cedar Pilots, the foot of it lands on the quay she last sailed from. Step off the ship here and you are in the Empire, six weeks away by sea. The captain usually puts a boy on the far end for an hour to collect letters. This time a line of armed men has come up the plank carrying sixty chests of silver. They want the governor of this province to come aboard and take it. Their officer has chained himself to the rail. On the quay behind him an army is coming down through the rice market. The island watch fired a flight of arrows over the men's heads. Eleven people fell among the rice stalls.
+Truth A: The men have come to buy the governor's fleet. A coastal commander in the Empire paid him ten chests in advance. Sixty more fall due on delivery. The commander promised his superiors a fleet already at sea. His soldiers have come to take delivery. The governor has spent nearly all the advance on his year beside the Shogun. He has ordered the watch to call this an invasion and burn the ship with the buyers on it.
+Truth B: The silver is the pay of the army on the quay. The men have been eating husks for a week. They sent their officer across with their pay to buy food before hunger drives them to sack the port. His general sold the winter rice to the islands. The officer wants the governor to sell it back for the whole pay chest and have it carried down the plank in sight of the men. The general is riding at the rear of the column with archers to shoot the first man who takes a sack.
+Truth C: The governor's sister commands the ships that carry medicine from the Empire. A court there has seized her crews for smuggling. She has won her case. The sixty chests are damages for the loss of a year's trade. The officer has to pay the governor in person and bring back a receipt. A rival merchant has told the soldiers that the foreigners are carrying off the silver set aside for their widows. The widows of the last campaign are marching in the front rank with the empty bowls of dead men.
+People:
+### Chikao
+captain of the rice ship | benches | 12 body | he, 50
+Wants: His crew back from both ends before the watch sets fire to the hull. Knows: Lift the foot clear of the quay and the plank comes home with everyone on it. Hides: He has a tackle under the bow for lifting it from here. Says to a stranger: "I charge a copper for a letter. You can carry your own." If pressed: He hands you the loose end and tells you which six sailors to trust.
+### Ume
+governor's sister | steps | 19 body | she, 56
+Wants: Her medicine boats free to sail under their own colours. Knows: The general's private mark on a cargo. Hides: She carried the governor's first offer across in a jar of pills. Says to a stranger: "My brother likes a witness who can't read." If pressed: She will kill to keep the watch from burning her crews on the quay.
+### Gen
+officer of the Empire | kitchen | 18 qi | he, 42
+Wants: The governor on the deck in sight of his men. Knows: How to get through the ranks to the army clerk. Hides: His chain has a loose pin. He means to stay even if his escort goes back. Says to a stranger: "Tell him I can wait as long as he can." If pressed: He lends you his coat to get down the plank and asks for one plain answer on your return.
+### Suzu
+interpreter for the watch | marsh | 0 none | she, 32
+Wants: A hearing on the quay for the families of the eleven. Knows: The words shouted in the market just before the flight. Hides: She told the watch the crowd was cheering. Says to a stranger: "I want to go down there with my hands up." If pressed: She repeats the whole exchange in both tongues in front of the archers.
+### Nobuhide
+commander of the watch | islands | 21 body | he, 65
+Wants: The plank up before a soldier can plant a foreign flag on the shore. Knows: The governor keeps a fast boat behind the outer pine. Hides: His own order sent the arrows through the crowd. Says to a stranger: "At this distance a bow can reach the Empire." If pressed: He offers to trade the governor's boat for the officer's chain.
+### Kiyo
+mistress of the shore scales | beach | 2 body | she, 48
+Wants: The silver weighed in public on both shores. Knows: How much one ship can carry across the open sea. Hides: Three chests are on her sand already. She has given receipts in her own name. Says to a stranger: "Stand here. You'll see the beam come level." If pressed: She opens a chest in return for two witnesses who will stay for the counting.
+Strands:
+- benches | A clerk at the foot of the plank holds out a brush on a long stick. | A: His sheet lists every fighting ship in the province by name and price. B: He needs the governor's price for a sack. The men behind him have their pay books open. C: His paper releases the port court from a claim by Ume. A second copy hangs at the court. | steps, beach
+- steps | Ume's sailors have painted fresh names on a row of boats. | A: The old names show through. Each has a number matching a chest and the buyer's flag under the seat. B: They are hiding the general's mark on the boats that brought his rice. The sacks are still aboard. C: Each boat bears a strip of court paper giving the day of release and the sum due. | kitchen, islands
+- islands | The governor's fast boat rides low in the stern. | A: Under the seat are a bag of advance silver and the order to burn all proof of sale. B: A cargo of rice samples bears the general's mark. The boatman saw him sell the same grain twice. C: The governor's man is waiting to take the merchant's fee for delaying the payment. He has a copy of the story about the widows. | marsh, benches
+- kitchen | Gen's men lay their bowls upside down beside the soup. | A: Each has the name of the ship the man is to board scratched on its base. B: Their last ration of husks is stuck to the inside. A bowman has brought them the general's order to shoot the first man to take a sack. C: Each covers a seal for a different medicine crew. The sailors recognise their captains' marks. | beach, marsh
+- marsh | Suzu has written down the cries from the market on the backs of the archers' targets. | A: The front ranks were calling for pilots to take them to their new ships. B: The men were offering a season's pay for rice. A voice from the rear gave the order to string bows. C: The women were calling their husbands' names. One was the mother of a sailor Suzu can fetch alive. | benches, steps
+- beach | Kiyo puts a sheet of paper over the stamps on the bars and rubs it with sand. | A: The marks match the advance paid to the governor. His banker has come to weigh the balance. B: Each bar bears a company number. Match it to a pay book across the plank. C: The silver comes from a court fine paid by the rival merchant. His clerk is buying up the rubbings. | islands, kitchen
+Clock:
+- 2 | The governor calls every fighting boat in the province to the bay. The ferries stop. | shut
+- 4 | The army camps in the rice market. Dealers here sell the cargo three times over. | price rice 4
+- 6 | Suzu walks down the plank with a white goose feather in each hand. A shot from the island watch takes her in the back. | dead Suzu
+- 8 | A fire ship misses the cedar plank and drives into the oil boats at {steps}. | burnt steps
+- 11 | The army comes up the plank. The fleet of {foe} lands behind the watch and takes the governor's castle. | ruler
+Ends:
+- The governor takes delivery. | Cross to the port court. Bring back the sale, the pay books or the judgement. Make the governor return the advance, sell the rice back or sign Ume's receipt. Remain in the Empire as surety for the eleven families until the watch pays for the deaths out of its wages. | Both ports trade again. Your name has come up for the fifth time at an empty hearing. | A widow offers to get you home if you can find the archer who killed her husband.
+- All hands aboard. | Get Gen and his escort down the plank on a promise of safe sailing. Haul it up before the army can take back the silver. Give Chikao the three chests from the beach. | The ship has a fleet of creditors on each coast. She spends the year at sea and buys water from passing boats. | A letter comes ashore asking for a carpenter who can take a plank off from below.
+- The province keeps the silver. | Give Nobuhide the chain pin and hold the officer ashore while the scales crew unloads. Haul the plank in behind them. | The governor has paid his retainers in full. The Empire has stopped every medicine boat at the bar. | Ume is fitting out a ship with a sickroom for the voyage.
+- Two armies meet on a deck. | Leave the governor in hiding and the plank down. | The new lord has built a fort round a grounded ship. The army taxes the other end. A letter costs as much as a sea passage. | A sailor with a saw wants to know which shore gets the middle.
+
+## The Question in the Summer Ice
+Ground: ^ m h | Level: 11 18 | Days: 54
+Seats: snow roof street, guardian bell approach, crater potato banks, hot mud recovery pits, empty lantern slope, shrine rope walks
+Seen: Breathe the steam from a block of snow that holds a question and you have to answer it aloud and tell the truth. A hundred years ago a lord hunting shinobi marched a thousand prisoners up the mountain. For a whole winter he made them shout one question into the falling snow. He died before the thaw. This summer his snow has reached the ice rooms of {town}. A cook put a lump in the bath. All twenty bathers stood up and told the room where they would hide if the lord came for them. Three were dead by morning. The masked council that settles disputes among spies and smugglers offers a gold tael for every block brought back up the hill. The steward of {house} offers two to have it delivered to the castle.
+Truth A: The steward has found the old lord's winter camp. He means to take the hidden villages in one night. His men sent the first blocks to the baths to get the small hiding places out of the way. They followed the bathers who named a hole or a barn and killed three men who turned back to warn the rest. Now the steward has called every needle seller and bath keeper in the province to a meeting in the hot room.
+Truth B: A shinobi village is using the snow to find its own people. Thirty adults hired out last spring have missed the call home. Their village head believes they have set up a rival council. She sent the ice down in the care of a comb cutter. Three of the missing men were in the first bath. They named the same refuge. Kinuyo had sent their sisters to recover the books and kill anyone who gave away the refuge. The sisters heard the answer and struck on the steps. The other twenty-seven are inside with the clients' books.
+Truth C: The snow cutters wanted the best price for ice. They dug past the red poles into a drift so clear a man could read through it. The question cost three bathers their lives because all three named the same priest's house. The lord had the priest killed last year for hiding a fugitive. Sadakichi told his fellow pupils the three had given their teacher away. The pupils followed the men home and killed them. Now they want the rest of the guests to name their hiding places too. They mean to search each place for the reward the lord paid.
+People:
+### Hana
+head of the comb cutters | street | 1 body | she, 57
+Wants: A summer's ice money for the families under the snow. Knows: The winter camp lies below the oldest roof street. Hides: She has sold clear blocks to the castle doctor for years. Says to a stranger: "Look through this one. You can count my teeth." If pressed: She lets you down the chimney of the first cutting room.
+### Masanao
+steward of the province | banks | 20 body | he, 48
+Wants: A map of the places where a man can disappear between the castle and the sea. Knows: Which soldiers can be trusted with a block. Hides: He paid the priest to keep a room for him when the last lord fell. Says to a stranger: "I'll buy the chips as well." If pressed: He seizes the ice carts and sends for a bath attendant.
+### Kinuyo
+head of a village of shinobi | walks | 21 body | she, 66
+Wants: All the places her people sleep struck off the steward's map. Knows: The sign for calling in every hire at once. Hides: She can name the people who hired each of the dead. Says to a stranger: "Sit down. We can see the kettles from here." If pressed: She will kill a guide who takes armed men up the village path.
+### Sadakichi
+pupil of the dead priest | slope | 13 spirit | he, 34
+Wants: The name of the guest who betrayed his teacher. Knows: Which ash hollow holds the priest's visitors' book. Hides: He told the dead man's other pupils that the bathers had confessed to more than seeking shelter. Says to a stranger: "I made up those beds for years." If pressed: He offers to answer the question himself if you breathe beside him.
+### Toki
+attendant at the baths | pits | 0 none | she, 41
+Wants: The seventeen survivors safe before the steward opens the baths again. Knows: The exact words of each answer. Hides: She named a place too. Her husband thinks she went home that night. Says to a stranger: "Cold water and a cloth. You can wash perfectly well." If pressed: She brings the survivors to the cool pit in pairs.
+### Ichiro
+guide to the upper snows | approach | 16 body | he, 53
+Wants: The cutters out of the hollow below the last bell. Knows: Which gullies run straight to salt water in the thaw. Hides: He took the first buyers up for the price of a bronze clapper. Says to a stranger: "A block lasts three days in straw. Longer in comb shavings." If pressed: He digs out the buyers' shelter while you watch the trees.
+Strands:
+- street | A load of clear ice stands packed for the road with a cavity in the middle. | A: It fits the steward's iron bath pot. A soldier sets the pot in to test the fit. B: A comb case fits the hole. Under its teeth is the sign recalling thirty hires. C: The cutters scooped out the cloudy part. The discarded chips hold the same question. | approach, pits
+- approach | Ichiro has found fresh tracks crossing the old winter camp. | A: They go to a guard tent where a model of the district has little holes for hiding places. B: A woman in a comb cutter's coat walks up a wall of hard snow to meet Kinuyo above the camp. C: The cutters' pegs run straight over the red line. Beyond it the first clear face has been cut away for sale. | walks, banks
+- banks | The potato carts bring straw back from the ice rooms. | A: In one bundle is the seating order for an assembly of go-betweens round a bath. B: Combs in the straw carry three crossed names and twenty-seven still open. A driver saw the sisters mark them. C: A bid for all the chips bears the seals of the priest's pupils. It comes with the shrine's last offering box. | street, slope
+- pits | Toki has drawn the places where the dead sat. | A: Each was next to a soldier who left the room at his heels. She heard the order to stop anyone going back. B: All three gave the same answer in the hand signs of one village as well as aloud. Their sisters waited with dry coats. C: Each named the priest's house. Three mourners at the window left by the back way after them. | banks, walks
+- slope | A man's wet coat lies in the priest's hollow. | A: Its lining holds a soldier's list of answers and orders for a night march. B: The missing men left directions for bringing the clients' books to their refuge. The third dead man had the other half of the page. C: Under the coat three of the priest's pupils have laid their knives beside the names of the dead bathers. | pits, approach
+- walks | Someone has tied a needle case inside the shrine rope. | A: A warning inside names the steward's man who ordered the trial at the baths. Follow him to the map. B: Kinuyo's orders to the sisters are rolled round the needles. The last order is to recover the books. C: It holds a comb cutter's bill for clear ice. The pupils have written a different bather's name against each block. | slope, street
+Clock:
+- 4 | The comb cutters spend a winter's wood boiling samples for buyers. Fuel comes uphill on the backs of soldiers. | price wood 3
+- 7 | The seventeen survivors go into hiding. The steward sends their descriptions to the toll bars. | shut
+- 11 | A kettle boils over in the buyers' shelter. Ichiro names a hollow under the bell. A party takes him there and comes back with his boots. | dead Ichiro
+- 13 | Every inn on the pass empties its hot water into the road. The visitors leave and the innkeepers follow. | empty 2
+- 19 | The steward opens the castle baths to all who owe service. His men go out with torches to mark the hiding places. The masked council sends its best against them. | war
+Ends:
+- The old lord gets one last answer. | Trace the loads. Take proof of the killings to the Shogun's inspector and get the carts seized. He wants a guide who can find the winter camp in any weather. Accept the post for life. Breathe the steam in court so he knows where to find you if you run. Send the blocks down the salt gully to melt in the cold sea. | Seventeen people have come home. You spend your winters guarding the camp. The inspector has put a man with a spear at your one safe hiding place. | He brings a roll of bedding to your inn and asks to hide with you.
+- The council buys the summer. | Put Kinuyo's sign on the carts and bring the loads up through the chimney street. | The villages keep their secrets. Anyone who hires a shinobi must now share a hot bath with the village head. | A client has named the room where the council meets.
+- The steward draws his map. | Deliver the snow for double pay and get Toki's people leave to go by sea. | The pass is safe for the lord's men. A runaway sleeps in a ditch because every friendly door has a guard. | Guards at six doors have vanished down the same well.
+- The winter camp opens again. | Leave the blocks to the buyers and the seventeen to find their own beds. | Armed bands hold both ends of the pass. A man can earn his keep carrying questions uphill to the next fall of snow. | A party has taken a hundred empty ice boxes up to the bell in summer.
+
+## Both of Us Came Home
+Ground: h m . | Level: 4 10 | Days: 72
+Seats: hot mud recovery pits, return loan muster, last night debt ground, crater potato banks, ash broom fields, ancestor board wood
+Seen: Take a sleeper out of a shell of red mud without breaking the shell and the mud becomes a second living copy of the sleeper. Both remember the same life up to that moment. Both have the same scars. Both get hungry. Last night the roof fell on the recovery pits. The rescue crews broke the roof apart and brought the bathers out of the mud. At {muster} twelve hundred people have come home from seven years at the castle. Six hundred went away. Eight rescuers died under the beams. The lord of {house} has sent rice for six hundred and asks the reader to tell him whom he owes it to. The lord went in to help and got pinned under a beam. Two women sharing one wet coat are taking turns to tell him how they pulled him out.
+Truth A: The mud came away whole because the potters lined each bed with a mat of woven straw. A pull at each end lifts the patient clear without bending a bad back. When the beams came down the rescuers lifted the mats and rolled the sleepers out. Six hundred empty shells lay face down in the straw. The potters remember a warning against making a bed in one piece. They thought it meant a bed too heavy to carry.
+Truth B: The rescue crews took the sleepers out through the bottoms of the beds. Below the pits runs the old changing room of the Red Spring Bathers. The crews knocked the white tiles out from below and caught each sleeper in a blanket. The whole upper shell stayed in place. The people who got up on top helped the crews dig. They have been asking after the people they helped ever since.
+Truth C: Every patient wore a thin cotton suit for the journey home. The bath aunt let them keep the suits on in the mud because the roof had begun to shake. The rescue crews cut the suits up the back and drew the sleepers out through the slit. The wet cotton held the shell together like a lining. Every new arrival came out dressed. The people carried out naked have borrowed half the clothes on the hill.
+People:
+### Shige
+reader of the district | ground | 0 none | she, 69
+Wants: A decision she can speak aloud before the next funeral. Knows: Even the nick where the cutter sneezed is the same on both arms. Hides: She called the first pair in twice because she thought she was losing her touch. Says to a stranger: "I know who this is. Bring me the other one again." If pressed: She reads both arms together before the steward.
+### Goro
+leader of the rescue crews | pits | 13 body | he, 46
+Wants: The last eight bodies home with their families. Knows: Which crews worked above and which went below. Hides: He called for his own brother first. Two men answered and both stayed to help. Says to a stranger: "Get your shoulder here. I'll take the rest." If pressed: He lifts the last roof beam and will kill to stop anyone letting it fall on the diggers.
+### Akane
+one of the two women in the coat | muster | 11 body | she, 21
+Wants: To go home and work the farm she has spent seven years talking about. Knows: The other woman remembers the same promise to their father. Hides: She is afraid to see which one the dog runs to. Says to a stranger: "Take us round by the long path. We used to come that way." If pressed: She offers to work nights if the other will take the day.
+### Chizu
+the other woman in the coat | fields | 11 body | she, 21
+Wants: To keep the promise to their father without turning Akane off the farm. Knows: Their barley plot can feed one more mouth in a good year. Hides: She took a new name this morning so that somebody could call her alone. Says to a stranger: "Try it again from farther off." If pressed: She asks the other pairs to put the names they have chosen on their sleeves.
+### Yasuke
+maker of edible mats | banks | 2 body | he, 38
+Wants: To feed the extra people with the mats put by for a siege. Knows: The exact number of meals in a castle floor. Hides: His workers have eaten the corners off every mat in the top room during the rescue. Says to a stranger: "Boil it twice. Save the first water for the ox." If pressed: He takes up the floor of his own house first.
+### Naomori
+steward of the castle farms | wood | 15 body | he, 58
+Wants: Hands for six hundred empty plots on the other side of the ridge. Knows: The families here need help bringing in the barley before anybody leaves. Hides: He has promised his wife he will bring back both the people who call her mother. Says to a stranger: "The houses have good roofs. We'll have to carry seed." If pressed: He offers his own packhorses for the move if someone can settle the question of debts.
+Strands:
+- pits | Goro has left a spare bed under a prop for the reader to try with a sack of sand. | A: Lift the two straw handles an inch. The shell comes up in one piece on the mat. B: A blanket hangs under an opening in the white floor. A shell pressed over the sack stays whole when the sack drops. C: A strip of cotton runs under the clay from neck to ankle. Pull the cut edge and the whole back opens. | banks, wood
+- muster | The two women lay out everything they carried down from the rescue. | A: Each has one handle of the mat. Fit the broken ends to see the full width of the bed. B: One has a tile from below. The other remembers seeing her own face through the hole as she reached down. C: The inside of the coat holds a cotton suit cut up the spine. Dried mud fills out each finger of the gloves. | fields, pits
+- ground | The reader has kept the grit she wiped from the first hundred arms. | A: Each pinch holds straw pressed flat in a double weave. The potters know the pattern. B: White chips have struck the arms from below. A rescuer brings in the hammer that broke the floor. C: Every grain has a little square of cloth stamped on it. The sleeves had a finer weave than the legs. | muster, banks
+- banks | The makers have been asked to put together a bed like the ones that broke open. | A: The potters bring a full length mat. The oldest worker shows where his mother always left a gap across the middle. B: The rescuers insist on a hollow underneath and show how a man can drop through without breaking the crust. C: A wet shirt laid inside the trial bed lets Yasuke roll a whole shell off a sack of roots. | wood, fields
+- fields | At the washing ditch the homecomers sort the rescue gear. | A: Six hundred broad mats lie drying. Each has the print of a back on one side and fingers on both ends. B: The blankets are full of tile chips. The people who held them can point out the stair down to the changing room. C: There is one cut suit to each pair. A woman shows how she held the slit open while her patient slipped out. | ground, muster
+- wood | A carver is making a picture of the rescue for the families of the eight. | A: The first crew pose with a mat slung between them. On the back of the old bed board is a drawing of two short mats. B: The crew ask him to put the dead under the white floor. They died catching people as the tiles gave way. C: He has carved a rescuer with shears. All eight passed people out through the gap before the last beam fell. | pits, ground
+Clock:
+- 5 | The castle rice gives out. Buyers strip the potato sheds bare down to the peels. | price potatoes 3
+- 9 | The first funeral brings two eldest sons to the cutter. Each insists on taking the full debt. | none
+- 12 | People leave the outer farms to queue at the castle for a second allowance. The ash settles on the barley. | empty 2
+- 18 | The packhorses eat the seed for the new farms. Naomori shuts the pass to keep the last grain here. | shut
+- 28 | The pairs climb over the ridge off the path to dig for last year's roots. In the fields below the ripe barley lies flat under wet ash. | empty 5
+Ends:
+- Two names go on the roll. | Show Shige how the shells came off whole. Have her read each pair as two people with one loan already served. Persuade the lenders to divide each old debt once. Put your own arm out for the seed and winter food of six hundred farms. | Two harvests come down the ridge. Your left arm has no room for another cut and the first payment falls due tonight. | Half the new farmers have come to sit opposite your creditors with their sleeves rolled up.
+- The company stays together. | Get the pairs to enlist for wages as a rescue company. Teach them how to break a shell before they lift a sleeper. | The company can carry a village over a pass in a night. The families who waited seven years are waiting still. | A castle has sent for the company to lift a whole roof without waking anyone under it.
+- One farm and two shifts. | Let Akane and Chizu organise the work. Boil the siege mats and plant the castle gardens for food. | The old farms yield twice as much. The castle sits on bare boards and the new farms have gone to grass. | A lord across the ridge has put his horses out on the empty plots.
+- Nobody can choose. | Wait for the reader to find a difference in the old scars. | People on both sides of the ridge eat roots. Half the barley rotted before anyone could agree who had earned it. | Two men have come down to sell a single farm. A third man is already there with a buyer.
