@@ -1878,7 +1878,8 @@ function mapPickContext(prompt) {
   const who = cleanRules(prompt.reactor || ""), doing = cleanRules(prompt.reaction || prompt.title || "Choose a space");
   const cost = cleanRules(costNow(prompt)), pick = prompt.choice?.map_pick || {};
   return [`${who && `${who}: `}${doing}${cost && `. Cost now: ${cost}`}`, cleanRules(pick.prompt || prompt.choice?.prompt || ""),
-    cleanRules(pick.instruction || "") || "Choose a highlighted square on the map."].filter(Boolean).join("\n");
+    cleanRules(pick.instruction || "") || "Choose a highlighted square on the map.",
+    [...app.mapPick.altitudes.values()].some(rows => rows.length > 1) && "Then you choose the height."].filter(Boolean).join("\n");
 }
 
 function mapPickMore(prompt) {

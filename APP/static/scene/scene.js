@@ -395,7 +395,7 @@ export function createScene(under, over, air, {base = "/static/scene/", catalog,
       const tone = M.tone && !a.tone ? M.tone : linear(a.tone || "#8f97a3").map(v => v * (M.self ? 1.5 : 1));
       const second = MATERIALS[a.secondary];
       const accent = second && {look: second.look, uTone: second.tone || linear("#8f97a3"), uDeep: second.deep, uK: second.k, uSelf: second.self ? 1 : 0, uForge: 2};
-      return had.row = {id: a.id, look: M.look, accent, had, above: a.above, edge: a.edge, shift: a.shift || [0, 0], leaves: M.leaves, bits: pieces(a, M, second),
+      return had.row = {id: a.id, look: M.look, accent, had, above: a.above, fill: a.fill ?? 1, edge: a.edge, shift: a.shift || [0, 0], leaves: M.leaves, bits: pieces(a, M, second),
         values: {uKind: KIND[a.shape.kind], uA: [a.shape.x || 0, a.shape.y || 0, ...(a.shape.dir || [1, 0])], uB: [a.shape.r || 0, a.shape.half || 0, a.shape.inner || 0, a.top ?? 99], uSeed: a.seed || 0, uShow: a.show ?? 1, uTone: tone, uDeep: M.deep, uK: a.k || M.k, uForge: a.forged ? 1 : 0, uSelf: M.self ? 1 : 0}};
     });
     for (const [id, had] of kept) if (!live.has(id)) { kept.delete(id); leaving.push(had); }
@@ -497,8 +497,9 @@ export function createScene(under, over, air, {base = "/static/scene/", catalog,
       quad();
     };
     const paint = (a, side) => {
-      area(a, a.look + side, null);
-      if (a.accent) area(a, a.accent.look + side, null, a.accent);
+      const uShow = a.values.uShow * a.fill;
+      area(a, a.look + side, null, {uShow});
+      if (a.accent) area(a, a.accent.look + side, null, {...a.accent, uShow});
     };
     bursts = bursts.filter(b => { b.start ??= time + b.wait / 1000; if (b.mark && time >= b.start) { spot(b); delete b.mark; } return time < b.start + b.ms / 1000; });
     ["under", "over"].forEach((side, k) => {

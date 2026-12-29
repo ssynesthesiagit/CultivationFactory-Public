@@ -179,6 +179,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
         known: Boolean(seen) && region.footprint.some(c => seen[at(c)] || explored?.[at(c)])}));
     const drawn = JSON.stringify(roofs);
     if (drawn !== roofsDrawn) { roofsDrawn = drawn; roofFades = roofs.map(r => r.fade); scene.setRoofs(roofs); }
+    const raised = [...zones.values()].filter(({zone}) => areaHeightFt(zone, creatureAt) > 0).flatMap(({cells}) => cells);
     for (const entry of tokens.values()) {
       const {node, data} = entry;
       const displayed = displayedCreature(entry);
@@ -193,7 +194,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
       const perceived = !data.object && !data.item && !roofView.gm && roofView.seen && !data.hidden;
       const high = !data.object && !data.item && (creatureHeightFt(displayed) >= HIGH_FT || onRoof(map, displayed));
       entry.above = high && !under;
-      const home = (under ? perceived || marker : high) ? highLayer : data.object ? objectLayer : tokenLayer;
+      // An area in the air is painted over the ground: whoever is seen through it stands on top of that picture.
+      const wide = Math.max(1, Number(data.size) || 1), tall = Math.max(1, Number(data.height) || wide);
+      const covered = !data.object && !data.item && raised.some(([x, y]) => x >= displayed.x && x < displayed.x + wide && y >= displayed.y && y < displayed.y + tall);
+      const home = (under ? perceived || marker : high || covered) ? highLayer : data.object ? objectLayer : tokenLayer;
       if (node.parentNode !== home) { node.remove(); home.appendChild(node); }
     }
     scene.request();
@@ -854,10 +858,10 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   const zoneLamps = () => [...zones.values()].filter(({look, zone}) => look.light && zone.center)
     .map(({look: {light}, zone}) => ({x: zone.center.x + .5, y: zone.center.y + .5, reach: light.radiusCells, full: light.level === "dim" ? 0 : light.radiusCells * .55, color: light.color}));
 
+  const creatureAt = id => { const token = tokens.get(id); return token && displayedCreature(token); };
   // Hands every area to the painter: the ones in play, then what is remembered of areas that have moved on since.
   function showAreas() {
     const rows = [], ghosts = (lastRemembered?.ghosts || []).map(index => [index % map.width, Math.floor(index / map.width), lastRemembered.cells[index]]);
-    const creatureAt = id => { const token = tokens.get(id); return token && displayedCreature(token); };
     for (const [id, {zone, look, cells, edgeColor}] of zones) {
       const {mapTerrain} = zonePresentation(zone);
       if (mapTerrain && BAKED.has(look.material)) continue;   // painted with the ground
@@ -949,6 +953,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     paintMap();
     updateSightBlockers();
     showAreas();
+    setRoofView();
   }
   function setRulesOverlay(enabled) {
     rulesOverlay = Boolean(enabled);

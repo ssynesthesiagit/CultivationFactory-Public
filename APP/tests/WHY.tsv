@@ -487,7 +487,7 @@ APP/tests/wall_height_cards.test.mjs	board hover names wall, building and roof h
 APP/tests/wall_height_editor.test.mjs	wall, building and roof height controls save, undo and reload	mapeditor.js full boot; mapeditor.html; objects_dom_stub installDOM; builtin map JSON; mock fetch
 APP/tests/zone_condition_text.test.mjs	zone reader names every condition in plain words, never keys	zones.js:zoneTooltip,zoneLook,effectText; zone-text.js:CONDITIONS; error-text.js:playerError
 APP/tests/zonehover.test.mjs	area hover tells the placed size and the effects	zones.js:zoneLook,zoneTooltip
-APP/tests/zone_visibility_board.test.mjs	cloud, darkness and fog layer order and masks render	board.js:createBoard; zones.js:zoneLook; zone_visibility_fixture; optional SOL144_BOARD_SOURCE counterfactual
+APP/tests/zone_visibility_board.test.mjs	cloud, darkness and fog layer order and masks render; who stands under an area in the air stays in sight	board.js:createBoard; zones.js:zoneLook; zone_visibility_fixture; optional SOL144_BOARD_SOURCE counterfactual
 APP/tests/test_old_data.py	every sentence in the shipped data and every number typed in an ability is printed in the Bible or listed with a reason	APP/tests/printed_prose_allowlist.json
 APP/tests/test_foundations.py	A Foundation or Circulation in the book that a fight does not have, never fills or spends its pool, gives other numbers than printed, or breaks down when used	APP/authority/typed_mechanics/abilities; APP/combat/rules/feature_blocks.d; APP/non_aspect_authority/foundation_mechanics.py; APP/combat/typed_reactions.py
 APP/tests/test_hit_rider_powers.py	powers that add damage, a condition or a choice to a hit do so in a real fight	APP/combat/typed_reactions.py; typed_mechanics/abilities; feature_blocks.d/powers.json
