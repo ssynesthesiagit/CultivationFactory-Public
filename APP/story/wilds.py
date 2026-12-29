@@ -6,7 +6,7 @@ from math import hypot, prod
 from random import Random
 import re
 
-from . import atlas, bands, beasts, cities, crossing, danger, dao, hidden, houses, mortal, pace, roads, standing
+from . import atlas, bands, beasts, cities, crossing, danger, dao, groves, hidden, houses, mortal, pace, roads, standing
 from .world import COUNT, DAY, HOUR, clock_label, counted, listed
 
 ROAD, PASSER = 1 / 100, 1 / 25  # on a day of travel, a hidden place and a matter on the road
@@ -123,6 +123,8 @@ def cards(scene, towns: list[dict]) -> list[dict]:
     all_ = _crews(scene)
     for town in towns:
         town["heard"] = [_known(one, known, heard) for one in all_ if one["title"] in heard and one["town"] == town["title"]]
+        if town["been"]:
+            town["heard"] += groves.card(scene, town["title"])
         if town["here"]:
             continue
         road = _road(scene, town, start, where, living, crews)
@@ -370,6 +372,10 @@ def _beast(scene, marks, one, passed):
 
 def _find(scene, marks, wild, aim, passed):
     dice, world, land, at = mortal.chance, scene.world, scene.land["key"], wild["at"]
+    if hidden.falls(1 / 10):
+        nearby = [one for one in groves.every(land).values() if one["country"] == wild["country"] and _near(land, at, one)]
+        if nearby:
+            return groves.arrive(scene, marks, dice.choice(nearby))
     heard = _heard(scene)
     near = [one for one in _strangers(scene) if _near(land, at, one)]
     camps = [one for one in near if one["camp"].partition(" | ")[0] not in heard]

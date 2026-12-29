@@ -12,8 +12,8 @@ import json
 import random
 import re
 
-from . import arts, atlas, bands, beasts, bets, book, calling, caves, cities, cores, crossing, danger, dao, days, doors, families, fight, forming, great, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, standing, stones, tales, treasures, walls
-from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale
+from . import arts, atlas, bands, beasts, bets, book, calling, caves, cities, cores, crossing, danger, dao, days, doors, families, fight, forming, great, groves, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
+from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
 
@@ -137,7 +137,9 @@ RECAP = """Write down what a game master must remember from these lines, in at m
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1}
 OFFERS = (*dao.WAYS, "AWAY", *calling.KINDS)
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
-HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "midnight": 24}
+HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "dark": 20, "bedtime": 21, "midnight": 24}
+SOME = {"half an": .5, "few": 3, "some": 3, "several": 5, "couple of": 2, "another": 1} | COUNT
+LATER = {"second": 1, "third": 2, "fourth": 3, "fifth": 4}  # the first is the one that comes next
 
 # Shapes a local model cannot write outside of. The others go by the words alone.
 PROSE = """prose ::= part ("\\n\\n" part)*
@@ -279,13 +281,26 @@ def _names(scene: Scene) -> str:
     return f'({" | ".join(json.dumps(one["name"], ensure_ascii=False) for one in scene.players)})'
 
 
+def _hour(text: str) -> int | None:
+    """The hour of the day that somebody speaks of."""
+    word = re.search(rf"\b({'|'.join(HOURS)})\b", text)
+    return HOURS[word[1]] if word else None
+
+
 def minutes(text: str, now: int) -> int:
-    """How long "20 minutes", "2 hours" or "until dusk" is."""
-    if count := re.search(r"(\d+(?:\.\d+)?)\s*(minute|hour|day|week)", text.lower()):
-        return min(int(float(count[1]) * {"minute": 1, "hour": HOUR, "day": DAY, "week": 7 * DAY}[count[2]]), 60 * DAY)
-    if hour := next((HOURS[word] for word in HOURS if "until " + word in text.lower()), None):
-        return (hour * HOUR - now % DAY) % DAY or 10
-    return 10
+    """How long "20 minutes", "half an hour", "two nights" or "until the second afternoon" is, and ten minutes if the words tell no time."""
+    low = text.lower()
+    if count := re.search(rf"\b(\d+(?:\.\d+)?|{'|'.join(SOME)}) (minute|hour|day|night|week|month)", low):
+        return min(int(float(SOME.get(count[1], count[1])) * {"minute": 1, "hour": HOUR, "day": DAY, "night": DAY, "week": 7 * DAY, "month": 30 * DAY}[count[2]]), 60 * DAY)
+    until = low.partition("until ")[2]
+    if not (hour := _hour(until)):
+        return 10
+    wait = (hour * HOUR - now % DAY) % DAY
+    if later := next((days for word, days in LATER.items() if word in until), 0):
+        return wait + later * DAY
+    if "tomorrow" in until:
+        return wait + DAY * (now % DAY < hour * HOUR)
+    return wait if "next" in until or 0 < wait <= 20 * HOUR else 10  # "until dawn" when that dawn has only just been
 
 
 def due(text: str, now: int) -> int | None:
@@ -296,8 +311,7 @@ def due(text: str, now: int) -> int | None:
     if "month" in low:
         return now + 30 * DAY if "next" in low else (now // DAY // 30 + 1) * 30 * DAY
     later = "tomorrow" in low
-    hour = next((HOURS[word] for word in HOURS if word in low), 20 if later or "tonight" in low or "today" in low else None)
-    if hour is None:
+    if not (hour := _hour(low) or 20 * (later or "tonight" in low or "today" in low)):
         return None
     at = now - now % DAY + later * DAY + hour * HOUR
     return at if at > now else at + DAY
@@ -408,12 +422,12 @@ class Scene:
         return [self.place, *self.living, *self.people(), *([self.began, *self.people(self.began)] if self.began["id"] != self.place["id"] else [])]
 
     def elsewhere(self, text: str) -> list[dict]:
-        """Whoever a text names, and who is not here by the records. A part of a name means whoever is here or has the full name in the text, before anybody else who shares it."""
+        """Whoever a text speaks of, and who is not here by the records. A part of a name is enough for somebody they have met or heard of, and it means whoever is here or has the full name in the text, before anybody else who shares it."""
         there = [one for one in self.world.things("kind='person' AND state='' AND region=? AND place IS NOT ?", self.party["region"], self.place["id"]) if one["name"][0].isupper() and named(one["name"], text)]
         full = [one for one in there if plain(one["name"]) in plain(text)]
-        taken = {word for one in (*self.living, *self.people(), *full) for word in one["name"].split()}
-        rest = " ".join(word for word in re.findall(r"\w+", text) if word not in taken)
-        return [one for one in there if one in full or named(one["name"], rest)]
+        met = {row["thing"] for row in self.world.rows("SELECT thing FROM knows WHERE who IN (SELECT value FROM json_each(?))", str(self.ids))}
+        rest, heard = without([*self.living, *self.people(), *full], text), self.story()
+        return [one for one in there if one in full or named(one["name"], rest) and (one["id"] in met or one["name"] in heard)]
 
     def items(self, holder: int) -> list[dict]:
         return self.world.things("kind='item' AND holder=? AND state='' ORDER BY id", holder)
@@ -569,7 +583,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
+        out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
         out += filter(None, (families.page(self), meets.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
@@ -586,7 +600,7 @@ class Scene:
         if self.away:
             here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
         if self.rank == "waiting":
-            here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until dawn', world.now) // HOUR} hours. "
+            here.append(f"The trial bell at the {self.land['gate']} rings at dawn, in about {minutes('until the next dawn', world.now) // HOUR} hours. "
                         f"The trial itself is no part of this scene: {self.actor['name']} has not begun it yet, and does not before the player says so.")
         out.append("WHERE AND WHEN\n" + "\n".join(here))
         lying = world.things("kind='item' AND holder=? AND state='' ORDER BY id DESC LIMIT 12", place["id"])
@@ -809,15 +823,14 @@ class Scene:
     def on_time(self, marks, much, *_) -> None:
         if self.leads and "inside" in self.leads["data"]["errand"]["is"]:
             return  # a fold has a clock of its own, and the errand moves the one outside (standing.after)
-        took = minutes(much, self.world.now)
-        if "until" in much.lower() and took > 20 * HOUR:
-            took = 10  # "until dawn" when that dawn has only just been
-        self.world.set("clock", self.world.now + max(1, took))
+        self.world.set("clock", self.world.now + max(1, minutes(much, self.world.now)))
 
     def on_go(self, marks, name, about="", inside="", *_) -> None:
         world = self.world
         name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
         found = self._known(name, "place")
+        if found and found["data"].get("spring") and (name not in springs.known(self) or not springs.open_to(self, springs.known(self)[name])):
+            return
         if not walls.lets(self, marks, world.thing(world.town(found["id"]))["name"] if found else inside):
             return
         if not found:
@@ -881,8 +894,8 @@ class Scene:
     def ranks(self, passage: str, ask) -> None:
         """A mortal in the passage may have been taken in by a sect by now, or turn out to have qi. ``ask`` puts that question by itself."""
         if TAKEN.search(passage):
-            for one in self.world.things("kind='person' AND state='' AND region=?", self.party["region"]):
-                if one["name"][0].isupper() and named(one["name"], passage) and not mind.level(one):
+            for one in [*self.people(), *self.elsewhere(passage)]:
+                if one["name"][0].isupper() and named(one["name"], without(self.living, passage)) and not mind.level(one):
                     if "mortal" not in (rank := ask(RANKED, f"Who: {one['name']}\nPassage: {passage}\nAnswer:", RANKS)):
                         with self.world.saving():
                             self.world.change(one["id"], f"By now a {rank}", about=f"{rank.capitalize()}. {one['about']}")
@@ -1081,7 +1094,7 @@ class Scene:
         night = (4 * HOUR - now) % DAY  # up before the bell if a night's sleep fits, otherwise eight hours
         slept = HOUR if not long else night if 6 * HOUR <= night <= 12 * HOUR else 8 * HOUR
         if long and self.actor["data"].get("school", 0) > now // DAY:
-            slept = night = minutes("until morning", now)
+            slept = night = minutes("until the next morning", now)
         sits = long and any(map(mortal.drained, self.living))
         self.world.set("clock", now + slept + 2 * HOUR * sits)
         for one in self.living:

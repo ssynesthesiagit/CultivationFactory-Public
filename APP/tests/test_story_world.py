@@ -18,7 +18,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, caves, cities, cores, crossing, danger, dao, days, doors, families, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
+from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, caves, cities, cores, crossing, danger, dao, days, doors, families, fight, folds, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -427,6 +427,7 @@ def test_one_characters_deed_reaches_another_later(play):
 
 def test_the_night_and_the_bell_are_kept_by_the_game(play):
     who = play.born()
+    assert [gm.minutes(said, 8 * 60) for said in ("10 minutes", "half an hour", "two nights and until morning", "until tomorrow noon", "until the second afternoon", "until the first morning bell", "until the lamps are lit")] == [10, 30, 2 * 1440, 28 * 60, 30 * 60, 10, 10]
     seen = play.act(who, "YES", "Cold floor.", "TIME | until dawn", text="I sleep until the bell.")
     assert seen["clock"] == "Day 2, early morning" and seen["gate"] and "Then the bell is struck" in play.asked[-2]
     play.act(who, "The bell.", "TIME | 1 hour", text="I climb onto the wall.")
@@ -925,7 +926,10 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     with world.saving():
         world.add("person", "Shen Po", "A cook.", region="empire", place=world.named("White-Glove Sui", "person")["place"])
     away = lambda text: [one["name"] for one in gm.Scene(world, who["party"], who["player"]).elsewhere(text)]
-    assert (away("Shen pulls the rope."), away("Shen Po pulls the rope.")) == ([], ["Shen Po"])  # the one who is here is meant, unless the other's full name is said
+    assert (away("Shen pulls the rope."), away("Shen Po pulls the rope."), away("Po pulls the rope.")) == ([], ["Shen Po"], [])  # the one who is here is meant, unless the other's full name is said, and half a name says nothing of a stranger
+    with world.saving():
+        world.learns([who["player"]], world.named("Shen Po", "person")["id"])
+    assert away("Po pulls the rope.") == ["Shen Po"]
     you, short = play.game.view(who["party"], who["player"])["you"], treasures.noun(odd)
     assert told.split("For sale at their counter")[1].count(f", more than {you['name']} has:") == sum(treasures.price(one) > you["coin"] for one in first) > 0
     assert treasures.spoken(odd, f"I take the {short}.") and not treasures.spoken(odd, f"I have a {short} and a daughter.")
@@ -1384,6 +1388,8 @@ def test_a_deep_place_is_known_one_room_at_a_time(play, monkeypatch):
     who, world = disciple(play)
     monkeypatch.setattr(hidden, "falls", lambda chance: chance in (hidden.CORNER, hidden.DEEP))
     monkeypatch.setattr(pace, "left", LEFT)
+    unheard = world.fresh.unheard
+    monkeypatch.setattr(world.fresh, "unheard", lambda pool: unheard([title for title in pool if title not in atlas.read("empire", "springs")]))
     scene_is(play, who, 1)
     seen = play.act(who, "It is done.", "A hole in the wall.", "TIME | 1 minute")
     title = seen["place"]["name"]
@@ -3589,6 +3595,73 @@ def test_somebody_with_nothing_can_live_in_the_wild_and_find_the_way_back(play, 
         assert scene.place["name"] in atlas.plants("empire") and scene.actor["data"]["coin"] > 0  # what they took out there is sold
 
 
+def test_the_host_receives_those_who_keep_the_peace(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    who, world = disciple(play)
+    title = "The Washing Pear Tree"
+    unheard = world.fresh.unheard
+    monkeypatch.setattr(world.fresh, "unheard", lambda pool: title if title in pool else unheard(pool))
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance in (hidden.CORNER, hidden.DEEP))
+    monkeypatch.setattr(pace, "left", LEFT)
+    scene_is(play, who, 1)
+    seen = play.act(who, "It is done.", "An opening.", "TIME | 1 minute")
+    place = world.setting("found")[title]
+    assert seen["place"]["name"] == title and not seen["springs"]
+    monkeypatch.setattr(roads, "harm", lambda *_: "")
+    play.act(who, "Inside.", "TIME | 1 hour", kind="errand", text=title)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if (low, high) == (1, 20) else low)
+    for part, room in enumerate(place["rooms"], 1):
+        seen = play.act(who, "YES", "On.", *["Welcome."] * (part == len(place["rooms"])), "TIME | 1 minute", text="I go on")
+    assert seen["springs"][0]["here"] and place["found"] not in str(seen) and place["rule"] not in str(seen)
+    host = world.thing(world.setting("found")[title]["host"])
+    assert host["place"] == seen["place"]["id"] and host["data"]["being"]
+    assert not play.act(who, "Home.", "TIME | 1 minute", kind="travel", text="Baizha")["springs"][0]["here"]
+    seen = play.act(who, "Welcome again.", "TIME | 1 minute", kind="travel", text=title)
+    assert seen["springs"][0]["here"] and not seen["sits"]["watch"] and seen["sits"]["hour"] == 2
+    points = lambda: sum(world.thing(who["player"])["data"]["attained"].values())
+    before = points()
+    play.act(who, "KEPT", "Still.", "TIME | 1 minute", kind="cultivate", text="3 | |")
+    assert points() == before + 6
+    seen = play.act(who, "BROKEN", "Outside.", "TIME | 1 minute", text="I claim the servant stole my coat. I know she did not.")
+    assert not seen["springs"] and seen["place"]["name"] != title
+    assert play.act(who, kind="travel", text=title)["place"]["name"] == seen["place"]["name"]
+
+
+def test_small_places_give_what_they_give_and_take_their_price(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(hidden, "falls", lambda *_: False)
+    monkeypatch.setattr(danger, "presses", lambda *_: None)
+    who, world = disciple(play, coin=2000)
+    data = lambda: world.thing(who["player"])["data"]
+    go = lambda title: play.act(who, "Here.", "TIME | 1 minute", kind="travel", text=title)
+    seen = go("The Dripping Millet")
+    assert seen["sits"]["grove"] and seen["place"]["name"] == "The Dripping Millet"
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if (low, high) == (1, 20) else low)
+    play.act(who, "YES", "GIVEN", "Still.", "TIME | 1 minute", text="I cultivate for two hours under the water and put the stalks back.")
+    assert sum(data()["attained"].values()) == 4
+    ducks = "The Ducks' Winter Walk"
+    assert go(ducks)["place"]["name"] == ducks
+    seen = play.act(who, "GIVEN", "There.", "TIME | 1 minute", text="I scatter rice and plant a pole in a print.")
+    place, = world.setting("found")
+    assert next(one for one in seen["roads"] if one["title"] == place)["walk"] in (1, 2) and seen["place"]["name"] == ducks
+    play.act(who, "Nothing.", "TIME | 1 minute", text="I scatter more rice.")
+    assert len(world.setting("found")) == 1
+    go("The Iron Gate")
+    poplar, ford = "The Soft Bark Poplar", "The Wages Ford"
+    assert go(poplar)["place"]["name"] == poplar
+    with world.saving():
+        one = gm.Scene(world, who["party"]).actor
+        world.learns([one["id"]], world.named("Senior Sister Kuang", "person")["id"])
+        scars.leave(one, "gate", 2, **scars.every()["gate"][0])
+        world.change(one["id"], data=one["data"])
+    play.act(who, "GIVEN", "Better.", "TIME | 1 minute", text="I press my ribs to the tree and pad it with wool.")
+    assert data()["marks"][0]["weight"] == 1
+    assert go(ford)["place"]["name"] == ford
+    play.act(who, "TAKEN | Copper Toes | The toes stiffen.", "A name.", "TIME | 1 minute", text="I wet my pay slip and pocket it all.")
+    assert data()["marks"][-1]["from"] == ford and {poplar, ford, ducks} == data()["groves"].keys()
+
+
 def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
     titles = []
     for land in mortal.LANDS:
@@ -3604,6 +3677,10 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
         assert len(plants) == 70 and {one["town"] for one in plants.values()} <= towns.keys()
         assert len(deep) == 40 and not deep.keys() & {one["title"] for one in fresh.kinds(land)["hidden"].books}
         assert all(5 <= len(one["rooms"]) <= 7 and one["whose"] and one["rule"] for one in deep.values())
+        springs, places = atlas.read(land, "springs"), groves.every(land)
+        assert all(one["town"] in towns and one["gift"] in ("sits", "mends", "shows", "leads", "odd") for one in places.values())
+        assert all(one["breath"][0] in ("qi", "body", "spirit", "any") for one in springs.values())
+        titles.extend([*places, *springs, *(room["title"] for one in springs.values() for room in one["rooms"])])
         titles.extend([*(one["plant"] for one in plants.values()), *deep, *atlas.read(land, "hidden"), *(room["title"] for one in deep.values() for room in one["rooms"])])
         assert len(stopped) == len(set(stopped)) >= 24 and {"The road", "The wild"} <= fresh.kinds(land).keys()
     assert len(titles) == len(set(titles))

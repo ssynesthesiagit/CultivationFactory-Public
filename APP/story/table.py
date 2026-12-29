@@ -13,7 +13,7 @@ import traceback
 from combat.busy import busy
 from PIL import Image
 
-from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, caves, cores, crossing, danger, dao, days, doors, families, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, standing, stones, tales, treasures, trial, voice, walls, war, wilds
+from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, caves, cores, crossing, danger, dao, days, doors, families, fight, folds, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, treasures, trial, voice, walls, war, wilds
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -23,6 +23,8 @@ SETTLED = {
     **dict.fromkeys(("sleep", "gate"), ["TIME", "REST", "HEAL", "GO"]),
     "open": ["TIME", "REST", "COIN", "GO"],
     "errand": ["GO"],
+    "peace": ["GO"],
+    "grove": ["GO", "HEAL"],
     "challenge": ["FIGHT", "GO", "TIME", "REST"],
     "leave": ["GO", "FEELS"],
     "linger": ["FIGHT", "HEAL", "ITEM", "GONE", "COIN"],
@@ -220,7 +222,7 @@ class Table:
         """The evening of admission, with the day of the first lesson marked on the slip."""
         world = self.world
         if not party_id and not 18 <= world.now % DAY // HOUR < 21:
-            world.set("clock", world.now + gm.minutes("until evening", world.now))
+            world.set("clock", world.now + gm.minutes("until the next evening", world.now))
         return {"trial": "weighing", "school": world.now // DAY + 1}
 
     def prepared(self, key: str) -> dict:
@@ -236,7 +238,7 @@ class Table:
                 scene = gm.Scene(world, party_id, heroes[hero["name"]])
                 self._vow(party_id, scene, hero["vow"], hero["wants"])
                 scene.keep()
-            world.set("clock", world.now + gm.minutes("until morning", world.now))
+            world.set("clock", world.now + gm.minutes("until the next morning", world.now))
             tales.settles(world, tale, heroes, land["key"])
             scene = gm.Scene(world, party_id, first := next(iter(heroes.values())))
             pace.begins(scene, tale["opening"])
@@ -423,10 +425,16 @@ class Table:
                     text = said
                 if kind in ("rest", "sleep", "cultivate") and walls.barred(scene):
                     kind = "gate"
+                if (free or kind == "cultivate") and (spring := springs.deed(scene, said, self._judge)):
+                    kind, text, meant = "peace", spring, True
+                elif free and kind == "you" and not deep and not threat and (answer := groves.judge(scene, said, self._judge)):
+                    kind, text, meant = "grove", answer, True
                 if kind == "know":
                     text = f"{self._judge(dao.HOLDS, dao.claim(scene.actor, text), dao.VERDICT)} {text}"
                 if kind == "cultivate":
-                    text = f"{standing.called(scene, text, self._judge)} | {text}"
+                    hours, _, _, words = (text + "|||").split("|", 3)
+                    words = said if meant else f"I cultivate for {hours.strip()} hours. {words.strip('| ')}"
+                    text = (f"{standing.called(scene, text, self._judge)} | {text}", groves.judge(scene, words, self._judge, sits=True))
                 if kind == "pupil":
                     text = f"{self._judge(sect.FITS, sect.claim(scene, text), sect.VERDICT)} {text}"
                 untold = scene.party["data"].get("untold", [])
@@ -434,7 +442,10 @@ class Table:
                     with world.saving():
                         if meant:
                             self._line(party_id, "you", player_id, said)
-                        text = getattr(self, "_" + kind)(party_id, scene, text)
+                        if kind in ("peace", "grove") and meant:
+                            text = self._told_and_marked(party_id, scene, springs.peace if kind == "peace" else groves.use, text)
+                        else:
+                            text = getattr(self, "_" + kind)(party_id, scene, text)
                         if meant:
                             text = f"> {scene.actor['name']}: {said}\n{text}"
                         if text:  # it has happened, and if nobody answers now, the next passage tells it
@@ -605,10 +616,12 @@ class Table:
             gift = scene.world.thing(on["find"])["name"]  # what they saw out of reach is not a second thing
             called = [row for row in called if row[:2] != ["ITEM", gift]]
         called += fight.slain(scene, owed.get("mercy") or (), called, told[1], self._judge)
+        result = springs.outcome(scene, told[1], self._judge)
         with self.world.saving():
             self._marks(party_id, scene.save(called, settled))
             for roll in heights.read(scene, called):
                 self._line(party_id, "roll", one["id"], roll["text"], roll)
+            self._marks(party_id, springs.settle(scene, result))
             if tried:
                 self._marks(party_id, tried.after(scene, owed["stumbles"]))
             if owed.get("errand"):
@@ -903,8 +916,8 @@ class Table:
         self._rested(party_id, scene, "short")
         return f"({scene.actor['name']} rested an hour. It is now {clock_label(self.world.now)}. Write what has changed around them while they sat.)"
 
-    def _cultivate(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
-        return self._rolled(party_id, scene, standing.cultivate, chosen)
+    def _cultivate(self, party_id: int, scene: gm.Scene, chosen: tuple) -> str:
+        return self._rolled(party_id, scene, standing.cultivate, *chosen)
 
     def _sleep(self, party_id: int, scene: gm.Scene, _) -> str:
         hurt, sits = scene.actor["data"].get("hurt"), mortal.drained(scene.actor)
@@ -944,7 +957,7 @@ class Table:
         """At the trial's gate, wait for the bell and take the first step."""
         one, world, marks = scene.actor, self.world, []
         if not pace.rung(scene):
-            world.set("clock", world.now + gm.minutes("until dawn", world.now))
+            world.set("clock", world.now + gm.minutes("until the next dawn", world.now))
         world.happened(f"{one['name']} went to take the trial of the {scene.land['sect']}.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
         trial.begin(self.world, one, self._line(party_id, "note", None, "The bell is struck", {"type": "trial"}), scene.land)
         first = scene.land["trial"]["stages"][0]
@@ -1323,6 +1336,7 @@ class Table:
             "place": {"id": place["id"], "name": place["name"], "about": place["about"], "in": inside and inside["name"]},
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
+            "springs": springs.view(scene), "groves": groves.view(scene),
             "way": {**dao.every()[leads := dao.leads(one)], "even": [name for name in dao.first(one) if name != leads]} if "aspect" in one["data"] else None, "nature": dao.view(one), "sits": standing.sits(scene),
             "standing": standing.view(scene), "crew": bands.view(scene), "camps": wilds.cards_of_camps(scene), "sect": sect.view(scene), "scars": scars.view(scene), "born": peoples.view(scene.actor), "core": cores.view(scene.actor), "forming": forming.view(scene), "own": own.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": [*roads.view(scene), *beasts.view(scene), *herbs.view(scene)], "halls": halls.view(scene), "caves": caves.view(scene), "door": doors.view(scene), "riddles": mysteries.view(scene), "schemes": powers.view(scene), "cities": crossing.cities(scene), "wilds": wilds.view(scene), "wall": walls.view(scene), "stays": scene.stays or "First comes what you have begun." * bool(great.busy(scene)), "crossings": crossing.view(scene), "arts": arts.view(one), "heights": heights.gifts(one), "manuals": manuals.view(scene), "journal": journal.view(scene), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **data, "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),

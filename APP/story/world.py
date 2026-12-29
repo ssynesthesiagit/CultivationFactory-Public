@@ -79,12 +79,19 @@ def plain(name: str) -> str:
 
 
 TITLES = set("The Elder Senior Junior Sister Brother Master Mistress Mister Auntie Uncle Granny Old Young Little Doctor Clerk Sergeant Captain Steward Deacon Lord Lady Grandmother Mother Reader Smith Bonesetter Diver Notcher Sweeper Keeper Scroll Bath Bellows Bell Ash Second Big".split())
-WORDS = set("He You An Long Sun Song".split())  # family names that are words too
+WORDS = set("""He You An Long Sun Song A Across After All And Another Around As At Before Behind Below Between Beyond Both By Down Each Eight Every Five For Four From Half Here Her His
+I In Into It Its Just Last My Nearly Nine No Nobody Not Now Of On Once One Only Or Out Over Seven She Six So Some Still Ten That Their Them Then There They This Three Through To Two Under Up What When Where Who With""".split())  # family names that are words too, and words that begin any sentence
 
 
 def named(name: str, text: str) -> bool:
     """Whether a text speaks of the one with this name: a part of the name with its capital, or all of it. A title alone could be anybody's."""
     return bool(({part for part in name.split() if part[0].isupper()} - TITLES - WORDS) & set(re.findall(r"\w+", text))) or plain(name) in plain(text)
+
+
+def without(people: list[dict], text: str) -> str:
+    """The words of a text that are in the name of none of these."""
+    taken = {word for one in people for word in one["name"].split()}
+    return " ".join(word for word in re.findall(r"\w+", text) if word not in taken)
 
 
 def own(one: dict, promise: dict) -> bool:
