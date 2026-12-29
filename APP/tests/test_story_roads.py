@@ -46,6 +46,7 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
 
 
 def test_a_forbidden_land_keeps_its_price_and_the_way_back(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))  # a child can be born on the long way
     who, world = disciple(play)
     monkeypatch.setattr(gm, "ENOUGH", 200)
     monkeypatch.setattr(wilds, "meets", lambda *_: "")

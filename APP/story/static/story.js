@@ -1264,7 +1264,7 @@ function you() {
   ...idle ? view.soul.tablets.map(tablet => el("section", { className: "group" }, el("h3", {}, tablet.name),
     el("p", {}, `Reading ${tablet.part} takes ten hours and brings ${tablet.dice} attainment. What goes beyond your next level is lost.`), button("Read it", () => send("tablet", String(tablet.id))))) : [],
   ...idle && view.soul.leaves ? [leaving()] : [],
-  el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`)),
+  el("section", { className: "group" }, el("h3", {}, "Trained in"), el("p", {}, `${one.trained.join(", ")}.`), ...(one.knacks || []).map(text => el("p", {}, text))),
   el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
   el("section", { className: "group" }, el("h3", {}, "Who you are"), one.who && el("p", {}, one.who), el("p", {}, `From ${one.home}. ${one.reason} ${one.kin || ""}`)),
   view.soul.past ? el("section", { className: "group" }, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end)) : null];
@@ -1571,6 +1571,7 @@ function journal() {
     const of = kind => view.known.filter(one => one.kind === kind && !carried.has(one.id) && match(one));
     const note = one => one.state || where(one);
     list.replaceChildren(...[
+      group("Things that stuck in my mind", view.memories.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name + " · "), one.about))),
       ...view.journal ? cultivation(match) : [],
       group("What you found", view.country.findings.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
       group("Old stones", view.country.stones.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name + ", " + one.land), el("p", {}, one.about)))),

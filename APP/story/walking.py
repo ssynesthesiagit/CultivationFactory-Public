@@ -2,7 +2,7 @@
 from math import atan2, ceil, hypot, pi
 import re
 
-from . import ages, atlas, country, courses, great, hidden, jungle, lanes, mortal, pace, standing, tangles, treasures, wilds
+from . import ages, atlas, country, courses, great, hidden, jungle, lanes, mortal, pace, sagas, standing, tangles, treasures, wilds
 from .world import COUNT, DAY, clock_label, listed
 
 POINTS = dict(zip("north northeast east southeast south southwest west northwest".split(),
@@ -99,9 +99,10 @@ def choice(one):
     return " ".join(map(str, one["site"]))
 
 
-def price(item, site):
+def price(scene, item, site):
     words = item["name"].lower().split()
-    return treasures.price(item) * next((times for ware, times in site.get("price", {}).items() if ware in words), 1)
+    cost = treasures.price(item) * next((times for ware, times in site.get("price", {}).items() if ware in words), 1)
+    return sagas.prices(scene)(item["name"], cost)
 
 
 def offers(scene, site):
@@ -114,7 +115,7 @@ def offers(scene, site):
             out["help"] = f"Help them get {site['lacks']} for {mortal.coins(pay(site))}"
         item = scene.world.thing(data["goods"])
         if item["holder"] == data["keeper"] and not item["state"]:
-            out["buy"] = f"Buy {item['name']} for {mortal.coins(price(item, site))}"
+            out["buy"] = f"Buy {item['name']} for {mortal.coins(price(scene, item, site))}"
     return out
 
 
@@ -294,7 +295,7 @@ def local(scene, marks, action):
         return None, ""
     if action == "buy":
         item = scene.world.thing(scene.world.thing(site["id"])["data"]["goods"])
-        cost = price(item, site)
+        cost = price(scene, item, site)
         if cost > scene.actor["data"]["coin"]:
             return None, "(They have too little money for it.)"
         scene.on_coin(marks, scene.actor["name"], f"-{cost} CC", item["name"])

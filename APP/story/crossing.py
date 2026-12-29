@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, cargo, forbidden, great, groves, jungle, lanes, meets, mortal, pace, powers, roads, springs, standing, tongues, veins, walking, walls, wilds
+from . import atlas, cargo, forbidden, great, groves, jungle, lanes, meets, mortal, pace, powers, roads, sagas, springs, standing, tongues, veins, walking, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -34,7 +34,7 @@ def _days(scene, way: dict) -> int:
 
 
 def _worth(scene, way: dict) -> str:
-    return f"{(far := _days(scene, way))} days away, costs {mortal.coins(atlas.FARE * far)}, or work on the way"
+    return f"{(far := _days(scene, way))} days away, costs {mortal.coins(atlas.fare(scene, far))}, or work on the way"
 
 
 def _towns(scene) -> dict[str, dict]:
@@ -81,7 +81,7 @@ def meant(scene, words: str) -> dict:
 
 def view(scene) -> list[dict]:
     """The other lands, for the map."""
-    return [{"title": title, "at": mortal.region(way["to"])["map"]["world"], "days": (far := _days(scene, way)), "fare": mortal.coins(atlas.FARE * far), "works": scene.actor["data"]["coin"] < atlas.FARE * far, "by": way["by"],
+    return [{"title": title, "at": mortal.region(way["to"])["map"]["world"], "days": (far := _days(scene, way)), "fare": mortal.coins(atlas.fare(scene, far)), "works": scene.actor["data"]["coin"] < atlas.fare(scene, far), "by": way["by"],
              **{key: mortal.region(way["to"])[key] for key in ("name", "hanzi", "line")}} for title, way in every(scene).items()]
 
 
@@ -95,7 +95,10 @@ def cities(scene) -> list[dict]:
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))]))
 
     ruins = scene.world.setting("ruins", [])
+    state = scene.world.sagas
     for card in cards:
+        if card["been"]:
+            card["heard"] += sagas.customs(state, scene.land["key"], card["title"], scene.world.now // DAY)
         card["heard"] += [row["note"] for row in one.get("texts", {}).values() if row["land"] == scene.land["key"] and row["town"] == card["title"]]
         if card["title"] in ruins:
             card.update(about=scene.world.named(card["title"], "place")["about"], gate="", meets=[], power={"rule": "", "lives": "", "terms": "", "office": ""})
@@ -117,6 +120,8 @@ def travels(scene, marks: list[dict], title: str) -> str:
     world, one, land, leaves = scene.world, scene.actor, scene.land, atlas.where(scene)
     if scene.leads or not (town := (_towns(scene) | wilds.camps(scene) | _visits(scene)).get(title)):
         return ""
+    if powers.shut(world, land["key"], title):
+        return f"(The way into {title} is shut. They have not set out.)"
     if jungle.barred(scene, title):
         return jungle.BACK
     if "strength" in town or "gift" in town:  # from far off, the way there goes through the town where people know it
@@ -129,7 +134,7 @@ def travels(scene, marks: list[dict], title: str) -> str:
         town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
     if way not in atlas.ways(land["key"]):
         return ""
-    fare = atlas.passage(atlas.away(scene, town), way, region=land["key"])[1]
+    fare = atlas.passage(atlas.away(scene, town), way, region=land["key"], scene=scene)[1]
     if reason := lanes.blocked(scene, title, way, lanes.boat(scene) if land["key"] == "ocean" else None, fare):
         return f"({reason} They have not left.)"
     goes = atlas.WALKS if land["key"] != "ocean" and any(each["data"]["coin"] < fare for each in scene.living) else way
@@ -176,6 +181,9 @@ def go(scene, marks: list[dict], title: str) -> str:
     """Take everybody in the party to another land. Returns what the game master is told."""
     world, one, way, leaves = scene.world, scene.actor, every(scene)[title], scene.land
     bank = ""
+    destination = mortal.region(way["to"])["map"]["town"]
+    if powers.shut(world, way["to"], destination):
+        return f"(The way into {destination} is shut. They have not set out.)"
     if way["to"] == "jungle":
         if any(jungle.guest(each) and not each["data"].get("cord") for each in scene.living):
             scene.party["data"]["thread"] = True
@@ -191,13 +199,14 @@ def go(scene, marks: list[dict], title: str) -> str:
             each["data"].pop("cord", None)
             each["data"].pop("bank", None)
     far = _days(scene, way)
+    cost = atlas.fare(scene, far)
     scene.party["region"], land = way["to"], mortal.region(way["to"])
     if "ship" in way["by"] or "boat" in way["by"]:
         scene.speech = tongues.SEA
     scene.passes((world.now // DAY + far) * DAY + 9 * HOUR)
     for each in scene.living:
         each["data"].pop("stone", None)
-    fare = _pays(scene, marks, atlas.FARE * far, way["work"])
+    fare = _pays(scene, marks, cost, way["work"])
     who, start, home = listed(scene.living), world.named(land["start"], "place"), mortal.region(one["data"]["region"])
     if bank:
         start = roads.there(world, "jungle", atlas.cities("jungle")[bank])

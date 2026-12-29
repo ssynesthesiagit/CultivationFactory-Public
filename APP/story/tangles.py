@@ -62,6 +62,8 @@ def _lay(world, land, day):
     for pair, tie in ties.items():
         if tie in ("war", "foe"):
             a, b = pair.split(" | ")
+            if a not in towns or b not in towns:
+                continue
             foes.setdefault(a, []).append(b)
             foes.setdefault(b, []).append(a)
     ruins = world.setting("ruins", [])
