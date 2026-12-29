@@ -18,7 +18,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
+from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -3719,6 +3719,10 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
     titles = []
     for land in mortal.LANDS:
         woods, crews, towns = wilds.every(land), bands.every(land), atlas.towns(land)
+        runs, prey = cargo.every(land, "runs"), cargo.every(land, "prey")
+        assert all(run["town"] in towns and (run["there"] not in mortal.LANDS or run["end"] in atlas.towns(run["there"])) and len(run["wrong"]) == 3 for run in runs.values())
+        assert all(one["town"] in towns and one["country"] in beasts.WAYS and 0 <= min(one["levels"]) <= max(one["levels"]) <= 30 and len(one["wrong"]) == 2 for one in prey.values())
+        titles.extend([*runs, *prey])
         assert crews and {one["town"] for one in (*woods.values(), *crews.values())} <= towns.keys()
         assert all(len(one["spots"]) == 8 and one["country"] in beasts.WAYS for one in woods.values())
         assert all(len(one["jobs"]) == 5 and one["path"] in dao.PATHS for one in crews.values())
@@ -4002,3 +4006,103 @@ def test_a_gate_opens_to_juniors_and_shuts_with_them_inside(play, monkeypatch):
     seen = play.act(who, *told, kind="depth", text="back")
     assert not seen["standing"]["errand"] and seen["you"]["marks"][0]["weight"] == 3
     assert not world.thing(who["party"])["data"].get("unrecorded")
+
+
+def test_a_smuggler_gets_past_a_patrol_and_a_gate_or_loses_the_load(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    who, world = disciple(play, land="jambudvipa", trial="sectless", coin=5000)
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    monkeypatch.setattr(walls, "hours", lambda *_: [comes])
+    die = mortal.chance.randint
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: fell if (a, b) == (1, 20) else die(a, b))
+    for fell_at_gate, arrives, title in ((20, 11, "A Bed Above the Spray"), (1, 21, "Breakfast in Silence")):  # the second time the gate is shut, and they wait for the morning
+        fell, comes = 20, 11
+        run = cargo.every("jambudvipa", "runs")[title]
+        play.act(who, "The landing.", "TIME | 1 minute", kind="travel", text=run["town"])
+        play.act(who, "The offer.", "TIME | 1 minute", text=cargo.ASK)
+        seen = play.act(who, "A bundle.", "TIME | 1 minute", text=f"I accept {title}.")
+        item = cargo.watched(scene())
+        assert item and seen["you"]["items"][-1]["cargo"] and item["data"]["run"] == scene().promises()[-1]["id"]
+        town = atlas.cities("jambudvipa")[run["end"]]
+        assert walls.gate(town) and wilds.perils(scene(), town, atlas.ACROSS)[0][0] < wilds.perils(scene(), town, "")[0][0]
+        with monkeypatch.context() as stop:
+            stop.setattr(hidden, "falls", lambda _: True)
+            play.act(who, "The patrol.", "TIME | 1 minute", kind="travel", text=run["end"])
+        assert scene().party["data"]["threat"]["search"] == item["id"] and not scene().city
+        slip = "Stealth | fair | money | nobody | plain | to get the goods through"
+        play.act(who, slip, "The patrol moves on.", "TIME | 1 minute", text="I slip behind the cart.")
+        assert "threat" not in scene().party["data"] and cargo.watched(scene())
+        comes = arrives
+        play.act(who, "The gate.", "TIME | 1 minute", kind="travel", text=run["end"])
+        if comes == 21:
+            assert walls.barred(scene())
+            play.act(who, "The morning.", "TIME | 1 minute", kind="gate")
+        assert scene().party["data"]["threat"]["search"] == item["id"] and scene().city["title"] == run["end"]
+        fell = fell_at_gate
+        before = scene().actor["data"]["coin"]
+        play.act(who, slip, "They search.", "TIME | 1 minute", text="I slip behind the cart.")
+        if fell == 20:
+            play.act(who, "The pay.", "TIME | 1 minute", text=f"Deliver {item['name']}")
+            assert scene().actor["data"]["coin"] == before + item["data"]["worth"]
+            assert {run["town"], run["end"]} <= set(scene().actor["data"]["friends_below"])
+            assert world.thing(item["data"]["run"])["state"] == "kept"
+        else:
+            assert world.thing(item["id"])["state"] == "gone" and scene().actor["data"]["coin"] < before
+            assert world.thing(item["data"]["run"])["state"] == "broken"
+        assert not cargo.watched(scene()) and title in world.setting("runs")
+
+
+def test_a_robber_wins_the_load_sells_it_and_is_hunted(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    who, world = disciple(play, trial="sectless", coin=5000)
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    prey = cargo.every("empire", "prey")["Beds for the Walk Home"]
+    chosen = next(iter(wilds.meant(scene(), "I wait by the river road for a barge.")))
+    die, choose = mortal.chance.randint, mortal.chance.choices
+    with monkeypatch.context() as wait:
+        wait.setattr(hidden, "falls", lambda _: True)
+        wait.setattr(mortal.chance, "randint", lambda a, b: 20 if (a, b) == (1, 20) else die(a, b))
+        wait.setattr(mortal.chance, "choices", lambda pool, *a, **kw: [prey] if prey in pool else choose(pool, *a, **kw))
+        play.act(who, "A punt.", "TIME | 1 minute", kind="roam", text=chosen)
+    guard = scene().party["data"]["prey"]["guard"]
+    assert len(guard) == prey["many"] and "threat" not in scene().party["data"]
+    play.act(who, "The blades come out.", f"FIGHT | {scene().actor['name']} | {prey['lead'][0]} | ambush")
+    assert guard[0] in scene().party["data"]["fight"]["sides"][1]
+    play.act(who, "They yield.", "TIME | 1 minute", kind="fight", text="")
+    item, = cargo.loads(scene())
+    assert item["data"]["worth"] == 100 * prey["worth"] and "prey" not in scene().party["data"]
+    monkeypatch.setattr(danger, "HUNTS", 1)
+    assert not danger.hunts(scene())
+    monkeypatch.setattr(danger, "HUNTS", 0)
+    town = next(town for town in ("Xiazhou", "Changping") if town != item["data"]["stolen"])
+    play.act(who, "The town.", "TIME | 1 minute", kind="travel", text=town)
+    before = scene().actor["data"]["coin"]
+    play.act(who, "Silver.", "TIME | 1 minute", text=f"Fence {item['name']}")
+    assert not cargo.loads(scene()) and scene().actor["data"]["coin"] == before + 50 * prey["worth"]
+    monkeypatch.setattr(danger, "HUNTS", 1)
+    play.act(who, "Someone waits.", "TIME | 1 minute", kind="sleep")
+    hunter = world.thing(scene().party["data"]["threat"]["who"])
+    assert hunter["data"]["seeks"] <= world.now and fight.level(hunter) == prey["levels"][1]
+
+
+def test_a_mortal_lets_one_cart_pass_and_takes_a_toll_on_the_next(play, monkeypatch):
+    who, world = play.born(), play.game.world
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    with world.saving():
+        one = scene()
+        one.actor["data"]["trial"] = "refused"
+        one.keep()
+    chosen = next(iter(wilds.meant(scene(), "I look for a merchant to rob.")))
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance in (1 / 3, 1 / 4))
+    die = mortal.chance.randint
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: 20 if (a, b) == (1, 20) else die(a, b))
+    play.act(who, "One cart.", "TIME | 1 minute", kind="roam", text=chosen)
+    assert scene().actor["body"]["level"] == 0 and scene().party["data"]["prey"]
+    play.act(who, "The cart goes by.", "TIME | 1 minute", "PASS", text="I let them pass.")
+    assert "prey" not in scene().party["data"] and not cargo.loads(scene())
+    play.act(who, "Another cart.", "TIME | 1 minute", kind="roam", text=chosen)
+    prey = cargo.every("empire", "prey")[scene().party["data"]["prey"]["title"]]
+    play.act(who, "Persuasion | fair | name | nobody | plain | to get a toll", "They leave half.", "TIME | 1 minute", "PART", text="I ask for a toll.")
+    item, = cargo.loads(scene())
+    assert item["data"]["worth"] == 50 * prey["worth"]

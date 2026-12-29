@@ -6,7 +6,7 @@ from math import hypot, prod
 from random import Random
 import re
 
-from . import atlas, bands, beasts, cities, crossing, danger, dao, groves, hidden, houses, mortal, pace, roads, standing
+from . import atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, mortal, pace, roads, standing
 from .world import COUNT, DAY, HOUR, clock_label, counted, listed
 
 ROAD, PASSER = 1 / 100, 1 / 25  # on a day of travel, a hidden place and a matter on the road
@@ -17,6 +17,7 @@ MANY = 12  # so many of them somebody has heard of, the nearest
 SAID = ("people gather firewood at its edge", "hunters go in pairs", "only cultivators go in, and not all come out", "houses send whole parties and lose people", "even those who could level a town keep to its edge")
 CROSSES = """({who} {goes} from {leaves} towards {to}, {by}. {how} After {days} it is {when}. Tell the way so far in two sentences. Then where they have got to: {sight}. {met})"""
 ROAMS = """({who} went into {title} to {aim}. {way} They have been in there for {days}. It is {when}. Tell a little of the way in and how they lived there, with one thing close up. {about} {live}{sold} Then this: {met})"""
+WAIT = """({who} lay in wait on the road outside {town} for {days}. {way} It is {when}. Show where they watched from. {met})"""
 SOLD = " What {name} has got out of it so far is sold there to whoever deals in it, and has brought {coins}."
 STOP = 'Stop before {name}, who is "you", has said or done anything about it.'
 BEFORE = 'Say who is there and how many, what they carry and how strong they look, all in what one sees. Give no warning. '
@@ -78,13 +79,13 @@ def _road(scene, town, start, where, living, crews):
     return far, wild, _along(scene, start, town, living, crews)
 
 
-def perils(scene, town: dict, how: str, road=None) -> list[tuple[float, dict]]:
+def perils(scene, town: dict, how: str, road=None, load=None) -> list[tuple[float, dict]]:
     """Each chance is for the whole way. A carter reckons the same stretch four ways."""
     sheet = scene.land["map"]
     far, wild, along = road or _road(scene, town, atlas.spot(scene), atlas.where(scene).get("title", sheet["town"]), _living(scene), _strangers(scene))
     many, _ = atlas.passage(far, how)
     scale = atlas.WAYS[how][4]
-    return [(1 - (1 - sheet["peril"] * (3 if wild else 1) * scale) ** many, {"wild": wild})] + [(scale / (8 if "beast" in one else 6), one) for one in along]
+    return cargo.patrol(load if road else cargo.watched(scene), how, many) + [(1 - (1 - sheet["peril"] * (3 if wild else 1) * scale) ** many, {"wild": wild})] + [(scale / (8 if "beast" in one else 6), one) for one in along]
 
 
 def _chance(perils: list) -> float:
@@ -109,6 +110,8 @@ def _heard_of(scene) -> set[str]:
 
 
 def _known(one, known, heard):
+    if "search" in one:
+        return "Patrols search travellers along this route."
     if "wild" in one:
         return f"{one['wild']} lies in wild country." if one["wild"] else ""
     if "beast" in one:
@@ -120,18 +123,21 @@ def cards(scene, towns: list[dict]) -> list[dict]:
     """Only what this character can account for goes on the card."""
     living, crews, known, heard = _living(scene), _strangers(scene), beasts.known(scene), _heard_of(scene)
     start, where = atlas.spot(scene), atlas.where(scene).get("title", scene.land["map"]["town"])
-    all_ = _crews(scene)
+    all_, load = _crews(scene), cargo.watched(scene)
+    sought = {run["end"]: item["name"] for item in scene.items(scene.actor["id"]) if "run" in item["data"] and (run := cargo.run_of(item))["there"] == scene.land["key"]}
     for town in towns:
         town["heard"] = [_known(one, known, heard) for one in all_ if one["title"] in heard and one["town"] == town["title"]]
+        if goods := sought.get(town["title"]):
+            town["heard"].append(f"They search for {goods} on the way in.")
         if town["been"]:
             town["heard"] += groves.card(scene, town["title"])
         if town["here"]:
             continue
         road = _road(scene, town, start, where, living, crews)
-        why = [_known(one, known, heard) for _, one in perils(scene, town, "", road)]
+        why = [_known(one, known, heard) for _, one in perils(scene, town, "", road, load)]
         town["ways"] = []
         for how in reversed(atlas.WAYS):
-            risks = perils(scene, town, how, road)
+            risks = perils(scene, town, how, road, load)
             unknown = sum(chance if not reason else -chance for (chance, _), reason in zip(risks, why)) > 0
             words = _reckon(_chance(risks)) + ", and nobody can say by what" * (unknown and _chance(risks) >= .05) + "."
             many, fare = atlas.passage(road[0], how)
@@ -145,7 +151,8 @@ def page(scene, towns: dict, many: int) -> str:
     start, where = atlas.spot(scene), atlas.where(scene).get("title", scene.land["map"]["town"])
     far = lambda one: atlas.way(scene.land["key"], start, atlas.stands(one["at"], scene.world.now))
     near = sorted(towns.values(), key=far)[:many]
-    worst = [f"to {town['title']}, {_reckon(chance).lower()}" for town in near if (chance := _chance(perils(scene, town, "", _road(scene, town, start, where, living, crews)))) >= .3]
+    load = cargo.watched(scene)
+    worst = [f"to {town['title']}, {_reckon(chance).lower()}" for town in near if (chance := _chance(perils(scene, town, "", _road(scene, town, start, where, living, crews), load))) >= .3]
     wild = sorted(every(scene.land["key"]).values(), key=far)[:3]
     return "\n".join(filter(None, ("Carters say: " + "; ".join(worst) + "." if worst else "", "" if scene.out or not wild else "WILD COUNTRY nearby: " + "; ".join(f"{one['title']}, where {SAID[one['bad'] - 1]}" for one in wild) + ". Whoever wants to go in says so, and then the game takes them there.")))
 
@@ -262,7 +269,9 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
     _place(scene, title, about, at, town["by"])
     scene.on_go(marks, title)
     pace.begins(scene, {})
-    if foe:
+    if foe and "search" in foe:
+        met = cargo.stop(scene, foe["search"], "on the road")
+    elif foe:
         met = _beast(scene, marks, foe, False) if "beast" in foe else _people(scene, foe if "force" in foe else {}, False)
     elif mouth:
         met = _mouth(scene, marks, at)
@@ -352,15 +361,25 @@ def view(scene) -> list[dict]:
 def meant(scene, words: str) -> dict:
     low = words.lower()
     target = next((one for one in every(scene.land["key"]).values() if one["title"].removeprefix("The ").lower() in low), None)
-    if not target and not re.search(r"\b(wilds?|wilderness|countryside|roam|forage|foraging|(go|head|set) (out )?(to |and )?(hunt|explor)\w*|out (to |and )?(hunt|explor)\w*|hunt\w* (for )?(a |some )?(beast|core)s?)\b", low):
+    wait = re.search(r"\b(lie in wait|ambush|waylay|rob|hold up|wait .*\b(barge|merchant|cart|ship|caravan|boat))\b", low)
+    if not target and not wait and not re.search(r"\b(wilds?|wilderness|countryside|roam|forage|foraging|(go|head|set) (out )?(to |and )?(hunt|explor)\w*|out (to |and )?(hunt|explor)\w*|hunt\w* (for )?(a |some )?(beast|core)s?)\b", low):
         return {}
     if not crossing._towns(scene) or not every(scene.land["key"]):
         return {}
-    target = target or min(every(scene.land["key"]).values(), key=lambda one: atlas.away(scene, one))
+    woods = every(scene.land["key"]).values()
+    if wait and "prey" in scene.party["data"]:
+        return {}
+    if wait and not target:
+        ground = "sea" if re.search(r"sea|ship|coast", low) else "water" if re.search(r"river|boat|barge|canal", low) else ""
+        near = [one for one in woods if one["country"] == ground] if ground else [one for one in woods if one["country"] not in ("sea", "water")]
+        target = min(near or woods, key=lambda one: atlas.away(scene, one))
+        if not ground and (town := cargo._town(scene)) and not re.search(r"wild|wood|forest|hill", low):
+            target = {"title": f"The road outside {town}"}
+    target = target or min(woods, key=lambda one: atlas.away(scene, one))
     when = re.search(rf"\b(\d+|{'|'.join(COUNT | SOME)}) (day|week|fortnight|month)s?\b", low)
     days = min(30, max(1, int((COUNT | SOME).get(when[1], when[1])) * SPANS[when[2]])) if when else 3
-    aim = next((what for what, said in (("hunt", "hunt"), ("search", "search|look for"), ("gather", "gather|forag")) if re.search(rf"\b({said})", low)), "look around")
-    return {f"{target['title']} for {days} days to {aim}": ("roam", f"{target['title']} wild wilds wilderness countryside roam hunt hunting forage foraging explore exploring", f"go into the wild to {aim} for {atlas.label(days)}")}
+    aim = "lie in wait" if wait else next((what for what, said in (("hunt", "hunt"), ("search", "search|look for"), ("gather", "gather|forag")) if re.search(rf"\b({said})", low)), "look around")
+    return {f"{target['title']} for {days} days to {aim}": ("roam", f"{target['title']} wild wilds wilderness countryside roam hunt hunting forage foraging explore exploring lie wait ambush waylay rob hold barge merchant cart ship caravan boat", f"go into the wild to {aim} for {atlas.label(days)}")}
 
 
 def _beast(scene, marks, one, passed):
@@ -374,6 +393,8 @@ def _beast(scene, marks, one, passed):
 
 def _find(scene, marks, wild, aim, passed):
     dice, world, land, at = mortal.chance, scene.world, scene.land["key"], wild["at"]
+    if aim == "lie in wait":
+        return cargo.wait(scene, wild, passed) or QUIET.format(spot=dice.choice(wild["spots"]))
     if hidden.falls(1 / 10):
         nearby = [one for one in groves.every(land).values() if one["country"] == wild["country"] and _near(land, at, one)]
         if nearby:
@@ -420,7 +441,15 @@ def roam(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     if not crossing._towns(scene):
         return None, ""
     title, days, aim = re.fullmatch(r"(.+) for (\d+) days to (.+)", chosen).groups()
-    wild, world, actor = every(scene.land["key"])[title], scene.world, scene.actor
+    land, world, actor = scene.land["key"], scene.world, scene.actor
+    if roadside := title.startswith("The road outside "):
+        town = title.removeprefix("The road outside ")
+        at = atlas.beside(land, atlas.spot(scene), Random(title), (5, 15))
+        landward = [one for one in cargo.every(land, "prey").values() if one["country"] not in ("water", "sea")]
+        country = min(landward, key=lambda one: atlas.way(land, at, atlas.stands(atlas.towns(land)[one["town"]]["at"], world.now)))["country"] if landward else "open"
+        wild = {"title": title, "town": town, "at": at, "by": "along the road", "country": country, "bad": 1, "about": f"The road carries goods in and out of {town}.", "spots": roads.sights(scene.land, town)}
+    else:
+        wild = every(land)[title]
     way = ""
     if atlas.where(scene).get("wild") != title:
         far, by, went = atlas.sets_out(scene, marks, wild, "")
@@ -429,7 +458,7 @@ def roam(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         scene.on_go(marks, title)
         way = f"The way there took {atlas.label(far)}, {by}. {went}"
     pace.begins(scene, {})
-    skill = max(("Survival", "Nature", "Perception"), key=lambda each: mortal.able(actor, each)[2])
+    skill = max(("Survival", "Stealth") if aim == "lie in wait" else ("Survival", "Nature", "Perception"), key=lambda each: mortal.able(actor, each)[2])
     roll = mortal.staked(mortal.check(actor, skill, 10 + 2 * wild["bad"]), f"to {aim} in {title}")
     many = min(30, max(1, int(days)))
     found = next((day for day in range(1, many + 1) if hidden.falls(1 / (3 if roll["passed"] else 4))), 0)
@@ -438,4 +467,4 @@ def roam(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     if earned:
         scene.on_coin(marks, actor["name"], f"+{earned} CC", f"for what they brought out of {title}")
     met = _find(scene, marks, wild, aim, roll["passed"]) if found else QUIET.format(spot=mortal.chance.choice(wild["spots"]))
-    return roll, ROAMS.format(**wild, who=listed(scene.living), aim=aim, way=way, days=atlas.label(found or many), when=clock_label(world.now), met=met, sold=SOLD.format(name=actor["name"], coins=mortal.coins(earned)) if earned else "")
+    return roll, (WAIT if roadside else ROAMS).format(**wild, who=listed(scene.living), aim=aim, way=way, days=atlas.label(found or many), when=clock_label(world.now), met=met, sold=SOLD.format(name=actor["name"], coins=mortal.coins(earned)) if earned else "")

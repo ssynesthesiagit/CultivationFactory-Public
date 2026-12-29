@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, bands, beasts, bets, book, calling, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
+from . import arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -355,6 +355,7 @@ class Scene:
         self.formed: int | None = None  # in whom a Core has formed in this turn: the passage that tells it knows no more of it than they do
         self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
         self.find: dict | None = None  # what they have come upon in this turn, for tales.keeps()
+        self.stopped = ""  # what the game master is told of the search that has stopped them at a gate in this turn
 
     @property
     def land(self) -> dict:
@@ -584,7 +585,7 @@ class Scene:
         if reborn:
             out.append(souls.page(self))
         out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
-        out += filter(None, (families.page(self), meets.page(self)))
+        out += filter(None, (families.page(self), meets.page(self), cargo.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -837,6 +838,7 @@ class Scene:
         if found and found["data"].get("spring") and (name not in springs.known(self) or not springs.open_to(self, springs.known(self)[name])):
             return
         heard = found and found["kind"] == "rumour"  # nobody has said yet where it lies
+        entering = atlas.before(self)
         if not walls.lets(self, marks, world.thing(world.town(found["id"]))["name"] if found and not heard else inside):
             return
         if not found or heard:
@@ -855,6 +857,8 @@ class Scene:
                     world.change(one, place=found["id"])
             marks.append({"type": "go", "text": found["name"]})
         if town := atlas.here(self):
+            if entering and entering["title"] == town["title"] and not walls.shut(walls.gate(entering), world.now):
+                self.stopped = cargo.entry(self)
             for one in self.living:
                 one["data"]["been"] = list({*one["data"].get("been", []), town["title"]})
         world.learns(self.ids, found["id"])

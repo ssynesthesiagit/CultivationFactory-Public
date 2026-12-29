@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forbidden, forming, groves, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
+from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -344,7 +344,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     if "threat" in scene.party["data"]:
         return _means(words, ask, more)
     if "market" in scene.party["data"]:
-        return _means(words, ask, meets.meant(scene))
+        return _means(words, ask, meets.meant(scene) | cargo.meant(scene))
     if kind:
         every |= meets.meant(scene)
         if (rim := forbidden.edge(scene)) and forbidden.allowed(scene, rim):
@@ -366,7 +366,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     if kind and "unit" in kind and home(scene):
         every |= {one["name"]: ("buy", f"{one['name']} buy", f"costs {says(scene, one['cost'])}") for one in shelf(scene) if one["cost"] <= has(scene)}
         every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _brings(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
-    every |= more
+    every |= more | cargo.meant(scene)
     if kind and not scene.stays:
         every |= {road["title"] + atlas.walks(words): ("errand", road["title"], atlas.long(atlas.away(scene, road))) for road in roads.ways(scene).values() if roads.called(road["title"], words)}
     if kind and not scene.stays:

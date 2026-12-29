@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, bands, beasts, bets, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, standing, treasures, war
+from . import arts, bands, beasts, bets, cargo, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, standing, treasures, war
 from .world import COUNT, DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
@@ -314,6 +314,11 @@ def begins(scene, sides: list[list[dict]], kind: str, told: bool = False) -> str
     threat = data.get("threat") or {}
     if theirs := next((side for side in sides if threat.get("who") in [each["id"] for each in side]), None):  # whoever came along with them is in it too
         theirs += [world.thing(each) for each in threat.get("with", ()) if each not in [other["id"] for other in theirs]]
+    if kind != "bout" and (met := data.get("prey")):
+        for side in sides:
+            ids = {each["id"] for each in side}
+            if ids.intersection(met["guard"]):
+                side.extend(world.thing(who) for who in met["guard"] if who not in ids)
     sides = [ready(scene, side)[:SIDE] for side in sides]
     if not all(sides):
         return ""
@@ -483,6 +488,8 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
         end += more
     journal.saw(scene, marks, everybody, fought["story"])
     used = {art["name"]: arts.does(art) for art in (*(art for each in everybody for art in (*arts.known(each), *arts.form(each))), *things)}
+    if not bout and won is not None and (met := scene.party["data"].get("prey")) and any(each["id"] in met["guard"] for each in beaten) and (robber := next((each for each in winners if each in players), None)):
+        end += cargo.robbed(scene.beside(robber["id"]), marks, "ALL")
     if "crew" in now and won is not None:
         end += bands.won(scene, marks, now["crew"], winners[0])
     if "hall" in now:
