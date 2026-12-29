@@ -136,6 +136,8 @@ Stop: The man with the cup is a prisoner too. The captain behind the screen will
 Through: Keep time on a second cup while the prisoners crawl away. Or offer the captain a clear shot at the far bank and lure his arrow back with a clap behind him.
 Take: The freed men teach the captain's signals in exchange for escort through the strings.
 ### The Deaf Yard
+Fight: silence
+Sign: A mouth opens in a shout. The felt eats the sound.
 See: Thick felt lines a round pit. Tulgat stands at the lip with his horn pressed to the ground. Below him a woman in a blindfold draws a long bow at a man holding a hide target.
 Stop: The felt swallows every sound except one made against the roots. The target bearer has fallen asleep and lowered the hide.
 Through: Tap the root beside the target as the feathers turn. Or dive down and raise the hide oneself, taking the weight of the shot on both shoulders.

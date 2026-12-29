@@ -237,6 +237,7 @@ Carry the note past the pole without opening the fold. Beyond it each candidate 
 + At the pole a watchman recognises {name} from a journey on which somebody else bore most of the load. He wants them to wait for that person, who has come to see them finish and is still climbing the stair. He will tell the whole watch what they owe if they go ahead. The seam between their hands is giving way.
 
 # Bouts
+custom: ring_out
 name: The Fall Through the Hides
 hour: 19
 host: Shadow of the Lower Stair

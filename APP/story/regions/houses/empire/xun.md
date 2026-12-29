@@ -228,6 +228,7 @@ All three carried the key in turn. Whoever unlocked the door knelt in the oil th
 + The guilty guard reminds {name} of somebody who once broke a rule for their sake. He asks them to say in open court what that person risked and why, before they give his name. The magistrate has agreed to hear one plea for mercy. He also has authority to try the offence that {name} would be admitting.
 
 # Bouts
+custom: no_weapons
 name: The Jasmine Bouts
 hour: 17
 host: Xun Tingfang

@@ -241,6 +241,7 @@ All six must drink willingly before the kettle cools. The picker wants her strip
 + The captain offers to drink first if {name} tells the table about the time somebody spoke in their defence when everyone else thought them guilty. He wants to know what became of that witness. The same person is sheltering his deserter now. The matchmaker has her brush ready to take down a name.
 
 # Bouts
+custom: ring_out
 name: The Cold Hour
 hour: 15
 host: Dame Bai of the Saucer

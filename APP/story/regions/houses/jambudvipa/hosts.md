@@ -237,6 +237,7 @@ Announce the laundress by one title and say what she did to earn it. The White H
 + Shvetaka asks {name} for the title they would have given the person who first made them welcome when they had nothing to offer in return. He will let the laundress take that title if they tell the company why it fits them both. The god will hear the whole story, including what made {name} so poor, or judge by the numbers alone.
 
 # Bouts
+custom: first_blood
 name: The Visible Scratch
 hour: 15
 host: Lady Late Blossom

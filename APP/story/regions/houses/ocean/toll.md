@@ -182,6 +182,7 @@ Get all six out before the backwash takes them.
 + One calls {name} by a name only family use.
 
 # Bouts
+custom: first_blood
 name: The Pier Guards
 hour: 15
 host: Ye Shan

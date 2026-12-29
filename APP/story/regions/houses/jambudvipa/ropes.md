@@ -233,6 +233,7 @@ The candidate must say how deep the jar may go and get all the women holding the
 + The women ask {name} to pledge the first cup to the person they once kept waiting longest. They will sing for a full jar if {name} says the name and the reason aloud. For a refusal they will sing only for a cupful. Behind the family the guard is getting ready to close the gate.
 
 # Bouts
+custom: ring_out
 name: The Washerwomen's Turn
 hour: 14
 host: Bhairu Jangade

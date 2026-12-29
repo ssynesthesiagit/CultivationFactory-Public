@@ -242,6 +242,7 @@ Stay inside till the cart arrives. The council tiger enters and lies with his ba
 + A carter has brought a creature {name} once fed when they barely had enough for themselves. He offers to leave it here if it still comes at their old dinner call. Otherwise it goes on to a nobleman's garden. The tiger has just settled across the doorway. At the first sound from the cart his ears go flat.
 
 # Bouts
+custom: no_weapons
 name: The Good Scratch
 hour: 14
 host: Little Brother Zhi

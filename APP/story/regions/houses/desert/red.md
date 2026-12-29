@@ -191,6 +191,7 @@ Find the right mark and hand over the box.
 + One hand bears the callus of the well rope.
 
 # Bouts
+custom: ring_out
 name: The Empty Saddle
 hour: 16
 host: Zar

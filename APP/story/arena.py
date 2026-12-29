@@ -13,6 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from combat.computer_players import HEART, HIGHEST, TACTICS, effort
+from combat.fight_rules import start
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServiceError
 from combat.land import make_map
 from combat.tabletop import MAP_PREFIX
@@ -50,7 +51,7 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dic
     light, lamps = fight.LIGHTS.get(how.get("light"), (None, {}))
     land = maps.save(make_map(ground["plan"] | lamps, ground["seed"]))["map_id"]
     try:
-        match = combat.create_factory_match(
+        match = start(combat, fight_rules=how.get("fight_rules", []),
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], arena_id=MAP_PREFIX + land, light=light, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
             starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()} | {HIT_DICE: one["body"]["level"] - one["data"].get("dice", 0)}} for one in played}
             | {actor(everybody[int(who)]): {"current_hp": stands} for who, stands in how.get("hurt", {}).items()}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
@@ -81,7 +82,7 @@ def went(combat: CombatService, table: TabletopService, sides: list[list[dict]],
         has = {key.removeprefix("resource:"): number for key, number in row["resources_remaining"].items()}
         return {"on": TEAMS.index(row["team_id"]) if row["team_id"] in TEAMS else None, "hp": row["final_hp"]["current"], "full": row["final_hp"]["maximum"], "left": {pool: has.get(f"core.{pool.lower()}", 0) for pool in one["body"]["pools"]} if "body" in one else {}, "dice": row["resources_remaining"].get(HIT_DICE), "pieces": {key.removeprefix("item."): number for key, number in has.items() if key.startswith("item.")}, "page": pages[one["data"]["project"]]}
 
-    return {"won": TEAMS.index(winner) if winner else None, "rounds": end["rounds"],
+    return {"won": TEAMS.index(winner) if winner else None, "rounds": end["rounds"], "reason": end["terminal_result"].get("reason", ""),
             "each": {one["id"]: left(one) for one in everybody}, "story": fight.story(table.events(match, 0)["events"])}
 
 

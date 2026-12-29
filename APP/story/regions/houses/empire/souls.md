@@ -241,6 +241,7 @@ Before the bowl runs over at dawn agree on one promise each about waking up toge
 + The water shows {name} the first thing they used to see on waking in the home they miss most. The ghost offers that sight every morning in exchange for one memory a day of the people who lived there. It warns them that once a memory is given they will have to ask the ghost to hear it again.
 
 # Bouts
+custom: plain
 name: The Disputed Foot
 hour: 16
 host: Great Cousin Lupei

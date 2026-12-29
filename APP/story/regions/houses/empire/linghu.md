@@ -241,6 +241,7 @@ Bring every dish back through the nine doors before the outer guard shuts the to
 + A voice from the foot of the stairs repeats the last words {name} heard from somebody they lost. The speaker has borrowed a minister's mouth to answer one question before the doors shut. To be heard over the feet of the bearers {name} must go back down three flights. Already the gap between the outer doors is barely wide enough for a tray.
 
 # Bouts
+custom: no_weapons
 name: The Defence of the Bier
 hour: 15
 host: Linghu Chunpei

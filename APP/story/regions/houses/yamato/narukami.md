@@ -241,6 +241,7 @@ Take the drum alone and answer each clap. Keep playing between claps until the d
 + From a field below, the person who paid for {name}'s journey calls up to ask for the repayment they agreed on at home. They want the first rain sent to their field. The great drum will carry a spoken answer to every farm. At the foot of the hill the people who bought that rain are waiting to hear it.
 
 # Bouts
+custom: no_weapons
 name: The Making of Rain
 hour: 16
 host: The Ladle Captain

@@ -236,6 +236,7 @@ From the near bank lift the veteran by her belt as the cane sweeps past and set 
 + A voice behind {name} belongs to somebody they once failed to help. The speaker offers to put a foot behind their slipping heel if {name} promises before the whole file to come back and put that old matter right. The black hook is already behind their knee. A promise made here binds them from tonight.
 
 # Bouts
+custom: no_qi
 name: The Right of Way
 hour: 15
 host: Commander Dhruva Kasar

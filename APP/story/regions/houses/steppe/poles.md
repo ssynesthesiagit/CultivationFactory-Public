@@ -233,6 +233,7 @@ Get the dealer to name the man he bought from in the hearing of two witnesses. T
 + A man {name} once vouched for steps out from the buyers. He sold the mare to the dealer. If the dealer says his name he means to ask {name} for that same favour again in front of all the riders. He will tell them what it cost the last time. He begs {name} to send the dealer away before he can speak.
 
 # Bouts
+custom: plain
 name: The First Clean Knee
 hour: 15
 host: Rider Altansuvd

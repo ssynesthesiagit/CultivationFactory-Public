@@ -1492,3 +1492,29 @@ There is nothing in it that one could hit. Smoke parts it, fire turns it, and a 
 - The missing hunters have seats at the high table. Under the cloth one is sawing at an ankle ring with a dinner knife.
 - The stone you were sent to fetch is keeping a crack in the mountain open. From the gap comes the sound of picks.
 - The sword you brought to {beast} for burial fits the empty scabbard on the wall. A widow holds out both hands for it.
+
+# Ranges
+- empire | Deep Reed Lakes | Broken Bell Landing | Water climbs the ferry rope in little rings. | The ferryman still ducks and weaves at the sound of a bell. He was the only man on deck who kept dodging until the ringing stopped.
+- yamato | The Funeral Quarry | The Twin Gateposts | On each side of the road a gate swings shut by itself. | Two grave cutters came back tied ten feet apart. A third took the path alone. They heard both doors close on him.
+- steppe | The Galloping Salt | The Ploughman's Scar | A furrow cuts through the salt as far as the eye can see. | A herder measures out fifteen feet in the salt. That was how far she ran between the scrape of the hoof and the splitting of the earth.
+- ladder | The Winter Rafters | The Split Pinnacle | Two crags flash blue together. | The old climbers leave twenty feet between them. Lightning jumped the shorter ropes.
+- desert | The Glass Furrows | The Rampart on Legs | The wall moves. Below it the stones twitch like fleas. | The only sentry who came home was swinging from a well rope. Every man on the ground broke both legs.
+- ocean | The Keel View | Bare Mast Shoal | Snapped masts point towards a single feather. | A sailmaker caught the bird by the ankle. Within ten feet of it the wind scarcely stirred her hair.
+- jambudvipa | The Jasmine Moult | The Handprint Pool | Five ponds fill the prints of five fingers. | The shrine keeper counts twenty feet out from the palm and takes another step. That is where the first survivor stood.
+- jungle | The Beds of the Cat | The Striped Clearing | Grass falls in stripes though the air is still. | A hunter with one ear took a single short step. His brother ran ten feet and the grass took his head off.
+- brood_floor | The Unsewn Hills | The Breathing Slope | The bare hillside swells with each breath. | A widow slept in a sling. She woke above a floor full of teeth. Nobody sleeping on the earth came out.
+- paving_thief | The Bent Horizon | The Folded Causeway | Paving climbs the folds of a moving belly. | A mason dances while he talks. One step in any direction saved him when the road snapped shut on his footprints.
+- old_stopper | The Upriver Rain | The White Throats | White throats close round the head of the river. | The watch at Cradle Ford marks the last twenty-five feet of bank with skulls. The first man beyond them lived.
+- salt_wedding | Mouths of the Apron | The Salt Aisle | Two wet flanks pinch a thread of blue sky between them. | A bride says the salt joined everyone within ten feet of a neighbour. She and her groom had quarrelled and walked far apart.
+- woman_grinding_grain | The Wax Marches | The Shoulder Mill | A shoulder turns in a socket the size of a village. | The flour carters fled the east side when the mill began to turn. Their abandoned carts came out as sawdust.
+- late_shadow | The Bent Horizon | The Noon Eclipse | At noon a mile of waving grass goes black. | A grass cutter shows a blade sliced clean above her back. She dropped flat the moment the shadow came.
+- inverted_well | The Upriver Rain | The Well Above the Cut | A pillar of water rises into a mouth above the clouds. | A boatman kept within fifteen feet of the lips. He saw the water tear every boat farther out in half.
+- stair_that_eats | The Unsewn Hills | The Yellow Steps | Steps fold shut in pairs against the sky. | A guide lost all his porters on the north side. The men carrying the rear load had already crossed south and walked away.
+- mother_of_ferries | The Upriver Rain | The Island Raft | Pale joints show beneath a raft of green islands. | The ferry hands tell of two survivors. One crawled under the stone landing. The other lay flat on the mud.
+- red_laundry | The Wax Marches | The Drying Ribs | Long red sacks swing beneath a walking rack of ribs. | A washerwoman kept her daughter within five feet when the sacks opened. All the lone pickers went up into the ribs.
+- grandfather_at_supper | The Unsewn Hills | The Elbow Hills | Bent elbows close in a ring around a hill. | The runners mark twenty-five feet in chalk. Anyone who covered less before the old man swallowed went down with his supper.
+- loose_mile | The Bent Horizon | The Crawling Road | A black line between two hills lifts its middle and crawls. | A drover fled the south side when the road lifted. On his return even the stones south of the line were gone.
+- dinner_gong | Mouths of the Apron | The Bronze Hollow | A bone swings inside a bronze hollow in the hillside. | A mason shows the print of his shoulders in a wall. He braced his back there when the gong sounded.
+- herd_in_one_coat | The Bent Horizon | The Hundred Muzzles | A hundred heads push out from under one brown hide. | A scout saw every head turn west at once. She crossed to the east just before the hooves came down.
+- glass_baker | Mouths of the Apron | The Glass Pan | A pink belly hangs reflected in a mile of new glass. | A glass worker took one careful step. The men who went ten feet or more sank through the crust.
+- tenant_of_the_sky | The Wax Marches | The Grey Soles | Two grey soles rest on separate hills. | A watchman measured the crush marks around the feet. The first living thing was a goat tethered more than fifteen feet away.

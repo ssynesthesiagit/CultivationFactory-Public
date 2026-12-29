@@ -242,6 +242,7 @@ Send one cup back before the host drinks. The server must explain why the witnes
 + The widow reminds {name} of the person who once took the blame for their mistake at a crowded supper. It cost that person a place in service. The host was there. He offers to take them back tonight if {name} will admit what they did before these guests. The court taster knows their family.
 
 # Bouts
+custom: no_weapons
 name: The Courtesy of Rising
 hour: 14
 host: Suzuran Otoha

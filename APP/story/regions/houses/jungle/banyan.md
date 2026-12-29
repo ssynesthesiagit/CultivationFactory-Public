@@ -181,6 +181,7 @@ Keep the roof level and ask to join.
 + A woman offers {name} her own chair.
 
 # Bouts
+custom: ring_out
 name: The Firm Heel
 hour: 15
 host: Ota

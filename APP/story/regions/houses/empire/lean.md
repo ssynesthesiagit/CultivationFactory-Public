@@ -241,6 +241,7 @@ Stay seated until the birds begin and stand hungry enough to ask for breakfast. 
 + In the dark {name} remembers the morning grief kept them in bed until somebody brought a bowl of rice and sat with them. Now the cloth brushes their ankle. The director says it can take away the wish to see that person again and all the hurt that goes with it. The first bird stirs in the gutter.
 
 # Bouts
+custom: plain
 name: The White Fall
 hour: 11
 host: Lady Zhai

@@ -241,6 +241,7 @@ The swordsman taps one bowl at the candidate's request. That diner may say one l
 + The diner nearest the blade makes a small movement of the mouth. It is exactly what somebody did when they lied to {name} and were believed. The swordsman will let {name} ask that diner one more question if they tell the table who fooled them and how. The clerk is writing everything down for the public hearing.
 
 # Bouts
+custom: no_weapons
 name: The Free End
 hour: 16
 host: Hata Kingo

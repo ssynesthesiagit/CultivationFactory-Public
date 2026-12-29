@@ -241,6 +241,7 @@ Get both sandals on your feet at the well before sunrise. Yesterday the porters 
 + A porter names somebody {name} once promised to come back for. He remembers the night they waited together and shows {name} the tip that person left to pay for a safe passage out. He will carry {name} under his coat. He must take them straight to the person waiting, a mile beyond the well.
 
 # Bouts
+custom: no_weapons
 name: The Freedom of the Pockets
 hour: 14
 host: Lady Giftwrapping

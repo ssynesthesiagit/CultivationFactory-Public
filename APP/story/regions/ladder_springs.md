@@ -17,6 +17,8 @@ Peace: Rinse asks guests to boil the combs and bring down a neighbour's bedding 
 Grows: Small blue cups grow on the upper ends of wet threads and feed a white mouse. Guests may pick the empty cups after dawn to sweeten stale water.
 Found: A bedding dealer who sees the blue cups will send his men down with every mouldy quilt in his store and keep the lower walks waiting all winter.
 ### The Dripping Hem
+Fight: slick_ground
+Sign: A heel slips on the soap and slides down three steps before the toes catch.
 See: A sheet stretches down a steep flight of steps cut for feet half the length of yours. Water patters off its top hem. Someone has tied a clean rag round the bottom corner.
 Stop: The top steps are slick with soap. A foot put down flat slides straight to the turn and strikes a stone kerb.
 Through: Carry the loose corner above the rail to draw the water sideways, or sit down and go down backwards with both heels against the wall.

@@ -241,6 +241,7 @@ The captains must drink to each other's safe return and rise together. A toast s
 + The last prisoner to come down the steps was with {name} on a day they would gladly live over again. The prisoner asks them to tell the captains just what happened that day. It would prove the prisoner was far from the battle for which both sides want a hanging. It would also tell both armies where to find the others who were there.
 
 # Bouts
+custom: plain
 name: The Quarrel before Dinner
 hour: 16
 host: Bu Jingshuang

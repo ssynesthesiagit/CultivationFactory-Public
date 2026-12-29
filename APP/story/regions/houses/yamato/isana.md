@@ -242,6 +242,7 @@ Hold on until the line stays slack through a count of a hundred oar strokes. The
 + The pilot asks {name} for the private name of somebody they lost. They remember the last time they used it indoors with that person still alive. She offers to sing it into the homeward course so that every boat will bring the name home. The crew will hear the story of the loss as well. The last verse is beginning.
 
 # Bouts
+custom: first_blood
 name: The Great Flensing
 hour: 13
 host: Spear Wife Omina

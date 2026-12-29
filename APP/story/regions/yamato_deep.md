@@ -90,7 +90,9 @@ Stop: The horse blocks the ascent. Pulling its head round tears the hoof and bri
 Through: Warm the hoof through a straw pad while the farrier draws the nails separately. Or cut a path round the horse with the tongs and leave them frozen in the last foothold.
 Take: The farrier plaits a pair of climbing pads for anyone who gives him a hot meal.
 ### The White Traverse
-See: Wind drives loose snow sideways across a ledge. A salt carrier has left a row of round impressions near the wall and another row a pace lower where he went along on his hands.
+Fight: east_wind
+Sign: Snow flies due east. Going west costs the carrier a whole breath at every step.
+See: Wind drives loose snow sideways across a ledge. A salt carrier has left a row of round impressions near the wall and another row a pace lower where he went along on his hands. The prints run west, straight into the teeth of the wind.
 Stop: A hanging lip of snow hides the edge. It cracks under a whole foot and falls into the ravine in long slabs.
 Through: Follow the lower row on hands and knees with straw inside the cuffs. Or pay out a pack rope round a rock and swing below the lip to the next bend.
 Take: A bag of clean salt hangs below the lip. Fetching it costs the rope when the snow breaks.
@@ -1386,7 +1388,9 @@ Stop: The last spar holds the chain clear of the hull. When it breaks the chain 
 Through: Stretch the black sail flat below the hull and let the boat settle on the bottom. Or swim up in the boat's shadow to cut the spar loose from the chain above the knot.
 Take: A strip of sail makes a safe patch of ordinary weight. Removing it sends the boat up on one side.
 ### The Pearl Divers' Ascent
-See: Divers with white chips in their palms rise feet first towards the air. One has dropped a chip into a net of oysters. The net stretches overhead with a woman caught under the drawstring.
+Fight: upfall
+Sign: A diver falls ten feet towards the sky, then crashes back into the oysters.
+See: Divers with white chips in their palms rise feet first towards the air. One has dropped a chip into a net of oysters. The net stretches overhead with a woman caught under the drawstring. With each heave of the sea the divers go up a spear length and drop back hard.
 Stop: The oysters are falling into the sky faster each moment. When the string draws tight it will take the woman's head off against the mesh.
 Through: Catch the chip in a dark purse and tow the net down by its lead line. Or join the ascent with a chip in each fist and bite through the string before surfacing.
 Take: A single chip can lift a loaded boat. Sleeping with it uncovered carries the sleeper into the night sky.

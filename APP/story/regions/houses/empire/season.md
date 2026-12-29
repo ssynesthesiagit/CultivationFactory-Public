@@ -241,6 +241,7 @@ The dying person must accept the branch before finishing one cup of tea. Each pr
 + The patient asks {name} to promise to stay to the end. They remember the last time somebody asked them to sit through a death and the reason they left before morning. That same duty calls them away tonight. The patient takes the last mouthful of tea and waits, hand on the stem.
 
 # Bouts
+custom: plain
 name: The Falling Time
 hour: 11
 host: Gardener Six Knives

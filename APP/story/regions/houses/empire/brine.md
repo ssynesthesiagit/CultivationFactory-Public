@@ -241,6 +241,7 @@ All six must clear the rim on one lift. The winders haul to the song from below.
 + Six feet from the top {name} hears a song from a place they once slept. The person who used to sing them to sleep always came in too early. So does the voice beneath their arm. It asks for a ride the last six feet. If it really is that person they are leaving them behind. If it is the singer below, it can take their voice for good.
 
 # Bouts
+custom: no_weapons
 name: The Double Shift
 hour: 16
 host: Guo Broad Apron

@@ -236,6 +236,7 @@ Each candidate must tell the smith how to lay the charcoal and when to try the i
 + The smith knows the mark on a piece of iron {name} has carried or used before. He names the person who gave it to them and says that person still owes him for it. He will take the price out of the family's heap if {name} lets him. Otherwise he will call in the debt tonight. He waits with the tongs on the link.
 
 # Bouts
+custom: plain
 name: The Black Impressions
 hour: 14
 host: Flue Sister Kou

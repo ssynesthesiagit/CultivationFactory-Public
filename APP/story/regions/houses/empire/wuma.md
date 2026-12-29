@@ -229,6 +229,7 @@ The last death is built into the sledge. A candidate must find and disable the t
 + The knot holding the passenger's seat above a bed of spikes is one {name} learnt to tie from somebody they trusted. The same hand has tied a message into it asking them to let this guest die for what happened at home. The dogs lean forward. One pull of the loose end will drop the seat.
 
 # Bouts
+custom: first_blood
 name: The Running Escort
 hour: 14
 host: Wuma Feiqing

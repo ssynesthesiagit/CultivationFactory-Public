@@ -239,6 +239,7 @@ Until the drum sounds, every thought must still be spoken. Yao Shuyin reads out 
 + Yao Shuyin has heard the name somebody used to call {name} when the two of them were alone. She offers to enter it in the register before the drum sounds. Then even the Lady will call them by it. If they refuse, Shuyin will strike it from the trial record and nobody in the house will ever be allowed to say it again.
 
 # Bouts
+custom: first_blood
 name: The First Drop
 hour: 16
 host: Yao Mingxiu

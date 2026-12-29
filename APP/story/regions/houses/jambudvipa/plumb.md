@@ -236,6 +236,7 @@ The houses stop one after the other. Take the whole pull across the hips until t
 + The last name cut into the arch belongs to somebody {name} once hoped to see again. The peg will cover a line below it giving the bank and house where they went to live. The crew will wait for {name} to get close enough to read it if they take three steps up the curve of the stone with the rope still round their hips.
 
 # Bouts
+custom: ring_out
 name: The Half Turn
 hour: 14
 host: Nupur Khadake

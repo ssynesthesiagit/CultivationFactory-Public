@@ -241,6 +241,7 @@ The armed relief withdraws at first light. For the six hours until noon the peop
 + A voice at the back of {name}'s neck says the last words they heard from somebody they still miss. The speaker asks for one look at their face before the noon change of guard. A neighbour in the passage recognises the voice and begins to cry. If {name} turns now the Weichi will never let them stand here again.
 
 # Bouts
+custom: hold_ten
 name: The Right of Entry
 hour: 15
 host: Weichi Bixun

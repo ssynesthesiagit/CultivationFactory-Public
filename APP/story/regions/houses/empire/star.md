@@ -242,6 +242,7 @@ Face out over the hole and climb backwards. Bring the iron over the lip in one h
 + From the rim {name} hears the familiar call that used to bring them in from work for breakfast. It is the voice of the person who taught them their first trade. There is a place at home again if they put the iron down before sunrise. The voice promises to pay the fare and the lip is one hand away.
 
 # Bouts
+custom: plain
 name: A Little Way Up
 hour: 16
 host: Oro of the Long Drop

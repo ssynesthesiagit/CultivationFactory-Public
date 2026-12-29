@@ -242,6 +242,7 @@ Get every sheaf under the bridge and into the store before the tax boat clears t
 + A voice from the boat calls the name {name} answered to at home. It belongs to someone who once searched for them for days when they went missing. The collector promises to put the searcher ashore if {name} answers. Otherwise the boat will take that person all the way to Kamisaki. Answering puts {name} on the tax roll for life.
 
 # Bouts
+custom: no_qi
 name: The Right to the Bank
 hour: 16
 host: Mud Ox Heizo

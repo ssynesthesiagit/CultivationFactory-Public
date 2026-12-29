@@ -234,6 +234,7 @@ Convince the examiner to give the hall a new lesson before it puts her back in h
 + The examiner asks {name} to remember a time they disobeyed a teacher and to show the class exactly how they stood up to the order. If she can teach the hall that posture a pupil will be able to refuse a correction here for the first time. The registrar is waiting to take down the teacher's name for an inquiry.
 
 # Bouts
+custom: no_weapons
 name: The Practical Appeal
 hour: 16
 host: Nirbhay Pathare

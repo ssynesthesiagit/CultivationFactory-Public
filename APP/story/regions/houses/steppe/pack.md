@@ -236,6 +236,7 @@ The wolf must come the whole way of his own accord and put down the tag between 
 + At the edge of the skin the wolf gives a little cry that {name} knows from a time they were badly frightened. He has smelt the very thing they were afraid of on the shepherd's boots. If {name} will tell him what happened that time, he will trust them to go the last pace beside him. The whole camp is near enough to hear.
 
 # Bouts
+custom: no_weapons
 name: The Turn of the Head
 hour: 18
 host: Zorigt Half Turn

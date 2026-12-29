@@ -1199,6 +1199,8 @@ Stop: He dares not move his bare feet. A rising line of points runs towards the 
 Through: Pour seawater round his feet, carry him out on wooden tongs crossed like a chair or plug the bucket and wait for the tide.
 Take: A handful of straight nails buys new sandals if the seller gets his bucket patched.
 ### The Lenders' Weighing
+Fight: heavy_metal
+Sign: Iron pulls so hard towards the salt sand that a man needs both hands for his sword.
 See: Three lenders each hold one end of a scale suspended from a common hook. The iron weight sinks slowly into salt sand. Poro piles more nails on the opposite pan to balance it.
 Stop: The lenders demand the full weight from each beach before allowing water through. The sinking scale makes every basket look short.
 Through: Move the scale onto dry boards, wet the buried weight with fresh water or offer a third of the forge to release the road.

@@ -236,6 +236,7 @@ The pans weigh alike. The keeper takes the first off the hook, pours the flour i
 + The toll keeper was with the last train through the country {name} left behind. He names the person there who taught them to earn their bread. He has a letter from that person inside his robe and the wind has just lifted it clear of his coat. To catch it before it goes over the ridge {name} must let go of one end of the felt.
 
 # Bouts
+custom: ring_out
 name: The Two Bare Stones
 hour: 14
 host: Sister Fu Yanlu

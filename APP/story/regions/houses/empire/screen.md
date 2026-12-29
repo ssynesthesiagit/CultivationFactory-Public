@@ -241,6 +241,7 @@ Keep the Landlord dry until dawn. If he goes inside, guard the umbrella. The lit
 + The Landlord brings out a puppet of {name} on the day they first earned money of their own. He asks the bearer to show the little servant how they did the work. If it learns another trade it can leave them their knees. To teach it means speaking of a life the bearer never lived.
 
 # Bouts
+custom: plain
 name: The Enlarged Defeat
 hour: 16
 host: The Widow Baihe

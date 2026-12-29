@@ -228,6 +228,7 @@ Each walker must let go with both hands to reach up for the gallery rail. Eleven
 + The true caller has heard {name} speak on the crossing and recognises them from a day when they failed somebody. He asks them to say what they would do now if they had that day over. He will call the moment to reach for the rail when he hears an answer. The person they failed is up on the boards listening.
 
 # Bouts
+custom: first_blood
 name: The Fall of the Leaves
 hour: 16
 host: Mang Anci

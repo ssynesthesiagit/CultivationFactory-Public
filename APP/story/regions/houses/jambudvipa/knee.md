@@ -236,6 +236,8 @@ The candidate has until the traveller crosses the sill to bring the brother down
 + The traveller has recognised a throw {name} learnt from somebody who once had them at their mercy. She asks them to name that person for the judges before they use it. Her husband was crippled by the same hold and she wants the teacher tried. The gate is one stride ahead of her.
 
 # Bouts
+custom: two_on_two
+duel: no_weapons
 name: The Last Upright Pair
 hour: 15
 host: Sister Medha Kotwal

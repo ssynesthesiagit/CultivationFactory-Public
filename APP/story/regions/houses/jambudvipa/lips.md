@@ -233,6 +233,7 @@ Sit with the aching leg pressed down until the last gate comes home. At the chan
 + The pupil who comes to relieve {name} is somebody who once bore the blame for something they did together. They put the folded skin out of reach. They want {name} to tell the examiner the truth about that day before they hand it back. The last gate is turning. Without the skin the cramp will pass to them and {name} will fail.
 
 # Bouts
+custom: no_weapons
 name: The Empty Pillow
 hour: 16
 host: Copper Coil Ammai

@@ -227,6 +227,7 @@ Lay the proceeds in the drawer before dawn and say why the bank should keep them
 + On the strip of silk the porter has sewn the exact sum it would take to put one particular thing right in {name}'s old life. He can send the money this very night. He will leave the contents of the drawer for the bank to judge, but he wants all of {name}'s wages for the first year. The last messenger before dawn is pulling on his shoes.
 
 # Bouts
+custom: plain
 name: The Price of a Bruise
 hour: 14
 host: Factor Nie Shou

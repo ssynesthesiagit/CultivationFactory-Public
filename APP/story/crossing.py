@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, cargo, forbidden, great, groves, jungle, lanes, meets, mortal, pace, powers, roads, sagas, springs, standing, tongues, veins, walking, walls, wilds
+from . import dead, atlas, cargo, forbidden, great, groves, jungle, lanes, meets, mortal, pace, powers, roads, sagas, springs, standing, tongues, veins, walking, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -164,7 +164,8 @@ def arrive(scene, marks, town, leaves, far, by, how):
     if place["state"] == "ruin":
         scene.on_go(marks, place["name"])
         pace.begins(scene, {})
-        return f"({who} reached {title} after {atlas.label(far)}. {place['about']} It is {clock_label(world.now)}.)"
+        met = dead.meets(scene, 5, 20) if land["key"] == "desert" and mortal.chance.random() < .5 else ""
+        return f"({who} reached {title} after {atlas.label(far)}. {place['about']} It is {clock_label(world.now)}. {met})"
     if late := walls.shut(wall, world.now):
         eyes = walls.late(scene, marks, wall)
         pace.begins(scene, {})

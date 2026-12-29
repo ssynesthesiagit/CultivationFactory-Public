@@ -241,6 +241,7 @@ Take the crest from the File Mothers and raise the blue pack cloth. Everyone mus
 + The last straggler falls to his knees below the crest. {name} remembers the day they fell behind and waited for somebody in front to order a halt. Fei offers to pass that order down the whole line if {name} will go back first. A File Mother has her foot on the flag rope. She is about to lift it.
 
 # Bouts
+custom: plain
 name: Stop My Pay
 hour: 10
 host: Marshal Yan Buckle

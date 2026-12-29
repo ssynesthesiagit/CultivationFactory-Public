@@ -241,6 +241,7 @@ Each of the six has one blow to weld the ends before the iron cools. Two then ro
 + As the foreman asks who will stand surety for the weld, {name} remembers a promise they once came very near to breaking and who relied on them. The foreman can bind the join to that very promise. It will hold as long as they keep their word. Otherwise he must test it with a sledge while another team catches up.
 
 # Bouts
+custom: plain
 name: The Dent Money
 hour: 12
 host: Old Tamp Xun

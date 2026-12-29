@@ -242,6 +242,7 @@ Get out before the Secretary takes that step. The paper catches the shadow of ea
 + On the screen {name} recognises the shadow of the person who once helped them escape punishment. The Office has sent it to the bedside with a needle and the sleeper is defenceless. It would take both hands to pull the shadow off him. The Secretary's foot is coming down and the door stands open.
 
 # Bouts
+custom: ring_out
 name: A Slight Difference at Tea
 hour: 16
 host: Senior Partner Fei Yuzhu

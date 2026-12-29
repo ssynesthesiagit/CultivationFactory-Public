@@ -239,6 +239,7 @@ Keep the nine within reach of one another round the bend. A gust here can carry 
 + At the turn {name} sees somebody who once took the blame for an order they gave. That person is guiding eight people down and begs the loan of one of the nine for the count. The widows have promised a winter's work to every guide who returns with nine. One of the two will go home without it.
 
 # Bouts
+custom: ring_out
 name: The Taking of the Gap
 hour: 15
 host: Helian Bojun

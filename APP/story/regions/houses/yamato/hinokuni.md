@@ -241,6 +241,7 @@ Cross the heap before the mountain's shadow catches the joined hands. Each walke
 + The other walker demands the same promise {name} once made to keep a roof over somebody's head. They remember who had to take them in when they could no longer pay the rent. The clerk asks whether that person will stand surety this time. Without a name the other walker demands a year's rent in hand.
 
 # Bouts
+custom: plain
 name: The Short Temper
 hour: 15
 host: Hinokuni Daizaburo

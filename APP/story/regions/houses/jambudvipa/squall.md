@@ -236,6 +236,7 @@ The candidate must get the captain to say the order to put back in his own voice
 + The captain knows somebody who once waited in vain for {name} to come home. He says he cannot bear to disappoint his own family that way. He will turn back if {name} will send word to both households and explain both absences. His clerk is waiting with a palm leaf. The surf breaks over the bow.
 
 # Bouts
+custom: no_qi
 name: The Taking of the Oar
 hour: 16
 host: Pravala Kasar

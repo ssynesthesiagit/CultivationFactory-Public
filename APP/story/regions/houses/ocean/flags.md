@@ -181,6 +181,7 @@ Get her to accept the same terms and put out to sea.
 + She offers an extra share for the name of a friend of {name}.
 
 # Bouts
+custom: no_qi
 name: The Span Fight
 hour: 13
 host: Kai Cho

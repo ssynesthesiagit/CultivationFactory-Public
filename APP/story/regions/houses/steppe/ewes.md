@@ -236,6 +236,7 @@ The candidate must pull the wet felt tight round the frame and make the last cut
 + The bride tells {name} she has heard what happened the last time somebody trusted them with something that could never be replaced. She offers to put her own hand over theirs for the last cut and take the blame for any gap. The guard Mother is close enough to see whose fingers close on the blades. Only the cutter can win a coat tonight.
 
 # Bouts
+custom: no_weapons
 name: The Winter Bed
 hour: 14
 host: Mother Tungalag

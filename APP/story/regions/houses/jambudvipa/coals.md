@@ -236,6 +236,7 @@ Persuade the priestess to count the wood under the steps as fuel for today's mea
 + The priestess asks {name} who gave them a meal once when they had nothing to offer in return. If they name that person she will credit the woman with a bowl from the same household. The name will be read to the kings as that of a house with rice to spare. Their grain collectors are sitting on the top step.
 
 # Bouts
+custom: ring_out
 name: The Last Hand on the Wall
 hour: 17
 host: Uncle Palash Dholake

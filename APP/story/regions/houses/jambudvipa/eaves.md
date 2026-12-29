@@ -242,6 +242,7 @@ A shutter in the floor of the lookout opens over the gate. An apprentice in the 
 + Through the open shutter {name} hears a voice from the gate. It belongs to the person they most wanted to see on the day they first left home. The caller starts to tell the story of that parting. If {name} drops the shutter now the whole board will shake. If they keep it open the other candidates will hear how the two of them parted.
 
 # Bouts
+custom: no_qi
 name: Tea for Two
 hour: 15
 host: Tarangini Navik

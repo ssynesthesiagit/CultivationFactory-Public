@@ -57,7 +57,7 @@
     "refused": {"is":"who came back from the sand without the white loops","page":"Back at the well","errands":"ways","at":"The Last Tent"},
     "sectless": {
       "is":"a free hand with qi and no court to claim them","page":"Work for a free hand","errands":"jobs","at":"The Hire Stone","clerk":"Beri","books":"The Song Wall","chamber":"The Clay Room","mates":["Nuru","Tal","Yima"],
-      "bouts":{"name":"The Bucket Fight","at":"The Hire Stone","hour":19,"host":"Beri","comer":"a free hand off the salt road","about":"One bucket hangs between two poles. Get it over your own line while the crowd throws wet rags.","between":"Beri gives them an hour to rub down and get a hot meal"},
+      "bouts":{"custom": "no_qi", "name":"The Bucket Fight","at":"The Hire Stone","hour":19,"host":"Beri","comer":"a free hand off the salt road","about":"One bucket hangs between two poles. Get it over your own line while the crowd throws wet rags.","between":"Beri gives them an hour to rub down and get a hot meal"},
       "sale":{"name":"The Lost Loads","at":"The Hire Stone","hour":22,"host":"Beri","comer":"a free hand off the salt road","about":"Drivers lay out what they found under the dunes. A family that names the contents of a bundle can take it home before the bidding."}
     },
     "disciple": {
@@ -65,7 +65,7 @@
       "wears":"a grey wool coat and a carrying strap with two white loops","gives":"a bowl of hot meal, a bed beside the other bearer and a first class in finding the names of the dead","enters":"ties their strap beside another on the search roll for Rush Well",
       "page":"Disciples of the Home Bearers","errands":"duties","at":"The Return Hall","clerk":"Kirin","books":"The Name Room","chamber":"The Still Grave","mat":"The Paired Beds",
       "costs":{"pill":15,"reading":3,"chamber":10},"pay":{"1":15,"2":45,"3":135},"wants":["books","beasts"],
-      "bouts":{"field":8,"name":"The Two Ends","at":"The Sand Ring","hour":17,"host":"Bala","comer":"a bearer from the long road","healed":true,"about":"Each fighter holds one end of a carrying strap. Get the other over the line or make them let go.","between":"Bala rubs the arms with warm oil and the healers set every hurt right in an hour"},
+      "bouts":{"field":8,"custom": "ring_out", "name":"The Two Ends","at":"The Sand Ring","hour":17,"host":"Bala","comer":"a bearer from the long road","healed":true,"about":"Each fighter holds one end of a carrying strap. Get the other over the line or make them let go.","between":"Bala rubs the arms with warm oil and the healers set every hurt right in an hour"},
       "sale":{"name":"The Return Sale","at":"The Return Hall","hour":20,"host":"Kirin","comer":"a bearer from the long road","about":"Families donate goods that paid for the journey home. The price of each lot goes towards the next search."}
     }
   },

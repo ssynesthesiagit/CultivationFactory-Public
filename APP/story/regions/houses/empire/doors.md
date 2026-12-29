@@ -241,6 +241,7 @@ Pull the back door open against the weight of air trapped in the room. Each pers
 + The person who once hid {name} from pursuers calls from the garden. Now the same men are after them. They beg {name} to let them in and bolt the door from inside for one night. The first pursuer can see the step. If {name} goes out now the man will see exactly where to knock.
 
 # Bouts
+custom: no_qi
 name: After You
 hour: 13
 host: The Man Who Came for Flour

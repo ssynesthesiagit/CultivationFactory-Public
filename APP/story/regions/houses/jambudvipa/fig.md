@@ -233,6 +233,7 @@ Fall with the fruit into the patch of net under the plank that gripped the porte
 + The clerk holding the net is somebody {name} let down once when that person counted on them. He holds out a hand and asks them to trust him this time. He can pull the torn net tight enough for a safe landing. He wants an apology before the whole troop first. The keeper overhead is drawing breath to call their number.
 
 # Bouts
+custom: ring_out
 name: The Hole in the Wedding Span
 hour: 15
 host: Uncle Split Palm

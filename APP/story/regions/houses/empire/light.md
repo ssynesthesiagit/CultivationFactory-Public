@@ -242,6 +242,7 @@ Keep the flame high till the sun clears the water. The wreckers hoist a strip of
 + The light on the water brings back the morning after {name} last sat up all night with somebody. They remember what they meant to say at parting and never said. A boatman below is sailing for that person's home and offers to carry a message if {name} will come down to the first landing before he casts off.
 
 # Bouts
+custom: no_weapons
 name: Knock for the Next Watch
 hour: 6
 host: Captain Gou Shunan

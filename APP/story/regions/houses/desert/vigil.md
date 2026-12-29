@@ -193,6 +193,7 @@ Get her up without leaving the line.
 + The woman asks for news of the old well.
 
 # Bouts
+custom: first_blood
 name: The Guarded Flame
 hour: 20
 host: Ronan

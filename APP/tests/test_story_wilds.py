@@ -543,3 +543,46 @@ def test_somebody_with_nothing_can_live_in_the_wild_and_find_the_way_back(play, 
             if find == "mouth":
                 assert scene.place["name"] in atlas.found(scene)
         assert scene.place["name"] in atlas.plants("empire") and scene.actor["data"]["coin"] > 0  # what they took out there is sold
+
+
+def test_a_ring_loss_in_the_embassy_leaves_the_loser_standing(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"])
+    site = atlas.read("empire", "deep")["The Clay Pipe Embassy"] | {"who": scene.strangers()[0]}
+    with world.saving():
+        at = hidden.lies(scene, site, atlas.spot(scene))
+        world.learns(scene.ids, at)
+    world.bodies.goes = {"won": 1, scene.actor["name"]: {"hp": 4}}
+    seen = play.act(who, "A disciple taps the chalk line.", "TIME | 1 minute\nPERSON | Kuang Ren | a tall disciple, twenty-two | | here\nFIGHT | you | Kuang Ren | bout", kind="errand", text=site["title"])
+    assert "gasping" in seen["fight"]["sign"] and "outer line" in seen["fight"]["call"]
+    assert world.bodies.how["fight_rules"] == ["thin_air", "ring_out"]
+    play.act(who, kind="fight", text="board")
+    assert world.bodies.how["fight_rules"] == ["thin_air", "ring_out"]
+    seen = play.act(who, "One heel touches chalk.", "TIME | 1 minute", kind="fight", text="")
+    assert seen["you"]["hp"] == 4 and not seen["you"]["beaten"]
+
+
+def test_old_stopper_has_one_home_and_one_core_for_the_whole_world(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play, land="jambudvipa")
+    named = {one["build"]["great"]: one for one in beasts.every(world, "jambudvipa").values() if "great" in one["build"]}
+    assert len(named) == 17
+    one = named["old_stopper"]
+    with world.saving():
+        for each in (who["party"], who["player"]):
+            world.change(each, place=one["at_town"])
+    seen = play.act(who, "A ferryman points at the skulls.", "TIME | 1 minute", text="I ask the ferryman about Old Stopper.")
+    assert one["breaks"] in play.asked[-2] and one["breaks"] not in str(seen["roads"])
+    with world.saving():
+        world.learns([who["player"]], one["beast"])
+        world.change(one["beast"], place=one["at_town"])
+    seen = play.act(who, "The white mouths open.", "FIGHT | you | Old Stopper | blood")
+    assert seen["fight"]["names"][1] == "Old Stopper"
+    play.act(who, "It lies still.", "TIME | 1 minute", kind="fight", text="")
+    monkeypatch.setattr(mortal, "check", lambda *_: {"passed": True, "total": 32})
+    play.act(who, "The knife goes in.", "TIME | 1 minute\nGONE | Old Stopper | killed")
+    with world.saving():
+        beasts.goes_on(world, mortal.region("jambudvipa"), world.now // 1440 + 1, list)
+    assert world.thing(one["beast"])["state"] == "dead" and one["title"] not in beasts.ways(gm.Scene(world, who["party"]))
+    assert len(world.things("kind='item' AND holder=? AND name LIKE '%Core of Old Stopper'", who["player"])) == 1

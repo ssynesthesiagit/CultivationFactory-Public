@@ -229,6 +229,7 @@ Greet a prince or princess by the title the footman gives and the Aunt as Your H
 + The Aunt asks {name} to address her as they once addressed the person at home who had the right to forgive them. She wants to hear the words that won a pardon then. The footman has just warned the candidates that the Aunt can take them into service only if they speak her proper title in front of him.
 
 # Bouts
+custom: ring_out
 name: The Right of Ascent
 hour: 15
 host: Zhao Kuan

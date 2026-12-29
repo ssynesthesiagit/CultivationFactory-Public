@@ -240,6 +240,7 @@ Until daylight each candidate must keep the promise they made at the step or per
 + A patient asks {name} what somebody once said to them on a night they thought they would never see morning. Her husband is dying and she wants to know what comfort she can give him. He has asked {name} to let him sleep. A tug on the string will wake him while there is still time to hear her.
 
 # Bouts
+custom: no_weapons
 name: The Turn on the Quilt
 hour: 14
 host: Qiao Xuefen

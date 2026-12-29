@@ -241,6 +241,7 @@ Give one order in the name from the first answer. Say who must carry it out and 
 + In the fire {name} hears the voice of somebody who once turned them away when they begged for help. On the ninth sheet they can order that person to open their house to everyone turned away from the Academy this winter. The fire reminds them who lives there now. It is the one friend who took {name} in.
 
 # Bouts
+custom: plain
 name: The Disputed Reading
 hour: 13
 host: Rector Chai Suyue

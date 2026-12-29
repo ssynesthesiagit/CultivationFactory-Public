@@ -241,6 +241,7 @@ The cook and the prisoner read a charge against the candidate for the way they j
 + {name} remembers a kindness that once changed their life and the person who did it. The clerk says the credit for that kindness would lift them clear of the seat. He asks {name} to name the giver. That person faces judgement tomorrow and will lose the chance to use the credit in their own defence.
 
 # Bouts
+custom: ring_out
 name: The General Assault
 hour: 11
 host: Justice Wei Shun

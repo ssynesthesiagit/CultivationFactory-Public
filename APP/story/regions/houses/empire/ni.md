@@ -240,6 +240,7 @@ Get behind the buffalo and dig its hind feet clear. Then put a shoulder under th
 + From the top of the slip somebody calls {name} by the name they were given at home. The caller brings an offer from the person who most wanted them to stay there. Whatever drove them away has been put right. The caller asks them to step aside and let the herdsmen finish. Beyond the bell the Ni are setting out the tiles on which successful hands surrender their family names.
 
 # Bouts
+custom: ring_out
 name: The Taking of the Bank
 hour: 14
 host: Ni Zhenqiao

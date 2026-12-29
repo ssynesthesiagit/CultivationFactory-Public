@@ -252,7 +252,9 @@ Changes: Once the rafts from Hide Quay move to the shelf, the first course can g
 5 | vaults foul air | The Sling House | 13 20
 Marks: deadly
 Ways: Widows' Cut: climb the spillway. | First Air Door: the bearers insist on a pair with a safety line. | Salt Face: use the high rim of the baths.
-See: Stone couches rise in tiers for ten thousand bathers. A man lies on the bottom step with his cheek in a folded coat. Above him the bearers are tying hooks to the ends of poles.
+Fight: no_fire
+Sign: A bearer lowers a torch into the bad air. It comes back up cold enough to take by the burning end.
+See: Stone couches rise in tiers for ten thousand bathers. A man lies on the bottom step with his cheek in a folded coat. Above him the bearers are tying hooks to the ends of poles. A row of dead lamps marks the edge of the bad air.
 Goes on: The man went down for a copper ring yesterday. The bearers have already lost two of their party trying to get him up. They pay a silver tael for each length of stiff cane brought down.
 Rule: A flame dies at the edge of the bad air. On the first still night it dies at the sixth row. In the wash wind the lowest couch is safe for an hour.
 Under it: A pair of prints on each couch shows where a chair once stood. The plugs under the toes open the drains onto the backs of the pickmen buried in the breach.

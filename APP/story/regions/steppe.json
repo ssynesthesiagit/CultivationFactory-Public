@@ -74,7 +74,7 @@
         "Uncle Buried"
       ],
       "bouts": {
-        "name": "The Held Felt",
+        "custom": "ring_out", "name": "The Held Felt",
         "at": "Downwind",
         "hour": 22,
         "host": "Fire-Keeper Nergui",
@@ -105,7 +105,7 @@
       "mat": "The Colts' Wagon",
       "bouts": {
         "field": 32,
-        "name": "The Ox Floor",
+        "custom": "ring_out", "name": "The Ox Floor",
         "at": "The Ox Floor",
         "hour": 16,
         "host": "Horse-Speaker Bayarma",

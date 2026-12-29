@@ -70,7 +70,7 @@ def _read(text: str) -> dict[str, dict]:
         if "Breath" in notes:
             out[title].update(breath=notes["Breath"].split(" | "), peace=notes["Peace"], grows=notes["Grows"], found=notes["Found"])
         if rooms:
-            out[title].update(whose=notes["Who"], rule=notes["Rule"], rooms=[])
+            out[title].update(whose=notes["Who"], rule=notes["Rule"], fight=notes.get("Fight"), sign=notes.get("Sign"), rooms=[])
             for room in rooms:
                 name, *rows = room.strip().splitlines()
                 out[title]["rooms"].append({"title": name} | {key.lower(): value for key, value in (row.split(": ", 1) for row in rows if row)})

@@ -237,6 +237,7 @@ Either party can ask for the sum again by tracing a circle. When the clerk lifts
 + The clerk remembers a time when {name} was cheated and he stood by and let it happen. Today he offers to lift the sleeve a little at the seller's end to let {name} see whose fingers give the last price. The judge is watching the pair of them and he will lose his post if she catches him. He waits for a nod.
 
 # Bouts
+custom: no_qi
 name: The Price of a Seat
 hour: 15
 host: Sui Snow Grass

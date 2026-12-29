@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cities, cores, courses, dao, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, sagas, spirits, tangles, treasures, vast, veins, war
+from . import dead, afar, beasts, book, cities, cores, courses, dao, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, sagas, spirits, tangles, treasures, vast, veins, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -137,6 +137,9 @@ def go_on(world: World, land: dict, embed) -> None:
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
         families.goes_on(world, land, lived, today)
+        if not world.setting(f"ranges {land['key']}"):
+            beasts.ranges(world, land)
+            world.set(f"ranges {land['key']}", True)
         world.set(lives, today)
 
 
@@ -321,6 +324,8 @@ def stranger(world: World, land: dict, what: str, level: int, age: int, place: i
     town = world.thing(world.town(place))["name"] if place else ""
     taken = [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
     if court := host or powers.host(land["key"], what, town):
+        if re.search(r"\b(watch|patrol|sentry|sentries|watchmen|watchman)\b", what, re.I):
+            return dead.raise_one(world, court, "redcoat_guard", place, name, **more)
         name = name or mortal.called(land, mortal.chance, mortal.chance.choice("fm"), taken)["name"]
         level = level or met(range(1, mortal.realm(court["head"]["level"]) + 2), 1)[0]
         wear = court["standing"]["disciple"]["wears"]
@@ -366,15 +371,27 @@ def _held(world: World, land: dict, day: int) -> None:
         over(world, event["at"], day)
 
 
-def bouts(world: World, land: dict, event: dict, prize: dict, goes: list[dict], at: int) -> None:
+def partners(world, land, event, levels):
+    return comers(world, land, event | {"at": event["at"] + " (partners)"}, levels)
+
+
+def bout_rules(custom: str) -> list[str]:
+    return [] if custom == "plain" else [custom]
+
+
+def bouts(world: World, land: dict, event: dict, prize: dict, goes: list[dict], at: int, paired=()) -> None:
     """Those who are still in it go on against each other until one is left."""
-    afar.begins(world, "bouts", land, world.named(event["at"], "place")["id"], [[[one] for one in goes]], at, prize=prize, event={key: event[key] for key in ("name", "at")})
+    teams = [[one] for one in goes]
+    if event.get("custom") == "two_on_two":
+        for team, partner in zip(teams, paired or partners(world, land, event, list(map(mind.level, goes)))):
+            team.append(partner)
+    afar.begins(world, "bouts", land, world.named(event["at"], "place")["id"], [teams], at, fight_rules=bout_rules(event.get("custom", "plain")), prize=prize, event={key: event[key] for key in ("name", "at")})
 
 
 def won(world: World, land: dict, now: dict, fights: list[dict]) -> None:
     """The last bout of those that no player saw to the end."""
     last = fights[-1]
-    (one,), (other,) = last["sides"][last["on"]], last["sides"][not last["on"]]
+    one, other = last["sides"][last["on"]][0], last["sides"][not last["on"]][0]
     takes(world, world.thing(one["id"]), now["prize"], "bouts", {**now["event"], "foe": other["name"]}, now["at"])
 
 

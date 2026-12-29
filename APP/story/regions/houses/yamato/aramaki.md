@@ -241,6 +241,7 @@ Until noon the old guard tries to draw the candidates off their stones with orde
 + The last inspector orders {name} to step aside for a mounted lord. They remember the last time they disobeyed an order to let a powerful man through and who paid for it afterwards. The inspector offers to spare their neighbour the same punishment if they step down now. The noon shadow still covers their toes.
 
 # Bouts
+custom: no_qi
 name: The Right of Way
 hour: 13
 host: Old Crook Masanari

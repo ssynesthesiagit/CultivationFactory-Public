@@ -236,6 +236,7 @@ On one foot, turn with the flight and hop one place to the left. Each dancer has
 + The dancer next to {name} once gave up a place so that {name} could have it. Now their bow has cracked on the draw. They ask for the bow of {name} to make their one shot. They will hand it straight back. Two bones are still knocking, one much more slowly than the other.
 
 # Bouts
+custom: first_blood
 name: The Turn at Close Quarters
 hour: 17
 host: Togoruu Nandin

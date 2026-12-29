@@ -236,6 +236,7 @@ The candidate must give the long salt call first and the two short notes for a t
 + The first long note brings a face out of the crowd that {name} knows from a parting they regret. That person has hired the same beast to keep a roof over their own family. They ask {name} to let them lead it home before the judge can seize it as proof of the fraud. The sons are lifting the tent for the second call.
 
 # Bouts
+custom: ring_out
 name: The High Load
 hour: 14
 host: Davaan Zambaga

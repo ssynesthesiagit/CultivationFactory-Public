@@ -241,6 +241,7 @@ Pay what was agreed or find somebody willing to pay if the candidate fails. The 
 + The clerk reads out the name of somebody who once stood surety for {name}. They remember the day that person had to pay up for them. The tree will take the same person's word again and let {name} carry the branch away at once. It will send the bill to their old friend tonight unless they find another way to pay.
 
 # Bouts
+custom: ring_out
 name: The Right of Passage
 hour: 11
 host: Lady of the Fallow Deer

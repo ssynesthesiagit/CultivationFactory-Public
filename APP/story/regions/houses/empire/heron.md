@@ -242,6 +242,7 @@ Stay up until mud shows round the post. The ebb carries everything struck at ear
 + The ebb uncovers a knife in the mud below {name}. It has the initials of a friend who once took the blame when they lost it. A shell gatherer will give it back if they tell the whole bank who really lost the knife. Otherwise it goes into her basket for the morning market.
 
 # Bouts
+custom: ring_out
 name: Once Round the Body
 hour: 16
 host: Chao Bent Water

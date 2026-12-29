@@ -233,6 +233,7 @@ Get a rope through a ring under the moving floor and back aboard before the last
 + The diver holding out the last free ring knows {name} from a time when they let somebody else take the blame. She wants to hear them own up before the crew while the musicians still play. If they do, she will hold the ring steady. If they refuse she will let it swing back beneath the rising floor.
 
 # Bouts
+custom: ring_out
 name: The Right to Steer
 hour: 15
 host: Amar Palkhede

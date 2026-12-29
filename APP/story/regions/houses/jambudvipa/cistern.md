@@ -237,6 +237,7 @@ The last three ranks are the queen's bearers, her daughters and the noon queen h
 + The queen asks {name} about a time somebody carried a burden for them without asking a price. If they name the person she will order that person paid out of the money set aside for shade. There is just enough time to tell her the name or to put the carriers' case once more.
 
 # Bouts
+custom: ring_out
 name: The Fight for a Hand of Shade
 hour: 12
 host: Princess First Light on Water

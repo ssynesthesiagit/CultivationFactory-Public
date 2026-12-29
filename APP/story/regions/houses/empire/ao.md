@@ -241,6 +241,7 @@ The guards lower the chains as the flood reaches the highest step. Candidates ha
 + Among the people holding ropes {name} recognises somebody whose help they once refused. That person's rope falls across the bow. They call out that taking it will put {name} under the same obligation they refused before. The boat is drifting past the steps and the next coil is still in a woman's arms.
 
 # Bouts
+custom: ring_out
 name: The Taking of the Dowry Ship
 hour: 15
 host: Ao Pengnian

@@ -236,6 +236,7 @@ The Holder turns first one flake and then the other against the cutter's little 
 + Under the little hammer the flint begins to repeat the last words of somebody {name} loved and lost. The sound comes from a thin edge of stone. The cutter tells them how to set the edge against an ear to hear the whole of it. She needs that edge off before the lamp goes out. Her hand is open for the point.
 
 # Bouts
+custom: first_blood
 name: Antler on Iron
 hour: 16
 host: Khadan Chinbat

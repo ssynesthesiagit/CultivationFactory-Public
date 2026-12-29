@@ -233,6 +233,7 @@ Have the prisoner name his bearer and three witnesses repeat what the judge allo
 + The clerk asks {name} whose hands they would want on their own litter if they died this evening. He knows of somebody they once promised to come back to and offers to send them a message with the court runner. If they speak now their choice will stand for life. If they keep quiet the kilns can claim them like any other stranger who dies here alone.
 
 # Bouts
+custom: no_weapons
 name: Clear the Way
 hour: 16
 host: Rupa Ukhale

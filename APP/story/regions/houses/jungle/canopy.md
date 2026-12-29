@@ -181,6 +181,7 @@ Bring the fruit back before the count.
 + A buyer names a fortune for {name}.
 
 # Bouts
+custom: no_qi
 name: The Falling Round
 hour: 14
 host: Simi

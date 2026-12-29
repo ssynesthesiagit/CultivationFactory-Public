@@ -236,6 +236,7 @@ The pilot dives away from the head as soon as the first nurse has a grip. Keep t
 + A voice under the boards asks {name} to look down. Somebody who once went hungry to feed them lies on a narrow float waiting for a bed. The clerk will hold the next vacancy if {name} calls out a promise to pay before the cot goes up. A year here costs a boatman's whole earnings. Three nurses can hear.
 
 # Bouts
+custom: no_weapons
 name: The Dry Chin
 hour: 13
 host: Split Current

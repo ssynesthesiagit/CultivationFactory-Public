@@ -241,6 +241,7 @@ For each of the last five folds the face goes under water. The count begins when
 + The cold brings back the last drink {name} shared with somebody before they parted in anger. That person's voice comes from the next block now, asking whether they still mean what they said. The cooper is on six. To see who it is {name} must turn against the weight of the hammers. The speaker says they are leaving at ten.
 
 # Bouts
+custom: first_blood
 name: The Cutting of the Aprons
 hour: 14
 host: The Long Bride Misao

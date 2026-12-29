@@ -241,6 +241,7 @@ Seek the last two gifts from members of the fellowship. All six must fit below t
 + A beggar is acting out the day {name} first asked a stranger for help and was turned away. They recognise their own outstretched hand. He offers them the paper his story is written on if they tell the crowd what happened next. If they keep quiet he means to finish with the account he bought from the person who refused them.
 
 # Bouts
+custom: ring_out
 name: Pass the Hat
 hour: 13
 host: The Gentleman at the Back

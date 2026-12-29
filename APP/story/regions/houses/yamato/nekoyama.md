@@ -241,6 +241,7 @@ Ask what would get each candidate out of a sound sleep. Take the answer as a pro
 + Miss Bonito makes the sound of the knock that used to wake {name} when someone at home was ill and needed them in the night. Toraji asks if they would still get up for that knock here. The last person who promised to answer it has spent every night since sitting beside the sleeping lord. He waits to hear if he can go home.
 
 # Bouts
+custom: ring_out
 name: The Right Side Up
 hour: 17
 host: Nekoyama Yuzuru

@@ -241,6 +241,7 @@ Ask the captain to dismiss the crew for the night and say her full name one last
 + In the basin {name} sees their own face at the age when they first wished to be somebody else. The person who made them feel that way is in the crowd. Tsugumi offers to speak to that person for them and say everything they could not say then. To let her speak they must answer once more as the captain and surrender an eye.
 
 # Bouts
+custom: ring_out
 name: The Crossing of the Generations
 hour: 19
 host: Captain Kosode

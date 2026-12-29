@@ -236,6 +236,7 @@ Drive the pin flush before the last turn. Strike when the dancers stamp. If the 
 + As the bride turns, the chain sings a few notes of a song somebody used to sing to {name} when they were afraid. The spirit in the anchor knows the rest. He offers to beat time for them through the sling if he may have that memory of being comforted to keep for himself. The last figure is beginning overhead.
 
 # Bouts
+custom: plain
 name: The Last Two Upright
 hour: 11
 host: Sister Gu Jinlu

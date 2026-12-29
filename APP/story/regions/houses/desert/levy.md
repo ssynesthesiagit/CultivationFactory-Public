@@ -193,6 +193,7 @@ Bring her down before the horn.
 + She wears a coat patched like the one {name} once wore.
 
 # Bouts
+custom: no_weapons
 name: The Last Rung
 hour: 14
 host: Kasa

@@ -236,6 +236,7 @@ At the first call every file must come out under the banner its leader saluted i
 + Just under the banner stands somebody whose good opinion once mattered more to {name} than winning anything. They have come all this way to see the ride and a loose horse has caught its trailing rein round their ankle. They call to {name} to keep going. A groom is running towards them with a knife, a good twenty paces away.
 
 # Bouts
+custom: first_blood
 name: The Short Rein
 hour: 15
 host: Bayanduuren

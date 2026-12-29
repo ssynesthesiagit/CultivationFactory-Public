@@ -240,6 +240,7 @@ On the third night the sleeper must keep enough room to breathe until dawn. At f
 + {name} dreams of the last time somebody asked them to stay and they went away. The tree can carry a message back to that person tonight. It will open the bark wide enough for one sentence, and promises to let {name} hear the answer if they stay inside it past dawn.
 
 # Bouts
+custom: ring_out
 name: The Fall of the Crown
 hour: 14
 host: Ximen Jiufang

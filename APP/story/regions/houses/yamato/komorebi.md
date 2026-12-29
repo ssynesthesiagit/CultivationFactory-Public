@@ -241,6 +241,7 @@ Invite the fox back inside by trade or seat at table. Offering the extra shoes f
 + A guest repeats the words somebody once used to beg {name} to stay at home. They bring news that the same person is waiting across the stream tonight and will leave when the lamps go out. They offer to take {name} there now. Tadayuki is collecting the shoes and anybody who leaves before naming the fox fails.
 
 # Bouts
+custom: ring_out
 name: The Lovely Day for It
 hour: 13
 host: Uncle Rokuhei

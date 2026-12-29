@@ -181,6 +181,7 @@ Turn sideways and leave the full strip clear.
 + The spirit brushes {name}'s hand.
 
 # Bouts
+custom: ring_out
 name: The Two Circles
 hour: 14
 host: Toru

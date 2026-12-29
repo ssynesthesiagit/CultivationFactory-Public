@@ -193,6 +193,7 @@ Free the flag without toppling the stones.
 + The stitches match a coat from home.
 
 # Bouts
+custom: hold_ten
 name: The High Ground
 hour: 16
 host: An Bo

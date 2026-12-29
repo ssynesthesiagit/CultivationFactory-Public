@@ -241,6 +241,7 @@ By first light the cup must be full to the mark and free of ice. Give the sleepe
 + {name} recognises the sleeper as somebody they once kept waiting and remembers why they were late. The sleeper wakes for a moment and asks for a drop of water so they can speak. They want to tell {name} what happened while they waited. The cup is exactly full and dawn is an hour away.
 
 # Bouts
+custom: plain
 name: The Second Half
 hour: 13
 host: Father Clove

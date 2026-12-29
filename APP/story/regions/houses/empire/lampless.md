@@ -241,6 +241,7 @@ Bring both people through in one opening. Feel for the narrow ledge with a bare 
 + A finger traces on {name}'s palm the private sign they once used to promise somebody dear that they would never leave them behind. The follower begs for the answering sign before stepping out. It takes both hands. The gap is narrowing and one hand still holds the cord.
 
 # Bouts
+custom: no_qi
 name: A Dusting
 hour: 21
 host: Miss Black Plum

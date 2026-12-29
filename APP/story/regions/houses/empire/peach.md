@@ -241,6 +241,7 @@ Reach the Weighing Stone before sundown wearing the same hat the monkeys took in
 + The relative who once tried to buy {name} an apprenticeship calls out a price for their hat. It is the exact sum they lacked when the master turned them away. The relative lays the coins on the stone and promises another introduction. To take the money {name} must leave the hat and give up the Toll.
 
 # Bouts
+custom: no_weapons
 name: A Peach Between Cousins
 hour: 10
 host: Elder Three Plums

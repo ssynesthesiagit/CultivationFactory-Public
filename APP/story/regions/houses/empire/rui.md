@@ -239,6 +239,7 @@ Before the fruit is served the Marquis asks each guest to name one kindness they
 + The Marquis asks {name} to give another young person the chance that changed their own life. He names the person who once made that chance possible. A village girl stands up at once to claim the gift. If {name} acknowledges the debt in front of the company the herald will have to explain how the Marquis knows them.
 
 # Bouts
+custom: plain
 name: The Defence of the Carpet
 hour: 14
 host: Rui Boyan

@@ -241,6 +241,7 @@ Tell the mourners who the stranger was and offer the body to the birds. The vult
 + Someone in the crowd starts the mocking little cough that followed {name} the last time they stumbled through a speech in public. A vulture copies it perfectly. The family take it for an insult to their dead and stand to leave. The steward asks {name} to tell them who was laughed at that day and why.
 
 # Bouts
+custom: plain
 name: The Wishbone
 hour: 11
 host: Khen Broad Axe

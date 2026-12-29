@@ -240,6 +240,7 @@ The last three diners stand to embrace each candidate in turn. A candidate must 
 + The last embrace brings back the parting at which {name} most wanted to be asked to stay. The Host sees the change in their face and offers to send for the person they left. His riders leave at the end of the song. To give them the name {name} must turn back towards the stair and risk missing the last chance to touch the chair.
 
 # Bouts
+custom: no_weapons
 name: The Last Bench Standing
 hour: 17
 host: Dugu Hequan

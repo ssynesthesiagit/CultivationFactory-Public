@@ -235,6 +235,7 @@ Bring the cow down to the home trough with both banks intact. The voice is close
 + Somebody on the far bank calls out a promise once made to {name} and still unkept. It is the very person who made it, down in the water with a rustler's hook across their throat. The rustler wants the halter thrown across to him before the next count. If he gets it he can pull the cow straight off the dyke.
 
 # Bouts
+custom: ring_out
 name: The Fight for the Dry Foot
 hour: 15
 host: Shardul Dhangar

@@ -234,6 +234,7 @@ Both hubs must come clear before the driver may put the horse to the cart. Walk 
 + A voice calls {name} by a name they used to answer to at home. Somebody who once asked them to stay has come to watch. The last horse going home is the one between the shafts. The visitor offers them a ride back and the place they once gave up if they will leave the cart where it stands. Qiao is coming to inspect the flour.
 
 # Bouts
+custom: no_weapons
 name: The Ducking
 hour: 14
 host: Mother Hou of the Silt

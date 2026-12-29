@@ -12,6 +12,7 @@ from fractions import Fraction
 from functools import lru_cache
 import json
 from pathlib import Path
+from random import Random
 import re
 
 from creatures import beast
@@ -299,15 +300,38 @@ def _comes(world, land: dict, day: int, old: bool = False, wild: dict | None = N
     (does, shows, breaks), eats = _doings(build), "h" if "divine" in build else kind["eats"]
     speaks, says = dragon or build["animal"] in beast.SPIRITS or build.get("cl", 0) >= SPEAKS, _lines("Dragon Speaks" if dragon else "Speaks")
     wants = SAYS[dragon].format(wants=world.fresh.unheard(says) or dice.choice(says), rules=" ".join(f"{start} {dice.choice(ends)}." for start, ends in dice.sample(spirits.rules(), 2))) if speaks else " It does not speak."
-    place = roads.kept(world, key, title, about, f"{name} | {look[0].upper()}{look[1:]} | {does}{wants} What breaks it: {breaks}", {"level": level, "beast": build, "eats": eats})
-    world.change(place["data"]["keeper"], place=None, about=_said(LIVES, look=f"{look[0].upper()}{look[1:]}", ground=title, town=town))  # nobody sees it who has not gone in after it
-    world.set("beasts", world.setting("beasts", {}) | {title: {
-        "title": title, "land": key, "place": title, "about": about, "level": level, "by": WAYS[country], "at": at if wild else atlas.beside(key, atlas.stands(at, world.now), dice, OUTSIDE, country == "sea"), "hours": 12, "danger": 3, "who": "",
-        "beast": place["data"]["keeper"], "build": build, "name": name, "kind": kind["kind"], "look": look, "eats": eats, "does": does, "shows": shows, "breaks": breaks, "speaks": wants, "town": town, "at_town": _place(world, town, key) if town in cities else world.named(land["start"], "place")["place"],
-        "until": day + _days(STAYS, old), "stirs": day, "deeds": 0, "told": _talk(build), "read": {}}})
+    site = {"title": title, "about": about, "by": WAYS[country], "town": town, "at": at if wild else atlas.beside(key, atlas.stands(at, world.now), dice, OUTSIDE, country == "sea")}
+    one = _settle(world, land, site, name, build, level, look, eats, does, shows, breaks, wants)
+    one.update(until=day + _days(STAYS, old), stirs=day, told=_talk(build))
     if wild:
-        _marked(world, title, ground=wild["title"])
-        return every(world, key)[title]
+        one["ground"] = wild["title"]
+    world.set("beasts", world.setting("beasts", {}) | {title: one})
+    return one
+
+
+def _settle(world, land, site, name, build, level, look, eats, does, shows, breaks, wants):
+    key, title, town = land["key"], site["title"], site["town"]
+    place = roads.kept(world, key, title, site["about"], f"{name} | {look[0].upper()}{look[1:]} | {does}{wants} What breaks it: {breaks}", {"level": level, "beast": build, "eats": eats})
+    world.change(place["data"]["keeper"], place=None, about=_said(LIVES, look=f"{look[0].upper()}{look[1:]}", ground=title, town=town))
+    return site | {"land": key, "place": title, "level": level, "hours": 12, "danger": 3, "who": "",
+                   "beast": place["data"]["keeper"], "build": build, "name": name, "kind": kinds()[build["animal"]]["kind"], "look": look, "eats": eats, "does": does, "shows": shows, "breaks": breaks, "speaks": wants,
+                   "at_town": _place(world, town, key) if town != land["map"]["town"] else world.named(land["start"], "place")["place"], "deeds": 0, "read": {}}
+
+
+def ranges(world, land):
+    """A named beast keeps its ground even when its story has ended."""
+    from . import wilds
+    region, all_ = land["key"], world.setting("beasts", {})
+    for key, row in beast.GREAT.items():
+        if row["land"] != region and not (region == "jambudvipa" and row["land"] == "west"):
+            continue
+        ground, title, sign, tale = _rows("Ranges")[key].split(" | ")
+        wild = wilds.every(region)[ground]
+        site = {"title": title, "ground": ground, "about": sign, "by": wild["by"], "town": wild["town"], "at": atlas.beside(region, wild["at"], Random(key), (5, 35))}
+        build = beast.great_build(key)
+        kind = kinds()[build["animal"]]
+        all_[title] = _settle(world, land, site, row["name"], build, 20, kind["kind"], kind["eats"], sign, wild["about"], tale, "")
+    world.set("beasts", all_)
 
 
 # What it does while nobody looks
@@ -347,7 +371,7 @@ def _frees(world, one: dict, place: dict, day: int) -> None:
 def goes_on(world, land: dict, day: int, able) -> None:
     """One day of all of them. ``able()``: whoever of the people of the land might go after one."""
     key = f"beasts {land['key']}"
-    due, old = world.setting(key), [great(one) for one in every(world, land["key"]).values()]
+    due, old = world.setting(key), [great(one) for one in every(world, land["key"]).values() if "great" not in one["build"]]
     if due is None or day >= due:
         for _ in range(2 * land["beasts"] // 3 if due is None else old.count(False) < land["beasts"]):
             _comes(world, land, day)
@@ -362,6 +386,8 @@ def goes_on(world, land: dict, day: int, able) -> None:
             continue
         if at:  # it had come to look at somebody who has left since
             world.change(one["beast"], place=None)
+        if "great" in one["build"]:
+            continue
         if dead(world, one) or "friend" in one and day >= one["until"]:
             _goes(world, one)
             _frees(world, one, place, day)
@@ -418,12 +444,19 @@ def hunted(world, land: dict, now: dict, fights: list[dict]) -> None:
 
 # Whoever has heard of it
 
+def _local(scene, one: dict) -> bool:
+    """Do the people here live beside the ground of this great beast?"""
+    seat = atlas.called(scene.land["house"], one["town"]).get("at", scene.land["map"]["home"])
+    return "great" in one["build"] and (atlas.where(scene).get("title") == one["title"] or atlas.way(scene.land["key"], seat, atlas.spot(scene)) < 3)
+
+
 def known(scene) -> dict[str, dict]:
     """Those that this character has heard of, or has come upon."""
     world, one, here = scene.world, scene.actor, every(scene.world, scene.land["key"])
     if not here:
         return {}
     heard = {row["thing"] for row in world.rows("SELECT thing FROM knows WHERE who=?1 UNION SELECT thing FROM part JOIN heard ON heard.event=part.event WHERE who=?1", one["id"])}
+    heard.update(each["beast"] for each in here.values() if "great" in each["build"] and each["town"] in one["data"].get("been", ()) or _local(scene, each))
     return {title: each for title, each in here.items() if (each["beast"] in heard or str(one["id"]) in each["read"] or title == scene.place["name"]) and not dead(world, each)}
 
 
@@ -439,6 +472,8 @@ def _read(one: dict, who: dict) -> int:
 
 
 def _says(one: dict, part: int) -> str:
+    if "great" in one["build"] and part == 2:
+        return "The tracks turn back on themselves here. You find the spot where it loses sight of its own trail."
     return (f"{one['look'][0].upper()}{one['look'][1:]}, as strong as somebody at {mortal.rung(one['level'])}.", one["shows"], one["breaks"])[part]
 
 
@@ -505,6 +540,8 @@ def keeps(scene, one: dict, keeper: dict) -> str:
         return _said(DEAD, beast=one["name"])
     if _stilled(one, keeper):
         return _said(STILL, beast=one["name"], about=one["look"], mercy=MERCY[keeper["data"]["eats"]])
+    if "great" in one["build"]:
+        return f"{one['name']} holds this ground. {one['look'].capitalize()}. {one['does']} {MERCY[one['eats']]} Only a local who is asked would know this: {one['breaks']}"
     return _said(KEEPS, beast=one["name"], name=scene.actor["name"], mercy=MERCY[one["eats"]], **{key: one[key] for key in ("does", "breaks", "speaks")}, about=one["look"])
 
 
@@ -571,7 +608,7 @@ def stills(world, who: int) -> None:
 def offers(scene) -> str:
     """One of the four choices, for whoever has read so far."""
     on = _after(scene)
-    return _said(USES, beast=on["is"]["name"], breaks=on["is"]["breaks"]) if on and on["part"] > 1 and _read(on["is"], scene.actor) == len(PARTS) else ""
+    return _said(USES, beast=on["is"]["name"], breaks=on["is"]["breaks"]) if on and "great" not in on["is"]["build"] and on["part"] > 1 and _read(on["is"], scene.actor) == len(PARTS) else ""
 
 
 def on(scene, found: dict) -> dict:
@@ -585,7 +622,7 @@ def over(scene, one: dict) -> int:
     one = world.setting("beasts")[one["title"]]
     kept = not dead(world, one) and world.bond(one["beast"], who["id"]) >= FRIEND
     _happens(world, one, PEACE if kept else RID, world.now // DAY, scene.ids, who=who["name"])
-    if kept:
+    if kept or "great" in one["build"] and not dead(world, one):
         _marked(world, one["title"], friend=who["name"])
     else:
         _goes(world, one)
@@ -602,7 +639,7 @@ def _lot(one: dict, clean: bool = False) -> dict:
 
 
 def _cored(one: dict) -> bool:
-    return "core" not in one["build"] or "divine" in one["build"]
+    return "core" not in one["build"] or "divine" in one["build"] or "great" in one["build"]
 
 
 def _grade(one: dict) -> tuple:
@@ -628,11 +665,12 @@ def page(scene) -> str:
     """For the game master."""
     if scene.leads or scene.stays or not (every_ := ways(scene)):
         return ""
-    name, here = scene.actor["name"], every_.pop(scene.place["name"], None)
+    name, here = scene.actor["name"], every_.pop(atlas.where(scene).get("title"), None)
     has = lambda one: " ".join(_says(one, part) for part in range(_read(one, scene.actor)))
     near = sorted(every_.values(), key=lambda one: atlas.away(scene, one))[:4]
     tells = [f"{one['title']} ({atlas.long(atlas.away(scene, one), scene.land["key"])}), where {one['name']} is, {one['kind']}, for which the people of {one['town']} pay {mortal.coins(_pay(one) * mortal.COINS['GT'])}" for one in near]
-    return "\n".join([*([_said(KNOWN, name=name, all="; ".join(tells))] if tells else []),
+    local = [f"If asked about {one['name']}, {one['kind']}, let somebody from {one['town']} tell this in their own words. {one['breaks']}" for one in (*every_.values(), *([here] if here else [])) if _local(scene, one)]
+    return "\n".join([*local, *([_said(KNOWN, name=name, all="; ".join(tells))] if tells else []),
                       *([_said(EDGE, name=name, ground=here["title"], beast=here["name"], read=f"{name} has read this from its trail: {has(here)}" if has(here) else f"What it is {name} does not know, beyond that people call it {here['kind']}.")] if here else [])])
 
 

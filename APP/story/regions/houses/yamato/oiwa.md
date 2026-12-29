@@ -241,6 +241,7 @@ Push together until the chosen hand fits flat behind the stone. The lightest din
 + Beyond the gap stands somebody {name} once walked away from in the middle of a meal. They have come to finish the quarrel that ended it. They offer to forgive the words {name} used that day if they come and share the first bowl now. The company needs one more heave, and the visitor's litter is already leaving.
 
 # Bouts
+custom: ring_out
 name: The Polite Removal
 hour: 14
 host: Grandmother Feather

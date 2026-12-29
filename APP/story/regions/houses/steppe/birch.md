@@ -236,6 +236,7 @@ The candidate must name the right man and talk the soul down before the fire goe
 + The soul wants {name} to tell it in front of both men about somebody they dearly wanted to come back and what they would have offered for one more day with that person. It believes nobody wants it that badly. The elder brother takes a breath to make an offer of his own. His wife is begging him to leave the herd out of it.
 
 # Bouts
+custom: no_weapons
 name: The Leap of the Hare
 hour: 16
 host: Drummer Sukhgerel

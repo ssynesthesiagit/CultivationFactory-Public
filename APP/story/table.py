@@ -765,7 +765,7 @@ class Table:
                 for ring in now["rings"]:
                     with world.turn:
                         sides = [here for side in ring if (here := [one for one in map(world.thing, side) if one["state"] not in GONE])]  # a fight before this one may have killed somebody
-                        booked = len(sides) > 1 and self._book(land, world.thing(now["place"]), sides, {"caught": now.get("caught", [])}, now["at"], 2)
+                        booked = len(sides) > 1 and self._book(land, world.thing(now["place"]), sides, {"caught": now.get("caught", []), "fight_rules": now.get("fight_rules", [])}, now["at"], 2)
                     fights += booked.result() if booked else []
             except Exception:
                 traceback.print_exc()  # nobody hears of a fight that could not be fought
@@ -949,7 +949,12 @@ class Table:
     def _how(self, scene: gm.Scene, sides: list[list[int]]) -> dict:
         """What else there is to a fight between these sides, if it is the one before the player: who knows nothing of it yet, who is hurt already, who stands by, who changes sides on the way, and the light if the story says more of it than the hour does."""
         now = scene.party["data"].get("fight")
-        return {"caught": now.get("caught", []), "hurt": now.get("hurt", {}), "aside": now.get("aside", []), "turns": fight.torn(scene, now), "light": now.get("light")} if now and sides == now["sides"] else {}
+        how = {"fight_rules": [rule] if (rule := fight.law(scene)) else []}
+        if "ring" in scene.party["data"] or now and now["bout"]:
+            how["fight_rules"].extend(days.bout_rules(great.custom(scene)))
+        if now and sides == now["sides"]:
+            how.update(caught=now.get("caught", []), hurt=now.get("hurt", {}), aside=now.get("aside", []), turns=fight.torn(scene, now), light=now.get("light"))
+        return how
 
     def _book(self, land: dict, place: dict, sides: list[list[dict]], how: dict, at: int, many: int = arena.AT_ONCE) -> Future:
         """The place gets its ground and everybody in a fight their sheet, and then it is fought, ``many`` bouts at a time."""

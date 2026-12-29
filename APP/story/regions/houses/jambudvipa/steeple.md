@@ -233,6 +233,7 @@ The candidate has to swing in and touch the lip at the instant the first cup is 
 + Somebody on the last landing holds out a hand to {name}. It bears the mark of an injury they once saw somebody take for them. The stranger knows the place and the day. They offer to pull {name} close enough to touch the lip in time if they promise before the watch to take the injured person's next turn in danger.
 
 # Bouts
+custom: plain
 name: The Upper Hand
 hour: 14
 host: Rupa Lohana

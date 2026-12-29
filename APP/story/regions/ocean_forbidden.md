@@ -55,7 +55,9 @@ Stop: The handle of the bucket falls against the rim. Three bare stones inland s
 Through: Keep the covered stone between your face and the chips and peel the clay off under water. Or offer the washer a fresh length of felt to lift her end for you.
 Take: A roll worth twenty gold stays soft only if given a share of the drinking water.
 ### The Split Tents | 6
-See: Sailcloth hangs from poles driven into the joints between steps. Inside each tent lies a row of boots with the soles cut away. The last tent still has a floor of stitched leather.
+Fight: east_wind
+Sign: Every strip of sailcloth points east. A man going west leans until his knuckles brush the steps.
+See: Sailcloth hangs from poles driven into the joints between steps. Inside each tent lies a row of boots with the soles cut away. The last tent still has a floor of stitched leather. Every guy rope on the west side has a second rope beside it. On the east the ropes hang loose.
 Stop: The wind snaps each loose end of cloth against stone. The last pole has been driven through the floor by the blows.
 Through: Crawl out along the leather and tie the flaps together with strips of boot. Or wait for the wind to drop and risk losing the wet path back to the tide.
 Take: A tent holds a chart of the flood made by the missing pupils. Their families want the original.
@@ -92,11 +94,15 @@ Stop: The last loaf lies on the near sheet. A fisher who stepped across has both
 Through: Toss a hot bun past the crack and loosen the fisher's shoes while it cools. Or stay on the near side and hook the lump loose with a long oven rake.
 Take: A blue brick buys a year's meals. Carry it in a separate basket away from bare skin.
 ### The Falling Hearths | 8
+Fight: slick_ground
+Sign: A stone lands on the ridge and skids half a mile. Boots get little more purchase.
 See: Black circles mark the ice under a flock of climbing birds. Each bird carries a stone between its feet. The only path without marks runs along a ridge of ice too thin to bear a loaded sledge.
 Stop: A stone falls through the sledge in front. The crack it opens cuts the party off from the cooking fire.
 Through: Push the fire across first on a plank and draw the birds down with fish. Or shed the load and crawl along the ridge under a roof of doubled sealskin.
 Take: One fallen stone holds heat for a week if wrapped at once in the lining of a coat.
 ### The Black Lines | 13
+Fight: slick_ground
+Sign: Oil beads up through the ice. The first step sends both feet sliding apart.
 See: Seven trails of oil lie under clear ice. In the nearest a man's mitten moves slowly from side to side. The fingers point at a square of rough ice exactly the size of a hatch.
 Stop: The ships are still rising under the ice. Opening one hatch lets the oil out and the whole ship jumps up.
 Through: Scuttle the empty end first through a hole wide enough for a spear. Or tie the hatch to a distant mast and haul from the far side of a lane.
