@@ -11,7 +11,7 @@ from itertools import product, combinations
 
 from . import phasing
 from .gate2_runtime_models import Position
-from .space import point
+from .space import heights, point, room, touching
 from .read_queries import memo, pure, shared_query
 from .passage_routes import Reachability, Resources, extend_cost, path_cost, reachable as receipt_routes
 from .creature_passage import geometry, own_grid
@@ -19,7 +19,7 @@ from .movement_costs import approach_surcharge, elevation_surcharge, nearness_pr
 from .movement_speeds import grant_basis, has_swim_speed
 from .posture import walking_extra
 from .roof_movement import Climber, profile as climbing_profile, step_allowed as climb_step
-from .spatial_areas import difficult_at
+from .spatial_areas import difficult_at, rough_areas
 from .swimming import in_water, surcharge as swimming_surcharge
 from .zones import current_inside_grants
 
@@ -435,7 +435,7 @@ class Steps:
 
     def __init__(self, engine, actor, difficult=None, passage_difficult=None):
         self.engine, self.actor, self.difficult = engine, actor, difficult
-        self.climber, self.rough, self.flat = Climber(engine, actor), {}, {}
+        self.climber, self.rough, self.flat, self.shape = Climber(engine, actor), {}, {}, None
         if passage_difficult is not None:
             self.passage_difficult = passage_difficult
 
@@ -443,6 +443,10 @@ class Steps:
     def passage_difficult(self):
         from .creature_passage import volume_geometry
         return volume_geometry(self.engine, self.actor)[1]
+
+    @cached_property
+    def areas(self):
+        return rough_areas(self.engine, self.actor)[1]
 
     @cached_property
     def ground(self):
@@ -471,13 +475,20 @@ class Steps:
             mode = 'swim'
         return _medium_payer(self.engine, self.actor, mode)
 
+    def crowded(self, destination):
+        """Whether its body would brush a creature it may pass only with difficulty."""
+        footprint, anchor = self.engine._space(self.actor, destination)
+        if footprint is not self.shape:
+            self.shape, self.brushes = footprint, touching(footprint, lambda square, marks=heights(self.passage_difficult): marks.get(square, 0))
+        return self.brushes(point(anchor))
+
     def rough_air(self, destination):
         """Whether a square entered off the ground costs double."""
         found = self.rough.get(destination)
         if found is None:
             engine, actor = self.engine, self.actor
-            found = self.rough[destination] = bool(difficult_at(engine, actor, destination)
-                or self.passage_difficult and not self.passage_difficult.isdisjoint(engine._actor_volume(actor, destination))
+            found = self.rough[destination] = bool(self.areas and difficult_at(engine, actor, destination)
+                or self.passage_difficult and self.crowded(destination)
                 or self.phases and phasing.solid(engine, actor, destination))
         return found
 
@@ -655,17 +666,18 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     # A drop walks level to the edge of a roof. Only those quotes can need a tie broken.
     drops = bool(actor.position.z and engine.grid.roof_surfaces)
     need_paths = not prices_only or drops
-    legal = {}
+    legal, crossed = {}, room(movement_grid, footprint, occupied, ceiling)
     def fits(cell):
         cell = cell[:3]
         if cell not in legal:
-            legal[cell] = (0 <= cell[2] <= ceiling and movement_grid.volume_legal(cell, footprint=footprint, occupied_cells=occupied))
+            legal[cell] = 0 <= cell[2] <= ceiling and crossed(cell)
         return legal[cell]
     # A strike can require a low landing without limiting the height of the route.
     # Find the possible stops, not just the squares the mover can pass through.
     check_stop = stand_grid is not movement_grid or endpoint_occupied != occupied
+    free = room(stand_grid, footprint, endpoint_occupied, ceiling)
     def can_stop(cell):
-        return not check_stop or stand_grid.volume_legal(cell[:3], footprint=footprint, occupied_cells=endpoint_occupied)
+        return not check_stop or free(cell[:3])
 
     landings = None
     if flight_end_z is not None and flight_end_z < ceiling and crossing is None:

@@ -329,7 +329,7 @@ def difficult_at(engine, actor, destination):
                 lambda: (actor, _difficult_at(engine, actor, destination)))[1]
 
 
-def _rough_areas(engine, actor):
+def rough_areas(engine, actor):
     """The areas whose ground is difficult for this creature, and the squares it is excused on. An area with a height of
     its own may judge the creature by where it stands, so those are asked again at each square."""
     from . import zones
@@ -350,7 +350,7 @@ def _rough_areas(engine, actor):
 
 def _difficult_at(engine, actor, destination):
     from . import zones
-    excused, areas = _rough_areas(engine, actor)
+    excused, areas = rough_areas(engine, actor)
     if (destination.x, destination.y) in excused:
         return False
     return any(zone_contains(engine, actor, zone, at=destination)
