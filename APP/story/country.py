@@ -175,7 +175,7 @@ def _base(seed, land, key, kind=""):
     level = min(dice.randrange(1, 13), dice.randrange(1, 13)) if dice.random() < .18 else 0
     chief = dict(name=head, age=dice.randint(22, 82), level=level, path=dice.choices(list(walks), walks.values())[0] if level else "")
     under = dice.sample(row["under"], 1 + int(len(row["under"]) > 1 and dice.random() < .25))
-    return dict(site=list(key), land=land, at=at, kind=kind or row["kind"], ground=soil, road=road, souls=souls, head=chief if souls else {},
+    return dict(site=list(key), land=land, at=at, kind=row["kind"], ground=soil, road=road, souls=souls, head=chief if souls else {},
                 under=under, bad=row["bad"], **{field: dice.choice(row[field]).rstrip(".") for field in ("lives", "looks", "lacks", "rule", "strange", "trouble")})
 
 

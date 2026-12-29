@@ -62,7 +62,7 @@ def begin(world: World, land: dict) -> None:
 
 def born(world: World, everybody: list[dict], embed) -> None:
     """Whoever is new among them gets a life of their own, and now and then a treasure that they carry. Whoever was shaken may be somebody else now."""
-    new, shaken = [one for one in everybody if "being" not in one["data"]], [one for one in everybody if "shaken" in one["data"]]
+    new, shaken = [one for one in everybody if "being" not in one["data"] and "file" not in one["data"]], [one for one in everybody if "shaken" in one["data"]]
     if not new + shaken:
         return
     others = mind.lived(world)
@@ -132,7 +132,7 @@ def go_on(world: World, land: dict, embed) -> None:
 
 def people(world: World, land: dict) -> list[dict]:
     """Everybody alive in this land who has a name of their own and somewhere to be. A beast is nobody, and whoever rules a house has no part in what goes on by itself."""
-    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL AND json_extract(data,'$.rules') IS NULL AND json_extract(data,'$.visitor') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
+    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL AND json_extract(data,'$.file') IS NULL AND json_extract(data,'$.rules') IS NULL AND json_extract(data,'$.visitor') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
 def _comes(world: World, land: dict, at: int, town) -> None:
@@ -307,9 +307,17 @@ def comers(world: World, land: dict, event: dict, levels: list[int]) -> list[dic
     return out
 
 
-def stranger(world: World, land: dict, what: str, level: int, age: int, place: int | None = None, **more) -> dict:
+def stranger(world: World, land: dict, what: str, level: int, age: int, place: int | None = None, *, host=None, name="", hidden="", **more) -> dict:
     """Somebody new, who stays in the world from now on."""
-    name, words = mortal.stranger(mortal.chance, land, [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")], age, world.thing(world.town(place))["name"] if place else "")
+    town = world.thing(world.town(place))["name"] if place else ""
+    taken = [row["name"] for row in world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
+    if court := host or powers.host(land["key"], what, town):
+        name = name or mortal.called(land, mortal.chance, mortal.chance.choice("fm"), taken)["name"]
+        level = level or met(range(1, mortal.realm(court["head"]["level"]) + 2), 1)[0]
+        wear = court["standing"]["disciple"]["wears"]
+        words = f"{what.removesuffix(', cultivator').rstrip('.')}. One of the dead of the {court['sect']}, in {wear}. Dry skin drawn tight across the teeth. Silent, following the living keeper, defending itself if left without orders."
+        return world.thing(world.add("person", name, words, hidden=hidden, place=place, region=land["key"], data={"is": "salted_dead", "file": court["sect"], "level": level, "dao": "Way of Death", **more}))
+    name, words = mortal.stranger(mortal.chance, land, taken, age, town)
     if (kin := words.partition(" ")[0]) in peoples.beast.PEOPLES:
         more["is"] = kin
     if level and peoples.HOUSE.search(words) and mortal.chance.random() < 1 / 2:

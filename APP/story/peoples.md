@@ -241,3 +241,21 @@ whoever else lives in that land.
 ## 30 | Half-Spirit | half-spirit {who}
 - has a second pair of eyes that open only under water
 - waits for a mussel on the wrist to taste each cup first
+
+# desert
+## 8 | Half-Spirit | half-spirit {who}
+- a second shadow that points towards the nearest well
+- fine red gravel caught in the folds of the ears
+- the sound of a full jar when a knuckle taps the breastbone
+## 3 | Yao | yao {who}
+- a sand cat's tufted ears showing through two slits in a wool hood
+- a camel's split lip and two rows of eyelashes
+- small white pear flowers growing along the parting of the hair
+## 2 | Walking Spirit | walking spirit in the body of a {who}
+- once a gust across the salt beds, wearing the coat a cutter left out for it
+- once the shade beneath a rib, with a body grown round a child's gift of a stool
+- once the water in a blind spring, keeping the cup the first digger lowered
+## 1 | Naga | naga {who}
+- pale scales under the chin and a little bag of wet clay at the belt
+- a black forked tongue that tastes the wind before a storm
+- copper scales showing between the fingers of a pair of wool mittens

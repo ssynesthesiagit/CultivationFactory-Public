@@ -274,7 +274,7 @@ def test_every_background_draws_a_complete_mortal():
         assert life["abilities"] == {key: score + 2 * (key == life["rise"]) for key, score in life["bought"].items()} and mortal.raised_by(life) == {life["rise"]: 2}
         two = {key: score + (key in life["rises"][:2]) for key, score in life["bought"].items()}
         assert sorted(mortal.raised_by({**life, "abilities": two}).values()) in ([1, 1], [2])  # the same scores can sometimes be had both ways
-        assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and (life["coin"] == 0 if land == "ocean" else life["coin"] > 0)
+        assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and (life["coin"] == 0 if land in ("ocean", "desert") else life["coin"] > 0)
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
         fits = mortal.births(land, past["name"])
         assert life["kin"] and "{" not in life["kin"] and len({life["name"].split()[-1], *life["kin_names"]}) == 1 + len(life["kin_names"]) and life["home"] in [one[0] for one in fits["home"]] and life["reason"] in [one[0] for one in fits["reason"]]
@@ -1150,7 +1150,7 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert seen["standing"]["merit"] == merit - 2 and seen["place"]["in"] == "Baizha"  # from the town below, the board is as near as from the terraces
     assert (duty := seen["standing"]["board"][0]["title"]) in play.asked[-3]  # the game master knows what is on the board
     assert play.act(who, "The way there.", "TIME | 1 hour", text=f"I sign for this one: {duty}.")["standing"]["errand"]["title"] == duty
-    seen = play.act(who, "You turn back.", "TIME | 1 hour\nLEFT | went home")
+    seen = play.act(who, "You turn back.", "TIME | 1 hour\nGO | Merit Hall\nLEFT | went home")
     assert seen["standing"]["merit"] == merit - 2 and not seen["standing"]["errand"]
     scene = gm.Scene(world, who["party"], who["player"])
     with world.saving():
@@ -1184,6 +1184,9 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
         roads_, cities, sheet = atlas.read(land, "roads"), atlas.read(land, "cities"), mortal.region(land)["map"]
         assert len(cities) >= 10 and not roads_.keys() & cities.keys() and set(sheet["painted"]) <= roads_.keys() | cities.keys() and sheet["lost"].keys() <= roads_.keys()
         assert all(0 < share < 100 for one in (*roads_.values(), *cities.values(), *halls.every(land).values()) for share in one["at"])
+        if lanes.every(land):
+            assert lanes.every(land).keys() == atlas.towns(land).keys()
+    assert {key for key in mortal.LANDS if "desert" in mortal.region(key)["crossings"]} == mortal.region("desert")["crossings"].keys() == {"empire", "steppe", "jambudvipa"}
     who, world = disciple(play, merit=42, coin=1000)
     seen = play.game.view(who["party"], who["player"])
     assert not seen["map"]["charted"] and {"Baizha", "Xiazhou"} < {one["title"] for one in seen["cities"]} and all(one["days"] <= atlas.NEAR or one["house"]["size"] in ("great", "vast") for one in seen["cities"]) and "has no map of the land" in play.asked[-2]
@@ -2372,7 +2375,7 @@ def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypat
     old = view()["arts"]["method"]["name"]
     assert does("train", going, False)["arts"]["method"]["name"] == old and now()["shut"].startswith("Not before") and world.thing(who["player"])["data"]["worn"] == 1
     with world.saving():
-        world.change(who["player"], data={**world.thing(who["player"])["data"], "turns": world.now})
+        world.set("clock", world.thing(who["player"])["data"]["turns"])  # a week until another try, and a fresh shelf
     assert does("train", going, True)["arts"]["method"]["name"] == dao.methods()["METHOD-003"]["name"] != old and now()["shut"] == "It is the one that carries you now."
     assert len([ware for ware in view()["standing"]["shelf"] if ware["name"].startswith("Fair Copy of ")]) >= 3  # now and then a version of a Way as well
 
@@ -4126,6 +4129,7 @@ def test_a_gate_opens_to_juniors_and_shuts_with_them_inside(play, monkeypatch):
 
 def test_a_smuggler_gets_past_a_patrol_and_a_gate_or_loses_the_load(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(mind, "toward", lambda *_: 1)  # the people on the quay let the smuggler get as far as the patrol
     who, world = disciple(play, land="jambudvipa", trial="sectless", coin=5000)
     scene = lambda: gm.Scene(world, who["party"], who["player"])
     monkeypatch.setattr(walls, "hours", lambda *_: [comes])
@@ -4404,6 +4408,95 @@ def test_the_southern_ocean_opens_in_an_older_world(play, monkeypatch, tmp_path)
         seen = play.act(who, "Land ahead.", "TIME | 1 minute", "The voyage.", kind="cross", text=mortal.region(land)["crossings"][to]["title"])
         assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
     assert seen["you"]["trial"] == "disciple"
+
+
+def test_a_bearer_buys_a_well_song_and_comes_home_by_another(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    who, world = play.born(land="desert"), play.game.world
+    view = lambda: play.game.view(who["party"], who["player"])
+    assert view()["you"]["coin"] == 0 and len(view()["you"]["items"]) == 3
+    assert "Rush Well" in world.thing(who["player"])["data"]["home"]
+    charts(world, who, "desert")
+    assert not any(town["title"] == "Ash Orchard" for town in view()["cities"])
+    seen = play.act(who, "Two bearers.", "TIME | 1 minute", kind="climb")
+    assert seen["hour"] == 18
+    for _ in range(trial.EVENTS):
+        seen = play.act(who, "We cross.", "The next bend.", "TIME | 1 minute", text="I squeeze her wrist and point away from the call.")
+    assert seen["hour"] == 5 and seen["you"]["trial"] == "weighing"
+    seen = play.ways(who, "Way of Air | You did it.\nWay of Water | You did it.")
+    seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Air", seen["offer"]["ways"][0]["paths"][0], "option_a"))
+    with world.saving():
+        world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 12000})
+    go = lambda title: play.act(who, "The road.", "TIME | 1 minute", kind="travel", text=title)
+    seen = go("Copper Shade" + atlas.CARAVAN)
+    assert seen["place"]["name"] == "Copper Shade"
+    coin = seen["you"]["coin"]
+    seen = play.act(who, "Ramu sings the road to Ash Orchard.", "TIME | 5 minutes\nLANE | Ash Orchard | you | pilot", text="I pay Ramu nine gold and promise him a cutting.")
+    assert seen["you"]["coin"] == coin - 900
+    assert {row["name"]: row["about"] for row in seen["lanes"]}["Ash Orchard"] == lanes.every("desert")["Ash Orchard"]["Road"]
+    orchard = next(town for town in seen["cities"] if town["title"] == "Ash Orchard")
+    assert {way["how"] for way in orchard["ways"]} == {"", atlas.WALKS}
+    for title, how, deed in (("Ash Orchard", atlas.WALKS, "I lie low and dig by the outer pear."), ("Tamar Well", "", "I lead the camel round the quiet side.")):
+        assert go(title + how)["stays"]
+        seen = play.act(who, "SAFE", "The well.", "TIME | 1 minute", text=deed)
+        assert next(town["title"] for town in seen["cities"] if town["here"]) == title
+        assert lanes.skins((scene := gm.Scene(world, who["party"])), scene.actor)["data"]["water"] == 1
+
+
+def test_the_caravan_crosses_aras_in_an_older_world(play, monkeypatch, tmp_path):
+    folder = tmp_path / "before"
+    folder.mkdir()
+    with monkeypatch.context() as old:
+        old.setattr(mortal, "LANDS", mortal.LANDS[:-1])
+        play.game = table.Table(folder, Sheets(folder))
+        begun()
+        who, world = disciple(play, land="steppe")
+        assert not world.named("Tamar Well", "place") and world.setting("lived desert") is None
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    play.game = table.Table(folder, world.bodies)
+    begun()
+    world = play.game.world
+    assert world.setting("lived desert") == world.now // gm.DAY
+    for land, to in (("steppe", "desert"), ("desert", "jambudvipa")):
+        title, start = mortal.region(land)["crossings"][to]["title"], world.now // gm.DAY
+        shown = next(way["days"] for way in play.game.view(who["party"], who["player"])["crossings"] if way["title"] == title)
+        seen = play.act(who, "A train.", "TIME | 1 minute", "A long road.", kind="cross", text=title)
+        assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
+        assert world.now // gm.DAY - start == shown >= atlas.days(atlas.over(land, to), atlas.TRAIN) >= 14
+        assert seen["you"]["trial"] == "sectless" and world.thing(who["player"])["data"]["trial"] == "disciple"
+
+
+def test_the_guard_at_seven_jars_is_one_of_the_dead(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(days, "met", lambda rungs, many: [rungs[0]] * many)
+    who, world = disciple(play, land="desert", coin=10000)
+    town = atlas.towns("desert")
+    assert {town[name]["house"] for name in powers.hosts("desert")} == {"Water Court", "Court of the Breach", "Court of Weights", "Court of the Vigil", "Court of Standards"}
+    wall = walls.gate(atlas.seats("desert")["Seven Jars"])
+    assert walls.shut(wall, 12 * gm.HOUR) and not walls.shut(wall, 18 * gm.HOUR)
+    charts(world, who, "desert")
+    seen = play.act(who, "The jars.", "TIME | 1 minute", kind="travel", text="Seven Jars" + atlas.CARAVAN)
+    assert seen["place"]["name"] == "Seven Jars"
+    seen = play.act(who, "A guard bars the stair.", "TIME | 1 minute\nFIGHT | you | the gate guard | bout", text="I ask the keeper to try me against his guard.")
+    guard = world.thing(world.thing(who["party"])["data"]["fight"]["sides"][1][0])
+    frame = body.frame(guard)
+    assert frame["animal"] == "salted_dead" and frame["cl"] == fight.level(guard) > 0
+    seen = play.act(who, "The guard drops the pole.", "TIME | 1 minute", kind="fight", text="")
+    assert not seen["fight"] and guard["name"] in world.bodies.fights[-1][1]
+    seen = play.act(who, "The skins are gone.", "TIME | 1 minute\nGONE | Water skins | stolen")
+    scene = gm.Scene(world, who["party"])
+    assert not lanes.skins(scene, scene.actor)
+    far = atlas.days(atlas.away(scene, town["Eren"]), atlas.CAMEL)
+    with world.saving():
+        world.set("clock", (285 - far + 1) * gm.DAY + 18 * gm.HOUR)  # the wind through the bones at Long Dark
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    seen = play.act(who, "The wind calls.", "TIME | 1 minute", kind="travel", text="Eren")
+    assert seen["stays"] and world.thing(who["party"])["data"]["passage"]["peril"]
+    notes = [line["text"] for line in seen["lines"] if line["kind"] == "note"]
+    assert world.now // gm.DAY == 285 and f"−{mortal.coins(atlas.FARE * far)} for the passage" in notes and f"−{far + 1} CC for water" in notes
+    seen = play.act(who, "SAFE", "We turn away.", "TIME | 1 minute", text="I take his wrist, close the wax and point to the quiet side.")
+    assert seen["place"]["name"] == "Eren" and not seen["stays"]
 
 
 def seed_country(world, seed):
@@ -4919,3 +5012,23 @@ def test_two_parties_hear_different_accounts_but_share_one_fate_for_the_district
         a.save([["TANGLE", "0", "1"]], [])
         ended = tangles.districts(world, "empire")[title]
         assert ended["end"] == 2 and ended["by"] == right["player"]
+
+
+def test_a_night_walk_from_the_well_and_two_sleeps_in_the_open(play, monkeypatch):
+    from story import lanes, tangles
+    who, world = disciple(play, land="desert", coin=30)
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    with world.saving():
+        world.seed, world.country = 13, {}
+        world.set("country seed", world.seed)
+        world.set("districts desert", tangles._lay(world, "desert", world.now // gm.DAY))
+        world.set("clock", world.now // gm.DAY * gm.DAY + 12 * gm.HOUR)
+    start = world.now
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    seen = play.act(who, "YES", "They reach a hollow.", "TIME | 1 minute", text="I walk southwest for one day.")
+    assert world.now == start + 14 * gm.HOUR and seen["you"]["coin"] == 28
+    assert scene().place["data"]["camp"] and lanes.skins(scene(), scene().actor)["data"]["water"] == 1
+    play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
+    assert not lanes.skins(scene(), scene().actor) and not scene().actor["data"].get("worn")
+    play.act(who, "A dry mouth.", "TIME | 1 minute", kind="sleep")
+    assert scene().actor["data"]["worn"] == 1 and scene().actor["data"]["coin"] == 28

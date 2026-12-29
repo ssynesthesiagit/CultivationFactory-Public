@@ -369,10 +369,10 @@ test('Escape and the visible Cancel button both decline a cancellable square cho
   // The real cancel chain, loaded from source: cancelMapPick -> cancelAbilityChoice -> cancelTargeting, plus hint.
   const chain = ['cancelTargeting', 'abilityChoiceActive', 'abilityReserved', 'releaseMapPick', 'cancelAbilityChoice', 'cancelMapPick', 'hint']
     .map(name => functionSource(name, source)).join('\n');
-  const stubs = 'const renderShapePanel = () => {}, renderActionBar = () => {}, renderHighlights = () => {}, closeChoice = () => {};';
+  const stubs = 'const phone = {on: false}, objectById = () => null, renderShapePanel = () => {}, renderActionBar = () => {}, renderHighlights = () => {}, closeChoice = () => {};';
   for (const gesture of ['escape', 'button']) {
     const doc = installDOM('<button id="target"></button><div id="ttHint"></div>');
-    const replies = [], app = {mapPick: {allow_decline: true, close: value => replies.push(value)}};
+    const replies = [], app = {mapPick: {prompt: {choice: {options: [{cell: {x: 1, y: 1}}]}}, allow_decline: true, close: value => replies.push(value)}};
     const hint = new Function('document', 'app', 'currentViewer', '$', 'escapeHtml',
       stubs + '\n' + chain + '\n' + handler + '\nreturn hint;')(
         doc, app, () => ({ready: true}), selector => doc.querySelector(selector), String);

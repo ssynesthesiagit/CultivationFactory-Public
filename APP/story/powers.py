@@ -47,6 +47,8 @@ WARNS = """({name} goes to the {other} in {town} and tells them what is behind s
 Write how {name} gets as far as somebody who can decide something there, how this one at first does not want to believe it, and which of the things that {name} has found turns them round. Then what they do about it within the hour, so that it comes to nothing. What people will say of it: {end} The {other} pay {pays}, and would be glad if nobody heard who it was that had to tell them. Somebody who works for the {one} has seen {name} go in. Stop before {name}, who is "you", says or does anything more.)"""
 HELPS = """({name} goes to those who see to it for the {one} in {town}, says that they know what is behind {title}, and offers to help. This is what {name} has found: {known} And this is all of it: {truth}
 Write whom {name} finds there, how this one first reckons up what it would cost to have {name} disappear instead, and what they then ask of {name}: one small thing that fits into what they are doing, and that {name} sees to within the hour. With that it works. What people will say of it: {end} The {one} pay {pays}, and shake hands on never having met. Somebody who works for the {other} has seen {name} there. Stop before {name}, who is "you", says or does anything more.)"""
+FILE = "The {house} use the dead for their porters, guards, escorts and troops. A file follows a living keeper within sixty feet. The bodies never speak or bargain. Without orders they defend themselves. Name the keeper separately."
+SOLDIER = re.compile(r"\b(guards?|sentr(?:y|ies)|escorts?|porters?|soldiers?|troops?|watchm[ae]n|carriers?|diggers?|builders?|patrol|file|army|corpses?|undead|dead(?= of |$))\b", re.I)
 FIGHTER = "One of the best of the {house}, from {town}"
 HAND = "Does what has to be done for the {house}"
 HATES = {True: "helped to do this to the {house}: {title}", False: "gave away what the {house} were doing: {title}"}
@@ -89,6 +91,27 @@ def _ties(region: str) -> dict[str, str]:
 def ties(world, region: str) -> dict[str, str]:
     """What two towns are to each other today: "friend", "foe", "war" or nothing."""
     return _ties(region) | _turned(world, region)["ties"]
+
+
+@lru_cache(maxsize=None)
+def hosts(region):
+    """Courts whose state labour and armed files are made up of the dead."""
+    return {house["map"]["town"]: house for key in houses.every(region) if (house := mortal.region(key)).get("hosts") == "dead"}
+
+
+def host(region, what, town="", ranks=False):
+    courts = hosts(region)
+    if not courts:
+        return
+    role = SOLDIER.search(what)
+    if not (ranks or role) or re.search(r"\b(keepers?|masters?|leaders?|living)\b", what[:role.start()] if role else what, re.I):
+        return
+    low = what.lower()
+    for seat, house in courts.items():
+        if house["sect"].lower() in low or seat.lower() in low or role and town == house["sect"]:
+            return house
+    if role:
+        return courts.get(town.removeprefix(atlas.OUTSIDE))
 
 
 def ruler(world, region: str, town: str) -> dict:
@@ -331,7 +354,7 @@ def _battle(world, land: dict, strife: dict, at: int) -> None:
         best[side] = [one for one in best[side] if not world.thing(one)["state"]]
         while len(best[side]) < war.KNOT:
             level = days.met(range(1, 4), 1)[0] + (levels[side] > levels[not side])
-            best[side].append(days.stranger(world, land, FIGHTER.format(house=towns(key)[town]["house"], town=town), *war._like(level))["id"])
+            best[side].append(days.stranger(world, land, FIGHTER.format(house=towns(key)[town]["house"], town=town), *war._like(level), host=hosts(key).get(town))["id"])
     world.change(strife["id"], data=strife["data"])
     afar.begins(world, "clash", land, strife["place"], [[[world.thing(one) for one in side] for side in best]], at, strife=strife["id"])
 
@@ -467,7 +490,7 @@ def page(scene) -> str:
     lately = [] if spot == scene.place["id"] else world.notes(spot, "fact", 3)
     known = lambda plot: f"this much of it: {found}" if (found := mysteries.known(scene, plot)) else "nothing of it"
     plots = near(scene)
-    return PAGE.format(town=town, name=name, who=RULES.format(**one, rung=mortal.rung(one["level"])) + (WANTS.format(**one) if one["wants"] else ""), serves=SERVES.format(house=one["house"], lord=towns(key)[lord]["house"], town=lord) if lord else "", lives=one["lives"],
+    return PAGE.format(town=town, name=name, who=RULES.format(**one, rung=mortal.rung(one["level"])) + (WANTS.format(**one) if one["wants"] else ""), serves=SERVES.format(house=one["house"], lord=towns(key)[lord]["house"], town=lord) if lord else "", lives=one["lives"] + (" " + FILE.format(**one) if town in hosts(key) else ""),
                        under=one["under"], crimes=one["crimes"], behind=f"Secret: {one['behind']}", office=office, terms=" ".join(_terms(world, key, town, True)), lately=f" What has changed there lately: {' '.join(f'{fact.rstrip('.')}.' for fact in lately)}" if lately else "",
                        rich=cities.page(scene, town, plots), schemes="".join(SCHEME.format(truth=plot["hidden"], signs=plot["about"], name=name, known=f"{known(plot)}{'' if known(plot).endswith('.') else '.'}") for plot in plots))
 

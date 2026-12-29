@@ -110,6 +110,8 @@ def _close(scene, war: dict) -> list[dict]:
 
 def _beside(scene, war: dict, levels: list[int], but: list[int]) -> list[dict]:
     """Whoever steps up on this side: from the town, or from the crowd that the character came with."""
+    if "why" in war and scene.land.get("hosts") == "dead":
+        return [_come(scene, f"Soldier of the {scene.land['sect']}", level) for level in levels]
     if "why" in war:
         return standing.company(scene, levels, but=but, friends=True)
     return [_come(scene, war["mine"], level) for level in levels if war["mine"]]
@@ -117,7 +119,7 @@ def _beside(scene, war: dict, levels: list[int], but: list[int]) -> list[dict]:
 
 def _come(scene, what: str, level: int) -> dict:
     """One of many, and they fight like it (``crowd``)."""
-    return scene.stranger(what, *_like(level), crowd=True)
+    return scene.stranger(what, *_like(level), host=powers.host(scene.land["key"], what, ranks=True), crowd=True)
 
 
 def _like(level: int) -> tuple[int, int]:
@@ -156,8 +158,11 @@ def begins(scene, ours: list[str], theirs: list[str]) -> str:
     world, one, place = scene.world, scene.actor, scene.place
     few = lambda side: [part for part in side if fight.count(part) <= fight.SIDE]
     crowd = lambda side: next((fight.CROWD.match(part)[2] for part in side if part not in few(side)), "")
-    rank = lambda what: mind.level({"name": "", "about": f"{fight.one_of(what)}, aged 20", "data": {}}) if what else 0
-    if not (they := crowd(theirs)) or not rank(they) or mortal.realm(rank(they)) != mortal.realm(one["body"]["level"]):
+    def rank(what):
+        if powers.host(scene.land["key"], what, powers._here(scene), True):
+            return one["body"]["level"]
+        return mind.level({"name": "", "about": f"{fight.one_of(what)}, aged 20", "data": {}})
+    if not (they := crowd(theirs)) or not (level := rank(they)) or mortal.realm(level) != mortal.realm(one["body"]["level"]):
         return ""
     friends, known = ([each for each in fight.ready(scene, fight.side(scene, few(side))) if each is not one] for side in (ours, theirs))
     known = [each for each in known if mortal.realm(fight.level(each)) == mortal.realm(one["body"]["level"])]  # whoever stands a realm above has their like to look for in all this
@@ -165,7 +170,7 @@ def begins(scene, ours: list[str], theirs: list[str]) -> str:
         world.change(each["id"], data={**each["data"], "level": mind.level(each)})
     strong = [sum(map(fight.count, side)) for side in (ours, theirs)]
     words = [listed([one if scene._who(part) is one else {"name": part} for part in side]) for side in (ours, theirs)]
-    one["data"]["war"] = war = {"event": "The battle", "place": place["name"], "at": place["id"], "kind": fight.one_of(they), "leads": f"leader of the {they}", "mine": fight.one_of(mine) if rank(mine := crowd(ours)) else "",
+    one["data"]["war"] = war = {"event": "The battle", "place": place["name"], "at": place["id"], "kind": fight.one_of(they), "leads": f"leader of the {they}", "mine": fight.one_of(mine) if (mine := crowd(ours)) and rank(mine) else "",
                                 "ends": [end.format(place=place["name"], ours=words[0], theirs=words[1]) for end in CAME], "strong": strong, "left": list(strong), "push": 0, "homes": {str(each["id"]): each["place"] for each in known},
                                 "knots": [[[one["id"], *(each["id"] for each in friends)], [each["id"] for each in known[1:]]]]} | ({"leader": known[0]["id"]} if known else {})
     _close(scene, war)
@@ -296,10 +301,15 @@ def passes(world, land: dict, war: dict, at: int, about=(), level: int = 1) -> N
     if not (pushes and ours):
         return _settled(world, land, war, at, about)
     rungs = mortal.within(level)
-    went = [one for kind in _homes(land) for one in days.able(world, land, world.named(kind["at"], "place")["id"], rungs[0], rungs[-1]) if not days.needed(world, land, one)] if "whys" in war else []
-    mortal.chance.shuffle(went)
-    comer = next(kind["bouts"]["comer"] for kind in _homes(land) if "bouts" in kind) if "whys" in war else war["mine"]
-    new = lambda what: days.stranger(world, land, what, *_like(days.met(rungs, 1)[0]))
+    if "whys" not in war:
+        went, comer = [], war["mine"]
+    elif land.get("hosts") == "dead":
+        went, comer = [], f"Soldier of the {land['sect']}"
+    else:
+        went = [one for kind in _homes(land) for one in days.able(world, land, world.named(kind["at"], "place")["id"], rungs[0], rungs[-1]) if not days.needed(world, land, one)]
+        mortal.chance.shuffle(went)
+        comer = next(kind["bouts"]["comer"] for kind in _homes(land) if "bouts" in kind)
+    new = lambda what: days.stranger(world, land, what, *_like(days.met(rungs, 1)[0]), host=powers.host(land["key"], what, ranks=True))
     knots = [[[went.pop() if went else new(comer) for _ in range(KNOT)], [new(war["kind"]) for _ in range(KNOT)]] for _ in pushes]
     afar.begins(world, "war", land, world.named(war["place"], "place")["id"], knots, at, war=war, about=list(about))
 

@@ -231,8 +231,13 @@ def patrol(item, how, many):
 
 def stop(scene, item, where):
     run = run_of(item)
-    who = scene.strangers(1)[0].partition(", ")[0]
-    threat = danger.comes(scene, {"new": [(f"{who}, on search duty", LEVEL[run["danger"]])], "wants": run["looks"], "now": True})
+    if court := powers.hosts(scene.land["key"]).get(run["end"] if where == "on the road" else powers._here(scene)):
+        guard = scene.stranger("Guard on search duty", LEVEL[run["danger"]], 0, host=court)
+        who = f"{guard['name']}, a dead guard of the {court['sect']},"
+        threat = danger.comes(scene, {"who": guard["id"], "wants": run["looks"], "now": True})
+    else:
+        who = scene.strangers(1)[0].partition(", ")[0]
+        threat = danger.comes(scene, {"new": [(f"{who}, on search duty", LEVEL[run["danger"]])], "wants": run["looks"], "now": True})
     scene.party["data"]["threat"] = threat | {"search": item["id"]}
     return SEARCH.format(guard=who, where=where, **run)
 

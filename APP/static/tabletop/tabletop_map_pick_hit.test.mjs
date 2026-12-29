@@ -40,6 +40,7 @@ function page() {
   const document = installDOM(readFileSync(new URL('tabletop.html', here), 'utf8'));
   globalThis.setTimeout = realTimer;
   const hint = document.getElementById('ttHint');
+  hint.getAnimations = () => [];
   // The stub keeps `hidden` as a plain property; a browser reflects it onto the attribute the stylesheet matches
   // ([hidden] -> display: none), so the test does it too and the hit test stays honest.
   let reflected = hint.hasAttribute('hidden');

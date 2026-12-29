@@ -78,6 +78,7 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 .gate.yamato::before { mask-image: url("gate-yamato.svg"); }
 .gate.jambudvipa::before { mask-image: url("gate-jambudvipa.svg"); }
 .gate.steppe::before { mask-image: url("gate-steppe.svg"); }
+.gate.desert::before { mask-image: url("gate-desert.svg"); }
 .gate.ocean::before { mask-image: url("gate-ocean.svg"); }
 .gate:not(.empire)::after { display: none; }
 @keyframes catch-light { from { opacity: 0; } }

@@ -77,6 +77,7 @@
     }
   },
   "crossings": {
+    "desert": {"title": "Join the caravan to the Desert of Screaming Bones", "by": "with the northbound train from Karavansara by Far Bell to Tamar Well", "work": "they packed the jars in straw and took the midnight watch", "about": "The courtyard empties at sunrise. By the ravine a singer takes the bells off the camels to hear the answer from Far Bell. The wind dries out a wet shirt before its owner can put it on.", "sights": ["a driver wraps a bell in felt", "a potter buys a cracked jar for the straw", "a water seller measures a drink in a shell", "salt whitens a pair of leather shoes", "a veiled judge lifts a cup to the sun", "a woman calls to someone far below the path"]},
     "ocean": {"title": "Sail to the Southern Ocean", "by": "on a reed ship east from Tamraparna", "work": "they wound fresh reed round the leaking bow", "about": "At the Chasm of Echoes the pilot unhooks the bell from the lead. A second ship can be heard behind them, right up to the drop. The water goes black there and the sound cuts off.", "sights": ["a sailor counts his storm debts on his fingers", "a naga swims alongside with a message", "a broken oar comes up point first"]},
     "empire": {
       "title": "Sail to Shenzhou", "by": "in a pepper ship around the whole coast of the jungle, and then up the canal by barge",

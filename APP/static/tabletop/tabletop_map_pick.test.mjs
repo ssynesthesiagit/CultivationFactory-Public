@@ -19,7 +19,7 @@ const slice = (from, to) => {
 // A DOM element with just enough of the interface these functions use: innerHTML rebuilds firstChild/lastChild,
 // because hint() writes markup and then talks to the button it just created.
 const el = () => {
-  const node = {hidden: true, children: [], listeners: {},
+  const node = {dataset: {}, getAnimations: () => [], hidden: true, children: [], listeners: {},
     replaceChildren() { this.children = []; }, after(node) { this.below = node; },
     appendChild(child) { this.children.push(child); },
     addEventListener(event, handler) { (this.listeners[event] ||= []).push(handler); },
@@ -56,16 +56,18 @@ function harness(actors = {}) {
                        if (on) bodyClasses.add(name); else bodyClasses.delete(name);
                        return on;
                      }};
+  let panelClick;
   const bindings = {
+    phone: {on: false},
     app, hint, reaction, highlights, heightMovement, movesAtHeight,
-    board: {setHighlights: value => highlights.push(value), setMovementExplanation() {}, zoomBy() {}},
+    board: {viewport: {getBoundingClientRect: () => ({})}, cellAt: () => ({x:0,y:0}), glide() {}, setHighlights: value => highlights.push(value), setMovementExplanation() {}, zoomBy() {}},
     api: async (url, options = {}) => { requests.push({url, body: options.body}); return {}; },
     enc: text => encodeURIComponent(String(text)),
     playEvents: () => {},
     // Prose and markup helpers the list dialog calls; these tests check the dialog's wiring, not its wording.
     decisionText: () => '', paragraph: text => text, spaceGrid: () => '', spaceOptionLabel: option => option.label,
     escapeHtml: text => String(text ?? ''),
-    document: {createElement: () => el(), addEventListener: (event, handler) => { if (event === 'keydown') keydowns.push(handler); },
+    document: {createElement: () => el(), addEventListener: (event, handler) => { if (event === 'click') panelClick = handler; if (event === 'keydown') keydowns.push(handler); },
                fullscreenElement: null, exitFullscreen() {}, body: {classList}},
     $: selector => (selector === '#ttHint' ? hint : selector === '#ttReaction' ? reaction : el()),
     cleanRules: text => String(text || '').replace(/<[^>]*>/g, '').trim(),
@@ -88,7 +90,7 @@ function harness(actors = {}) {
     'return {askChoice, onCellClick, answerMapPick, cancelMapPick, renderHighlights, pendingChoiceText, withReactions};',
   ].join('\n');
   const api = new Function(...Object.keys(bindings), code)(...Object.values(bindings));
-  return {...api, app, hint, reaction, highlights, bodyClasses, broadcasts, requests,
+  return {...api, panelClick, app, hint, reaction, highlights, bodyClasses, broadcasts, requests,
           escape: event => keydowns.forEach(handler => handler(event))};
 }
 
@@ -115,6 +117,9 @@ test('a teleport lights up its legal squares on the main map instead of opening 
   assert.deepEqual(shown.moves, [{x: 4, y: 6}, {x: 4, y: 8}, {x: 2, y: 6}], 'the main map must highlight every legal square');
   assert.equal(shown.areas, undefined);
   assert.equal(h.hint.hidden, false);
+  assert.match(h.hint.className, /is-asking/);
+  h.panelClick({target: {closest: selector => selector.includes('.tt-side')}, preventDefault() {}, stopPropagation() {}});
+  assert.match(h.hint.dataset.question, /The game is waiting for you/);
   assert.match(h.hint.firstChild.textContent, /Click a highlighted square to land there/);
   assert.match(h.hint.firstChild.textContent, /Empty Step/, 'the hint names the ability');
   assert.equal(h.reaction.hidden, true, 'the list dialog must stay closed');

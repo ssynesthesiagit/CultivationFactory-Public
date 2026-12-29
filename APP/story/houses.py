@@ -99,7 +99,7 @@ def over(land: dict, key: str) -> dict:
         "costs": {what: int(own[what]) for what in ("pill", "reading", "chamber")}, "pay": dict(enumerate(map(int, own["pay"].split()), 1)), "wants": own["wants"].split(),
         "bouts": {**bouts, "field": FIELD[own["size"]], "at": where["ring"], "hour": int(bouts["hour"]), "healed": True}, "sale": {**sale, "at": where["hall"], "hour": int(sale["hour"]), "host": who["clerk"], "comer": bouts["comer"]}}
     return land | {
-        "house": key, "head": head(key), "sect": own["name"], "known": own["line"], **{part: own[part] for part in ("order", "size", "creed", "law")}, "spots": where | {"town": town}, "start": where["start"], "gate": where["gate"], "host": f"{who['host']}, {own['host']}",
+        "house": key, "hosts": own.get("hosts"), "head": head(key), "sect": own["name"], "known": own["line"], **{part: own[part] for part in ("order", "size", "creed", "law")}, "spots": where | {"town": town}, "start": where["start"], "gate": where["gate"], "host": f"{who['host']}, {own['host']}",
         "map": land["map"] | {"home": [float(share) for share in at.split()], "town": town, "by": by, "gate": here.partition("\nGate: ")[2].partition("\n")[0].strip()}, "starts": land["starts"] | {"trial": own["trial"]},
         "trial": {**trial, "stages": [{"place": place, "hour": hour, "about": about, "work": work, "events": 2} for place, hour, about, work in re.findall(r"^## (.+) \| (.+)\n(.+)\n(.+)", has["Trial"], re.M)]},
         "standing": land["standing"] | {"disciple": disciple, "refused": {"is": f"who took the trial of the {own['name']} and was turned away", "page": "Turned away", "errands": "ways", "at": where["start"]}},

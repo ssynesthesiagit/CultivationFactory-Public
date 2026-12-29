@@ -1343,7 +1343,7 @@ function map() {
   if (view.vast.rooms) return quarters(view.vast);
   const { roads, halls, cities, wilds, camps, springs, groves, veins, forbidden, crossings, stays, region, map: sheet, standing, you: { level, max_hp, trial } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => REALMS.filter(from => from <= level).length, busy = trial === "climbing" || !upright();
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
-  const sea = region.key === "ocean", days = many => many === 1 ? "a day" : `${many} days`;
+  const sea = region.key === "ocean", desert = region.key === "desert", days = many => many === 1 ? "a day" : `${many} days`;
   const ship = one => `By ship it takes ${days(one.days)}. ${one.poor ? "Work for your passage" : `The fare is ${one.fare}`}.`;
   const set = (kind, one, near = one.plant ? "Take it" : one.riddle ? "Find out what opens it" : "Go in") => !one.days ? button(near, () => send(kind, one.title), "primary") : sea ? button(`Sail there, ${days(one.days)}`, () => send(kind, one.title), "primary") : el("div", { className: "ways" }, one.poor ? null : button(`Ride there, ${days(one.days)}`, () => send(kind, one.title), "primary"), button(`Walk there, ${days(one.walk)}`, () => send(kind, `${one.title}, on foot`), one.poor ? "primary" : "quiet"));
   if (abroad) {
@@ -1369,7 +1369,7 @@ function map() {
       el("fieldset", {}, el("legend", {}, "What for?"), ["Look around", "Hunt", "Search", "Gather", "Lie in wait"].map((aim, index) => el("label", { className: "tick" }, el("input", { type: "radio", name: "aim", value: aim.toLowerCase(), checked: !index }), aim)))));
     const enter = () => form.reportValidity() && send("roam", `${one.title} for ${form.querySelector("#stay").value} days to ${form.querySelector(":checked").value}`);
     form.onsubmit = event => { event.preventDefault(); enter(); };
-    return [el("p", {}, one.here ? "You are here." : sea ? ship(one) : `The way there: ${one.by}. ${one.poor ? `On foot it is ${days(one.walk)}, and horses cost more than you have` : `Fresh horses and boats take ${days(one.days)} and cost ${one.fare}`}.`), el("p", {}, one.said), el("p", {}, one.live), el("p", { className: "muted" }, `Danger ${one.bad} of 5: ${one.how}.`), ...one.near.map(text => el("p", {}, text)),
+    return [el("p", {}, one.here ? "You are here." : sea ? ship(one) : `The way there: ${one.by}. ${one.poor ? `On foot it is ${days(one.walk)}, and ${desert ? "camels" : "horses"} cost more than you have` : `${desert ? "Camels" : "Fresh horses and boats"} take ${days(one.days)} and cost ${one.fare}`}.`), el("p", {}, one.said), el("p", {}, one.live), el("p", { className: "muted" }, `Danger ${one.bad} of 5: ${one.how}.`), ...one.near.map(text => el("p", {}, text)),
       ...on || busy || !standing || stays ? [goes(one)] : [form, button("Go in", enter, "primary")]];
   };
   const hunts = one => {
@@ -1407,7 +1407,7 @@ function map() {
       one.veil !== null && el("p", {}, "Veil strength " + one.veil + ". " + one.hours + " hours left this season."), goes(one),
       one.here && !busy && !stays && el("div", { className: "act-row" }, view.seats.map(choice => button(choice, () => send("vein", choice))))] : one.forbidden ? [el("p", {}, one.said), one.gate && el("p", {}, one.gate), el("p", {}, `Outside ${one.town}.`),
       ...one.here ? [standing && !busy && !on && !stays && one.wait ? button("Wait until it opens", () => send("depth", "wait")) : one.enter && standing && !busy && !on && !stays ? button("Go in", () => send("errand", one.title), "primary") : goes(one)] : [...ways(one), on || !standing || stays ? goes(one) : null]] : one.grove ? [el("p", {}, `${one.km} km from ${one.town}: ${one.by}.`), goes(one)] : one.bad ? roam(one) : one.ways ? [...ways(one), ...tells(one), on || !standing || stays ? goes(one) : null] : [
-      one.here ? null : !one.days ? el("p", { className: "muted" }, "It lies right before you.") : el("p", { className: "muted" }, sea ? ship(one) : `The way there: ${one.by}. Fresh horses and boats take ${days(one.days)} and cost ${one.fare}${one.plant || one.band || one.peace ? "" : ", there and back"}${one.poor ? ", which is more than you have" : ""}. On foot it is ${days(one.walk)}.`),
+      one.here ? null : !one.days ? el("p", { className: "muted" }, "It lies right before you.") : el("p", { className: "muted" }, sea ? ship(one) : `The way there: ${one.by}. ${desert ? "Camels" : "Fresh horses and boats"} take ${days(one.days)} and cost ${one.fare}${one.plant || one.band || one.peace ? "" : ", there and back"}${one.poor ? ", which is more than you have" : ""}. On foot it is ${days(one.walk)}.`),
       ...tells(one), ...opens(one), ...one.beast ? hunts(one) : [], goes(one)];
     // A town and a place inside it share a pin at every zoom.
     const together = sheet.charted ? every.filter(other => other !== one && other.at[0] === one.at[0] && other.at[1] === one.at[1]) : [];

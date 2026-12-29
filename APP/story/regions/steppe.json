@@ -125,6 +125,7 @@
     }
   },
   "crossings": {
+    "desert": {"title": "Join the caravan to the Desert of Screaming Bones", "by": "with a wool caravan from Camel Rest by Golden Forge into Aras", "work": "they combed the wool and counted the water skins each morning", "about": "The Long Fair sends drivers to meet the wool. When the shouting starts they press wax into the ears of the passengers and lead the camels in pairs. The first jars at Tamar Well come out on two poles.", "sights": ["a camel kneels for a child to climb on", "a smith trades a stamped bar for a white fleece", "a skin freezes hard against a saddle", "the lead driver points away from a voice in the sand", "snow melts in a black pan on the last rise", "two newlyweds divide a string of camels"]},
     "empire": {
       "title": "Go down to Shenzhou with the camels",
       "by": "with a string of eighty camels through the gap in the wall, and then down the post road",
