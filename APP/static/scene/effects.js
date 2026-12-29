@@ -45,8 +45,23 @@ vec4 lay(vec4 a, vec4 b){ return b+a*(1.-b.a); }
 // Looks are worked out in straight light; the pictures are stored bent. What is added is what changes the ground.
 // An area ends where a taller solid thing stands in it, and shows only on squares that are seen or remembered.
 const TAIL = kind => `
+uniform float uForge; // 0 printed, 1 body, 2 second art
 void main(){ if(any(lessThan(at,vec2(0.)))||any(greaterThan(at,uSize))) discard; float keep=max(seen(at),texture(uOut,(at-uOutBox.xy)/uOutBox.zw).g)*uShow; if(uB.w<50.) keep*=1.-smoothstep(uB.w-.06,uB.w+.10,textureLod(uHigh,at/uSize,0.).r); if(keep>.004) keep*=grown(at); if(keep<.004) discard;
-  vec4 c=${kind}(at,dist(at),uTime)*keep; float a=clamp(c.a,0.,1.); vec3 r=max(c.rgb,0.); if(uSelf<.5&&a>.003){ vec3 k=r/a; r*=clamp(shine(vec3(.6),at)/.6,0.,2.); }
+  float d=dist(at), t=uTime;
+  if(uForge>0.){
+    t*=.87+.26*fract(37.*uSeed);
+    vec2 q=at-uA.xy; float spin=(uSeed<.5?-1.:1.)*t*.19;
+    float trail=sm(rot(spin+length(q)*(.18+.28*fract(uSeed*7.)))*q*.10+uSeed);
+    ${kind === "over" ? "keep*=.55;" : ""}
+    if(uForge>1.){
+      keep*=smoothstep(.0,-.5,d)*smoothstep(.435,.655,trail)*(.73+.18*fract(13.*uSeed));
+      if(keep<.004) discard;
+    }else keep*=.91+.09*smoothstep(.35,.67,trail);
+  }
+  vec4 c=${kind}(at,d,t)*keep;
+  if(uForge>1. && uSelf<.5) c.rgb+=uTone*c.a*.38;
+  if(uForge>0.) c.rgb*=1.+.16*cos(6.283*uSeed+vec3(0.,2.1,4.2));
+  float a=clamp(c.a,0.,1.); vec3 r=max(c.rgb,0.); if(uSelf<.5&&a>.003){ vec3 k=r/a; r*=clamp(shine(vec3(.6),at)/.6,0.,2.); }
   vec3 b=${kind === "over" ? "vec3(.35)" : "shine(texture(uScene,at/uSize).rgb,at)"}*(1.-a);
   r=r/(1.+r*.10); o=vec4(sqrt(b*b+r)-b,a); }`;
 // The true border: a fine bright line with a soft glow inside it. Over crowns it is drawn once more, over a house only as far as its roof lets one look in.

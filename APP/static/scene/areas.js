@@ -56,9 +56,10 @@ export function areaRow(zone, look, cells, {id, map, solid, colour, high = 0, kn
   const heavy = look.obscured === "heavy" && !look.darkness, cloud = heavy && !["smoke", "fog", "dust", "poison", "miasma"].includes(look.material);
   // An unnamed aura is only a breath of its owner's colour, and the wider it reaches the fainter it is.
   const plain = look.material === "generic" && !cloud, reach = Number(zone.radius_cells) || Math.sqrt(cells.length / 3), show = plain ? Math.max(.12, Math.min(1, 1.3 - reach / 9)) : 1;
-  return {id, show, material: look.darkness ? "darkness" : cloud ? "smoke" : look.material, tone: plain && !profile.color ? colour : plain || cloud ? look.color : null,
+  const forged = Boolean(look.techniqueId);
+  return {id, show, forged, secondary: look.secondary, material: forged ? look.material : look.darkness ? "darkness" : cloud ? "smoke" : look.material, tone: plain && !profile.color ? colour : plain || cloud ? look.color : null,
     k: look.darkness && dark ? [dark[0], look.darknessTentacles ? 1 : dark[1], dark[2], 0] : null, shape: true_.shape, out: true_.out, cells, wall: Boolean(profile.wall), solid: apart(solid),
-    known, top: high > 0 ? high + .01 : .9, above: high > 0, edge: terrain ? null : [...rgb(colour), Math.min(1, show + .22)], seed: hashSeed(zone.zone_id) % 1000 / 1000};
+    known, top: high > 0 ? high + .01 : .9, above: high > 0, edge: terrain ? null : [...rgb(colour), Math.min(1, show + .22)], seed: forged ? hashSeed(look.techniqueId) % 1e6 / 1e6 : hashSeed(zone.zone_id) % 1000 / 1000};
 }
 
 // Squares under aim, before anything is cast.

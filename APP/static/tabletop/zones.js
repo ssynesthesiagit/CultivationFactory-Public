@@ -177,7 +177,7 @@ export function zoneLook(zone) {
   const modifiers = [...new Set([...(profile.talents || []), ...(profile.augments || [])])]
     .filter(name => typeof name === "string" && name.trim() && name !== baseName);
   return {
-    typed, material, difficult,
+    typed, material, difficult, techniqueId: visual.technique_id, secondary: visual.secondary,
     obscured: obscuredLevel(visual.obscured ?? profile.obscured),
     darkness: visual.darkness === true || profile.darkness === true,
     // Which look this darkness is drawn with, or null when the engine has not said --

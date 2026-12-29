@@ -393,16 +393,18 @@ export function createScene(under, over, air, {base = "/static/scene/", catalog,
       let had = kept.get(a.id);
       if (had?.want !== want) { const born = had?.born; if (had) drop(had.out); kept.set(a.id, had = {want, born, ...plan(a)}); }
       const tone = M.tone && !a.tone ? M.tone : linear(a.tone || "#8f97a3").map(v => v * (M.self ? 1.5 : 1));
-      const k = a.k || M.k;
-      return had.row = {id: a.id, look: M.look, had, above: a.above, edge: a.edge, shift: a.shift || [0, 0], leaves: M.leaves, bits: pieces(a, M),
-        values: {uKind: KIND[a.shape.kind], uA: [a.shape.x || 0, a.shape.y || 0, ...(a.shape.dir || [1, 0])], uB: [a.shape.r || 0, a.shape.half || 0, a.shape.inner || 0, a.top ?? 99], uSeed: a.seed || 0, uShow: a.show ?? 1, uTone: tone, uDeep: M.deep, uK: k, uSelf: M.self ? 1 : 0}};
+      const second = MATERIALS[a.secondary];
+      const accent = second && {look: second.look, uTone: second.tone || linear("#8f97a3"), uDeep: second.deep, uK: second.k, uSelf: second.self ? 1 : 0, uForge: 2};
+      return had.row = {id: a.id, look: M.look, accent, had, above: a.above, edge: a.edge, shift: a.shift || [0, 0], leaves: M.leaves, bits: pieces(a, M, second),
+        values: {uKind: KIND[a.shape.kind], uA: [a.shape.x || 0, a.shape.y || 0, ...(a.shape.dir || [1, 0])], uB: [a.shape.r || 0, a.shape.half || 0, a.shape.inner || 0, a.top ?? 99], uSeed: a.seed || 0, uShow: a.show ?? 1, uTone: tone, uDeep: M.deep, uK: a.k || M.k, uForge: a.forged ? 1 : 0, uSelf: M.self ? 1 : 0}};
     });
     for (const [id, had] of kept) if (!live.has(id)) { kept.delete(id); leaving.push(had); }
-    for (const a of areas) for (const side of ["under", "over"]) warm(a.look + side, AREA_V, look(a.look, side));
+    for (const a of areas.flatMap(a => a.accent ? [a, a.accent] : [a])) for (const side of ["under", "over"]) warm(a.look + side, AREA_V, look(a.look, side));
     if (areas.length) warm("edge", AREA_V, EDGE);
   }
   // What lies in an area. In a wall the first kind stands close together, square by square.
-  function pieces(a, {bits = []}) {
+  function pieces(a, {bits = []}, second) {
+    if (second?.bits) bits = bits.concat(second.bits.map(([id, share, scale]) => [id, share * .32, scale]));
     return batches(bits.flatMap(([id, share, scale], n) => (a.shown || a.cells).flatMap(([x, y]) => {
       const r = k => random(x * 31.7 + y * 17.3 + (a.seed || 0) * 91 + n * 7.9 + k), body = a.wall && !n, away = body ? .22 : .55;
       return body || r(1) < share ? [{look: id, x: x + .5 + (r(2) - .5) * away, y: y + .5 + (r(3) - .5) * away, rot: r(4) * 360, scale: (body ? 1.05 / Math.max(props[id].w, props[id].h) : scale) * (.8 + r(5) * .45), variant: Math.floor(r(6) * 9), tone: .8 + r(7) * .4}] : [];
@@ -494,11 +496,15 @@ export function createScene(under, over, air, {base = "/static/scene/", catalog,
       use(name, AREA_V, text, {...shared, uScene: still, uOut: a.had.out, uHigh: high, uCrown: crowns, uTime: time, uBox: a.box, uOutBox: [a.had.outBox[0] + sx, a.had.outBox[1] + sy, a.had.outBox[2], a.had.outBox[3]], ...v, uGrow: [a.had.from[0] + sx, a.had.from[1] + sy, a.had.from[2], a.grow], uA: [v.uA[0] + sx, v.uA[1] + sy, v.uA[2], v.uA[3]], ...more});
       quad();
     };
+    const paint = (a, side) => {
+      area(a, a.look + side, null);
+      if (a.accent) area(a, a.accent.look + side, null, a.accent);
+    };
     bursts = bursts.filter(b => { b.start ??= time + b.wait / 1000; if (b.mark && time >= b.start) { spot(b); delete b.mark; } return time < b.start + b.ms / 1000; });
     ["under", "over"].forEach((side, k) => {
       clear();
       if (!k) { use("show", AREA_V, SHOW, {...shared, uMap: still, uMarks: marks, uBox: all, uGrid: grid}); quad(); }
-      for (const a of shows) if (!a.above) area(a, a.look + side, null);
+      for (const a of shows) if (!a.above) paint(a, side);
       if (!k) {
         for (const a of shows) if (a.edge && !a.above) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 0});
         for (const a of shows) lay(a.bits, shared, {uShown: a.fade}); lay(standing(), shared);
@@ -506,7 +512,7 @@ export function createScene(under, over, air, {base = "/static/scene/", catalog,
       } else {
         const near = creatures.slice(0, 32);
         use("canopy", AREA_V, CANOPY, {...shared, uMap: crowns, uHouse: houses, uBox: all, uUnder: near.length ? near.flat() : [0, 0, 0], uCount: near.length, uFade: fades, uHome: homes}); quad();
-        for (const a of shows) if (a.above) { area(a, a.look + "under", null); area(a, a.look + "over", null); if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 0}); }
+        for (const a of shows) if (a.above) { paint(a, "under"); paint(a, "over"); if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 0}); }
           else if (a.edge) area(a, "edge", EDGE, {uEdge: a.edge, uAbove: 1, uHouse: houses, uFade: fades, uHome: homes});
         for (const b of bursts) if (time >= b.start) {
           const m = b.size * 1.7 + .5, box = [Math.min(b.from[0], b.to[0]) - m, Math.min(b.from[1], b.to[1]) - m, Math.max(b.from[0], b.to[0]) + m, Math.max(b.from[1], b.to[1]) + m];

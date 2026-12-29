@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 
 import {installDOM} from './objects_dom_stub.mjs';
 import {CELL, createBoard} from '../static/tabletop/board.js';
+import {GRACE_MS} from '../static/tabletop/hovercard.js';
 import {previewTerrainZones} from '../static/tabletop/mapeditor-zones.js';
 
 const GROUND = {
@@ -187,7 +188,7 @@ test('leaving the board or pressing cancels the card and it never appears late',
     const cancelling = viewport.dispatch(event, {...at(board, 1, 1), buttons: 0});
     clock.restore();
     await Promise.all([arming, cancelling]);
-    assert.deepEqual(clock.delays, event === 'pointerleave' ? [2000, 300] : [2000], `${event}: the rest timer was armed first; leaving also arms the shared card's grace timer`);
+    assert.deepEqual(clock.delays, event === 'pointerleave' ? [2000, GRACE_MS] : [2000], `${event}: the rest timer was armed first; leaving also arms the shared card's grace timer`);
     assert.equal(clock.cancelled, 1, `${event} should cancel the rest timer`);
     assert.equal(tipOf(viewport).hidden, true, `${event} should hide the card`);
     clock.elapse(5000);

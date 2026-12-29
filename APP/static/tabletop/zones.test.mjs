@@ -555,3 +555,16 @@ test('a zone the viewer cannot perceive is not listed on the square card', t => 
   seen[9 * 20 + 12] = 0;   // the square of Moon's Pull is out of sight
   assert.deepEqual(hoverSquare(t, [hiddenZone], 12, 9, seen), []);
 });
+
+import {areaRow} from '../scene/areas.js';
+test('a forged area follows its technique across casts', () => {
+  function cast(zone_id, technique_id) {
+    const visual = {material: 'darkness', secondary: 'fire', technique_id};
+    const zone = {zone_id, trigger_profile: {kind: 'TYPED', visual}};
+    return areaRow(zone, zoneLook(zone), [[1, 1]], {solid: new Set(), colour: '#fff'});
+  }
+  const first = cast('zone:1', 'forge.7');
+  assert.equal(first.secondary, 'fire');
+  assert.equal(first.seed, cast('zone:2', 'forge.7').seed);
+  assert.notEqual(first.seed, cast('zone:1', 'forge.8').seed);
+});
