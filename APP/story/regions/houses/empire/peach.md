@@ -2,10 +2,10 @@
 name: Peach Toll
 order: sect
 size: small
-line: The monkeys take a peach off every traveller through the pass. They keep a few of the travellers to teach.
-creed: The first men up the pass cut steps. The monkeys were sitting at the top eating the men's dinner when they got there. They still get there first. A disciple watches where a monkey puts a foot and how little of a branch it takes to carry a whole family across a gorge. After a few years the steps make the knees ache.
-law: Nobody hands anything to anybody; whoever wants a thing takes it.
-trial: Wear a hat to the toll. Get it back from the monkeys by sundown and come in wearing it for a spotted jacket, a place on the sleeping branch and work among the fruit baskets.
+line: A peach buys you passage through the mountains. If the monkeys like you, they'll teach you to cross a gorge by treetop.
+creed: We carry food across the gorge where the bridge used to be. Watch the monkeys on the morning run. See that little branch bend down to meet the next one? We'll teach you to take a whole family across on a branch that thin. You can always take the steps back. We'll have eaten your dinner by then.
+law: Never hand anyone anything. Whoever wants it must take it.
+trial: Wear a hat to the toll. The monkeys will have it off you in a blink. Steal it back by sundown and come in wearing it for a spotted jacket, a spot on the sleeping branch and work among the fruit baskets.
 host: a stately grey monkey with a white moustache and a magistrate's boots
 wears: a spotted jacket with elbow patches, a pair of hooked sticks and their own hat
 gives: a peach from between his back teeth and they took it out themselves
@@ -55,7 +55,7 @@ The last level place on the pass above Qianjie has a row of shops against the ro
 ## Shen Yuluo
 The First Cousin | 15 | The Bough of Office
 From the valley the first sign of her coming is a line of porters stepping out over the gorge. They walk on a branch that yesterday would hardly have held a sparrow. When Shen Yuluo looks at someone she can take their weight upon herself. A laden mule steps lightly enough to leave the dew on a leaf. High above the road a short young woman in black wool settles a little deeper into her seat. The six elders put their feet flat on the wood to feel how much she is carrying. Even the three monkeys stand aside when she rises.
-She was nineteen when the governor pulled down the bridge to starve the miners on the far side into surrender. Her mother carried rice for the miners. Yuluo followed her up into the trees and saw the monkeys cross by bending one branch to meet the next. She learnt to carry her mother's weight and then the weight of a whole line of women with rice on their backs. The governor lasted nine days. At twenty-six she still takes the first crossing every morning. The men who burnt the bridge now grow the peaches that buy their way across.
+Shen Yuluo was nineteen when the governor had the bridge burnt to starve the miners across the gorge into surrender. Her mother had rice to get to them. Yuluo followed her into the trees and watched the monkeys bend one branch to meet another. Soon she could carry her mother's weight across that way. Then she took a whole line of women laden with rice. The governor gave in after nine days. At twenty-six she still goes first every morning. The men who burnt the bridge grow peaches now to pay their toll.
 Speaks: She has the clear, level voice of a woman calling the order of a crossing. She asks a frightened person to choose who goes ahead of them. She thanks the last porter as carefully as the first. A liar is invited to walk the road again with her and point out where it happened. When an elder disputes an order she listens with her hands open and gives the order again with any changes. She never speaks over a monkey, however long the translation takes.
 Wants: She means to close the stone road and put the whole pass in the keeping of the six. No army could cross against their will. Her mother took the stone road the day Yuluo ordered the first steps pulled up. She fell to her death. Only Yuluo knows she saw her fall. She could have caught her by letting go of the weight of twelve porters who were halfway across.
 - "Look at me, please. I have you now. Take the next step when you like."

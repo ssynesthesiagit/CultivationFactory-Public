@@ -2,10 +2,10 @@
 name: Ximen of the Moss
 order: clan
 size: great
-line: Every third generation the Ximen marry one of their own to the forest. Once the bridegroom came home.
-creed: Our neighbours will tell you that we own the best hunting in the Antler Woods. The priest who married us can show you the contract. The woods have as much right to come hunting in our house as we have in theirs. We have learnt to ask nicely for everything we take, and to keep very still when they come.
-law: Nobody cuts anything that they have not first asked for leave to cut.
-trial: Sleep three nights at the foot of the tree that chooses you. If it lets you stand on the third morning you may swear for a green coat, a mat and a place on the hunt.
+line: The Ximen hunt in the Antler Woods. Under the family marriage contract the woods can hunt them at home.
+creed: We share our hunting grounds with the forest because every third generation one of us marries it. You'll learn to ask a tree to grow you a hiding place. Out on the hunt you can sit snug among the leaves and watch the deer go by. At home we practise keeping still without so much as a leaf to hide behind. The woods get hungry too.
+law: Always ask permission before you cut anything.
+trial: Let a tree choose you. Sleep at its foot for three nights. On the third morning try to get up. If the tree lets you stand, you can swear your oath for a green coat, a mat and a place on the hunt.
 host: a grey-haired huntress with a long plait wound round her neck
 wears: a green coat lined with doeskin and a silver whistle on a thong
 gives: a handful of earth from under their tree, and they rubbed it into wet ink of the surname they had signed away
@@ -55,7 +55,7 @@ Four days into the forest from Donglin, Bark stands on a bank of oak peelings le
 ## Ximen Lao
 The Husband | 22 | The Hall of the Marriage
 People who have come four days through the Antler Woods know exactly when the Husband has turned his attention to them. The birds fall quiet all the way back to Donglin. On the long approach to his chair even the chiefs of the old clans walk close together. He is a beautiful old man in the green silk a bridegroom wears here. His left side has grown into the oak of his chair. With his right hand he draws a visitor down to sit on the broad arm beside him. He asks after their mother by name. If she is dead he can generally tell them which bird has been coming to the house since the funeral.
-He is older than the family register. Every third generation the Ximen give one of their blood in marriage to the woods, and of all who went into the fog in their wedding clothes he alone came back. In his day the forty clans of Donglin fought over hunting ground. Each autumn they burnt the cover to drive the deer out, and one autumn the fire went through nineteen villages. He came home carrying an acorn in his mouth. Where he planted it the chiefs saw their own dead rise on the boughs, still dressed for burial. He made them divide the hunting in front of their fathers. For six hundred years the deer have been hunted on foot and the villages have stood.
+Of all the Ximen who went into the mist to marry the woods, only Ximen Lao came back. The forty clans of Donglin were fighting over hunting grounds. Every autumn they set fires to drive deer out of hiding. That year they burnt nineteen villages. Lao took an acorn from his mouth and planted it. Up grew a tree with the chiefs' dead fathers in the branches, still in their burial clothes. Lao made the chiefs agree how to share the land while their fathers watched. For six hundred years they've hunted on foot. The villages still stand.
 Speaks: He speaks with the pleasure of a man who has waited a long time for company. He asks the bearer of a great lady's train how far she has walked backwards today and has her seated facing him. When the roots lift the boards under a liar he asks whom the lie was meant to save. He lends a frightened guest his hand. An objection delights him until he finds that the speaker expects somebody else to pay for it. He never speaks for the woods. He gives them time to answer.
 Wants: He means to call off the next wedding and end the custom for good. He has persuaded the woods to take back every clearing his family has made since he came home, in return for releasing the Ximen from the marriage. Twelve thousand people live there. He has bought houses in Donglin for all of them. The last time his own branch owed a bride, his daughter went into the woods in red shoes he made for her himself. Only he knows that she still walks the boundary every night, looking in at the houses he means to pull down.
 - "Your mother used to come here for the early pears. Please take her some on your way home."

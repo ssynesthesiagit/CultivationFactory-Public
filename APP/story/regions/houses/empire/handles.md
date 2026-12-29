@@ -2,10 +2,10 @@
 name: Ten Thousand Handles
 order: sect
 size: vast
-line: On this mountain the dead leave their swords standing up. Put a hand on one and see whether it keeps you.
-creed: A sword has one owner. On the first afternoon the man generally thinks he owns the sword. The sword thinks it owns the man. Here they spend a lifetime settling the question. The Empire sends its finest swordsmen up to us for a second opinion. Some go home with an excellent sword and some of the swords stay for more lessons.
-law: A blade once drawn cuts something before it is put away.
-trial: Climb among the swords of the dead and bring down one that lets go of the mountain. The school will dress you in plum silk, give you a mat among the scabbards and put you to work oiling steel.
+line: The Empire's finest swordsmen come here for lessons. Sometimes the sword stays on and the man goes home.
+creed: We teach you to hear what a sword thinks of the man who wields it. Up on the mountain the swords of the dead stand waiting for somebody new. Take one down and we'll teach you to fight together. By supper you'll be quite sure the sword is yours. Ask it whose hand that is.
+law: Once you draw a blade, cut something before you put it away.
+trial: Climb up among the swords the dead left standing on the mountain. Find one willing to let go and bring it down. You'll get plum silk to wear, a mat among the scabbards and a job oiling steel.
 host: a slight young woman with a white forelock and beautifully scarred thumbs
 wears: a short robe of dark plum silk, a sword sling and a box of thumb plasters
 gives: a licence tag with a hole at either end, and they slipped it over the sword cord
@@ -56,7 +56,7 @@ Whetstone is a town of long low shops at the foot of the sword mountain. People 
 ## Wei Xueping
 Grandmistress of the Ten Thousand Handles | 28 | The Audience of Forty Years
 On the day the Grandmistress returns there are swords standing on their points all the way from Whetstone to the summit. Their owners wait beside them in the dust. Wei Xueping comes down the inner stair on the arm of her youngest pupil. At a hundred and twelve she is very slender, very straight, dressed in the deep plum of a beginner. When her eyes rest on a swordsman his blade slips from its case and offers her its handle. Until she gives it back he knows exactly how much of his courage he owes to the thing in her hand.
-Her father polished the swords of the imperial guard. She carried them home to their owners and learnt which blades hated the work. When the governor ordered the guard to put down a rising in Huangjing, she walked into the square and asked the swords to change hands. By the end of the afternoon the silk workers held the city. She made them return every blade after the governor opened the prison. Since that day a sword may leave an owner in full view of the court and the highest lord in the Empire must let it go.
+Wei Xueping used to deliver the swords her father polished for the imperial guard. She knew which ones hated their work. When the silk workers of Huangjing rose up, the governor sent the guard into the square. Wei walked out and asked the swords to change hands. By evening the silk workers held the city. Once the governor opened the prison, she made them give every sword back. Nowadays a blade can leave its owner in front of the whole court. Even the highest lord in the Empire has to let it go.
 Speaks: Her voice is a rich contralto that carries easily across the court. She addresses a blade and its bearer with equal formality. She asks each where they would go if parted. When one lies she returns to the last matter on which they agreed and begins again. A frightened pupil may sit beside her and speak into her good ear. She gives a careful objection the honour of a public answer. She never draws her own sword to settle an argument.
 Wants: She intends to release every sword in the Empire from service on the same morning. She knows how many will choose to settle old quarrels. Her son commanded the guard at Huangjing. His own sword chose her and she killed him with it when he tried to close the prison gates. Only she knows he was trying to keep the crowd from the prisoners. She has refused every chance to recover his good name because it would cost her the trust of the blades.
 - "You have been very brave with my sword. Please let me see you walk across the court without it."

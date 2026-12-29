@@ -2,10 +2,10 @@
 name: House of the Bell Mouth
 order: clan
 size: middling
-line: The lord of Kanavur caught a falling bell. His youngest kin catch whatever else comes down the stair.
-creed: Whoever owns both ends of a rope can charge the poor for rain. The clan keeps a hand on every rail between the roofs and the cellar wells. We can get a bed down eleven floors without waking the sleeper. We can also leave a king in his litter between two floors until he pays his porters.
-law: Call down the weight of whatever you mean to lower before you lift a floor door.
-trial: Pass a full water pot up eleven rails while you climb down under the hanging carpets. Touch the bell as the roof poor draw the first cup. Earn a guide rope, a berth and a share in the water round.
+line: They carry water up eleven floors for the poor. A king who cheats his porters can hang halfway down all day.
+creed: We get people and water up and down Kanavur. You'll start on the rails between the cellar wells and the roofs, hauling pots past eleven floors of open doors. We'll teach you to make a bed so light you can float it all the way down without waking the sleeper. Anything somebody drops on the way is yours to catch. Listen for the shout.
+law: Shout the weight of your load down before opening the floor door to lower it.
+trial: Send a full water pot up eleven rails while you climb down beneath the hanging carpets. Touch the bell just as the poor on the roof draw their first cup. You'll earn a guide rope, a berth and a share in the water round.
 host: a broad woman in orange with a white rope round her hips
 wears: a saffron loincloth and a guide rope with a temple lamp in a wicker guard
 gives: a little iron hook and they clipped it to the family rail
@@ -49,7 +49,7 @@ wants: relics
 ## Bell Lord Thirumuttu
 The Man under Kanavur | 12 | The Eleventh Landing
 One sees him first from above, a great breadth of bare brown back in the mouth of the stair, grey hair bound close with gold. He stands on the last landing at sixty-two and looks up to see who is coming down to him. The weight comes off whatever he looks at. Carriers with the red dents of a yoke still in their shoulders go up past him at a run. A woman in labour once came down to him on her husband's back and asked him to keep looking at her till it was over. The captains of the cellar watch hold on with both hands when he looks their way. He can let go quite suddenly.
-He used to live eleven floors above the water and carry it for people who lived ten floors above it. At twenty he went down with the temple bell when its beam broke at the roof. Eleven storeys down he got under the lip and caught it. Below him stood the families of the cellar ward, packed shoulder to shoulder for the drawing of the first water. He held it while the roof guilds swore him in as lord, with the power to cut a public stair through their houses. The bell hangs where he caught it. Forty-two years later one can walk from roof to cellar for nothing. A man with an empty pot seldom gets past the watch.
+Thirumuttu lived eleven floors above the well and carried water for people ten floors up. He was twenty when the temple bell broke loose on the roof. He fell with it. Eleven storeys down he slipped under the rim and caught it above the heads of the cellar families waiting for the first water. He held it there until the roof guilds made him lord and let him cut a public stair through their houses. The bell still hangs where he caught it. Forty-two years later anyone can walk from roof to cellar free of charge.
 Speaks: He likes company and expects a good deal of talk on the way down. He asks strangers what they paid to get here. He can tell a guide's wage from the state of his sandals and gives him time to correct the figure before the guild hears it. He will put his arm round a frightened person and take the next flight with them. A good objection wins an invitation to eat with him. At dinner he asks how many men it would take to do what his guest proposes and expects the guest to lead them.
 Wants: His brother owned the first house he opened for the stair. His brother's widow still takes in washing to pay rent elsewhere. Now his daughter writes to the heir of the city below the cellars. They love each other. Thirumuttu wants the right for the roof poor to go down to the lower wells put into the marriage vows. He has sent the terms six times and cannot understand why the replies never mention water. He has already measured the floor of every cellar house he will have to open. His daughter has asked him to leave her wedding to her.
 - "I know the price at the well, thank you. I asked what you paid at the bed."

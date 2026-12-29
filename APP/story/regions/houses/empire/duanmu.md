@@ -2,10 +2,10 @@
 name: Duanmu of the Milestones
 order: clan
 size: middling
-line: The Duanmu can bring your village within an hour of the capital. They can also give you a lifetime to get there.
-creed: Our dead lie under the white stones. They remember how far they had to go for water, or to fetch help when somebody was ill. They can bring two places as close together as we ask. We walk the full length of every road ourselves so that we know what we are asking of them.
-law: Nobody of the house takes a short cut.
-trial: Walk the mile between two white stones and arrive on the day you set out. Swear as a retainer for a pair of good shoes, a mat in the foot house and a stretch of road to keep.
+line: The Duanmu can get you to the capital in an hour and keep your pursuers on the road for generations.
+creed: When a village needs a doctor, we can bring the town surgery within a few steps of the sickbed. You'll learn to ask our kin under the white milestones to shorten the road. They remember walking miles for help. We walk every mile ourselves so we know how much to ask for. How are your feet?
+law: No member of the house may ever take a short cut.
+trial: You have just one mile to walk between two white stones. Get there on the day you set out. Swear to serve the family and you'll have good shoes, a mat in the foot house and a stretch of road to keep.
 host: a lean young woman with very dark skin and a cloud of black curls
 wears: a white travelling gown over close trousers and double-soled shoes of plaited hemp
 gives: a strip of wet clay and they pressed their family seal into it for the last time
@@ -55,7 +55,7 @@ A white stone level with the paving marks the place from which roads are measure
 ## Duanmu Heng
 The Lord of the Roads | 18 | The Court of the First Mile
 A little way outside each town the magistrate gets down from his chair and walks out to meet Duanmu Heng. In a town that has given him offence the magistrate may be gone for days. The Lord of the Roads is a blind man of a hundred and fifty with a traveller's deep brown face and a white silk gown powdered red to the knees. When he turns his face towards a visitor the road between them draws in. A man calling a greeting from the far side of a valley finds his next footfall lands beside Heng's. He takes the offered arm. For the rest of the journey the two can speak with the ease of friends walking home together.
-Blind from birth, he learnt the roads at his mother's knee. She lies under the first white milestone outside Xiazhou. Under every such stone lies one of his line. Heng has walked every road in the Empire once and is walking them again. On his first circuit he came to a plain where the wells had gone salt. For nine days he made the road from the plain to the nearest river short enough for a woman to walk it carrying two full buckets. Eighty thousand people left by that road. The lord who had been selling them water set his cavalry after them. Heng stretched the road behind the refugees. The riders' grandsons still draw pay for the pursuit.
+Duanmu Heng was walking every road in the Empire when he came to a plain where all the wells had turned salt. One lord was making a fortune selling water. For nine days Heng made the road to the nearest river so short a woman could walk it carrying two full buckets. Eighty thousand people took that road out of the lord's lands. He sent his cavalry after them. Heng let the road stretch out behind the last family. The riders' grandsons still collect their pay for chasing them.
 Speaks: He asks for news of the road and pays close attention to how often the speaker stops for breath. He addresses a stranger by the name they give him even when their pursuers call them something else. To a frightened person he offers his arm and lets them set the pace. He asks a liar to walk him back to the spot where it happened. Anyone who knows a road better than he does has his delighted company for the day. He never asks a bearer for news of the person in the chair until he has heard how things stand at home.
 Wants: He wants every village within a day's walk of a place where a physician lives. There are still four hundred villages beyond reach. Each new mile of family road takes a grave, and his younger relations have begun to ask who will die for it. Heng has ordered the graves of his own children divided so that a single bone can keep a mile. His surviving daughter has taken her brothers' bones and rolled up the road to her house behind her. He knows where she lives. He has spent eleven years trying to reach her on foot.
 - "You have changed arms twice since the bridge. Give me your pack, please. I should like to hear the end of your story."

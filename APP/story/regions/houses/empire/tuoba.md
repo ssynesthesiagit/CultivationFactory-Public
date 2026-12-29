@@ -2,10 +2,10 @@
 name: Tuoba of the Grey Hounds
 order: clan
 size: great
-line: On the northern wall the Tuoba keep hounds as tall as ponies and kin in both armies.
-creed: From the top of the wall you can see the grass where your mother's horses foaled and the field where your father grew barley. Stand there long enough and somebody will come with an order to burn one of them. The border is all the people who have to go on eating here when the man with the order has gone.
-law: Nobody of the house feeds themselves before their hound.
-trial: Run with the grey pack from sunrise until the hounds choose whether you are a hunter or a hare. A hunter may swear to the Tuoba for a felt coat, a bunk and a hound to feed.
+line: They guard both sides of the northern wall with hounds as tall as ponies and relatives in both armies.
+creed: We guard the farms and winter camps on both sides of this wall. You'll run with the grey hounds every morning until you can ride the wind and keep pace with them. From up here you can see your mother's horses and your father's barley. Sooner or later an officer will order you to burn one of those fields. He'll go home afterwards. We live here.
+law: Feed your hound before you eat a bite yourself.
+trial: Start running with the grey pack at sunrise. Keep up until the hounds decide whether you're a hunter or a hare. If you're a hunter you can swear to the Tuoba for a felt coat, a bunk and a hound to feed.
 host: a broad horsewoman in a blue coat with the sleeves tied back
 wears: a grey felt coat with a deep breast pocket for a hound's ration
 gives: a strip of dried mutton and they held it out flat on the palm for their hound
@@ -55,7 +55,7 @@ Six days west of Iron Gate the wall widens to take a keep. Below it the people o
 ## Tuoba Gela
 The Warden of Two Sides | 21 | The Hall of the Great Tent
 She sits on the ground inside a tent of white felt, one hand buried to the wrist in the ruff of a grey hound older than her hundred and nineteen years. At her back the two commanders who have come to discuss a war hold up the tent flap for a shepherd to come in. She is a long, handsome woman in riding silk, with the high colour of somebody just in from the cold. When she turns her head to listen, the wind brings her every word spoken out of doors along the wall. A general describing the excellent condition of his troops can hear his men below the battlements asking a passer-by for bread.
-Her father was a khan. Her mother was the general who took his head. Gela was forty-eight when it happened. The next morning each army claimed her, and Gela rode out to bury her father on the grass with half of each army following her. She took them on to the winter camps, where their kin were starving because the gates were shut. By spring she had opened a market at every fort and put the sons of both armies on guard together. Today both sides ask her leave to go to war. Twice she has refused. On each occasion the men sent to seize the gates had eaten all winter at the tables of the men holding them. They went home.
+Tuoba Gela was forty-eight when her mother, a general, beheaded her father, a khan. Both armies claimed Gela. Half of each followed her out to bury him. She led them on to the winter camps to see their own families starving behind closed gates. By spring every fort had a market guarded by sons of both armies together. Now both sides ask her permission to go to war. Twice she's refused. Twice the men sent to seize the gates recognised the men who'd fed them all winter. They went home.
 Speaks: She speaks the language a guest uses to call their dog. Her voice is low and rather rough after a day's riding. She asks a sentry where he sleeps and the captain when he last went there. She lets a liar finish and then invites him to walk the ground with her. For somebody afraid to speak in company she clears the tent, down to the hound. She likes a sharp answer and gives one back. She never asks a person born on the wall which side they would fight for.
 Wants: She wants the families of the wall to choose their own captains, even if it costs the Empire all nine forts. Her eldest boy took an officer's seal from the capital. She gave his command to the woman his men elected and let them drive him south on foot. He writes to her every spring asking to come home as a private soldier. She knows the men would choose him now. She burns the letters because she cannot bear to see the captains choose her own son to succeed her.
 - "Your mare came in sound. Please have the men who carried you in to supper as well."

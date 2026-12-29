@@ -2,10 +2,10 @@
 name: Thousand Painted Caves
 order: sect
 size: great
-line: In these caves you can walk into a painting, meet the people in it and bring them home.
-creed: We believe the world is a wall painting in poor repair. When a flood takes a street away, a painter who remembers every house can put it back on the cliff. People can live there. We keep every account, even a liar's, because one day his drawing may be the only way somebody has of getting home.
-law: Nobody paints over anything, a lie included.
-trial: Sit for a portrait and answer the painter. Whatever you hide appears in the picture. Explain it all before the ink dries to earn a blue smock, a mat and a stretch of wall to tend.
+line: When the river sweeps your house away, these painters can paint it back. You can move in while the walls dry.
+creed: We give people their homes back. Spend a morning drawing a street from memory and you'll soon find out how many doors you've forgotten. One day you'll be able to step into your picture and knock on every one. That's why we keep every sketch anybody brings us. Even the worst liar in town might remember where your mother lived.
+law: Never paint over anything, even a lie.
+trial: Sit for your portrait and answer the painter's questions. Anything you keep secret will show up in the picture. Explain it all before the ink dries and you'll get a blue smock, a mat and a piece of wall to look after.
 host: a grey nun with one eye shut and two brushes behind each ear
 wears: a blue smock with a square of white linen at the breast and a badger brush
 gives: a paper square cut from the border of the portrait and they pinned it under the linen
@@ -55,7 +55,7 @@ Brushwater stands in a dry bend of the river that once ran down to Huangjing. Th
 ## Abbess Kou Yanshu
 The Keeper of the Western Bank | 22 | Willow Ford
 On the painted river a company of horsemen draws up at the water's edge. A woman steps down from the ferry and out of the wall, trailing a few drops of real water across the stone. She is tall and very dark, her head newly shaven, her summer robe the blue of the deepest water. Under her gaze a person becomes visible from every side at once. One can see the knots at the back of a visitor's sash as clearly as the flowers worked on the front. Even the emperor's inspectors hold their hands well out from their sleeves when they greet her.
-Kou Yanshu was a mason's daughter. At seventeen she carried plaster up the cliff while the river below changed course in a single night. The survivors drew their lost houses in the mud. She took them up the ladders and had them draw the streets again, joining the doors until a woman could walk from her kitchen to her sister's house. By the next rains twelve thousand people were living in Willow Ford. When the governor came to collect the tax on their land she took him through the wall and showed him a painting of his soldiers collecting rent on the same land from new tenants. He withdrew the levy.
+Kou Yanshu was seventeen when the river changed course overnight. She saw survivors drawing their lost homes in the mud. She led them up the cliff ladders to draw them again on fresh plaster. They joined the streets until one woman could walk from her kitchen to her sister's door. By the next rains twelve thousand people lived in Willow Ford. The governor came for their land tax. Kou walked him through the wall and showed him a picture of his own soldiers collecting rent from the new tenants on that very land. He dropped the tax.
 Speaks: Her voice is low and beautifully clear. She asks people to describe the view from where they stood, and listens with equal care to a mule boy and the officer who sent him. Give her a good objection and she will take you to the place to try it out. When a witness is afraid she sends the powerful away first. A liar gets a brush and time to decide how much of the lie they want to live beside. She never finishes another person's account.
 Wants: She means to put every street the river took back on its old foundations, even where soldiers have since settled with their families. She has kept one house empty for sixty years. Her father went through its door to test the first crossing and came out on the wrong bank in the flood. Only she knows that she saw him waving for help and kept the ferry carrying plaster until the last roof was finished.
 - "Please stand where your mother stood. I should like you to see how far she had to carry him."

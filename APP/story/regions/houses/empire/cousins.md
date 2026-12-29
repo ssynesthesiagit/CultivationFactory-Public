@@ -2,10 +2,10 @@
 name: Cousins of the Throne
 order: clan
 size: great
-line: Four thousand relations live on the bounty of the Dragon Throne. One day it may ask for a relation back.
-creed: If the word comes from the palace for someone of the blood to take the Throne, somebody in this lane must know how to govern the Empire. To practise is treason. So our daughters settle quarrels over the washing water and our sons learn to feed four thousand people on a stipend that last went up in their grandmother's day.
-law: Nobody of the house counts how many stand before them in the succession.
-trial: Walk Stipend Lane from the lowest door to the highest and address every household by its proper title. Swear at the top for a grey robe, a bed under the eaves and the duty of announcing callers.
+line: Any of these four thousand cousins could be called to rule the Empire. Practising for the job is treason.
+creed: We have to be ready in case the palace sends for one of us. So you'll settle fights over washing water and stretch our allowance to feed four thousand relatives. It hasn't gone up since Granny was young. We'll teach you to seal a door with a paper charm. Handy when you need five minutes away from your family.
+law: Never count how many people stand between you and the Throne.
+trial: Walk up Stipend Lane from the lowest door to the highest. Get every household's title right as you greet them. Swear your oath at the top for a grey robe, a bed under the eaves and the job of announcing visitors.
 host: a stately woman with a high yellow collar and a long jaw
 wears: a dove-grey robe with a roll of visiting paper in one sleeve
 gives: the household book and they signed away their family name at the foot of the page
@@ -55,7 +55,7 @@ On the eastern edge of the Celestial Capital a single lane climbs through the ho
 ## The Dowager Princess Zhao
 The Aunt | 22 | The Embroidery Hall
 The ministers of the Empire stand while the Aunt does her embroidery. Those who have come a long way are given a rail to lean on. She is two hundred and thirty-three, a large, beautifully dressed woman with the soft heavy arms of the ladies in the oldest portraits in the palace. When she gives a visitor her attention she draws a length of silk through the cloth and there they are on the frame, dressed for some occasion still to come. Very often a minister recognises the robes of the office he has spent his life working towards. Once the Minister of War saw his wife in mourning. He asked for leave to go home to her and got it. By winter the work on the frame has usually come to pass.
-She helped change the napkins of all four emperors she put on the Dragon Throne. The third had been there six years when he gave the order to burn the lower city to drive out a rebel army. The Aunt took him his tea and told him his own soldiers had opened a gate to let their families out. By the time he finished drinking it he had signed away the Throne to his cousin. The fire barges went back to their moorings and a quarter of a million people went home. For the remaining thirty years of his life she took him his tea every afternoon. That prince has been dead for fifty years. Nobody has seen the Emperor in forty.
+Dowager Princess Zhao changed the nappies of all four emperors she put on the Throne. Six years into his reign the third ordered the lower city burnt to drive out rebels. Zhao brought him tea. His own soldiers, she told him, had opened a gate to let their families escape. Before his cup was empty he'd signed the Throne over to his cousin. The fire barges turned back and a quarter of a million people went home. She brought him tea every afternoon for his last thirty years. He's been dead for fifty years. Nobody's seen the Emperor in forty.
 Speaks: She talks to the visitor about their people until she comes to the one they want to protect. She asks what that person would think of the business in hand. A liar may take the length of a seam to consider a better answer. If somebody is frightened she tells the ministers to go out. She gives a servant who corrects her the exact words in which to correct her again before the council. She never calls anybody a child once they have had to earn their bread.
 Wants: She has begun to have a boy of six taught what it costs to feed the capital through a winter. If the call ever comes for somebody of the blood she wants one person ready who has lived on a carter's wages. To train a successor is treason. She means to put the boy out to a carrier and have his mother swear she gave him up for money. Her own daughter made that oath for the fourth emperor. He believed it all his life and died refusing to see her.
 - "Your father asked me for that post. He came back in the evening and asked me for a smaller one."

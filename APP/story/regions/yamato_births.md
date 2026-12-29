@@ -2,495 +2,495 @@ Where a life comes from, why it takes the trial and whom it has, for each backgr
 A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
 
 ## Anybody
-home | Kamisaki, a rice village on Haikage land that eats barley
-home | the charcoal burners' huts behind the third ridge
-home | Oshima, an island with nine houses, reached by sail from Sabiura
-home | a post town on the Ridge Road, between two toll bars
-home | the back streets of Hoshigura, the Shogun's city, behind the lantern makers
-home | a salt village on Shiomi land, where the pans steam all winter
-home | a smithy in Sabiura that has had no iron since spring
-home | the terraces above Mizuki, where the ash has buried two harvests
-home | a silk house in Hoshigura, four floors of worms chewing
-home | a ferry landing on the Black River, with one boat and one rope
-reason | Has inherited a debt of two hundred notches, and an outer disciple's rice is worth thirty a year.
-reason | A small brother is losing his skin, patch by patch, and the House of Ash is said to grow skin. || The brother is {boy}, eight, wrapped in lard and linen, who makes jokes about it. Mother, {woman}, alive, sits with him. Father, {man}, dead of the same thing, was not told what it was. || The brother is {boy}, five, who has stopped being touched by the other children. Both parents died in the ash winter. An aunt, {woman}, alive, keeps him for two notches a month.
-reason | Struck an officer who had earned it, and was allowed to choose between the trial and the rope.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
-reason | A grandmother wore the line of ash on her wrist and would never say what for. || The grandmother was {girl}, dead three years, who slept sitting up with her back to the wall. Mother, {woman}, alive, burned her jacket the same night. No father to speak of. || The grandmother was {girl}. When she was dying she asked everybody in the house for their names, twice. Father, {man}, alive, her son, forbade the trial. Mother, {woman}, alive, helped to pack.
-reason | Lost a game of shells, and this was the stake.
-reason | The village owes the castle one pair of arms a year, and the straw was short.
-reason | Has heard a bell since childhood that nobody else hears, always from the same side, and this is the side.
-reason | Everybody at home had a notch cut to pay for the journey, and they all held out their arms so that it could be seen.
-reason | Was turned away by two lesser schools and has the bruises to prove it.
-reason | Swore it to a friend who was dying, with a finger in the ash, and that kind has to be kept.
-reason | Wants for once in this life to have a clean arm.
-reason | Gave a name to the inspector, was paid for it, and the name had cousins.
-reason | Somebody has cut a mark on the door post that means nine days, and this is the seventh.
-reason | Dug the rest of the family out of the ash with a rice paddle, and had nowhere to go afterwards. || Nobody is left. Father, {man}, mother, {woman}, and a small sister, {girl}, were found around the hearth with their hands on it. || Nobody is left but a grandfather, {man}, alive, who was out looking for the goat. He has not come in since, and people bring him his food outside.
-kin | Father, {man}, alive, with a back ruined by other people's rice. Mother, {woman}, alive, whose arm has no room left on it. An older brother, {boy}, went to Hoshigura to earn the rest and has sent one letter and no money.
-kin | Father, {man}, lost at sea six years ago. Mother, {woman}, alive, still airs his mat. She has been told that this is enough by now, several times, by a man with a good boat.
-kin | Mother, {woman}, dead since the ash winter. Father, {man}, alive, who talks only when he is working. A little sister, {girl}, ten, does the talking for both of them and gets it nearly right.
-kin | A mother, {woman}, alive, who takes in washing and names no father. The laundry of one of the great houses always comes with something extra in it.
-kin | Father, {man}, alive, a retainer's son who sells eels and hides it. Mother, {woman}, alive, who sells the eels. A younger brother, {boy}, has been promised that he will be told nothing.
-kin | Father, {man}, opened his belly over a mistake in an account, and later the mistake was found to be somebody else's. Mother, {woman}, alive, has the letter of apology in a frame.
-kin | Mother, {woman}, alive, midwife, who has cut the first line for half the district. Father, {man}, alive, carries her box and faints easily. An older sister, {girl}, is expecting and will not say whose.
-kin | Both parents were taken for an inherited debt when the child was four. An uncle, {man}, alive, did the raising and wrote every bowl of it down, on his own arm, so that nobody could say he had kept it secret.
-kin | Father, {man}, alive, walked out into the snow to spare the family a mouth, and came back in spring, well fed, and has never explained it. Mother, {woman}, alive, has moved her mat to the other wall.
-kin | Father, {man}, and mother, {woman}, both alive, with seven at one pot. The youngest, {girl}, cried so hard at the parting that she was given the good spoon.
-kin | A twin, {boy}, dead at nine, who is still served at every meal. Father, {man}, and mother, {woman}, both alive, ask the empty place for its opinion.
-kin | Mother, {woman}, alive, keeps a noodle stall. Father, {man}, dead four years, comes past it on certain evenings and does not look in. A younger brother, {boy}, waves to him.
-kin | Father, {man}, alive, has one eye and one story, and they do not agree with each other. Mother, {woman}, dead so long that only a comb and a way of folding cloth are left of her.
-kin | An older brother, {boy}, stood on the same sand two years ago. His sword is still in the rack beside it. Father, {man}, alive, has forbidden anybody to look for it. Mother, {woman}, alive, has asked for it in secret.
-kin | There was a betrothal, with sake and both families, and the other one left in the night by boat. Father, {man}, and mother, {woman}, both alive, go out only after dark now. One sister, {girl}, younger, whose turn it would be next.
-kin | Grandmother, {woman}, alive, ninety, who did the raising with a bamboo spoon, both kinds. Parents dead in the same bad summer.
-against | Will not have anybody's line in the wrist.
-against | Has an old cut on the forearm that the House would ask about in the Skin Room.
-against | Once stood among the others at the rope before dawn, and when the bell was struck went the other way.
-against | Had a friend whom the House of Ash took, and who came home as a sword.
-against | Owes money to somebody who passed, and who has people to send for it now.
-against | Has heard the people who passed cough, in the bath, through two walls.
+home | Kamisaki, where the lord takes the rice and the growers have barley for supper
+home | a row of charcoal huts so far up the ridge that salt costs more than beef
+home | Oshima, where all nine households come down to meet the boat from Sabiura
+home | a Ridge Road inn where travellers sleep six to a mat to save the toll money
+home | a Hoshigura alley bright all night with lanterns hung out for sale
+home | a Shiomi salt village where neighbours cook their eggs in the boiling brine
+home | a shuttered forge in Sabiura where the smith now mends sandals
+home | the hills above Mizuki, where farmers dig through grey ash to find their fields
+home | a Hoshigura silk warehouse where the night watch sleep wrapped in the finest cloth in town
+home | the Black River crossing where passengers have to haul the ferry across themselves
+reason | Inherited two hundred cuts on one arm, each worth a day's labour. A disciple earns enough rice to buy back thirty days a year.
+reason | A little brother can't bear daylight on his skin. Saw a disciple walk through fire and wants to learn how to give him that protection. || Little brother, {boy}, alive, knows the stars by heart from playing outside at night. Mother, {woman}, alive, stays up with him. Father, {man}, dead, built him a covered walk to the well. || Aunt, {woman}, alive, took in both orphans and sleeps across the doorway to keep the morning sun out. Little brother, {boy}, alive, wants to see a sunrise for his birthday.
+reason | Punched the officer who took a widow's last sack of rice. The judge offered a pardon for passing the trial.
+reason | Ate all winter on the strength of a lie about being a disciple. The innkeeper is coming to watch the trial.
+reason | Grandmother left a letter promising a share of her hidden gold to any grandchild who could earn the same mark she wore on her wrist. || Grandmother, {girl}, dead, used to pay for sweets with little lumps of gold. Mother, {woman}, alive, has spent three years digging up the garden. Father unknown. || Grandmother, {girl}, dead, once bought a whole fishing fleet for a friend. Father, {man}, alive, insists she died penniless. Mother, {woman}, alive, slipped a little shovel into the travelling pack.
+reason | Bet a sweetheart that passing the trial was easy. The wedding guests all heard it. So did the master who runs the trial.
+reason | Drew the short straw when the castle demanded a recruit. Passing means training indoors instead of standing watch on the windy side of the mountain.
+reason | Hears a bell just before someone nearby dies. Came to learn how to move fast enough to save the next one.
+reason | Every neighbour borrowed a little to pay the fare here. They want a fighter of their own when the raiders come back.
+reason | Two schools laughed at the patched coat and turned away a paying pupil. Wants to beat their champions in that coat.
+reason | Promised a dying friend to carry her sword into the House where she always wanted to train. Only pupils may bring a blade inside.
+reason | Has spent ten years working off the price of a bad harvest. Winning a disciple's wages could clear the last debt before spring.
+reason | Told the inspector who had robbed the granary. The thief's cousins are outside the gate and only pupils can stay the night.
+reason | Found a warning carved into the door by the gang that collects rent twice every year. Wants to be ready for their next visit.
+reason | Dug for three days after the mountain buried the village. Came to learn how the disciples lifted whole roofs off people with their bare hands. || Father, {man}, dead, and Mother, {woman}, dead, were buried together under the plum tree. Little sister, {girl}, alive, has gone to live with the couple who pulled her free. || Grandfather, {man}, alive, lost his whole family save one grandchild. He sleeps in a fishing boat now. Even a roof of reeds frightens him.
+kin | Father, {man}, alive, can barely stand after years of carrying rice. Mother, {woman}, alive, takes in sewing. Elder brother, {boy}, alive, writes that there's good money in Hoshigura. His last letter came on the back of a bill for lodging.
+kin | Father, {man}, presumed dead at sea, promised to come home rich. Mother, {woman}, alive, has had six offers of marriage from the same fisherman. She's asked him to try again in spring.
+kin | Mother, {woman}, dead, used to sing over the washing. Father, {man}, alive, hasn't sung since her funeral. Little sister, {girl}, alive, is teaching him the words he always got wrong.
+kin | Mother, {woman}, alive, washes shirts for the lord's sons. One always comes back with a purse in the sleeve. She won't say which son is Father, whereabouts unknown.
+kin | Father, {man}, alive, tells his old friends at court that he deals in silver. Mother, {woman}, alive, sells the eels he catches. Little brother, {boy}, alive, has named the biggest one Silver.
+kin | Father, {man}, dead, took his own life when the castle accused him of theft. Mother, {woman}, alive, makes every visitor read the letter admitting the clerk counted the same bag twice.
+kin | Mother, {woman}, alive, has delivered half the village. Father, {man}, alive, carries her bag and waits outside. Elder sister, {girl}, alive, is expecting her first baby and wants them both in the room.
+kin | Uncle, {man}, alive, raised two hands to swear he'd raise an orphan for love alone. Now he wants payment for every meal. Both parents died working off a debt to him.
+kin | Father, {man}, alive, left in winter so the rice would last. He came back fat in spring. Mother, {woman}, alive, found a love letter sewn into his new coat.
+kin | Father, {man}, alive, stretches every stew with river water. Mother, {woman}, alive, always fishes out the best bits for the youngest, {girl}, alive, who slips them back into Father's bowl.
+kin | Twin brother, {boy}, dead, still gets a bowl at supper. Mother, {woman}, alive, asks him about his day. Father, {man}, alive, heard him answer last night for the first time.
+kin | Mother, {woman}, alive, runs a noodle stall. Father, {man}, dead, walks past it at dusk. Younger brother, {boy}, alive, has started following him to find out where the dead go at night.
+kin | Father, {man}, alive, boasts that he lost an eye fighting pirates. Mother, {woman}, dead, told a much funnier story about a crab. He dearly misses hearing her tell it.
+kin | Elder brother, {boy}, missing since his trial, left his sword on the practice ground. Father, {man}, alive, won't risk another search. Mother, {woman}, alive, has offered a year's wages for news.
+kin | Father, {man}, alive, borrowed heavily for a wedding that ended when the groom fled by boat. Mother, {woman}, alive, wants to use the decorations for younger sister, {girl}, alive, who's sworn to stay single.
+kin | Grandmother, {woman}, alive, raised an orphan on the proceeds of her dumpling stall. At ninety she still keeps a hot dumpling aside in case her grandchild comes home hungry.
+against | Refuses to let a master carve a claim to lifelong service into a wrist.
+against | Fears the House will recognise the scar of a runaway when they check both arms.
+against | Saw a master bar the gate against a pupil begging to go home for a funeral.
+against | Watched a friend go in laughing and come out unable to recognise anyone.
+against | Owes a senior pupil money and knows exactly who would be giving the orders.
+against | Heard three young disciples coughing up blood after practice and the teacher calling it progress.
 
 ## Abandoned Orphan
-home | a toll bar on the Ridge Road, where the wardens raise what is left there
-home | the children's side of a temple in Hoshigura, forty bowls and thirty spoons
-home | the space under the Stone Pier in Sabiura, dry for ten hours out of twelve
-reason | Has an arm without a single line on it, neither of birth nor of family, and would like to be written down somewhere.
-reason | Was sold with a boat, and the boat has sunk.
-reason | Took a rice ball from in front of a grave, and something has walked behind ever since.
-reason | Has heard that the House of Ash asks what a body can do and never whose it is.
-reason | Swore it to a friend who was dying, with a finger in the ash, and that kind has to be kept.
-kin | Father and mother unknown. A toll warden, {man}, alive, did the raising between two carts and gave a name off a grave post. A boy, {boy}, alive, was left there in the same week and counts as a brother.
-kin | Mother, {woman}, went to buy fish twelve years ago with the money for the fish. Nobody ever named a father.
-kin | Found in a net, alive. The fisherman, {man}, dead now, always said that he had been going to throw it back. His widow, {woman}, alive, still leaves the door open.
+home | a Ridge Road toll hut where the guards take turns rocking babies left by passing carts
+home | a Hoshigura temple dormitory where the first thirty out of bed get a spoon
+home | a ledge beneath Sabiura's Stone Pier where the tide wakes the sleepers twice a day
+reason | Has no family mark to show at the town gate. Wants a disciple's mark so the guards will finally let a familiar face through.
+reason | Was sold along with a fishing boat. The wreck lies under ten fathoms of water and the owner wants a new boat. Disciples get paid.
+reason | Stole a rice ball off a grave. The dead man follows everywhere asking for supper. Hopes the masters can send him home.
+reason | Six masters wanted a parent's word before they'd teach a single stroke. The House of Ash takes anyone who can stand the heat.
+reason | Shared a blanket for years with a friend who dreamt of eating white rice every day. Wants to win a place and sneak out half the ration.
+kin | Foster father, {man}, alive, named a foundling after the finest swordsman he knew. Foster brother, {boy}, alive, arrived a week later and got the name of the swordsman's horse. He's still sore about it.
+kin | Mother, {woman}, missing, left for the fish market twelve years ago. The stallholders still pass round a bowl for her child's upkeep. Nobody knows Father's name.
+kin | Foster father, {man}, dead, hauled a baby out of the reeds in his fishing net. Foster mother, {woman}, alive, patched that net into a travelling bag for the long walk here.
 
 ## Cursed Bloodline
-home | the last house of Kurotani, with the well filled in and paper strips on every door post
-home | a clan house in Hoshigura that is left standing between two new ones because nobody will pull it down
-reason | Everybody in the family has died at thirty-three, by different means, and the House of Ash has a steel that is said to cut such things.
-reason | Something in the mountain has sent for what the family owes.
-reason | An onmyoji has bought the family tree and paid well, and since then the births have stopped.
-reason | The mark has come up on the throat, where a collar does not hide it.
-reason | Has heard a bell since childhood that nobody else hears, always from the same side, and this is the side.
-kin | Father, {man}, dead at thirty-three under a roof tile, on a day when he had stayed at home to be safe. Mother, {woman}, alive, counts. A younger brother, {boy}, has decided to enjoy himself.
-kin | Mother, {woman}, alive, who carries it and has outlived her year. She will not say how, and there used to be an older sister, {girl}. Father, {man}, alive, does not ask.
-kin | Everybody with the mark is dead: father, {man}, and twin brothers whose names are not said. Mother, {woman}, alive, has gone back to her own people and sends gloves every winter.
+home | the last cottage in Kurotani, where even the dog wears a charm against bad luck
+home | a lonely house in Hoshigura whose neighbours bricked up every window that faces it
+reason | Nobody born with the family mark lives past thirty three. A sword master here claims to have cut a curse loose from a living man.
+reason | A voice from the mountain calls a different cousin by name each night. Two have walked into the crater. Wants the strength to go after them.
+reason | A sorcerer bought the family records. Each time he tears out a page somebody forgets a cousin. Needs help getting the book back.
+reason | Woke with a black ring round the throat. It tightens at sunset. Saw the same scar on a master here who's lived to ninety.
+reason | Hears a funeral bell whenever a relative falls ill. Came to learn how to break the family curse before the bell rings again.
+kin | Father, {man}, dead, stayed indoors on his unlucky birthday and fell through the floor. Mother, {woman}, alive, checks every board each morning. Younger brother, {boy}, alive, sleeps in a tent.
+kin | Mother, {woman}, alive, survived the night the curse was due to take her. Elder sister, {girl}, missing, vanished that very night. Father, {man}, alive, searches the hills whenever Mother falls asleep.
+kin | Father, {man}, dead, hid his cursed hands in gloves until the very end. Mother, {woman}, alive, sends a fresh pair every winter and begs for news of any spots on the palms.
 
 ## Dream-Touched
-reason | Dreams of a door with a rope across it, and knocks, and in the dream it is from the inside.
-reason | Dreamed where a drowned man lay, and he lay there, and now the watch would like to know more.
-reason | Dreams what others in the same house have done, and has been asked to sleep elsewhere.
-reason | Has been dreamed about by somebody in the castle, who sent a servant to look for the face.
-reason | Has heard a bell since childhood that nobody else hears, always from the same side, and this is the side.
+reason | Dreams of being locked inside a burning room. Recognised the door on the way in. Wants to learn to walk through fire before the dream comes true.
+reason | Dreamt where a drowned man lay and led the watch straight to him. Needs a master who can prove in court that dreams tell the truth.
+reason | Dreams the worst secrets of everyone under the same roof and talks in sleep. After six evictions, a lesson in silence sounds worth any trial.
+reason | A castle cook keeps dreaming of a stranger saving her from a fire. She spotted the face at market and offered to pay for training.
+reason | Wakes each morning knowing one more stroke of a sword dance. Came to find the teacher from the dreams before the final stroke goes through a friend.
 
 ## Forest Hermit
-home | a hut in the cedar forest under the high peaks, where one meets only people who are lost
-home | a charcoal clearing beyond the third ridge, left by everybody else years ago
-reason | A line of people in white passes the hut every new moon, going down, and none of them come up.
-reason | The cedars have been marked for cutting with the stamp of the House of Ash, and one of them talks.
-reason | Found a sword stuck in a tree, thirty years grown in, and the tree let go of it.
-reason | Had begun to answer the owls, and to be understood.
-reason | The old man who shared the hut went out for water in autumn, and his footprints stop in the middle of the snow.
-kin | An old man, {man}, who had been somebody's guard and killed only what he ate, did the raising. He is gone since autumn. Nobody else.
-kin | Mother, {woman}, alive, fled from a great house with a child on her back, and still puts out the fire when a branch cracks. Father, {man}, alive, wears that house's crest.
-kin | Father, {man}, alive, went up to be a holy man and is mostly cold. Mother, {woman}, alive, brings him rice at New Year and shouts at him in front of the shrine. An older sister, {girl}, does the shouting when mother is hoarse.
+home | a cedar hut high above the pass where lost travellers leave their spare sandals in thanks
+home | an abandoned charcoal camp beyond the third ridge where deer sleep beside the hearth
+reason | Watched a procession of ghosts lead a living woodcutter down the slope. Needs the House to teach the way back before his wife gives up waiting.
+reason | The House marked an ancient cedar for felling. It begged for mercy in a friend's voice. Wants to earn the right to choose which trees fall.
+reason | Pulled a sword from a cedar where it had grown into the trunk. The blade bears the school's name and won't let go. Needs a lesson in putting it down.
+reason | Spent so long talking to owls that words now come out as hoots. Heard the masters teach a whole class by gestures alone.
+reason | Followed a neighbour's footprints until they stopped in fresh snow. A disciple found him alive by listening for his heartbeat. Wants that gift for the next blizzard.
+kin | Foster father, {man}, missing since autumn, once guarded a lord. He taught his only pupil to live through winter on roots and bark. His share of the roots is still drying above the fire.
+kin | Mother, {woman}, alive, escaped a lord's service with a baby on her back. Father, {man}, alive, leads the men hunting her. Every year he searches the wrong valley.
+kin | Father, {man}, alive, went up the mountain to pray in solitude. Mother, {woman}, alive, brings him hot rice. Elder sister, {girl}, alive, brings paying visitors to see the holy man.
 
 ## Imperial Scholar
-home | a rented room in Sabiura over the scabbard maker's, with eleven books from the Empire and a leak
-home | the school of letters in Hoshigura, where the Shogun has the Empire's papers read to him
-reason | Came over on a rice ship to write a book about the islanders, and the notes were read aloud in the inn.
-reason | Can read three scripts and nobody's arm, and has learned that here this counts as illiterate.
-reason | Translated a letter from the Empire for the lord of the castle, word for word, and has not been let out of town since.
-reason | Is looking for a disciple who lent the school a scroll that should have stayed shut.
-reason | Has been told by a very polite man that paper burns.
-kin | Father, {man}, alive, a clerk of the Empire who married an islander for love and is still explaining it in letters. Mother, {woman}, alive, puts a notch in him for every book. A younger brother, {boy}, reads arms and is thought the clever one.
-kin | Father, {man}, dead of a fever on the ship over. Mother, {woman}, alive, sells poems on fans to people who cannot read them.
-kin | Mother, {woman}, dead. Father, {man}, alive, was tutor to a clan's sons until one of them asked a question about the harvest. An older sister, {girl}, alive, has married the clan.
+home | a room over a Sabiura sword shop with eleven precious books crowded under the only dry patch
+home | a Hoshigura school where pupils practise reading letters from the Empire aloud to an empty throne
+reason | Wrote that islanders exaggerate their strength. A disciple folded the inkstone in half. Wants to learn the trick before sending the book home.
+reason | Reads three foreign tongues yet paid a stranger's debt by misreading the cuts on his arm. Came for lessons before someone sells the same debt twice.
+reason | Translated an order to seize the port. The governor locked up everyone who read it. Needs a disciple's freedom to travel and warn the fishing fleet.
+reason | Unrolled a borrowed scroll and lost the use of both hands until dawn. Wants to study under the woman who wrote it and make thieves regret stealing books.
+reason | An official burned ten years of research to hide his thefts. Means to learn how the House keeps records on skin and carry the proof to court.
+kin | Father, {man}, alive, came from the Empire for a summer of study. Mother, {woman}, alive, offered him lessons in island speech. Younger brother, {boy}, alive, is twenty now and still corrects Father's accent.
+kin | Father, {man}, dead, wrote love poems all the way across the sea. Mother, {woman}, alive, copies them onto fans for sale. She keeps the very best ones folded shut.
+kin | Mother, {woman}, dead, left a chest of books. Father, {man}, alive, sold them to educate elder sister, {girl}, alive, who now earns enough teaching a lord's daughters to buy them back.
 
 ## Jambudvipan Mystic
-home | a boat shrine in the harbour of Sabiura, garlands, bells and a goat
-home | a pilgrims' house in Hoshigura that the neighbours take for a restaurant
-reason | Follows a vow to sleep one night before every shut door between the two seas, and this is the eleventh.
-reason | A teacher said that the islanders have written their scripture on the wrong side of the skin, and sent a pupil to look.
-reason | The harbour watch wants to know what the goat is for.
-reason | Heard that something under this mountain says its prayers in an old southern tongue.
-reason | Owes a ship's master for the crossing. He has taken to feeling the muscle in each upper arm.
-kin | Father, {man}, alive, cooks for pilgrims and argues with the gods in the kitchen. Mother, {woman}, alive, an islander, wins the arguments. A small sister, {girl}, has had herself tattooed in two languages.
-kin | A teacher, {woman}, dead on the crossing, bought a child from a debt collector and called it a pupil. Father and mother are somewhere on the Black River, if they are anywhere.
-kin | Grandfather, {man}, alive, has kept silent for eleven years by vow and has a great deal of face. Father, {boy}, alive, keeps the boat. Mother, {woman}, dead, was put into the sea with flowers.
+home | a floating shrine in Sabiura harbour where a goat eats the flower offerings before dawn
+home | a pilgrims' hostel in Hoshigura where the smell of spiced rice draws queues of hungry neighbours
+reason | Vowed to carry a bowl of sacred fire home across the sea. Needs to learn how disciples keep a flame alive through a storm.
+reason | A teacher back home can stop a blade with a prayer. Came to learn how islanders do it barehanded and settle a very expensive wager.
+reason | The harbour guards seized a sacred goat for their feast. Challenged their captain to a bout for her freedom. Has three days to learn to wrestle.
+reason | Heard a prayer in the old southern tongue coming from under the mountain. It was a plea for water. Only trained disciples dare go near the heat.
+reason | Promised the captain a blessing for safe passage and spent the crossing being sick. Needs a disciple's pay to settle the fare in silver instead.
+kin | Father, {man}, alive, cooks for pilgrims and leaves a plate for each god. Mother, {woman}, alive, feeds the leftovers to travellers. Little sister, {girl}, alive, keeps inventing gods whenever a big party arrives.
+kin | Teacher, {woman}, dead, bought a pupil's freedom and spent her last coins on two passages here. Both parents are missing. An old boatman, {man}, alive, visits her grave on behalf of the class.
+kin | Grandfather, {man}, alive, has sworn never to speak again. Father, {boy}, alive, keeps the shrine boat afloat by taking visitors to see him. Mother, {woman}, dead, taught them both to argue with their eyebrows.
 
 ## Merchant Clan Scion
-home | the House of the Three Kettles in Sabiura, which lends to people who would rather die than say so
-home | a rice broker's house in Hoshigura, with a gate that is one foot lower than the law allows
-reason | The house holds the debts of half the castle, and a child on the inside would know which half.
-reason | Merchants may not wear two swords, and a disciple may.
-reason | The rice in the storehouse turned to sand in one night, and the ships have been paid for.
-reason | Is to be married to a retainer's heir who has a great name and one pair of trousers.
-reason | Said a price aloud in front of a lord.
-reason | Lost a game of shells, and this was the stake.
-kin | Father, {man}, alive, bows to everybody and owns them. Mother, {woman}, alive, keeps the real book in the rice chest. An older brother, {boy}, is learning to bow.
-kin | Mother, {woman}, alive, runs the house since father, {man}, was invited to the castle to talk about interest and came home without his tongue. A twin sister, {girl}, writes for him.
-kin | Father, {man}, alive, has had himself adopted by a starving noble house and may now be addressed. Mother, {woman}, dead, was struck out of the family tree on that occasion.
+home | the Three Kettles in Sabiura, where lords come by the back door to borrow silver
+home | a rice merchant's mansion in Hoshigura with a gate low enough to make every lord bow
+reason | Half the castle owes the family money. Wants a place beside the pupils who stand to inherit those debts and a good look at their purses.
+reason | Was ordered to take off a second sword in the street because merchants may wear only one. Disciples may wear two. Has already bought the pair.
+reason | Opened the warehouse to find sand in every rice sack. Needs the House to teach how to see through a spell before the next shipment arrives.
+reason | A wedding contract promises the family fortune to a penniless lord's heir. Joining the House would spoil the match and save three thriving shops.
+reason | Asked a lord to pay for his supper in front of his men. He offered a duel instead. Wants to live to collect the bill.
+reason | Won a sword school in a game of shells. The pupils insist their new master ought to know at least one stroke. Fair enough.
+kin | Father, {man}, alive, lends money to nobles. Mother, {woman}, alive, hides their names in the rice bin. Elder brother, {boy}, alive, has just sold the entire bin to their biggest debtor.
+kin | Mother, {woman}, alive, took charge when a stroke robbed Father, {man}, alive, of speech. Twin sister, {girl}, alive, reads his gestures aloud and adds a little to every price.
+kin | Father, {man}, alive, paid a noble clan to adopt him. They erased Mother, {woman}, dead, from the family records because she sold fish. He still visits her grave before every big deal.
 
 ## Military Brat
-home | the foot soldiers' rows under the castle wall of Sabiura
-home | a coast fort that watches for the Empire and has seen herring
-reason | Is next for the lord's levy, and disciples are not levied.
-reason | Father's armour was found on another man, and that man wears the line of ash.
-reason | The fort has had no orders for two years, and somebody ought to go and ask whether the lord is well.
-reason | Drilled the whole row's children for a joke, and was told to report.
-reason | Broke the captain's nose at practice, as ordered.
-kin | Father, {man}, alive, a sergeant of spears, folds his blanket so that it has corners. Mother, {woman}, alive, commands him. A younger brother, {boy}, stands guard over the hens.
-kin | Mother, {woman}, alive, an archer of the wall with one arm longer than the other. Father, {man}, dead, because the enemy had been invited to breakfast.
-kin | Father, {man}, went out with two hundred against House Shiomi, and the peace was signed on the same day by people who had not mentioned it. Mother, {woman}, alive, keeps his bowl turned down. A little sister, {girl}, seven, turns it up again.
+home | the soldiers' quarters under Sabiura castle where a single trumpet wakes a hundred families
+home | a coast fort where the lookouts lend their flags to the herring boats during the catch
+reason | Saw the list of recruits for a winter campaign with six names already crossed out for desertion. The army leaves disciples alone.
+reason | Spotted a disciple wearing the armour stolen from the barracks. Wants to get close enough to prove it before the quartermaster hangs for theft.
+reason | The fort hasn't had fresh orders or pay in two years. The men pooled their last coins to send someone the castle officers will have to salute.
+reason | Taught the barracks children to march for fun. A visiting master saw them turn as one and offered to teach the same trick with swords.
+reason | Broke the captain's nose when he ordered a proper attack at practice. The captain wants a rematch after a year's training. He's paying for it.
+kin | Father, {man}, alive, drills his spearmen before dawn. Mother, {woman}, alive, drills him on how to creep out quietly. Little brother, {boy}, alive, wakes the whole row imitating him.
+kin | Mother, {woman}, alive, kept her post on the wall while the enemy rode in as guests. Father, {man}, dead, was serving them breakfast when they drew their swords.
+kin | Father, {man}, missing, marched off hours before peace was signed. Mother, {woman}, alive, sets his bowl upside down in mourning. Little sister, {girl}, alive, turns it over and fills it with his favourite pickles.
 
 ## Northern Steppe Rider
-home | the Shogun's horse meadow outside Hoshigura, in a felt tent that the grooms go round
-home | a stranded trader's camp on the black beach north of Sabiura, four people and nine horses
-reason | The horses were a present from a khan to the Shogun, and nobody has said a word yet about sending the riders home.
-reason | Swore over a dead horse to find the man who sold it lame, and he went up the Slag Stair.
-reason | The herd got loose on a lord's rice, and the lord counts blades of grass.
-reason | Wants to go back over the sea with something that will make an uncle get up from his seat.
-reason | The shaman looked into the smoke of this mountain and covered his drum.
-kin | Father, {man}, alive, tamer of the Shogun's horses, who has not been thanked. Mother, {woman}, alive, is waiting for spring, and it is the sixth. A younger brother, {boy}, twelve, speaks like an islander and rides like a sack.
-kin | Grandmother, {woman}, alive, came over the sea on a horse, by her account standing up. Father and mother were lost on the crossing, and two mares with them. A cousin, {girl}, alive, shares the tent.
-kin | Father, {man}, dead of a kick, and proud of the horse. Mother, {woman}, alive, sells mare's milk to people who hold their noses.
+home | a felt tent beside the Shogun's pastures outside Hoshigura, guarded by a bad tempered mare
+home | a horse traders' camp on the black sands north of Sabiura where even the foals smell of salt
+reason | Brought gift horses across the sea for the Shogun. Nobody paid for the return trip. A year on a disciple's wages would get every rider home.
+reason | Found the man who sold the clan a lame stallion teaching at the castle. Wants to beat him in front of his pupils and demand the money back.
+reason | The herd ate a lord's rice seedlings. He'll take the horses at harvest unless a new disciple can persuade the House to hire them first.
+reason | An uncle swore no rider could stand against a charging horse on foot. Came to learn the island trick and win his best saddle.
+reason | Watched a disciple calm a panicked mare with a hand on her neck. Wants to bring that gift home before the spring foaling.
+kin | Father, {man}, alive, trains the Shogun's horses. Mother, {woman}, alive, packs for home each spring. Younger brother, {boy}, alive, has learnt the island speech and forgotten how to saddle a horse.
+kin | Grandmother, {woman}, alive, swears she rode a mare through the storm that took both parents. Cousin, {girl}, alive, shares the tent and knows better than to ask how far they swam.
+kin | Father, {man}, dead, was thrown by a stallion he loved. Mother, {woman}, alive, turned down a lord's purse for that horse. She says he has Father's temper and much better legs.
 
 ## Puppeteer's Child
-home | a painted handcart, wherever the last festival was
-home | the loft of the Puppet House in Sabiura, among two hundred hanging hands
-reason | A puppet was finished that nobody had begun, and it has the face of the lord of this castle.
-reason | Played a retainer who sells his sword, for laughs, and nine men got up and left.
-reason | The oldest puppet in the box has started to blink, and it does so towards the mountain.
-reason | An inspector has asked for the text of the play, and the play has no text.
-reason | Lost a game of shells, and this was the stake.
-kin | Father, {man}, alive, a puppeteer in black, whom one forgets even at table. Mother, {woman}, dead, and he has carved her, and it is a good likeness.
-kin | Mother, {woman}, alive, sings all the voices. Father, {man}, alive, moves the feet and has done nothing else for thirty years. A younger sister, {girl}, wants the head, and it is not yet her turn for another twenty.
-kin | Father, {man}, a puppeteer, was buried with his hand still in one of them because it would not come off. Mother, {woman}, alive, goes to the grave and hears two people talking. An older brother, {boy}, has become a tax collector.
+home | a festival cart where the painted king gets a silk pillow and the players share a sack
+home | the loft of Sabiura's Puppet House where spare wooden hands hang up to dry
+reason | Found a puppet of the castle lord among the props. When it fell the lord broke a leg. Needs training to cut the spell before the next show.
+reason | Mocked a swordsman who sold his blade for drink. Nine angry men claimed the play was about them. Wants to learn to fend off all nine.
+reason | The oldest puppet blinks and points towards the mountain whenever anyone mentions its maker. Wants a disciple's pass to search the slopes for the missing carver.
+reason | Promised the crowd a puppet that could fight a live swordsman. Saw a master move a blade without touching it and followed her here.
+reason | Lost the troupe's takings at dice. The players will forgive everything for a season of shows inside the castle. Only a pupil can invite them.
+kin | Father, {man}, alive, carved a puppet in the likeness of Mother, {woman}, dead. He lets it sit beside him at supper. Last night it reached for the salt.
+kin | Mother, {woman}, alive, sings every part. Father, {man}, alive, works the wooden feet. Little sister, {girl}, alive, finally won the right to work the head and made the proud lord bow to a pig.
+kin | Father, {man}, dead, was buried with his favourite puppet. Mother, {woman}, alive, hears them rehearsing at his grave. Elder brother, {boy}, alive, brings a cushion and stays for the whole play.
 
 ## Shinobi Apprentice
-home | a mountain village that every map gives as a lake
-home | a medicine seller's house in Hoshigura, with floors that sing when one steps on them wrongly
-reason | Was told to be somebody else for ten years, and this trial is in that person's life.
-reason | Was sent to carry something out of the castle, and has been told to wait for the word what.
-reason | Fell in love with the one who was on the list, and warned them.
-reason | Left the village in the grey hour, and what it cuts off runaways is always sent on to the family.
-reason | The village has two contracts on the same man, one to guard him and one to kill him, and has solved it by sending two people.
-kin | A master, {man}, alive, who has never been seen to arrive. Father and mother are said to be the couple who sell mushrooms, and both sides are too polite to mention it. Another apprentice, {girl}, alive, knows which.
-kin | Mother, {woman}, alive, sells medicine from door to door and comes home with drawings of the doors. Father, {man}, dead, was found sitting upright in a tree. An older brother, {boy}, alive, has not written, and that is good news.
-kin | Grandmother, {woman}, alive, deaf, sweet and the best poisoner of three provinces, does the cooking. Father and mother were never heard of again after a wedding.
+home | a hidden mountain village marked as a lake on every map sold in town
+home | a Hoshigura medicine shop where apprentices cross creaking floors in silence before they earn breakfast
+reason | Borrowed a missing noble's name to spy on the castle. Now the real heir has come home. Needs to win a place before the two meet.
+reason | Has orders to steal a prison key from the master during practice. First comes the trial. An old friend is counting the days in that cell.
+reason | Fell in love with the intended victim and warned him. Wants to stand beside him as a trained guard when the next assassin comes.
+reason | Ran away after the first order to kill a stranger. Knows every trick the village teaches its hunters. Needs one they haven't seen before.
+reason | Drew the job of guarding a disciple. The best pupil in the village drew the job of killing him. Needs to get through the gate first.
+kin | Master, {man}, alive, claims he found a baby in a basket of mushrooms. Foster sister, {girl}, alive, has tracked down the basket maker and hopes to find the missing parents before the next birthday.
+kin | Mother, {woman}, alive, sells medicine and sketches the locks on every customer's door. Father, {man}, dead, taught her the trade. Elder brother, {boy}, alive, now makes keys for both sides.
+kin | Grandmother, {woman}, alive, raised her grandchild alone after both parents disappeared at a wedding. She taught the whole province how to brew poisons and still insists on tasting every dish first.
 
 ## Temple Initiate
-home | a temple on the Ridge Road with a bell that is struck by hand because the log was stolen
-home | a city temple in Hoshigura, where the monks collect rents with sticks
-reason | The abbot has pawned the statue, and a wooden box sits behind the curtain and is prayed to.
-reason | Was sent to bless a new furnace, and heard something in there say thank you.
-reason | The temple keeps the grave lists, and for three years nobody from the castle has been buried.
-reason | Threw a drunk pilgrim down the steps, and he was the abbot's brother.
-reason | Has heard a bell since childhood that nobody else hears, always from the same side, and this is the side.
+home | a Ridge Road temple where the bell hangs low enough for travellers to strike with a sandal
+home | a Hoshigura temple whose monks carry stout sticks on rent day
+reason | The abbot pawned the temple statue to buy grain. Wants to earn enough to fetch it back before the curtain rises at the spring festival.
+reason | Blessed a furnace and heard a man inside whisper thanks. The smith won't open it. Needs to learn how to reach into fire without burning.
+reason | Found the names of three living disciples on the temple burial list. Wants to train beside them and find out who paid for their funerals.
+reason | Threw a drunk down the temple steps for kicking a beggar. He turned out to be the abbot's brother. The beggar offered an introduction to his sword master.
+reason | Can hear the old temple bell from a valley away. A master reckons ears that good could catch the sound of an arrow in flight.
 
 ## Beast Hunter
-home | a boar hunters' hut above the snow line, with skulls on the fence, sorted by size
-home | the hide sheds of Mizuki, downwind of everything
-reason | The bears have come down from the mountain, all of them, in one night, and walked past the traps without looking.
-reason | Shot a boar with a sword stroke already healed on its flank, in the shape of a letter.
-reason | Something takes the livers and leaves the rest, neatly, with the entrance closed up again.
-reason | Has inherited a debt of two hundred notches, and an outer disciple's rice is worth thirty a year.
-reason | Lost a game of shells, and this was the stake.
+home | a hunters' camp above the snow line with a boar skull marking each winter spent there
+home | the hide sheds outside Mizuki where the tanners eat every meal upwind
+reason | Watched every bear on the mountain flee past the traps in daylight. Wants iron skin before going up to find what frightened them.
+reason | Tracked a boar that survived three spears. A disciple stopped it with one blow. Wants to learn that stroke before another hunting partner gets hurt.
+reason | Someone steals the best cuts from every trap and leaves no tracks. Heard pupils here can follow a scent across running water.
+reason | Borrowed money for hounds and lost the pack in a fog. The House pays well for mountain guides who can survive its trial.
+reason | Promised a village to kill the tiger stalking its fields. Found a collar round its neck bearing the school's crest. Wants to learn how to bring it back alive.
 
 ## Clan Heir
-home | a small clan's house at Mizuki: a wall, a gate, forty retainers, and rice for thirty
-home | the seat of a branch line of House Haikage, near enough to the castle to be watched from it
-reason | The clan is worth one good marriage or one good fighter, and the marriage fell through.
-reason | The grandfather's grandfather swore one heir in each generation to the Shut Gate, and the last three fathers have said that there was no hurry.
-reason | The lord has asked for a child of the house to live at the castle, and this way it is called an honour.
-reason | Is alive because a retainer's child wore the right clothes on a certain night.
-reason | Was insulted at a poetry evening, and has to be able to do something about it before autumn.
-reason | Was turned away by two lesser schools and has the bruises to prove it.
-kin | Father, {man}, alive, head of the clan, who has sold the armour from the inside out, so that it still stands. Mother, {woman}, alive, knows and thanks him for the new curtains. A younger brother, {boy}, fourteen, is practising the seal.
-kin | Grandmother, {woman}, alive, rules from behind a screen, and has twice been thought dead. Father, {man}, opened his belly on her advice. Mother, {girl}, alive, has taken the veil and laughs more.
-kin | Father, {man}, and mother, {woman}, both alive, from two clans that were at war, and the seating at table has never been settled. An older sister, {girl}, was given to House Shiomi, and her letters are written in somebody else's words.
+home | a crumbling estate at Mizuki where forty armed retainers share thirty portions of rice
+home | a Haikage manor so close to the castle that the guards can see what's for supper
+reason | The wedding that would have saved the clan fell through. A victory in the lord's tournament pays just as well. Needs a teacher by spring.
+reason | An ancestor promised the House one trained guard from every generation. Three generations skipped their turn. The school will forgive all three for a single champion.
+reason | The lord demands a hostage to keep the clan loyal. Volunteered for the trial so the years away might at least be spent learning to fight.
+reason | Survived an ambush because a loyal guard put on the heir's coat and drew the riders away. Wants the strength to ride back for him.
+reason | A rival called the clan cowards in a poem. The whole court knows it by heart. Intends to answer at the autumn sword contest.
+reason | Two schools turned down the family silver because a richer clan told them to. Came to the one trial where every blade is blunt and every coat the same.
+kin | Father, {man}, alive, sold the backs of the suits of armour to feed the guards. Mother, {woman}, alive, keeps visitors facing the front. Younger brother, {boy}, alive, has just invited the armourer to tea.
+kin | Grandmother, {woman}, alive, rules the clan from her sickbed. Father, {man}, dead, obeyed even her order to take his own life. Mother, {girl}, alive, has joined a convent that turns Grandmother's messengers away.
+kin | Father, {man}, alive, and Mother, {woman}, alive, married to end a war. Elder sister, {girl}, alive, married into a rival clan for the same reason. Her letters beg them to start fighting again.
 
 ## Exiled Noble
-home | a fisherman's hut on Oshima with a court robe hanging in it
-home | two rooms behind a bathhouse in Sabiura, with a painted screen to divide the smell
-reason | The Shogun's order names every member of the house, and leaves out those who belong to a school.
-reason | Knows which of the seals on the order is a copy.
-reason | The robe is sold, the screen is sold, and what is left is a way of kneeling.
-reason | Swore before eleven severed heads to put one more beside them.
-reason | Somebody has cut a mark on the door post that means nine days, and this is the seventh.
-kin | Father, {man}, was allowed to do it himself, as a favour, and the friend who helped him needed three strokes. Mother, {woman}, alive, has never once raised her voice about it. An old retainer, {boy}, alive, catches crabs for them and calls it hunting.
-kin | Father, {man}, alive, exiled to an island for a poem, has written nine hundred since. Mother, {woman}, dead of the damp. A sister, {girl}, was taken into the Shogun's household as a guarantee and waves from a window on feast days.
-kin | The house was struck from the lists with everybody in it: father, {man}, mother, {woman}, and thirty who carried the name. An uncle, {boy}, alive, brought the order and now lives in the garden wing.
+home | a borrowed hut on Oshima where a silk court robe serves as a curtain
+home | two rooms over a Sabiura bathhouse where steam has peeled the gold off the family screen
+reason | The Shogun banished the whole clan from the capital. Disciples may enter on House business. Would gladly carry firewood for a glimpse of home.
+reason | Spotted a false seal on the order of exile. Needs a disciple's standing to accuse the official who stamped it and now sleeps in the family bed.
+reason | Sold the last court robe for a week's food. Can still kneel for hours without moving. A master offered a place if that holds true on hot sand.
+reason | Swore to bring the man who betrayed the clan to justice. He commands sixty guards. Needs a teacher who knows how to get past them.
+reason | Found a bounty notice bearing an excellent likeness outside the inn. The House protects its own and the innkeeper has gone to fetch a rope.
+kin | Father, {man}, dead, chose death over exile. Mother, {woman}, alive, eats whatever the old steward, {boy}, alive, can catch on the beach. She dresses for dinner and he announces each crab by name.
+kin | Father, {man}, alive, was banished for mocking the Shogun in verse. Mother, {woman}, dead, made him promise to stop. Sister, {girl}, alive, smuggles his new poems into court under her own name.
+kin | Father, {man}, dead, and Mother, {woman}, dead, died on the road into exile. Uncle, {boy}, alive, read out the sentence himself. He now lives in their house and sends money every year on their birthdays.
 
 ## Furnace Laborer
-home | the charcoal rows below the castle of Sabiura, where the snow is grey before it lands
-home | an iron-sand sluice on the Black River, standing in water since the age of six
-reason | Trod the bellows of the great furnace for one winter, and heard it cough up a word.
-reason | The black sand has gone dull this year, and the washers are being blamed for it.
-reason | A master smith said that those shoulders were wasted on charcoal, and then died, and nobody else heard it.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
-reason | Wants for once in this life to have a clean arm.
+home | the charcoal yards below Sabiura castle where clean washing turns grey before it dries
+home | the Black River shallows where workers sift iron from sand in water up to their knees
+reason | Worked the bellows all winter beside a smith who could breathe smoke without coughing. Wants to learn how before the next winter ruins both lungs.
+reason | The overseer sold the best iron and blamed the sand washers for the poor yield. A disciple can demand a weighing in public.
+reason | Carried a sick smith down the mountain on one shoulder. His last wish was to see that strength put to use in the House.
+reason | Took a year's rice in advance to feed the furnace crew through a strike. Promised to serve the House in return. Today the bill falls due.
+reason | Watched molten iron roll off a disciple's bare foot. Wants that skin before taking another shift pouring metal into moulds.
 
 ## Herb-Gatherer
-home | a hut on the sulphur slopes, where one gathers with a wet cloth over the mouth
-home | Kamisaki, a rice village on Haikage land that eats barley
-reason | Brought the bonesetter a root that screamed, and he gave it a name and closed the shop.
-reason | Moss that grows only on graves has come up on the path to the castle, all the way.
-reason | A small brother is losing his skin, patch by patch, and the House of Ash is said to grow skin. || The brother is {boy}, eight, wrapped in lard and linen, who makes jokes about it. Mother, {woman}, alive, sits with him. Father, {man}, dead of the same thing, was not told what it was.
-reason | Sold the wrong mushroom, was told what it was for, and sold another.
-reason | Everybody at home had a notch cut to pay for the journey, and they all held out their arms so that it could be seen.
+home | a hut among yellow sulphur springs where pickers soak their face cloths before climbing higher
+home | Kamisaki, where rice growers pay for medicine with baskets of wild greens
+reason | Dug up a root that screamed in the voice of a missing herbalist. Needs a disciple's leave to search the rest of the castle garden.
+reason | Found grave moss growing on the castle road. The last time it spread like this a fever emptied two villages. Wants access to the House medicine stores.
+reason | A little brother longs to play outside without gloves. Even grass brings his hands out in blisters. Came to learn how disciples toughen their skin. || Younger brother, {boy}, alive, keeps a list of things to touch when he's well. Mother, {woman}, alive, sews his gloves from silk. Father, {man}, dead, planted a peach tree for him. A peach comes first on the list.
+reason | Sold a cook poisonous mushrooms by mistake. A House healer saved the whole wedding party. Wants to study under the woman who saved fifty lives and a livelihood.
+reason | The village paid for the journey after a rockfall cut off the path to the healing springs. Needs the strength to clear it before winter.
 
 ## Monastery Novice
-home | a mountain monastery above the clouds, eleven monks and a rope ladder
-home | the waterfall temple on the Black River, where one stands under it before breakfast
-reason | The oldest monk walled himself up to pray, and since last month two voices answer the gong.
-reason | Struck the evening bell on a day when it must never be struck, and somebody came.
-reason | Was asked by the abbot what is behind a shut gate, and has been given a stick for each answer so far.
-reason | The monastery sold its novices' arms to the castle for a new roof, with the best of intentions.
-reason | Has broken the fast, the silence and the abbot's favourite gourd.
-kin | Given to the monastery at six in exchange for a prayer. Mother, {woman}, alive, still says that it was heard. Father, {man}, alive, does not come up. An old monk, {boy}, alive, taught swearing and forgiveness.
-kin | Father, {man}, alive, entered with his child after the war and prays for forty people by name. Mother, {woman}, dead, is one of them. No other family.
-kin | Twins are bad luck at home, and the monastery took one. Father, {man}, mother, {woman}, and the other one, {girl}, are all alive, and only the other one knows.
+home | a monastery above the clouds where the monks pull up the rope ladder when visitors bore them
+home | the Black River temple where novices shiver through morning prayers under a waterfall
+reason | An old monk sealed himself in a cave to pray. Now two voices beg to come out. Needs to learn how to break stone with bare hands.
+reason | Rang the bell on a day of silence and woke a ghost that follows the monks to meals. Came to learn how to lay it to rest.
+reason | The abbot offered freedom to any novice who could take his staff away. After a dozen failed attempts some proper training seems in order.
+reason | The abbot promised the castle six labourers in exchange for a roof. Anyone who passes the trial gets a sword instead of a shovel.
+reason | Broke a fast for a stolen peach and told the truth about it. The monks voted for expulsion. A visiting master liked the honesty enough to offer a trial.
+kin | Mother, {woman}, alive, promised her first child to the monks if the drought ended. Father, {man}, alive, still curses the rain. Old tutor, {boy}, alive, taught his favourite novice exactly which curses to use.
+kin | Father, {man}, alive, joined the monastery after the war. He prays for forty lost friends by name each morning. Mother, {woman}, dead, comes last so he can tell her all the news.
+kin | Father, {man}, alive, and Mother, {woman}, alive, gave one twin to the monks to ward off bad luck. Twin sister, {girl}, alive, secretly climbs the hill each birthday with a cake cut neatly in half.
 
 ## River Child
-home | a ferry landing on the Black River, with one boat and one rope
-home | a crab boat in the bay of Sabiura, five people and an awning
-reason | Took a passenger over at night who weighed nothing, and he paid with a coin that is still wet.
-reason | The Salt Crows want the boat, and have begun by wanting an oar.
-reason | A net came up with a bell clapper in it, as long as a leg, and since then the fish keep to one side.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
-reason | Dug the rest of the family out of the mud when the river moved, and had nowhere to go afterwards. || Nobody is left. Father, {man}, mother, {woman}, and a small brother, {boy}, were in the boat, and the boat was found in a tree.
+home | a Black River ferry hut where the boat rope runs right past the cook's elbow
+home | a crab boat in Sabiura bay where five sleep under one patched sail
+reason | Ferried a ghost across at dusk. Now a whole crowd waits on the bank each night. Wants a master's help before the living stop coming.
+reason | The harbour gang took an oar yesterday and wants the boat tomorrow. Hopes the sight of a disciple at the tiller will change their minds.
+reason | Hauled up a great bronze bell in a net. Every time it rings underwater the fish flee upstream. Needs strength enough to drag it ashore.
+reason | Promised a year's service for enough rice to keep the ferry running through the floods. The House has come to collect and offers training in return.
+reason | Lost the family boat when the river changed course overnight. Disciples here can wade through a flood carrying grown men. Wants to be ready next time. || Father, {man}, dead, and Mother, {woman}, dead, are buried beside the old riverbed. Younger brother, {boy}, alive, lives with the ferryman who rescued him. Together they're building a new boat wide enough for three.
 
 ## Sect Servant
-home | the kitchens of a sword school in Hoshigura with nine pupils and nine hundred rules
-home | the washhouse behind the House of Ash, where the black jackets come from
-reason | Has swept the practice hall for years, and moved the broom one evening without thinking, and a pupil fell down.
-reason | Washes the lord's bedding, and it has been clean for two years.
-reason | The school was closed because of one lost bout, and its servants were part of the stake.
-reason | Was asked to taste the soup, and the taster before is still on leave.
-reason | Wants for once in this life to have a clean arm.
-kin | Mother, {woman}, alive, works in the same kitchen, and knows everybody by their leavings. Father, {man}, alive, is one of the teachers, and has asked twice what the child is called.
-kin | Handed over at eight against eleven notches. Father, {man}, alive, looked at his arm on the way out. Mother, {woman}, dead. A sister, {girl}, was worth fourteen and works in another house.
-kin | Father, {man}, dead, because a new blade had to be tried and it was late. Mother, {woman}, alive, was sent a letter about how sharp it was. A small brother, {boy}, carries wood.
+home | a Hoshigura sword school kitchen where even the onions have to be cut to the same length
+home | the House of Ash laundry where servants scrub blood out of black practice coats
+reason | Copied a sword stroke with a broom and knocked the best pupil flat. The teacher laughed and offered a proper blade to anyone who could do it twice.
+reason | Found a letter sewn into the master's bedding promising freedom to servants who pass the trial. The steward has kept it hidden for years.
+reason | A master lost his school and all its servants in a duel. Winning a place here is the last chance to stay with old friends.
+reason | Has been promoted to tasting the lord's meals for poison. Would dearly like to learn how disciples can swallow a lethal dose and ask for seconds.
+reason | Spent years washing pupils' clothes for a bowl of scraps. Saw an old kitchen friend return in a black coat and pay for everyone's supper.
+kin | Mother, {woman}, alive, cooks at the school. Father, {man}, alive, teaches there and pretends to have no children. She gives him the burnt rice every day and he never dares complain.
+kin | Father, {man}, alive, went into service to pay for the burial of Mother, {woman}, dead. Elder sister, {girl}, alive, found work nearby so the family can still share supper through a gap in the fence.
+kin | Father, {man}, dead, died testing a pupil's blade. Mother, {woman}, alive, refused the school's offer of silver. Younger brother, {boy}, alive, wants to know why the pupil still gets to carry a sword.
 
 ## Spirit Medium
-reason | Speaks for the dead at two coppers each, and one of them has moved in.
-reason | The dead of the castle town have stopped coming, all at once, and nobody else has noticed.
-reason | A drowned crew has asked to have its bell back, forty men in one mouth.
-reason | Told a retainer what his father truly thought of him.
-reason | Has heard a bell since childhood that nobody else hears, always from the same side, and this is the side.
+reason | Lent a voice to a dead sailor for two coppers. He refuses to leave until someone finds his wife. Needs a master's help to speak freely again.
+reason | The town's dead fell silent overnight. Grieving families want their money back. Came to learn why the castle dead can still be heard singing.
+reason | Forty drowned sailors talk through one mouth all night demanding their stolen bell. Needs a disciple's right to search the castle stores and a good night's sleep.
+reason | Told a lord his late father preferred the stable boy as heir. The lord drew steel. Wants to learn how to survive an honest day's work.
+reason | Hears a funeral bell each time a pupil falls in practice. Three ghosts have asked for help getting home. Only disciples can enter the hall.
 
 ## Talisman Apprentice
-home | an onmyoji's back room in Hoshigura, where one does not touch the third shelf
-home | a paper mill on the Black River, wet hands from the first frost to the spring floods
-reason | Wrote the strips for the straw rope at the Shut Gate, and was told afterwards that one of them had a mistake in it.
-reason | The master sold wards against a thing that he had let out himself, and it has come home.
-reason | A paper doll that was made for a client has got up and left, and it has the client's temper.
-reason | Can draw the sign for shut, and has never been able to draw its other half.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
+home | a Hoshigura spell writer's attic where a paper charm keeps the rain out better than tiles
+home | a Black River paper mill where apprentices warm stiff fingers round the ink pot
+reason | Copied a charm backwards and opened a gate meant to keep ghosts out. Needs the master's lesson on shutting it before the town wakes up.
+reason | The teacher made a fortune selling protection against a spirit he'd set loose. Now he's fled. Came to learn how to protect the neighbours for real.
+reason | Made a paper double for a lord who dreaded a duel. It won and now wants his estate. Needs help undoing the spell before the court decides.
+reason | Sealed a thief inside a storehouse with a single brush stroke. The owner is inside too. Only the House teaches the sign that opens any lock.
+reason | Paid for a winter's rice with paper coins that turn back into leaves in spring. Wants a disciple's wages to replace them before the grocer finds out.
 
 ## Wandering Healer
-home | the Ridge Road, and a corner of the bath in Sabiura when it snows
-home | a salt village on Shiomi land, where the pans steam all winter
-reason | Closed a wound on a man of the Salt Crows, and he has recommended the hand that did it.
-reason | Has seen the same neat stitches on five dead people in three towns, and they are a teacher's stitches.
-reason | Told a lord's wife that he was well, and what he had was her brother's name on his back.
-reason | The sick on the mountain side of the town do not get better and do not die.
-reason | Swore it to a friend who was dying, with a finger in the ash, and that kind has to be kept.
+home | the Ridge Road in summer and a warm corner of Sabiura's public baths in winter
+home | a Shiomi salt village where healers make rounds of the boiling pans with pots of burn salve
+reason | Saved a gang leader's sword arm. He offered a favour in return. Asked for an introduction to the master who taught him to stop bleeding at will.
+reason | Recognised an old teacher's stitches on five dead travellers. The teacher now tends the House sickroom. Wants a place there before another patient dies.
+reason | Found a knife wound under a lord's robes that closes each morning and opens each night. His wife will pay handsomely for a cure from the House.
+reason | A whole street near the mountain has slept through three harvests. The last patient to wake spoke of a lesson learnt here. Wants to hear it too.
+reason | Promised a dying friend that nobody else would bleed to death on the pass. Needs to learn how disciples cross a day's walk in an hour.
 
 ## War Refugee
-home | what is left of Hibara, a village that lay between two lords' maps
-home | the boat sheds at Sabiura, a row of families behind hanging nets
-reason | House Haikage burned the village and House Shiomi was paid for it, and the peace has a feast day now.
-reason | The sheds are wanted for boats again, and the House feeds whoever passes.
-reason | Saw the face of the one who gave the order, and he was reading it from a paper.
-reason | Carried a dying retainer three days, and he left behind a name to be said at the foot of the Slag Stair.
-reason | Wants for once in this life to have a clean arm.
-kin | Nobody is left. Father, {man}, mother, {woman}, and a small sister, {girl}, had been told that the riders were friends.
-kin | Mother, {woman}, alive, behind the third net, ties the same knot all day. Father, {man}, went back for the seed rice. A brother, {boy}, was taken along by the riders and is said to look well.
-kin | Grandfather, {man}, alive, has walked behind the family with a hoe over his shoulder ever since, to dig wherever they stop. Father, {boy}, and mother, {woman}, both alive, walk faster.
+home | the burnt fields of Hibara where two lords fought over who could collect the harvest
+home | Sabiura's boat sheds where fishing nets serve as walls between families who fled the war
+reason | Watched two lords feast together on the anniversary of the village burning. Wants a place among their guards to ask who gave the order.
+reason | The fishermen need their sheds back and a dozen families have nowhere to sleep. A disciple's wages would rent the empty inn for winter.
+reason | Recognised the man who ordered the village burned among the teachers here. Wants to face him on the practice ground where rank counts for nothing.
+reason | Carried a wounded guard for three days. He promised the House would take in the stranger who saved him. Came to see if he kept his word.
+reason | Fled with a stranger's coat and got arrested for stealing it. The judge promised to clear the charge for anyone willing to serve the House.
+kin | Father, {man}, dead, and Mother, {woman}, dead, stayed behind to tend the wounded. Little sister, {girl}, alive, remembers only the orchard. She's saved every apple pip since the day the family fled.
+kin | Mother, {woman}, alive, mends nets for shelter. Father, {man}, missing, went back for seed rice. Elder brother, {boy}, alive, rides with the soldiers now and sends word whenever they pass an abandoned farm.
+kin | Grandfather, {man}, alive, plants beans at every stop on the road. Father, {boy}, alive, says they'll never stay to eat them. Mother, {woman}, alive, leaves a little sign for the next hungry family.
 
 ## Workshop Apprentice
-home | a scabbard maker's in the castle town, six people and a smell of lacquer
-home | the comb makers' street in Hoshigura, where everybody whistles so as not to breathe in the dust
-reason | Made a bamboo blade so well that a retainer has been killed with it in his sheath.
-reason | The master was paid in promises by the castle, and has sent the apprentice up to collect.
-reason | Was sold a day's work by a customer who then died owing it, and he had worked at the castle.
-reason | Everybody at home had a notch cut to pay for the journey, and they all held out their arms so that it could be seen.
-reason | Lost a game of shells, and this was the stake.
+home | a crowded scabbard shop below the castle where even the soup tastes of lacquer
+home | a Hoshigura lane where comb makers sweep up enough wood dust to stuff a mattress every day
+reason | Made a wooden practice sword that split a steel blade. The buyer took all the credit. Wants to beat him with another cut from the same branch.
+reason | The castle owes the workshop three years of wages. The master sent the fastest apprentice to win a place and take the bill straight to the lord.
+reason | Carved a sword grip for a pupil who could barely close his hand. He came back crushing stones for sport. Wants to learn what cured him.
+reason | Everyone in the workshop gave up a day's pay for the fare. They want someone inside the House who can teach them to work iron without a forge.
+reason | Wagered a set of fine chisels against a master's first lesson. Lost the tools and got invited to the trial for having the nerve to ask.
 
 ## Village Child
-home | Kamisaki, a rice village on Haikage land that eats barley
-home | the terraces above Mizuki, where the ash has buried two harvests
-home | Nine Stones, eleven houses and a field god with a chipped nose
-reason | The village owes the castle one pair of arms a year, and the straw was short.
-reason | The field god has turned his face to the wall, and somebody has to go and ask who offended him.
-reason | A disciple rode through the seedlings, got off, planted every one of them again and bowed, and that has been hard to forget.
-reason | Everybody at home had a notch cut to pay for the journey, and they all held out their arms so that it could be seen.
-reason | Hid rice from the steward in the grave of a grandmother, and the steward is a pious man.
+home | Kamisaki, where the harvest carts take all the white rice straight past the growers' doors
+home | the slopes above Mizuki where families sweep ash off each rice shoot after the mountain erupts
+home | Nine Stones, a hamlet so small the field god gets invited to every wedding
+reason | Drew the short straw for a year's castle service. The neighbours cheered until they learnt a volunteer who passes the trial can stay away for good.
+reason | The field god turned his back on the village and the wells went dry. Came to learn how to split rock and reach water without him.
+reason | Saw a disciple replant every seedling his horse trampled and bow to the farmer. Wants to wear that coat and make the local bullies do the same.
+reason | The whole village paid the fare in return for one promise. Come harvest there'll be a trained fighter waiting for the men who steal the grain.
+reason | Hid rice from the steward in an old family grave. He found it. The House will count a year's service against the fine and leave the village fed.
 
 ## Criminal Runner
-home | the Net Sheds of Sabiura, under an upturned boat
-home | the back streets of Hoshigura, behind the lantern makers
-reason | Swallowed a message to save it, and both sides are still waiting for it.
-reason | Was seen by Grandfather Crow, who is seen by nobody, and he smiled.
-reason | Has sold a forged scar to a man who then had to prove it.
-reason | Gave a name to the inspector, was paid for it, and the name had cousins.
-reason | Somebody has cut a mark on the door post that means nine days, and this is the seventh.
+home | a hiding place under an overturned boat in Sabiura's Net Sheds
+home | the alleys behind Hoshigura's lantern shops where thieves pay boys to blow out the lights
+reason | Swallowed a secret message to keep it from the watch. The gang wants every word by dawn. A teacher here claims to recover forgotten memories.
+reason | Caught a glimpse of the gang chief without his mask. He's paying for that face to stay a secret. The House has guards at every entrance.
+reason | Sold a merchant a false scar to prove he'd paid his debts. He wants a refund at sword point. Needs to learn how to stop a blade.
+reason | Took a reward for naming a smuggler. Spent the lot getting here ahead of his cousins. A disciple's coat might make them think twice.
+reason | Has nine days to carry a pardon across two mountain ranges. Only disciples can run that far in time. The prisoner once saved a runaway's life.
 
 ## Artisan's Child
-home | the swordsmiths' lane in Sabiura, one hammer after the other like a slow clock
-home | a mask carver's house in Hoshigura with a face at every window
-kin | Father, {man}, alive, a polisher of blades, can say from the edge what it has cut. Mother, {woman}, alive, has asked him not to at table. A younger brother, {boy}, hands him the stones.
-kin | Mother, {woman}, alive, tattoos the crests of three clans and has never had one herself. Father, {man}, dead, was her first piece, and hangs in the tanner's loft.
-kin | Father, {man}, alive, a founder, has been trying for eleven years to cast a bell that nobody ordered. Mother, {woman}, dead since the ninth. An older sister, {girl}, alive, casts pots and feeds him.
+home | Sabiura's swordsmiths' lane where babies sleep soundly until the hammering stops
+home | a Hoshigura mask workshop where neighbours wave at painted faces by mistake
+kin | Father, {man}, alive, polishes swords and can tell what each blade last cut. Mother, {woman}, alive, dreads his stories at supper. Younger brother, {boy}, alive, sneaks out to hear the endings.
+kin | Mother, {woman}, alive, tattoos clan crests on the arms of proud young nobles. Father, {man}, dead, let her practise on his back. She still keeps a drawing of every crooked line.
+kin | Father, {man}, alive, has tried for years to cast a bell that sounds like the laugh of Mother, {woman}, dead. Elder sister, {girl}, alive, sells cooking pots to pay for each fresh batch of bronze.
 
 ## Border Scout
-home | a lookout on the ridge between Haikage and Shiomi, one hut with a flag for each
-home | a coast fort that watches for the Empire and has seen herring
-reason | Counted the fires in the Shiomi camp, reported it, and was told to count again until it was fewer.
-reason | Has seen a light move on the top wall of the castle at an hour when no guard goes there, forty nights running.
-reason | Followed tracks up the mountain that were a man's at the bottom.
-reason | Met a scout of the other side every evening for a year, and one evening somebody else came.
-reason | Struck an officer who had earned it, and was allowed to choose between the trial and the rope.
+home | a ridge post where the guards change flags whenever Haikage and Shiomi redraw the border
+home | a sea fort where lookouts spend foggy mornings listening for the splash of foreign oars
+reason | Counted two hundred enemy fires. The captain reported twenty to save face. Came to win the right to warn the lord in person.
+reason | Saw a signal lamp flash from an empty tower each night before a raid. Needs a disciple's pass to catch the traitor carrying it.
+reason | Followed a missing guard's footprints until they turned into paw prints. Wants to learn how to bring him home before hunters collect the bounty.
+reason | Shared tea with an enemy scout every evening for a year. His replacement says he's in chains for treason. Needs the strength to break him out.
+reason | Hit an officer who sent exhausted scouts back into a blizzard. The judge offered a choice between the trial and ten winters on that ridge.
 
 ## Ancestral Shrine Keeper
-home | the shrine of a drowned clan, dry at low water
-home | a forest shrine under the high peaks, where the bell has no clapper and must never be given one
-reason | The clapper has been stolen from its box, and it was the only thing in the shrine that was worth keeping apart.
-reason | The clan's dead have begun to complain about a newcomer, and nobody in the clan has died.
-reason | The mirror shows the hall with one lamp more than there are.
-reason | The lord has stopped sending rice for his fathers, and his fathers have asked after him.
-reason | Has heard a bell since childhood that nobody else hears, always from the same side, and this is the side.
+home | a drowned clan's shrine where visitors have until the tide turns to say their prayers
+home | a cedar shrine high in the peaks where generations of keepers have guarded a silent bell
+reason | Someone stole the bell's clapper. One stroke will wake a hundred angry dead. Needs the speed to catch the thief before the next feast day.
+reason | The clan ghosts say a living stranger has been buried among them. Wants to learn how disciples hear a heartbeat through six feet of earth.
+reason | Saw a missing pilgrim waving from inside the shrine mirror. A teacher here once stepped through glass. Came to beg for the same lesson.
+reason | The lord stopped sending rice for his ancestors. They eat the keeper's supper now. Wants a disciple's standing to demand the overdue offerings in person.
+reason | Hears a bell whenever grave robbers come near. By the time help arrives they're gone. Came to learn to deal with them alone.
 
 ## Traveling Performer
-home | the Ridge Road between two festivals, with a drum on the back
-home | a troupe's winter quarters in a dry fish store at Sabiura
-reason | Told the ballad of the Seven on the Sand in every town, and was asked in one of them how it ended.
-reason | Swallows swords for a living, and one of them has been claimed by its owner's family.
-reason | Danced for a lord behind a blind, and the applause came a moment too late, from two different pairs of hands.
-reason | The troupe owes the Salt Crows for a stage, and they are fond of music.
-reason | Lost a game of shells, and this was the stake.
+home | a string of Ridge Road festivals where a good drummer earns a bed beside the kitchen fire
+home | a Sabiura fish warehouse where the troupe winters among stacks of empty barrels
+reason | Sang about a famous duel until the loser stood up in the crowd. He offered to teach the true ending to anyone who could pass his trial.
+reason | Swallows swords on stage for a living. A rival slipped a sharpened blade into the box. Wants to learn how disciples make their throats as hard as iron.
+reason | Danced behind a screen and saw a shadow keep dancing after the music stopped. Needs help getting it back before the troupe leaves town.
+reason | Borrowed money from a gang to build a stage. They want the leading lady as payment. A disciple's first purse could settle the debt tonight.
+reason | Boasted of being able to copy any movement after seeing it once. A laughing master offered a year's training for copying the first stroke of the trial.
 
 ## Canal Hauler
-home | the rope gang of the Stone Pier, twenty shoulders and one song
-home | the sledge road over the ridge, where rice is dragged when the sea is shut
-reason | A sack broke on the pier, and what came out had fingers.
-reason | The gang boss sold the gang's song to another gang, and people have been hurt.
-reason | Can pull what four pull, and has been told that there is a house where they feed you for it.
-reason | Has inherited a debt of two hundred notches, and an outer disciple's rice is worth thirty a year.
-reason | Struck an officer who had earned it, and was allowed to choose between the trial and the rope.
+home | the Stone Pier bunkhouse where twenty haulers sing themselves to sleep after pulling boats all day
+home | the ridge track where teams drag rice sledges inland when storms keep the fleet ashore
+reason | Found a living man sewn inside a rice sack on the pier. He named a castle guard. Needs the House behind the accusation before unloading another boat.
+reason | A rival gang stole the hauling song that keeps twenty feet in step. Challenged their leader to wrestle for it and urgently needs a lesson.
+reason | Can tow a loaded barge alone and still gets paid one share. Heard the House feeds its strongest pupils as much as they can eat.
+reason | Inherited a debt worth ten years on the towpath. A master offered to clear it for anyone strong enough to haul the castle gate open alone.
+reason | Pulled a cruel foreman off a struggling hauler and threw him in the river. The crew paid for the journey here before he could find dry boots.
 
 ## Registry Debtor
-home | the debtors' beach at Sabiura, inside a rope that anybody could step over
-home | a silk house in Hoshigura, four floors of worms chewing
-reason | Both arms are full, and the reader looks at the back.
-reason | The notches were forged by a clerk who is now a disciple, and only he can feel the difference.
-reason | Whoever drinks the furnace water belongs to the House, and the House does not lend its people out.
-reason | Stood surety with a finger for a friend, and the friend has moved.
-reason | Wants for once in this life to have a clean arm.
+home | the debtors' camp on Sabiura beach where guards count the sleepers at every turn of the tide
+home | a Hoshigura silk mill where workers pay rent for the space under their looms
+reason | Has so many debts carved into both arms that the clerk wants to start on the back. A disciple earns enough to start paying them off.
+reason | Recognised the clerk who carved false debts into a hundred arms among the pupils here. Wants to pin him down and make him read each one aloud.
+reason | The creditor hires debtors out to whoever pays most. The House keeps its own pupils. Wants to wake up knowing where the next night will be spent.
+reason | Promised to cover a friend's debt and watched him sail away with the silver. Needs a disciple's pay before the lender takes the house.
+reason | Paid the last coin years ago. The clerk demands another fee to mark the debt settled. Came to learn how to read and challenge the cuts in court.
 
 ## Executioner's Child
-home | the house outside the gate of Hoshigura, with the best garden in the city
-home | a hut on the beach at Sabiura, beside a bent pine
-reason | The sword knows the way by now, and pulls.
-reason | Was asked to help a lord die well, and he got up afterwards and thanked everybody.
-reason | The family has done it for nine generations, and the eighth talks to people who are not there and are quite courteous.
-reason | A condemned smith laughed on the block and said that it was his own steel.
-reason | Would like to be asked to somebody's wedding.
-kin | Father, {man}, alive, the executioner, grows chrysanthemums, and nobody will take one. Mother, {woman}, alive, embroiders the blindfolds. A younger brother, {boy}, has asked to be a monk and has been told that it comes to the same.
-kin | Mother, {woman}, alive, the only woman in the office, never needed a second stroke. Father, {man}, dead, had been one of the first.
-kin | Grandfather, {man}, alive, retired, bows to a list of names every morning until noon. Father, {boy}, alive, does the work and does not bow. Mother, {woman}, dead, is on the list.
+home | the executioner's cottage outside Hoshigura where passersby hurry past a garden full of flowers
+home | a beach hut in Sabiura where a bent pine shades the family sharpening stone
+reason | Felt the family sword pull towards a prisoner's neck before the judge finished speaking. Needs a teacher who can make a blade obey.
+reason | Helped execute a lord who stood up afterwards and thanked the crowd. Wants to learn his secret before the court orders a second attempt.
+reason | Nine generations have carried the executioner's sword. A place in the House would finally give the next pair of hands a choice.
+reason | Heard a condemned smith recognise his own steel on the block. Swore to learn another trade before having to face a friend across that blade.
+reason | Has watched every village wedding from outside the gate. A disciple gets a place of honour at the feast. Would settle for a seat near the door.
+kin | Father, {man}, alive, grows flowers nobody will accept from an executioner. Mother, {woman}, alive, stitches silk blindfolds. Little brother, {boy}, alive, takes Father's flowers to market and gives them away under a borrowed name.
+kin | Mother, {woman}, alive, took the executioner's post to feed the family after Father, {man}, dead, was sentenced for theft. She still puts aside a share of her wages for the man he robbed.
+kin | Grandfather, {man}, alive, spends each morning praying for everyone he put to death. Father, {boy}, alive, took over the work and refuses to pray. Mother, {woman}, dead, heads Grandfather's list.
 
 ## Corpse Carrier
-home | a shed at the end of the Ridge Road, with a bell on a stick at the door
-home | the burning ground of Mizuki, a warm place in winter
-reason | Has carried nineteen people off this sand, and three of them had been smiling.
-reason | A body was lighter at every inn, and on the last day it was only the clothes.
-reason | Carried a retainer home whose belly had been opened from the inside.
-reason | People throw salt after carriers, and in the House of Ash they throw it after nobody.
-reason | Dug the rest of the family out of the ash with a rice paddle, and had nowhere to go afterwards. || Nobody is left. Father, {man}, mother, {woman}, and a small sister, {girl}, were found around the hearth with their hands on it.
+home | a Ridge Road shed where mourners ring a handbell to summon the bearers
+home | the burning ground at Mizuki where weary carriers warm their feet beside the funeral fires
+reason | Carried nineteen fallen pupils from the practice ground. The last one sat up halfway home. Came to learn the breath that fooled three healers.
+reason | Delivered an empty shroud after a corpse grew lighter at every stop. The widow suspects theft. Needs the House to help track down her wandering husband.
+reason | Heard knocking inside a sealed coffin too late to save the man. Wants the strength to tear the lid off the next one.
+reason | Shopkeepers throw salt after anyone who handles the dead. A disciple helped carry a coffin and everyone bowed. Wants to know how that feels.
+reason | Buried the last of the family after the ash fell. The only people who stayed to help were disciples. Came to join them. || Father, {man}, dead, and Mother, {woman}, dead, spent their lives carrying strangers to the grave. Elder sister, {girl}, dead, wanted a boat burial. Her ashes went to sea in a little cedar box.
 
 ## Sumo Stable Novice
-home | the Thunder Gate stable in Hoshigura, thirty novices and one bath
-home | a village ring on the coast, where bouts are held for the harvest and the loser's side goes hungry
-reason | Threw a lord's favourite, and the lord laughed, and the favourite did not.
-reason | Was told to fall in the second round, and forgot, and people had put houses on it.
-reason | The stablemaster died in his sleep with somebody's handprint on his chest, as large as a tray.
-reason | Holds the ring for the sea god every autumn, and last autumn he won.
-reason | Eats for four, and the stable counts.
-kin | Father, {man}, alive, a grand champion once, who cannot get up from a chair now and will not be helped. Mother, {woman}, alive, was his hairdresser. An older brother, {boy}, too thin for the ring, calls the bouts.
-kin | Bought by the stable at ten for the size of the feet. Mother, {woman}, alive, sends pickles. Father, {man}, alive, sends bills.
-kin | Father, {man}, dead in the ring, standing, and it took them a while to notice. Mother, {woman}, alive, sells the towel he had on. A younger sister, {girl}, nine, has thrown every boy in the street.
+home | Hoshigura's Thunder Gate wrestling school where thirty hungry novices race for the biggest bowls
+home | a seaside wrestling ring where the winning village takes home enough rice for winter
+reason | Threw a lord's favourite so hard the lord laughed. The loser has challenged the winner to a sword fight. Needs to learn which end to hold.
+reason | Forgot to lose the second bout as promised. Three gamblers lost their houses and want payment. A place behind castle walls sounds very good tonight.
+reason | Found the stablemaster dead with a handprint the size of a tray on his chest. Saw a master here leave the same print in solid stone.
+reason | Wrestled the sea god for a good harvest and lost. Wants to learn how disciples plant their feet so firmly even a wave can't shift them.
+reason | Eats four shares and wins only half the bouts. The stable can't afford another winter. The House has bigger pots and an open trial.
+kin | Father, {man}, alive, once a champion, now needs help getting out of a chair. Mother, {woman}, alive, calls it morning practice. Elder brother, {boy}, alive, announces each successful rise as a victory.
+kin | Mother, {woman}, alive, sends jars of pickles to the stable for luck. Father, {man}, alive, sends careful instructions on which bouts to lose. He's made a tidy living betting against the family.
+kin | Father, {man}, dead, died undefeated in the ring. Mother, {woman}, alive, sells copies of his lucky towel. Little sister, {girl}, alive, wears the real one and has beaten every challenger in the street.
 
 ## Ronin's Child
-home | an umbrella maker's room in the Ashfall Quarter, with a spear over the door
-home | a temple gate on the Ridge Road, rented by the week
-reason | Father's lord was the one who is said to have sold out at Hibara, and father has the letter that says otherwise.
-reason | The sword in father's sheath is bamboo, and somebody has challenged him for the tenth.
-reason | Has been offered a place with a lord, on condition of a small thing first, by night.
-reason | Beat a retainer's son with an umbrella, in the rain, before witnesses.
-reason | Would like to belong to something that cannot be dissolved by letter.
-kin | Father, {man}, alive, masterless for twelve years, makes umbrellas and signs each of them like a blade. Mother, {woman}, dead of being cheerful about it. A younger sister, {girl}, eleven, sells them.
-kin | Mother, {woman}, alive, served as a guard in a lord's inner rooms, and was the only one who came out. Father, {man}, dead, had the watch before hers.
-kin | Father, {man}, alive, asks at every castle for leave to die in its courtyard, and is paid to go away. He used to mean it. Mother, {woman}, alive, waits at the corner with the bundle.
+home | an Ashfall Quarter umbrella shop with a polished spear hanging above a very leaky roof
+home | a rented corner of a Ridge Road temple gate where masterless guards gather to look for work
+reason | Found proof that the family's old lord was betrayed at Hibara. Needs a disciple's right to speak before the men who called his guards cowards.
+reason | Inherited an empty scabbard and a challenge to a duel. The House lends real blades to pupils and teaches them how to come home alive.
+reason | A lord offered a post for murdering a sleeping rival. Wants to earn a place by fighting someone who's awake and armed.
+reason | Beat a noble's son with an umbrella in front of his friends. He's coming back with a sword. Hopes to learn a second trick by then.
+reason | Grew up packing bags every time a lord dismissed his guards. Wants to learn a skill no letter of dismissal can take away.
+kin | Father, {man}, alive, makes umbrellas and signs each like a master swordsmith. Mother, {woman}, dead, painted the flowers. Younger sister, {girl}, alive, sells the plain ones first to keep Mother's work a little longer.
+kin | Mother, {woman}, alive, escaped the palace on the night her lord fell. Father, {man}, dead, held the door for her. She still wears his guard coat whenever she goes looking for work.
+kin | Father, {man}, alive, threatens to die on each lord's doorstep until somebody pays him to leave. Mother, {woman}, alive, waits round the corner with the luggage. Lately she's begun picking grander doors.
 
 ## Tide Diver
-home | Barnacle Row in Sabiura, where the sea comes in twice a month
-home | Whitenets, up the coast
-reason | Went down to the bell on a dare, and laid a hand on it, and it was warm.
-reason | The sea ear has gone from the bay, and the divers have been told by the castle to pay in it.
-reason | Saw lamps in a row on the sea bed, going towards the mountain.
-reason | Brought up a hand with the line of ash on the wrist, and it was holding on.
-reason | Owes a drowned man a promise, and has met him twice since.
-kin | Mother, {woman}, alive, dives with a knife in her teeth and sings when she comes up. Father, {man}, alive, holds the rope and is told that he holds it wrong. A younger sister, {girl}, twelve, stays down longer than she should, to frighten them.
-kin | Mother, {woman}, dead: the rope was pulled in, and there was a stone on it, tied with great care. Father, {man}, alive, has the stone.
-kin | Grandmother, {woman}, alive, has webbed fingers and says that it is the soap. Father, {man}, alive, does not like to discuss it. Mother, {girl}, went swimming one evening, with her things folded.
+home | Barnacle Row in Sabiura where families lift their bedding onto shelves at high tide
+home | Whitenets, a fishing village where pearl divers race each other out to the reef
+reason | Touched a sunken bell and felt a heartbeat through the bronze. Wants to learn how to hold a breath long enough to free whoever's inside.
+reason | The bay has run out of the shellfish the lord demands as tax. Needs a disciple's lungs to reach the beds beyond the reef.
+reason | Saw lamps burning on the seabed and a missing diver tending them. Came to learn how to walk underwater and bring her home.
+reason | Pulled a drowning disciple from the surf. He offered to teach the trick that kept him alive under a wreck for two days.
+reason | Promised a dying sailor to recover his wedding ring. His ghost has come twice to ask about it. Needs training to dive that deep.
+kin | Mother, {woman}, alive, sings after every dive so Father, {man}, alive, knows when to pull in the rope. Younger sister, {girl}, alive, can mimic her perfectly and has twice left Father hauling up an empty basket.
+kin | Mother, {woman}, dead, went diving with a partner who came back alone. Father, {man}, alive, found her rope tied to a stone. He knows just one diver who ties that knot.
+kin | Grandmother, {woman}, alive, has webbed fingers and swims faster than a rowing boat. Mother, {girl}, missing, swam out one evening and never returned. Father, {man}, alive, lights a lamp on the beach every night.
 
 ## Elephant Keeper
-home | the elephant yard of Hoshigura, built for one, by people who had only been told about it
-home | a big shed on the black beach at Sabiura, with a door that was made wider twice
-reason | The elephant was a present from a southern prince to the Shogun, and it eats what forty retainers would eat, and they have done the sum.
-reason | She has turned to face the mountain and swings her head, and will not take food from that side.
-reason | The elephant sat down in a treaty.
-reason | The lord of the castle asked for the loan of her last winter, for one night, and she has been afraid of iron doors since.
-reason | Has been promised hay for her for as long as there is a line of ash on the wrist.
-kin | Father, {man}, alive, came over with the elephant and has learned nine words, all of them about food. Mother, {woman}, alive, an islander, knows the other words. An older brother, {boy}, wants to go south.
-kin | Father, {man}, dead of the cold. Mother, {woman}, alive, sewed his coats into a blanket for the elephant, and nobody has said a word.
-kin | An uncle, {man}, alive, did the raising and measures all children against her knee. Father and mother were on the second ship, with the bull, and the second ship never came.
+home | Hoshigura's elephant yard where the builders learnt too late how far a trunk can reach
+home | a shed on Sabiura's black beach with a doorway widened twice for a growing elephant
+reason | The Shogun's officers want to sell the elephant to save on feed. A disciple can claim a mount at the House's expense. Nobody mentioned a limit on size.
+reason | The elephant faces the mountain all day and refuses food. Heard a teacher here can talk to animals. Needs that lesson while there's still time.
+reason | The elephant sat on a lord's travelling chair. He wants a new one inlaid with gold. A disciple's wages might just cover the arms.
+reason | Lent the elephant to the castle for one night. Now she trembles at iron doors. Wants a place inside to find out what they did to her.
+reason | A master promised hay for life if the elephant's keeper could pass the trial. Winter is coming and the last bale is already open.
+kin | Father, {man}, alive, sailed here with the elephant and knows nine island words for food. Mother, {woman}, alive, taught him all nine. Elder brother, {boy}, alive, is saving for three passages home and a very large cargo berth.
+kin | Father, {man}, dead, never got used to the cold. Mother, {woman}, alive, stitched his coats into a blanket for the elephant. She says they both sleep better with his smell nearby.
+kin | Uncle, {man}, alive, raised an orphan beside the elephant and marked both their heights on the gate. Both parents are missing at sea. He still checks every southern ship for familiar faces.
 
 ## Formation Mason
-home | the wall builders' camp at Sabiura, which has been there for two hundred years because walls sink
-home | a garden maker's in Hoshigura, where one may move a stone for a week
-reason | The lowest stones of the castle wall are older than the castle, and all of them face inward.
-reason | Set a garden for a lady, eleven stones, and she has not been able to find her way out of it.
-reason | One of the seven walls has moved, and the master has forbidden anybody to measure the others.
-reason | A child was walled in, once, for the sake of the wall. It was a grandfather's work, and she knocks.
-reason | Has already eaten a year's rice that was given on a promise, and the promise was this trial.
+home | Sabiura's sea wall camp where each generation raises the stones another foot above the tide
+home | a Hoshigura garden workshop where apprentices spend days finding the right angle for a single stone
+reason | Found a warning carved into the foot of the castle wall. The stones hold something in. Needs a master's help before the repair crew pulls them loose.
+reason | Laid out eleven stones for a lady's garden. She's been walking in circles there for days. Came to learn how to break the spell before she collapses.
+reason | Measured a castle wall and found it creeping towards the workers' huts. The foreman ordered silence. Wants enough strength to push it back alone.
+reason | Heard Grandfather calling from inside a wall he built before he died. Needs to learn how to lift the stones without bringing down the houses above.
+reason | Accepted a year's rice to build a gate that opens only for friends. Has built the gate. Now needs a master to teach it the difference.
 
 ## Fire-Temple Tender
-home | a foreign temple behind the harbour of Sabiura, one room, one flame, brought over in a pot
-home | a hearth shrine at the foot of the mountain, lit from the crater in somebody's great-grandmother's time
-reason | The flame bows towards the mountain every evening, and is answered.
-reason | Lent the great furnace a coal when it had gone out, in secret, and it has burned blue since.
-reason | Somebody at the castle has asked how one puts out a fire that has a name.
-reason | Let the flame die one night, lit it again with a tinderbox, and has told nobody.
-kin | Father, {man}, alive, a priest whose people have carried the pot through four countries. Mother, {woman}, alive, has burned every meal of her life and dares anybody to say it. A younger brother, {boy}, thirteen, is afraid of the dark and hides it badly, for this trade.
-kin | Grandmother, {woman}, alive, sleeps with one hand in the warm ash. Father, {man}, went up to the crater with a pot to ask for a new flame, and mother, {girl}, went to look for him.
+home | a little Sabiura harbour temple built round a flame carried across the sea in a cooking pot
+home | a shrine below the crater where villagers come for hot coals when their hearths go cold
+reason | Saw the sacred flame bend towards the mountain and heard a cry from the crater. Wants to learn how disciples walk on hot rock to search for survivors.
+reason | Lent a sacred coal to the castle smith. Now every blade he makes burns the hand that holds it. Needs help getting the coal back.
+reason | The castle sent for someone who can put out a fire that calls its victims by name. Heard it call from the road and decided to get some training first.
+reason | Fell asleep and let the sacred flame go out. Lit a fresh one in secret. Needs a disciple's skill to fetch real fire from the crater before the festival.
+kin | Father, {man}, alive, carried the sacred fire through four countries. Mother, {woman}, alive, keeps it going while he tells the story. Younger brother, {boy}, alive, loves the night watch because nobody can ask him to blow out the light.
+kin | Grandmother, {woman}, alive, guards the last warm ashes. Father, {man}, missing, climbed to the crater for a fresh flame. Mother, {girl}, missing, followed him at dawn. Grandmother has kept two lanterns burning ever since.
 
 ## Blood-Debt Hostage
-home | a guest wing at Sabiura castle's gate, with a garden, a guard and a lock on the outside
-home | a farmer's house on the wrong side of the ridge, as the pledge of a village for its water
-reason | The peace that the hostage stands for is about to be broken, and it is their own side that will do it.
-reason | Has been a guest for eleven years, and the hosts have begun to say "we".
-reason | A disciple belongs to the House and to nobody else, and one cannot kill a hostage who is one's own.
-reason | The debt was paid last winter, and nobody has said so to the hostage, or to the guard.
-kin | Father, {man}, alive, a lord of nine villages, chose which of the children by the order in which they came in at the door. Mother, {woman}, alive, had sent another one in first. An older brother, {boy}, writes that everything is as it was.
-kin | Father, {man}, and mother, {woman}, dead, and with them everybody who remembers what the pledge was for. The guard, {girl}, alive, a woman of sixty, has kept watch since the first day and does the hair on feast days.
+home | a fine room at Sabiura castle with a garden view and a bolt on the outside
+home | a farm across the ridge where one hostage guarantees a whole village its share of water
+reason | Learnt that the home village plans to break the truce at dawn. The guards will kill their hostage first. Needs the House's protection tonight.
+reason | Spent eleven years as a lord's guest under guard. A visiting master offered a chance to walk out through the front gate wearing a disciple's coat.
+reason | The lord swore to kill a hostage for every raid. He also swore to defend every disciple. Means to make him choose which oath to keep.
+reason | Found a receipt proving the debt was paid last winter. The guard can't read and won't open the gate. A House master offered to hear the case after the trial.
+kin | Father, {man}, alive, promised the lord whichever child came through the door first. Mother, {woman}, alive, has never forgiven him. Elder brother, {boy}, alive, writes every week offering to change places.
+kin | Father, {man}, dead, and Mother, {woman}, dead, took the terms of the bargain to their graves. Guard, {girl}, alive, has watched over one hostage for thirty years and now begs to be taken along if freedom ever comes.
 
 ## Storm-Struck
-reason | Was struck on the beach, and the sand around was glass, with one set of footprints leading away from it.
-reason | Has fern leaves burned into the skin from neck to heel, and the reader at the town gate took his hand back.
-reason | Iron leans a little in the same direction as they walk, and the biggest lump of iron in the country is a door in that castle.
-reason | Hears the thunder a moment before everybody else, and it comes from under the mountain.
-reason | Was turned away by two lesser schools and has the bruises to prove it.
+reason | Woke after a lightning strike on a patch of melted sand. A stranger carried the bolt away in one hand. Followed the footprints here to learn how.
+reason | Lightning left a branching scar that stings before every storm. Wants to learn how to send a warning across the bay in time to save the boats.
+reason | Has drawn loose nails and knives like a magnet since the storm. Came to learn control before anyone stands between a flying blade and its target.
+reason | Hears thunder long before anyone else. Lately it comes from beneath the mountain. Wants to learn how to carry people clear when the crater bursts.
+reason | Two teachers refused lessons after a spark jumped from a practice sword and set the mats alight. The House of Ash holds practice on sand.

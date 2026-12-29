@@ -2,10 +2,10 @@
 name: Veiled Spindles
 order: sisterhood
 size: small
-line: A woman coughs beside you. Stop your wheel. By noon you may have the whole town out in the street.
-creed: When the wheels turn, you can shout yourself hoarse and the woman on the next stool will go on spinning. Put your foot on the rim and she will look round. Then she can stop hers. That is how nine hundred women with hardly a voice among them came to own the floor they worked on.
-law: Stop your wheel at the first cough from the next stool.
-trial: Take down a complaint from a cotton roller who has half a voice. Read each guess back and get her nod on the last word before the wheels start. Earn a veil, a rope bed and fire watch.
+line: Nine hundred women won the cotton floors they worked on. It only takes one cough to stop them all.
+creed: We look after the women who spin the cotton. You'll learn to pull the dust out of the air and twist it into thread. Sit beside a woman who's worked here since she was fourteen and try to hear her speak above the wheels. She may have half a voice left. Stop your wheel and we'll stop ours. Now ask her what she needs.
+law: Stop your wheel the first time anyone on the next stool coughs.
+trial: Write down a cotton roller's complaint. She can barely speak, so read each guess back to her. Get her nod on the last word before the wheels start. You'll have a veil, a rope bed and a turn on fire watch.
 host: a short woman in a clean white veil with very long fingernails
 wears: a white veil with a damp stripe across the mouth and a covered temple lamp at the hip
 gives: a pear stewed to a pulp and they swallowed it off the spoon
@@ -49,7 +49,7 @@ wants: plants
 ## Noon Judge Kuppari
 First of the Wheel Owners | 10 | The Court of the Last Word
 Half the town has seen Kuppari come to court with her hair still wet from the washing yard. She wears it down her back, black to the waist with one broad streak of white. At sixty-four she has the fine upright carriage of a woman who has spent fifty years turning a wheel with one foot. The owners get up to give her the middle stool. She looks along the benches and chooses a woman to speak. Every loose fibre in the hall lifts out of the air and settles on the judge's veil. The woman draws a long clean breath. Some have come a hundred miles for that breath and find on getting it that they can sing. Kuppari waits till they have finished.
-At fourteen she rolled cotton between two sticks for the seed that paid her mother's rent. At twenty she could get half a word out. When the owners refused to hear a complaint they could not understand, Kuppari walked the length of the floor and put a hand on each wheel. By noon every wheel in the city stood still. For six days the owners sat with nine hundred women and read their guesses aloud. For each voice lost on the rollers they gave a share in the floors where the seed comes clean. Kuppari borrowed silver in Kanchipura to buy the first floor outright. The new owners chose her to judge the city for life.
+At fourteen Kuppari rolled cotton for the seed that paid her mother's rent. By twenty she could barely get half a word out. The owners refused to hear a complaint they couldn't understand. So she walked down the floor stopping every wheel by hand. By noon the whole city had stopped spinning. For six days the owners sat guessing aloud what nine hundred women wanted. Each woman who'd lost her voice won a share in her workplace. Kuppari borrowed silver in Kanchipura to buy the first floor outright. The new owners made her judge for life.
 Speaks: She has learnt to spend a breath well. Three or four words at a time, clear to the back row, then a pause long enough for somebody else to speak. She thanks whoever interrupts with a fact she can use. If a woman is afraid of her employer she asks him to turn his stool round. To a liar she reads back the lie with the names of the people who will pay for it. She takes a young sweeper's word on what reached the floor over the word of anyone sitting above it. She never finishes a witness's sentence in court.
 Wants: She owes the Pattern Houses of Kanchipura three harvests of white lint. Her husband dyes cloth there. He has sworn never to come home if she plants the seed Pattu found in the sweepings. It grows cotton the colour of the cloth sold the day it goes into the ground. Kuppari has paid the sweepers to sort the seed by the day's sales. On the day the town sells only mourning white she will sow the field behind the court to settle the debt. She has put by enough seed to sow the whole valley on the day the merchants sell bridal red.
 - "Take your time. I have bought the floor."

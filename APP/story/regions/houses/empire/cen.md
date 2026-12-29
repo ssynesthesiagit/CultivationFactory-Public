@@ -2,10 +2,10 @@
 name: Cen of the Black Water
 order: clan
 size: vast
-line: The Cen kept their kingdom when they drowned an army. At their table you can hear the men who went under.
-creed: The Cen were kings here before the first emperor was born. They say they lent him the title for his lifetime. In the shallows every reed tells the wind what goes on along the shore. In deep water a man's last words will keep until his wife comes to hear them. The Cen train their servants to be worthy of such trust.
-law: Nobody of the house raises their voice.
-trial: Ride a stone down through the ice and bow to the right king among the drowned. Swear to the Cen for a sealskin coat, a berth on the royal ferry and a share of the winter catch.
+line: The Cen drowned eighteen thousand men to keep their queen. Sit down to supper and you can hear them speak.
+creed: We serve the family that ruled these lakes before there was an emperor. You'll spend your mornings listening to the reeds tell you everything that happened along the shore. Out in deep water you'll learn to draw a drowned man's last words up to the surface. Keep them there until his wife arrives. She gets to hear them first.
+law: No member of this house may raise their voice.
+trial: Ride a stone down through a hole in the ice. Pick out the right king among the drowned and bow to him. Swear loyalty to the Cen and you'll get a sealskin coat, a bunk on the royal ferry and a share of the winter catch.
 host: a heavy woman in black silk with close cropped silver hair
 wears: a sealskin coat with a short ice pick in a stitched leather sheath
 gives: a knife of black horn and they cut their surname out of the deed of service
@@ -55,7 +55,7 @@ The houses of Upright stand on the first deep water north of Hanwan. Each family
 ## Cen Wuyou
 The Queen Under the Ice | 27 | The Hall of the Winter Court
 The first person to greet her is usually somebody's dead husband. When Cen Wuyou attends to a person, the last words spoken under the lake by anyone who loved them can be heard in the water nearest them. A woman who has come to court every winter for sixty years holds her cup in both hands, quite close to her ear. The captains of the imperial escort have had all the wine taken off their table. The Queen comes down between them in black sable lined with kingfisher blue. She is two hundred and twelve, with the fine dark brows of her portraits as a bride. She waits for the woman to finish listening before she takes her seat.
-The edicts call her Marchioness. When she inherited the lakes an emperor sent eighteen thousand men to bring her south to receive that title on her knees. She sent the men hot wine each night on the march and asked their officers for the rolls so that each man should have his share. She let them cross the ice as far as the middle. Then she opened the lake under them. By spring she had learnt all their names. She knows them still. For a hundred and sixty winters the Throne has sent one man with the patent of her rank. He takes it home with her thanks.
+The emperor sent eighteen thousand soldiers to bring Cen Wuyou south to kneel and accept the title of Marchioness. She sent hot wine each evening and asked for lists of names so everyone would get a cup. She waited till they reached the middle of the frozen lake. Then she opened the water under their feet. By spring she knew every name by heart. She still does. For a hundred and sixty winters now the Throne has sent just one man with the document naming her Marchioness. She thanks him and sends it home with him.
 Speaks: She speaks just loudly enough to be heard across a dinner table. She asks a petitioner who has come with them, and sees that the coachman has a bed before she hears the case. To somebody in fear she offers her arm for a turn along the shore. A lie she repeats very carefully to the speaker's companions and asks which of them wishes to be bound by it. She delights in an objection promptly made. A pause before an answer will cost even a favourite their place beside her. She never interrupts the dead.
 Wants: She means to send the army home. She can release the dead from the lake by speaking each man's name over his bones. Then his voice will carry all the way to his home, and the Throne will have eighteen thousand witnesses to the slaughter. She wants a treaty recognising the lakes as a kingdom before she begins. Her husband went out to warn the soldiers and she opened the ice under him too. Only she knows that he got as far as the first rank. Every evening he asks her from the water in her bowl to give them another minute.
 - "Please leave your cup here if you wish to hear your father in private. I shall take my guests elsewhere."

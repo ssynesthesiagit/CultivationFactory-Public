@@ -13,11 +13,11 @@ from .world import clock_label, recaps
 RETURNS = 5  # the first level of the Foundation Realm
 TABLET = (("the first half", "5d100"), ("the rest", "10d100"))  # what a jade tablet teaches, in attainment points, as the Bible has it
 
-WAKE = """Open a new life for a player whose last character is dead. Write four paragraphs, 150 to 230 words together, all of them to "you".
+WAKE = """Open a new life for a player whose last character is dead. 150 to 220 words together, in short paragraphs, all of them to "you".
 First, in two or three sentences, how you died as {past} ({how}, {place_then}): the last thing you saw.
 Then, in two or three, your first breath in another body, which lay dead until now: cold, the wrong size, with somebody else's hands.
 Then, in two or three, who you are from here on: {name}, {who}. You know {name}'s life the way one knows a story: what they left, why they came for the trial of the {sect}, and that its bell is struck at dawn at the {gate}.
-Last, in two or three, {place} as you hear and smell it from where you lie with your eyes shut: how big and how loud it is, and who fills it.
+Last, in two or three, {place} as you hear and smell it from where you lie with your eyes shut: who is close by, and what they are saying over your body.
 Nobody has noticed yet, and nobody speaks to you."""
 RISES = """Now you open your eyes, and somebody sees it. This is what they believe: {text} Write in four or five sentences, 60 to 100 words, who stands around you, what they are saying about you, and how it stops when the dead one looks at them and moves. The dead one is you, {name}, alive again; there is no other body here. End with what one of them says or does to you."""
 ABOUT = """THE LIFE BEFORE, a secret between you and the player

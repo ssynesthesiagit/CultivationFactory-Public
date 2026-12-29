@@ -2,10 +2,10 @@
 name: Two Mantles
 order: company
 size: great
-line: In Kalingapura the men who bring in the rice rule the city. Twice a year they change clothes.
-creed: A king can have all the rice he wants counted into his granaries today. Tomorrow his people will eat what somebody can get down the road. We train a crew for every string of mules and a driver for every ship. When the sea comes up the road we deliver to the upper window.
-law: Stow every load so it can go by either cart or boat without being opened.
-trial: In the brawl at the turn of the season get the first caravan wagon afloat on its own wheels and moor it to a rising warehouse before the music stops. Earn a lamp, a bunk and a partner to train.
+line: They deliver rice in any weather. When the sea comes up your street they'll sail a wagon to your bedroom window.
+creed: We feed Kalingapura, so we get to run it. Half the year you'll drive mules and half the year you'll sail. We'll teach you to whistle up enough wind to bring a whole fleet of grain ships up the river. You'd better learn to steer a loaded wagon in that wind too. The river's been known to change course overnight.
+law: Pack every load so it can travel by cart or boat without being opened.
+trial: Fight your way to the first caravan wagon in the brawl when the seasons change. Get it floating with its wheels still on and tie it to a rising warehouse before the music stops. You get a lamp, a bunk and a partner to train.
 host: a square woman with cropped silver hair and a broken nose
 wears: a reversible blue and brown wrap with a belt lamp and a short coil of rope
 gives: a pair of little mantles cut from the two banners, and they pinned them over their heart
@@ -49,7 +49,7 @@ wants: beasts relics
 ## Lord Sempan
 First Captain of Both Seasons | 16 | The Blue and Brown Mess
 The ship captains stand up together and the caravan captains stand a moment later, to show that they have come to the same decision independently. At ninety-five Sempan still has a seaman's wide brown back. Over one shoulder he wears the blue silk of the fleet and over the other the goat hair of the long road. He turns to hear a man and the man feels a wind fill his chest. He can speak across the harbour against a gale. The captain who once begged for mercy under Sempan's eyes was heard by every man he had marched down to the quays to die. When a petitioner asks to speak in private Sempan clears the harbour.
-He drove the last mule in a string that brought rice down from the hills. One year the rain came so hard that the river changed its bed in a night. Eighty miles of road went under and the caravan captains sent word to the port to bury the dead. Sempan swam out to the grain fleet and persuaded the crews to try the road under sail. He knew the heights of all the trees along it. He took soundings with his feet in their crowns and brought back four thousand carters on the empty ships. Both sets of captains elected him. Ever since, every wagon built in Kalingapura has had a watertight belly.
+Sempan drove the last mule in a rice caravan. One night the rains moved the river and drowned eighty miles of road. The captains sent word to the port to come and bury the dead. Sempan swam out to the grain fleet and talked the crews into sailing up the road. He knew how tall every tree along it was. By feeling for the treetops with his feet he could tell how deep the water ran. The empty ships brought back four thousand carters. Both sets of captains elected him. Now every wagon in Kalingapura floats.
 Speaks: He talks to a roomful of people by name, moving from one to the next as each comes into the story. He will stop a prince in the middle of an apology to thank the hand who got him safely ashore. He gives a frightened speaker his back till they have their breath. He asks a liar how much of the loss they can meet out of their own pocket. If somebody disputes his reckoning he begins again at the far end of the table. He never lets a man offer his partner's share.
 Wants: The land gates have shut early. The ship captains have paid him to declare the wet season begun so they can rule the port and send grain round by sea. He spent the money hiring ships. His daughter resigned command of the caravans rather than help him, and took half the drivers away. Varuni's leeches still say dry. He means to give the migrant divers who saved the warehouses their seats in the rain court if they swear they felt rain under water before the gates fell. He knows what a judge who begins with a lie will owe him.
 - "You kept your men aboard till you saw which way I meant to turn. I shall want you on my ship."

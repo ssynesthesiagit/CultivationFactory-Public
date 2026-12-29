@@ -2,10 +2,10 @@
 name: Unfinished Mile
 order: sect
 size: great
-line: They have finished the great wall eleven times. Tonight they want ten people to stand where it was.
-creed: Eleven times we have built the last mile of the great wall. Eleven times it has gone in the night. The beasts that come through can bite clean through a shield. The fort calls them sheep so it can pay a widow the price of a ewe. We train until ten people can hold the ground a thousand masons lost.
-law: Nobody steps back over the line they have been posted on.
-trial: Hold a gap from dusk to dawn with nine strangers. Those still on the line when the relief comes get a mason's coat, a bed in the lime shed and a stretch of wall to build.
+line: Eleven times the last mile of wall has vanished overnight. Ten people have to take its place tonight.
+creed: We hold the gap while the town sleeps. You'll spend your days building the wall and learning to make the earth rise under your shield to brace it. You'll need the help. The beasts that come through at night can bite a shield in half. The fort lists them as sheep so it can pay your widow the price of a ewe.
+law: Never step back across the line you're posted to guard.
+trial: Take your place beside nine strangers at dusk and hold the gap till dawn. Stay on the line until your relief arrives and you'll get a mason's coat, a bed in the lime shed and your own stretch of wall to build.
 host: a broad woman in a white apron with one very long arm
 wears: a split brown coat powdered with lime, a trowel and a little round shield of hide
 gives: a stone with room for their name underneath, and they took it on both palms
@@ -55,7 +55,7 @@ Mortar Camp lies between the last beacon on the road from the Iron Gate and the 
 ## Gan Tiesheng
 The General of the Gap | 22 | The Eleventh End
 Out on the grass a thousand riders draw rein together. The men on the wall turn to look down the stair. Gan Tiesheng has come up from the lime pits in his white working coat and the iron cap he wore as a common soldier. He is seventy, broad across the brow, with beautiful dark eyes. When he looks down a line every guard along it feels his shoulder against theirs. A woman standing alone at the far beacon can lean her whole weight against him. Once a rider drove a lance through the space at her elbow. The General finished the watch with the point standing out through his coat.
-The first time the last mile fell he was carrying water to the masons. The officers rode south to warn the Iron Gate and took the horses with them. Gan put the water carriers across the breach with the yokes still on their shoulders. By morning the beasts had killed half the men and every family in camp had got away. He went to the fort on foot and brought the officers back in chains to dig the graves. On the day he took command he gave every person on watch the right to have him stand beside them. Eleven walls have gone. The camp has grown into a town.
+Gan Tiesheng was carrying water to the masons the first time the last mile fell. The officers took all the horses and rode south to warn the Iron Gate. Gan lined the water carriers up across the gap with their yokes still on their shoulders. By dawn the beasts had killed half of them. Every family in camp got away. Gan walked to the fort and brought the officers back in chains to dig the graves. When he took command he gave everyone on watch the right to call him out to stand beside them. The camp's a town now.
 Speaks: He speaks slowly enough for an order to be passed from mouth to mouth in bad weather. He calls a sentry by name and asks who is on either side. When somebody is afraid he tells them how much of their weight he can take. He hears a correction from the lowest carter before letting a captain reply. He takes a liar to the spot and asks them to show him how it happened. He never calls the beasts sheep in front of a widow.
 Wants: He wants the fort to admit that the mile walks south to hunt the beasts that burrow under the camp. He means to pull down the houses over their runs and let the wall through. His wife was in the first house it crushed. Only Gan knows he felt it turn beneath his feet that night and put his shoulder to it to spare the crowded sleeping shed on the other side.
 - "Your hands are shaking. Put them on my back until the first rush is over."

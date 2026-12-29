@@ -2,10 +2,10 @@
 name: Subtracted Temple
 order: temple
 size: small
-line: The monks took off the roof for practice. After the walls went they got to work on themselves.
-creed: Here a monk can take the fear out of their heart as easily as a nail out of a board. Either can be sold. We believe a person grows stronger with each thing they can do without. We begin with the roof so that everyone has a winter to think about what to keep.
-law: Everybody takes one thing away each day and it may not be another's.
-trial: Give up something of your own at each of six doors. Tell the elders who you are with those six things gone. If you can, you get a short coat, a mat under the sky and work dismantling the temple.
+line: These monks can pull the fear out of your heart and sell it to somebody else.
+creed: We grow stronger by giving things up. You'll start by pulling nails out of the temple roof. Soon you'll be able to pull the fear out of your own heart just as neatly. You can sell either at market. Spend a winter sleeping where the roof used to be before you decide how badly you want the money.
+law: Take one thing away every day. It mustn't belong to someone else.
+trial: You'll pass through six doors. Give up something of your own at each one. Can you still tell the elders who you are? Do that and you'll get a short coat, a mat outdoors and work taking the temple apart.
 host: a wide man with a narrow strip of beard and bare brows
 wears: a short grey coat with a single toggle and a wedge of hard wood in the belt
 gives: a length of grey cloth and they held it out for him to cut
@@ -55,7 +55,7 @@ Three families from the Iron Gate built here to be near the monks. Two took vows
 ## Ren Shouqiao
 The Master of the Pass | 16 | The Seventh Seat
 There is a dreadful moment on the road up from the Iron Gate when the people walking ahead turn round and begin to run. Then the mountain between them and the temple is gone and they are running to meet Ren Shouqiao. He has taken the distance out of the road for them. He stands among the six elders in a grey coat worn white at the shoulders, a very old man with the fine straight back of a porter. When he looks at somebody across the crowd their faces are a handspan apart. Men who command the pass have found themselves weeping against his shoulder in front of their troops.
-He carried salt over the ridge for thirty years. In the winter of the great slide he was on the wrong side with eight hundred other men while their families starved below. He spent nine days walking the same stretch of road, giving up a year's strength for every mile he took out of it. On the tenth morning the men stepped straight from the salt store into the village with grain on their backs. He came through last, older than his father. The road has stayed that short ever since. Every family in the valley eats at his expense.
+For thirty years Ren Shouqiao carried salt over the ridge. Then a landslide trapped him and eight hundred other men at the salt store while their families starved in the valley. For nine days Ren walked the same stretch of road. Every time he cut a mile out of it he gave up a year's strength. On the tenth morning the men loaded grain on their backs and stepped straight out of the store into their village. Ren came through last. He was older than his father. It's still only a step to the salt store.
 Speaks: He speaks with the easy intimacy of a man who has walked a long way beside you. He asks a porter where the load hurts and waits while the man takes it off to show him. When somebody lies he asks who will suffer if the truth comes out. He gives a frightened visitor his arm. He hears objections all the way to the end and thanks the speaker by name. He never promises to wait for consent from anyone whose life he means to save.
 Wants: He means to bring every hamlet within a step of the granary before the next slide. He has spent all the years he can spare. The seventh elder, his younger brother, gave his body to open the first of the new roads. Only Ren knows the road closed again the moment his brother asked to come home. He is looking for six more volunteers and has told them the crossing will take a day.
 - "Please walk beside me. You have been limping since the bridge."

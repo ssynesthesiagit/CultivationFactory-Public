@@ -2,10 +2,10 @@
 name: Brood of the Clear Wing
 order: brood
 size: small
-line: At Deepa-Sreni a moth can give you light to read by or take your ship away for drowning a man.
-creed: A light belongs to everyone who finds a way by it. A man may pay for the whole night's oil and still have to wait for a girl on the far bank to finish threading her needle before he goes to bed. We learn to bend the light so that she can keep it and he can sleep.
-law: Never put yourself between a reader and a lamp, even to trim it.
-trial: Go out with the moths and cover only the false lights on the black reach with paper wings until the towmen round the bend. Earn a collar, a sleeping mat and a stretch of lamps to tend.
+line: The moths guide ships past the rocks at night. Drown a man and they can take your ship away.
+creed: We keep the river lit for everyone. See that fellow trying to sleep? He paid for tonight's oil and he'd like his lamp out. Across the river a girl still needs it to thread her needle. You'll learn to bend the light past his pillow and put it right through the eye of that needle. Till then, he waits.
+law: Never stand between a reader and their lamp, even to trim the wick.
+trial: Follow the moths out over the black stretch of river. Hide the false lights under paper wings until the towmen get round the bend. Leave every real light showing. You'll earn a collar, a sleeping mat and a row of lamps to tend.
 host: a great grey moth with one broad stripe the colour of butter
 wears: a deep blue collar with a fold for wing dust and a belt with a shielded temple lamp
 gives: a pinch of dust from the wings of their first watch, and they tucked it into their collar
@@ -49,7 +49,7 @@ wants: books plants
 ## Night Warden Allari
 The Lady of the Black Reach | 11 | The Wreck Court
 The towmen give her the salute they give a vessel coming in after all hope of her has gone. They stand up and call out the names of their boats. She comes over the water on four transparent wings with a narrow border of gold. She is nineteen, a little larger than a man's open hand. A ship's captain will take both hands off the rail to offer her a landing. Where she settles she can turn the whole light of a lamp upon one person. Everyone else sits in the dark. In that light a man can see the fine hairs on his own wrist, and a woman on the other bank can read the letter in his hand.
-Allari grew up under the planks of the towpath. The river bends sharply there. On wet nights a second row of lights used to go straight on over the deep water. The men on the ropes followed it off the bank and the boats ran on the rocks. One night a fleet came down with the year's supply of seed rice. Allari flew straight at a false light and spread her wings across it. Her whole brood followed her. The boatmen saw a black bank again, with one line of lamps round the bend. They brought in every sack. That morning they gave the moths the night watch of Deepa-Sreni and judgement in every case of wreck.
+Allari grew up under the towpath where the river takes a sharp turn. On rainy nights a second line of lights led straight out over deep water. Men towing boats walked right off the bank and the boats smashed on the rocks. Then one wet night along came the whole year's seed rice. Allari flew up and hid a false light behind her wings. Her brood covered the rest. Now the men could see just one row of lamps curving safely round the bend. Every sack arrived. That morning the boatmen put the moths in charge of the night watch and made them judges of every wreck.
 Speaks: Her voice carries well across water. Indoors she asks leave to sit near a person's ear and speaks to them much as one boatman speaks to another on a difficult passage. She thanks a new hand for a warning even when she saw the danger first. If they are afraid she tells them how much longer they must hold on. A liar gets to hear what the people on the other bank saw. She welcomes correction and will turn the light on herself for it. She never asks for a show of hands until the people who work nights have come in.
 Wants: Her elder sister drowned covering a false light. Now the oil for the river lamps runs short while merchants light their cellars at public expense. Since the flames went blue, each quiet moth sold to the schools bears the address of one such private light on its wing. Allari alone can read them. She pays the teachers to keep the wings whole. She has found the sewing lamp of the registrar's mother. She will spare it if Puli brings her the merchants' entire list of cellar lights. She means to make their owners light the river to its mouth for the rest of their lives.
 - "Thank you for coming out in this weather. I have a long way to send you yet."

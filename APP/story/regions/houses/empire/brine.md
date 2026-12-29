@@ -2,10 +2,10 @@
 name: Fellowship of the Deep Brine
 order: fellowship
 size: small
-line: The salt miners of Derrick Hollow vote on everything, down to which of them goes back into the well for you.
-creed: A hundred fathoms down, the strongest miner in the Hollow still needs somebody to turn the windlass. We learn to pass strength along a chain from hand to hand until the smallest of us can lift a whole crew. So every hand gets a vote. Every duty pays twenty-five merit, whatever the danger. We eat when everybody is home.
-law: Nobody eats before the last of the shift is up.
-trial: Descend shaft Nine on a chain with four others. Find the miner waiting below and bring all six up together to earn a blue smock, a mat in the Change Shed and a turn at the windlass.
+line: The salt miners vote on everything. If you're trapped down a well, they vote on who's coming to get you.
+creed: We haul salt up from a hundred fathoms down. Put your hand on the chain and you'll feel us lending you our strength. Soon you'll be able to lift a whole crew by yourself. You get one vote here, same as the rest of us. Every job earns you twenty-five merit. Yes, even the one you're praying they'll give somebody else.
+law: Wait until the whole shift is above ground before you eat.
+trial: Climb down the chain in shaft Nine with four others. Somewhere below there's a miner waiting for you. Find them and get all six of you up together. Earn a blue smock, a mat in the Change Shed and a turn winding the chain.
 host: a squat woman with white plaits tucked up under a basket hat
 wears: a blue cotton smock with a leather seat, a basket hat and a bent iron for catching links
 gives: the heel of a salt loaf from the middle of the table, and they ate it standing up
@@ -55,7 +55,7 @@ Nine bamboo towers rise above the white roofs of Derrick Hollow in the yellow hi
 ## Ren Suqiao
 First Hand of the Nine Wells | 16 | The Two Benches
 The woman who comes in from the pans is still wet to the waist. The miners nearest the door get up to offer her their places. She thanks them and remains standing until the last of the old people are seated. Ren Suqiao is forty, with the dark handsome face of her mother's people in the hills and two white scars across her palms. She lays one hand on the bench. Whoever meets her eyes feels precisely how much weight the people beside them can bear. A strong man can feel the moment his neighbour's back will give way. The owners of the neighbouring wells prefer to stand.
-She began as a raker at Six when the owner paid by the basket and charged the miners for every turn of the rescue drum. One night a roof fell. The owner kept the drum locked until the families could pay. Ren pulled the chain up hand over hand with thirty women from the pans and brought out the whole shift alive. The next morning the women took the drums at all nine wells. They held them through a winter of hunger until the owners sold out. Every duty has paid the same ever since. The miners elect her each spring, by a narrower vote each year.
+Ren Suqiao raked salt at Six, where the owner charged for every turn of the rescue drum. One night the roof fell in. He locked the drum and told the families to find the money. Ren and thirty women from the salt pans hauled up the chain by hand. Every miner came out alive. Next morning the women seized the drums at all nine wells. They went hungry all winter before the owners finally sold out. Since then every job has paid the same. Each spring the miners elect Ren again. Each spring she wins by fewer votes.
 Speaks: She speaks to the far end of the bench and makes sure a visitor knows when to raise a hand. She asks anyone proposing a dangerous job to name the person who will do it. If they lie she has the clerk read their own words back from the last meeting. She thanks a frightened miner for speaking first. When somebody changes her mind she moves across the room to sit by them. She never calls a second vote because she lost the first.
 Wants: She wants every prison well in the hills to stop work until its miners can walk out free. To force the owners to yield she will close her own wells by a vote of the miners and leave Huangjing without salt. Her husband went to organise the prisoners and came back in chains. He is still in the prison yard across the hill. Only she knows the governor offered him back for one more season of salt and she refused.
 - "Please give him your seat. You have had the morning to rest and he has held up a roof."

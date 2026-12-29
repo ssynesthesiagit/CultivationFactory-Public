@@ -2,10 +2,10 @@
 name: Dun Horse Circle
 order: host
 size: great
-line: Ride fifth in a file of ten. The day the other nine turn with you, the khan will give you command.
-creed: A man on a good horse can turn out of trouble in a stride. The man behind him has a stride less. We learn to pass the wish to turn from one horse to the next until the last man has as long to live as the first. Each time nine horses turn with yours you are their captain.
-law: Give the spare mount of the rider on your left its morning gallop.
-trial: Ride fifth in a ten that scatters among ninety other riders in high grass. Bring your ten out in order at the first call. Win a brown coat, a bed beside nine others and a turn on the Flint escort.
+line: You can win command of ten riders from halfway down the line. Get all nine to turn when you do.
+creed: We get the last rider out of danger as fast as the first. Today you'll ride at the back and see how little time you get to dodge a hole. Tomorrow we'll teach you to send a thought down the line of horses. When you can turn all ten before a hoof lands, you give the orders.
+law: Every morning, take the spare horse of the rider on your left for a gallop.
+trial: Take fifth place in a line of ten. Scatter among ninety more riders in tall grass. At the first call, lead your ten out in order. You get a brown coat, a bed beside the other nine and a turn escorting the Flint.
 host: a lean woman with short grey braids and two very blue eyes
 wears: a plain brown riding coat and a short sabre on a belt of twisted hide
 gives: a pair of reins, and they led their spare horse out of the khan's own string
@@ -49,7 +49,7 @@ wants: beasts relics
 ## Khan Jirgal the Unsmiling
 The Captain of Four Thousand | 13 | The Meeting of the Four Files
 When Jirgal comes back from the herds, men at supper half a mile off make room at their right hand. They have felt his mare turn for home. A great heavy man of fifty-four rides in among them in a plain brown coat. He thanks the herdsmen for the loan of a little grass and dismounts to receive his captains. As his eye travels down the line each man feels the weight of the khan in his own saddle. One knows exactly where Jirgal wants to go. It would take a very good rider to turn his horse the other way. The captains who have come to oppose him walk the last hundred paces and leave their horses with friends.
-He earned his first mare carrying water to the men who cut hay. He had charge of the cutters by the autumn the wind changed in the middle of a grass fire. Four thousand tents stood in its path. Jirgal raced ahead of the flames, drew his sabre and swept it low over the grass. The grass fell flat to the roots all the way to the far side of the fire. He cut four such lanes. Down each he sent a thousand families, with their felt on the carts and the sparks burning holes in it. The women who mended those holes made him khan. Every fifteen days the carts of the Dun Horses set out again in the four files he gave them.
+Jirgal earned his first mare fetching water for the hay cutters. He was their boss by the autumn a grass fire turned towards four thousand tents. He rode ahead of it and swung his sabre just above the roots. A strip of grass fell flat clear to the other side of the fire. He cut four lanes and sent a thousand families down each. Sparks burnt holes in the felt on their carts. The women who patched it made him khan. Every fifteen days the carts move on, still in those four lines.
 Speaks: He speaks with the easy precision of a man giving directions to a rider who must find the way alone at night. He asks a frightened rider to start with the part they did well. He knows who rode beside them and asks a liar to make room for that person. He likes a new joke well enough to give a mare for it, though he has never laughed since the race. He hears a groom out even when a captain is impatient to contradict him. When somebody persuades him to change an order he rides the length of the file to tell the men himself.
 Wants: The prize for beating him in a race was command of the first thousand in the next war. Two horses beat him. His elder brother came second and claims the prize because he saw no rider on the first horse. He has moved his family away from their common fire. Jirgal alone saw the dead man riding the winner. He sent the bridle to the Great Khan's court for a ruling. Old Sorkhag recognised the missing Great Khan's buckle and kept it. Jirgal withdrew his escort from her envoys. He pays grave tenders across the Steppe to find a mound short of a saddle. He means to give the dead man's heir the thousand before his captains can call him a cheat.
 - "Please give her my horse. Hers has been carrying two people since she picked up that wounded man."

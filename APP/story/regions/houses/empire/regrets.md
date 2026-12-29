@@ -2,10 +2,10 @@
 name: Office of Small Regrets
 order: office
 size: middling
-line: Assassins in dove grey. They write to the family beforehand to apologise and send flowers afterwards at their own expense.
-creed: Most people die of somebody's carelessness. A man leaves a nail proud of a stair and in the spring his mother goes down it. We make our living by taking care. A good hand can take a life out of the middle of a dinner and leave the soup hot for the rest of the company.
-law: A contract once signed must be carried out or eaten, paper, seal and all.
-trial: Lay a letter on the breast of a bad sleeper and be out of the room before the sleeper wakes. A quiet departure earns a grey coat, a mat and a place at the complaints window.
+line: These assassins send your family an apology in advance. Afterwards they pay for the flowers themselves.
+creed: We settle family feuds for the price of one life. You'll spend evenings in crowded dining rooms learning to slip a shadow off its owner. Eventually you'll be able to kill a man halfway through dinner without troubling either neighbour. Take care which shadow you pick up. You'll be the one answering the letter from his widow.
+law: Once you sign a contract, fulfil it or eat the whole thing, seal included.
+trial: Slip into the room of someone who wakes at the slightest noise. Leave a letter on their chest and get out before they wake. You'll earn a grey coat, a mat and a job at the complaints window.
 host: a neat little man with pink eyelids and a white camellia
 wears: a dove grey coat with a pocket of soft leather for a seal and a pair of felt overshoes
 gives: a paper sweet in the shape of a folded letter, and they let it melt on the tongue
@@ -56,7 +56,7 @@ The back lane of the seal cutters of Jade Seal City has a flower shop at each en
 ## Shen Duanhe
 The First Partner | 18 | The Complaints Window
 A grey head appears at the little window on the street side. The partners rise. It takes a stranger a moment to understand that the man who rules the Office has stood in the queue with them all morning. Shen Duanhe is seventy, with the fine hands of a bookbinder and an exquisitely cut coat the colour of a dove's breast. When he gives somebody his attention their shadow comes out from under their feet and stands at his shoulder. It will go home with them if he permits it. The commander of the palace guard comes here at noon, when he has very little shadow to lose.
-He bound court records in Jade Seal City when the great families were killing one another off by burning whole streets at night. His wife died in the third fire. Shen took the names of the men who paid for the oil from the testimony of the carters. He went to each house in broad daylight and came away with its master's shadow. That evening the shadows killed their owners at dinner. The families came to terms within a week. Ever since, the Office has undertaken to settle a feud for the price of a single life.
+In Jade Seal City the great families burnt whole streets to kill their rivals. Shen Duanhe lost his wife in the third fire. He bound records for the court, so he knew where to find the statements of the carters who'd delivered the oil. They'd named the men who paid. Shen called on each of those men in broad daylight and stole his shadow. At dinner that evening the shadows killed their owners. Within a week the families had agreed to peace. These days Shen offers to end a feud with just one death.
 Speaks: He speaks pleasantly through the window and asks a caller to begin with the name of the person they miss. He gives a frightened junior his own chair. When a client lies he asks the clerk to read back the last true thing the client said and takes the business up again from there. He likes an objection well enough to have it entered beside his ruling. He never tells a bereaved person that he understands.
 Wants: He means to make every family in the Empire answer for a private war with the life of its head. His daughter commands the troops who have kept two valleys at peace for fifteen years. Yesterday she burnt a village to keep an army from crossing the ford. He alone has read her report. He has already written to his grandchildren to apologise.
 - "Please give the lady my place. She has come a great deal further than I have."

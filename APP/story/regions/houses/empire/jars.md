@@ -2,10 +2,10 @@
 name: Five Jars
 order: sect
 size: great
-line: At the Five Jars the beasts learn to speak and your friends put poison in your wine to keep you fit.
-creed: Shut a hundred snakes in a jar. The last one alive can talk, and the first thing we ask her is how she did it. One taught us to shed a skin with a sword wound in it. We give each other little doses of poison at dinner so that when somebody means to kill us it takes a great deal.
-law: Nobody refuses a cup that a fellow disciple has poured, and nobody has to say what is in it.
-trial: Survive a day and a night in a pit as wide as a threshing floor with thirty other candidates and the house beasts. Come up with your spoon for an indigo jacket, a hanging mat and a brood to tend.
+line: Learn to shed a wounded skin from a talking snake. At dinner your friends will try to poison you.
+creed: To help you survive a poisoning, we slip a little poison into your wine at dinner. By the time somebody really wants you dead it'll take a great deal. Our best teachers live in jars. Put a hundred snakes in one and the last one alive can talk. Ask her how to shed a skin with a sword wound in it.
+law: Accept every cup a fellow disciple pours you. Nobody has to tell you what's in it.
+trial: Spend a day and a night in a pit the size of a threshing floor with thirty other hopefuls and the house beasts. Come out alive with your spoon and you'll get an indigo jacket, a hanging mat and a brood to tend.
 host: a handsome old woman with silver caterpillars sewn along both eyebrows
 wears: a short indigo jacket with a silver spoon pinned across the breast and a covered cup
 gives: a thimble of bitter green wine, and they swallowed it
@@ -55,7 +55,7 @@ The road from Qianjie ends on the high roofs of Lid Market. Below, in the wet re
 ## Duan Cai'e
 The Mother of the Five Families | 21 | The Family Dinner
 At a great dinner the place beside Duan Cai'e goes to the person most likely to die before the meal is over. The five families rise as the bearers carry that guest in. Then a woman in indigo silk comes down from the high table to help lift the patient into the chair. She is eighty, straight and spare, with silver hair piled high above a face of extraordinary tenderness. When she looks into a sick person's eyes the poison gathers in a single drop on the lower lid. She can take it away on her fingertip. She has sat through a whole dinner watching a man hold very still.
-Her mother sold remedies on the road to Qianjie. In those days the five families poisoned each other's wells every summer and made a fortune selling the cures. Duan Cai'e followed the water sellers up the mountain and learnt which family owned each spring. Then she put a drop from every well into the wine at a wedding where all five families were gathered. She saved every guest who signed the springs over to the villages. Four men died at table. The villages still draw their water free, and the families have eaten together ever since.
+Every summer five families poisoned each other's wells and grew rich selling cures. Duan Cai'e followed the water sellers uphill to find out who owned each spring. Then she went to a wedding where all five families were drinking together. Into the wine went a drop from every well. She had a cure ready for every guest who signed the springs over to the villages. Four men died at the table. The villages still get their water free. The five families have taken their meals together ever since.
 Speaks: She draws a chair close and speaks in the easy, affectionate voice of an aunt who has come a long way to see how one is getting on. She asks a servant's leave before touching a sore place. When somebody is frightened she explains exactly how long the pain will last. She lets a liar finish and then names the person he is protecting. She enjoys a good objection and will call the whole table to hear it. She never offers comfort she cannot give.
 Wants: She means to teach every village how to make every remedy the families sell. The poorest will live through the summer bites. Thousands of dealers will lose their living, beginning with her own daughter, who has taken the dealers across the pass to set up a rival house. Only Cai'e knows she paid for the journey. She wants all the opposition in one place before she opens the books.
 - "Please bring your chair a little nearer. I can still save that eye."

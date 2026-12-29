@@ -2,10 +2,10 @@
 name: Heron's Leg
 order: sect
 size: middling
-line: Two spear masters face each other in the salt marsh below Wanghai. In nine years neither has risked their one thrust.
-creed: We fight with the spear and wait for the one perfect thrust that will end a duel. We learn where to stand and how long to wait by spearing our supper. At first light the fish is somewhere out in the bay. By breakfast, if we chose the right creek, it will be a hand's breadth from the point. If we miss, that fish can swim past us for the rest of its life in perfect safety.
-law: Nobody strikes twice at the same thing.
-trial: Stand on one leg on a post in the tide from ebb to ebb. Stay up till the mud shows round the foot of the post for a reed cape, a dry mat and an eel spear to feed the house with.
+line: You get one thrust to win a duel. Two masters in the salt marsh have been waiting nine years to take theirs.
+creed: We aim to finish a duel with one thrust. You'll learn to hold back a rising tide with your spear. First you'll have to catch your supper. Pick the right creek at dawn and by breakfast a fish will swim right up to the point. Miss and that fish can spend the rest of its life swimming circles round you.
+law: Never strike at the same thing a second time.
+trial: At low tide, stand on one leg on a post. Stay there through the flood until the mud shows round its foot again. You'll earn a reed cape, a dry mat and an eel spear to feed us all with.
 host: a long brown woman with a hard yellow eye and a dripping hem
 wears: a cape of split reed, short salt-stiff trousers and a light three-pronged eel spear
 gives: a small live eel in a cup and they caught it between two fingers
@@ -56,7 +56,7 @@ The marsh below Wanghai has one street twice a day. For the rest of the time a p
 ## Guo Yanbo
 Lord of the Ebb | 18 | The Still Well
 They take visitors to the lip of the well at low water. Far below, a man in a white fishing coat sits with his bare heels against the shaft. The sea comes in under him and raises him slowly to the level of his guests. He is thirty-two and has the tanned face of a man who has always made his living out of doors. When he fixes his eyes on a visitor the tide stops. Punts hang against the current all the way to Wanghai. Pilots take in their poles and wait. Once a governor kept him waiting for an answer until the fish began to die on the flats.
-He kept the ferry at Stilt End until the year the sea broke through the outer bank. His father and the other ferrymen spent the night carrying people up to the cliffs. At dawn there were still ten thousand people below and only one boat left. Guo Yanbo stood in the breach and held the ebb for six days while the people walked to safety over the mud. On the seventh he let the flood take the salt works. Every family that escaped has a share in the new works. The old owners still pay men to take his life.
+Guo Yanbo kept the ferry at Stilt End when the sea broke through the outer bank. His father and the other ferrymen rowed people to the cliffs all night. At dawn ten thousand people were still waiting and one boat was left. Guo stood in the gap and kept the tide out for six days. Everyone walked to safety across the mud. On the seventh day he let the sea take the salt works. Every family that got away owns a share of the new works. The old owners still hire men to kill him.
 Speaks: His voice is pleasant and quite ordinary. Let a long pause come before the first answer. He asks a boatman for a depth and takes it over an officer's estimate. If a man lies he quietly asks him to stand where he says it is safe. He offers the frightened his arm. A person who contradicts him gets time to draw the channels in the mud and show him why. He never hurries someone who must live with the answer.
 Wants: He plans to let the sea take the outer villages and turn the whole marsh into a sheltered bay before another flood sweeps it clean. His father refused to leave the old ferry and drowned when the tide came back. Only Yanbo knows he heard him calling from the crossing. He could have held the water another hour. He feared the owners would get their men back to the works in time to save them.
 - "Your house will be under water by supper. Please tell me who else sleeps there."

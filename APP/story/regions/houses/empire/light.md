@@ -2,10 +2,10 @@
 name: Lighthouse of the Second Sun
 order: lighthouse
 size: small
-line: There is one safe way in from the northern sea. They keep it lit for whoever is still out there.
-creed: On a clear night a man on a broken mast can see the lamp from thirty miles away. He may have nothing better to do than look at it till morning. The keepers have learnt to send a little warmth along with the light. Most of it goes out on the nights when they would pay a good deal to be left in bed.
-law: The lamp does not go out, and nobody sleeps longer than two hours together.
-trial: Keep the great lamp alone from dusk till morning against whatever comes to put it out. The keeper at sunrise gets a wool jersey, half a bunk and a turn at fetching oil up the stair.
+line: Cling to a broken mast thirty miles out at sea and their lamp can keep you warm till rescue comes.
+creed: We light the only safe way in from the northern sea. When a ship breaks up out there, you'll learn to send heat along the beam to the people in the water. You might spend all night at the lamp keeping one man alive. Then it's two hours in a shared bunk and back up those stairs.
+law: Keep the lamp burning. Never sleep more than two hours at a stretch.
+trial: At dusk you take charge of the great lamp alone. Whatever comes to put it out, keep it burning till sunrise. You'll earn a wool jersey, half a bunk and a turn carrying oil up the stairs.
 host: a stooping man with red eyes and a tea cosy on his head
 wears: a thick undyed wool jersey with a hood, a pair of wick shears and a little sand glass
 gives: a raw onion and they ate it down to the white roots
@@ -56,7 +56,7 @@ A dozen stone houses cling to the sheltered end of a black rock on the way south
 ## Ning Shenxi
 Head Keeper Shenxi | 16 | The Relief
 In Songtao the crews of the great mast ships stand at the rail to salute him even when he passes in a rowing boat. In the tower he comes stooping through the low door in his old white jersey, a thin man of fifty-four with very red eyes. He takes off the woollen tea cosy his wife made him and the whole watch rises. When he looks at a person the warmth of a summer afternoon spreads through them. Sailors pulled out of winter water begin to breathe again under his eye. Every captain here has seen him choose which man to look at first.
-He was the youngest hand on a ship that went to pieces on the teeth. Men who could swim died of cold within sight of the lamp. He spent the next twenty years learning to send heat along a beam of light. The night the northern fleet broke up in the ice he stood at the pan till the skin came away from both hands. At dawn the boats found eight hundred men alive on the ice. Since then a ship in distress can claim the light ahead of any warship in the channel. He has made admirals wait outside in a gale.
+Ning Shenxi was the youngest sailor aboard when his ship broke apart on the rocks. He watched strong swimmers freeze to death in sight of the lighthouse. It took him twenty years to learn to send heat along a beam of light. Then the northern fleet broke up in the ice. He stayed at the lamp till the skin peeled off both hands. At dawn the rescue boats found eight hundred men alive on the ice. A ship in trouble gets first claim on his light now. He's kept admirals waiting out at sea in a gale.
 Speaks: He speaks in the easy carrying voice of a man calling from one boat to another. He thanks the youngest hand for the hour of sleep they bought him. He asks a frightened sailor to describe the wind and waits for every word. He takes a liar back to the place where the story happened and asks them to show him how. A correction gets his full attention. He never lets a captain answer for a man who was in the water.
 Wants: He means to put a keeper on every headland north of Songtao. Each fishing village must give up its best sailor for life. His wife took the first party out to build the farthest light. Only he knows what her yearly signal means. Ice closes the passage back to the island every winter before the ship can reach the berth. He could melt a passage by turning the beam north for one whole night. He has always kept it on the channel.
 - "You were warm enough to be angry with him. I was very glad to hear it."

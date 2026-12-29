@@ -2,10 +2,10 @@
 name: Open Bowl
 order: fellowship
 size: vast
-line: Beg for your living on any bridge in the Empire. By noon you will know who is coming to kill you.
-creed: A householder knows what goes on inside one house. A beggar who sleeps at a different door each night knows the whole street, down to which hinge squeaks. Give away what ties you to a place and you can be at home anywhere. The fellowship has a hand out on every bridge in the Empire and hears a great deal while it waits.
-law: Nobody owns more than fits into one bowl.
-trial: Get six people who would sooner keep their things to give you something apiece. Bring it all back in one bowl for a loan of clothes, a mat under the bridge and a street to work.
+line: Beg on a bridge anywhere in the Empire and by lunchtime you'll know who's on the way to kill you.
+creed: We can find anyone in the Empire. There's one of us begging on every bridge, and people talk freely in front of an empty bowl. You'll sleep at a different door each night till you know every squeaky hinge in the street. If someone comes looking for you, we'll teach you to put his sword arm to sleep with a touch.
+law: Own only what you can fit in one bowl.
+trial: Find six people who'd rather hang on to their belongings. Talk each one into giving you something. Bring all six gifts back in one bowl and we'll lend you clothes, give you a mat under the bridge and find you a street to work.
 host: a plump little gentleman with a torn ear and a court bow
 wears: a borrowed coat with a square patch at the knee and a shallow bowl of horn on a cord
 gives: a chip of ginger out of his own bowl, and they sucked it down to the threads
@@ -55,7 +55,7 @@ The houses along the approach to the great bridge lean out over the road till th
 ## Wei Sanniang
 The Woman at Every Gate | 27 | The Earful Steps
 A beggar at the bottom of the steps raises her bowl to ask for soup. Before the ladle reaches her the ferrymen have taken off their hats. Wei Sanniang is here. She is thirty-two, slight and straight in a coat patched with the blue silk of a dozen court gowns. She sits where the last person in the queue can see her. When she looks at somebody she can let them hear what is being said about them on any bridge in the Empire. A minister once listened for a whole afternoon. Towards evening he asked her very civilly to let him hear his wife again.
-She grew up begging outside the granary at Qianjie. In the year the rice failed, grain boats went past her door every day on their way to the capital. Wei asked a beggar on each bridge to learn where the next boat would spend the night. Then she sent the hungry there with their bowls. By the ninth night a hundred thousand people had eaten and the army had arrested most of the boatmen. She threatened to name the officials selling the grain abroad. To keep her quiet the court opened the granaries and freed the boatmen. The beggars still watch every cargo.
+Wei Sanniang grew up begging at the granary in Qianjie. The year the rice crop failed she watched grain boats sail past every day bound for the capital. She asked the beggars on each bridge to find out where the next boat would stop overnight. Then she sent hungry people there with bowls. In nine nights a hundred thousand ate. The army arrested most of the boatmen. Wei offered to tell everyone which officials were selling grain abroad. The court freed the boatmen and opened the granaries to shut her up. The beggars still check every load.
 Speaks: She asks permission to sit beside a stranger and offers the first mouthful of whatever she has. She likes to know exactly how far a person has walked. When somebody lies she asks who else heard the story and sends for them. To a frightened person she names the nearest safe bed. She enjoys a public disagreement and makes sure the person who spoke against her gets home safely. She never tells anybody what she has heard about them unless they ask.
 Wants: She means to have the names of every hungry household read aloud at court before the Emperor's dinner. To get them she will put a listener at every kitchen door. Her younger sister left when Wei told a whole street that her husband had lost his work. Only Wei knows that the couple eat at the Earful Steps every evening. She stays away until they have gone.
 - "Please have my place. I have eaten twice today."

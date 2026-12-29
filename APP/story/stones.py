@@ -54,7 +54,7 @@ CAME = {
     "thing": "In it lies this, and it is {owner}'s now: {what}"}
 CROWD = {"grey": "who laughs, who looks away, and who is already buying the next one", "light": "who counts along, and who has lost on the same day", "vein": "who shouts, who weeps, and who has begun to look at {owner} differently",
          "thing": "who wants to touch it, who wants to buy it, and who goes away quickly to tell somebody"}
-WAKES = """({how}, and {stone} opens under the saw. It is {clock}. What was in it is alive. {matter} Open with the last of the cut: the two halves, the breath that everybody holds, and how it comes out, close up. Then write the rest of this just as it stands here, with all of it said outright, in speech: who wants what, what {name} gets for it, and what happens otherwise. 100 to 160 words, in two or three paragraphs. Stop before {name} answers.)"""
+WAKES = """({how}, and {stone} opens under the saw. It is {clock}. What was in it is alive. {matter} Open with the last of the cut: the two halves, the breath that everybody holds, and how it comes out, close up. Then write the rest of this just as it stands here, with all of it said outright, in speech: who wants what, what {name} gets for it, and what happens otherwise. 100 to 160 words, in short paragraphs. Stop before {name} answers.)"""
 
 
 @lru_cache(maxsize=None)

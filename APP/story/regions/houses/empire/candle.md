@@ -2,10 +2,10 @@
 name: Candle Court
 order: court
 size: small
-line: At the imperial tombs a candle burns for every disciple. If yours goes out, nobody on watch can wake you.
-creed: Everybody burns at one end. A man can spend a whole winter admiring his face in a mirror. By one poor inch of tallow a woman can find the right line in a book of medicines and get a neighbour through the night. We keep each other's candles burning. At bedtime we ask what each of us did with the light.
-law: Nobody blows out a flame.
-trial: Earn wax for an hour's work and pour your own candle. Tell a stranger how you spent your day. If they share their flame you get a quilted coat, a pallet by the wall and a night watch.
+line: Make wax servants to wait on dead princes. Keep your own candle burning or nobody on watch can wake you.
+creed: We make sure the living get to walk away from royal funerals. You'll spend your days shaping servants out of wax. In time you'll call one by name and it'll turn its head to answer you. At night we take turns watching over each other's candles. Before you sleep we'll ask what you did today that was worth the wax.
+law: Never blow out a flame of any kind.
+trial: Do an hour's work for wax and pour your own candle. Tell a stranger how you spent the day. If they think enough of it to share their flame, you'll get a quilted coat, a pallet by the wall and a night watch.
 host: a pale woman with a broad lap and two black fingertips
 wears: a short quilted coat of unbleached silk, with a pair of little bronze snuffers in the sleeve
 gives: a twist of honeycomb in paper and they chewed it until there was only wax
@@ -55,7 +55,7 @@ A low street of wax workers behind the tomb orchards of Luming. A line of gutter
 ## Shen Yinzhu
 The Keeper of the Long Night | 16 | The Hall of the Living
 At the end of the bench an old woman rises to give the new watch a clear view of the wicks. The tomb wardens at the door go down on their knees. Shen Yinzhu is ninety, very slender in a gown of dark green silk, with the clear brown eyes of a much younger woman. When she turns those eyes on somebody their shadow sits up and goes on with whatever work they left unfinished that day. A judge once watched his own hand sign a sentence of death on the wall. He asked her to wait while he went home and read the evidence again.
-Her father kept the keys of the imperial tombs. When a prince died the wardens used to seal his household inside with him to wait on him in the next life. Shen was nineteen when they took her elder sister. She spent the next twelve years learning to make a wax servant who could answer to a name and rise at the sound of a bell. At the next burial she sent a whole household of wax down the steps. The mourners saw the servants bow as the doors closed. Since that day the court has supplied every royal tomb in Luming with its attendants.
+Shen Yinzhu was nineteen when the tomb wardens took her elder sister. A prince had died and they sealed his servants in with him to look after him in the next life. Shen spent twelve years making a servant out of wax that could answer to a name and stand up when a bell rang. At the next funeral she sent a whole household of them down the tomb steps. As the doors swung shut the mourners saw them bow. Every royal tomb in Luming since then has had its servants from Shen's court.
 Speaks: She speaks as one does beside a bed where somebody has only just gone to sleep. She asks a servant what time they expect to get home. To a frightened visitor she offers a place on the watch beside her. She lets a liar look at the wall for a little while and then gives them time to begin again. If contradicted she asks for the witness nearest the door, where the light is poorest. She never asks anyone to hurry a farewell.
 Wants: She means to open every sealed tomb and bring out the living attendants still asleep under the stone. Her sister's candle went out while Shen was learning to make her first double. She alone knows how to wake a sleeper whose light has died. A living person must give up every remaining night of sleep to them. She has promised her own nights to her sister and is drawing up a list of whose nights to give away next.
 - "Please bring your chair closer. The man in the bed has as much right to hear this as I have."

@@ -2,10 +2,10 @@
 name: Silver Bit
 order: company
 size: small
-line: Forty thousand mules change hands in Lingjiao every year. Learn what the general paid and how far he can march.
-creed: An army can go as far as the last sound mule its general can hire. We buy her before anybody knows there is to be a war. We feed her through the winter. When the general comes to Lingjiao we settle how many men he will leave us for the harvest before we begin to talk about the price.
-law: Chalk every fault you find in a mule on the same flank as the price.
-trial: Buy a remount by finger talk inside a broker's sleeve. A third hand will try to agree two prices. Call out the same sum as the seller to earn a brown coat, a bunk and a turn guarding the yards.
+line: They decide how far an army can march by buying up the best mules before the general gets to market.
+creed: We make generals leave us enough men to bring in the harvest. You'll learn to call the soundest mule in a yard straight to your hand, buy her cheap and spend the winter feeding her. Come spring the general will need her to carry his army's grain. Let him offer us men first. Then we'll talk silver.
+law: Chalk every fault you spot on the same side of the mule as the price.
+trial: Buy a fresh mount by bargaining with your fingers inside a broker's sleeve. A third hand will try to settle on two prices. Call out the same amount as the seller to win a brown coat, a bunk and a turn guarding the yards.
 host: a straight little woman in a very expensive coat with one sleeve
 wears: a brown coat with a strip of black leather sewn over the chalk pocket
 gives: a stick of chalk in a silver tube, and they marked the price on the mule they bought
@@ -50,7 +50,7 @@ wants: beasts books
 ## Mule-Lord Ding
 The Master of the Western Post | 9 | The Long Counter
 The first to recognise him are the mules from the plain. They turn their heads towards the gate. A moment later the mountain mules in the next street do the same. Through the gate on foot comes a big man of fifty-six in a good brown riding coat, with a coiled whip in his hand. Nobody has ever seen him use it. He takes his place at the counter and looks at the man who has come to see him. Every mule in Lingjiao turns to face the visitor. If he backs away a pace they all come forward one. They will follow him as long as Ding cares to look at him. Generals who come here to buy a thousand head have learnt to wait for leave to go.
-He began by running behind the post riders to bring the spent mules home. When the Empire missed a pay day at the frontier wall, the soldiers came down to take their wages out of Lingjiao. Ding went up the road to meet them with the silver. He paid them seven times before the magistrate saw another coin from the capital. In return the magistrate gave him the western post road. He owns four hundred mules now. His riders change beasts at every stop. A letter goes west at a gallop. An army goes at the pace Ding chooses. The last general to try to take the mules by force walked home beside his men.
+Ding started out running behind post riders to fetch their tired mules. When the Empire missed a pay day, soldiers marched down from the wall to collect from Lingjiao. He met them on the road with the silver. He paid their wages seven times before the capital sent another coin. The magistrate gave him the western post road in return. With four hundred mules he can send a letter west at a gallop or hold an army in town. The last general who tried to seize the mules walked home with his men.
 Speaks: He speaks so softly that a buyer will lean across the counter and find himself nose to nose with Ding, who has a silver tooth and a fine open smile. He asks what you can afford to lose. When a liar names a sum he calls the clerk to put it down as surety. He offers a frightened beginner the first bid in the privacy of his sleeve. If a stable hand corrects him he asks the hand to finish the sale and thanks them for it in cash. He never hurries a man into a bad bargain. He can wait all day.
 Wants: Every year the silver for the wall comes out of the ditch at night in the hands of a man who has never been late. Now he wants Ding to pay a second garrison on the imperial side of the old wall, where the arrow slits face the Empire. Ding fears he is paying both sides of a coming war. He has paid the priest to mark the second lot of coins and will follow the first man to spend one. His wife commands the men on the frontier. She sent back her wedding silver when he refused to tell her who had bought their service. He still pays her.
 - "You have asked the price of the road twice and the price of a mule once. Please give my compliments to your general."

@@ -2,10 +2,10 @@
 name: First Dry Mat
 order: guild
 size: small
-line: Put up a roof for a stranger in the rain. If they wake dry, the ground is yours.
-creed: In a marsh a man can drive a stake anywhere he likes and come back to find a fish keeping it for him. Dry ground belongs to the first person who puts a roof over it for somebody else. A counter sleeps there to prove it. At dawn we pay for every dry mat.
-law: Leave a mat's width under your eaves for a traveller.
-trial: Unfold a boatman's roof from one pole over a moving boat in rain. Keep the counter asleep on a dry sheet of paper underneath. Win a green knife, a mat and a place in a roofing gang.
+line: Shelter a stranger for one wet night in the marsh. If their mat stays dry, you own the ground underneath.
+creed: We build roofs for people caught in the rain. You'll start by tying thatch on a rocking boat. Soon you'll be able to turn the rain aside with a single thread while you work. Want a patch of land of your own? Roof it for somebody else. We'll send a counter to sleep there and check the mat at dawn. We pay for every dry one.
+law: Keep a mat's width under your eaves free for a traveller.
+trial: In the rain, unfold a boatman's roof from a single pole over a moving boat. The counter underneath must stay asleep and the paper they're lying on must stay dry. Earn a green knife, a mat and a place in a roofing gang.
 host: a long brown man with a green knife in his white hair
 wears: a blue cotton wrap with a covered temple lamp at the waist and a green knife in the hair
 gives: a strip of leaf from the roof of the first guild boat and they folded it over their knife
@@ -49,7 +49,7 @@ wants: plants beasts
 ## Roof Mother Ilai
 First of the Post Families | 10 | The High Shed
 In the worst of the rain people stand up in their boats to see her coming. There is a level place in the downpour, a little higher than a man's head, where the drops stop and hang. Under it Ilai comes poling along in a narrow black boat. She is sixty, a small woman with her grey hair wound round a green knife. When she looks round to see who has called her the dry place goes with her eyes. A hundred people can get under it. Men who command whole fleets of flood boats come alongside to ask her where to take them. They have seen her look away.
-In the year of high water the first roofs floated off their posts with people sitting on them. Ilai was a counter then. She had slept under every roof in Parnashala and knew which would bear a second family. She took the flood boats round and moved the people first. Then she cut the roofs off the empty houses and joined them over the channels. For forty days the whole marsh lived under one roof. When the water went down the first dry places belonged by custom to the people who had put up shelter for others. The post families put Ilai first among them. She had them swear to keep the highest shed open for travellers for ever.
+Ilai had slept under every roof in Parnashala. As a counter she knew which ones could hold a second family. When the flood lifted roofs clean off their posts with people riding on top, she took boats round to move everyone to safety. Then she cut the roofs off the empty houses and joined them across the channels. For forty days the whole marsh shared one roof. When the water fell, those who'd sheltered others got the first dry ground. The post families chose Ilai to lead them. She made them swear the highest shed would always stay open to travellers.
 Speaks: She gives orders to boatmen by name, in the order in which she wants the boats to move. Ashore she has all the time in the world. She looks up at the thatch before she accepts a seat. She asks a frightened hand to sit with her and tell her where the water would come in first. If somebody lies about a job she asks who slept under it. She goes to hear an objection where the objector lives, however wet the bed. She never calls a loss small in front of the person who has suffered it.
 Wants: Her elder sister gave up the dry ground for the pilgrims' shed. She died in a hired bed. Now a marsh bird big enough to lift the shed has laid an egg between its two roofs. A bath court in Velipalai gave the shed to a merchant for unpaid freight. Ilai paid him to fill it with bales to keep pilgrims out. Her roofers say nobody can own that roof. They undo one knot an hour. She means to float the egg out on a mat before the last knot goes. To keep the bird following its egg she will have to take it past every house on the channel, starting with her sister's sons.
 - "I can give you dry ground by evening. I cannot give it back to the people who had it this morning."

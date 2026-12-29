@@ -2,10 +2,10 @@
 name: Grafted Bench
 order: circle
 size: middling
-line: Stand ankle deep in good earth and plead before the tree judges for the inheritance of a plum.
-creed: A gardener carries his fence down to the water to keep his neighbour out. By the rains a branch has put down roots on both sides. The branch has a better claim to the land than either gardener. We teach it to speak in court. Until it can, we speak for it.
-law: Hang a copper tag on every shoot before you give it a name aloud.
-trial: A plum still hanging from its mother has rooted in the next garden. Argue its inheritance before the tree judges. Win a patch of soil in court, a green cloth and a turn guarding the long life fruit.
+line: When a branch takes root on both sides of a fence, these gardeners help it claim both gardens in court.
+creed: Get your feet in the soil beside your client. See that little shoot? By the time the gardeners finish arguing over the fence, it could own the land they're standing on. We teach you to help a plant speak for itself before the tree judges. Till it learns, you're its lawyer.
+law: Give each shoot a copper tag before you say its name aloud.
+trial: A plum has taken root next door while it's still hanging from its mother. You must plead its case for an inheritance before the tree judges. Win and you'll get a patch of soil in court, a green cloth and a turn guarding the long life fruit.
 host: a grey-haired woman with copper filings under her square nails
 wears: a grass-green waist cloth with a clay temple lamp and a coil of copper wire
 gives: a blank copper tag and they pressed the nail of a thumb into it
@@ -49,7 +49,7 @@ wants: plants books
 ## Gardener-Judge Tulasi
 Keeper of the Boundary | 15 | The Court of Two Soils
 When Tulasi goes down the steps into court the older judges lift their branches for her. Some of them have had houses built round their lower limbs rather than move for a king. There is earth in the folds of her neck. She is fifty-four, very straight in a green cotton cloth, with the deep brown skin of the women who work above the shade. She runs a finger under a leaf and looks across at the petitioner. Whoever meets her eyes feels their feet take root. A woman carried in on a door can stand to plead her own case. A man who has come to kill the judge can stand there till the wood grows up his legs.
-Two hundred years ago the Wild Bloom took three wards of Amaravati. Eighteen flowerings ago the wood began to spread again. Tulasi was a gardener on the last terrace. She saw the gardeners on the terrace below set fire to their own houses to make a break. By morning there were trees in the ashes. She went in alone and asked the wood how much further it needed to go. She came out with an agreement. The city would leave a strip of good ground along the hedge for the wood to sow as it pleased. Beyond that strip the wood would stop. It has kept its word. The Garden Courts gave her the pruning knife and the government of Amaravati.
+Two hundred years ago a forest called the Wild Bloom swallowed three wards of Amaravati. Tulasi was gardening on the last terrace when it started spreading again eighteen flowerings ago. Downhill her neighbours burnt their own homes to stop it. By morning trees grew in the ashes. She walked into the wood alone and asked how much more room it needed. They agreed on a strip of good soil along the hedge. The wood could sow whatever it liked there. It hasn't spread a step further. The Garden Courts handed her the pruning knife and put her in charge of Amaravati.
 Speaks: She speaks with delight to anybody who can tell her how something came to grow where they found it. She asks a liar to walk her there. She gives the frightened time to feel the strength come up through their feet. She welcomes an interruption even from the last tag clerk in the row and makes the clerk finish, however long it takes. She knows the difference between a person who wants a judgement reversed and one who wants to hear what became of the other party. She never promises a happy meeting.
 Wants: Her wife gave up the last terrace for the strip and went home to her people. Now Tulasi can hear shears clipping the hedge from inside the lost wards. She pays forest gatherers to breathe on the sick trees along it. Once well, each tree turns its leaves towards the nearest living kin of the person touching it. She will bring the heirs of the lost families and cut where the leaves turn inwards. Only she knows what the wood asked in return for a way through. For every household brought out it wants another garden, occupied.
 - "You have come all this way to ask whether he ever planted the tree you gave him. He did."

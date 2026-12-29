@@ -2,10 +2,10 @@
 name: Crumb Parliament
 order: flock
 size: small
-line: Every oven in Ilanji has a crow above it who remembers what you said for your first crust.
-creed: A thought belongs to the first mouth that got bread for it. A lord may have had it years before, in his garden after a good dinner. Let him come and say how he put it to a baker with a hungry family listening. We can tell him who did, and in whose voice.
-law: Name the oven of first sale whenever you repeat a paid opinion.
-trial: Earn a whole cake with a new opinion about the pepper crop while the crows call down every earlier version. Win a black wrap, a perch over the dough and a place on the grain watch.
+line: Try selling a stolen idea to a baker in Ilanji. The crow overhead will repeat it in the owner's voice.
+creed: Find yourself a perch above the oven. We listen for the first person who gets bread for an idea. That's who owns it. You'll learn to sing it back in the very voice that earned the loaf. Some lord's bound to say he thought of it first. Ask him which baker paid up.
+law: When repeating an opinion sold for payment, name the oven where it first sold.
+trial: Give your opinion on the pepper crop while the crows shout out every version they've heard before. Say something new enough to earn a whole cake. You'll win a black wrap, a perch over the dough and a place on the grain watch.
 host: a long-legged crow with a white fan of tail feathers
 wears: a black cotton wrap with a covered temple lamp and a spoon for tasting flour
 gives: the first beakful of their own pepper cake, and they ate it from his spoon
@@ -49,7 +49,7 @@ wants: books plants
 ## Oven Speaker Sembuli
 The Sower of Ilanji | 11 | The Steps of the Crust Eater
 From the upper steps one can see her coming over the roofs. Every crow between her and the temple rises, turns once and goes back to its business. By the time she lands the bakers have brought the day's bread out for her inspection. She is thirty-eight, a tall crow with a deep blue gloss on her folded wings and a bare patch at the throat where an arrow grazed her. When she fixes one eye on a speaker, everybody within hearing sees out of that person's eyes. A great merchant once described the hunger of the pickers to her. Six hundred people looked down at his breakfast, which he was still eating.
-In the last weeks of the siege the bakers ground the sowing grain. Sembuli was a gleaner then, flying behind a plough for what the harrow missed. She flew to Muktadwipa and persuaded the islanders to lend her a harvest. The ships stood out of bowshot. Night after night her flock went out empty and came home low over the spears with their crops full of seed. When the gates opened there was green barley on every flat roof in Ilanji. The bakers gave the crows the temple steps and the right to be heard at every oven. Today even the men who ordered the grain ground send their grandchildren to study under her.
+The siege had gone on so long the bakers were grinding seed grain. Sembuli was a crow who lived on scraps behind the plough. She flew to Muktadwipa and talked the islanders into lending her a harvest. Their ships stayed beyond arrow range. Each night her flock flew out hungry and skimmed home over the spears with their throats full of seed. By the time the gates opened, green barley covered every flat roof in Ilanji. The bakers gave the crows the temple steps and a say at every oven. Even the men who ordered the grinding send their grandchildren to her.
 Speaks: She has a low, rather beautiful voice of her own. When she quotes a person she gives back even the effort it cost them to speak. She thanks the youngest taster by name and always asks how many ate from the cake. A liar gets to hear his story told by the person he cheated. If somebody is shy she comes down to the step below them and turns her good ear up. She likes a public correction and asks the speaker to stay afterwards. She will pay well for a second opinion before it goes on sale.
 Wants: Her mate was shot on the last flight in from the grain ships. She means to use the profit on this harvest to build a granary for the islanders inside the wall. Next time the seed need travel only a street. She paid three hundred strangers to say the Lodge of the Sun's pepper buyer never pays his debts. Baker Thangam has all three hundred opinions in one jar. Tomorrow the frightened growers will take half price in ready copper from the flock. Sembuli has already sold their crop to the Lodge at full price. She knows precisely which gardens will have to dismiss their pickers.
 - "May I come down a step? I should like to see the size of the loaf they gave you."

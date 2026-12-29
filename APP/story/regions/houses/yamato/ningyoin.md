@@ -2,10 +2,10 @@
 name: House of Ningyoin
 order: clan
 size: middling
-line: The Ningyoin make life-size dolls to stand guard, marry into rich families and collect debts. One has started eating.
-creed: A man set to guard a door gets hungry. Give him his dinner and he begins to think of the girl who brought it. A doll will stand where its maker put it until the sea comes in. We copy the patience of our dolls. We serve them first so that even a hungry guard learns to wait.
-law: The dolls are always served first.
-trial: Question two dolls and a merchant over supper. Name the rice thief before the swordsman cuts down the one you accuse. A good listener wins a striped coat, a drawer to sleep in and a sentry to tend.
+line: They send wooden dolls to collect debts, stand guard and marry rich. One of the dolls has begun to eat.
+creed: We'll teach you to guard a house from your seat by the fire. A twitch of your finger and a sentry as tall as you draws his sword at the gate. You can keep him there for days. Can you sit still that long? At supper we give the dolls their dinner first. Try keeping your fingers still then.
+law: Serve the dolls before you serve anyone else.
+trial: Over supper you must question a merchant and two dolls about some missing rice. Choose your thief carefully. A swordsman cuts down whoever you name. Get it right and you earn a striped coat, a sleeping drawer and a sentry to look after.
 host: a little old woman with marvellous black hair down to her ankles
 wears: a striped work coat and a small case of awls rolled in soft leather
 gives: a wooden spoon with a bite out of it and they put it in their belt
@@ -55,7 +55,7 @@ The fish skins come from Sakaitsu packed in barrels of salt. The town boils them
 ## Ningyoin Morisada
 The Lord on Strings | 18 | The Order Room
 Three masters take their places on the cane walk. Below them the lord rises in a coat of sea-green silk, each fold falling perfectly straight. He is a broad, handsome man of sixty. The strings run from his wrists into the hands of the masters. A visitor who meets his eye feels how little force it would take to move a man. Morisada can set a whole company copying the turn of his wrist by looking along the line. Officers who saw him do it at the harbour lay their swords on the floor before he looks their way.
-He began as the eldest of four sons, with the upkeep of the wooden sentries for his inheritance. When the fleet from the south took Sakaitsu he offered its captains a performance on the quay. At the last bow every officer on the quay knelt with him. He held them there through a night and a day while the dock hands took back the ships. Two brothers died in the fighting aboard. The town gave him command of the harbour for life. Every incoming captain still comes ashore alone to bow to him.
+Morisada was the eldest of four brothers. His inheritance was the job of mending wooden guards. When the southern fleet seized Sakaitsu he invited the captains to a puppet show on the quay. He knelt for his final bow and every officer there went down on his knees too. Morisada kept them kneeling for a night and a day. The dockers won back the ships, though two of his brothers died aboard them. The town gave him the harbour to command for life. Captains arriving there still go ashore alone to pay him a bow.
 Speaks: His voice carries easily from one end of the room to the other. He asks a visitor to show him what happened, and courteously plays the other part himself. When a liar changes the story he offers to begin again at the point where fear got the better of them. He sits down to hear a frightened person. He thanks anyone who corrects him and asks the youngest hand present to try the correction. He never gives an order while looking directly at the person who must obey it.
 Wants: He means to put a wooden crew aboard every fighting ship so that no family need lose two sons in a morning. To teach the dolls their work he needs the best sailors in the fleet to spend the rest of their lives on strings. His wife was the first to volunteer. Only he knows that when the masters let her strings go she could no longer raise her hand. He had himself bound the same evening.
 - "Please put your sword where you can reach it. You keep looking to see how far away it is."

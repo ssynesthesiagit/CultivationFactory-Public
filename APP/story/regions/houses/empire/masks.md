@@ -2,10 +2,10 @@
 name: Masked Dispensary
 order: dispensary
 size: middling
-line: At Fever Fence you pay the doctors while you're well. The day you fall ill, the fees stop and the house calls begin.
-creed: Our patients pay us two copper a round while they are well and nothing while they are ill. A cultivator here learns to coax a fever out of a patient and put it to bed in a ward of its own. The first lesson is to sit down by a bed and let the person in it finish a sentence, however long the business takes.
-law: Nobody is told their odds.
-trial: The fever ward has only three blue lozenges left for seven patients tonight. Each relieves one person's pain till dawn. Choose who gets them and comfort the others with wet cloths and company to earn a linen gown, a beaked mask and a bed near enough to hear a call.
+line: These doctors charge you two coppers a visit while you're well. Fall ill and they'll come to you for free.
+creed: We make our living keeping people well. Every day a patient spends in bed costs us money. You'll learn to draw a fever out of someone and tuck it up in a bed of its own. First pull up a stool beside that patient. However busy we are, you're going to sit there till they've finished telling you what's wrong.
+law: Never tell anyone their chances of recovery.
+trial: Seven patients are in pain tonight. You have three blue lozenges. Each will ease one person's pain till dawn. Choose three patients and comfort the rest with wet cloths and company. You'll earn a linen gown, a beaked mask and a bed within earshot of a call.
 host: a stooping man behind a long white beak mended with blue thread
 wears: a linen gown buttoned behind, a long white beaked mask and a pad of clean rags
 gives: a wax print of their teeth for identification if they die masked, and they put it away
@@ -55,7 +55,7 @@ A ribbon of houses between two walls of bamboo south of Heshan. The houses on th
 ## Pu Yansui
 The First Physician | 18 | The Ward of Seven Fans
 The patients know her by the sound of their own breathing. A man who has been fighting for air all night takes one deep easy breath. Along the ward six more follow him. At the door stands a woman of sixty in a gown of unbleached linen with a long white beak. She has taken the labour of breathing for all seven upon herself. When she turns her eyes on a visitor he feels her heart keeping time with his. He understands why the officers who once came to arrest her waited three days by her bed for permission to disturb her.
-She carried water to the fever tents outside Heshan when the generals ordered the tents burnt to save the city. She offered to keep every sick soldier breathing until his family could come for him. For three days the generals watched their men get up and go home. When she finally fell the soldiers took turns carrying her through the streets. They refused to march until the city agreed to pay its doctors for every day their neighbours stayed well. Now even a beggar can call for a doctor in Heshan. His sickness costs the doctor money every day it lasts.
+The generals ordered the fever tents burnt to save Heshan. Pu Yansui, who carried water to the tents, promised to keep every sick soldier alive until his family came for him. For three days the generals watched their men get up and go home. When Pu collapsed the soldiers took turns carrying her through the streets. They wouldn't march again until the city agreed to pay its doctors for each day their neighbours stayed well. Even a beggar can send for a doctor in Heshan now. Every day he's ill costs the doctor money.
 Speaks: Give her a low, firm voice with a little pause for breath at the end of each sentence. She asks permission before touching anyone. She invites the youngest hand to speak first because a famous physician can make it very hard to disagree. She thanks anyone who does. A liar must repeat the story beside the patient it concerns. When somebody is frightened she tells them exactly what she is about to do. She never promises a recovery.
 Wants: She wants every household in the hills within a day's walk of a ward. She has begun moving the loneliest villages by force. Her wife went home to help her own village resist and has stayed there for eleven years. Only Yansui knows that she could maintain a ward there at her own expense. She would have to sell the house where she still hopes they will grow old together.
 - "I can hear you very well through the mask. Please tell me what you told the nurse."

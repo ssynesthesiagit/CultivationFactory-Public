@@ -2,10 +2,10 @@
 name: Bent Pine Monastery
 order: monastery
 size: great
-line: The pass monks can keep the wind off a candle or a town. They let out shelter by the foot.
-creed: In Fengkou a baker pays more for a patch of still air to raise his dough in than for the shop. We can give him that much shelter with a hand. Put a hundred of us along the western road and a laden mule will hardly feel the wind. The men who own the tea pay us enough for that to keep every oven in town warm.
-law: Open the lee door before you lift the bar on the windward one.
-trial: Shelter the toll keeper on a mill roof with a strip of felt while he pours flour between two scale pans. Lose less than a grain to win a red robe, a mat and a place on the tea escort.
+line: They rent out shelter from the wind by the foot. Hire a hundred monks and they'll cover an entire mountain road.
+creed: Tea merchants hire us to shelter their caravans from the wind in the pass. You'll start in a bakery, holding one hand up to keep the air still while the dough rises. That little patch of calm costs the baker more than his shop. Wait till you hear what the merchants pay us to walk beside a mule.
+law: Open the sheltered door before you unbar the one facing the wind.
+trial: Stand on a mill roof with a strip of felt. Shield the toll keeper from the wind as he pours flour between two weighing pans. Let less than a grain blow away and you'll win a red robe, a mat and a place escorting tea.
 host: a broad young woman with a white scar across her nose
 wears: a short red woollen robe and a roll of thick felt slung across the back
 gives: a bronze pin to fasten their felt at the shoulder, and they put it through the cloth themselves
@@ -49,7 +49,7 @@ wants: books relics
 ## Prior Rong Jishan
 The Old Man of the Pass | 14 | The Hall of Two Doors
 When the Prior goes down to the town, men run ahead of him with their sick. They lay them out along the street in their quilts. As far as Rong Jishan can see, he can keep the wind off anything he pleases. He walks very slowly, to give each of them a little time in the sun. He is a great spare man of a hundred and twelve, with a shaven head and a robe of the fine dark red wool the horsemen bring over the pass. When he looks straight at you, even the hair on your arms lies down. On either side of you the wind has doubled in strength. The captains who come to ask him for an escort stand well apart.
-When he was a young monk the Empire took him hostage for the good behaviour of the pass towns. He learnt to keep the draught off his cellmate, a boy from Tiesuo who grew up to be Abbot Yu. Thirty years ago an army came over the western pass and sat down to starve Fengkou out. On the last day of the siege Rong walked the length of the western road, drawing the snow after him in one sheet. He lifted it over the town and let it fall on the camp. In the spring the millers gave him the pass toll. They are still finding men in the bottoms of the gullies.
+The Empire held Rong Jishan hostage to keep the pass towns obedient. He learnt to turn the draught away from his cellmate, a boy who grew up to be Abbot Yu. Thirty years ago an army crossed the western pass and camped outside Fengkou to starve the town out. He walked down the western road pulling all the snow behind him in one great sheet. He lifted it over the roofs and dropped it on the army. That ended the siege. In spring the millers gave him the pass toll. They're still finding soldiers at the bottom of the gullies.
 Speaks: He has spent a lifetime giving orders in a gale. His voice carries beautifully and he takes care to tell a visitor when others can hear. He asks a frightened person to come and walk beside him. He will thank a drover for correcting him about the road and have the whole escort come down to hear it again. With a liar he goes back to the last thing they both know to be true and takes up the account himself. He never tells a prisoner to be patient. He can say how many nights they have been in his hands.
 Wants: Vane-Master Shan has shown him that for a year something east of Fengkou has been sucking the wind through the pass. Before winter it will take the roofs. First Listener Qu of Guaya can find the mouth by ear, though her ear has grown into the wall of her hall. Rong holds two of her disciples for practising without an imperial licence and pays the gaoler for the best meals in town. He will let both go when she comes in person. Her sect has stopped treating Fengkou's millers for stone dust in the lungs. Yesterday Rong buried his younger brother, the first to die of it since the refusal. Tonight he will move his own bed into the gaol until Qu comes.
 - "I remember your father. He came to buy back his men and stayed to dig with us for six weeks."

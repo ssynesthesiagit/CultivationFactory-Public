@@ -2,10 +2,10 @@
 name: Rui of the Eleven Titles
 order: clan
 size: small
-line: Eleven titles, four sons and one good coat stand between the western villages and a warlord's cavalry.
-creed: The warlord who sat down to dinner here believed the Marquis could break his army. Every boy he left behind grew up to plough a field or learn a trade. The Rui have kept the great doors gilded ever since. The house will stand as long as nobody thinks to knock and hear the hollow sound of straw.
-law: Nobody of the house speaks of the cold.
-trial: Be announced at dinner as somebody you are not and keep your place until the fruit. Those who succeed may swear for a satin collar, a pallet backstage and the duty of receiving distinguished guests.
+line: The Rui keep village lads out of the army with eleven noble titles and one good coat between them.
+creed: We give the boys of the western villages a chance to grow up behind a plough instead of a spear. You'll practise making a roomful of guests see a hundred guards where there's only you. At dinner you'll have to keep them there through every course. And do keep our guests from knocking on the gilded doors. They're stuffed with straw.
+law: No member of the family may mention the cold.
+trial: At dinner we'll announce you under a false name. Play the part well enough to keep your seat until the fruit arrives. Then you can swear in for a satin collar, a pallet backstage and the honour of welcoming important guests.
 host: a fine old man with a narrow waist and magnificent diction
 wears: a black wool gown with a detachable satin collar and a guest list
 gives: a blank place card and they wrote their given name alone on it, surrendering their family name
@@ -55,7 +55,7 @@ The gilders of Gilt lay gold leaf over plaited straw for the great processions i
 ## Rui Jingxing
 The Elevenfold Marquis | 8 | The Chamber of Precedence
 The herald takes a long time over the eleven titles of Rui Jingxing. During the recital the lords of the western marches rise in order of seniority until even the oldest is on his feet. The Marquis comes in at sixty-one as straight and slender as the day he married, in black satin embroidered with eleven flights of cranes. He bows first to the wives of his guests. When he fixes his attention on you, you see yourself for an instant in the place of honour at his side. You know how readily all these men would rise for you. Then he looks elsewhere. By the time he sits down several people have resolved to do whatever he asks.
-Twenty years ago a warlord brought twelve thousand horse to Gilt to collect the sons of the district for his army. The Marquis invited him to dinner. Over the soup the warlord told him to open the gate. Jingxing held his eyes until the soup had set to jelly. Then he asked the man to send his eldest son in first, to serve under the same terms. By dawn the horsemen were gone. Every spring since then the villages have brought their sons to dine under the Marquis's protection. Three governors have asked him to name his price for releasing them. He sends back the names of their own sons.
+Twenty years ago a warlord rode into Gilt with twelve thousand horsemen to take the local lads for his army. Rui Jingxing asked him to dinner. Over soup the warlord demanded that he open the gate. Jingxing stared him in the eye until the soup set to jelly. Then he asked for the warlord's eldest son to enlist first on the same terms. By dawn the riders had gone. Every spring the village lads dine under Jingxing's protection. Three governors have offered to buy their release. Each got a list of his own sons in reply.
 Speaks: He addresses each guest by the highest title they have ever held, including an afternoon in charge of a stable. He puts a frightened speaker at ease by asking their advice on a point of manners. A lie becomes very expensive when he asks the speaker to repeat it before the people who will rely on it. He thanks a servant for correcting him in front of his sons and makes them thank the servant too. He never lets a guest see him calculate what a kindness will cost.
 Wants: He needs his four sons married into houses strong enough to defend the district before anybody tries the gates. His wife alone knew that he could barely match a third-year pupil in a fight. On the night of the siege she sold her ancestral land to pay the warlord's officers to urge a retreat. She died in lodgings on a visit to the estate she had hoped to buy back. He has just received an offer of four marriages from the warlord's daughters. They want the right to quarter their father's cavalry in Gilt.
 - "You have brought your good coat in a bundle. Please change in my room. I should like to see you in it."

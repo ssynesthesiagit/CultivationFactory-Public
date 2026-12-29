@@ -2,10 +2,10 @@
 name: White Blaze Line
 order: clan
 size: middling
-line: The king of Kosal will teach you to command an army. His elephants will tell you when to disobey him.
-creed: Our twenty-two elephants know the road home from every battlefield in the south. Each can turn for home the moment she dislikes an order. If they can shake their heads at a king and still come when he calls, he has an army. A new kinsman begins by getting a cow to turn round of her own accord.
-law: Read every letter aloud to the village before sending it out under the royal umbrella.
-trial: Turn a cow on the crown of a dyke before the voice in the drain reaches her number, without putting a hoof through either bank. Win a white sash, a bed under the sky and a place in the levy.
+line: Twenty-two elephants made our king. Any one of them can overrule him with a shake of her head.
+creed: You'll want to know when you get to lead a charge. We can settle that this morning. There's a cow on the dyke facing the wrong way. See if you can get her to turn round of her own accord. Every elephant we ride into battle knows the way home. Give her a stupid order and that's where you're going.
+law: Before sending any letter under the royal umbrella, read it aloud to the village.
+trial: Up on the narrow top of the dyke, you hear a voice counting in the drain. Turn the cow before it calls her number. Keep her hooves from breaking through either bank. You'll earn a white sash, a bed outdoors and a place in the levy.
 host: a square brown woman with a drover's stick and a splendid silver plait
 wears: a white cotton sash with a clay temple lamp and a coil of soft halter rope
 gives: a mouthful of the first milk due to the king, and they drank it from her palm
@@ -48,7 +48,7 @@ wants: beasts
 ## King Udayan of Ninety Rooms
 The King under the Patchwork | 13 | The Court of the Royal Stool
 When a rider comes in with news of a breach, every officer in the palace goes to stand within sight of Udayan. He can take the weight off a man's shoulders by looking at him. One sees the bearer straighten under a load of stone and the king, at the other end of the court, bend a little at the knees. He can put the whole weight of a column of marching men on one pair of shoulders just as readily. Men who fought him at the ford still get off their horses to let him pass. He is fifty-one, with a gentle, anxious face and fine black hair turning silver where the pole of the royal umbrella rests.
-He was the younger of two brothers who took the palace cows out each morning. In the great flood the facing of the high dyke came away in one piece. Udayan got under it. His brother ran for the war elephants, who stripped the stone from the palace roofs and carried it down to him. By morning the water was falling. Eleven roofs remained of ninety and every family on the plain still had a house. The twenty-two elephants made him king that day. Each took the right to stop any order of his with a shake of the head. In twenty years he has gone behind their backs once.
+Udayan and his elder brother used to take the palace cows out every morning. Then the great flood tore the stone face off the high dyke in one piece. Udayan got underneath to hold it up. His brother fetched the war elephants. They tore stones off the palace roofs and hauled them down to him. By morning only eleven of the ninety roofs were left. Every family on the plain still had a home. The twenty-two elephants crowned him on one condition. A shake of any head could stop his orders. In twenty years he's gone behind their backs once.
 Speaks: He speaks with the courtesy of a man asking to drive his cattle through somebody's garden. He asks how far you have come and who is doing your work at home. He thanks a groom for correcting him and gives a frightened soldier an exact account of his own first battle. When somebody lies he asks the clerk to leave a space and goes on to the next matter. He always comes back to the space. He never asks a man to bear a weight without telling him how long it will be on him.
 Wants: He pledged the elephants' wages for fruit to feed his army. The monkeys of Vanara-Kosha hold the gold and the elephants refuse to carry so much as a copper for his treasury. His oldest friend, the cow elephant who crowned him, has set up a court to hear claims against him. He pays her the milk dues to settle them before the other Umbrella Kings hear. She has ceased to come to his table. This week he will ask his daughter at the temple to sell her dowry cattle to redeem the gold. He knows how much she wanted a herd of her own to come home to.
 - "You have come to offer me your sons. I should like to hear it from the young men, please."

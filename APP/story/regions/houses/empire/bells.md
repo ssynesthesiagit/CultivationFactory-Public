@@ -2,10 +2,10 @@
 name: Nine Hundred Bells Monastery
 order: sect
 size: great
-line: The monks can hear an old injury in the note your bones make. With the right stroke they can heal it.
-creed: A bell with a crack in it gives two notes when you strike it. So does a person. We learn to hear the second note and strike again, gently enough to bring the two together. A good Striker can mend a badly set bone. A careless one can open every old wound in a body.
-law: Between the evening bell and the morning bell nobody says a word.
-trial: Climb nine ropes with a clapper on your back. Stand inside a bell for nine strokes and keep silent through the night. At dawn earn a felt coat, a mat over the ox and a bell to ring.
+line: These monks can hear where your leg broke twenty years ago. One gentle tap can set it straight.
+creed: We teach you to mend bones by ear. First you'll spend hours tapping cracked bells until you can pick out both notes they give. Then try a patient whose arm healed crooked. Tap again, just hard enough to make the two notes ring as one, and the arm will straighten. Hit too hard and every wound they've ever had opens up.
+law: Keep silent from the evening bell until the morning bell.
+trial: Carry a clapper on your back up nine ropes. Stand inside a bell while it rings nine times. Get through the night without a word and at dawn you'll have a felt coat, a mat above the ox and your own bell to ring.
 host: a long grey monk with split lips, who looks at mouths and never at eyes
 wears: a brown felt coat with a rope belt and two beeswax earplugs on a string
 gives: a cup of water that had stood under the great bell for a year, and they drank it while it was still trembling
@@ -55,7 +55,7 @@ Five days up the valley from Iron Gate, the rope lift rises from the only street
 ## Grand Abbess Drolma Kesang
 The Mother of the Pass | 22 | The Sounding Floor
 There is a stir in the high seats as the old monks lift their teeth from the rail. The Grand Abbess has begun to sing below the floor. She comes up the steps carrying the note easily, a large woman of eighty in black felt with a single broad band of gold at the throat. When she turns her eyes on a person every bone they have ever broken rings clear enough for those nearest to hear. She can set one straight by raising her voice half a note. The commander of Iron Gate always rises to greet her on the leg she gave him back.
-She used to sing to the men who cleared the pass after a fall of snow. One winter two armies met there. The wounded lay together on the ice and both commanders refused to send men out to fetch them. Drolma climbed into Ninth Uncle and struck the bronze once. The snow buried both roads behind the armies. For eleven weeks the soldiers had to share their food and nurse one another. By spring they had made a peace that has held for forty years. Every winter men from both sides clear the pass together. The families whose houses went under the snow still refuse her bread.
+Drolma Kesang used to sing for the men who dug the pass out after a snowfall. One winter two armies fought there. Their wounded lay together on the ice and neither commander would send help. Drolma climbed inside the great bell called Ninth Uncle and struck it once. Snow came down and buried both roads out. For eleven weeks the soldiers shared food and tended each other's wounds. The peace they made that spring has lasted forty years. Men from both armies still clear the pass together. The families who lost their homes under the snow still won't give her bread.
 Speaks: She speaks in the easy carrying voice of a woman used to calling across open ground. She faces a deaf listener squarely and signs even when they can read her lips. When somebody lies she invites the person they are protecting to come and sit by her. She takes a frightened novice by the arm and walks with them until they can speak. A good objection earns an invitation to supper. She never asks a witness to forgive anybody.
 Wants: She wants the armies to give up their forts and leave the pass in the care of the people who keep it open. If the commanders refuse she will bring down both roads again. Her own husband was in the first house the snow took. She alone knows how clearly she heard him knocking beneath the ice while she held the soldiers back from digging out the road.
 - "Please sit where you can see my mouth. I have a great deal to thank you for."

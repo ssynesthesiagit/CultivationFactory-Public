@@ -2,10 +2,10 @@
 name: Nine Doors
 order: sect
 size: small
-line: Nine doors open into hundreds of rooms. Some of the guests came for tea under the last emperor.
-creed: A room is where you decide it is. At the instant you step over a sill you can put the room you want on the other side. Let your mind wander and you may spend years looking for the kitchen. Shut the door behind you or the next person through will follow you wherever you went.
-law: Whoever goes through a door shuts it behind them.
-trial: Go in by the front door in the morning and get out by the back door before nightfall. A checked coat and a bed in the passage are yours, with a share of the work of finding the guests.
+line: Here you can open any door into any room. They're still looking for guests who came for tea under the last emperor.
+creed: We find lost guests. You'll learn to put any room you like just beyond your toes as you step over a doorstep. Most mornings you'll be fetching people who've only been missing since supper. Keep your mind on the room you want. Start thinking about breakfast halfway through a door and we could spend years looking for you.
+law: Shut every door behind you as you go through.
+trial: Come in the front door in the morning. Find the back door among hundreds of rooms and get outside before dark. You'll earn a checked coat, a bed in the passage and a turn helping us track down the guests.
 host: a small woman in a large hat with a string under her chin
 wears: a checked hemp coat, a chalk pouch and a wedge of camphor wood on a cord
 gives: the heel of a loaf she put by last winter and they ate it while the crust was still crisp
@@ -55,7 +55,7 @@ In Knock, east of Zhangmu, joiners build wedding chests big enough on the inside
 ## Shu Huaizhen
 The Mistress of the House | 16 | The Parlour
 There is a knock on the parlour door. The woman who opens it has brought her chair from home. For a moment the far side of the sill is the kitchen of everyone who sees her, each their own, down to the last familiar burn on the boards. When her eyes meet theirs they know they could go home in one step. People who have crossed the desert on foot to serve her grip the table until she shuts the door. She sits down, a straight young woman in checked hemp, with a married woman's high coil of hair and the long red hands of a joiner.
-At nineteen Shu Huaizhen made the doors of the new granary at Zhangmu. The day the hillside gave way above Knock she hung one of them across the lane and opened it into the granary. Every household in the valley went through with its beasts. She stood on the sill until the mud reached her waist. Then she shut the door on her husband and the men who had gone up to warn the sawyers. She was elected mistress that night. In the six years since, every house built in the valley has had a second door made to her measurements.
+At nineteen Shu Huaizhen made the doors for a new granary in Zhangmu. When the hillside collapsed above Knock she hung one across the lane and opened it straight into the granary. Families from all over the valley hurried through with their animals. Shu stood in the doorway till the mud reached her waist. Then she shut the door. Her husband was still up the hill with the men who'd gone to warn the sawyers. That night the valley elected her mistress. For six years now every new house has had a second door built to her measurements.
 Speaks: She asks permission before crossing a threshold, even in a room she owns. Her voice is friendly and brisk. She gives the youngest hand the first chance to tell her what went wrong. She offers a frightened person the seat nearest the door. To a liar she describes exactly what she saw, allowing time for a correction. When somebody contradicts her she asks them to walk her through it from the other end. She never asks anybody to hurry a farewell.
 Wants: She wants a door into every house in the valley that she alone can open from outside. Next time the hill moves she means to bring everyone out, even those who want to stay. Three years ago she opened the tenth door onto the far slope and found her husband alive. Only she knows he refused to come through. He said he would come back when he had built a road that she could never shut.
 - "You have asked for directions four times. I think you want somebody to walk home with you."

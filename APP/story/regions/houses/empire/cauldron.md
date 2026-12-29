@@ -2,10 +2,10 @@
 name: Cauldron School
 order: school
 size: middling
-line: At Changping the cooks can put a soldier back on his feet with one dumpling. They feed both armies.
-creed: Qi goes in at the mouth. A cook can put a winter's sunshine into a duck egg and enough strength into a bowl of noodles to carry a wounded friend home. We learnt that from feeding men after a battle. We learnt to feed the other side when we found our own men left on the field with nobody strong enough to fetch them.
-law: Nobody leaves hungry, an enemy included.
-trial: Work all night at the hottest stove of a banquet for four hundred. Feed the last guest by dawn and earn a blue coat, a mat with the pot boys and the care of a knife that can move by itself.
+line: One dumpling from these cooks can get a fallen soldier back on his feet. Both armies queue at the same stove.
+creed: We feed both sides after a battle. You'll spend the morning rolling noodles and packing enough strength into each bowl for one tired soldier to carry a wounded friend all the way home. By evening you'll be sick of the sight of noodles. Keep rolling. Sometimes the only man close enough to fetch your brother is the one who ran him through.
+law: Let nobody leave hungry, even an enemy.
+trial: Take the hottest stove in the kitchen and cook all night for a banquet of four hundred. Feed the last guest by dawn. You'll earn a blue coat, a mat among the pot boys and charge of a knife that moves on its own.
 host: a black-browed woman with red forearms and the shoulders of a porter
 wears: a short coat of blue cotton, a split cane pot scourer and a small knife in a wooden sheath
 gives: a crisp pig's ear on a skewer, and they ate it right down to the wood
@@ -55,7 +55,7 @@ The boatmen of Changping built a second landing here for things that must come o
 ## Sui Jingtao
 The General Who Fed the Siege | 18 | The Running Supper
 The officers on the benches rise to make room for a man coming up from the boats in a cook's blue coat. The oldest of them take his hands in theirs before they let him sit. He is seventy, broad across the back, with a close white beard and deep burns up both arms. As he looks round the table each guest feels the hunger of the person beside them. A captain who has just pushed away his dish doubles up in pain. The woman who carried him up the hill on her shoulders sits quite still beside him, enjoying her first full belly in a week.
-Sui Jingtao kept a noodle stall outside Changping when the northern army shut the gates on the harvest. His wife was inside. He went to the enemy commander and offered to feed his men an extra day on every day's grain if the carts could go through to the town. By spring he had taught both armies to put the strength of a whole sheaf into the ears the gleaners missed. When the commander ordered the final assault, six thousand men went into the fields instead. They founded the villages that supply the school with grain today.
+Sui Jingtao sold noodles outside Changping. His wife was inside when the northern army cut the town off from the harvest. Sui offered the enemy commander two days' meals for every day's grain if he'd let the carts through. By spring Sui had taught cooks in both armies to pack the goodness of a whole sheaf into a few stray ears of grain. Then the order came to storm the town. Six thousand soldiers went out to farm instead. The villages they built still grow the grain for Sui's school.
 Speaks: He asks the bearer how far they have come before he asks the rider where they are going. He speaks in the easy carrying voice of a man used to taking orders from the back of a crowd. He thanks a frightened speaker for coming and offers to finish the story for them. He lets a liar finish, then asks the poorest person present what it cost. A cook who corrects him gets the ladle and his undivided attention. He never calls a man greedy.
 Wants: He means to take the grain stores of every army on the river into the school's keeping so that no general can starve a town again. His wife died behind the gates in the first week. He alone knows the price he paid to get the first cart through. He gave the commander the names of the men who had tried to smuggle food in. Their sons now drive his carts.
 - "You ate before you came because you were afraid we should see how hungry you were."

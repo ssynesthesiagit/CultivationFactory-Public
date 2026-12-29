@@ -2,10 +2,10 @@
 name: Black Mountain Pack
 order: pack
 size: middling
-line: The wolves will find a lost sheep for the price of a joint. Sometimes they bring a claim against the shepherd.
-creed: When a wolf kills a man we know where to go for payment. We can hardly expect him to settle if we laugh at him when he comes for the price of his brother. Once a wolf can claim nine horses for blood, even a khan must sit down and hear him out. We have learnt to understand every word.
-law: Let a howl run to its end before you answer, however close it comes.
-trial: A wolf has taken a ewe from the middle of the flock. Persuade him to admit the theft by laying her ear tag at the shepherd's feet. Win a hide coat, a bed among the carvers and a knife.
+line: They'll make a wolf pay for killing your brother. Kill his and he'll come to claim nine horses.
+creed: We settle quarrels between wolves and shepherds. Bring a joint of meat up to the dens each day and soon you'll understand every word the pack says. Then you'll have to tell a khan why he owes a wolf nine horses. We'll come along to see he sits still for the whole story.
+law: However close the howl sounds, wait till it ends before you answer.
+trial: A wolf stole a ewe right out of the flock. Talk him into owning up. He has to drop her ear tag at the shepherd's feet himself. You'll win a hide coat, a bed among the carvers and a knife.
 host: a wide young man with amber eyes and two grey plaits
 wears: a sleeveless coat of soft hide and a carving knife in a sheath of boiled leather
 gives: the first cut off the guest's joint and they ate it from the flat of the knife
@@ -49,7 +49,7 @@ wants: beasts
 ## Pack-Mother Asena-Gul
 First at the Kill | 10 | The Meeting Hide
 A hunter has brought in a wolf's head for a bounty. When he sees Asena-Gul coming he takes off his cap and tries to cover the head with it. She is fifty, grey-haired, with yellow eyes set wide apart in a face as broad and kind as her mother's. She yawns with her whole face when the talk goes on too long. Then she asks a wolf to come and stand by her. While she looks you in the eye you see out of his. You see two ears sticking out from under a cap. You know by the smell of blood which of your brothers it was. When she lets you go you are down on your hands in the grass. She gives you her arm to get up.
-One spring the wolves drove a hundred mares away from the tents below the Black Mountains. The hunters sent for bowmen. Asena-Gul, who used to go up to the dens to take the old ones their meat, got there first. She went alone. For two nights the men below heard her calling the pack to account. On the third morning she came down behind the hundred mares with wolves on either flank turning the strays back in. The wolves wanted nine horses for a mother killed at the mouth of her den. Asena-Gul gave them her own nine and walked that whole year. The hunters gave her the first cut of every kill and the right to hear claims from either side.
+When wolves stole a hundred mares, the hunters called for archers. Asena-Gul knew the dens from taking meat to the old wolves. She got there first, alone. For two nights the hunters heard her demanding an explanation. On the third morning she brought all hundred mares down, with wolves herding the strays back into line. Someone had killed a mother wolf at her den. The pack wanted nine horses. She gave them her own nine and spent the year on foot. The hunters gave her first choice of meat at every kill and made her judge for both sides.
 Speaks: She likes a good loud voice in the open and speaks low over food. She thanks the carver before she eats and knows which hand each of the beginners favours. When a hunter lies she asks him to describe the last thing his quarry did. She has generally heard it already from the other end of the chase. She sits shoulder to shoulder with somebody frightened so they can look straight ahead. A good objection stops her in the middle of a meal. She hears it to the end even if the fat sets white on the meat. She never calls a wolf a beast.
 Wants: She means to make the Flint pay nine horses for a living wolf with an arrow wound. Then a khan will have to hear a wolf while he can still speak for himself. Her youngest son has come to supper on four feet every evening since the last full moon. She feeds him at the edge of camp and tells guests he is a dog. His bride's brothers come for him in seven days. She pays a drummer to teach her the howl that breaks an engagement. If he answers from the hills she will carry back the gifts herself. She has yet to finish the call. Once he is free he has no reason to come home.
 - "My mother knew him by the way he took the bone out of her hand. I knew him by the way he put it back."

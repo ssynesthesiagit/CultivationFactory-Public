@@ -2,10 +2,10 @@
 name: Daughters of the Blunt Knife
 order: sisterhood
 size: middling
-line: The Daughters can cut you loose from a king. Tell them first what you want to keep.
-creed: Anyone can bind two people together in a morning. To let one go takes a lifetime of study. A woman comes to be rid of her husband and leaves without the right to draw from the well she dug. We take the edge off our knives so that we have time to hear about the well.
-law: Never introduce a person by their relation to another.
-trial: Talk a widower through a cut that frees him from his lord and leaves him the pension his wife earned in the kitchens. Keep both his feet white. Earn a road cloth, a mat and a place beside the claimants.
+line: They can cut the ties that bind you to a king. First they'll ask what you stand to lose.
+creed: A woman wants to leave her husband. Easy enough. One quick cut and she's free of him. Now where will she get water? She's just lost the right to use the well she dug herself. We teach you to pick out every tie she wants to keep. That's why we give you such a dreadful knife.
+law: Never introduce anyone by saying how they're related to somebody else.
+trial: You must talk a widower through the cut that frees him from his lord. Save the pension his wife earned in the kitchens and keep both his feet white. You'll get a road cloth, a mat and a seat beside the people bringing claims.
 host: a heavy woman in black cotton with close grey curls and a gold tooth
 wears: a white road cloth with a vermilion hem, a belt lamp and a new knife in a wooden case
 gives: a knife straight from the smith, and they drew it edge down along their own threshold
@@ -50,7 +50,7 @@ wants: books
 ## First Judge Ullavi
 The Woman Who Cut the King Loose | 14 | The Women's Court
 At ninety-one Ullavi still comes up the red road on foot with the women who have walked all night to be rid of somebody. At the gate she takes off her sandals and they see whom they have been telling their troubles to. She is very small, in white cotton fine enough to show the brown of her shoulders through it. When she looks at two people together, each hears the last words the other will ever say to them if they stay together. They hear them once, quite distinctly. A former captain of the road guard heard her husband ask for a little more time. She resigned that afternoon and they had another twenty years together.
-She used to sweep the yard where the king's brokers sold the service of people in debt. One morning they brought out a list beginning with the woman who swept the yard. The king had pledged the whole city for his brother's debts. Ullavi asked to see the knife with which his grandfather had cut the town free of its former lord. She spent the day taking the edge off it on the palace step. At dusk she laid the whole list at the king's bare feet and passed the knife between him and it. Every bond parted. Even his guards went home. The women of the court elected her for life. Kings still go three days out of their way to avoid that step.
+Ullavi swept the yard where the king sold debtors into service. One morning her name came first on the list. He'd pledged the whole city to cover his brother's debts. She borrowed the knife his grandfather had used to free the town from its last lord. All day she rubbed it blunt on the palace step. At dusk she laid the list at the king's bare feet and drew the knife between him and the names. Even his guards were free. They went home. The women at court made her judge for life. Kings travel three extra days to avoid that step.
 Speaks: She gives a newcomer her own name first, slowly, and asks what they would like to be called. She tells a nervous speaker to begin with the money and helps them add it up. When somebody lies she asks the clerks to turn the cloth over and let them begin again. To an opponent she will concede every point she can, sometimes to the dismay of her own side. She never says that a thing is settled until she has asked the person waiting outside with the baggage what they understood by it.
 Wants: Her mother promised the family house to a servant if she stayed in service and nursed her to the end. Ullavi paid for a deed cutting the woman free. The woman stayed anyway. Both are dead now and Judge Kumkuma has given the nurse's daughter the house. Ullavi will ask the visiting judges to rule that the cut took effect before the nursing began, so the work was a gift. Her own daughter has left her over it. She alone knows why her mother wanted a stranger to have the house. In forty years of hearing other people's troubles Ullavi never once came home when sent for.
 - "Please give her back her chair. She has lost the case and her feet are just as bad as they were this morning."

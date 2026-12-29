@@ -2,10 +2,10 @@
 name: Nalan Under Glass
 order: clan
 size: middling
-line: The old Duke has lost his province. He can still give you an afternoon with anyone you ever loved.
-creed: Our fathers had eleven hundred years in which to grow accustomed to being dukes. It took a single night to cure us of it. We still know how to give a man an evening he will remember when he has lost everything else. One day even the Lady of the Bright Province may be glad to come here.
-law: Nobody of the house speaks of the night the Yao took the province.
-trial: Spend an evening as a guest of the Nalan and leave with everything you brought in. You may then swear for the apricot coat, a mat behind the stage and the duty of seeing guests home.
+line: The Duke who lost his province can give you another afternoon with anyone you've ever loved.
+creed: Tell us who you miss most. We'll give you a dream so real you can spend the evening arguing with them over what to have for supper. You'll learn to do the same for our guests. Afterwards you have to wake them and see them home. Some evenings you'll wish you could let them stay.
+law: Never speak of the night the Yao took the province.
+trial: Come to the Nalan as a guest for one evening. See if you can leave with everything you brought in. If you can, swear in for an apricot coat, a mat backstage and the duty of seeing guests home.
 host: a handsome elderly man with a dancer's carriage and white eyebrows
 wears: an apricot coat with blue silk cuffs and a folding fan tucked into the sash
 gives: a brush and they signed away their family name on the roll of the household
@@ -55,7 +55,7 @@ Behind the palace at Wuying the families who used to dress the court live on wha
 ## Nalan Xiuyan
 The Late Duke | 18 | The Hall of Summer Rain
 By noon the path to his apartments is lined with people who have thought of something he would enjoy. They hear him laugh in bed and the first few begin to laugh too. He comes out in apricot silk, his magnificent silver hair still loose, and gives his arm to the oldest lady there. He is a hundred and eighty-one, sleeps until noon and is reputed the best company in the Empire. When he turns his full attention on a guest the two of them can spend a whole afternoon together in a dream between one step and the next. A man who came to collect his father's bones from the Duke was seen to take that step, embrace him and burst into tears. He had spent the afternoon fishing with his father.
-He inherited a province at war with itself over water. He invited the lords of both banks to stay the summer and lent each the money to dig a canal of his own. For eighty years the two armies drew their pay for clearing silt. Half the court still owes him money. When his governors sold the grain out of the public stores he knew what they were doing. He gave a ball. Forty years ago Yao Zhaoming took his province in one night and left him one wing of his palace to live in as an example. Each year on the day he sends her flowers. In forty years he has made no move at all. She has remarked on it.
+Nalan Xiuyan inherited a war over water. He invited the lords of both banks for the summer and lent each enough to dig his own canal. For eighty years both armies earned their pay clearing silt. Half the court still owes him money. Later he caught his governors selling grain from the public stores. He threw a ball. Forty years ago Yao Zhaoming took his province overnight and left him one wing of his palace as a warning. Every year on the anniversary he sends her flowers. That's all he's done in forty years. She's mentioned it.
 Speaks: He finds out quite soon what his guest knows most about and settles down to enjoy an account of it. He can give a shy apprentice the best half hour of her life in company. He thanks a liar for the trouble taken over the story and asks for the pleasure of the other version. When contradicted he invites the company to hear the argument out. He never makes a guest the subject of a joke. If he has to refuse somebody he tells them early in the visit, so they can go home when they please.
 Wants: He wants the young Nalan to inherit every debt owed to the house and give up every claim to the province. His eldest son went into exile to raise an army when he heard the terms. Long before he lost the province Xiuyan lent a generation of officers the money to buy their commissions. He asked one thing in return. If ever a son of his came recruiting, they were to entertain him all summer and send him on to the next house in the autumn. His son is eighty now and still going from house to house.
 - "You came to see whether I was lonely. How very dear of you to come alone."

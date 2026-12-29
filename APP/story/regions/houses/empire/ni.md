@@ -2,10 +2,10 @@
 name: Ni of the Good Mud
 order: clan
 size: small
-line: Grandmother Mud can turn the river at a word. On either bank her grandchildren wait to hear which way.
-creed: Clean hands have yet to bring in a crop. When a bank gives way, the first man in the hole can hold back the water with his body until the baskets come. The Ni give that man a share of the land he saved. They expect him to be there next time.
-law: Nobody of the house washes before the work is done, whoever has come to visit.
-trial: Dig a drowned buffalo out of the river bottom and bring it home alive before the evening bell. Swear to the Ni for a reed cape, a mat above the stalls and a share in the dyke work.
+line: Stop a flood with your own body and the Ni will give you a share of the land you saved.
+creed: We keep the river out of the rice. When the bank breaks, jump straight into the gap. We'll teach you to pack the earth so tight around your body that you can hold back a flood until we get there with baskets of clay. You'll own a piece of that field. Next time it floods we'll expect you there first.
+law: No washing until the work is done, whoever comes to visit.
+trial: Dig a drowned buffalo out of the mud at the bottom of the river. Get it home alive before the evening bell. Swear to the Ni for a reed cape, a mat above the stalls and a share of the dyke work.
 host: a heavy young man with a plait as thick as a towrope
 wears: a short hemp coat under a cape of reeds and a digging blade at the hip
 gives: a tile of wet clay, and they pressed their thumb into it to surrender their family name
@@ -55,7 +55,7 @@ Wallow stands where the potters of Tinglu dug their clay. When the pits filled w
 ## Ni Popo
 Grandmother Mud | 16 | The Grandmother's Ford
 It takes a little courage to step into the river with her. Above the ford it is carrying whole trees down from the hills. Here the water stands in a smooth brown slope, high at her left shoulder and low at her right. She turns her head to look at a visitor and the great slope turns with her. The boatmen put their poles away. For as long as she attends to you, the entire weight of the river rests against your back. With one hand under your elbow she can make it quite easy to stand there. She is a splendid old woman with dark red cheeks and silver hair wound high on her head. Most people take the hand.
-At nineteen Ni Popo dug graves on the only hill in Wallow. One summer she buried half the village there. The next year she went into the flood with a basket of clay and came out in winter when the first dyke was high enough to walk on. A duke came to buy the land it saved. She gave him a spade and he stayed six years to help her raise the second dyke. Between them thirty thousand people grow two crops of rice a year. At a hundred and ninety she has raised eleven generations of her family. Summer and winter she sits up to her shoulders in the ford. When the river needs to flood it comes to ask her where.
+At nineteen Ni Popo buried half of Wallow in one summer on the village's only hill. Next year she waded into the flood with a basket of clay. By winter she could walk home along the first dyke. A duke came to buy the land she'd saved. She handed him a spade. He stayed six years to build the second dyke. Between the two dykes thirty thousand people grow two crops of rice a year. She has raised eleven generations of her family. At a hundred and ninety she sits shoulder deep in the ford all year round. When the river needs to flood it asks her where.
 Speaks: She speaks slowly enough for somebody up to the chin in water to draw breath between her sentences. She asks a man who wants a field how much rice his mother can lift. If he lies she has him bring his mother to dinner. She thanks each bearer who comes down the bank with an old person, and listens closely to anybody who disputes her figures. When a frightened tenant begs her pardon she tells him exactly how much of his crop she means to take. She never calls it a small loss.
 Wants: She wants every household on the low bank to have a second house on the hill before the river asks again. She has measured the ground. There is room if she digs up every grave she made there, including her husband's. Their eldest daughter drove the diggers off with a hoe and slept across her father's grave until she died two days ago. Only Ni Popo knows that the river has already asked. She is holding it to the ford while the family mourns her daughter.
 - "Your father sent you to ask for seed because he thinks I still blame him. I do. How many fields did you lose?"

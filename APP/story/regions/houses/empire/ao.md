@@ -2,10 +2,10 @@
 name: Ao of the Ninth Wave
 order: clan
 size: great
-line: For one night each year the Ao give their Bride to the sea. On every other night they own the coast.
-creed: Every house along this shore stands by the terms of a truce. The sea has kept its part for a hundred and twenty-seven years. The Ao raise chains at the harbour mouth and keep the stairs swept all the way down. To thank the sea for what it owes would be to admit it had made a gift.
-law: Nobody says thank you to the sea.
-trial: Go out on the ebb without oars in a boat that bears your name. Come back with the flood to swear as a retainer, wear the blue sash and sleep above the nets between turns at the harbour chain.
+line: The Ao keep six hundred miles of coast safe from the sea. Every year it gets their Bride for one night.
+creed: We keep the sea to the bargain it struck with our Bride a hundred and twenty-seven years ago. You'll take turns guarding the harbour. You'll learn to make the great chain light enough to lift out of the water with one finger. Then you'll sweep the stairs right down to the bottom. Once a year she needs every step.
+law: Never thank the sea for anything.
+trial: Let the ebb tide carry you out in a boat with your name on it. You have no oars. Come home on the rising tide and swear to serve the Ao. You'll wear a blue sash and sleep above the nets between shifts at the harbour chain.
 host: a square woman in a pearl collar with close-cut grey hair
 wears: a blue sash wound twice about the waist and a bronze knife for cutting nets
 gives: the plank bearing their family name and they signed it away on the bare side
@@ -56,7 +56,7 @@ Every street in Wet Stairs runs down to the water in flights of stone steps. Cap
 ## Ao Lanzhi
 The Bride of the Ninth Wave | 22 | The Wedding Stairs
 The first to greet her are the mothers of the sailors. They come down the steps in their best silk and she goes up the line with a kiss for each cheek. The admirals wait in the water until she has finished. At a hundred and forty-seven Ao Lanzhi still has the slim brown arms of the girl who used to dive for pearls off Danpu. Her hair hangs to her waist in a single black plait. When those grey eyes rest on you the tide stands still. Halfway up a step a spent wave hangs with its white edge curled over like the lip of a shell. Men who have spent their lives at sea look round for a hand to hold.
-She was twenty when a storm rose off the south coast and the sea drew back so far that the people of Danpu could see the wrecks of their grandfathers' ships. She walked out over the bare sea bed in her wedding dress. The ninth wave stood higher than the headland. She talked with it until morning and came back with grey eyes and terms. The wave laid itself down along six hundred miles of shore. Every year on that evening she walks down the stairs into the sea for one night. From the pepper wharves to the last fishing hamlet the whole coast stays awake until she comes up.
+During a storm at Danpu the sea pulled back so far people could see their grandfathers' wrecked ships. Ao Lanzhi was twenty and dressed for her wedding. She walked out across the seabed to meet the ninth wave. It towered over the headland. She argued with it till morning and came home with grey eyes and a bargain. The wave settled gently along six hundred miles of coast. On that evening every year she walks down the stairs and spends the night in the sea. From the pepper wharves to the smallest fishing village, everyone stays up till she's back.
 Speaks: She speaks with the easy intimacy of a woman who has bathed half the company when they were small. She asks after the people left at home and remembers which of them can read. If someone is frightened she gives them her arm and walks with them until they can speak. She hears a liar out and asks for the name of the boat that brought them. A sailor who disputes her account of a crossing is invited to draw it in the sand beside hers. She gives orders in the few words that can be heard from one ship to another. She never discusses the terms.
 Wants: She wants the coast to be able to empty itself in a single night if one morning she fails to come back. She has built roads inland and bought the high ground behind every port. Her younger brother refused to move his village for the first road. She had the houses pulled down while he was out fishing. He has lived on his boat ever since. Every year she sends him the first place on the first cart. Only she knows how close she came last year to having to use those roads.
 - "Your father used to ask for a fair wind home. You have asked for another week away."

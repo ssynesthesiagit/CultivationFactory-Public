@@ -2,10 +2,10 @@
 name: House of Tetsuhara
 order: clan
 size: great
-line: When two swords marry, their owners must defend each other until a blade breaks. Even generals need a smith's consent.
-creed: A strip of iron folded cold will split along the fold the first time a man leans his weight on the blade. A body has its weak places too. We find ours at home under wooden hammers, then harden ourselves in the springs until we can take the same blows standing.
-law: Whoever wants a blade pays for it with their own blood in the quenching trough.
-trial: Take fifteen rounds under the wooden hammers and stand up after each. They give you a cowhide apron, a mat in the drying shed and the uphill end of a tub of water.
+line: These smiths marry swords. Once yours is wed, you must defend the other owner until one of the blades breaks.
+creed: We make swords for generals and decide whose blades they'll marry. First you'll learn to take a sword blow on bare skin. We tap you all over with wooden hammers to find the soft spots. Then you soak in the springs to harden them. You'll know it's working when we have to send for more hammers.
+law: To get a blade, you must put your own blood in the quenching trough.
+trial: Let the smiths take their wooden hammers to you for fifteen rounds. Get back on your feet after every round. You'll earn a cowhide apron, a mat in the drying shed and the uphill end of the water tub to carry.
 host: a heavy woman with a white fringe and two dimples in each cheek
 wears: a split cowhide apron over a madder coat, with a pair of short tongs in the bib
 gives: a little twist of salt in a scrap of beaten gold and they licked it clean
@@ -55,7 +55,7 @@ The charcoal forest comes down into Bellows Slope by the back doors. Out in fron
 ## Tetsuhara Akinobu
 The Smith Above the Generals | 22 | The Hall of Samples
 He comes straight from the river with his sleeves tied back. Water runs off his elbows onto the white porcelain where disputes are heard. The officers stand to receive him and wait until the last apprentice has been given a seat. At sixty he is still black haired, with a smith's great chest and the fine hands of a man who can mend a needle. When he looks at a sword bearer he offers his palm for the edge. They may cut as hard as they please. His skin takes the exact impression of the steel down to the smallest flaw. Men who have paid fortunes for their swords go pale as he opens his hand.
-Akinobu washed sand on the left bank. When the men at the castle bought cheap iron from overseas and stamped it with the mark of the fork, swords broke in their scabbards and three thousand washers lost their bread. He walked to Hoshigura with a broken sword from every forge and made the officers try them on him before the Shogun. By the time he went home the armoury stood empty. He spent the next twelve years replacing every blade at the expense of the castle family. The washers elected him to speak for both banks. The family gave him the castle when he presented the bill.
+Akinobu washed sand for iron on the left bank. The castle bought cheap foreign iron and stamped it with the local fork mark. Swords snapped inside their sheaths. Three thousand washers lost their living. Akinobu carried a broken sword from each forge to Hoshigura and made the officers test them on him in front of the Shogun. They emptied the armoury. For twelve years he replaced every sword at the castle family's expense. The washers picked him to speak for both banks. When he handed the family the bill, they gave him the castle.
 Speaks: His voice carries easily over the hammers. He asks what a thing cost to make and how much the maker took home. He has the youngest worker answer first and remembers to thank the one who carried the sample in. When someone lies about a piece he invites them to make another while he holds the tongs. He will change a judgement for a single sound objection. If a witness is afraid of an officer he sends the officer to fetch water. He never speaks of a dead worker by their trade alone.
 Wants: He wants every forge to replace a faulty blade for as long as anyone lives to claim it. A ruined forge will have to surrender its land and its apprentices to the house. His elder daughter left to organise the independent smiths against him. Only he knows that the first name on the list of failures is his own. He means to give the castle to the washers on the day the law takes effect.
 - "You have held the tongs for him for eleven years. Please tell us who taught whom."

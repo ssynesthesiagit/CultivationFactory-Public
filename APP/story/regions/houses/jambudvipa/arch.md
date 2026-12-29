@@ -2,10 +2,10 @@
 name: House of the Blank Arch
 order: line
 size: middling
-line: A painter of the Blank Arch can lock up an army. The youngest have leave to shut a bread bin.
-creed: A word in the right place can spare a thousand men a night's duty. Those men will be at home asleep when the paint begins to run. So a child of our line learns to judge a wall in the rains before we let them spell their own name on one.
-law: Read every addition to a house aloud to the people sleeping in it.
-trial: Free a baker trapped by SHUT on his shop. Add one word without opening the till or letting the fire out. Earn a place among the cousins, a sleeping cloth and the lower end of a ladder.
+line: Paint SHUT on a gate and you can stop an army. They'll give you a bread bin to practise on.
+creed: See that wet patch above the gate? Up you go. We teach you to spot where the rain gets in long before we let you write your name on a wall. One word of yours could send a thousand guards home to bed. You'll be up there in the rain while they sleep.
+law: Read everything you add to a house aloud to everyone who sleeps there.
+trial: Someone painted SHUT on a bakery and the baker's stuck inside. You can add one word. Get him out without opening the till or letting the fire out. You'll join the cousins and get a sleeping cloth and the bottom end of a ladder.
 host: a tall old woman with a square jaw and ink on her ankles
 wears: a striped cotton wrap with a brush behind the ear and a clay temple lamp at the hip
 gives: a fingerful of white paint, and they covered the sign for strangers on their sleeping board
@@ -49,7 +49,7 @@ wants: books
 ## Arch Mistress Kanavi
 First Hand of Matrika-Nagara | 15 | The Court of the Blank Arch
 The people who crowd round Kanavi when she comes out of the schools are holding up letters. Some have carried them for years. She has written READ in the palm of her right hand. For as long as she holds it up and looks at you, you can read every word you see. A porter turns his letter over and over, reading the address his son put on it with almost as much pleasure as the news inside. Across the court the owners of half the houses in the city are folding up their leases. She is a fine large woman of sixty-seven with silver hair down her back. When she gives audience she sits with her elbow supported on a cushion. Her hand stays up.
-At twenty she painted signs for the bakers. One afternoon an army came through the dust behind the last carts of flour. The watch got the gates together and the beam broke in its sockets. Kanavi went up a ladder and wrote SHUT across both leaves. For twenty days the enemy drove a tree against the gate. On the twenty-first the paint began to peel. The soldiers had eaten their oxen by then and were glad to take bread for the road home. The schools gave her family the arch. Her aunts took command of the spelling watch. She sent readers round the city every evening, so that a tenant could hear what his landlord had put on his door while he was out.
+Kanavi was twenty and painted signs for bakers when an army followed the flour carts into town. The guards slammed the gates and the bar snapped. Up went Kanavi on her ladder. She painted SHUT across the join. For twenty days the soldiers rammed a tree against those gates. On the twenty-first the paint started peeling. By then they'd eaten their oxen. They took bread for the walk home. The schools gave her family the arch. Now her aunts watch the spelling and her readers tell tenants each evening what their landlords wrote on their doors that day.
 Speaks: She speaks with great affection to people who have just learnt to read and asks their opinion of the law as it stands. A frightened caller can have the whole morning to sound out a sentence. She makes a liar put a finger on the place where he found what he says is there. If a pupil catches her in an error she calls the class round to watch her put it right. She never finishes a word for anyone. In the family she says exactly whom a decision will hurt and names the aunt who is to go and see them afterwards.
 Wants: The Matchmakers paid her to put a younger sister in place of a royal bride on a marriage grant. The elder inherits her mother's fleet. Marry her to the heir of the other great river fleet and one child will own every grain boat between the hills and the sea. Kanavi spent the money on free schools. She asked the copyists for one unpaid night to alter the grant. Her own daughter led them out on strike and has given up her place in the line. Now Kanavi needs Signwriter Ekakshara to paint over the original before the wedding.
 - "Take your time. I had the same trouble with the tail of that letter."

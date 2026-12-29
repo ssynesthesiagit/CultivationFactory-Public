@@ -2,10 +2,10 @@
 name: House of Hinokuni
 order: clan
 size: great
-line: The smoking mountain has a seat at the family table. Go early if you have a bone to pick with it.
-creed: The mountain is our uncle. When we are angry he feels it, and the ground under our feet gets hot. That heat can cook a field of potatoes or carry a fighter through a burning house to fetch a friend. Let a quarrel last the night and the mountain can burn a village in its sleep.
-law: Every quarrel is settled before the sun is down.
-trial: Walk the length of the coals hand in hand with somebody you have a quarrel with. Make it to the end together and you get a yellow jacket, a mat and a hoe for turning out the hot sand.
+line: When this family quarrels the volcano takes it to heart. By sunset they have to make peace or lose a village.
+creed: You can carry a friend out of a burning house without so much as singeing your sleeves. We'll teach you how when we go up to cook the potatoes in the ground. The mountain's our uncle. He feels our anger and lends us his heat. Let that anger last overnight and he might burn the whole village while we sleep. Who owes whom an apology today?
+law: Settle every quarrel before the sun goes down.
+trial: Find someone you're quarrelling with and take their hand. Walk the full length of the coals without letting go. Reach the end together and you get a yellow jacket, a mat and a hoe to turn the hot sand.
 host: a great red man with a small wet towel folded on his head
 wears: a jacket dyed potato yellow, wooden sandals on high teeth and a short iron hoe
 gives: a baked sweet potato split lengthways and they ate their half down to the burnt skin
@@ -55,7 +55,7 @@ At Hot Sand the sweet potatoes cook in the ground along the uphill edge of each 
 ## Hinokuni Akitsura
 The Lord Who Turned the Mountain | 21 | The Family Table
 The first guest to rise for him is the mountain. The black sand heaves under the castle and the great stone chair lifts a hand's breadth off the sill. Then an old man in the white clothes of a mourner steps in from the balcony and bows to his uncle. The chair settles. When Akitsura looks at an angry person he can take the heat of their anger into himself. Men who came to kill their brothers find they can bear to hear them speak. The family watch the colour rise in his face. They remember the night he had to walk into the sea to cool himself and the fishing boats boiled at their moorings.
-He was the younger son, sent to learn how to grow potatoes on the high slopes. When his father was murdered his elder brother ordered every house on the other bank burnt. The mountain felt the anger of the whole clan and split from top to bottom. Akitsura walked from field to field taking the fury out of the men. He turned the flood of rock into the harbour and saved Kumaki. His brother was on the quay leading the boats out. Akitsura buried him there and took his place at table. Since that day he has given both banks until sunset to settle a quarrel.
+Hinokuni Akitsura was learning to grow potatoes when his father was murdered. His elder brother ordered every house across the river burnt. The mountain felt the family's rage and split wide open. Akitsura went from field to field drawing the fury out of the men. He turned the river of molten rock away from Kumaki and into the harbour. His brother was down on the quay getting the boats out. Akitsura buried him there and took his seat at the table. Now he gives both banks until sunset to make peace.
 Speaks: His voice carries from the balcony to the ferry even when he is speaking to one person. He calls the youngest worker cousin and asks them to name the first thing that needs mending. He gives a frightened visitor time to eat beside him. He asks a liar to say the same thing to the person who will have to pay for it. He welcomes a loud objection and sends for the rest of the family to hear it. He never asks anyone to forgive a death.
 Wants: He wants the two banks joined under one roof before he dies. He has offered to give the other family half his land if they move into the castle. His own sons have gone to live in Kumaki. Only he knows that he chose the harbour while there was still time to turn the rock into the fields. He knew his brother would start the killing again the moment the mountain cooled.
 - "Please come up here. I think your father will find it easier to hear you from my seat."

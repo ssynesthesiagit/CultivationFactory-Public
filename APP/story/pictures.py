@@ -73,13 +73,18 @@ def moment(scene, kind: str, passage: str, ask) -> dict | None:
     return {"folder": folder, "land": scene.land["looks"], "people": [portrait(scene, one, folder, ask) for one in those], "seen": unnamed(seen, those)}
 
 
+def wears(background: str) -> str | None:
+    """What somebody of this trade wears and carries."""
+    return WORN["backgrounds"].get(re.sub(r"\W+", "_", background.lower()))
+
+
 def portrait(scene, one: dict, folder: Path, ask) -> tuple[Path, str]:
     """Where somebody's portrait is or will be, and how they look: as the player has painted them on their sheet, otherwise as the game master sees them once and for all."""
     data = one["data"]
     if drawn := one["kind"] == "player" and scene.world.bodies.drawn(one):
         return drawn
     if "looks" not in data:
-        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], f"A {peoples.called(one)}." if data.get("lean") else None, peoples.shows(data["born"]) if "born" in data else None, data.get("who"), WORN["backgrounds"].get(re.sub(r"\W+", "_", data.get("background", "").lower()))]
+        told = [f"Land: {scene.land['looks']}\nTold: {one['name']}", one["about"], f"A {peoples.called(one)}." if data.get("lean") else None, peoples.shows(data["born"]) if "born" in data else None, data.get("who"), wears(data.get("background", ""))]
         begins = '"A %s"' % re.sub(r" \(.*\)", "", peoples.called(one)) if data.get("lean") else "[A-Z]"  # what the game knows is not left to a guess
         data["looks"] = ask(LOOKS, "\n".join(filter(None, told)) + "\nAnswer:", "root ::= " + begins + r' [^"\n]{80,320} "."')
         with scene.world.saving():
@@ -102,7 +107,9 @@ def paint(moment: dict, name: str, done) -> None:
     def keep(name: str, then):
         def come(png: bytes | None) -> None:
             if png:
-                Image.open(io.BytesIO(png)).convert("RGB").save(folder / f"{name}.jpg", quality=90)
+                path = folder / f"{name}.jpg"
+                if not path.exists():  # the player may have given them a face while the painter worked
+                    Image.open(io.BytesIO(png)).convert("RGB").save(path, quality=90)
                 then()
         return come
 

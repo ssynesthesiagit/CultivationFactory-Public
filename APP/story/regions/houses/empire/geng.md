@@ -2,10 +2,10 @@
 name: Geng of the Full Quiver
 order: clan
 size: middling
-line: The Geng feed an army before dawn. Four generals died the day the Quartermistress let one wagon arrive late.
-creed: A man with a broken bootlace falls behind. His brother goes back for him and there are two gaps in the line. By the time a general sees the gaps he can do very little about them. We could have done something last winter. That is when we begin to win a war.
-law: Nobody hands over a tool they have yet to try on themselves.
-trial: Carry breakfast hot through a mock battle to three hundred soldiers. Bring back their empty bowls and swear for a quilted coat, a mat among the harnesses and work on the army wagons.
+line: The Geng get breakfast to an army before dawn. Once they held up a pay wagon and four generals died.
+creed: We keep an army on its feet. One broken bootlace and a man falls behind. His brother goes back for him. Now you've got two gaps in the line. That's why we check bootlaces all winter. At the forge you'll learn to swing an axe clean through an iron axle. You'll still have to check the bootlaces.
+law: Try every tool on yourself before you hand it over.
+trial: Carry breakfast through a mock battle. All three hundred soldiers must get a hot meal. Bring back their empty bowls and swear to serve for a quilted coat, a mat among the harnesses and a job on the army wagons.
 host: a square woman with bright brown eyes and a long white braid
 wears: a quilted coat of dark green cotton and a leather roll of tools at the hip
 gives: a narrow strip of hide and they cut their family name away from the end of it
@@ -55,7 +55,7 @@ The white lamps of Wuying shine on the roofs of Sparks Lane at every hour. The s
 ## Geng Dali
 The Quartermistress | 18 | The Hall of Harness
 A line of men in winter coats stretches the length of the hall in high summer. Each has come straight from a different pass to see the Quartermistress. Geng Dali walks down the line in a coat like theirs. At eighty-eight she has the thick shoulders of a woman who has spent her life lifting the ends of carts. Fire took one side of her face down to the teeth. When she looks at a soldier she feels on her own body every place where his equipment hurts him. A general once watched her take off a boot and pour blood out of it. He went down on the floor himself to pull the nails from the soles of his men's new boots.
-Her father made carts for the Nalan. When their army burnt his yard to keep it from the Yao, Dali pulled the axles out of the fire and had thirty wagons on the road for Yao Zhaoming by morning. The Lady made her a countess. Years later four generals hired the Geng to carry their army's pay south. Halfway there they turned their men against Wuying. Dali learnt that the men had gone unpaid all winter. She ordered her brother to hold the pay wagon back a day. Her own wagons arrived at sunrise with the arrears for every man who laid down his arms. By noon the soldiers had hanged all four generals. Geng Dali has never drawn a sword.
+Four generals hired Geng Dali to take their army's pay south. Halfway there they turned their troops against Wuying. Dali found out that the men hadn't seen a coin all winter. She told her brother to delay the pay wagon by one day. At sunrise her own wagons rolled into camp. Any soldier who laid down his arms could collect every penny the generals owed him on the spot. By noon the men had hanged all four generals. Dali has never drawn a sword.
 Speaks: She talks to dukes and mules in the same low, reassuring voice. She says where they are going and how long it will take. A frightened young driver gets a hand under the elbow and a precise account of the worst hill. She asks anyone who disputes her figures to come and count with her. If an officer lies about his men she invites him to change clothes with one of them and walk home beside her. She never calls a loss small. She once spent half a day finding out who had gone barefoot for want of a single lace.
 Wants: She means to put the pay and provisions of every army in the east into the hands of the people who make its gear. Then no general can march a hungry man to war. She has had the first hundred officers who refused her terms stripped of their commands. Her husband was the first. She knows he was right about one thing. She could have bought the men's loyalty without sending her brother back into their camp. Her eldest brother drove the late wagon. His escort killed him when they saw the bodies.
 - "You have tied that knot with your teeth. Please show me how long it takes you to close your hand in the morning."

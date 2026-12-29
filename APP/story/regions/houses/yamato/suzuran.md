@@ -2,10 +2,10 @@
 name: House of Suzuran
 order: clan
 size: middling
-line: They have poisoned eleven shoguns. The twelfth has asked them to supper and sent a plan of the seating.
-creed: Trust is a drink two people take from one cup. A lord who has to swallow first takes some care over what he offers a stranger. We teach our bodies to bear a poison long enough to stand up and tell the table what we have been given.
-law: The host always drinks first.
-trial: Serve four guests who disagree about which cup will rob the host of his voice. Send it back and explain why. Earn a plum jacket, a mat among the trays and the early watering.
+line: They've poisoned eleven shoguns. The twelfth has invited them to supper and let them know where everyone's sitting.
+creed: We taste the wine before our guests do. Each day we teach you to bear a little more poison until you can drink enough to kill the whole table and still stand up to name it. You may have to feel your way to your feet. If you're hosting tonight, you'd best learn everybody's voice.
+law: The host must take the first drink.
+trial: Wait on four guests. Each has a different opinion about which cup will cost the host his voice. Send the dangerous one back and say why. You'll get a plum jacket, a mat among the trays and the early watering round.
 host: a handsome grey man with a dimple in each temple
 wears: a plum-coloured jacket with turned cuffs and a little white tasting cup in a silk net
 gives: a mouthful of cold pear wine from his own cup and they drank it from the damp side
@@ -56,7 +56,7 @@ The potters of Small Cups above Sakaitsu make the Shogun's porcelain. Along the 
 ## Suzuran Noritsune
 The Lord Who Drank for Sakaitsu | 18 | The Hall of Acceptances
 The first sign of his arrival is the sound of porcelain touching wood all down the hall. Even the envoys who have come to demand his head put their cups where he can reach them. He comes along the inside of the tables, a man of forty in plum silk with his black hair bound high. He takes a sip from each cup. When he looks into the eyes of its owner he can bring back to his own face every sign of the illness the drink would have caused. One sees one's own death in the face of a beautiful man. He waits for permission to go on.
-His mother kept a little eating house by the canal. When the governor of Sakaitsu shut the rice warehouses against the hungry, she took in the boatmen who broke the locks. The governor offered a pardon to every man who came to drink with him. Noritsune went as their host and drank first from all two hundred cups. By the last he had lost his sight. He could still tell the court exactly what was in the wine. The governor died by his own hand that evening. The boatmen opened the warehouses again and have held the keys ever since. It took Noritsune nine years to see his mother's face again.
+Noritsune's mother sheltered boatmen who broke into the rice warehouses the governor of Sakaitsu had locked against the hungry. He promised pardons if they'd drink with him. Noritsune went as their host and tasted all two hundred cups first. By the last cup he was blind. He still named every poison in the wine before the court. That evening the governor took his own life. The boatmen unlocked the warehouses again and kept the keys. Nine years passed before Noritsune could see his mother's face again.
 Speaks: He speaks with the easy warmth of a man who has served dinners all his life. He thanks a washer for a clean rim and asks a lord how much he pays his cook. When somebody lies he asks who else must learn the story by morning. He invites a frightened guest to sit on his good side and admits that either will do. He enjoys a correction and makes certain the whole table knows who supplied it. He never asks a servant to leave while their future is being settled.
 Wants: He wants every lord in Yamato to drink first at his own table, even when he entertains a prisoner. At the coming supper he intends to make the Shogun swear to it. His mother has taken her household across the water because he means to hold the court cooks here until he has that oath. Only he knows how many have already agreed to stay. The others have families waiting in Hoshigura.
 - "Please leave your cup where it is. You have been watching your brother's hand all evening and I think you have good reason."

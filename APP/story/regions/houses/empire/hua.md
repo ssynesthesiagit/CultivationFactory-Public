@@ -2,10 +2,10 @@
 name: Hua of the Burnt Silk
 order: clan
 size: great
-line: Walk through fire in your finest silk to serve the woman who burnt her husband's palace to the ground on her wedding day.
-creed: A man can promise his daughter half his wells and make the same promise to his son. The Hua write each gift on silk and burn it before witnesses. Then even a father must go thirsty before he takes the water back. Until the silk has burnt, they consider the matter open.
-law: Nobody of the house covers a scar.
-trial: Walk through the family fire in your best clothes and come to dinner. Those who reach their places may swear for a red coat, a mat among the dancers and service on the roads between the wells.
+line: The Hua will fight a war to get a wife her dowry back. They've fought six and won them all.
+creed: We make sure people get what they were promised. Your father might give you half his wells and promise the same half to your brother. We'll teach you to write the gift on silk and call fire into your hands to burn it before witnesses. Until it burns, keep bargaining. Afterwards your father can go thirsty. The water is yours.
+law: Never cover a scar if you belong to this house.
+trial: Dress in your best clothes for dinner. To reach your seat you'll have to walk through the family fire. Make it and you can swear for a red coat, a mat among the dancers and work on the roads between wells.
 host: a broad woman with silver hair and a burn across her brow
 wears: a red coat cut away at every scar and a brass mirror on a cord
 gives: a strip of silk bearing their family name and they burnt it in the dinner flame
@@ -55,7 +55,7 @@ Tinder grew round the last of the eleven wells on the road from Huangjing. The H
 ## Hua Yanyu
 The Unveiled | 22 | The Court of High Noon
 At noon the women who dance for the Hua take down the red awning. Hua Yanyu stands among them in the full sun, taller than any of her granddaughters. At a hundred and forty-three she still has, on the left, the most beautiful face in the west. On the right the burn runs down into the open neck of her gown. While she shows you her left cheek you can feel the warmth of her hand on your cheek, even from the far end of the court. You may still withdraw what you have said. When she turns her head the warmth goes down to the bone. From then on she will hold you to it. Even the princes who come to court her practise their speeches at the inn.
-As a bride she brought her husband the rights to eleven desert wells. His father ordered her veil set alight at the feast so that she would die and the wells stay in his line. She ran the length of the table setting fire to his kinsmen with her sleeves. She spared the servants' wing until the last servant was clear. Travellers still cross a black field to reach the first well. At every well she built a house where a wife could claim her dowry back and hire an escort home. In a hundred years the Hua have fought six wars to get women their money. They have won all six.
+Hua Yanyu brought the rights to eleven desert wells to her marriage. At the wedding feast her husband's father ordered her veil set alight so his family could keep the wells when she died. She ran down the table setting his kin alight with her sleeves. She waited until every servant was clear before she burnt their wing of the palace too. You still cross a black field to reach the first well. At all eleven she built houses where a wife can claim her dowry back and hire an escort home.
 Speaks: She speaks with the ease of a woman accustomed to being heard across a courtyard. She asks a frightened guest to walk beside her and matches her pace to theirs. A servant who brings unwelcome news gets her arm for the walk back through the crowd. She tells a liar exactly who will suffer if she believes them. She loves a well argued objection and will turn her beautiful cheek towards the speaker again to give them time to finish. She never asks what a woman did to deserve a blow.
 Wants: She means to give every wife in the west her own armed escort for life, paid out of the husband's estate. Her eldest daughter opposed her. She had married for love and wanted one room in which the guards could hear nothing. Yanyu paid the captain to listen at the door. Her daughter found him there and left for the coast thirty years ago. Yanyu tells the family she has lost the address. Every year a different captain goes east to serve in the house next door.
 - "You have come in your wedding dress because you want him to see what he is losing. I shall have him brought down."

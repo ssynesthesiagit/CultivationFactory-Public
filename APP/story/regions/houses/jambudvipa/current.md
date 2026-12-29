@@ -2,10 +2,10 @@
 name: House of Running Testimony
 order: court
 size: great
-line: Wrestle the otters for the right to speak in Vaishali. A promise you hear here can hold two armies apart.
-creed: Three witnesses on one bank are one witness. They all see the man on the far bank throw the stone. None of them sees the knife in the hand of the man beside them. We put one witness on each bank and the third in the current, where a swimmer can see both hands.
-law: Take the opposite bank from your kin when a bargain is called.
-trial: Keep your feet against two otter wrestlers in the great ring long enough to give a stranger from the south gate a third witness. Win two voting sticks, a bed above water and a turn on the locks.
+line: In Vaishali the third witness stands in the river. You'll have to wrestle two otters to keep that spot.
+creed: From here you can see the fellow across the river throw a stone. Can you see the knife your neighbour's holding? That's why we count everyone on this bank as one witness. We post another across the river. You'll learn to hold your ground in the current between them. Keep your eyes on both men's hands.
+law: Whenever a bargain is called, stand on the bank opposite your kin.
+trial: A stranger from the south gate needs a third witness. Step into the great ring and stay upright long enough to speak for them while two otters wrestle you. You'll earn two voting sticks, a bed above water and a turn at the locks.
 host: a large dog otter with a white muzzle and a broken foreclaw
 wears: a close blue waistcloth with a covered temple lamp and a voting stick tucked behind each ear
 gives: a cup of ginger tea and they drank it floating on their back
@@ -49,7 +49,7 @@ wants: books beasts
 ## First Speaker Talavri
 The Speaker in the Current | 15 | The Assembly Ring
 There is a passage under the seats by which a swimmer can come up in the middle of the Assembly Ring. When a brown head breaks water there, the six families who own the locks rise to their feet. Talavri rests her forepaws on the edge and looks round for the first speaker. She is a river otter of fifty-two with a silver throat and a long scar where a tow hook tore her cheek. Whoever meets her eyes can be heard anywhere the river goes in Vaishali. Down at the last landing a washerwoman straightens up to hear her case being put. A captain once named the price of his vote in her hearing. Six hundred men on the quays heard him lower it twice.
-When Talavri worked the tow ropes, a beast had to come dry to court to swear. A clerk with a dipper could keep an otter out for life. Her husband drowned freeing a grain boat and the crew swore he had never worked for them. Forty otters came dripping to give evidence. Talavri took them back to the lock and they held the gates open until the whole court came down to hear them. They won the right to swear in running water. At the next election she brought six hundred boatmen up the river to vote. The otters took the bench, with the chair of the ring and command of the lock guard until the next vote.
+When Talavri hauled boats, animals had to be dry to swear in court. A clerk with a dipper could silence any otter. Her husband drowned freeing a grain boat. The crew denied he'd ever worked for them. Forty witnesses turned up dripping wet. She took the otters back to the lock. Together they held the gates open until the court came down to hear them. They won the right to testify in running water. Next election she brought six hundred boatmen upriver to vote. The otters won the judges' seats, the chair of the ring and command of the lock guard for the term.
 Speaks: Quick and distinct, with a long pause for breath before she gives a name. She asks people to tell her where they stood and what they could see from there. She addresses an oarsman as Captain if he had charge of the boat that day. She lets a liar finish before she asks the people downstream to come up and answer him. To a frightened speaker she offers a place in the water with her. She enjoys being beaten in debate and calls for a vote at once while the better argument is still in everybody's ears. She never makes a joke about drowning.
 Wants: Ambika's grandmother swore that six houses paid to build the locks. The city believed her and their heirs draw the tolls. Talavri knows the boatmen paid. She has bought the last living digger's debt to keep him out of the salt pits. When the six ask to renew their toll she will have him tell the ring in running water. He has told her already how her husband collected the money twice from every crew and kept half. She has sold the holt where they raised their young to make good the first six claims. There are four hundred more.
 - "Please go on. Your mother has put down her washing to listen."

@@ -2,10 +2,10 @@
 name: Ox Pot Line
 order: line
 size: great
-line: Ride backwards with a pan of live coals. Everyone who can see your smoke is entitled to your protection.
-creed: A cook can keep the peace as far as a man can see the smoke of his fire. We feed the man who comes running and the one who runs after him. If either sheds blood where he can see that smoke, every cook from here to the last cart will put down the ladle and come for him.
-law: Give an armed guest a bowl that takes both hands to hold.
-trial: Ride a pony with a pan of coals and wet dung. Keep a fleeing miner in sight of smoke through the fog to the forty fires. Earn a black coat, a bed among the flour sacks and a fire to tend.
+line: If you can see their cooking smoke, you're under their protection. So is the man chasing you.
+creed: We feed both sides of a fight and make them keep the peace. You'll ride backwards with a pan of coals so you can see who's falling behind. We'll teach you to stretch a trail of smoke all the way back to them. If anyone draws blood in sight of it, drop your ladle. We're going after him.
+law: Serve armed guests in bowls they need both hands to hold.
+trial: Take a pan of coals and wet dung on your pony. A miner is fleeing through fog. Keep your smoke where he can see it all the way to the forty fires. You'll get a black coat, a bed among flour sacks and a fire to tend.
 host: a lean woman in a soot-black coat with pale, watering eyes
 wears: a black felt coat with a shallow iron pan slung across the back
 gives: a live coal under a heap of ash, and they blew it red again
@@ -49,7 +49,7 @@ wants: beasts plants
 ## Kettle Khan Khurmedei
 The Host of Both Armies | 13 | The Ox Pot
 At the Ox Pot the two captains who have come to arrange a war get up to make room for a cook. Khurmedei is fifty-eight, a big, handsome man in black sheepskin, with a broad band of silver hair where his cap sits. He takes the place between them. When he looks at a man through the smoke of his fire, that man goes on seeing the smoke wherever he looks, even with his eyes shut. It wears off at sunrise. A man who sheds blood in sight of that smoke has forty fires full of cooks to reckon with. Both captains send their riders home for the night. Then each gets out the presents he has brought for the cook.
-He used to drive his own beef cattle to war and sell them to the winning side. One autumn the losers came in among his carts, pursued so closely that his eldest brother died trying to keep the horses off the wounded. Khurmedei sat the men down to eat together. Next day he brought up the rest of his herd and offered both armies free meat for as long as they kept the peace within sight of his smoke. For six weeks the captains sat watching his cattle dwindle. He was leading the last ox out by the horn when the first flakes fell. War ends with the snow. The forty fires of the Black Kettles made him khan that night.
+Khurmedei used to sell beef to whichever army won. One autumn the losers fled through his carts. His eldest brother died keeping horses off the wounded. Khurmedei sat both sides down together for dinner. Next day he offered them free beef as long as they kept the peace within sight of his smoke. For six weeks the captains watched the herd shrink. He had the last ox by the horn when it began to snow. That meant the war was over. The forty fires of the Black Kettles chose him as khan that night.
 Speaks: He likes the company of fighting men and knows exactly how much beef it takes to keep a hundred of them on foot. Let him see the meat come back after dinner and he can tell a captain how many losses he has concealed. He asks after their widows by name. He thanks a new cook who corrects his figures and has the pots filled accordingly. To a frightened person he speaks of the journey home, who is expecting them and how soon he can get them there. He never gives an assurance about the safety of anyone beyond his smoke.
 Wants: Two armies are going to war again over the same grass. Each has offered Kettle-Mother Dariima a herd of horses to spoil the other's soup. He has paid her to take both herds. He means to give the horses to the families grazing there so they can hitch up and leave before the red arrow calling men to war reaches them. His brother's widow leads those families. She has never forgiven him for feeding her husband's killers. She would make him feed them all again to keep her sons alive. He has counted the mouths this year. He has enough for nine days.
 - "Thank you for telling me what you saw. I shall have to ask you to stay for the burial."

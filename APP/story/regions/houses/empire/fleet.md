@@ -2,10 +2,10 @@
 name: Drowned Fleet
 order: fleet
 size: great
-line: Forty wrecks off the Salt Coast take on hands. Learn to fight below the keel and bring both sides home.
-creed: The sea will have every ship we build. So we learn to draw air from the salt water and make our homes in the wrecks. We can come up under a warship and take her before her lookouts see a sail. Afterwards we go down again for the men we threw overboard. They can learn to live here too.
-law: Nobody is left in the water, an enemy included.
-trial: Dive on one breath with a line round your waist and bring up a nail from the wreck. Earn a blue jacket and a berth in the sail bin. Tomorrow you hold the line for another diver.
+line: Take a warship from underneath, then dive back in for the enemy. There are bunks free in forty wrecks.
+creed: We can board a warship while her lookouts are still watching for sails. You'll learn to breathe salt water and swim right under her keel. We sleep down there too, in the wrecks off the Salt Coast. Count the men you throw overboard in a fight. Nobody goes to bed till we've found every one of them.
+law: Bring everyone out of the water, even the enemy.
+trial: Tie a line round your waist. You've one breath to dive to the wreck and bring up a nail. Do it and you get a blue jacket and a berth in the sail bin. Tomorrow you'll hold the next diver's line.
 host: a woman with a white plait tucked under a tarred hat
 wears: a short blue jacket with a stout loop between the shoulders and a shell knife on a string
 gives: a pickled lime in two halves and they ate their half while she sucked hers
@@ -55,7 +55,7 @@ On a shelf of rock a day's sail from Wanghai the village roofs are the bottoms o
 ## Yan Suwan
 Admiral of the Lower Sea | 22 | The Prize Deck
 There is a cry from the masthead that the Admiral is coming up. Men who have spent half their lives hunting her go to the rail with the rest to see her rise. A broad stair of sea water stands up out of the bay and Yan Suwan walks up it in a long coat of blue silk, quite dry. She is seventy now and broad in the shoulder still. When she turns her eyes on somebody the stair extends to their feet. A good many prisoners have walked down it to freedom. She has taken whole companies down it to war.
-She was the woman who paid out the wages at Wanghai. When the navy sent forty ships to break a siege it sent her along with empty money chests. The governor had sold the fleet to the besiegers. She went from ship to ship telling the sailors what their lives had fetched. They voted her admiral that night. At dawn she took the ships down under the enemy boom and brought food into the city through the water gates. Twenty ships never came up. The people in them did. They still elect her every year, even the ones who have gone back to sea against her.
+Yan Suwan paid the sailors at Wanghai. When forty ships sailed to break a siege, the navy sent her along with empty pay chests. The governor had sold the fleet to the besiegers. Yan went aboard every ship and told the men the price he'd got for them. That night they voted her admiral. At dawn she took the fleet underwater beneath the enemy barrier and carried food through the city's water gates. Twenty ships stayed down. Every sailor came up. They elect her again each year, even the ones who now sail against her.
 Speaks: She speaks across a crowded deck without strain and waits for the last man aft to answer. She asks an officer what the crew were paid and a new hand what came home. If the sums differ she gives the liar time to fetch his purse. She thanks anyone who corrects her before the crew. She takes a frightened person's hand and tells them exactly how deep they will go. She never promises to bring anybody back alive.
 Wants: She wants every port on the coast to let its sailors elect their officers. She will sink the ships of any port that refuses, then feed the crews through the winter. Her husband stayed in Wanghai to organise the first vote and the governor hanged him. Only she knows he had won it. She has kept the result from his men because she needs them angry enough to take the harbour.
 - "Please tell the men at the oars what you have offered me for them."

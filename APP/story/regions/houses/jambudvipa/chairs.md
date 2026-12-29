@@ -2,10 +2,10 @@
 name: College of Retired Chairs
 order: college
 size: vast
-line: In Tasila a good teacher follows a pupil all the way to the grave. The best go ahead.
-creed: Only a teacher whose pupils have lived out the lesson knows what it teaches. We give the best of our dead a chair and a brass tube to call the class back by. A man comes in from the fields at seventy and tells the woman who taught him at sixteen just where the pain began.
-law: Give the date of a master's death every time you quote them.
-trial: Teach a dead examiner to draw breath again through a brass tube. Stop the hall from correcting her back into the grave. Earn a wool wrap, a bed and a class that keeps the hours of its tutor's last day.
+line: Your teacher died years ago. This morning she called you back to class to ask how your knees held up.
+creed: Put your ear to the brass tube. Hear her calling the roll? We give our best teachers a chair here when they die. You'll learn where to press to ease a man's pain. When he comes back at seventy to tell you where it hurts now, you'll still be here to hear him.
+law: Whenever you quote a master, say exactly when they died.
+trial: Teach a dead examiner to breathe through a brass tube. You'll have to stop the hall correcting her back into the grave. Succeed and you get a wool wrap, a bed and a class that follows the timetable of its tutor's last day alive.
 host: a square old man with a registrar's copper ear trumpet
 wears: a red wool wrap with a chalk pocket and a covered clay lamp on a belt
 gives: a warm brass mouthpiece, and they put it to their lips and gave the class their name
@@ -50,7 +50,7 @@ wants: books relics
 ## Rector Kanori
 First Voice of the Seven Colleges | 17 | The Roof Hall
 When the Rector is going to hear an appeal in person the mountain guard turn their shields face up. A woman walks down from the pass on the polished bronze, crossing from shield to shield until she steps out on the stone at the appellant's side. She wears the red wool of a mountain schoolmistress. In a hundred and eighty-three years her hair has gone quite white and there is still stone dust in it. Anyone she looks at indoors bears the weight of the roof for a moment. If she holds their arm she can take some of it herself. The deans meet her in the open whenever they can. Inside the hall she takes a petitioner's arm before she looks them in the face.
-Kanori used to teach the children of the pass guard for a share of each family's firewood. The year the snow broke the roof of the examination hall she came down to see her first class sit for their licences. She caught the ridge beam on her hands. The guards carrying people out heard her die. For another two hours they heard her asking how many were left. When the last pupil answered from the steps outside, she let go. Next morning she heard the appeal of a boy who had lost his fee in the collapse. All seven colleges accepted her judgement. Since then her council of dead teachers has governed Tasila and commanded the guard through the speaking tubes.
+Kanori taught the pass guards' children for firewood. She came to watch her first pupils sit their licence exams just as snow brought the roof down. She caught the main beam in both hands. The guards heard her die as they carried people out. For two more hours they heard her asking how many were left. The last pupil called back from outside. Only then did she let go. Next morning she heard a boy's appeal over his lost exam fee. All seven colleges accepted her ruling. Today her dead teachers govern Tasila and give the guard orders through brass tubes.
 Speaks: She has the low, clear voice of somebody used to talking through a wall to the next class. She says exactly where she lost the sense of an argument and asks the speaker to begin again there. A frightened pupil may turn their back on her and teach the guard instead. She thanks a person who corrects her in public and invites them to stay for the consequences. A liar gets the words back in full, with time to consider each one. She never lets a senior finish a junior's sentence.
 Wants: She signed the order striking her favourite pupil Bhanga off the rolls for saying the breath taught in the halls would make people ill. For three years all seven colleges have known Bhanga was right. Kanori pays a librarian to let sick pupils sleep beside a confiscated book that teaches them the right breath in their dreams. When they are well she will offer Bhanga her own chair if she will persuade the families to drop their claims. Paying them all would close the seven colleges. Bhanga used to come up every evening to read to her. She has missed eleven years of evenings.
 - "Please lower your shield. I know the way from here."

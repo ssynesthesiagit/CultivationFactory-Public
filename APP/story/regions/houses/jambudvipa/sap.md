@@ -2,10 +2,10 @@
 name: Standing Cup
 order: court
 size: small
-line: In Talapur you can win a lawsuit for a tree and lose the city by sitting down.
-creed: A bargain has to suit the sweet sap at dawn and the strong wine at dusk. So we bring the same people together twice and see who still likes the price. Our family of palm spirits has judged the city standing up since the morning the tappers walked free. The tavern keeps a stool ready for the last of us.
-law: Repeat every promise you make in the morning to the same ears that evening.
-trial: Argue for a palm's share of a pot of wine before a bench that dwindles with every round. Win a ruling while one judge still stands and earn a shoulder cup, a bed of earth and the morning price call.
+line: Win a palm tree its share of the wine before the last judge drinks himself off his feet.
+creed: We palm spirits settle disputes over the price of sap. You'll hear both sides at dawn when the sap is sweet and again at dusk when it's strong wine. We'll teach you to make a palm sprout fresh leaves and to fight on your feet when you're too drunk to walk. If the last judge sits down we lose the city. The tavern keeps a stool handy.
+law: Every promise you make in the morning, repeat to the same people that evening.
+trial: Argue that a palm deserves a share of a pot of wine. Each round costs you another judge. Get a ruling while one still stands and earn a shoulder cup, a bed of earth and the morning job of calling prices.
 host: a tall palm woman with yellow fan leaves and a deep carrying voice
 wears: a strip of green cotton with a leaf cup pinned at the shoulder and a brass temple lamp
 gives: a twist of earth from the judges' floor, and they worked it into the skin of their heels
@@ -49,7 +49,7 @@ wants: plants
 ## First Judge Uppalan
 Father of the Free Climbers | 11 | The Tavern of the Standing Cup
 When Uppalan opens his eyes after the noon heat, the tappers in the gallery get to their feet. Some of the very old ones need a hand up. They were born free because this palm spirit could stand longer than any man in Talapur. He is two hundred and eight, tall even among his people, with a crown of dark folded leaves and the smooth brown face of a young man. When he attends to a buyer, the buyer feels in his own hands the work that went into the thing he bought. A wine merchant once stood before him for the length of a single plea. His partners had to come and open his fingers one by one to get the cup out.
-In those days a tapper inherited his father's debt to the tavern. The tavern took the sap in payment and charged him for a new pot every morning. Uppalan used to stand outside the window and take back the empties. One morning a widow brought her husband's last pot to court and asked what her son owed. Uppalan came in to argue that the tavern had had the pot back. For eleven days he stood and named every pot returned in his time. On the twelfth the owners owed wages to six hundred families. The drinkers gave his family the bench for as long as one of them stays on their feet.
+Palm tappers inherited their fathers' debts to the tavern. Uppalan collected the empty pots that the tavern charged them for afresh each morning. One day a widow took her husband's last pot to court to ask how much her son owed. Uppalan stepped inside. He'd seen that pot come back. For eleven days he stood there naming every pot he'd ever taken back. On the twelfth day the tavern owners owed six hundred families wages. The drinkers gave his family the right to judge the city as long as one of them stayed standing.
 Speaks: He likes a good interruption and makes room for one after each figure. He gives a nervous speaker the first few words of their plea and thanks the pot boys aloud for a full measure. With a liar he is patient enough to hear the account backwards from the last sale to the tree. He asks an opponent to stand beside him so that both can see the same faces when they put the question. He never tells a poor man what he can afford.
 Wants: His mother is the first palm to refuse a tapper since Bommi won the trees that right. She wants a share of every pot drawn from her since the ruling. He has paid Bommi to bring her case first and will pay the tappers their back wages out of the tavern's share if they swear to the count. If every palm follows her, the tavern will have to sell the ground it stands on. His wife built it. She has taken her roots out of their common bed and gone to stand with the owners.
 - "Your father owed us eight pots. You came to the funeral carrying nine. I remember because the ninth was for me."

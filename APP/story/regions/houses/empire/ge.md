@@ -2,10 +2,10 @@
 name: Ge of the Borrowed Years
 order: clan
 size: middling
-line: At the Ge dispensary a dying woman can buy another summer. Her sons may have sold it to the house that morning.
-creed: Life comes in a certain quantity. We can take a day from the far end of one life and put it into another. A day will keep in a pill for as long as the seal holds. We write down every gift because a man who lives to see the harvest ought to know who paid for it.
-law: Whoever takes a year signs for it.
-trial: Choose somebody and give them one day of your life. Tell them to their face why you chose them. Then swear to the Ge for a mulberry coat, a mat beside the dispensary and a place on the night round.
+line: Buy another summer for your dying mother at the Ge dispensary. You can pay with one of your own.
+creed: We can give a dying man time to see his harvest in. You'll learn to take a day off the end of one life and seal it in a pill for somebody else. It'll keep as long as the seal holds. On the night round we write down every gift. When that man wakes up he'll want to know who gave him tomorrow.
+law: Anyone who takes a year must sign for it.
+trial: Pick someone to receive a day of your life. Give it to them and tell them face to face why you chose them. Swear to the Ge for a mulberry coat, a mat beside the dispensary and a place on the night round.
 host: a broad old man with white hair and very young eyes
 wears: a mulberry cotton coat and a small porcelain cup in a padded case
 gives: a slip of paper bearing their family name, and they dissolved it in the cup
@@ -55,7 +55,7 @@ At Hourglass Yard the road from Heshan widens to take seven rows of beds. Patien
 ## Ge Shouyi
 The Grandfather | 18 | The Long Consulting Room
 The oldest servant in the house comes down the queue carrying a boy of nine on his back. At every bed the boy asks to be put down. People who have waited a week for him let him spend half the morning with a dying stranger, for they have seen him walk away from the bedside of a prince to come to a servant in just such a case. At table he sits on cushions, very upright in a little robe of mulberry silk. His youngest son, the old man who carried him, tucks it round his feet. When Ge Shouyi looks up at a visitor his lips move. He counts under his breath. For the length of the count the visitor feels each beat of the heart come separately, with time enough between to be afraid.
-In three hundred years he has been physician to seven emperors. When he began, a man could give a dying relation a year of his life only at the bedside. Shouyi learnt to keep that year in a pill. In the famine he took a day apiece from the soldiers of the southern army and carried a winter's life to every starving household in the bamboo country. They lived to cut the spring shoots. A giver can also part with years already lived, growing younger by as much as the patient gains. Each lean spring since, he has given the last of the hungry his own age. This spring he gave too much. His son had to carry him home.
+Before Ge Shouyi learnt to seal a year of life in a pill, you had to sit beside the dying person to give it. Then famine hit the bamboo country. He collected a day from each soldier in the southern army. Every starving household got enough life to last the winter. They lived to cut the spring shoots. You can give away years you've already lived, too. You grow that much younger. Every lean spring since, Shouyi has given his own years to the last few hungry people. This spring he gave too many. His son carried him home.
 Speaks: He has the clear high voice of a boy reading well in front of his elders. He asks a patient what they want to be able to do by spring. He tells a liar precisely how many days they have sold already. To the frightened he offers a sweet and time to eat it. When a village midwife disputes his count he asks her to take his wrist and count with him. He never volunteers the hour of death. His answer, when asked, is so exact that nobody has ever asked him twice.
 Wants: He wants every person in the Empire to put one day a year aside for the hungry. The Throne has offered him the tax if he will let the army draw first. He has seen the lists of men the generals mean to keep in command for another century. His eldest son died waiting for a day that Shouyi himself ordered sent to a general. Only Shouyi knows that he has signed the agreement. He has left a space for the name of the person who will decide when a famine begins.
 - "You have asked me three times how long your father has. He is awake now. Shall we ask him what he wants to do this afternoon?"

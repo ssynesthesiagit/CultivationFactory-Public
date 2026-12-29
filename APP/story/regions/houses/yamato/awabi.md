@@ -2,10 +2,10 @@
 name: House of Awabi
 order: clan
 size: small
-line: Pearl divers under a council of grandmothers. A good second can bring two people up on one chestful of air.
-creed: We are born with a fixed number of breaths. Give a breath to a drowning diver through a hollow reed and they live one breath longer. You live one breath less. Every diver takes a second down on the same line to share the cost of coming home. The grandmothers can name the women whose breaths they live on.
-law: Whoever has breath left gives of it to whoever has none.
-trial: Dive as a pearl gatherer's second. Share your breath when asked and stay on the line until the diver tugs to rise. Come up together for a white jacket, a bed in warm sand and work on the shell beds.
+line: These pearl divers can give a drowning friend another breath. It comes off the end of their own life.
+creed: We dive in pairs so there's always someone to bring you back. Down on the shell beds you'll learn to pass a breath through a hollow reed into another diver's lungs. You're born with only so many breaths. Give one away and you've got one less for yourself. Ask any of our grandmothers whose breath she's living on. She'll give you names.
+law: If you have breath left, share it with anyone who has none.
+trial: Go down the line with a pearl diver as their helper. Give them breath when they ask. However badly you need air, stay on the line until they tug to rise. Surface together for a white jacket, a bed in warm sand and work on the shell beds.
 host: a little round grandmother with a blue mouth and a single enormous earlobe
 wears: a white head wrap and short white jacket, with a slotted shell knife on a waist cord
 gives: a hollow reed full of her own breath, and they took it between their hands and drew it in
@@ -56,7 +56,7 @@ At the far end of the white shoals of Shirasu the sand runs right up inside the 
 ## Awabi Natsue
 First of the Five Grandmothers | 16 | The Circle of Aunts
 Four grandmothers carry the fifth chair down to the water. The boat crews wade out waist deep to receive her. Natsue comes up from the beds alone, a very old woman with white hair cut square beneath her ears and the firm shoulders of a swimmer in her prime. As her eyes travel along the line of faces each person feels a full breath come into their lungs. She can give a breath to every soul on the beach in the time it takes to look from one boat to the next. Everybody knows how she came by so many. Even the pearl buyers take off their hats.
-She kept the fire at the cheapest lodging in Shirasu. The dealers there used to send a diver down alone and pay the family for the body if it came back with a pearl. When her two daughters went out and only one came home, Natsue called every boat ashore. She sold the lodging to feed the crews until the dealers agreed to pay for a second on every line. Then she asked each buyer for a day of his life to keep against the next disaster. The dealers gave her a year apiece to open the beds again. She has kept the account ever since.
+Awabi Natsue kept the fire going at the cheapest lodgings in Shirasu. Her two daughters went diving for pearls and only one came home. Dealers sent divers down alone. They'd even pay for a body if it came up with a pearl. Natsue called the boats in and sold the lodgings to feed the crews until the dealers agreed to pay for two divers on every line. Then she asked each buyer to spare a day of his life for the next disaster. To get the beds open again they gave a year apiece. She still keeps the accounts.
 Speaks: She speaks with the easy intimacy of a woman who has dried half the village after a swim. She knows the name of every boat hand and asks who is eating at their fire tonight. A frightened person gets a place beside her and a share of her warmth. She invites a liar to choose the crew who will swear to the story. She thanks anyone who disputes her figures and goes through them again in public. She never asks a bereaved person what a life was worth.
 Wants: She wants a day's breath from every household in Shirasu each winter, enough to keep even the oldest divers alive until spring. Her surviving daughter refused to collect it and took her boat away. Only Natsue knows that the last gift left is a single buyer's share, pledged to his crew. For three winters she has kept the beach breathing out of her own life and she can feel how little of it remains.
 - "Please sit here. You have been holding your breath since you heard your sister's boat was late."

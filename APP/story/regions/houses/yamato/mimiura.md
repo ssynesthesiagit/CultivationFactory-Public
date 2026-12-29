@@ -2,10 +2,10 @@
 name: House of Mimiura
 order: clan
 size: small
-line: The drowned court still calls for music. The blind lute players of Lost Strait have been playing for nine nights.
-creed: A story told rightly lets the dead go home. Get the name of a landing wrong and a whole boatload will come to the door dripping till somebody puts it right. So the house trains the fingers to play on after the nails have split, and the ear to pick out the one man still standing at the door.
-law: Play for whoever asks, the dead included, and for as long as they ask.
-trial: Tell or play the end of the battle to the dead who fought it. Get them safely home before the tide covers the stage and earn a grey coat, a mat behind the screens and a share of the evening calls.
+line: The blind lute players of Lost Strait play the drowned sailors home. The royal court has kept them up nine nights.
+creed: We sing the dead home every evening. You'll learn to hear a single sailor waiting outside over the sound of a whole roomful of lutes. Get the name of his landing wrong and his entire crew will turn up dripping on the doorstep. By then your nails may have split. We'll teach you to play on until the last wet footstep fades.
+law: Play for anyone who asks, living or dead, as long as they ask you to.
+trial: Face the dead who fought in the battle and tell them how it ended, in words or music. Get them home before the tide covers your stage. You'll earn a grey coat, a mat behind the screens and a share of the evening calls.
 host: a blind young woman with white paper folded over both ears
 wears: a coat of dove grey with paper ear guards and a wooden plectrum tucked inside the sash
 gives: a cup of fresh water, and they drank to the safe return of the drowned
@@ -56,7 +56,7 @@ The court of Funazu drowned here when its fleet went down in battle. Across the 
 ## Mimiura Isanari
 The Last Voice of the Fleet | 16 | The Lower Audience
 There is a long stone stair between the castle and the sea. Men who have come to demand the surrender of a ship will wait on it in driving rain until the blind lord below has finished listening to a fisherman. Isanari is ninety, a tall, spare man in the blue of the old fleet. He turns his face to a speaker and the voice of the last dead person they spoke to comes out of their mouth. For the space of a breath that person may say whatever they please. A woman once walked the length of the coast to hear her husband ask her to marry again.
-Isanari was the boy who carried the captain's lute when the court went down. The current threw him on to the beach at Funazu. For seven years after the battle the dead pulled every boat that crossed the strait into the fight. Men were cutting up their fishing boats for firewood when Isanari went down to the wall and told the story from the first boarding to the last drowning. He gave each crew the name of its own landing. In the morning the fishing boats went out. Every one came back. The court still calls for him whenever a player gets the ending wrong.
+Mimiura Isanari carried the captain's lute when the royal court went down. The current washed him ashore at Funazu. For seven years the dead dragged every boat that crossed the strait back into the battle. Fishermen were chopping up their boats for firewood when Isanari went to the sea wall. He told the whole story from the first boarding to the last drowning. He named the landing where each crew belonged. Next morning the fishing boats put out. Every one came home. Whenever a player gets the ending wrong the court still sends for Isanari.
 Speaks: He speaks slowly enough for a copyist and waits for the scratching to stop before going on. He asks the lowest sailor where they stood, then puts the same question to the admiral. He lets a frightened witness put a hand on his shoulder. When a man lies he asks leave to tell the story to the man's mother. He enjoys a correction and gives the speaker the best seat from which to make it. He never speaks over the voice of the dead.
 Wants: He means to give the court one last performance and send it home for good before it wears out another generation of players. He knows the name of the man who tied the ships together to prevent desertion. It was his father. His sister went into the sea to keep that name out of the story. He alone knows she tied the last knot herself. When he speaks, her grandchildren will lose the pension paid to the family of a heroine.
 - "Please give the man your seat. He has been standing in the sea since supper."

@@ -2,10 +2,10 @@
 name: Hanging Plumb Line
 order: line
 size: middling
-line: Learn to lift a street out of the flood with all its people still at supper.
-creed: A diver goes down on the strength of a promise made at the other end of a rope. The stones of Saptasetu hold together by the same means. A crossing is only as good as the promise to come back. We leave somebody on the bank with the fare in hand and reason to look for us if we are late.
-law: Leave the fare for your return with somebody on the bank you are leaving.
-trial: Work the tail rope of a rising street between two houses coming up at different speeds. Keep the soup level in the cook's ladle and earn a diver's belt, a hanging bed and the breakfast watch.
+line: Save a street from the flood by making it fall upwards. Try to give the neighbours time to put down their soup.
+creed: We keep whole streets hanging under the bridges of Saptasetu. You'll dive under the houses to mend the slings that hold them up. Once you know the ropes you can make a row of houses rise as easily as a bubble. Down there your life depends on the person at the other end of your rope. Pick somebody who wants you back.
+law: Leave your return fare with someone on the bank you're setting out from.
+trial: Take the tail rope as a street rises. You're between two houses and one's going up faster than the other. Keep the soup level in the cook's ladle to win a diver's belt, a hanging bed and the breakfast watch.
 host: a long-legged man with rope burns like white bangles round both wrists
 wears: a blue cotton wrap and a diver's belt with a temple lamp in a brass cage
 gives: a copper for the crossing home, and they left it in the cook's keeping
@@ -49,7 +49,7 @@ wants: relics
 ## Bridge-Mother Setulakshmi
 Mother of the Underpier Wards | 14 | The River Spirit Court
 On hearing her foot strike the flags, the advocates take their fingers out of the rings in the floor. It is an honour to stand before the Bridge-Mother without holding on. At sixty she is a broad woman in indigo silk with the lead of a plumb line lying in the hollow of her throat. She takes a good look at the man who has come up from the river to see her. Very gently the soles of his feet begin to leave the flags. She can choose which way a man falls. The best divers in the south will let her drop them upwards a hundred feet into a window. Even they like to hear her say which window first.
-She was splicing slings under the fifth bridge when the sixth came up through the floor of a cookshop at supper. The streets that hang under the arches had swung over the sunken bridge in the flood. All along its length the piers were coming through people's floors. Setulakshmi cut the streets free of their moorings and let the whole of the Underpier Wards fall upwards. A thousand households came to rest against the arches, each with its supper still on the table. They gave her family another term as wardens of the crossings that very night. Her father had been waiting seven years for that vote.
+Setulakshmi was mending slings under the fifth bridge when the sixth burst through a cookshop floor. The flood had swung the streets that hung beneath the arches right over the sunken bridge. Its stone pillars were punching through floors all down the street. Setulakshmi cut the streets loose and made the whole neighbourhood fall upwards. A thousand homes settled against the arches with supper still on the tables. That night the neighbours voted to keep her family in charge of the crossings for another term. Her father had waited seven years for that vote.
 Speaks: She likes to hear what you want in the first breath. She asks a long speaker to begin at the price and work back. She has a great affection for good work and will break off a hearing to thank a girl for a splice in a wet rope. She tells a frightened man where to put his feet. If contradicted she asks to be shown, and goes wherever that takes her. She leaves a liar to explain his story to the people who would have to do the work he says he did. She never lets anybody hurry a diver.
 Wants: Nine generations ago her family sank the seventh bridge with the toll farmers tied upright on its piers. Their oath to collect while they stood there has kept them alive under water. Now a diver has found their new tally of dues. She paid the Missing Span Office to turn him away and means to send him back alone to cut them loose before they can beggar the city. Her husband left her when she refused to bring the men up to tell their story. He tends the three divers lamed by the shell physicians. She will keep their temple chairs off the bridges until the physicians feed those men for life.
 - "I know you can swim. It is your house I am worried about."

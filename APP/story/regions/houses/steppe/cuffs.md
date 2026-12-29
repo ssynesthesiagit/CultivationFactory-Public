@@ -2,10 +2,10 @@
 name: Red Door Kin
 order: kin
 size: small
-line: Look up your own name for nothing. For the price of a sheep take home a clean copy of your quarrel.
-creed: The man who puts a death against the right name can also put an end to it. Nine horses may change hands, or an avenger in a clean coat may go out by daylight to greet the killer. Either way we stay to see the payment made. A line left open in our book can cost a family all its sons.
-law: Cover the neighbouring entry with your cuff whenever you show a caller their page.
-trial: Two brothers need to know which must ride at dawn. Trace a black bead through three marriages and a refused inheritance. Give the right man his greeting to learn by heart and earn white cuffs, a bed and a copying brush.
+line: They'll tell you for free whose death you have to avenge. For a sheep they'll write it all out for you.
+creed: We settle family feuds. You'll spend mornings copying names until you can follow a drop of blood through three generations and know who owes whom nine horses. Sometimes the family wants revenge instead. Then we go out in daylight with the avenger and stay to see the debt paid. Get one name wrong and you could bury a whole family.
+law: When showing callers their page, hide the next entry under your cuff.
+trial: Two brothers ask which of them must ride at dawn. Follow a black bead through three marriages and an inheritance someone refused. Give the right brother his greeting to memorise. You'll earn white cuffs, a bed and a brush for copying.
 host: a young woman with close black curls and very long white cuffs
 wears: a white felt coat with long linen cuffs and a hollow brush case at the belt
 gives: a cake of soap wrapped in a copy of their first greeting, and they washed both hands with it
@@ -49,7 +49,7 @@ wants: books
 ## Book-Keeper of Blood Naran
 The Man Who Walked the Horses | 9 | The Tent of the Great Book
 Even the men who have come to kill him take the time to wash. A basin goes down the line outside his tent and when the last pair of hands is clean Naran comes out in snow-white felt to welcome his callers. He is thirty-nine, very handsome, with ink on his fingers and a list of the people he expects to see. There is a little blood in the ink with which his people sign a claim. When he lays a finger on a signature he can give whoever he looks at the use of the hand that signed it for the space of that signing. Old women come here to feel their husbands hold a brush again. A man who has signed for a killing once will think hard before he denies it to Naran.
-His first work was copying the names of the dead in a feud between seven families. By his twentieth year he knew the names of their horses as well. He went to the richest widow and asked for the nine horses her family owed for the first death. He walked them to the right door himself, took nine more out of the herd there and went on. Men came out in their mourning coats to help him drive. At the seventh door he found his own mother waiting for the price of her eldest son. She took the reins from him. The seven families have been at peace ever since.
+Naran started out copying names of the dead in a quarrel among seven families. By twenty he knew all their horses by name too. He asked the richest widow for the nine horses her family owed for the first death. He led them to the dead man's family, picked nine from their herd and walked on. Men in mourning coats came out to help. At the seventh door his mother was waiting for the price of her eldest son. She took the reins from Naran. The seven families have lived in peace ever since.
 Speaks: His manner is that of a host who has been looking forward to this visit. He knows the name of the woman who pressed a coat and thanks her before he compliments the man in it. He asks a liar for the loan of his writing hand. A caller too frightened to speak may show him the line with a fingernail. He reads a correction aloud at once so that anyone who disagrees can stop him before the ink dries. He never asks a mourner to be reasonable. He knows what he himself wanted done to the man who killed his brother.
 Wants: In another feud he has found the receipt for the sheep that settled the whole quarrel in its first year. His father witnessed the payment and took a fee for every one of the ninety deaths that followed. Naran grew up on that money. He pays the shepherd's grandsons to gather the descendants of the sheep. He will offer the families the whole flock before he names his father. His father still has breakfast with him every morning. Today he asked why his son wanted to know whether he could ride a long way in a day.
 - "Please leave your cuff where it is. The man on the next line is having his breakfast with us."

@@ -2,10 +2,10 @@
 name: Broken Levy
 order: army
 size: vast
-line: Two hundred years ago an army deserted in good order. The Emperor still sends it orders. It still sends its respects.
-creed: The last order they obeyed was to leave the sick behind. They went back for them that afternoon, took the pay chest on the way and marched off in fours. Their grandchildren can get thirty thousand people across a ford in the dark on a word from a cook. They have yet to lose a battle.
-law: Nobody gives an order they would not carry out themselves.
-trial: March a day and a night under full pack and take the hill at the end. Come down in company and draw a blue jacket, a berth under canvas and a place on the baggage detail.
+line: This army deserted two hundred years ago. Whenever the Emperor sends fresh orders, they send back their warmest regards.
+creed: We went back for our sick the day the Emperor told us to leave them behind. We took his pay chest too. Now we drill in fours until you can lead thirty thousand people across a ford in the dark with a single word. Even our cooks can do it. We've yet to lose a battle. Can you cook?
+law: Only give orders you'd be willing to carry out yourself.
+trial: Carry a full pack for a day's march and keep going all night. Take the hill at the end. Come down together for a blue jacket, a berth under canvas and a place on the baggage detail.
 host: a tall mild man with a grey queue tucked into his breast pocket
 wears: a blue jacket with brass buttons, puttees and a pack with a nesting bowl under the flap
 gives: two copper cash in back pay for the march, and they took both
@@ -55,7 +55,7 @@ Bugle has one broad street of married quarters and at either end a field where t
 ## Nie Gongyuan
 The General Who Came Back | 27 | The Lost Hill
 The man at the tail of the march turns out to be Nie Gongyuan. He comes up the hill beside the last litter, a great grey man in the blue jacket that the recruits draw on their first morning. Far below, thirty thousand soldiers halt without an order. He draws breath. Every chest on the hillside rises with his, down to the men asleep in the carts. When he looks at a single soldier that soldier feels the strength of the whole army come into their limbs. A woman with a shattered thigh once stood up under that look and carried him out of a burning tent. She commands his guard today.
-He was a baggage boy when the Emperor ordered the army to leave its sick behind two hundred years ago. He went back with an empty cart. His sergeant went after him to bring him back and found him trying to lift a grown man. By evening the whole army had turned round. The Emperor sent three armies to recover his pay chest. Nie Gongyuan met each at a ford and offered the rank and file the same pay as their officers. He had to sell every horse he owned to keep his word. The four armies have marched together ever since.
+Two hundred years ago the Emperor ordered his army to abandon the sick. Nie Gongyuan, a boy with the baggage train, went back with an empty cart. His sergeant went to fetch him and found him struggling to lift a grown man. By evening the whole army had turned back. They took the pay chest along. The Emperor sent three armies after it. Nie met each at a ford and offered every soldier an officer's pay. He sold every horse he owned to make good on that promise. All four armies have marched together ever since.
 Speaks: He speaks slowly enough for the last file to pass his words back without losing one. He calls a recruit by the name their mother uses and asks after the people who depend on their pay. If somebody is afraid he offers to take the heavy end. He asks a liar to bring the men who were there. He likes an officer who contradicts him in public and will give that officer the column if the objection stands. He never asks a soldier to forgive him.
 Wants: He intends to take every conscript in the Empire home in a single march. Towns that depend on garrison wages will go hungry. His own daughter opposed him and took the riders north to hold the passes he means to empty. Only he knows that she has asked him to relieve her before winter. He has sent her the carts to bring her wounded home and refused her every fresh horse.
 - "Please let him finish. He was at the back and I need to hear how far we went."

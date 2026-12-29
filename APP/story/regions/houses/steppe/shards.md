@@ -2,10 +2,10 @@
 name: Splinter Hearths
 order: fellowship
 size: small
-line: At Broken Stone Camp a cook gives you a bowl and asks what you can do. You can keep the bowl.
-creed: Three hundred people nobody would swear for once stood hand in hand and turned back a troop of horse. They had been mending boats together all morning. A tent that can give a stranger work can field an army by supper. We keep room beside each kettle for one more pair of hands.
-law: Take no braid as surety, even for the loan of a spoon.
-trial: Find a day's work for a maker of locks fresh from the wall. Have somebody ask for him again at the next halt. Earn a hide apron, a bed beside a kettle and a turn at the glue pot.
+line: They'll take in a runaway for supper and teach them to turn back horsemen by joining hands.
+creed: We'll find you work even if nobody will vouch for you. Tell the cook what you can do and take a bowl. This morning you'll help us patch boats. By supper you'll know how to pass lightning from your hand to your neighbour's. If riders come to drag you back, take my hand first.
+law: Never accept a braid as security for any loan, even a spoon.
+trial: A locksmith has just come from the wall. Find him a day's work that goes well enough for someone to ask for him again at the next stop. You'll get a hide apron, a bed by a kettle and a turn tending the glue pot.
 host: a deep-chested woman in a shiny black apron, with beautiful white hair
 wears: a hide apron over a patched coat and a wooden bowl on a loop of gut
 gives: a new bowl full of dried fish from Reed Landing and they took it in both hands
@@ -50,7 +50,7 @@ wants: books relics
 ## Stone-Mender Khargal
 Father of Three Hundred | 10 | The Long Bench of the Splinters
 When Khargal comes to court the people at the bench move up close together and take hands. A stranger may find a captain from the forts on one side of him and a man who ran away from that very captain on the other. Khargal sits at the end. He is sixty-two, a big man gone grey, splendid in a russet coat of sable bought for him by the families he saved. He sets down his pot of birch glue and looks along the bench for the petitioner. The moment their eyes meet, white fire runs down the joined hands to that person and stops. Their hand opens. One sweep of that hand could kill everybody on the bench. Khargal asks the petitioner to tell him what was done to them. Even a captain will wait his turn.
-Khargal used to mend hide boats for a share of the catch. In the year the ice broke early he took in three hundred people who had lost everything. Nobody would swear for them. The men who had lent them cattle came with riders to take them south to work off their debts at the wall. Khargal met the riders at the gap in the split stone where lightning strikes even on clear days. They saw white fire passing from hand to hand down the line of three hundred and turned back. Those people became the Splinters. Now a runaway looking for work needs only to ask a cook at Broken Stone Camp for a bowl.
+Khargal patched hide boats for a share of the fish. When the ice broke early he took in three hundred people who'd lost everything. Nobody would vouch for them. The men who'd lent them cattle sent riders to take them south to work off the debt at the wall. He led the three hundred to a gap in the rocks where lightning strikes even in sunshine. The riders saw white fire run from hand to hand along the line and turned back. Those three hundred founded the Splinter Hearths. Runaways still come to their cooks for work.
 Speaks: In the slow familiar way of a man explaining a job to somebody who will have to do it alone tomorrow. He wants to know what you can do, down to which hand you use. He thanks you for each correction and a liar for the parts that were true. When somebody is too frightened to speak he holds out his own hand to take the lightning back. He is quick to see when an offer of work is really an offer of charity and asks the giver to name the wage in front of the whole bench. He never asks for an oath.
 Wants: Last spring lightning killed two glass cutters before his eyes. He means to close the gap where it strikes. In thirty yearly visits he has fitted together three quarters of the split stone. It is an eggshell and something broke out from inside. The last quarter lies under the Cranes' autumn dancing ground. He pays six archers who fled the Cranes to mark each exposed piece. When the Cranes watch the birds leave he will fetch the pieces. Without lightning there will be no glass in the sand. He has chosen a new trade for every cutter. His wife went back to Reed Landing when he told her hers.
 - "I remember your hands. You could sew a patch in a boat with the water coming in round your knees."

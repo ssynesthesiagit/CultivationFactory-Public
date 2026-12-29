@@ -2,10 +2,10 @@
 name: Gongsun of the Long Breakwater
 order: clan
 size: great
-line: For nine hundred years the Gongsun have built one wall. A bride here is measured against the highest tide.
-creed: The sea has all the time it needs to come inland. The Gongsun have as much time as the sea. A mason lays the foundation of a tower his great-granddaughter will finish, and keeps a room for her in the plans. A family can build to that measure if it can keep its children at the work.
-law: Nobody goes to bed before they have laid something on the wall, if only a pebble.
-trial: Stand in a gap of the outer wall through a spring tide and hold a timber chest of wet mortar until it sets. Swear for a blue work coat, a bunk inside the wall and wages on the works.
+line: For nine hundred years one family has kept the sea out. When the wall gives way they stand in the gap.
+creed: We're building a wall to keep the sea out of Yanpu. You'll learn to brace your shield against a wave and hold it still while we mend a breach. On quiet days you'll lay stones for a tower your great-granddaughter might finish. Leave her a room in the plans. Somebody left you one.
+law: Add something to the wall before bed, even if it's only a pebble.
+trial: Stand in a gap in the outer wall through a spring tide. Hold a wooden chest full of wet mortar until it sets. Then you can swear for a blue work coat, a bunk inside the wall and paid work building it.
 host: a square woman with white lashes and lime in her hair
 wears: a blue work coat with a mason's line coiled at the belt
 gives: a tile of wet clay and they pressed their old family seal into it for the last time
@@ -55,7 +55,7 @@ The roofs of Second Tide lie below the level of the harbour at Yanpu. When the t
 ## Gongsun Bai
 The Slow Lord | 22 | The Hall of Soundings
 His wife walks ahead of him through the works. Wherever she stops, men who were straining at the ropes find they can lift a block of dressed granite with one hand. Then they know her husband has come up behind them. Gongsun Bai can take on his back the weight of anything he can see. On a fine day he comes along the wall in a robe of silver gauze, bent so far forward that his white beard lies along his knees. The master builders kneel to bring their eyes level with his. A man who feels his end of a stone come light looks round for the old lord with a joy that lasts until he sees how much further he has bent.
-At thirty-seven he was the youngest of the family sent to mend a breach outside Yanpu. Before the new gates could be hung a storm drove the sea up the river. He put his back against it. For forty days the city went about its business below a standing wall of green water. People on the roofs could see the keels of ships going over. On the fortieth day the builders hung the gates and his brothers carried him home on a door. He is two hundred and forty now. The city is still there and he has never stood straight since.
+Gongsun Bai was thirty-seven, the youngest sent to mend the breach outside Yanpu. A storm drove the sea upriver before the builders could hang the new gates. Bai turned his back to the water and held it there. For forty days people went to work below a wall of green water. From the roofs they could see the bottoms of ships passing overhead. On the fortieth day the gates went up. His brothers carried him home on a door. He's two hundred and forty now. He's never stood straight since.
 Speaks: He answers a question the day after it is put to him, at the same hour, wherever the questioner may be. Nobody has yet had a wrong answer. He speaks readily enough in the meantime. He likes to hear how a thing was made and asks the youngest hand to show him. If somebody lies he spends the day doing the work alongside them. He welcomes correction and has the plans changed in front of the person who spotted the fault. To somebody afraid of the height he offers the inside of the walk.
 Wants: He has measured the sea's advance for two centuries. In twelve years the outer wall will need a living back at every gap for the whole season of storms. He means to marry every branch of his house into families whose children can bear the weight. His own daughter was the first bride he measured against the tide mark. At twenty-six she held a breach for eleven days and died before he could take the weight from her. Only he knows how much she could have borne if he had let her grow as old as he was when he saved Yanpu.
 - "You asked me yesterday how long your house will stand. You have time to take the roof off whole."

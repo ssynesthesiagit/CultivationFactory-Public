@@ -2,10 +2,10 @@
 name: Running Post
 order: post
 size: middling
-line: The Emperor's riders might open your letter and read it. For a copper these runners carry it on foot and deliver it still sealed.
-creed: A letter sent by the Emperor's post risks being read on the road. For a copper we carry it unopened, however many times it changes hands. Once the paste is dry the letter has business of its own, even if the writer dies. Our runners learn to cover a mile on one breath, pass a bag without breaking stride and beat a horse to the next gate.
-law: Nobody opens a letter, and nobody asks.
-trial: Carry a sealed letter over the hills and back in a day and a night. Beat nineteen other runners to the slot for a red vest, a sleeping shelf and the first bag out to the marsh.
+line: For one copper they'll outrun the Emperor's horses with your letter. Unlike his riders, they'll leave it sealed.
+creed: We deliver your letter unopened for a copper. Once the seal dries we'll see it through even if you die. You'll run the hills with us till you can cover a mile on one breath and pass a bag at full speed. See that rider up ahead? You'll have time to change your shoes at the gate before he gets there.
+law: Never open a letter or ask what's in it.
+trial: You've got a day and a night to run a sealed letter over the hills and back. Beat nineteen other runners to the slot and claim a red vest, a sleeping shelf and the first bag out to the marsh.
 host: a square man with a small head and immense bare calves
 wears: a short red vest over a linen shirt, with a flat oilskin wallet against the skin
 gives: a twist of salt and they licked it out of the paper
@@ -55,7 +55,7 @@ Where the hills begin west of Luoyan two rows of cobblers face one another acros
 ## Zhai Gu
 Postmaster Zhai Gu | 18 | The Starting Comb
 He arrives at the far end of the street on foot. The Imperial riders dismount. A square man of fifty-two in a short red vest, with a small head and great bare calves, he comes straight through the twenty lanes to the person he has come to see. When he looks at them the air carries their voice to him from any distance. An old woman on the hill can call him back from the marsh with a single word. Men who have seen him turn in the middle of a charge to hear a dying runner's last instructions get off the road to let him pass.
-His first work was to run beside an Imperial horse with a spare pair of shoes for the rider. In the war the riders carried orders to hold the river road and threw away the letters telling the garrison that peace had been signed. Zhai Gu picked up one of those letters. He ran through the night and put it in the commander's hand as the archers drew. The men on both banks went home that morning. He took nineteen of them back over the hills with him. Between them they opened a post where a copper buys the same speed as the seal of the Emperor.
+Zhai Gu used to run beside an imperial horse carrying spare shoes for the rider. During the war the riders delivered orders to hold the river road and threw away the letters announcing peace. Zhai picked one up. He ran all night and put the letter in the commander's hand just as the archers drew their bows. Soldiers on both banks went home that morning. Nineteen went back over the hills with Zhai. Together they started a post where a copper gets your letter there as fast as the Emperor's seal.
 Speaks: Short sentences. Allow two breaths for a gate and one for a greeting. He always stops to hear a person out. He thanks the cobbler by name before he thanks the winner. A frightened runner gets a mile of his company. He asks a liar to take him to the spot at a walk. He accepts a correction at once and runs the corrected order himself. He never asks what a letter says, even when the answer could save his life.
 Wants: He wants the right to carry letters through every prison gate in the Empire. His daughter was sent to the mines for carrying one inside her shoe. She has been there eleven years. He could get her out tomorrow by accepting an Imperial seal on every bag. Only he has seen the price written on the back of the offer. He must supply the riders with the names of everyone who writes to a prisoner.
 - "Your father paid a copper. He bought the whole journey."

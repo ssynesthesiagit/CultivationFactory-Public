@@ -2,10 +2,10 @@
 name: Drum Tower of the Loud Dead
 order: sect
 size: middling
-line: Every night two dead armies march past the tower. Miss a beat and they turn towards the town.
-creed: At Black Bell the last soldier fell and a dead drummer got up. Both armies rose and followed her. We beat the step that keeps them marching away from our homes. Once in every turn we fall silent so the dead can hear her drum. We learn to dance before we take the sticks, because the feet remember when the hands get tired.
-law: When the great drum is struck everybody dances, whoever they are and whatever they are doing.
-trial: Dance on the great drum for a third of a night and beat the marching step. Leave one beat each turn for the dead drummer. Keep the column moving to earn a scarlet waistcoat, a bed on hides and breakfast duty.
+line: Two dead armies march past our town every night. One slip of the drumsticks and they turn up our street.
+creed: We'll teach you to lead the dead away from town with a drum. First you'll dance the whole march till your feet can keep you going when your hands give out. Both armies have followed the same dead drummer since the battle of Black Bell. Once every turn we leave a beat for her. Listen. There she is.
+law: When the great drum sounds, everyone must stop what they're doing and dance.
+trial: Dance on the great drum for a third of a night. Beat out the march as you dance, leaving one beat each turn for the dead drummer. Keep the soldiers moving and you get a scarlet waistcoat, a bed on hides and breakfast duty.
 host: a huge toothless woman in red with a fringe of little black curls
 wears: a scarlet waistcoat over loose trousers and a pair of sticks in a sling across the back
 gives: a pickled duck's egg rolled in hot pepper and they swallowed it whole to the cheers of the tables
@@ -55,7 +55,7 @@ Skinner's Row is the last street between Huangjing and Black Bell Battlefield. L
 ## Ban Shoulan
 The Lady of the Rear Guard | 18 | The Empty Pace
 The first to salute her are the wounded. Men on litters lift themselves on their elbows as she comes up the road through the files of the dead. She is a big woman of sixty-eight in a long red coat, with iron grey hair dressed high above a face of extraordinary sweetness. She turns her head to look at a bystander and their heart falls into step with hers. For the length of that look she can make a failing heart beat strongly again. The physicians carry their worst cases out to the roadside whenever she goes by. Officers who have seen her stop a charge by standing still get down from their horses.
-Ban Shoulan carried the last living man off Black Bell Battlefield. Behind her a dead woman rose to beat a drum and both armies followed the litter towards Huangjing. Ban set down her patient at the fork. She struck the hide stretched over his litter in time with the dead woman's strokes, leaving her room to answer once in every turn. The whole column took the empty road. Ban has kept it clear for forty years. On the first night of each harvest the people of Huangjing carry a feast down to the tower on their shoulders.
+Ban Shoulan was carrying the last man alive off the field at Black Bell when she heard a drum behind her. A dead woman had got up to play. Both armies were following Ban's litter straight towards Huangjing. At the fork Ban put the man down. She beat the same march on the hide of his litter and left the drummer one beat each turn to answer. The dead took the empty road. Ban's kept that road clear for forty years. On the first night of every harvest the people of Huangjing carry a feast to her tower.
 Speaks: She speaks in a full contralto, placing the words carefully for old soldiers who have lost much of their hearing. She asks who walked at the back and calls that person forward to speak first. She gives a frightened witness her arm. When someone lies she asks them to tell the story again with the names of the dead in it. She likes a recruit who will tell her she is tired. She never gives an order to a bearer until she has taken hold of one end herself.
 Wants: She wants to bring the column to a halt and bury the soldiers under their own names. The first night she tried it the dead turned home and broke down the doors of Skinner's Row. Her wife died under a falling door trying to keep her own brothers out. Ban alone saw them lay down their swords and try to lift the door off their sister. She believes they came home in peace. She means to try again with every door open.
 - "You have carried him far enough. Please give me the heavy end."

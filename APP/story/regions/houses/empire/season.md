@@ -2,10 +2,10 @@
 name: House of the Short Season
 order: sect
 size: middling
-line: These gardeners near the capital make peach blossom open at your bedside in the last five minutes of your life. They fight with a knife in each hand.
-creed: We learn to time the opening of a flower for a dying person's last look at it. People come a hundred miles to watch a peach blossom fall. A silk one could wait for them for ever. That same eye for the moment serves us in a duel. As soon as a swordsman can no longer change the course of his stroke, we turn his sword with one knife and strike with the other.
-law: Nobody shows grief before noon.
-trial: Arrange one branch for somebody who will die tomorrow and take it to them. If they keep it, the house will give you a willow green coat, a mat among the baskets and work before the dew is off.
+line: They give the dying one last spring. In your last five minutes they'll make a peach tree flower beside your bed.
+creed: You'll learn to open a peach bud just as a dying patient opens her eyes. We spend the mornings by the beds and the afternoons on the duelling ground. There you'll watch a swordsman's wrist for the moment he's put too much into a stroke to turn it aside. Catch his blade with one knife. You've got another in your other hand.
+law: Keep your grief to yourself until noon.
+trial: Choose a single branch and arrange it for someone who'll die tomorrow. Deliver it yourself. If they decide to keep it, you get a willow green coat, a mat among the baskets and a job that starts while the dew's still on the grass.
 host: a slender old man with a comb of white horn above each ear
 wears: a willow green coat with deep cuffs for cuttings, and a pair of small curved knives
 gives: a spoonful of pear jelly with a whole flower set in it and they let it melt on the tongue
@@ -55,7 +55,7 @@ The growers of Petal Market supply the Celestial Capital with flowers for one ev
 ## Wei Rongzhen
 The Mother of the Spring Truce | 17 | The Appointment Walk
 The bearers set her chair down at the foot of the hill. Wei Rongzhen climbs the walk on her own two feet, slowly at eighty, and the two finest swordsmen in the capital carry her empty chair behind her. Her white hair hangs in a single plait down the back of a gown of raw green silk. As she turns to greet a visitor every flower along the walk closes. The two of them have the whole of spring to themselves. A guest who has come to ask for more time to live finds it very hard to speak when the first bud begins to open.
-She grew pears for the palace when the armies of two princes met in the orchards. Both had orders to attack at the first fall of blossom. Wei stood on the wall and held every petal in place for seventeen days. The men slept under the same trees. By the time she let the flowers fall they had buried their sick together and sent their officers back to the capital to make peace. Ever since, the two houses have settled their claims in single combat on the white gravel. Every spring the veterans come to carry her chair.
+Two princes sent their armies into the palace pear orchards with orders to attack as soon as the first petals fell. Wei Rongzhen grew those pears. She climbed the orchard wall and kept every petal on its branch for seventeen days. Under the trees the soldiers slept side by side. They buried their sick together. By the time Wei let the blossom fall, they'd sent their officers back to the capital to make peace. Now the princes' families settle disputes by duelling on white gravel. Every spring the old soldiers come back to carry Wei's chair.
 Speaks: She speaks with the ease of a hostess who knows exactly how long her guests can stay. She asks the bearers whether a patient slept on the journey before she asks the physician for his opinion. She gives a frightened visitor her arm. She tells a liar whose feelings they have tried to spare and invites them to try again. She lets an opponent finish even when the effort costs her pain. She never hurries a farewell.
 Wants: She wants every commander to fight his own quarrel within sight of the men he would have sent to die. Her eldest son was a fine officer and a poor swordsman. She made him fight the first duel on the gravel. Only she knows that he begged for his life before the stroke. She has since refused a hundred requests to let a champion stand in for a sick or ageing man.
 - "Please ask the kitchen to send him whatever he liked when he was well."

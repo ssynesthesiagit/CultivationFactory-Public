@@ -2,10 +2,10 @@
 name: Lei of the Thunder Tax
 order: clan
 size: great
-line: The Lei collect rain from Heaven. For a share of the finest corn in the Empire, stand beside them when it comes.
-creed: Heaven owes a field rain just as a tenant owes the owner grain. The Lei go up the hill to collect it. Every household that eats the corn pays the thunder tax in hours spent out in the weather. The family stands the longest watch because it takes the largest share.
-law: Nobody of the house takes shelter.
-trial: Hold an iron pole on the hill until the storm has passed. A farmer's crop depends on your grip. Those who swear receive a russet coat, a bed in the straw and a turn on the hill.
+line: The Lei make it rain where the farmers need it. Their lady has been struck by lightning four hundred times.
+creed: We collect the rain Heaven owes our farmers. Come up the hill with us and we'll show you how to bring a storm over a dry field and call the lightning down. Every family that eats the corn owes us so many hours out in the storm. We take the biggest share of corn. Guess who gets to go home last.
+law: No member of this house may take shelter.
+trial: Climb the hill and take hold of an iron pole. Keep your grip till the storm passes or a farmer will lose his crop. Swear in for a russet coat, a bed in the straw and a turn on the hill.
 host: a sunburnt man with white eyelashes and a fine carrying voice
 wears: a russet coat cut short above the knees and a cord of knotted straw for counting hours
 gives: a brush of ripe barley dipped in ink and they signed away their family name
@@ -56,7 +56,7 @@ A single barn used to hold all the corn that went to Luming from this valley. To
 ## Lei Jiuniang
 The Collector | 22 | The Field of Audience
 Anyone who wishes to see the Collector must go out among the corn. On a wet day there are princes standing up to their ankles in mud, holding their trains over their arms. The farmers take off their caps when a cloud comes over. They leave them off when they see the white head coming along the furrow. Lei Jiuniang is a broad, handsome woman of a hundred and twelve. She walks barefoot, with the sure tread of somebody who knows how deep the soil lies. When she speaks to you the sound comes up through the soles of your feet. Even a man struck deaf on the hill can hear her perfectly. Men who went deaf there forty years ago come every day to talk to her.
-Her people used to collect the grain tax at Luming. In the year without rain she rode through eleven provinces to see what there was to collect. She came home with the names of six thousand villages whose people had eaten their seed. She climbed the hill and for nine days shouted those names at Heaven. On the tenth day it rained in all eleven provinces. On the eleventh her three sons lay dead. Since then she has addressed the sky with the utmost courtesy and it has answered in kind. Four hundred times lightning has struck her. The corn beneath her hill is the richest in the Empire.
+Lei Jiuniang went out to collect the grain tax in a year without rain. Across eleven provinces she found six thousand villages where people had eaten even the seed grain. She climbed the hill at home and spent nine days shouting the names of those villages at Heaven. On the tenth day rain fell in all eleven provinces. On the eleventh her three sons lay dead. She asks very politely for rain these days. Heaven is just as polite in return. Lightning has struck her four hundred times. Her hill grows the finest corn in the Empire.
 Speaks: She begins by asking how much ground a person has to feed how many mouths. She knows the yield of a good acre anywhere within a hundred miles and helps a nervous speaker do the sums. When a landlord understates his harvest she invites the women who gleaned his fields to correct him. She welcomes a better reckoning and gives the person who made it their full due in public. She asks a guest's leave to turn away when a cloud goes by. She never speaks for Heaven. She will tell you exactly what she asked of it and where the rain fell.
 Wants: She wants the right to call down rain put into the hands of every village before her legs give out. Her sons learnt to do it on the tenth day. All three went back up the next morning to call a second shower for the late sowing. She alone saw them go and could have called them back. She has bought a hill for every village in the first province. She means to send out her own grandchildren to find how long one must wait between two calls.
 - "Please let your mother finish. She knows how much you eat."

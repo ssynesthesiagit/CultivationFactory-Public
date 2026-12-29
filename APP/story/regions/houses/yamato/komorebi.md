@@ -2,10 +2,10 @@
 name: House of Komorebi
 order: clan
 size: small
-line: Foxes marry into the Komorebi when the sun shines through rain. At breakfast you can ask which relations have tails.
-creed: People see what they hope to see. A pilgrim who has walked a hundred miles for a sight of the white stag can see one in a kitchen towel. We learn to hold the towel just so. Before we show a guest anything we ask what they came all that way to see.
-law: Nobody tells a lie before breakfast.
-trial: Spend an evening with nine guests. Pick out the one fox in human form and say which it is without giving offence. You get a leaf-green coat, a bed under the stairs and the job of asking guests what they want.
+line: They'll show a pilgrim the white stag of his dreams with a tea towel. Half the trick is asking what he wants.
+creed: We give travellers the sight they've walked a hundred miles to see. Your first job is to ask what that is. Then we'll teach you how to make a white stag step out of a kitchen towel. The hard part is spotting when somebody's playing the same trick on you. Try counting the foxes at breakfast. Some of them married into the family.
+law: Tell no lies until you've had breakfast.
+trial: You have one evening to get to know nine guests. One is a fox who looks human. Say which one without offending anyone and you earn a leaf-green coat, a bed under the stairs and the job of asking guests what they want.
 host: a round young man with a beauty spot on either cheek
 wears: a leaf-green coat with a folded sunshade and a purse of small change
 gives: a twist of paper full of shining coppers and they counted it twice
@@ -55,7 +55,7 @@ From the last hill above Ise hungry pilgrims see nineteen inns along a pretty st
 ## Komorebi Akinobu
 The Bridegroom of Ise | 15 | The Breakfast Veranda
 The brides of the valley bring their husbands to meet him on the first morning of marriage. They sit in a long row with their feet hanging over the edge of the veranda. Akinobu walks along the grass below, a slender man of eighty in the pale green court dress he wore at his own wedding. Each person he looks up at sees in his face the person they most wanted to marry. There have been men who slipped to the grass beside him and put their arms round his neck. There have been women who got up and went home alone. He waits for each to recognise him before he speaks.
-When Akinobu was young the hunters of Ise could claim a bounty on a fox even if she had lived as a woman for years. His bride was the daughter of a hunter. At their wedding he took his true shape in the rain and her father drew his bow. She stood between them. By morning every fox married into a human family in the valley stood beside them in the open, with their children and grandchildren. The lord of Ise recognised his own mother. He abolished the bounty that day and gave Akinobu the right to dissolve a marriage at the request of either party.
+In Ise hunters could collect a bounty on a fox even after she'd lived for years as a woman. Komorebi Akinobu married a hunter's daughter. When the rain fell at their wedding he took his true shape and her father drew his bow. His bride stepped between them. By morning every fox in the valley who'd married a human had joined them with children and grandchildren in tow. The lord of Ise spotted his own mother. That day he ended the bounty and gave Akinobu the power to end a marriage whenever either partner asked.
 Speaks: He speaks with the happy assurance of a man giving a wedding speech among friends. He asks a servant to sit by him so that they can discuss the family in comfort. He lets a liar finish and asks whether they would care to come back at breakfast. He tells a frightened bride exactly how he will get her home. If contradicted he asks the other person to argue his side while he tries theirs. He never makes a joke about somebody's choice of a husband.
 Wants: He wants every couple in the valley to come before him once a year and choose each other again, free of any promise made last time. He would end the marriage of anyone who stayed away. His wife left him after fifty years because she was tired of proving herself to him. Only he knows that when she looked up at him on their last morning she saw him exactly as he was.
 - "I remember your wedding very well. You spent most of it watching the road."

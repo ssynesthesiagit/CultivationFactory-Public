@@ -2,10 +2,10 @@
 name: House of Yumishiro
 order: clan
 size: great
-line: Six hundred archers in a forest of bamboo. Towards evening it matters a good deal which ones have shot.
-creed: The shot begins long before the hand opens. Choose the wrong bank and a punt will cross the line of fire. Set one foot badly and the arrow will miss. We spend the morning in silence learning where to stand because a whole day's work can be lost in the time it takes a finger to move.
-law: Nobody shoots more than one arrow in a day.
-trial: Stand beside a straw target and hold it upright while the masters take one shot each. Stay in place from morning to evening to earn a green jacket, a mat in the shaft shed and the morning search for misses.
+line: Six hundred archers guard the bay from the bamboo. Each gets one shot a day. Can you count that high?
+creed: We keep armed boats away from the fishing fleet. You'll learn to steer an arrow on the wind and cut the knot at the top of a mast. Most mornings we spend in silence choosing where to stand. Can a punt slip between you and that sail? Move up the bank. You'll get no second chance today.
+law: You may shoot only one arrow a day.
+trial: Take your place beside a straw target at sunrise. Hold it steady while each master shoots once. Stay till evening for a green jacket, a mat in the arrow shaft shed and the morning job of finding arrows that missed.
 host: a short woman with a deep crease down one cheek from a bowstring
 wears: a leaf-green jacket with a stiff left cuff and a narrow case for one arrow
 gives: a split ring of horn and they worked it over the knuckle of the drawing thumb
@@ -55,7 +55,7 @@ An island of dry clay in the marshes inland of Shiomi Bay. Beyond the last pond 
 ## Yumishiro Kasanui
 The Lady of the Far Bank | 22 | The Floor of Distances
 At noon the shutters at the far end of the hall open on a mile of close cut grass. Kasanui stands at the other end of that mile. She raises an empty hand and the six hundred archers waiting in the hall lower their bows. She can see the movement of a throat swallowing at that distance. Every man who has ever stood in her sights knows the disagreeable certainty that she has seen him swallow. By the time she walks in, a handsome woman of sixty in a green coat lined with white silk, the captains have made their decisions. She hears them in order from the youngest up.
-She was a keeper of cranes when the lords of the shore began shooting at each other's fishing boats. In one summer the widows of Shiomi Bay sold half the boats for firewood. Kasanui called the archers to the marsh and spent a year teaching them to hit the knot that holds a sail up. On the first morning of the next fishing season every armed boat that put out lost its sail within sight of home. The fishing boats went on alone. The shore lords gave her command of both banks that winter. A widow can now launch a boat anywhere on the bay without paying a guard.
+Kasanui tended cranes when the shore lords started shooting at one another's fishing boats. In a single summer the widows of Shiomi Bay sold half the boats for kindling. Kasanui gathered the archers in the marsh. For a year they practised hitting the knot that kept a sail aloft. On opening day of the next season every armed boat lost its sail before it got out of sight of home. The fishermen sailed on alone. That winter the lords gave her both banks to command. A widow can launch anywhere on the bay now without hiring a guard.
 Speaks: She waits until noon to speak, then gives each visitor the full ease of a private conversation even before a crowded hall. She asks a boatman how much sail he had up before she questions his captain. A frightened witness may draw the scene on the floor. She asks a liar to mark the place from which they saw it happen and walks there with them. She likes being contradicted by somebody who stood closer. She thanks them by name. She never asks a second person to take responsibility for a shot she ordered.
 Wants: She wants the bay closed to every armed vessel including the Shogun's. She has ordered the archers to aim at the helmsmen if the boats come under oars. Her younger sister's husband refused that order eleven years ago. Only Kasanui knows he sent his last arrow into the sky to spend his shot and walked away under the protection of her own guard. She has never told Tomoe where he went because she would have to admit who gave the order.
 - "Please put your finger on the place where you lost sight of him. I can tell you where he went from there."

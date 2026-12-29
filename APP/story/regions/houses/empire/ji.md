@@ -2,10 +2,10 @@
 name: Ji of the Low Strings
 order: clan
 size: middling
-line: The Ji can give you one more morning with your dead. You may carry a stranger's grief home with you.
-creed: Everybody is bound to somebody. A player who finds the right note on a silk string can let one person remember an hour of another's life. The Ji take years to learn whose hour they have heard. A man can come home from a concert ready to avenge a father who was never his.
-law: Nobody of the house ever applauds.
-trial: Listen all night to one piece on the low strings and say at dawn whose life it was. Those who answer rightly may swear for a green gown, a mat over the kitchens and service beside the players.
+line: A musician can give you one more morning with your dead. Make sure you know whose mother you're remembering.
+creed: We play the hours people wish they could live again. Find the right note on a silk string and you can let a whole room remember an hour of somebody else's life. We spend years teaching you to tell whose memories you've heard. Go home too soon and you might set out to avenge a father you never had.
+law: Members of the house must never applaud.
+trial: Listen all night as the players play one piece on the low strings. At dawn tell them whose life you heard. Get it right and you can swear for a green gown, a mat above the kitchens and work beside the players.
 host: a small elderly man with long nails and a clear tenor voice
 wears: a willow green gown with a reel of raw silk tucked in the sash
 gives: a silk thread tied to their family name in the register and they cut it
@@ -55,7 +55,7 @@ The silk workers of Tuning came up from Jade Seal City after the fall of their o
 ## Ji Wuxian
 The Unheard | 18 | The Hall of the Rest
 When Ji Wuxian turns a tuning peg the servants leave the house. They take the infirm out first. From the far bank one can see her sitting alone at the open windows in a robe the green of young willow leaves, her silver hair drawn back through a ring of dark wood. She is a hundred and twenty-seven. When the doors open again the generals who have waited all morning for her come in barefoot, carrying their spurs. She looks up. For the space of a breath you hear the voice of the person you most want to come home, calling from just outside. Men who have paid fortunes for that moment often spend it with their hands pressed hard over their ears.
-She was the daughter of the woman who spun the strings for a prince's musicians. She learnt to draw a memory out of one person and let a thousand others share it. Sixty years ago the prince held a feast to celebrate the taking of a city. He asked her to play the victory as the people inside the walls remembered it. His whole court wept itself to death before the lamps burnt out. She has never played for anybody since. She took the surviving people of the city into her valley. Their children now earn a good living making the silk on which the Empire hears its own history.
+Sixty years ago a prince gave a feast to celebrate taking a city. He asked Ji Wuxian to play his victory the way the people inside the walls remembered it. She could make a thousand people share a single memory. Before the lamps went out his whole court had wept itself to death. She's never played for anyone since. She took the survivors of the city home to her valley. Their children make a good living spinning the silk strings on which the Empire hears its history.
 Speaks: She lets the speaker finish and leaves exactly the space of another sentence before she answers. A frightened visitor often fills it with the thing they came to say. She gives a liar the very words they used the first time and asks which account she should keep. A servant speaking with the hands gets her whole attention. She welcomes a correction with a bow and repeats the corrected words in perfect time. She never asks a mourner to remember for the benefit of a stranger.
 Wants: She wants every general who orders a siege to live through one night inside the walls before the first stone flies. She needs players willing to go into both camps and stay there until peace is made. Her husband was the prince's cupbearer. She saw him take his place that evening and went on playing after he begged her by name to stop. Only she knows that for the last part of the evening the court was hearing her own grief at what she had done to him.
 - "That was your mother's voice. You turned to the door before she had finished the first word."

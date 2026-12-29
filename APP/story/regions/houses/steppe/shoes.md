@@ -2,10 +2,10 @@
 name: Travelling Anvils
 order: company
 size: small
-line: Four hundred forges follow the frontier herds. At the head of every charge goes a piece of their iron.
-creed: A good smith has a horse in every army. Iron remembers the hand that worked it and will come when that hand calls. A rider who pays us well can go all his life without finding out how badly his horse wants to come home. The forts are three seasons behind with their pay.
-law: Lay every loose shoe with the open side towards your tent unless you mean to fight.
-trial: Read four prints in wet clay, fit an old mare's worst foot with a smooth plate for her last climb and have her offer the next foot herself. Win a coat of plates, a bed by the oxen and forge work.
+line: These smiths can call back every horseshoe they've made. The forts owe them three seasons' pay.
+creed: We shoe horses for every army on the frontier. You'll hammer iron till it knows your hand so well you can call it back from miles away. Mind you, the shoes usually have a horse attached. Most riders pay up promptly once they've had the pleasure of coming back to us at a gallop.
+law: Unless you intend to fight, point the open end of every loose horseshoe towards your tent.
+trial: Study four hoofprints in wet clay. Pick the old mare's sorest foot and fit a smooth plate for her last climb. If she offers you the next foot, you win a coat of plates, a bed by the oxen and work at the forge.
 host: a man with high brown cheekbones and a white plait down his back
 wears: a felt coat with small iron plates sewn across the chest and a pair of short tongs
 gives: a leather apron black with scale, and they tied it round their waist
@@ -49,7 +49,7 @@ wants: relics
 ## Smith-Khan Temurbek
 The Last Man over the Ice | 9 | The Great Anvil
 The first to welcome him home are the old war horses. They can be lying down with their noses to their tails when he comes in sight. One by one they get up and offer a foot. A piece of iron that Temurbek has worked will try to go to him when he draws breath to call it. The men in the front rank of his guard lean back a little in their iron coats. He comes through them with his sleeves rolled above his elbows, a man of fifty with a chest like a stove and a close black beard. He takes a stranger's hand very carefully. While he looks them over they can feel the pull of every nail he ever made for them.
-He used to ride at the back of a war band to shoe the stragglers. When an army of the Dun Horses fled across a frozen river in a thaw, he took one look at the horses falling on the ice and drove his forge out to meet them. He put a sharp heel on every shoe that came to him. Other smiths came down to help until there were four hundred fires on the ice and a lane of horses going up between them at a gallop. When the ice went out all four hundred anvil carts stood on the safe bank. His was the last. The smiths laid their hammers at his feet.
+Temurbek used to follow a war band and shoe the horses that fell behind. In a thaw he saw an army of Dun Horses fleeing across a frozen river. Horses kept slipping and going down. He drove his forge onto the ice and gave every shoe a sharp heel to grip with. Other smiths joined him till four hundred fires lined a path the horses could gallop up. All four hundred anvil carts reached the bank before the ice broke. His came last. The smiths set their hammers down at his feet.
 Speaks: He talks at the easy pitch that carries across a busy forge. He likes a man to name his price early and tells him with pleasure when he could have got more. To the newest apprentice he gives the same account of his expenses that he gives his captains. He asks a liar to quote him a price for making good the loss. A frightened rider may answer once they have dismounted. Whoever says he has made a bad shoe gets the use of his tools and his full attention. He never lets a quarrel go on over a horse's back.
 Wants: The forts owe him three seasons' pay. His oldest partner sold her team to feed the apprentices and went home to her people on foot. Temurbek put a mark inside every shoe he sold the forts. At one tune from his lips every horse wearing it will run home to him, taking the frontier guard out of the saddle in a morning. The youngest would come straight through the ropes of the cattle pens, so he pays the fort drovers to take down the fences for repairs. When the last post comes out he will whistle. His partner has asked for one thing only, that he leave her horses out of it. He knows who bought them.
 - "I can make a shoe that will last her to the end of her days. I would rather see her here again in the spring."

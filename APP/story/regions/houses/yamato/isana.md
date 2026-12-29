@@ -2,10 +2,10 @@
 name: House of Isana
 order: clan
 size: small
-line: The Isana give their whales a lord's funeral. A hunter carries the weight of every part they waste.
-creed: When we kill a whale the weight of her falls on the hunter's arm. Each piece put to good use lifts its own weight. Our neighbours light their houses with her oil and roof them with her ribs. We give her a funeral fit for a lord and name our children after her so the island remembers who kept us alive.
-law: Nobody forgets the name of anything they have killed.
-trial: Hold a whale's line in an open boat until it hangs slack for a hundred oar strokes. Come home still holding it for a seal coat, a bed by the oil pots and work on the cutting beach.
+line: Kill a whale here and your arm bears her whole weight. Every scrap you find a use for makes it lighter.
+creed: We feed an island with our spears. You'll learn to take the weight of a whole whale on one arm when you kill her. By evening we'll have cut enough meat off her for you to lift your hand again. Then there's oil for lamps and ribs for roofs. We give her a lord's funeral. Waste an ounce and you'll carry it to your own.
+law: Remember the name of every living thing you've killed.
+trial: Take hold of a whale's line in an open boat. Wait until it stays slack for a hundred strokes of the oars. Bring it home still in your hands for a sealskin coat, a bed by the oil pots and work on the cutting beach.
 host: a heavy old man with a little white moustache full of ice
 wears: a sealskin coat with hair inside, a bone tally and a broad leather palm
 gives: a slice of the tongue of South Window, and they took it and said her name before eating
@@ -56,7 +56,7 @@ On an island beyond the last firewood out of Yukinaka, two white arches show whe
 ## Isana Harutsuru
 The Woman Who Carried the Fleet | 16 | The High Funeral
 The men bringing the funeral tablet up the steps stop halfway. A woman in a long white coat has taken the weight from all eight of them. She climbs the steps at their side, her left sleeve pinned to her breast, her right hand open. The oldest hunters come forward with their arms crooked against their ribs. When she looks at one of them she can take the weight of everything he has wasted. For a moment he stands straight again. Then she gives it back. Men who have spent years carrying a dead whale about with them sometimes go down on their knees at the return of an ounce.
-She was a lamp hand on the winter fleet when the ice closed round it off Yukinaka. The crews killed seven whales to live and left most of the bodies on the ice. By the thaw the hunters could barely lift a finger to row. Harutsuru took the weight of all seven on her left arm and ordered the boats home. She lost the arm. That summer she led the families back to the carcasses and built the first winter shelters on the outer islands from the bones. Every boat that sails the northern passage now has a roof to make for before dark.
+Isana Harutsuru tended lamps on the winter fleet when the ice trapped it off Yukinaka. The crews lived on seven whales and left most of each one on the ice. By the thaw the weight of all that waste had left the hunters too weak to row. Harutsuru took the weight of all seven on her left arm and told them to row for home. It cost her the arm. That summer she took the families back to build shelters from the bones. Now every crew on the northern passage can reach a roof by nightfall.
 Speaks: She speaks slowly enough for a singer to learn her words on the first hearing. She asks a new hand to name the people who depend on their share and thanks them for each name. She lets a frightened person sit with their back to the sea. A liar must take her over the boat and show her where the missing goods were stowed. She likes a person who disputes her reckoning and offers them the knife to divide the next catch. She never calls a lost crew careless.
 Wants: She means to end the winter hunt and live through the dark on the summer catch. To do it she needs every boat to give up half its summer oil. Her own wife took a crew south in protest and has never returned. Harutsuru alone knows that the last winter fleet found just one cow with a calf. She let the captain report a bad season of fog to keep the hunters from following them.
 - "Please leave your good hand free. I know how much you have to do with it."
