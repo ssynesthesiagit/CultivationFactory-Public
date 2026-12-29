@@ -4135,24 +4135,14 @@ def test_retype124_rows_behave(case, probe, tmp_path):
     probe(tmp_path)
 
 
-def _probe_effect_choices_ally(tmp_path):
-    # The choice is inert unless the action carries a target: choose_effects returns early on ctx.target is None.
+def test_choice_with_one_useful_answer_is_taken_without_a_question(tmp_path):
+    # An ally who is not Frightened has only one use for Rallying Song: the Temporary Hit Points come without a click.
     from tests.worker2_support import ALLY, candidate, fixture, settle
 
     combat, table, mid = fixture(tmp_path, ["tianxia.talent.music.rallying_song_bonus_action_1_cp_or_expend_focus"])
     cast = candidate(combat, mid, "Rallying Song", target=ALLY)
-    prompts = settle(table, mid, cast.candidate_id)
-    assert any(p["context"]["reaction_source_id"].startswith("choice:needle.effect_choices") for p in prompts), prompts
-
-
-CHOICE_EFFECT_ROWS = (
-    ("effect_choices ally", _probe_effect_choices_ally),
-)
-
-
-@pytest.mark.parametrize("field,probe", CHOICE_EFFECT_ROWS, ids=[field for field, _ in CHOICE_EFFECT_ROWS])
-def test_choice_effect_field(field, probe, tmp_path):
-    probe(tmp_path)
+    assert settle(table, mid, cast.candidate_id) == []
+    assert combat._load_session(mid).engine.state.actors[ALLY].temporary_hp > 0
 
 
 # ---------------------------------------------------------------- Unbody recipients (TARGETSEL1F4)

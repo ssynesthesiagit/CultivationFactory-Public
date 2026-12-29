@@ -941,7 +941,7 @@
      }
     ],
     "on_success": [],
-    "applies_to": "enemies_in_area"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -1206,12 +1206,12 @@
          }
         ],
         "on_success": [],
-        "applies_to": "enemies_in_area"
+        "applies_to": "creatures_in_area"
        }
       ]
      }
     ],
-    "applies_to": "enemies_in_area"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -2945,7 +2945,7 @@
        }
       ],
       "on_success": [],
-      "applies_to": "enemies_in_area"
+      "applies_to": "creatures_in_area"
      }
     ]
    }

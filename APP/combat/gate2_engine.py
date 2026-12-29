@@ -3232,6 +3232,9 @@ class Gate2Engine:
                                         range_ft=declared_reach,
                                         context=spec.get("checkpoint_context"))
                 spec["declaration_cover"] = cover
+                from .typed_reactions import attack_event
+                attack_event(self, actor, target, spec, "aimed")
+                attack_event(self, actor, target, spec, "attacked")
                 if target is not original:
                     spec.pop("target_check", None)
             spec["resolved_target_id"] = target.entity_id

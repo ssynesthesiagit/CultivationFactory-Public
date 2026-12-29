@@ -73,7 +73,7 @@ export function initSetup(page) {
     if (!brought.length && !plan.tamer && !rides) return null;
     const counts = Object.fromEntries(brought.map(row => [row.group, row.count])), beasts = [...(plan.picked || [])];
     const store = mount => save("summons", {counts, ...(plan.tamer && {beasts: beasts.filter(Boolean)}), ...(rides && {mount: mount ?? plan.mount ?? ""})}, "Companions saved", "New fights use them.");
-    return part("Companions", "These are with the character when a fight begins, on its side, and act right after its turn. A Bonus Action commands a group (tamed beasts need no command); uncommanded, they Dodge. A creature an ability calls, like the Painted Beast, comes when that ability is used. " + NEXT,
+    return part("Companions", "These are with the character when a fight begins, on its side, and act right after its turn. A Bonus Action commands a group; uncommanded, they Dodge, except those that act by themselves. A creature an ability calls, like the Painted Beast, comes when that ability is used. " + NEXT,
       rides && line("Mount", pick("The mount the character starts the fight on", plan.mount, [["", "None (on foot)"], ...(plan.mounts || []).map(row => [row.key, row.name])], store)),
       brought.map(row => line(row.name, pick(`How many: ${row.name}`, row.count, Array.from({length: row.max + 1}, (_, n) => [n, n]), n => { counts[row.group] = Number(n); store(); }))),
       plan.tamer && Array.from({length: plan.beast_limit || 1}, (_, i) => line(`Beast ${i + 1}`,

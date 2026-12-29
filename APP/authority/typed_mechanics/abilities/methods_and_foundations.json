@@ -19134,30 +19134,16 @@
    {
     "type": "on_event",
     "event": "hit",
-    "by": "ally",
+    "by": "team",
     "on": "enemy",
-    "limit": "once_per_round",
-    "once_group": "catch_scent",
+    "actor": "marked Second Hunter",
+    "subject": "marked Prey Scent",
     "effects": [
      {
-      "type": "mark",
-      "mark": "Prey Scent",
-      "limit": "1",
+      "type": "spend_mark",
       "applies_to": "target",
-      "duration": {
-       "kind": "until_end_of_your_next_turn"
-      }
-     }
-    ]
-   },
-   {
-    "type": "on_event",
-    "event": "own_hit",
-    "by": "self",
-    "on": "enemy",
-    "subject": "marked Prey Scent",
-    "limit": "once_per_round",
-    "effects": [
+      "mark": "Prey Scent"
+     },
      {
       "type": "damage",
       "applies_to": "target",
@@ -19168,6 +19154,103 @@
        "count_formula": "pb",
        "sides": 4
       }
+     },
+     {
+      "type": "on_doer",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Second Hunter"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "limit": "once_per_round",
+    "by": "self",
+    "on": "enemy",
+    "once_group": "catch_scent",
+    "self": "friend 30 ally",
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Prey Scent",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "limit": "1"
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 30,
+      "sight": false,
+      "required": true,
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Second Hunter",
+        "duration": {
+         "kind": "until_end_of_your_next_turn"
+        },
+        "limit": "1"
+       },
+       {
+        "type": "movement",
+        "applies_to": "target",
+        "mode": "move",
+        "distance_ft": 10,
+        "no_opportunity_attacks": true,
+        "optional": true,
+        "toward": "first",
+        "chooser": "target",
+        "to_strike": true
+       }
+      ],
+      "exclude_self": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "limit": "once_per_round",
+    "by": "ally",
+    "by_within_ft": 30,
+    "on": "enemy",
+    "once_group": "catch_scent",
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Prey Scent",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "limit": "1"
+     },
+     {
+      "type": "mark",
+      "applies_to": "self",
+      "mark": "Second Hunter",
+      "duration": {
+       "kind": "until_end_of_your_next_turn"
+      },
+      "limit": "1"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "no_oa": true,
+      "toward": "target"
      }
     ]
    }
@@ -19212,9 +19295,21 @@
       "answers_own": true,
       "effects": [
        {
+        "type": "if_state",
+        "states": [
+         "not marked Second Hunter"
+        ],
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "self",
+          "formula": "pb"
+         }
+        ]
+       },
+       {
         "type": "extra_targets",
         "who": "ally",
-        "exclude_self": true,
         "count": "any",
         "choose": false,
         "sight": false,
@@ -19227,7 +19322,11 @@
           "applies_to": "target",
           "formula": "pb"
          }
-        ]
+        ],
+        "requires_state": [
+         "not marked Second Hunter"
+        ],
+        "exclude_self": true
        }
       ]
      }
@@ -20069,7 +20168,7 @@
    }
   ]
  },
- "method.020.circulation_seat_the_clapper": {
+ "method.020.circulation_pass_the_ring": {
   "activation": {
    "economy": "passive"
   },
@@ -20084,10 +20183,39 @@
    {
     "type": "on_event",
     "event": "hit",
+    "limit": "once_per_round",
     "by": "enemy",
     "on": "self",
-    "limit": "once_per_round",
     "effects": [
+     {
+      "type": "after_attack",
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": 1,
+        "range_ft": 15,
+        "sight": false,
+        "required": false,
+        "effects": [
+         {
+          "type": "transfer_temp_hp",
+          "applies_to": "target"
+         }
+        ],
+        "exclude_self": true,
+        "choice_prompt": "Pass the remaining temporary Hit Points?"
+       }
+      ],
+      "remaining_temp_hp": true,
+      "otherwise": [
+       {
+        "type": "reaction_denied",
+        "applies_to": "target",
+        "duration": "until_start_of_its_next_turn"
+       }
+      ]
+     },
      {
       "type": "temp_hp",
       "applies_to": "self",
@@ -20153,7 +20281,7 @@
   "upgrades": [
    {
     "of": [
-     "method.020.circulation_seat_the_clapper"
+     "method.020.circulation_pass_the_ring"
     ],
     "to_events": [
      {
@@ -20320,7 +20448,7 @@
    }
   ]
  },
- "method.022.circulation_lower_the_point": {
+ "method.022.circulation_fork_at_the_point": {
   "activation": {
    "economy": "passive"
   },
@@ -20335,20 +20463,58 @@
    {
     "type": "on_event",
     "event": "own_hit",
+    "limit": "once_per_round",
     "by": "self",
     "on": "enemy",
     "melee": true,
     "own_turn": true,
-    "self": "charged 15",
-    "limit": "once_per_round",
+    "straight_ft": 15,
     "effects": [
      {
-      "type": "damage",
-      "applies_to": "target",
-      "formula": "pb",
-      "damage_types": [
-       "lightning"
-      ]
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 10,
+      "sight": false,
+      "required": false,
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        },
+        "damage_bonus_group": "ride_the_flash"
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_oa": true,
+        "toward": "target"
+       }
+      ],
+      "within_ft_of_first": 10,
+      "range_from_user": false,
+      "otherwise": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "lightning"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        },
+        "damage_bonus_group": "ride_the_flash"
+       }
+      ],
+      "choice_prompt": "Send the lightning on, or decline to strike {first}?"
      }
     ]
    }
@@ -20371,35 +20537,36 @@
   "upgrades": [
    {
     "of": [
-     "method.022.circulation_lower_the_point"
+     "method.022.circulation_fork_at_the_point"
     ],
     "rows": {
      "damage": {
-      "formula": null,
-      "damage_bonus_group": "ride_the_flash",
       "dice": {
        "count_formula": "pb",
        "sides": 6
       }
      }
     },
+    "change": {
+     "match": {
+      "type": "extra_targets"
+     },
+     "set": {
+      "otherwise": null
+     }
+    },
     "to_events": [
      {
-      "type": "extra_targets",
-      "who": "hostile",
-      "count": 1,
-      "range_from_user": false,
-      "within_ft_of_first": 10,
-      "sight": false,
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "lightning"
-        ]
-       }
-      ]
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "lightning"
+      ],
+      "dice": {
+       "count_formula": "pb",
+       "sides": 4
+      },
+      "damage_bonus_group": "ride_the_flash"
      }
     ]
    }
@@ -20486,7 +20653,7 @@
    }
   ]
  },
- "method.024.circulation_drip_the_seal": {
+ "method.024.circulation_break_the_seal": {
   "activation": {
    "economy": "passive"
   },
@@ -20501,18 +20668,77 @@
    {
     "type": "on_event",
     "event": "damaged",
+    "limit": "once_per_round",
     "on": "self",
     "by": "enemy",
     "to": "actor",
-    "limit": "once_per_round",
-    "once_group": "wax_seal",
     "effects": [
      {
       "type": "temp_hp",
       "applies_to": "self",
       "formula": "pb"
+     },
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Wax Seal",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
      }
     ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "actor": "marked Wax Seal",
+    "to": "actor",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Wax Seal"
+     },
+     {
+      "type": "choose_effects",
+      "name": "Break the Seal",
+      "count": 1,
+      "options": [
+       {
+        "label": "Subtract 1d6",
+        "effects": [
+         {
+          "type": "attack_modifier",
+          "applies_to": "attacker",
+          "dice": {
+           "count": 1,
+           "sides": 6
+          }
+         }
+        ]
+       },
+       {
+        "label": "Heal after the attack",
+        "effects": [
+         {
+          "type": "after_attack",
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "self",
+            "dice": {
+             "count_formula": "pb",
+             "sides": 4
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "by": "enemy"
    }
   ],
   "options": []
@@ -20542,7 +20768,7 @@
       "formula": "pb"
      },
      {
-      "type": "remove_condition",
+      "type": "end_effect",
       "applies_to": "self",
       "conditions": [
        "blinded",
@@ -20550,7 +20776,8 @@
        "restrained",
        "silenced"
       ],
-      "count": 1
+      "count": 1,
+      "select": "any"
      }
     ]
    }
@@ -20559,7 +20786,7 @@
   "upgrades": [
    {
     "of": [
-     "method.024.circulation_drip_the_seal"
+     "method.024.circulation_break_the_seal"
     ],
     "to_events": [
      {
@@ -20573,7 +20800,8 @@
        "sides": 6
       }
      }
-    ]
+    ],
+    "for_event": "damaged"
    }
   ]
  },
@@ -21429,7 +21657,7 @@
    }
   ]
  },
- "method.033.circulation_present_the_good_side": {
+ "method.033.circulation_lend_a_face": {
   "activation": {
    "economy": "passive"
   },
@@ -21443,21 +21671,92 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "attacked",
-    "by": "enemy",
-    "on": "self",
-    "actor": "within 30",
-    "to": "actor",
-    "limit": "once_per_round",
+    "event": "own_turn_start",
+    "by": "self",
     "effects": [
      {
-      "type": "next_d20_mode",
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 30,
+      "sight": true,
+      "required": true,
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Borrowed Face",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ]
+     }
+    ],
+    "limit": "once_per_round"
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "by": "enemy",
+    "subject": "marked Borrowed Face",
+    "to": "subject",
+    "effects": [
+     {
+      "type": "spend_mark",
       "applies_to": "target",
-      "mode": "DISADVANTAGE",
-      "kinds": [
-       "attack"
+      "mark": "Borrowed Face"
+     },
+     {
+      "type": "on_doer",
+      "effects": [
+       {
+        "type": "next_d20_mode",
+        "applies_to": "target",
+        "mode": "DISADVANTAGE",
+        "kinds": [
+         "attack"
+        ],
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
+     },
+     {
+      "type": "after_attack",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Lend a Face",
+        "count": 1,
+        "options": [
+         {
+          "label": "Move up to 10 feet",
+          "effects": [
+           {
+            "type": "movement",
+            "applies_to": "target",
+            "mode": "move",
+            "distance_ft": 10,
+            "no_opportunity_attacks": true,
+            "optional": true,
+            "chooser": "target"
+           }
+          ]
+         },
+         {
+          "label": "Trade places",
+          "effects": [
+           {
+            "type": "swap_places",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ],
+        "chooser": "target"
+       }
       ],
-      "duration": "until_start_of_your_next_turn"
+      "miss": true
      }
     ]
    }
@@ -21480,34 +21779,40 @@
   "upgrades": [
    {
     "of": [
-     "method.033.circulation_present_the_good_side"
+     "method.033.circulation_lend_a_face"
     ],
     "to_events": [
      {
-      "type": "save",
-      "applies_to": "target",
-      "ability": "wis",
-      "dc": "technique_save_dc",
-      "on_fail": [
+      "type": "on_doer",
+      "effects": [
        {
-        "type": "damage",
+        "type": "save",
         "applies_to": "target",
-        "dice": {
-         "count_formula": "pb",
-         "sides": 6
-        },
-        "damage_types": [
-         "psychic"
+        "ability": "wis",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count_formula": "pb",
+           "sides": 6
+          },
+          "damage_types": [
+           "psychic"
+          ]
+         },
+         {
+          "type": "reaction_denied",
+          "applies_to": "target",
+          "duration": "until_start_of_your_next_turn"
+         }
         ]
-       },
-       {
-        "type": "reaction_denied",
-        "applies_to": "target",
-        "duration": "until_start_of_your_next_turn"
        }
       ]
      }
-    ]
+    ],
+    "for_event": "attacked"
    }
   ]
  },
@@ -21615,7 +21920,7 @@
    }
   ]
  },
- "method.035.circulation_close_the_crescent": {
+ "method.035.circulation_wax_and_wane": {
   "activation": {
    "economy": "passive"
   },
@@ -21630,26 +21935,77 @@
    {
     "type": "on_event",
     "event": "own_hit",
+    "limit": "once_per_round",
     "by": "self",
     "on": "enemy",
-    "hits": {
-     "weapons": 2
-    },
+    "weapon": true,
     "own_turn": true,
-    "limit": "once_per_round",
+    "once_group": "wax",
     "effects": [
      {
-      "type": "extra_damage",
+      "type": "mark",
       "applies_to": "target",
-      "dice": {
-       "count_formula": "pb",
-       "sides": 4
-      },
-      "damage_types": [
-       "slashing"
-      ],
-      "on_hit_bonus": null
+      "mark": "First Blade",
+      "duration": {
+       "kind": "until_end_of_turn"
+      }
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 5,
+      "no_oa": true
      }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "limit": "once_per_round",
+    "by": "self",
+    "on": "enemy",
+    "weapon": true,
+    "other_weapon": "this_turn",
+    "own_turn": true,
+    "once_group": "wane",
+    "effects": [
+     {
+      "type": "if_state",
+      "target_states": [
+       "marked First Blade"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        }
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "drop_item",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "of": [
+     "weapon",
+     "unarmed"
     ]
    }
   ],
@@ -21671,10 +22027,10 @@
   "upgrades": [
    {
     "of": [
-     "method.035.circulation_close_the_crescent"
+     "method.035.circulation_wax_and_wane"
     ],
     "rows": {
-     "extra_damage": {
+     "damage": {
       "dice": {
        "count_formula": "pb",
        "sides": 6
@@ -21688,7 +22044,8 @@
       "flat": -2,
       "duration": "until_start_of_your_next_turn"
      }
-    ]
+    ],
+    "for_event_of": "weapon"
    }
   ]
  },
@@ -22260,7 +22617,7 @@
    }
   ]
  },
- "method.041.circulation_catch_the_coin": {
+ "method.041.circulation_leave_it_spinning": {
   "activation": {
    "economy": "passive"
   },
@@ -22275,43 +22632,114 @@
    {
     "type": "on_event",
     "event": "creature_nat",
+    "limit": "once_per_round",
     "on": "self",
     "natural": "even",
-    "limit": "once_per_round",
     "once_group": "fallen_coin",
     "effects": [
      {
       "type": "extra_targets",
-      "who": "hostile",
+      "who": "ally",
       "count": 1,
       "range_ft": 30,
       "sight": false,
       "effects": [
        {
-        "type": "damage",
+        "type": "healing",
         "applies_to": "target",
-        "damage_types": [
-         "force"
-        ],
         "formula": "pb"
        }
-      ]
+      ],
+      "exclude_self": true,
+      "requires_state": [
+       "wounded"
+      ],
+      "prefer": "wounded",
+      "otherwise": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_ft": 30,
+        "sight": false,
+        "required": true,
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "formula": "pb"
+         }
+        ]
+       }
+      ],
+      "choice_prompt": "Pass the coin to heal, or decline to deal Force damage?",
+      "required_unless": "foe 30 enemy"
      }
+    ],
+    "roll_kinds": [
+     "attack",
+     "save"
     ]
    },
    {
     "type": "on_event",
     "event": "creature_nat",
+    "limit": "once_per_round",
     "on": "self",
     "natural": "odd",
-    "limit": "once_per_round",
     "once_group": "fallen_coin",
     "effects": [
      {
-      "type": "healing",
-      "applies_to": "self",
-      "formula": "pb"
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 30,
+      "sight": false,
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": 1,
+        "range_ft": 30,
+        "sight": false,
+        "required": true,
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "force"
+          ],
+          "formula": "pb"
+         }
+        ],
+        "range_from_user": false,
+        "within_ft_of_first": 30,
+        "chooser": "first"
+       }
+      ],
+      "exclude_self": true,
+      "requires_state": [
+       "foe 30 enemy"
+      ],
+      "otherwise": [
+       {
+        "type": "healing",
+        "applies_to": "self",
+        "formula": "pb"
+       }
+      ],
+      "choice_prompt": "Pass the coin for Force damage, or decline to heal?",
+      "required_unless": "wounded",
+      "prefer": "otherwise"
      }
+    ],
+    "roll_kinds": [
+     "attack",
+     "save"
     ]
    }
   ],
@@ -22333,7 +22761,7 @@
   "upgrades": [
    {
     "of": [
-     "method.041.circulation_catch_the_coin"
+     "method.041.circulation_leave_it_spinning"
     ],
     "rows": {
      "damage": {
@@ -22456,7 +22884,7 @@
    }
   ]
  },
- "method.043.circulation_raise_the_sun": {
+ "method.043.circulation_spend_the_dawn": {
   "activation": {
    "economy": "passive"
   },
@@ -22472,33 +22900,84 @@
     "type": "on_event",
     "event": "own_turn_start",
     "by": "self",
-    "limit": "once_per_round",
     "effects": [
      {
-      "type": "state",
-      "name": "marrow_sun",
-      "label": "Sun",
-      "applies_to": "self",
-      "holds": 1,
-      "most": "pb",
-      "duration": "one_minute"
-     },
-     {
-      "type": "extra_targets",
-      "who": "ally",
-      "exclude_self": true,
+      "type": "choose_effects",
+      "name": "Spend the Dawn",
       "count": 1,
-      "range_ft": 10,
-      "sight": false,
-      "effects": [
+      "options": [
        {
-        "type": "healing",
-        "applies_to": "target",
-        "formula": "held_in_marrow_sun"
+        "label": "Set the sun",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": "any",
+          "range_ft": 10,
+          "sight": false,
+          "required": true,
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "dice": {
+             "count_formula": "held_in_marrow_sun",
+             "sides": 4
+            }
+           }
+          ],
+          "exclude_self": true,
+          "choose": false,
+          "requires_state": [
+           "bloodied"
+          ]
+         },
+         {
+          "type": "remove_condition",
+          "applies_to": "self",
+          "condition": "state.marrow_sun"
+         }
+        ],
+        "while": [
+         "marrow_sun",
+         "friend 10 bloodied_ally"
+        ]
+       },
+       {
+        "label": "Let it rise",
+        "effects": [
+         {
+          "type": "state",
+          "name": "marrow_sun",
+          "label": "Sun",
+          "applies_to": "self",
+          "holds": 1,
+          "most": "pb",
+          "duration": "special"
+         },
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "exclude_self": true,
+          "count": 1,
+          "range_ft": 10,
+          "sight": false,
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "target",
+            "formula": "held_in_marrow_sun"
+           }
+          ],
+          "required": true,
+          "prefer": "wounded"
+         }
+        ]
        }
       ]
      }
-    ]
+    ],
+    "limit": "once_per_round"
    }
   ],
   "options": []
@@ -22519,7 +22998,7 @@
   "upgrades": [
    {
     "of": [
-     "method.043.circulation_raise_the_sun"
+     "method.043.circulation_spend_the_dawn"
     ],
     "rows": {
      "state": {
@@ -22527,26 +23006,30 @@
       "most": "double_pb"
      }
     },
-    "to_events": [
-     {
-      "type": "extra_targets",
-      "who": "hostile",
-      "count": "any",
-      "choose": false,
-      "range_ft": 10,
-      "sight": false,
+    "by_label": {
+     "Let it rise": {
       "effects": [
        {
-        "type": "damage",
-        "applies_to": "target",
-        "formula": "held_in_marrow_sun",
-        "damage_types": [
-         "radiant"
+        "type": "extra_targets",
+        "who": "hostile",
+        "count": "any",
+        "choose": false,
+        "range_ft": 10,
+        "sight": false,
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "formula": "held_in_marrow_sun",
+          "damage_types": [
+           "radiant"
+          ]
+         }
         ]
        }
       ]
      }
-    ]
+    }
    }
   ]
  },
@@ -22623,7 +23106,7 @@
    }
   ]
  },
- "method.045.circulation_pick_the_straggler": {
+ "method.045.circulation_cut_one_from_the_herd": {
   "activation": {
    "economy": "passive"
   },
@@ -22638,17 +23121,35 @@
    {
     "type": "on_event",
     "event": "own_hit",
+    "limit": "once_per_round",
     "by": "self",
     "on": "enemy",
-    "subject": "not crowded 10",
-    "limit": "once_per_round",
     "effects": [
      {
-      "type": "damage",
+      "type": "forced_movement",
       "applies_to": "target",
-      "formula": "pb",
-      "damage_types": [
-       "slashing"
+      "direction": "away",
+      "distance_ft": 10,
+      "follow": true,
+      "optional_distance_ft": true
+     },
+     {
+      "type": "if_state",
+      "target_states": [
+       "not crowded 10"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "slashing"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        }
+       }
       ]
      }
     ]
@@ -22672,25 +23173,20 @@
   "upgrades": [
    {
     "of": [
-     "method.045.circulation_pick_the_straggler"
+     "method.045.circulation_cut_one_from_the_herd"
     ],
     "rows": {
      "damage": {
-      "formula": null,
       "dice": {
        "count_formula": "pb",
        "sides": 6
       }
+     },
+     "forced_movement": {
+      "distance_ft": 20,
+      "direction": "either"
      }
-    },
-    "to_events": [
-     {
-      "type": "forced_movement",
-      "applies_to": "target",
-      "direction": "toward",
-      "distance_ft": 10
-     }
-    ]
+    }
    }
   ]
  },
@@ -23436,7 +23932,7 @@
    }
   ]
  },
- "method.053.circulation_green_to_the_hilt": {
+ "method.053.circulation_pass_the_hilt": {
   "activation": {
    "economy": "passive"
   },
@@ -23451,11 +23947,10 @@
    {
     "type": "on_event",
     "event": "paid",
+    "limit": "once_per_round",
     "by": "self",
     "own_turn": true,
     "spent": "resource:core.qi",
-    "limit": "once_per_round",
-    "once_group": "jade_hilt",
     "effects": [
      {
       "type": "extra_targets",
@@ -23463,6 +23958,7 @@
       "count": 1,
       "range_ft": 5,
       "sight": false,
+      "required": true,
       "effects": [
        {
         "type": "mark",
@@ -23472,20 +23968,29 @@
          "kind": "until_start_of_your_next_turn"
         }
        }
-      ]
+      ],
+      "prefer": "ally"
      }
     ]
    },
    {
     "type": "on_event",
     "event": "hit",
+    "actor": "marked Passed Current",
     "by": "team",
-    "actor": "marked Jade Current",
-    "on": "enemy",
     "weapon": true,
-    "limit": "once_per_round",
-    "once_group": "jade_edge",
+    "on": "enemy",
     "effects": [
+     {
+      "type": "on_doer",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Passed Current"
+       }
+      ]
+     },
      {
       "type": "damage",
       "applies_to": "target",
@@ -23496,6 +24001,70 @@
        "count_formula": "pb",
        "sides": 4
       }
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "away",
+      "distance_ft": 10,
+      "origin": "doer"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "actor": "marked Jade Current",
+    "by": "team",
+    "weapon": true,
+    "on": "enemy",
+    "effects": [
+     {
+      "type": "on_doer",
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Jade Current"
+       }
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 5,
+      "sight": false,
+      "required": false,
+      "effects": [
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Passed Current",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ],
+      "first": "doer",
+      "chooser": "first",
+      "within_ft_of_first": 5,
+      "range_from_user": false,
+      "otherwise": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "force"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        }
+       }
+      ],
+      "choice_prompt": "Pass Jade Current, or decline to deal Force damage?",
+      "prefer": "ready"
      }
     ]
    }
@@ -23518,7 +24087,7 @@
   "upgrades": [
    {
     "of": [
-     "method.053.circulation_green_to_the_hilt"
+     "method.053.circulation_pass_the_hilt"
     ],
     "rows": {
      "damage": {
@@ -23531,13 +24100,13 @@
     "effects": [
      {
       "type": "on_event",
-      "event": "hit",
-      "by": "team",
-      "actor": "marked Jade Current",
+      "event": "damaged",
+      "by": "self",
       "on": "enemy",
-      "weapon": true,
-      "limit": "once_per_round",
-      "once_group": "jade_tang",
+      "of": [
+       "method.053.circulation_pass_the_hilt"
+      ],
+      "answers_own": true,
       "effects": [
        {
         "type": "reaction_denied",
@@ -24009,19 +24578,55 @@
       ],
       "effects": [
        {
-        "type": "damage",
-        "applies_to": "target",
-        "dice": {
-         "count_formula": "pb",
-         "sides": 4
-        },
-        "damage_types": [
-         "bludgeoning"
+        "type": "choose_effects",
+        "name": "Count the Ribs",
+        "count": 1,
+        "options": [
+         {
+          "label": "Squeeze",
+          "effects": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "damage_types": [
+             "bludgeoning"
+            ],
+            "dice": {
+             "count_formula": "pb",
+             "sides": 4
+            }
+           }
+          ]
+         },
+         {
+          "label": "Carry and release",
+          "effects": [
+           {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 10,
+            "no_oa": true,
+            "carry_held": true
+           },
+           {
+            "type": "remove_condition",
+            "applies_to": "target",
+            "condition": "grappled"
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ]
+         }
         ]
        }
-      ]
+      ],
+      "required": true
      }
-    ]
+    ],
+    "self": "foe 5 held"
    }
   ],
   "options": []
@@ -24064,7 +24669,7 @@
    }
   ]
  },
- "method.059.circulation_tip_the_shell": {
+ "method.059.circulation_make_a_roof": {
   "activation": {
    "economy": "passive"
   },
@@ -24079,15 +24684,52 @@
    {
     "type": "on_event",
     "event": "moved",
+    "limit": "once_per_round",
     "by": "self",
     "own_turn": true,
     "walked_ft": 10,
     "self": "shielded",
-    "limit": "once_per_round",
     "effects": [
      {
-      "type": "ac_bonus",
+      "type": "state",
       "applies_to": "self",
+      "name": "roof",
+      "label": "Roof",
+      "duration": "until_start_of_your_next_turn",
+      "rule": {
+       "ac": 2
+      }
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "roof_to_give",
+      "label": "Make a Roof",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "attacked",
+    "on": "ally",
+    "within_ft": 5,
+    "optional": true,
+    "while": "roof_to_give",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.roof_to_give"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.roof"
+     },
+     {
+      "type": "ac_bonus",
+      "applies_to": "target",
       "flat": 2,
       "duration": "until_start_of_your_next_turn"
      }
@@ -24112,33 +24754,36 @@
   "upgrades": [
    {
     "of": [
-     "method.059.circulation_tip_the_shell"
+     "method.059.circulation_make_a_roof"
     ],
+    "for_event": "moved",
     "to_events": [
      {
       "type": "extra_targets",
       "who": "ally",
-      "exclude_self": true,
-      "range_ft": 10,
       "count": 1,
+      "range_ft": 10,
       "sight": false,
+      "required": false,
       "effects": [
        {
         "type": "movement",
+        "applies_to": "target",
         "mode": "move",
-        "applies_to": "target",
         "distance_ft": 10,
-        "no_opportunity_attacks": true
-       },
-       {
-        "type": "ac_bonus",
-        "applies_to": "target",
-        "flat": 2,
-        "duration": "until_start_of_your_next_turn"
+        "no_opportunity_attacks": true,
+        "optional": true
        }
-      ]
+      ],
+      "exclude_self": true
      }
-    ]
+    ],
+    "change": {
+     "match": {
+      "condition": "state.roof"
+     },
+     "replace": []
+    }
    }
   ]
  },
@@ -24221,7 +24866,7 @@
    }
   ]
  },
- "method.061.circulation_empty_the_lungs": {
+ "method.061.circulation_hold_the_breath": {
   "activation": {
    "economy": "passive"
   },
@@ -24235,19 +24880,40 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "own_hit",
+    "event": "aimed",
+    "limit": "once_per_round",
     "by": "self",
     "on": "enemy",
     "own_turn": true,
-    "of": [
-     "ranged"
-    ],
+    "melee": false,
     "self": "unmoved",
     "subject": "not within 15",
-    "limit": "once_per_round",
     "effects": [
      {
-      "type": "extra_damage",
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Sighted",
+      "duration": {
+       "kind": "until_start_of_your_next_turn"
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "own_turn": true,
+    "melee": false,
+    "subject": "marked Sighted",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Sighted"
+     },
+     {
+      "type": "damage",
       "applies_to": "target",
       "damage_types": [
        "piercing"
@@ -24255,8 +24921,68 @@
       "dice": {
        "count_formula": "pb",
        "sides": 4
-      },
-      "on_hit_bonus": null
+      }
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 0,
+      "sight": false,
+      "required": true,
+      "effects": [
+       {
+        "type": "spend_mark",
+        "applies_to": "target",
+        "mark": "Sighted"
+       },
+       {
+        "type": "mark",
+        "applies_to": "target",
+        "mark": "Open Shot",
+        "duration": {
+         "kind": "until_start_of_your_next_turn"
+        }
+       }
+      ],
+      "requires_state": [
+       "marked Sighted"
+      ],
+      "choose": false
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "aimed",
+    "by": "ally",
+    "subject": "marked Open Shot",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "applies_to": "target",
+      "mark": "Open Shot"
+     },
+     {
+      "type": "on_doer",
+      "effects": [
+       {
+        "type": "next_d20_mode",
+        "applies_to": "target",
+        "mode": "ADVANTAGE",
+        "kinds": [
+         "attack"
+        ],
+        "duration": "until_start_of_your_next_turn"
+       }
+      ]
      }
     ]
    }
@@ -24279,10 +25005,10 @@
   "upgrades": [
    {
     "of": [
-     "method.061.circulation_empty_the_lungs"
+     "method.061.circulation_hold_the_breath"
     ],
     "rows": {
-     "extra_damage": {
+     "damage": {
       "dice": {
        "count_formula": "pb",
        "sides": 6
@@ -24706,9 +25432,24 @@
       "type": "forced_movement",
       "applies_to": "target",
       "direction": "away",
-      "distance_ft": 10
+      "distance_ft": 10,
+      "follow": true,
+      "on_collision": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "bludgeoning"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        }
+       }
+      ]
      }
-    ]
+    ],
+    "optional": true
    }
   ],
   "options": []
@@ -24731,42 +25472,47 @@
     "of": [
      "method.066.circulation_lower_the_horns"
     ],
-    "before_events": [
-     {
-      "type": "extra_targets",
-      "who": "hostile",
-      "count": "any",
-      "choose": false,
-      "exclude_first": true,
-      "behind_first": {
-       "shape": "line",
-       "size_ft": 10,
-       "width_ft": 5
-      },
-      "sight": false,
-      "range_from_user": false,
-      "effects": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "damage_types": [
-         "bludgeoning"
-        ],
-        "dice": {
-         "count_formula": "pb",
-         "sides": 6
-        }
-       }
-      ]
-     }
-    ],
     "to_events": [
      {
       "type": "condition",
       "applies_to": "target",
       "condition": "prone"
      }
-    ]
+    ],
+    "change": {
+     "match": {
+      "type": "forced_movement"
+     },
+     "before": [
+      {
+       "type": "extra_targets",
+       "who": "hostile",
+       "count": "any",
+       "choose": false,
+       "exclude_first": true,
+       "behind_first": {
+        "shape": "line",
+        "size_ft": 10,
+        "width_ft": 5
+       },
+       "sight": false,
+       "range_from_user": false,
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "damage_types": [
+          "bludgeoning"
+         ],
+         "dice": {
+          "count_formula": "pb",
+          "sides": 6
+         }
+        }
+       ]
+      }
+     ]
+    }
    }
   ]
  },
@@ -24847,7 +25593,7 @@
    }
   ]
  },
- "method.068.circulation_listen_at_the_lips": {
+ "method.068.circulation_choose_the_breath": {
   "activation": {
    "economy": "passive"
   },
@@ -24869,15 +25615,47 @@
     "once_group": "lips",
     "effects": [
      {
-      "type": "healing",
-      "applies_to": "target",
-      "dice": {
-       "count_formula": "pb",
-       "sides": 4
-      },
-      "formula": "key"
+      "type": "if_state",
+      "applies_to": "self",
+      "states": [
+       "drew_breath"
+      ],
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        },
+        "formula": "key"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        }
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.drew_breath"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "gave_breath",
+      "label": "Gave Breath",
+      "duration": "special"
      }
-    ]
+    ],
+    "optional": true
    },
    {
     "type": "on_event",
@@ -24889,17 +25667,53 @@
     "once_group": "lips",
     "effects": [
      {
-      "type": "damage",
-      "applies_to": "target",
-      "damage_types": [
-       "necrotic"
+      "type": "if_state",
+      "applies_to": "self",
+      "states": [
+       "gave_breath"
       ],
-      "dice": {
-       "count_formula": "pb",
-       "sides": 4
-      }
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        },
+        "formula": "key"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "necrotic"
+        ],
+        "dice": {
+         "count_formula": "pb",
+         "sides": 4
+        }
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.gave_breath"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "drew_breath",
+      "label": "Drew Breath",
+      "duration": "special"
      }
-    ]
+    ],
+    "optional": true
    }
   ],
   "options": []
@@ -26969,7 +27783,7 @@
    }
   ]
  },
- "method.086.circulation_fit_a_plank": {
+ "method.086.circulation_lay_the_next_plank": {
   "activation": {
    "economy": "passive"
   },
@@ -26997,6 +27811,42 @@
        "sides": 4
       },
       "formula": "key"
+     },
+     {
+      "type": "if_state",
+      "applies_to": "self",
+      "states": [
+       "prone"
+      ],
+      "effects": [
+       {
+        "type": "stand_up",
+        "applies_to": "self"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": 1,
+        "range_ft": 15,
+        "sight": false,
+        "required": false,
+        "effects": [
+         {
+          "type": "movement",
+          "applies_to": "target",
+          "mode": "move",
+          "distance_ft": 20,
+          "no_opportunity_attacks": true,
+          "optional": true,
+          "beside_user": true,
+          "chooser": "target"
+         }
+        ],
+        "exclude_self": true
+       }
+      ]
      }
     ]
    }
@@ -27019,7 +27869,7 @@
   "upgrades": [
    {
     "of": [
-     "method.086.circulation_fit_a_plank"
+     "method.086.circulation_lay_the_next_plank"
     ],
     "rows": {
      "healing": {
@@ -27038,12 +27888,40 @@
        "poisoned"
       ],
       "count": 2
-     },
-     {
-      "type": "stand_up",
-      "applies_to": "self"
      }
-    ]
+    ],
+    "change": {
+     "match": {
+      "type": "if_state"
+     },
+     "replace": [
+      {
+       "type": "stand_up",
+       "applies_to": "self"
+      },
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "count": 1,
+       "range_ft": 30,
+       "sight": false,
+       "required": false,
+       "effects": [
+        {
+         "type": "movement",
+         "applies_to": "target",
+         "mode": "move",
+         "distance_ft": 35,
+         "no_opportunity_attacks": true,
+         "optional": true,
+         "beside_user": true,
+         "chooser": "target"
+        }
+       ],
+       "exclude_self": true
+      }
+     ]
+    }
    }
   ]
  },

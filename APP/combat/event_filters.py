@@ -1993,7 +1993,7 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         if chosen is None or weapon_identity(engine, arm, _typed(engine, arm), getattr(engine.action_catalog.get(arm), "parameters", None)) not in (chosen.data.get("weapons") or [chosen.data["weapon"]]):
             return False
     if line.get("other_weapon"):
-        arms = arms_used(engine, actor, upto=event.get("source_id"))
+        arms = arms_used(engine, actor, this_turn=line["other_weapon"] == "this_turn", upto=event.get("source_id"))
         before = [actor.turn_flags.get("delivered_with")] if line["other_weapon"] == "delivered" else arms[1:2]
         if not arms or before in ([], [None], arms[:1]):
             return False
@@ -2109,6 +2109,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
     if any(line.get(limit) and not event.get(limit) for limit in ("blocked", "rose")):
         return False
     if line.get("again") and not event.get("again"):  # a mark it already bore is placed anew
+        return False
+    if line.get("roll_kinds") and event.get("roll_kind") not in line["roll_kinds"]:
         return False
     if line.get("natural") and not shows(event.get("natural"), line["natural"]):
         return False

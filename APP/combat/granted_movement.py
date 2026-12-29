@@ -454,6 +454,18 @@ def _route(engine: Any, actor: Any, aim: Any, distance: int) -> list[Any] | None
     return min(paths.values(), key=lambda path: (engine.grid.distance_ft(path[-1], aim), len(path), path[-1].y, path[-1].x))
 
 
+def follow(ctx, start, end):
+    """Follow a displacement by the distance actually travelled, on a free legal route."""
+    engine, actor = ctx.engine, ctx.actor
+    feet = engine.grid.distance_ft(start, end)
+    aim = actor.position.model_copy(update={"x": actor.position.x + end.x - start.x, "y": actor.position.y + end.y - start.y})
+    intent = moving_intent(engine, actor, ctx.source)
+    routes = candidates(engine, actor, feet, intent, ctx.source, native_modes=True)
+    route = next((c for c in routes.values() if c.destination == aim), None)
+    if route:
+        engine._resolve_movement(actor, route, intent, granted_ft=feet, ignore_oa_from=tuple(engine.state.actors))
+
+
 def _walk_line(ctx, path):
     """Only the traversed part counts if the mover is stopped inside another creature."""
     from .creature_passage import finish
@@ -835,8 +847,9 @@ def reposition(ctx, row):
         requires_sight = not altitude and (not row.get("arrival") or row.get("visible_only"))
         cells = destinations(engine, subject, feet, where=row.get("where"), viewer=controller, requires_sight=requires_sight,
                              include_altitude=altitude)
-        if row.get("toward") == "target":
-            cells = [p for p in cells if engine._distance_actor_to_cell(ctx.target, p) < engine._distance_actor_to_actor(subject, ctx.target)]
+        if row.get("toward") in ("target", "first"):
+            aim = engine.state.actors[ctx.damage_cache["_first_target"]] if row["toward"] == "first" else ctx.target
+            cells = [p for p in cells if engine._distance_actor_to_cell(aim, p) < engine._distance_actor_to_actor(subject, aim)]
         if row.get("in_pending"):
             from .typed_executor import in_area
             start, aim, area = ctx.damage_cache["_remaining"]
@@ -1104,6 +1117,8 @@ def _rider_step(ctx: Any, row: dict[str, Any]) -> None:
         feet = min(max(0, feet), engine._effective_speed(actor))
     if feet < engine.grid.square_size_ft:
         return
+    if row.get('carry_held'):
+        feet *= engine._drag_multiplier(actor)
     if row.get('straight_up'):
         _vault(ctx, row, intent, feet)
         return

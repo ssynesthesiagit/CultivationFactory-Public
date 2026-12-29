@@ -4678,6 +4678,11 @@ def _offer_ally_attacked(engine: Any, target: Any, attacker: Any, spec: dict[str
                 return
 
 
+def attack_event(engine, attacker, target, spec, kind):
+    on_event(engine, {"kind": kind, "actor": attacker, "subject": target, "ranged": _spec_ranged(spec),
+                      "source_id": spec.get("source_definition_id"), "attack_spec": spec})
+
+
 def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], intent: Any = None, *,
                 rolled: tuple[int, int, int] | None = None) -> None:
     """Checkpoint ATTACK_DECLARED: a generic reaction that fires before the roll
@@ -4692,8 +4697,7 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
     if not after_roll:
         from .deeds import draw_linked
         draw_linked(engine, attacker)
-        on_event(engine, {"kind": "attacked", "actor": attacker, "subject": target, "ranged": ranged, "source_id": spec.get("source_definition_id"),
-                          "attack_spec": spec})
+        attack_event(engine, attacker, target, spec, "attacked")
     for row in _ordered_generic_rows(engine, target.entity_id, "attacked"):
         with _row_guard(engine, target, attacker, row):
             if (row.get("after") == "roll") != after_roll or _takes_the_attack(row):
@@ -5837,7 +5841,7 @@ def after_d20(engine: Any, roller: Any, roll_kind: str, *, success: bool, natura
     if natural is not None:
         from .event_filters import shows
 
-        on_creature_event(engine, roller, "creature_nat", natural=natural, accept=lambda row, watcher: shows(natural, row.get("natural") or (1, 20)))
+        on_creature_event(engine, roller, "creature_nat", natural=natural, roll_kind=roll_kind, accept=lambda row, watcher: shows(natural, row.get("natural") or (1, 20)))
     if roll_kind == "attack" and not success:
         after_attack_miss(engine, roller, melee=melee, source_id=source_id)
     if not success:

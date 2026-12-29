@@ -1012,7 +1012,7 @@
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "creatures_in_area",
           "ability": "dex",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -4045,7 +4045,7 @@
       "effects": [
        {
         "type": "save",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [

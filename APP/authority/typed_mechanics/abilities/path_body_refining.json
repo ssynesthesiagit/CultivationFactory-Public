@@ -34189,6 +34189,7 @@
   "effects": [
    {
     "type": "spend_pool_scaled",
+    "applies_to": "area",
     "resource_id": "resource:named.momentum",
     "counted_cost": 6,
     "effects": [
