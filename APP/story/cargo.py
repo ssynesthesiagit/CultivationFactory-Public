@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, bands, danger, days, families, fight, houses, mortal, powers, standing
+from . import atlas, bands, danger, days, families, fight, houses, mortal, powers, sagas, standing
 from .world import DAY, HOUR, named
 
 LEVEL = (0, 0, 2, 5, 10, 18)
@@ -405,6 +405,7 @@ def sell(scene, marks, item, openly):
     office = powers.holds(world, scene.land["key"], town) if town else None
     rules = town and any(house.lower() in data["owner"].lower() for house in (ruler["house"], *([office[1]] if office else [])))
     price = data["worth"] // 3 if rules else data["worth"] * 2 // 3 if crooked else data["worth"] // 2
+    price = sagas.prices(scene)(f"cargo {item['name']} {item['about']}", price)
     shares = data.get("shares") or {str(one["id"]): 1}
     total = max(bands.SHARES["boss"], sum(shares.values())) if data.get("shares") else 1
     paid_out = []

@@ -5,7 +5,7 @@ from functools import lru_cache
 import json
 import random
 
-from . import mortal, treasures
+from . import mortal, sagas, treasures
 from .world import DAY
 
 # In GT, except where a purse or a counter actually changes hands (copper).
@@ -46,6 +46,7 @@ def counter(scene, item, worth=None, sold=False):
     count = max(0, count - (week - since))
     if worth is None:
         worth = treasures.price(item) if kind else data["worth"]
+    worth = sagas.prices(scene)(item["name"], worth)
     if data.get("worn"):
         worth = worth * 2 // 3
     if data.get("uncared"):
@@ -92,10 +93,12 @@ def gained(one):
     return max(0, data["coin"] - data.get("saved", data["coin"]))
 
 
-def bill(one, items, wall):
+def bill(one, items, wall, scene=None):
     level, data = one["body"]["level"], one["data"]
     house = data.get("house")
     living = round(budget(one) * LIVING / (2 if house else 1)) if level else 75
+    if scene:
+        living = sagas.prices(scene)("food", living)
     care = round(sum(map(treasures.price, items)) * CARE)
     if house:
         dues = round(gained(one) * (DUES + house["court"] * RANK))
@@ -110,7 +113,7 @@ def owes(scene, one):
     """What the season takes that has ended while the passage was told, and is not paid for yet."""
     if scene.world.now // SEASON <= one["data"].get("season", scene.world.now // SEASON):
         return 0
-    return min(one["data"]["coin"], sum(bill(one, treasures.among(scene.items(one["id"])), scene.city.get("gate"))))
+    return min(one["data"]["coin"], sum(bill(one, treasures.among(scene.items(one["id"])), scene.city.get("gate"), scene)))
 
 
 def clerk(one):
@@ -141,7 +144,7 @@ def season(scene, one, due=False):
     income = share = 0
     for boundary in range(since + 1, now + 1):
         income += gained(one)
-        living, care, dues = bill(one, items, gate and data["moved_in"] <= boundary * SEASON - DAY)
+        living, care, dues = bill(one, items, gate and data["moved_in"] <= boundary * SEASON - DAY, scene)
         share += dues
         merit = min(data.get("merit", 0), dues // 100) if data.get("house") and data.get("pay_merit") else 0
         if merit:
@@ -172,11 +175,13 @@ def beds(scene):
     if not place(scene) or "market" in scene.party["data"]:
         return {}
     level = scene.actor["body"]["level"]
-    if (prices := inns.beds(scene, level)) is not None:
-        return prices
-    if at_home(scene):
-        return {}
-    return {"Common floor": FLOOR, "Private room": ROOM} | ({"Quiet chamber": QUIET[treasures.carried(level)] * 100} if level else {})
+    prices = inns.beds(scene, level)
+    if prices is None:
+        if at_home(scene):
+            return {}
+        prices = {"Common floor": FLOOR, "Private room": ROOM} | ({"Quiet chamber": QUIET[treasures.carried(level)] * 100} if level else {})
+    price = sagas.prices(scene)
+    return {bed: price("lodging " + bed, cost) for bed, cost in prices.items()}
 
 
 def sleep(scene, marks, bed, inn=""):
@@ -315,6 +320,10 @@ def instalment(scene, marks, choice):
     return f"({name} is paid for in full. The dealer hands it over.)"
 
 
+def asking(scene, item):
+    return sagas.prices(scene)(item["name"], treasures.price(item))
+
+
 def dealers(scene):
     return [item for person in scene.people() if "wares" in person["data"] for item in treasures.among(scene.items(person["id"]))]
 
@@ -326,7 +335,7 @@ def aside(scene, marks, name):
             return reserve(scene, marks, meets.ware(visit, item), item["price"])
     elif name.isdigit():
         if item := next((row for row in dealers(scene) if row["id"] == int(name)), None):
-            return reserve(scene, marks, item, treasures.price(item))
+            return reserve(scene, marks, item, asking(scene, item))
     elif item := standing.shelved(scene, name):
         merit = standing.shop(scene)["unit"] == "merit"
         return reserve(scene, marks, item, item["cost"] if merit else item["worth"], "merit" if merit else "CC")
@@ -365,7 +374,7 @@ def _balance(order):
 def view(scene):
     one, world = scene.actor, scene.world
     items = treasures.among(scene.items(one["id"]))
-    living, care, dues = bill(one, items, scene.city.get("gate"))
+    living, care, dues = bill(one, items, scene.city.get("gate"), scene)
     here = town(scene)
     hand = scene.party["data"].get("hand")
     return {"trade": exchange(scene) and mortal.coins(exchange(scene)), "hand": hand and hand["owner"] == one["id"] and f"{hand['who']} asks for {mortal.coins(hand['cost'])}",
@@ -374,7 +383,7 @@ def view(scene):
             "orders": [order | _balance(order) | {"here": here == order["town"], "days": _until(world, order["ready"]),
                                "left": _until(world, order["end"])} for order in one["data"].get("orders", [])],
             "smith": [{"name": row["name"], "id": row["id"], "price": mortal.coins(treasures.price(row) // 10)} for row in items if row["data"].get("worn") and here],
-            "dealers": [{"name": row["name"], "id": row["id"], "price": mortal.coins(treasures.price(row))} for row in dealers(scene)] if here and "market" not in scene.party["data"] else [],
+            "dealers": [{"name": row["name"], "id": row["id"], "price": mortal.coins(asking(scene, row))} for row in dealers(scene)] if here and "market" not in scene.party["data"] else [],
             "town": here}
 
 

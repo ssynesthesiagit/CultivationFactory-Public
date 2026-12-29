@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import danger, families, great, hidden, houses, manuals, mortal, pace, purse, roads, treasures
+from . import danger, families, great, hidden, houses, manuals, mortal, pace, purse, roads, sagas, treasures
 from .world import COUNT, DAY, HOUR, listed, plain
 
 HEARD = """NIGHT MARKET: {title}, {where}, every {nights} nights, next {when}. {heard}
@@ -78,7 +78,9 @@ def stock(scene) -> list[dict]:
         key = manuals.choose(dice, manuals._every("techniques", grade), land, "shop")
         book = treasures.made(manuals.passed_on(dice, "techniques", key))
         laid[-1] = book | dict(price=book["worth"], cost=mortal.coins(book["worth"]), secret=book["about"])
-    return [item for item in laid if item["name"] not in sold]
+    price = sagas.prices(scene)
+    return [item | dict(price=cost, cost=mortal.coins(cost)) if (cost := price(item["name"], item["price"])) != item["price"] else item
+            for item in laid if item["name"] not in sold]
 
 
 def buys(scene) -> dict[str, str]:

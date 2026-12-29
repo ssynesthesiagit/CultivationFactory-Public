@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, writing
+from . import ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -135,7 +135,7 @@ FACT | name | what is true
 DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
-COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"KNOT": 3, "KIN": 3, "FED": 1, "LANE": 3, "COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1, "TANGLE": 2}
+COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"KNOT": 3, "KIN": 3, "FED": 1, "LANE": 3, "COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1, "TANGLE": 2, "SAGA": 1}
 OFFERS = (*dao.WAYS, "AWAY", *calling.KINDS)
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "dark": 20, "bedtime": 21, "midnight": 24}
@@ -235,7 +235,7 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
     asked for, news and promises are picked from those there are, and where words like a promise or blows fell, the answer says whether it was one."""
     known = {"HEARD": [str(row["id"]) for row in scene.news()], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
     law = sect.record(scene)
-    left_out = ["FIGHT", "LIGHT", "COIN", "TANGLE", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
+    left_out = ["FIGHT", "LIGHT", "COIN", "TANGLE", "SAGA", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
     question = "\n".join([line for line in RECORDS.splitlines() if line.split()[0] not in left_out] + [law] * bool(law))
     for key, rule, applies in (("KNOT", jungle.KNOT, "jungle" in mortal.LANDS and scene.land["key"] in (*jungle.BANKS, "jungle")),
                                ("KIN", jungle.KIN, scene.land["key"] == "jungle"), ("FED", jungle.FED, scene.land["key"] == "jungle" and lanes.here(scene) == jungle.SCAR),
@@ -253,13 +253,17 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
         must["LIGHT"] = fight.LIGHT
     if district := tangles.record(scene):
         must["TANGLE"] = district
-    question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third", "fourth", "fifth"), must.values()))
+    if questions := sagas.record(scene):
+        must["SAGA"] = questions
+    question += "".join(f"\nThe {nth} record is {what}" for nth, what in zip(("second", "third", "fourth", "fifth", "sixth"), must.values()))
     if scene.away:
         question += f"\nThe {scene.away} days that went by before this passage are counted already. TIME counts only from there on"
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key not in ("TIME", *left_out)}
     kinds["LANE"] = '"LANE | " cell " | " cell " | " ("pilot" | "other" | "escort")'
     if district:
         kinds["TANGLE"] = '"TANGLE | " [0-2] " | " [0-3]'
+    if questions:
+        kinds["SAGA"] = f'"SAGA | " [0-{len(questions.splitlines()) - 1}]'
     kinds["FIGHT"] = fight.SHAPE
     kinds["LIGHT"] = '"LIGHT | " (' + " | ".join(f'"{light}"' for light in fight.LIGHTS) + ")"
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
@@ -485,7 +489,7 @@ class Scene:
         stands = "; ".join([is_, *self.stands(one)])
         lines = [f"{one['name']}, {peoples.called(one)} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
-                 *peoples.sheet(one), *roots.settled(one),
+                 *peoples.sheet(one), *roots.settled(one), *data.get("knacks", ()),
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
         lines += [f"{item['name']}. Secret: {item['hidden']}" for item in things if item["hidden"]]
@@ -534,8 +538,9 @@ class Scene:
 
     def goods(self, one: dict, fully: bool = True) -> str:
         """What somebody has, and what each treasure among it is worth and does. Whoever deals in such things has them for sale."""
-        sells, purse = "wares" in one["data"], self.actor["data"]["coin"]
-        dear = lambda item: f", more than {self.actor['name']} has" if sells and treasures.price(item) > purse else ""
+        sells, cash = "wares" in one["data"], self.actor["data"]["coin"]
+        price = lambda item: purse.asking(self, item) if sells else treasures.price(item)
+        dear = lambda item: f", more than {self.actor['name']} has" if sells and price(item) > cash else ""
         items = self.items(one["id"])
         worn = [item for item in items if item["data"].get("outfit") and not sells]
         visible = [item["name"].rsplit(" +", 1)[0] + (f" of {row['material']['name']}" if "material" in (row := treasures.record(item)) else "") for item in worn if "uses" not in item["data"]]
@@ -545,7 +550,7 @@ class Scene:
         items = [item for item in items if treasures.tradable(item)]
         if any(item["data"].get("treasure", {}).get("kind") == "slip" for item in items):
             wears += " The claims about jade may be wrong. Do not hint at what is inside."
-        has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}{dear(item)}: {item['about']})" if "treasure" in item["data"] else "") for item in items if item not in worn]
+        has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(price(item))}{dear(item)}: {item['about']})" if "treasure" in item["data"] else "") for item in items if item not in worn]
         return wears + (f" {'For sale at their counter, each to be called by its name, and nothing besides:' if sells else 'Has'} {', '.join(has)}." if has else "")
 
     def person(self, one: dict, fully: bool, meaning: list[float] | None = None) -> str:
@@ -637,11 +642,12 @@ class Scene:
         if dead := [one for one in world.things("kind='person' AND state='dead'") if named(one["name"], spoken)]:
             out.append("DEAD, and nobody meets them any more\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'change', 1))}" for one in dead))
         inside = world.thing(place["place"]) if place["place"] else None
-        today = days.season(self.land, world.now)
+        today = days.season(self.land, world.now, world)
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
                 f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}", signs.shape(self)]
         if not vast.here(self):
             here += filter(None, [tangles.page(self), walking.page(self), atlas.camp(self)])
+        here += filter(None, [sagas.here(self), sagas.page(self)])
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
         if self.away:
             here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
@@ -857,9 +863,13 @@ class Scene:
         """Write a passage's records, but for what the game has settled already, and let its time pass."""
         self.moved = {}
         start = self.place
+        answer = next((row[1] for row in records if row[0] == "SAGA" and row[1] not in ("none", "0")), None)
+        story = answer and sagas.nearest(self)
         marks = self.write([row for row in records if row[0] not in settled])
         if "TIME" not in settled and not any(row[0] in ("TIME", "REST") for row in records):
             self.on_time(marks, "10 minutes")
+        if story:
+            sagas.settle(self, story, int(answer))
         if answer := next((row for row in records if row[0] == "TANGLE" and row[1] != "none"), None):
             tangles.settle(self, start, int(answer[1]), int(answer[2]))
         self.party["data"]["last"] = self.world.now
@@ -927,6 +937,8 @@ class Scene:
             return
         heard = found and found["kind"] == "rumour"  # nobody has said yet where it lies
         town = world.thing(world.town(found["id"]))["name"] if found and not heard else inside
+        if town and powers.shut(world, self.land["key"], town) and town != world.thing(world.town(self.place["id"]))["name"]:
+            return
         for destination in (name, town):
             if self.land["key"] == "jungle" and destination in atlas.towns("jungle") and jungle.barred(self, destination):
                 return

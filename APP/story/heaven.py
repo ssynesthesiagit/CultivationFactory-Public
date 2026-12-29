@@ -276,19 +276,7 @@ def _arrives(world, court, visit, day):
 def _does(world, one, key, town, place, day):
     deed, land, at = one["deed"], mortal.region(key), day * DAY
     if deed == "ruin":
-        world.set("ruins", [*world.setting("ruins", []), town])
-        world.change(place, state="ruin", about=RUIN)
-        for person in world.things("kind='person' AND state='' AND region=? AND place IS NOT NULL", key):
-            if world.town(person["place"]) == place and "bound" not in person["data"]:
-                world.change(person["id"], state="gone", place=None)
-        for kind in ("mystery", "plot", "strife"):
-            for case in powers.open_(world, key, kind):
-                data = case["data"]
-                if case["place"] == place or data.get("home") == town or town in data.get("towns", []):
-                    world.change(case["id"], state="over")
-        for pair in powers.ties(world, key):
-            if town in pair.split(" | "):
-                powers._turn(world, key, "ties", pair, "")
+        powers.ruin(world, key, town, RUIN)
         return RUIN
     if deed == "head":
         return powers._follows(world, land, town, at, "when the old head disappeared").strip()
@@ -307,8 +295,7 @@ def _does(world, one, key, town, place, day):
     for region in mortal.LANDS:
         if deed == "peace":
             for war in powers.open_(world, region, "strife"):
-                world.change(war["id"], state="over")
-                powers._turn(world, region, "ties", powers._pair(*war["data"]["towns"]), "")
+                powers.peace(world, region, *war["data"]["towns"])
         else:
             for pair, tie in powers.ties(world, region).items():
                 if tie == "foe" and not set(pair.split(" | ")) & set(world.setting("ruins", [])):

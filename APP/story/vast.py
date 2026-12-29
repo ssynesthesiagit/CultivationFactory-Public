@@ -6,7 +6,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import ages, atlas, danger, dao, fight, houses, mortal, pace, roads, scars, standing, treasures, wilds
+from . import ages, atlas, danger, dao, fight, houses, mortal, pace, roads, sagas, scars, standing, treasures, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 HEARS = "If they ask about old places, let a person, a book or a sign tell this, naming the place: {title}, {by}. {hint}"
@@ -353,7 +353,7 @@ def _live(scene, marks, one, room, state, choice):
         scene.on_coin(marks, hero["name"], f"+{one['wage']} CC", side)
         return None, f"({hero['name']} worked eight hours for {side}, earning {one['wage']} CC. They remember the name.)"
     if choice == MEAL:
-        cost = one["meal"]
+        cost = sagas.prices(scene)("food meal", one["meal"])
         scene.on_coin(marks, hero["name"], f"-{cost} CC", "a meal")
         mortal.heal(hero, 1)
         return None, f"(They ate here for {cost} CC and recovered one hit point.)"
@@ -411,7 +411,7 @@ def _offers(scene, one, state, room):
     side = state["holds"][name]
     if side in state["sides"] and any(p["data"].get("side_of") == state["sides"][side] for p in scene.people()):
         yield WORK, "", f"eight hours for {side}, {one['wage']} CC"
-        cost = one["meal"]
+        cost = sagas.prices(scene)("food meal", one["meal"])
         if hero["data"]["coin"] >= cost:
             yield MEAL, "buy eat meal food", f"{cost} CC"
         for item in filter(treasures.tradable, treasures.among(scene.items(hero["id"]))):

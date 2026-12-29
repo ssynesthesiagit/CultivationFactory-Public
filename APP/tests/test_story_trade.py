@@ -510,10 +510,12 @@ def test_a_robber_wins_the_load_sells_it_and_is_hunted(play, monkeypatch):
     before = scene().actor["data"]["coin"]
     play.act(who, "Silver.", "TIME | 1 minute", text=f"Fence {item['name']}")
     assert not cargo.loads(scene()) and scene().actor["data"]["coin"] == before + 50 * prey["worth"]
+    hunter, = world.things("kind='person' AND json_extract(data,'$.seeks') IS NOT NULL")
+    with world.saving():
+        world.set("clock", max(world.now, hunter["data"]["seeks"]))
+        world.db.execute("DELETE FROM bond WHERE person!=?", (hunter["id"],))  # whoever was robbed would come as well
     monkeypatch.setattr(danger, "HUNTS", 1)
-    play.act(who, "Someone waits.", "TIME | 1 minute", kind="sleep")
-    hunter = world.thing(scene().party["data"]["threat"]["who"])
-    assert hunter["data"]["seeks"] <= world.now and fight.level(hunter) == prey["levels"][1]
+    assert danger.hunts(scene())["who"]["id"] == hunter["id"] and fight.level(hunter) == prey["levels"][1]
 
 
 def test_a_mortal_lets_one_cart_pass_and_takes_a_toll_on_the_next(play, monkeypatch):
@@ -539,6 +541,7 @@ def test_a_mortal_lets_one_cart_pass_and_takes_a_toll_on_the_next(play, monkeypa
 
 
 def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play, monkeypatch):
+    monkeypatch.setattr(mind, "toward", lambda *_: 1)  # nobody they meet comes at them
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     who, world = disciple(play, merit=100, coin=50000)
     scene = gm.Scene(world, who["party"], who["player"])

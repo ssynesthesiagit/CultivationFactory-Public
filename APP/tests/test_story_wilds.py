@@ -1,7 +1,7 @@
 import itertools
 import random
 import pytest
-from story import atlas, bands, beasts, book, cities, crossing, danger, dao, days, folds, gm, halls, herbs, hidden, houses, lanes, manuals, mind, mortal, own, pace, purse, roads, standing, table, treasures, wilds
+from story import atlas, bands, beasts, book, cities, crossing, danger, dao, days, folds, gm, halls, herbs, hidden, houses, lanes, manuals, mind, mortal, own, pace, purse, roads, slips, standing, table, treasures, wilds
 
 from tests.story_play import LEFT, charts, disciple, gathered, play, scene_is, unthreatened
 
@@ -149,6 +149,7 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(manuals, "LEFT", {"way": 1})
+    monkeypatch.setattr(slips, "draw", lambda *_, **__: None)
     who, world = disciple(play)
     charts(world, who, "empire")
     every, shown = atlas.read("empire", "hidden"), lambda seen: {one["title"]: one for one in seen["roads"] if one["title"] in atlas.read("empire", "hidden")}

@@ -8,7 +8,7 @@ from __future__ import annotations
 import array
 from collections.abc import Iterable
 from contextlib import closing, contextmanager
-from functools import lru_cache
+from functools import cached_property, lru_cache
 import json
 from math import sumprod
 from pathlib import Path
@@ -180,6 +180,7 @@ class World:
                     self.db.commit()
             except BaseException:
                 self.db.rollback()
+                self.__dict__.pop("sagas", None)
                 raise
             finally:
                 self.deep -= 1
@@ -199,8 +200,15 @@ class World:
         row = self.one("SELECT value FROM setting WHERE key=?", key)
         return json.loads(row["value"]) if row else default
 
+    @cached_property
+    def sagas(self):
+        """One reading for all the days, town cards and counters until a story changes."""
+        return self.setting("sagas", {})
+
     def set(self, key: str, value) -> None:
         self.db.execute("INSERT OR REPLACE INTO setting VALUES(?,?)", (key, json.dumps(value)))
+        if key == "sagas":
+            self.sagas = value
 
     @property
     def now(self) -> int:
@@ -221,10 +229,10 @@ class World:
         return [{**row, "data": json.loads(row["data"])} for row in self.rows(f"SELECT * FROM thing WHERE {where}", *args)]
 
     def add(self, kind: str, name: str, about: str = "", *, hidden="", state="", place=None, holder=None, region=None,
-            data=None) -> int:
+            data=None, at=None) -> int:
         cursor = self.db.execute(
             "INSERT INTO thing(kind,name,about,hidden,state,place,holder,region,at,data) VALUES(?,?,?,?,?,?,?,?,?,?)",
-            (kind, name, about, hidden, state, place, holder, region, self.now, json.dumps(data or {})))
+            (kind, name, about, hidden, state, place, holder, region, self.now if at is None else at, json.dumps(data or {})))
         self._index(f"t{cursor.lastrowid}", f"{name}. {about}")
         if "wants" in (data or {}):
             self._index(f"w{cursor.lastrowid}", f"{name}. {data['wants']}")
@@ -249,8 +257,8 @@ class World:
             row = self.thing(thing_id)
             self._index(f"t{thing_id}", f"{row['name']}. {row['about']}")
 
-    def note(self, thing_id: int, text: str, kind: str = "fact") -> None:
-        cursor = self.db.execute("INSERT INTO note(thing,at,kind,text) VALUES(?,?,?,?)", (thing_id, self.now, kind, text))
+    def note(self, thing_id: int, text: str, kind: str = "fact", *, at=None) -> None:
+        cursor = self.db.execute("INSERT INTO note(thing,at,kind,text) VALUES(?,?,?,?)", (thing_id, self.now if at is None else at, kind, text))
         if kind == "fact":
             self._index(f"n{cursor.lastrowid}", f"{self.thing(thing_id)['name']}: {text}")
 

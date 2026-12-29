@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cities, cores, courses, dao, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, tangles, treasures, vast, veins, war
+from . import afar, beasts, book, cities, cores, courses, dao, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, sagas, spirits, tangles, treasures, vast, veins, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -36,10 +36,12 @@ MIDST = re.compile(r"(?<=[a-z,;] )The (?=[A-Z])")  # somebody called "The Ash Sc
 DUE = "(The time is up for a promise. {who}: {what}. {name} has come about it, or has sent someone, and they {how}. Show that in this passage.\n{record})"
 
 
-def season(land: dict, at: int) -> dict:
+def season(land: dict, at: int, world=None) -> dict:
     """The time of the year and today's weather."""
     now = land["year"][at // DAY // SEASON % len(land["year"])]
     sky, _, weather = random.Random(at // DAY).choice(now["skies"]).partition(" | ")
+    if world and (extra := sagas.sky(world, land["key"])):
+        sky = sky.rstrip(".") + ". " + extra
     return {**now, "sky": sky, "weather": weather or "clear"}
 
 
@@ -106,6 +108,7 @@ def go_on(world: World, land: dict, embed) -> None:
         vast.goes_on(world, land["key"])
         veins.seasons(world)
         heaven.go_on(world, today)
+        sagas.go_on(world, today)
         began = [*land["people"], *cities.get(land["key"], land["map"]["town"]).get("people", ())]
         expected, rooms = Counter(home(one["at"]) for one in began), {}
         for row in land["newcomers"]:

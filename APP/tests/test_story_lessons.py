@@ -1,0 +1,121 @@
+"""Things worth stopping for."""
+import json
+from story import atlas, gm, lessons, manuals, mortal, tongues, writing
+from story.world import DAY, HOUR
+from tests.story_play import disciple, play
+
+
+def _scene(world, who):
+    return gm.Scene(world, who["party"], who["player"])
+
+
+def test_in_passing_only_at_dawn(play, monkeypatch):
+    """A glimpse must neither give the game away nor be repeated as an offer."""
+    who, world = disciple(play)
+    scene = _scene(world, who)
+    name, row = next((n, r) for n, r in lessons.every().items() if r["land"] == "empire" and r["when"] == "dawn")
+    monkeypatch.setattr(lessons, "homes", lambda *_: {name: lessons.town(scene)})
+    monkeypatch.setattr(tongues, "overheard", lambda scene: "")
+    dice = mortal.chance.randrange
+    monkeypatch.setattr(mortal.chance, "randrange", lambda *args: 0 if args == (2,) else dice(*args))
+    scene.party["data"]["scene"] = 0
+    scene.party["data"].pop("threat", None)
+    with world.saving():
+        world.set("clock", 4 * HOUR)
+        assert not lessons.page(scene, False, True)
+        world.set("clock", 5 * HOUR)
+        assert not lessons.page(scene, False, False)
+        scene.keep()
+    play.act(who, "The bell is still.", "TIME | 1 minute", text="I go out for some air.")
+    line = next(p for p in play.asked if row["See"] in p)
+    assert "no hint" in line and name not in line and row["Closer"] not in line
+    scene = _scene(world, who)
+    assert name in scene.party["data"]["noticed"]
+    with world.saving():
+        world.set("clock", 7 * DAY + 5 * HOUR)
+        assert not lessons.page(scene, False, True)
+
+
+def test_a_strangers_bundle_goes_home_only_once(play, monkeypatch):
+    """The player's own words must reach the judge and change the place for the next visitor."""
+    who, world = disciple(play)
+    other, _ = disciple(play)
+    name = "The Man Who Takes Delivery"
+    row = lessons.every()[name]
+    monkeypatch.setattr(lessons, "nearby", lambda *_: [name])
+    for player in (who, other):
+        scene = _scene(world, player)
+        with world.saving():
+            scene.party["data"]["noticed"] = [name]
+            scene.party["data"]["glimpsed"] = world.now
+            scene.keep()
+    play.act(who, "LOOK 0", "He looks at you.", "TIME | 1 minute", text="I stay and ask him about the washing.")
+    assert any(row["Closer"] in p and row["Way"] in p for p in play.asked)
+    before = world.now
+    coin = world.thing(who["player"])["data"]["coin"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: a)
+    failed = play.act(who, "DO 0 STR 2 13", "You stumble.", "TIME | 1 minute", text="I shoulder the bundle.")
+    assert world.now == before + 2 * HOUR and failed["you"]["coin"] == coin - 1
+    assert not world.setting("changed places")
+    before = world.now
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
+    seen = play.act(who, "DO 0 STR 3 17", "You carry the washing home.", "TIME | 1 minute", text="I'll carry the bundle home for him.")
+    assert world.now == before + 3 * HOUR
+    assert any(line["kind"] == "roll" and line["data"]["dc"] == 17 and line["data"]["passed"] for line in seen["lines"])
+    assert any(row["Inside"] in p and row["After"] in p for p in play.asked)
+    assert row["what"] in [m["what"] for m in seen["you"]["mulls"]]
+    visitor = _scene(world, other)
+    assert row["After"] in lessons.page(visitor, False, False)[0]
+    assert not lessons.meant(visitor, "I help.", lambda *_: "LOOK 0")
+
+
+def test_a_movement_waits_for_the_body(play, monkeypatch):
+    """The same move comes back once, without a book, and can be passed on intact."""
+    who, world = disciple(play)
+    scene = _scene(world, who)
+    name, row = next((n, r) for n, r in lessons.every().items() if r["kind"] == "technique" and r["what"] == "tianxia.aspect.air")
+    one = scene.actor
+    one["data"]["closer"] = [name]
+    one["data"]["practised"] = {"1": 3}
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
+    learned = []
+    monkeypatch.setattr(world.bodies, "studies", lambda one, book, move: learned.append(move), raising=False)
+    with world.saving():
+        lessons.attend(scene, [], (name, ["DEX", "2", "13"]))
+        assert not learned and not lessons.remembered(scene)
+        scene.keep()
+        scene = _scene(world, who)
+        one = scene.actor
+        one["body"]["level"] = 31
+        assert row["Inside"] in lessons.remembered(scene) and not lessons.remembered(scene)
+        key, = learned
+        move = manuals.library.techniques()[key]
+        assert move["aspect"] == row["what"] and writing.offers(one, key)["name"] == move["name"]
+        one["data"]["coin"] = 100000
+        writing.record(scene, [], json.dumps(dict(base=key)))
+        page = writing.originals(scene)[0]["data"]["treasure"]["book"]["techniques"][0]
+        assert page["base"] == move["base"] and page.get("with") == move.get("with")
+
+
+def test_all_two_hundred_and_forty_have_a_place_time_and_gift(play, monkeypatch):
+    """A name, Way or sky absent from a land would quietly lose a whole encounter."""
+    who, world = disciple(play)
+    scene = _scene(world, who)
+    one = scene.actor
+    one["body"]["level"] = 31
+    one["body"]["learned"] = dict.fromkeys({m["aspect"] for m in manuals.library.techniques().values()}, 1)
+    one["body"]["open"] = list(manuals.teachable())
+    one["body"]["paths"] = dict.fromkeys(manuals.dao.PATHS)
+    monkeypatch.setattr(world.bodies, "studies", lambda one, book, move: manuals.library.books()[book], raising=False)
+    for method in ("meets", "learn", "records", "turns"):
+        monkeypatch.setattr(world.bodies, method, lambda *_: None)
+    assert len(lessons.every()) == 240
+    for land in mortal.LANDS:
+        homes = lessons.homes(world.seed, land)
+        assert len(homes) == 30
+        hours = {k for day in range(360) for h in (5, 22) for k in lessons.times(mortal.region(land), day * DAY + h * HOUR)}
+        for name, town in homes.items():
+            row = lessons.every()[name]
+            assert town in atlas.towns(land) and row["when"] in hours
+            one["data"]["practised"] = {}
+            assert lessons.receive(scene, name, []), name

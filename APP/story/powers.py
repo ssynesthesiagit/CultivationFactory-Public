@@ -75,7 +75,7 @@ def _turned(world, region: str) -> dict[str, dict]:
 
 def _turn(world, region: str, part: str, key: str, value) -> None:
     now = _turned(world, region)
-    now[part] = {each: one for each, one in now[part].items() if each != key} | ({} if value is None else {key: value})
+    now[part] = {each: one for each, one in now.get(part, {}).items() if each != key} | ({} if value is None else {key: value})
     world.set(f"powers {region}", now)
 
 
@@ -133,6 +133,29 @@ def open_(world, region: str, kind: str = "plot") -> list[dict]:
 def _place(world, region: str, name: str, about="", **more) -> int:
     """A town as a place of this world, or the seat in it. The people of a town come into it with the first who go there (roads.there)."""
     return next((one["id"] for one in world.things("kind='place' AND region=? AND name=?", region, name)), None) or world.add("place", name, about, region=region, **more)
+
+
+def ruin(world, key, town, about):
+    place = _place(world, key, town)
+    if shut(world, key, town):
+        _turn(world, key, "gates", town, None)
+    world.set("ruins", [*world.setting("ruins", []), town])
+    world.change(place, state="ruin", about=about)
+    for person in world.things("kind='person' AND state='' AND region=? AND place IS NOT NULL", key):
+        if world.town(person["place"]) == place and "bound" not in person["data"]:
+            world.change(person["id"], state="gone", place=None)
+    for kind in ("mystery", "plot", "strife"):
+        for case in open_(world, key, kind):
+            data = case["data"]
+            if case["place"] == place or data.get("home") == town or town in data.get("towns", []):
+                world.change(case["id"], state="over")
+    for pair in ties(world, key):
+        if town in pair.split(" | "):
+            _turn(world, key, "ties", pair, "")
+
+
+def shut(world, key, town):
+    return town in _turned(world, key).get("gates", {})
 
 
 def sits(world, region: str, town: str) -> None:
@@ -332,29 +355,50 @@ def _serves(world, region: str, town: str, lord: str) -> str:
 
 # War between two towns
 
+def land_of(region, town):
+    """The other side of a war may lie across a border."""
+    return region if town in towns(region) else next(key for key in mortal.LANDS if town in towns(key))
+
+
+def peace(world, region, home, town):
+    pair = _pair(home, town)
+    for key in {region, land_of(region, town)}:
+        _turn(world, key, "ties", pair, "")
+    for war in open_(world, region, "strife"):
+        if _pair(*war["data"]["towns"]) == pair:
+            world.change(war["id"], state="over")
+
+
 def _names(region: str, home: str, town: str) -> dict:
-    return {"one": towns(region)[home]["house"], "home": home, "other": towns(region)[town]["house"], "town": town}
+    return {"one": towns(region)[home]["house"], "home": home, "other": towns(land_of(region, town))[town]["house"], "town": town}
 
 
 def _declares(world, land: dict, home: str, town: str, at: int) -> None:
-    key, place = land["key"], _place(world, land["key"], town)
+    key = land["key"]
+    other = land_of(key, town)
+    place = _place(world, other, town)
     for low, high in ((home, town), (town, home)):  # nobody serves whom they fight
         if _turned(world, key)["lords"].get(low) == high:
             _turn(world, key, "lords", low, None)
-    _turn(world, key, "ties", _pair(home, town), "war")
-    strife = world.add("strife", f"The war between {home} and {town}", place=place, region=key, data={"towns": [home, town], "won": [0, 0], "best": [[], []], "since": at, "next": at + mortal.chance.randint(*BATTLES) * DAY})
-    world.happened(mortal.chance.choice(lines()["Declared"]).format(**_names(key, home, town)), place=place, region=key, reach="region", about=(strife,), at=at)
+    for region in {key, other}:
+        _turn(world, region, "ties", _pair(home, town), "war")
+    strife = world.add("strife", f"The war between {home} and {town}", place=place, region=key, at=at, data={"towns": [home, town], "won": [0, 0], "best": [[], []], "since": at, "next": at + mortal.chance.randint(*BATTLES) * DAY})
+    news = mortal.chance.choice(lines()["Declared"]).format(**_names(key, home, town))
+    for region in {key, other}:
+        world.happened(news, place=place, region=region, reach="region", about=(strife,), at=at)
 
 
 def _battle(world, land: dict, strife: dict, at: int) -> None:
     """Two of the best on either side. Whoever has lived through the last one comes again."""
     key, two, best = land["key"], strife["data"]["towns"], strife["data"]["best"]
-    levels = [ruler(world, key, town)["level"] for town in two]
+    regions = [land_of(key, town) for town in two]
+    levels = [ruler(world, region, town)["level"] for region, town in zip(regions, two)]
     for side, town in enumerate(two):
+        region = regions[side]
         best[side] = [one for one in best[side] if not world.thing(one)["state"]]
         while len(best[side]) < war.KNOT:
             level = days.met(range(1, 4), 1)[0] + (levels[side] > levels[not side])
-            best[side].append(days.stranger(world, land, FIGHTER.format(house=towns(key)[town]["house"], town=town), *war._like(level), host=hosts(key).get(town))["id"])
+            best[side].append(days.stranger(world, mortal.region(region), FIGHTER.format(house=towns(region)[town]["house"], town=town), *war._like(level), host=hosts(region).get(town))["id"])
     world.change(strife["id"], data=strife["data"])
     afar.begins(world, "clash", land, strife["place"], [[[world.thing(one) for one in side] for side in best]], at, strife=strife["id"])
 
@@ -389,11 +433,13 @@ def counts(world, land: dict, strife: int, won: int | None, at: int) -> None:
     if won is None or data["won"][won] < WINS:
         return
     winner, loser = data["towns"][won], data["towns"][not won]
-    text = mortal.chance.choice(lines()["Peace"]).format(**_names(key, *data["towns"]), winner=towns(key)[winner]["house"], loser=towns(key)[loser]["house"])
-    world.change(strife, state="over")
-    more = _serves(world, key, loser, winner)
+    names = _names(key, *data["towns"])
+    houses_ = (names["one"], names["other"])
+    text = mortal.chance.choice(lines()["Peace"]).format(**names, winner=houses_[won], loser=houses_[not won])
+    peace(world, key, *data["towns"])
+    more = _serves(world, key, loser, winner) if all(t in towns(key) for t in data["towns"]) else ""
     for town in (winner, loser):
-        world.note(_place(world, key, town), text)
+        world.note(_place(world, land_of(key, town), town), text)
     world.happened(text + more, place=one["place"], region=key, reach="region", about=(strife,), at=at)
 
 
@@ -404,7 +450,7 @@ def against(world, land: dict) -> dict:
         if town in one["data"]["towns"]:
             side = one["data"]["towns"].index(town)
             foe = one["data"]["towns"][not side]
-            house = towns(land["key"])[foe]
+            house = towns(land_of(land["key"], foe))[foe]
             return {"strife": one["id"], "side": side, "foe": house["house"], "foetown": foe, "colours": mortal.region(house["page"])["standing"]["disciple"]["wears"] if house["page"] else f"the colours of {foe}"}
     return {}
 
@@ -474,7 +520,7 @@ def _terms(world, region: str, town: str, why: bool) -> list[str]:
     for pair, kind in ties(world, region).items():
         if kind and town in (two := pair.split(" | ")):
             other = two[two[0] == town]
-            reason = next((each[kind][1] for each, name in ((every[town], other), (every[other], town)) if kind != "war" and each[kind][0] == name), "")
+            reason = "" if kind == "war" else next((each[kind][1] for each, name in ((every[town], other), (every[other], town)) if each[kind][0] == name), "")
             out[kind].append(f"{other}{f' ({reason})' if why and reason else ''}")
     return [f"{words} {', '.join(out[kind])}." for kind, words in (("war", "At war with"), ("foe", "On bad terms with"), ("friend", "On good terms with")) if out[kind]]
 

@@ -347,6 +347,11 @@ def _came(row: dict) -> str:
 _thinks, _learns, _looks = (lambda key, said=said: said.format(_subject(key)["name"]) for said in ("Think back on {}", "Learn {} alone", "Look for a manual on {}"))
 
 
+def memories(scene):
+    rows = [row for party in scene.world.sagas.get("met", {}).values() for row in party if scene.actor["id"] in row["who"]]
+    return [dict(name=f"Day {row['day']}, {row['place']}", about=row["text"]) for row in sorted(rows, key=lambda row: row["day"])]
+
+
 def view(scene) -> dict | None:
     """The journal, for whoever has qi: their Ways, what stands open, what does not, what can still be worked out from the last fight, and what the player has written."""
     one, still = scene.actor, _still(scene)

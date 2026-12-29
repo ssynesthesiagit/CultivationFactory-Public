@@ -88,9 +88,15 @@ def _choices(parts, base, built):
 
 def offers(one, base="", built=()):
     """Only the next choice is tried, and only when the writer opens or changes the page."""
+    moves = {key: manuals.library.techniques()[key] for key in one.get("data", {}).get("movements", ())}
+    if base in moves:
+        move = moves[base]
+        size = 1 + len(move.get("with", ()))
+        return dict(more=[], choices=[dict(option="", damage="", made=manuals.library.made_of(base))],
+                    about=[move["says"]], name=move["name"], aspect=move["aspect"], days=2 * size, price=10 * size)
     parts = _parts(one)
     if not base:
-        return [dict(key=key, name=row["name"]) for key, row in parts.items()
+        return [dict(key=key, name=m["name"]) for key, m in moves.items()] + [dict(key=key, name=row["name"]) for key, row in parts.items()
                 if (row.get("activation") or {}).get("economy") not in (None, "passive", "linked_modifier")
                 and not row.get("modifier") and next(_choices(parts, key, ()), None)]
     groups = {(parts[key].get("modifier") or {}).get("group") for key in built} - {None}
@@ -145,10 +151,11 @@ def record(scene, marks, chosen):
     one, draft = scene.actor, json.loads(chosen)
     base, built = draft["base"], draft.get("with", [])
     option, damage = draft.get("option", ""), draft.get("damage", "")
+    move = manuals.library.techniques()[base] if base in one["data"].get("movements", ()) else None
     parts = _parts(one)
-    if len(built) > 3 or any(not _changes(parts[key], parts[base]) for key in built):
+    if not move and (len(built) > 3 or any(not _changes(parts[key], parts[base]) for key in built)):
         return None, "(Choose up to three talents that change this art.)"
-    made = next((row["made"] for row in _choices(parts, base, built) if (row["option"], row["damage"]) == (option, damage)), None)
+    made = move or next((row["made"] for row in _choices(parts, base, built) if (row["option"], row["damage"]) == (option, damage)), None)
     if not made:
         return None, "(Choose one use of the art for this page.)"
     old = next((item for item in originals(scene) if item["id"] == draft.get("item")), None)
@@ -159,12 +166,12 @@ def record(scene, marks, chosen):
     pages = book["techniques"]
     if len(pages) == 8:
         return None, "(The book is full.)"
-    size = 1 + len(built)
+    size = 1 + len(move.get("with", ()) if move else built)
     if one["data"]["coin"] < 10 * size * mortal.COINS["GT"]:
         return None, f"(This page takes {10 * size} GT.)"
-    title = draft.get("name") or arts.art(base)["name"]
-    page = dict(_design(base, built, option, damage), id=f"{book['id']}.{len(pages) + 1}", name=title,
-                says=draft.get("says") or arts.gist(arts.art(base)["about"]))
+    title = draft.get("name") or (move["name"] if move else arts.art(base)["name"])
+    page = dict(move or _design(base, built, option, damage), id=f"{book['id']}.{len(pages) + 1}", name=title,
+                says=draft.get("says") or (move["says"] if move else arts.gist(arts.art(base)["about"])))
     pages = [*pages, page]
     book.update(name=draft.get("title") or book.get("name") or f"{one['name']}'s {title}", about=draft.get("about") or book["about"],
                 aspect=pages[0]["aspect"], cl=min(row["cl"] for row in pages), techniques=pages)

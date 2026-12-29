@@ -160,7 +160,7 @@ def cards(scene, towns: list[dict]) -> list[dict]:
             risks = perils(scene, town, how, road, load)
             unknown = sum(chance if not reason else -chance for (chance, _), reason in zip(risks, why)) > 0
             words = _reckon(_chance(risks)) + ", and nobody can say by what" * (unknown and _chance(risks) >= .05) + "."
-            many, fare = atlas.passage(road[0], how, region=key)
+            many, fare = atlas.passage(road[0], how, region=key, scene=scene)
             if key == "jungle":
                 words += " Follow the walking song." if guide else " Without a song you risk fever, hungry ground and the wrong bank."
             if key == "desert":

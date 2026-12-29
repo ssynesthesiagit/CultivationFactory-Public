@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, bands, book, cargo, cities, danger, dao, days, fight, forbidden, forming, great, hidden, inns, jungle, mind, mortal, mysteries, peoples, purse, roads, sect, signs, standing, tales, walls
+from . import atlas, bands, book, cargo, cities, danger, dao, days, fight, forbidden, forming, great, hidden, inns, jungle, mind, mortal, mysteries, peoples, purse, roads, sagas, sect, signs, standing, tales, walls
 from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -317,6 +317,8 @@ def begins(scene, more: dict) -> list[dict]:
         scene.party["data"]["threat"] = danger.comes(scene, more["threat"])
     if "who" in more:  # they are there with it
         world.change(more["who"], place=scene.place["id"])
+    if "saga" in more:
+        sagas.remember(scene, more)
     if "crew" in more:
         crews = world.setting("crews")
         crews[more["crew"]]["told"] = True
@@ -434,6 +436,13 @@ def _matter(scene, told: str, at: int) -> tuple[str, dict, dict]:
     place = city.get("name", "")
     past = () if scene.land["key"] == "ocean" != one["data"]["region"] else (PAST,)  # what comes back at sea goes back to the wreck, and whoever came on a ship has none behind them
     parts = (here,) if scene.out else ("Anywhere", *past, here)
+    if not promise and not first and hidden.falls(1 / 4) and (meeting := sagas.meet(scene, called, at)):
+        more, person = meeting
+        who = person or who
+        record = scene.person(who, True) if who else f"{name} has never seen them before: {new}"
+        if who:
+            more["who"] = who["id"]
+        return HAND.format(matter=more["text"], name=name, record=record), spot, more
     if not promise and not first and hidden.falls(UNASKED):  # the same matter, with somebody else in the character's place
         other = next(row for row in scene.strangers() if row.partition(",")[0] != called).rpartition(", ")[0]
         whom = other.partition(",")[0]

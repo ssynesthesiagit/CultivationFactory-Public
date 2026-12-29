@@ -296,10 +296,16 @@ def how(title: str) -> tuple[str, str]:
     return title.removesuffix(way), way
 
 
-def passage(far: float, how: str, times: int = 1, region: str = "") -> tuple[int, int]:
+def fare(scene, days):
+    from . import sagas
+    return sagas.prices(scene)("passage", int(FARE * days))
+
+
+def passage(far: float, how: str, times: int = 1, region: str = "", scene=None) -> tuple[int, int]:
     _, _, takes, price, *_ = ways(region)[how]
     many = takes(far)
-    return many, int(FARE * times * (many if region == "desert" else days(far)) * price)
+    cost = times * (many if region == "desert" else days(far)) * price
+    return many, fare(scene, cost) if scene else int(FARE * cost)
 
 
 def told(scene, one: dict, ways: int = 1) -> dict:
@@ -308,14 +314,14 @@ def told(scene, one: dict, ways: int = 1) -> dict:
 
 
 def _told(scene, far: float, ways: int) -> dict:
-    many, fare = passage(far, "", ways, scene.land["key"])
+    many, fare = passage(far, "", ways, scene.land["key"], scene)
     return {"days": many, "walk": days(far, 48 if scene.land["key"] == "ocean" else FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
 
 
 def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1, planned: int = 0) -> tuple[int, str, str]:
     """Days, way and what the game master is told. Whoever cannot pay walks and earns their keep."""
     far, land = away(scene, one), scene.land["map"]
-    many, fare = passage(far, how, ways, scene.land["key"])
+    many, fare = passage(far, how, ways, scene.land["key"], scene)
     poor = [each for each in scene.living if each["data"]["coin"] < fare]
     if scene.land["key"] == "jungle":
         if poor:

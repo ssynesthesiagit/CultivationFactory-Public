@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, scars, sect, signs, slips, springs, treasures, trial, veins
+from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, sagas, scars, sect, signs, slips, springs, treasures, trial, veins
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -907,7 +907,8 @@ def shelf(scene) -> list[dict]:
             if item := slips.draw(world, jade, land, place, stock, cheap=place == "stall" and not i):
                 goods.append(item)
                 stock[item["name"]] = slips.every()[item["name"]]["copies"]
-    return [{**each, "cost": _cost(kind["unit"], each["worth"])} for each in goods]
+    price = sagas.prices(scene)
+    return [each | dict(worth=worth, cost=_cost(kind["unit"], worth)) for each in goods for worth in [price(each["name"], each["worth"])]]
 
 
 def shelved(scene, name: str) -> dict | None:
