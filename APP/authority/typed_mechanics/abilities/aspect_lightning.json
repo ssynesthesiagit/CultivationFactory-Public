@@ -600,7 +600,7 @@
         "effects": [
          {
           "type": "damage",
-          "applies_to": "enemies_in_area",
+          "applies_to": "creatures_in_area",
           "formula": "pb",
           "damage_types": [
            "lightning"
@@ -1737,7 +1737,7 @@
          }
         ],
         "on_success": [],
-        "applies_to": "enemies_in_area"
+        "applies_to": "creatures_in_area"
        }
       ]
      }

@@ -135,7 +135,9 @@ def extra_targets(ctx: Any, row: dict[str, Any]) -> None:
         reached.extend(_pick(ctx, row, reached))
         return
     if not row.get("chain"):
-        _pick(ctx, row)
+        if not _pick(ctx, row) and row.get("otherwise"):
+            from .typed_executor import run_effects
+            run_effects(ctx, row["otherwise"])
         if (row.get("burst") or {}).get("shorten") and "_remaining" in ctx.damage_cache:
             from .typed_executor import _area_targets
             from .action_geometry import activate
@@ -379,6 +381,8 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
     # first target" test fail; falling through to the target list keeps those lanes working.
     first = next((subject for subject in (ctx.target, *(ctx.targets or ()))
                   if getattr(subject, "entity_id", None) in engine.state.actors), None)
+    if row.get("first") == "doer":
+        first = engine.state.actors[engine._event_doer]
     if row.get("first") == "host":
         first = engine.state.actors[ctx.typed["host"]]
     reach = feet_from_user(engine, actor, ctx.action, row)
@@ -551,7 +555,7 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
         mine = [zone for zone in zones.owned(engine, actor, pair["area"], inside=pair.get("inside"))
                 if "within_ft" not in pair or engine._distance_actor_to_cell(actor, zone.center) <= pair["within_ft"]]
         count = min(count, len(mine) - pair.get("leave", 0))
-    if count <= 0:
+    if count <= 0 or not options:
         return []
     preferred = [first.entity_id] if first is not None and first.entity_id in options else [other.entity_id for other in others if opposed(other, actor)][:1]
     default_count = None
@@ -559,7 +563,11 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
     default = "first"
     prefer, side = row.get("prefer"), row.get("automatic_recipients")
     automatic_ids = None
-    if prefer == "hostile_or_decline":
+    if prefer == "wounded":
+        preferred = [min(others, key=lambda a: a.current_hp - a.maximum_hp).entity_id]
+    elif prefer in ("ally", "ready"):
+        preferred = [a.entity_id for a in others if a.action_available and (prefer == "ready" or a is not actor)][:count]
+    elif prefer == "hostile_or_decline":
         automatic_ids = [other.entity_id for other in others if opposed(other, actor)]
         preferred = automatic_ids[:count]
         automatic = bool(preferred)
@@ -574,12 +582,19 @@ def _pick(ctx: Any, row: dict[str, Any], reached: Any = (), *, segment=None) -> 
                              else other.team_id == actor.team_id and
                              (side == "allies_and_self" or other is not actor))]
     nth = ctx.damage_cache["_picks"] = ctx.damage_cache.get("_picks", 0) + 1  # one use may ask twice with nothing happening in between
-    ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source, nth), actor,
+    chooser = first if row.get("chooser") == "first" else actor
+    required = bool(row.get("required"))
+    if unless := row.get("required_unless"):
+        from .event_filters import _in_state
+        required = not _in_state(engine, actor, actor, unless)
+    if not required and (prefer == "otherwise" or prefer == "ready" and not preferred):
+        default, automatic = "decline", False
+    ids = options if row.get("choose") is False else needle.ask(engine, ctx.intent, needle.checkpoint_id(engine, "BEAUTY_TARGETS", ctx.source, nth), chooser,
                      "choice:needle.beauty_targets", options, labels={other.entity_id: other.display_name for other in others},
                      prompt=(str(row["choice_prompt"]).format(action=ctx.action.display_name, actor=actor.display_name,
                               first=first.display_name if first else "the original creature") if row.get("choice_prompt") else
-                             f"{ctx.action.display_name}: {actor.display_name} chooses creatures affected by this action"),
-                     name=str(row.get("choice_name") or ctx.action.display_name), preferred=preferred, minimum=0, maximum=count, allow_decline=True,
+                             f"{ctx.action.display_name}: {chooser.display_name} chooses creatures affected by this action"),
+                     name=str(row.get("choice_name") or ctx.action.display_name), preferred=preferred, minimum=int(required), maximum=count, required=required, allow_decline=not required,
                      default_count=default_count, automatic=automatic, default=default, automatic_options=automatic_ids)
     chosen = [engine.state.actors[entity_id] for entity_id in ids if entity_id in options][:count]
     if saved := ctx.damage_cache.get("keep_choice"):

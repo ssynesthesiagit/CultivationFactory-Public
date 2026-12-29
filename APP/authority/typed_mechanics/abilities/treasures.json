@@ -112,7 +112,7 @@
         "type": "save",
         "ability": "dex",
         "dc": 10,
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "on_fail": [
          {
           "type": "condition",
@@ -124,7 +124,7 @@
       ]
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -162,7 +162,7 @@
         "type": "save",
         "ability": "dex",
         "dc": 15,
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -183,7 +183,7 @@
       ]
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -3018,11 +3018,11 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "other_creatures_in_area"
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "zone",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "name": "Frost Bloom",
     "duration": "one_minute",
     "difficult": "all",
@@ -3036,7 +3036,7 @@
       "effects": [
        {
         "type": "damage",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "dice": {
          "count": 1,
          "sides": 6
@@ -3246,7 +3246,7 @@
     "type": "save",
     "ability": "con",
     "dc": 15,
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "on_fail": [
      {
       "type": "damage",
@@ -3279,7 +3279,7 @@
    },
    {
     "type": "zone",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "name": "Five-Poison Cloud",
     "duration": "one_minute",
     "triggers": [
@@ -3294,7 +3294,7 @@
         "type": "save",
         "ability": "con",
         "dc": 15,
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -4243,7 +4243,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "name": "Ghost-Banishing Incense",
     "duration": {
      "kind": "minutes",
@@ -4259,7 +4259,7 @@
       "effects": [
        {
         "type": "if_creature_kind",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "kinds": [
          "ghost",
          "undead",
@@ -8099,7 +8099,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "name": "Hundred-Ache Poison",
     "duration": {
      "kind": "hours",
@@ -8115,7 +8115,7 @@
         "type": "save",
         "ability": "con",
         "dc": 15,
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -11637,7 +11637,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "other_creatures_in_area",
+    "applies_to": "creatures_in_area",
     "name": "Hornets",
     "duration": "one_minute",
     "triggers": [
@@ -11650,7 +11650,7 @@
       "effects": [
        {
         "type": "damage",
-        "applies_to": "enemies_in_area",
+        "applies_to": "creatures_in_area",
         "dice": {
          "count": 2,
          "sides": 6

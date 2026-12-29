@@ -143,10 +143,13 @@ def check_area_recipients(key, node, inherited=False):
         for part in node:
             check_area_recipients(key, part, inherited)
     elif isinstance(node, dict):
-        area = node["area"].get("size_ft") if isinstance(node.get("area"), dict) else inherited or node.get("area_size_ft")
+        shape = node.get("area")
+        area = shape.get("size_ft") or shape.get("part_of") if isinstance(shape, dict) else inherited or node.get("area_size_ft")
         if area and isinstance(node.get("effects"), list):
+            # "target" is whoever set the trigger off: it says nothing about who may.
+            unnamed = {None, "target"} if inherited and node.get("on") and not node.get("who") else {None}
             for row in node["effects"]:
-                if isinstance(row, dict) and not row.get("applies_to"):
+                if isinstance(row, dict) and row.get("applies_to") in unnamed:
                     raise ValueError(f"{key}: area effect {row.get('type')} needs applies_to")
         for name, part in node.items():
             check_area_recipients(key, part, name in ("triggers", "move_through") or

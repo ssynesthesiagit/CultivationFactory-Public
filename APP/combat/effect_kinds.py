@@ -1609,6 +1609,31 @@ def on_doer(ctx: Any, row: dict[str, Any]) -> None:
         run_effects(ctx.on_hit_context(ctx.engine.state.actors[key]), row["effects"])
 
 
+def after_attack(ctx, row):
+    """Resolve on this strike's completion, not on a nested attack or a later blow."""
+    from .temp_hp_terms import held_grant
+    spec = ctx.typed["triggering_attack_spec"]
+    before = len(ctx.engine.events)
+
+    def apply(hit):
+        if row.get("miss") and hit:
+            return
+        if row.get("remaining_temp_hp"):
+            grant = held_grant(ctx.engine.events[before:], ctx.actor.entity_id)
+            if not (grant and grant[0] == ctx.source and ctx.actor.temporary_hp):
+                return typed_executor.run_effects(ctx, row["otherwise"])
+        typed_executor.run_effects(ctx, row["effects"])
+
+    spec.setdefault("after_attack", []).append(apply)
+
+
+def transfer_temp_hp(ctx, row):
+    from .temp_hp_terms import lose
+    amount = ctx.actor.temporary_hp
+    lose(ctx.engine, ctx.actor, ctx.source, ctx.actor.entity_id, "transfer")
+    typed_executor.block_temp_hp(ctx, {**row, "flat": amount})
+
+
 def gain_initiative(ctx: Any, row: dict[str, Any]) -> None:
     """``formula`` added to a creature's Initiative once it is rolled, or with ``advantage`` a second d20 and the higher kept:
     it now acts before everyone it beats who has not acted yet."""
@@ -2391,6 +2416,8 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "delivered": delivered,
     "maximize": maximize,
     "on_doer": on_doer,
+    "after_attack": after_attack,
+    "transfer_temp_hp": transfer_temp_hp,
     "pair_marks": pair_marks,
     "use_now": use_now,
     "gain_initiative": gain_initiative,

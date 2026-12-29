@@ -4847,6 +4847,8 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
             # An opted-in optional distance (optional_distance_ft) is chosen in map squares, up to the longest; the
             # ordinary forced-movement row still applies, including save defenses and the moved creature's reactions.
             picked = optional_displacement_distance(ctx, subject, effect, longest)
+            if direction == "either":
+                pull, picked = picked < 0, abs(picked)
             chosen = picked if type(picked) is int and 0 <= picked <= longest else longest
             if chosen > 0 and direction in ("up", "down"):
                 from .falling import displace, settle, supported
@@ -4863,6 +4865,8 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
                     run_effects(replace(ctx, target=subject, targets=[subject]), copy.deepcopy(on_collision))
             elif chosen > 0:
                 start = subject.position
+                if effect.get("origin") == "doer":
+                    spot = ctx.engine.state.actors[ctx.engine._event_doer].position
                 stopped, short_ft = _push(ctx, subject, chosen, pull=pull, centred=centred, perpendicular=perpendicular, heading=effect.get("heading") or _set_step(ctx, subject, direction),
                                           end_supported=effect.get("end_supported") is True, report_contact=bool(on_collision), spot=spot,
                                           to_wall=effect.get("to_wall"))
@@ -4884,6 +4888,9 @@ def block_forced_movement(ctx: Context, effect: dict[str, Any]) -> None:
                         ctx.damage_cache[f"collided:{subject.entity_id}"] = True
                         on_event(ctx.engine, {"kind": "collided", "actor": ctx.actor, "subject": subject, "source_id": ctx.source,
                                               "struck": _collided_creature(ctx.engine, subject, stopped), "amount": short_ft})
+                if effect.get("follow") and subject.position != start and not (on_collision and stopped):
+                    from .granted_movement import follow
+                    follow(ctx, start, subject.position)
                 if effect.get("along"):  # every other enemy whose space, or one beside it, the moved creature crossed
                     crossed = ctx.engine.grid.ray_cells(start, subject.position)
                     caught = [other for other in ctx.engine.state.actors.values() if other.active and other is not subject
@@ -6230,7 +6237,8 @@ def block_attack_modifier(ctx: Context, effect: dict[str, Any]) -> None:
     spec = ctx.typed.get("triggering_attack_spec")
     if spec is None or effect.get("applies_to") != "attacker":
         return
-    spec["attack_bonus"] = int(spec.get("attack_bonus") or 0) - effect_flat(effect, ctx.numbers) - int(ctx.formula(effect.get("formula")))
+    penalty = ctx.dice(_effect_dice(ctx, effect), flat=effect_flat(effect, ctx.numbers), formula=effect.get("formula"))
+    spec["attack_bonus"] = int(spec.get("attack_bonus") or 0) - _roll(ctx, penalty, "ATTACK_PENALTY", preserve_sign=True)
 
 
 def _speed_becomes(ctx: Context, effect: dict[str, Any], goal: int) -> None:

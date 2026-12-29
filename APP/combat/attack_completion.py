@@ -46,6 +46,8 @@ def notify(engine, actor, target, spec, intent, source, hit, attack_index=1, *, 
     Return whether the completion response ran, for the typed sequence recheck.
     """
     target = engine.state.actors.get(spec.get('resolved_target_id'), target)
+    for apply in spec.pop("after_attack", ()):
+        apply(hit)
     if target.summon and (spent := target.summon.pop("destroyed_by_attack", None)):
         from .typed_reactions import _run_generic_effects
 

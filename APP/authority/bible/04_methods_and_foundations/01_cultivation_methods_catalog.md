@@ -161,8 +161,8 @@ The infirmary sisters teach with a cup of water balanced on the breastbone. Watc
 - **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks
 - **Breakthrough Shape:** Harsh — +PB to compatible wax, flame, destruction, severance, or vow-ending breakthroughs; –PB to incompatible renewal, healing, or gentle-growth breakthroughs
 - **Foundation Shape:** Focused — Wax, Fire, Destruction, Ritual, Severance
-- **Circulation: Drip the Seal:** The first time each round a hostile creature damages you, gain temporary Hit Points equal to your Proficiency Bonus. The wax hardens after the damage. It can catch the second blow of a pair, even from the same hand, but never the first.
-- **Great Circulation: Cut Along the Seam:** From level 10, when you Drip the Seal, the creature that damaged you takes PB d6 Fire damage. Once per round at the start of your turn, if you are Blinded, Poisoned, Restrained or Silenced, you may lose Hit Points equal to your Proficiency Bonus to end the oldest of those conditions on yourself.
+- **Circulation: Break the Seal:** The first time each round a hostile creature damages you, gain temporary Hit Points equal to your Proficiency Bonus after the damage, and wax seals its striking hand until the start of your next turn. The next time it makes an attack roll before then, break the seal: subtract 1d6 from that roll, or let the blow come and regain PB d4 Hit Points after the attack.
+- **Great Circulation: Cut Along the Seam:** From level 10, when you seal a creature's hand, it takes PB d6 Fire damage. Once per round at the start of your turn, if you are Blinded, Poisoned, Restrained or Silenced, you may lose Hit Points equal to your Proficiency Bonus to end the oldest of those conditions on yourself.
 
 The keepers of cancelled vows teach with a candle and a knife no sharper than a thumbnail. Soften the wax on a folded deed, breathe out along the seam and lift the seal in one piece. A torn deed has to be copied out by hand. After thirty years the keepers can open a letter without waking the dog on which it rests.
 
@@ -260,8 +260,8 @@ In late winter the orchard keeper gives each pupil a cut branch and a jug of wat
 - **Resource Shape:** Deep Reservoir — increase max Path resource by PB
 - **Breakthrough Shape:** Stable — +PB to compatible imbuement, weapon-channel, talisman, blacksmith, qiweaving, or vessel breakthroughs
 - **Foundation Shape:** Compatible — Imbuement, Weapons, Blacksmith, Talismans, Qi
-- **Circulation: Green to the Hilt:** The first time each round you spend Qi on your turn, mark yourself or one ally within 5 feet of you with Jade Current until the start of your next turn. Once per round, when the bearer hits a hostile creature with a weapon or unarmed strike, the current leaps across for one d4 of Force damage per point of your Proficiency Bonus.
-- **Great Circulation: Through the Tang:** At level 10, the current runs the length of the weapon in both directions. Roll d6s instead of d4s for its damage. The creature struck cannot take Reactions until the start of your next turn.
+- **Circulation: Pass the Hilt:** The first time each round you spend Qi on your turn, give Jade Current to yourself or one ally within 5 feet of you until the start of your next turn. When the bearer next hits a hostile creature with a weapon or unarmed strike, the current deals PB d4 extra Force damage. Or the bearer keeps it back and passes it to another of your allies, or to you, within 5 feet of the bearer. The next such hit of the second bearer deals that damage and pushes the target 10 feet.
+- **Great Circulation: Through the Tang:** At level 10, the current runs the length of the weapon in both directions. Roll d6s instead of d4s for its damage. The creature that takes the damage cannot take Reactions until the start of your next turn.
 
 At the end of the shift the sword fitter hands round a row of identical grips. Breathe into one through the heel of the hand, put it back and shut your eyes while the others do the same. Find yours by the pulse in the wood. An old fitter will lend you a sword readily enough but can feel it being sharpened three streets away.
 
@@ -361,8 +361,8 @@ The shepherds teach this on the high pasture before the afternoon rain. Hold a w
 - **Breakthrough Shape:** Per-Path Typed
   - **Qi Cultivation Breakthrough Shape:** Corrective — +PB to breakthrough checks for damaged meridians, wrong-route circulation, Foundation repair, or transition stabilization
 - **Foundation Shape:** Corrective — Mud Lotus Dantian, Glass Heart Meridian, Jade Furnace Meridian, Origin-Spirit Body where the printed repair/challenge route applies.
-- **Circulation: Fit a Plank:** Once per round, when you spend Qi while Bloodied, Frightened, Poisoned or Prone, regain Hit Points equal to PB d4 + your Path key ability modifier. A payment made while none of these is true leaves the plank for later in the round.
-- **Great Circulation: Walk the Span:** At level 10, roll d6s instead of d4s for Fit a Plank. End Frightened and Poisoned on yourself and, if Prone and able to stand with Speed above 0, stand without spending movement. Do this even if the healing took you above half your maximum Hit Points.
+- **Circulation: Lay the Next Plank:** Once per round, when you spend Qi while Bloodied, Frightened, Poisoned or Prone, regain Hit Points equal to PB d4 + your Path key ability modifier. If you are Prone, stand up without spending movement. If you are not, one ally within 15 feet of you may cross the bridge to an empty space next to you without provoking Opportunity Attacks.
+- **Great Circulation: Walk the Span:** At level 10, roll d6s instead of d4s for Lay the Next Plank. End Frightened and Poisoned on yourself. An ally may cross from up to 30 feet away, even when you stood up. Do this even if the healing took you above half your maximum Hit Points.
 
 At dawn the channel surgeon takes a patient whose Qi has gone astray back along the route of the old breath, a finger’s breadth at a time. A sharp pain locates the break; finish the diagnosis before investing your first AP in Qi. Lash the ends together with short returning breaths and complete the repair before entering the Realm. You keep what you learned before the break and all further investment goes to Qi. Thirty years on, the surgeon still pauses at the bad crossing in his own chest.
 
@@ -667,8 +667,8 @@ The family surgeon teaches the route with a length of gut full of red dye. Pinch
 - **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Stable — +PB to compatible protection, body, bell, metal, guarding, or marrow breakthroughs
 - **Foundation Shape:** Focused — Body, Protection, Metal, Sound, Stillness
-- **Circulation: Seat the Clapper:** The first time each round a hostile creature hits you with an attack, gain temporary Hit Points equal to one d4 per point of your Proficiency Bonus + your Path key ability modifier. You gain them before taking the damage of that attack.
-- **Great Circulation: Sound the Hour:** Seat the Clapper leaves a note in your bones. At the start of your next turn each hostile creature within 10 feet of you takes one d4 of Thunder damage per point of your Proficiency Bonus. The note then dies away. You can hold only one note at a time.
+- **Circulation: Pass the Ring:** The first time each round a hostile creature hits you with an attack, gain temporary Hit Points equal to PB d4 + your Path key ability modifier before taking the damage. If any of them are left after the blow, you may hand all that remain to one ally within 15 feet of you. If none are left, the attacker cannot take Reactions until the start of its next turn.
+- **Great Circulation: Sound the Hour:** Pass the Ring leaves a note in your bones. At the start of your next turn each hostile creature within 10 feet of you takes one d4 of Thunder damage per point of your Proficiency Bonus. The note then dies away. You can hold only one note at a time.
 
 Before the temple opens, the bell keeper puts a little brass bell on your breastbone and taps your ribs with a stick. Draw the breath down into the bones until the stick sounds clear and the bell stays still. A pupil who holds his breath turns red and has to start again. The old keeper sleeps through a festival but wakes at a crack in the casting.
 
@@ -678,8 +678,8 @@ Before the temple opens, the bell keeper puts a little brass bell on your breast
 - **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB
 - **Breakthrough Shape:** Severe — +2 × PB to compatible storm, lightning, spear, riding, or open sky breakthroughs; –2 × PB to incompatible cave, water, stillness, or scripture breakthroughs
 - **Foundation Shape:** Focused — Storm, Lightning, Spear, Riding, Open Sky
-- **Circulation: Lower the Point:** Once per round on your turn, when you hit a hostile creature with a melee attack, look at your most recent walk this turn. If it included at least 15 feet in a straight line, the creature takes Lightning damage equal to your Proficiency Bonus.
-- **Great Circulation: Ride the Flash:** Roll one d6 per point of your Proficiency Bonus for the Lightning damage instead. Lightning leaps to one other hostile creature within 10 feet of the target. It takes the same damage.
+- **Circulation: Fork at the Point:** Once per round on your turn, when you hit a hostile creature with a melee attack after walking at least 15 feet in a straight line this turn, lightning gathers at the point. That creature takes PB d4 extra Lightning damage. Or you send the lightning into one other hostile creature within 10 feet of it, which takes the damage instead, and move up to 10 feet toward that one without provoking Opportunity Attacks.
+- **Great Circulation: Ride the Flash:** Roll d6s instead of d4s for Fork at the Point. When you send the lightning on, the creature you hit takes the same damage too.
 
 The riding master lays two ropes down the length of the practice field, a hand wider apart than your shoulders. Run between them with the lance tucked under your arm and take in air until the pennon cracks. Bend at the waist and you will feel the butt in your ribs all week. After thirty years the master still takes the long straight road home in a storm.
 
@@ -722,8 +722,8 @@ The harbor pilot makes you stand between two drying sails in a crosswind. Let th
 - **Resource Shape:** Deep Reservoir — increase max Path resource by PB
 - **Breakthrough Shape:** Stable — +PB to compatible dual wielding, saber, sword, paired-weapon, or moon-rhythm breakthroughs
 - **Foundation Shape:** Compatible — Dual Wielding, Sabers, Sword, Weapons, Body
-- **Circulation: Close the Crescent:** Once per round on your turn, when you hit the same hostile creature with two different weapons, the second weapon deals one extra d4 of Slashing damage per point of your Proficiency Bonus. An unarmed strike counts as a weapon. Both hits must land on that turn.
-- **Great Circulation: Part the Clouds:** When you Close the Crescent, roll d6s instead of d4s. The blades pull the guard apart. The creature takes a −2 penalty to AC until the start of your next turn.
+- **Circulation: Wax and Wane:** Once per round on your turn, after you hit a hostile creature with one weapon, you may step up to 5 feet without provoking Opportunity Attacks. Your next hit this turn with a different weapon does one of two things. Against the same creature it deals PB d4 extra Slashing damage. Against a different hostile creature it forces a Strength save against your technique save DC; on a failure one item it holds falls at its feet. An unarmed strike counts as a weapon.
+- **Great Circulation: Part the Clouds:** Roll d6s instead of d4s for the extra damage of Wax and Wane. The blades pull the guard apart. The creature your second weapon hits takes a −2 penalty to AC until the start of your next turn.
 
 The woman who sharpens knives at the market teaches with two strips of tin. On the inbreath lift the edge of a hanging cloth with one strip. Pass the other under it on the outbreath without setting the cloth swinging. After thirty years she can peel an apple from both ends and leave the skin in one piece.
 
@@ -744,7 +744,7 @@ Each morning the old pawnbroker empties a sack onto the counter. On three breath
 - **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks
 - **Breakthrough Shape:** Harsh — +PB to compatible yang, radiance, fire, life, blood, or vital-heat breakthroughs; –PB to incompatible yin, death, cold-preservation, or void breakthroughs
 - **Foundation Shape:** Focused — Yang, Radiance, Fire, Life, Body
-- **Circulation: Raise the Sun:** Once per round at the start of your turn, the sun in your bones rises one finger, up to your Proficiency Bonus. One ally within 10 feet of you regains 1 Hit Point per finger. The sun keeps its height at the limit. It rises even if you stand alone.
+- **Circulation: Spend the Dawn:** At the start of each of your turns, the sun in your bones rises one finger, up to your Proficiency Bonus, and one ally within 10 feet of you regains 1 Hit Point per finger. Instead of letting it rise, you may set the sun back to zero. Each Bloodied ally within 10 feet of you then regains 1d4 Hit Points per finger the sun had.
 - **Great Circulation: Stand at Noon:** The sun now rises by your Proficiency Bonus each time, up to twice your Proficiency Bonus. Each time it rises, even at its limit, each hostile creature within 10 feet of you also takes 1 Radiant damage per finger.
 
 In the fever ward a physician sets a cup of cold water between your knees before sunrise. Warm it by breathing into your cupped hands, one finger round the cup at a time. The ache works its way up the arms to the marrow. Thirty winters later the physician still gives the patient the warm side of the bed by sitting on it first.
@@ -755,8 +755,8 @@ In the fever ward a physician sets a cup of cold water between your knees before
 - **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB
 - **Breakthrough Shape:** Harsh — +PB to compatible metal, weapon, edge, armor, bone, or White Tiger breakthroughs; –PB to incompatible soft-water, dream, flower, or gentle-healing breakthroughs
 - **Foundation Shape:** Focused — Metal, Weapons, Body, Protection, Axes
-- **Circulation: Pick the Straggler:** Once per round, when you hit a hostile creature with no other hostile creature within 10 feet of it, the creature takes Slashing damage equal to your Proficiency Bonus. You and your allies can stand as close to the prey as you like.
-- **Great Circulation: Drag It Clear:** Roll one d6 per point of your Proficiency Bonus for the Slashing damage instead. Pull the creature up to 10 feet toward you. A hunter who works from the flank can keep the prey apart from the herd.
+- **Circulation: Cut One from the Herd:** Once per round, when you hit a hostile creature, you may push it up to 10 feet away from you and follow it the same distance without provoking Opportunity Attacks. If no other hostile creature is then within 10 feet of it, it takes PB d4 extra Slashing damage. You need not push a creature that already stands alone.
+- **Great Circulation: Drag It Clear:** Roll d6s instead of d4s for Cut One from the Herd. You may move the creature up to 20 feet, away from you or toward you.
 
 The hunt captain hangs a row of iron rings from a branch and gives you a short axe. Wait for one ring to swing clear and let the breath run down the bone of the forearm into the edge. A sound from a second ring puts you on kitchen duty. After thirty years the captain can split a knuckle of meat without leaving a chip of bone in the pot.
 
@@ -810,7 +810,7 @@ The man who sells chestnuts outside the gaming house teaches between customers. 
 - **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Stable — +PB to compatible wrestling, brute, athletics, clinch, pressure, or body-control breakthroughs
 - **Foundation Shape:** Focused — Wrestling, Brute, Athletics, Body, Pressure
-- **Circulation: Count the Ribs:** Once per round at the start of your turn, choose one hostile creature within 5 feet of you that you are grappling. As it finishes breathing out, close your arms another finger's breadth. It takes one d4 of Bludgeoning damage per point of your Proficiency Bonus.
+- **Circulation: Count the Ribs:** Once per round at the start of your turn, choose one hostile creature within 5 feet of you that you are grappling. As it finishes breathing out, close your arms another finger's breadth: it takes PB d4 Bludgeoning damage. Or carry it up to 10 feet without spending movement or provoking Opportunity Attacks, then let it go Prone in an empty space next to you.
 - **Great Circulation: Borrow the Breath:** From level 10, when you Count the Ribs, roll d6s instead of d4s. Take the breath you squeezed out of the creature into your own chest. You gain temporary Hit Points equal to your Proficiency Bonus + your Path key ability modifier.
 
 The stockyard wrestlers have you hold a calf round the middle while the brand heats. Tell the man with the iron when the calf is going to kick. He expects warning before a hoof leaves the ground. After thirty years a wrestler can tell from a handshake which knee a visitor favours.
@@ -821,8 +821,8 @@ The stockyard wrestlers have you hold a calf round the middle while the brand he
 - **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Stable — +PB to compatible shield, protection, guardian, shell, stance, or guarded breakthrough checks
 - **Foundation Shape:** Focused — Shield, Protection, Guardian, Body, Earth
-- **Circulation: Tip the Shell:** Once per round on your turn, when you move of your own accord with a shield in hand and have walked at least 10 feet this turn, gain +2 AC until the start of your next turn. You can put the distance together in short steps.
-- **Great Circulation: Space for Two:** From level 10, when you Tip the Shell, choose one ally within 10 feet of you. Move that ally up to 10 feet without provoking Opportunity Attacks. It gains +2 AC until the start of your next turn.
+- **Circulation: Make a Roof:** Once per round on your turn, when you move of your own accord with a shield in hand and have walked at least 10 feet this turn, gain +2 AC until the start of your next turn. When an ally within 5 feet of you is attacked before then, you may hand the bonus over: that ally has it instead of you for the rest of the time, against that attack too.
+- **Great Circulation: Space for Two:** From level 10, when you Make a Roof, you may move one ally within 10 feet of you up to 10 feet without provoking Opportunity Attacks. When you hand the bonus over, you keep your own as well.
 
 At noon the road wardens chalk a line along the shade of a wall. Walk it with the rim of your shield just touching the brick. Every scrape costs you a penny. An old warden can walk the length of a dormitory with a child asleep on the shield strap.
 
@@ -832,8 +832,8 @@ At noon the road wardens chalk a line along the shade of a wall. Walk it with th
 - **Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
 - **Breakthrough Shape:** Harsh — +PB to compatible sniper, aim, stillness, air, distance, or killing-line breakthroughs; –PB to incompatible frenzy, crowd-rhythm, or wild motion breakthroughs
 - **Foundation Shape:** Focused — Sniper, Barrage, Air, Space, Stillness
-- **Circulation: Empty the Lungs:** Once per round on your turn, if you have not yet walked this turn, your first ranged attack that hits a hostile creature more than 15 feet from you deals one extra d4 of Piercing damage per point of your Proficiency Bonus. You can walk afterwards.
-- **Great Circulation: Thread the Shutter:** From level 10, roll d6s instead of d4s for Empty the Lungs. On your turn before you walk, your ranged attacks ignore Half Cover and Three-Quarters Cover. Even a creature right under the window has to keep its head down.
+- **Circulation: Hold the Breath:** Once per round on your turn, if you have not yet walked this turn, your first ranged attack against a hostile creature more than 15 feet from you sights it. The first of your ranged attacks to hit that creature this turn deals PB d4 extra Piercing damage. If none of them hits it this turn, the next ally to attack it before the start of your next turn has Advantage on that roll. You can walk after the first shot.
+- **Great Circulation: Thread the Shutter:** From level 10, roll d6s instead of d4s for Hold the Breath. On your turn before you walk, your ranged attacks ignore Half Cover and Three-Quarters Cover. Even a creature right under the window has to keep its head down.
 
 The watch captain hangs a strip of silk from the end of your nose. Breathe out, wait for the silk to hang straight and only then take up the bow. A pupil who hurries spends the afternoon picking arrows out of the shutters. After thirty years on the wall the captain can blow out a candle without disturbing the wick of its neighbor.
 
@@ -854,7 +854,7 @@ The ferry guards teach with dry peas and three little cups nailed to a board. Fi
 - **Resource Shape:** Great Reservoir — increase max Path resource by 2 × PB
 - **Breakthrough Shape:** Harsh — +PB to compatible brute, earth, body, collision, weight, or raw-strength breakthroughs; –PB to incompatible dream, illusion, spirit, perception, or precision breakthroughs
 - **Foundation Shape:** Focused — Brute, Earth, Body, Guardian, Wrestling
-- **Circulation: Lower the Horns:** Once per round, the first time you hit a hostile creature within 5 feet of you with a melee attack, lose 1 Hit Point and push it 10 feet away from you. You pay even if there is no room for it to go.
+- **Circulation: Lower the Horns:** Once per round, when you hit a hostile creature within 5 feet of you with a melee attack, you may lose 1 Hit Point to push it 10 feet away from you and follow it the same distance without provoking Opportunity Attacks. If a wall, an obstacle or another creature stops the push short, it takes PB d4 extra Bludgeoning damage and you stay where you are.
 - **Great Circulation: Plow the Row:** From level 10, just before the push, the shock runs in a line 10 feet long and 5 feet wide directly behind the creature you hit. Each other hostile creature in that line takes one d6 of Bludgeoning damage per point of your Proficiency Bonus. After the push the creature you hit falls Prone.
 
 In the stone pits a foreman sets you against the downhill end of a loaded cart. Take the weight on one shoulder and wait for the chocks to come out. The first lesson is to keep your heels out of the ruts. Old foremen leave a pair of hollows in the paving at every stop along the road.
@@ -1016,8 +1016,8 @@ Each evening the grave tender sends a pupil down the path with an empty lantern.
 - **Resource Shape:** Deep Reservoir — increase max Path resource by PB
 - **Breakthrough Shape:** Stable — +PB to compatible beast, companion, mount, instinct, or wilderness breakthroughs
 - **Foundation Shape:** Compatible — Beast, Spirit Contact, Body, Wilderness, Companion
-- **Circulation: Take the Second Bite:** The first time each round an ally hits a hostile creature, you catch its scent until the end of your next turn. Once per round, the first time you hit a hostile creature whose scent you have caught, it takes one d4 of Piercing damage per point of your Proficiency Bonus. A new scent replaces the old one.
-- **Great Circulation: Feed the Pack:** From level 10, roll d6s instead of d4s for the second bite. When that bite deals damage, each ally within 5 feet of the creature you bite regains Hit Points equal to your Proficiency Bonus. You get no share yourself.
+- **Circulation: Take the Second Bite:** The first time each round you or an ally within 30 feet of you hits a hostile creature, it becomes your prey until the end of your next turn. If you struck first, choose one ally within 30 feet of you as the second hunter. If an ally struck first, you are the second hunter. The second hunter may move up to 10 feet toward the prey without provoking Opportunity Attacks. The first time the second hunter hits the prey, it takes PB d4 extra Piercing damage.
+- **Great Circulation: Feed the Pack:** From level 10, roll d6s instead of d4s for the second bite. When that bite deals damage, you and each ally within 5 feet of the prey regain Hit Points equal to your Proficiency Bonus. The one who bites gets no share.
 
 The kennel keeper makes you sleep with a hand against the oldest hound's ribs. On the morning run let the dog set the pace of your breathing. If the two of you come home panting out of time, go round again. In winter the keeper wakes a little before dawn and puts a second bowl by the stove for a hound gone thirty years.
 
@@ -1082,7 +1082,7 @@ The teacher at the bottom of the examination stairs sells tea to the unsuccessfu
 - **Resource Shape:** Neutral — no modifier
 - **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible beauty, illusion, flower, presence, or heart-reflection breakthroughs
 - **Foundation Shape:** Focused — Beauty, Illusion, Flowers, Spirit, Heart
-- **Circulation: Present the Good Side:** Once per round, when a hostile creature within 30 feet of you makes an attack roll against you, it has Disadvantage on that roll. It sees its own face in yours just as it commits to the blow. Only the first such roll is affected.
+- **Circulation: Lend a Face:** At the start of your turn, choose yourself or one ally you can see within 30 feet of you to wear your face until the start of your next turn. The first attack roll a hostile creature makes against the wearer has Disadvantage. If that attack misses, the wearer may move up to 10 feet without provoking Opportunity Attacks. An ally who wears your face may trade places with you instead.
 - **Great Circulation: Hold the Pose:** At level 10, before that roll the attacker must also make a Wisdom save against your technique save DC. On a failure it takes one d6 of Psychic damage per point of your Proficiency Bonus and cannot take Reactions until the start of your next turn. Success does not lift the Disadvantage.
 
 A portrait sitter teaches this practice with a bowl of water balanced on the head. Breathe in through a smile and out through a frown without making a ring in the water. The ache starts behind the ears. After thirty years the sitter can tell a painter's mood by the expression that comes most easily to her own face.
@@ -1126,8 +1126,8 @@ Under a tiled roof with one tile missing, the court surveyor sits you on a low s
 - **Resource Shape:** Strained Reservoir — increase max Path resource by 2 × PB; take –PB on incompatible breakthrough checks
 - **Breakthrough Shape:** Failure-Gated — can qualify for printed options requiring prior bad luck, failed omen, karmic debt, lost wager, or reversal lesson
 - **Foundation Shape:** Transformative — Fate, Karma, Jester, Spirit, Dreams
-- **Circulation: Catch the Coin:** Once per round, your first attack roll or saving throw turns the coin. Read the d20 before modifiers. Even is heads: one hostile creature within 30 feet of you takes Force damage equal to your Proficiency Bonus. Odd is tails: you regain Hit Points equal to your Proficiency Bonus. A miss or a failure pays just as well.
-- **Great Circulation: Double the Wager:** At level 10 add one d6 per point of your Proficiency Bonus to the damage on heads or the healing on tails. The coin is still cast only once per round.
+- **Circulation: Leave It Spinning:** Once per round, your first attack roll or saving throw turns the coin. Read the d20 before modifiers. Even is heads: one hostile creature within 30 feet of the holder takes Force damage equal to your Proficiency Bonus. Odd is tails: the holder regains Hit Points equal to your Proficiency Bonus. Hold the coin yourself and take the face that shows, or pass it to one ally within 30 feet of you, who takes the opposite face.
+- **Great Circulation: Double the Wager:** At level 10 add one d6 per point of your Proficiency Bonus to the damage on heads or the healing on tails, whoever holds the coin. The coin is still cast only once per round.
 
 A bankrupt money changer teaches this breath on a bare stone floor. Flick a coin from your thumb on the outbreath and listen for the last small knock before you look. After a month you can tell which face is down. After thirty years the money changer wears a glove to keep Heaven from noticing his hand when he buys pork.
 
@@ -1192,7 +1192,7 @@ The dyers teach this breath at the rinsing trough. Tie a wet sleeve to a dry one
 - **Resource Shape:** Neutral — no modifier
 - **Breakthrough Shape:** Profoundly Stable — +2 × PB to compatible death, grave, ghost, mortality, last-breath, or spirit-transition breakthroughs
 - **Foundation Shape:** Focused — Death, Spirit, Grave, Bone, Ghosts
-- **Circulation: Listen at the Lips:** Once per round, when another Bloodied creature starts its turn within 15 feet of you, attend to its breath. If it is an ally, it regains Hit Points equal to one d4 per point of your Proficiency Bonus + your Path key ability modifier. If it is hostile, it takes one d4 of Necrotic damage per point of your Proficiency Bonus. Only the first breath counts.
+- **Circulation: Choose the Breath:** Once per round, when another Bloodied creature starts its turn within 15 feet of you, you may draw a breath or give one. A hostile creature takes PB d4 Necrotic damage. An ally regains PB d4 Hit Points. If your last breath in this fight went the other way, add your Path key ability modifier to this one. You may let a creature pass and wait for another.
 - **Great Circulation: Follow the Sigh:** At level 10, once per round when another creature within 15 feet of you drops to 0 Hit Points, take its last breath into your lungs. Gain temporary Hit Points equal to one d4 per point of your Proficiency Bonus and move up to 15 feet without provoking Opportunity Attacks.
 
 The night attendant gives you a goose feather and a stool beside the sickbed. Hold the feather just above the lips and take your breath in the intervals between its movements. By morning your wrist aches more than your back. Retired attendants still pause in the doorway of a sleeping room until they have counted everybody in it.

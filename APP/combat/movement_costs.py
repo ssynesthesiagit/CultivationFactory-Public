@@ -203,12 +203,16 @@ def optional_displacement_distance(ctx, subject, row, maximum_ft):
         return None
     from .needle import ask, checkpoint_id
     feet = list(range(maximum_ft // 5 * 5, -1, -5))
+    either = row.get('direction') == 'either'
+    if either:
+        gap = ctx.engine._distance_actor_to_actor(ctx.actor, subject)
+        feet += [-ft for ft in feet if 0 < ft < gap]
     picked = ask(ctx.engine, ctx.intent,
         checkpoint_id(ctx.engine, 'optional_displacement', ctx.source, subject.entity_id),
         ctx.actor, 'choice:needle.displacement_distance', [str(ft) for ft in feet],
-        labels={str(ft):f'Move {subject.display_name} {ft} feet' for ft in feet},
+        labels={str(ft): f'{"Pull" if ft < 0 else "Push" if either else "Move"} {subject.display_name} {abs(ft)} feet' for ft in feet},
         minimum=1, maximum=1, preferred=[str(feet[0])],
-        prompt=f'{ctx.action.display_name}: choose how far to push {subject.display_name}, up to {maximum_ft} feet.')
+        prompt=f'{ctx.action.display_name}: choose how far to {"push or pull" if either else "push"} {subject.display_name}, up to {maximum_ft} feet.')
     return int(picked[0]) if picked else 0
 
 
