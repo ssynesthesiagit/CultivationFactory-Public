@@ -106,6 +106,16 @@ def test_punchline_needs_its_proposition(talent, proposition, gains, damage):
         assert (gains in conditions(f.foe)) is answered and hp - f.foe.current_hp == (damage if answered else 0)
 
 
+def test_mock_praise_raises_the_punchline_save_dc():
+    for version in ([], ["version.jester.mock_praise_remonstrant"]):
+        f = Fight([SCENE, JOKE + "excellent_idea", *version], cl=15)
+        does(f, "Set the Scene: Show Your Hand", FOE, [])
+        f.e.state.current_actor_id = FOE
+        script(f.e, [16])  # Meets the ordinary DC, misses the upgraded DC by one.
+        typed_reactions.on_technique_start(f.e, f.foe, [f.me], {"numbers": {"_cost": 1, "_cp_cost": 1}, "effects": []})
+        assert ("flustered" in conditions(f.foe)) == bool(version)
+
+
 @pytest.mark.parametrize("talent", [JOKE + "applaud_the_master", MASK + "the_audience_chooses_the_hero"])
 def test_ignore_the_fool_guards_an_ally(talent):
     for who, guarded in ((ALLY, True), (ME, False)):

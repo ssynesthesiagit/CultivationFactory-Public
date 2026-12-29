@@ -11,8 +11,8 @@
       "size": 56486
     },
     "Tianxia_Path_Index_Master_P2A.json": {
-      "sha256": "ec2f36f1b69a51d0210504db34916fd23c6cd2c36588b43188877eab5a43d690",
-      "size": 61618
+      "sha256": "e8e44efddf08177fc9498a5c5533636f5d71f5bfa0dae9e336f0521cb2600160",
+      "size": 62051
     },
     "Tianxia_Subpath_Tradition_Index_Master_P2B.json": {
       "sha256": "ca87c4126c585e43506f5cf41ecb5f1fcd1ac6f8fd04ca9448f58783a7a41671",
@@ -31,8 +31,8 @@
       "size": 20568
     },
     "chakra.path_index.p2a.json": {
-      "sha256": "060aaf429466c6d36f65e45a2dad909816904baae74aacaea799004dca5696f1",
-      "size": 44045
+      "sha256": "7e586fccfcc9139c51b7e0d6cc2ef563fe90cabad42e6bf09185b79d41be96ef",
+      "size": 44778
     }
   },
   "operative_pairwise_authority_rows": 0,

@@ -300,7 +300,7 @@ APP/tests/test_solfmmx97r3_bonus_packets.py	modifier bonus damage charged once, 
 APP/tests/test_solfmmx97r4_counted_bonus.py	counted bonus spends on first hit only	APP/combat/typed_executor.py:block_attack
 APP/tests/test_solsys_save_proficiency_migration.py	save proficiency read for Grounding saving throws	APP/combat/save_proficiencies.py:is_proficient
 APP/tests/test_son198_object_catalog_engine.py	map object catalog flags work in real fights	APP/combat/gate5_service.py:create_factory_match
-APP/tests/test_chakra_path.py	A stunned fighter can finish the paid no-action rescue	APP/authority/bible/01_cultivators_handbook/06a_chakra.md:159
+APP/tests/test_chakra_path.py	A stunned fighter can finish the paid no-action rescue	APP/authority/bible/01_cultivators_handbook/06a_chakra.md:169
 APP/tests/test_lock10_flight_movement.py	A stance penalty on a slow walker must not break turn start	APP/combat/movement_speeds.py:_compose
 APP/tests/test_powers_buttons_L.py	Two spirits teaching the same reach must not duplicate melee actions	APP/combat/attack_reach.py:_rows
 APP/tests/test_powers_buttons_L.py	A quarry escaping on the hit is no longer in reach for the drag	APP/combat/granted_movement.py:reposition
@@ -630,3 +630,4 @@ APP/tests/test_chakra_foundations.py	Taking the bite's poison back costs no drop
 APP/tests/test_powers_vessels.py	test_healing_before_the_answer checks a healed stable fighter takes answering damage as a fresh hit through both healing paths	APP/authority/bible/02_aspects_of_the_dao/90_drain.md:45
 APP/tests/test_single_intent_check.py	A self hop lands once on the same legal map cells	APP/combat/paid_relocation.py:chooses_landing
 APP/tests/test_turn_prices.py	Later hits, area reach, held dice, unarmed sequences, summon commands and roll recipients change the chosen turn	APP/combat/ai_tactics.py
+APP/tests/test_chakra_path.py	Burning starts at half, removes only own shelter, adds to a single hit and cannot spend the last HP	APP/authority/bible/01_cultivators_handbook/06a_chakra.md:102

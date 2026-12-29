@@ -399,7 +399,7 @@ def technique(turn, c):
         elif not info.get("teleport") and (info.get("setup") or (points and not targets and not info.get("guard"))):
             result.prepares = True
             item = any(pool.startswith("resource:item.") for pool, _ in prices)
-            parts["setup"] = 0 if item else (3 + min(8, points) * 5) * dao.control / (1 + .15 * (turn.ctx.round_number - 1))
+            parts["setup"] = 0 if item else (3 + points * 5) * dao.control / (1 + .15 * (turn.ctx.round_number - 1))
             if info.get("creates_darkness"):
                 parts["shade"] = 4 * dao.shade
     if prices and (result.blows or turn.level >= 5):
@@ -413,6 +413,8 @@ def technique(turn, c):
             withheld = max(withheld, future)
         if withheld:
             parts["reserve"] = -withheld
+    if turn.saving and info.get("long_rest"):
+        parts["reserve"] = parts.get("reserve", 0) - 1000
     useful = max(0., result.total)
     if useful:
         aspect = info.get("aspect")

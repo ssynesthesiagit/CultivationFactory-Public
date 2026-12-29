@@ -69,6 +69,17 @@ test('hovering a legal target shows its roll sources before commitment', () => {
   assert.deepEqual(calls, []);
 });
 
+test("a choice between self and an ally lets the player click either token", async () => {
+  for (const id of ["actor", "ally"]) {
+    const {context, calls} = harness();
+    const options = ["actor", "ally"].map(target => ({candidate_id: target, target_ids: [target]}));
+    const pending = context.useGroup({label: "Aid", options});
+    context.onTokenClick(id, {});
+    assert.equal(await pending, true);
+    assert.deepEqual(calls, [id]);
+  }
+});
+
 test("selecting a different token discards the cached target and uses the legal selection", async () => {
   const {app, calls, context} = harness();
   context.onTokenClick("new-target", {shiftKey: false});

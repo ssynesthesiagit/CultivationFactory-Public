@@ -2570,6 +2570,17 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     for source in _insight_record_ids(owner_sheet):
         for pool, units in mechanics.get(source, {}).get("pool_bonus", {}).items():
             pools[pool] = pools.get(pool, 0) + units * pb
+    for occurrence in (owner_sheet.get("aspects_and_talents") or {}).get("cultivation_insight_occurrences") or []:
+        source = occurrence.get("insight_id") or occurrence.get("record_id")
+        if units := mechanics.get(source, {}).get("chosen_pool_bonus"):
+            from .table_growth import insight_choice
+
+            choice = path_keys.pool_key(occurrence.get("parameters", {}).get("resource_pool", ""))
+            picked = insight_choice(source, set(pools), choice)
+            if picked["needs_choice"]:
+                diagnostics.extend(picked["reasons"])
+            else:
+                pools[picked["parameters"]["resource_pool"]] += units * pb
     foundation_resource = _foundation_resource(owner_sheet)
     if foundation_resource:
         from non_aspect_authority.foundation_features import owned_features
@@ -3221,6 +3232,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         if stat := mechanic.get("key_ability"):
             source_numbers = {**source_numbers, "key_mod": mods[stat], "attack_bonus": pb + mods[stat],
                               "save_dc": 8 + pb + mods[stat]}
+        if bonuses := mechanic.get("more_numbers"):
+            source_numbers = {**source_numbers, **{key: source_numbers[key] + value for key, value in bonuses.items()}}
         economy = mechanic["activation"]["economy"]
         if economy == "ritual" and is_rite(mechanic):  # cast before the fight, never in it
             economy = "action"
@@ -3315,7 +3328,6 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         action_numbers = source_numbers
         if potency and (any(resource == potency["resource_id"] for resource, _ in costs) or mechanic.get("path_id") == potency.get("path_id")):
             action_numbers = {**source_numbers, "potency": potency["bonus_value"]}  # e.g. Qi Technique Potency
-        action_numbers = {**action_numbers, **{number: action_numbers[number] + more for number, more in (mechanic.get("more_numbers") or {}).items()}}
         if len(options) >= 2 or options and (mechanic.get("one_way") or options[0].get("only_with") or all(effect.get("type") == "on_event" for effect in mechanic.get("effects") or [])):
             # One action per printed option, sharing the base
             # ability's economy/cost/range/area/limits; the all-options action is never compiled, so
@@ -7994,7 +8006,7 @@ def option_scopes(options, info):
                 scopes.append((grant["scope"], grant["abilities"]))
             elif in_group({"weapon": {"implement_id": info["source"]}}, grant.get("weapon_group") or picked(info["owner_sheet"], grant["owner"])):
                 keys = path_keys.recorded_keys(info["owner_sheet"])
-                allowed.extend(grant.get("abilities") or (keys.values() if grant["key_of"] == "own" else [keys[grant["key_of"]]]))
+                allowed.extend(grant.get("abilities") or [key for path, key in keys.items() if grant["key_of"] in ("own", path)])
     return allowed, scopes
 
 

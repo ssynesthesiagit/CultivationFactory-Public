@@ -1,6 +1,7 @@
 """Build a fresh tactical plan at every decision. Only the first step can be committed."""
 from __future__ import annotations
 
+from ..ai_worth import saving
 from ..gate2_grid import SquareGrid
 from ..gate2_runtime_models import LegalCandidate
 from ..gate4_models import ComponentScore
@@ -102,6 +103,7 @@ class Turn:
         self.foes = {a.entity_id: a for a in visible if a.active and a.entity_id in self.life
                      and relation(ctx, self.me, a) == ENEMY}
         self.allies = {a.entity_id: a for a in visible if relation(ctx, self.me, a) == ALLY}
+        self.saving = saving(ctx.tactics, self.me, self.life, self.allies)
         self.friends = [a for a in self.allies.values() if a.active and a.entity_id != ctx.active_actor_id]
         self.log = Exchange.read(ctx, self.allies, self.foes)
         self.danger = Pressure(self) if level >= 4 else None

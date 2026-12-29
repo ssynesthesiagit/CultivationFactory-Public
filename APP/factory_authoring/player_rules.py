@@ -14,9 +14,9 @@ RAW_ID = re.compile(r"\b(?:(?:action|condition|passive|resource):typed\.[\w.#-]+
 HEADING = re.compile(r"#{1,6}\s+")
 
 # Keep display_prose's legacy input vocabulary stable for card layout.
-RESOURCE_DEFINITION = "Cultivation points are your Path's resource: Stamina, Qi, Resonance or Chakra."
+RESOURCE_DEFINITION = "Cultivation points are the resource your Path spends on techniques."
 RESOURCE_GLOSS = re.compile(
-    r"^Cultivation points are (?:your Path[’']s resource: Stamina, Qi(?:, Resonance or Chakra| or Resonance)|"
+    r"^Cultivation points are (?:the resource your Path spends on techniques|your Path[’']s resource: Stamina, Qi(?:, Resonance or Chakra| or Resonance)|"
     r"the resource used by your Path: Stamina, Qi, or Resonance)\.$", re.I)
 FIELD_ORDER = {
     'Requires': 0, 'Action': 1, 'Timing': 2, 'Time': 3, 'Ritual Time': 3,
@@ -226,7 +226,7 @@ CARD_FACTS = ('Action', 'Ritual', 'Range', 'Duration', 'Cost', 'Use limit')
 CARD_GROUPS = ('Effect', 'Choices', 'Limits')
 CARD_GLOSSARY = {
     'Dense': 'Dense: smoke that is Heavily Obscured for creatures that rely on sight. It does not automatically deafen or poison creatures, block Tremorsense, or prevent attacks into or out of it.',
-    'CP': "Cultivation points: your Path's resource (Stamina, Qi, Resonance or Chakra).",
+    'CP': RESOURCE_DEFINITION,
     'PB': 'Proficiency Bonus: the bonus given by your level.',
     'CL': 'Cultivation Level: your level in cultivation.',
     'Realm': 'Realm: a stage of cultivation.',

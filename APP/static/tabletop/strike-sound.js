@@ -16,6 +16,7 @@ export function toggleSound() {
     return false;
   }
   audio = new AudioContext();
+  addEventListener("pointerdown", () => audio?.resume(), {once: true});   // a sound remembered from last time waits for the first press
   noise = audio.createBuffer(1, audio.sampleRate / 2, audio.sampleRate);
   const data = noise.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;

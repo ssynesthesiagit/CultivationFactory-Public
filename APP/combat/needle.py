@@ -78,16 +78,15 @@ def asked_options(engine: Any, reactor_id: str, context: dict[str, Any]) -> dict
     return spec
 
 
-def riding_cost(engine: Any, chooser: Any) -> str:
+def riding_cost(engine: Any, chooser: Any) -> str | None:
     """The price of the action being resolved right now, as the table reads it.
 
     This is the *enclosing action's* cost, not the choice's own. Read from the same compiled
     action row the spending code charges, at the moment the choice is raised, while that action
     is still the one executing.
 
-    Returns "" when the choice is not riding the chooser's own action -- a choice raised by
-    someone else's action, or outside any action -- so those keep the table's default wording
-    and a free action stays free.
+    None means there is no enclosing action of the chooser. An empty quote means
+    there is one, but it is free. Its other forms may still have a price.
 
     A choice that *does* pay for itself (see alternative_payments.Payment) quotes its own price and
     this one apart; it must never adopt this figure as its own.
@@ -95,10 +94,10 @@ def riding_cost(engine: Any, chooser: Any) -> str:
     Used by ask() to tell the two apart; safe to call from any plugin."""
     source = getattr(engine, "_active_action_source_id", None)
     if not source:
-        return ""
+        return None
     action = (getattr(engine, "action_catalog", {}) or {}).get(str(source))
     if action is None or getattr(action, "owner_id", None) != getattr(chooser, "entity_id", None):
-        return ""
+        return None
     from .alternative_payments import quote
     return quote(getattr(action, "costs", ()) or ())
 
@@ -203,8 +202,8 @@ def ask(engine: Any, intent: Any, checkpoint: str, chooser: Any, choice_id: str,
         from .alternative_payments import separating
 
         context.update(payment.context())
-        context["cost"] = separating(riding_cost(engine, chooser), payment.quote())
-    elif "cost" not in context and riding_cost(engine, chooser):
+        context["cost"] = separating(riding_cost(engine, chooser) or "", payment.quote())
+    elif "cost" not in context and riding_cost(engine, chooser) is not None:
         context["cost"] = "none"  # the action it is part of named its price on its button and has paid it
     # Presentation must describe positions at this pause, before transaction rollback.
     squares = {str(key): square for key, value in (positions or {}).items()

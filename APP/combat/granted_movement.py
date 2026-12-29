@@ -1576,6 +1576,9 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         finally:
             if row.get("oa_disadvantage"):
                 del actor.turn_flags["step_disadvantage"]
+        if row.get("on_arrival") and actor.position == route.destination:
+            from .typed_executor import run_effects
+            run_effects(ctx, row["on_arrival"])
         if row.get("obstacle") and actor.position in route.canonical_path:
             from . import phasing
             from .typed_executor import run_effects

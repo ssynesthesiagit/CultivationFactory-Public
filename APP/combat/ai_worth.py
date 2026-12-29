@@ -47,6 +47,12 @@ def _feet(a, b):
     return SquareGrid.distance_cells(a, b) * 5
 
 
+def saving(profile, actor, life, friends):
+    """With more fights ahead that day, a power that only a Long Rest brings back waits while the enemy is far weaker than its side."""
+    return bool(profile.get("more_fights") and 2 * actor.current_hp > actor.maximum_hp
+                and 2 * sum(row[0] for row in life.values()) < sum(a.current_hp for a in friends.values()))
+
+
 class Worth:
     """One decision: the foes, the owned strikes and the present place are worked out once for all of its moves."""
 
@@ -68,6 +74,7 @@ class Worth:
         # Its fighting friends share the blows; alone it cannot win by staying away.
         left = max(1, self.actor.current_hp + self.actor.temporary_hp)
         self.deadly = LIFE / 2 * min(1, FOE_TURN * self.actor.maximum_hp / left) ** 2 * (0.6 if self.fighting_friends else 0.2)
+        self.saving = saving(self.profile, self.actor, self.life, self.friends)
         weights = (policy.stress_weights if self.missing * 100 >= 100 - (policy.stress_triggers or {}).get("hp_pct", 0)
                    else None) or policy.weights
         tactics = policy.tactic_weights
@@ -226,7 +233,11 @@ class Worth:
     def ability(self, candidate):
         facts, info = candidate.metadata, self.actions.get(candidate.source_definition_id) or {}
         costs = facts.get("compiled_costs") or info.get("costs") or ()
-        parts = {"cost": -self.cost(costs) - info.get("lost", 0) * LIFE / self.actor.maximum_hp}
+        parts = {"cost": -self.cost(costs) - info.get("lost", 0) * LIFE / self.actor.maximum_hp - LIFE * bool(self.saving and info.get("long_rest"))}
+        if info.get("bars_offence"):
+            return parts  # Scouting leaves the fighter unable to attack or force saves.
+        if info.get("return_to_body"):
+            return {"way": BEFORE_SEARCH}
         if facts.get("target_knowledge") == "LAST_OBSERVED":
             # Nobody is known to be there. Where the place is hidden it is a guess at half a chance, struck blindly.
             if info.get("attack") and set(candidate.target_ids) & set(self.profile.get("guesses", ())):
@@ -258,7 +269,7 @@ class Worth:
             parts["command"] = self.calling(candidate, damage)
         elif info.get("commands"):
             parts["command"] = (60 + min(points, 8) * CONTROL) if self.foes else 0
-        elif not damage and not wronged and not facts.get("empty_area") and not self.down.intersection(candidate.target_ids):
+        elif (not damage or info.get("setup")) and not wronged and not facts.get("empty_area") and not self.down.intersection(candidate.target_ids):
             parts["setup"] = self.preparation(candidate, info, points)
         if info.get("creates_darkness") and self.light.get((self.actor.position.x, self.actor.position.y, self.actor.position.z)) != 0:
             parts["setup"] = parts.get("setup", 0) + 4 * self.darkness
@@ -297,7 +308,7 @@ class Worth:
         if info.get("this_turn"):
             return self.edge(info)
         # The more is up already, the less one more preparation can add.
-        return min(points, 8) * 12 * self.dao["setup"] * self.lasting() / (1 + self.standing)
+        return points * 12 * self.dao["setup"] * self.lasting() / (1 + self.standing)
 
     def lasting(self):
         """The longer the fight has gone on, the less something that pays off later can still give back."""

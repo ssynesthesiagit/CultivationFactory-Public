@@ -583,6 +583,8 @@ def format_history_feed(
             mark = _mark_name_from_condition(condition_id)
             if title := definition_names.get(payload.get("instance_id")):
                 condition_line = summary = f"{targets or actor} is subject to {title}."
+            elif data.get("hp_state"):
+                condition_line = summary = f"{data['name']} starts for {targets or actor}."
             elif condition_id == DESTROYED and data.get("label"):
                 # Retirement labels are complete outcomes, not names of conditions on the owner.
                 condition_line = summary = str(data["label"])
@@ -665,7 +667,9 @@ def format_history_feed(
             condition_id = payload.get("condition_id") or record.get("condition_id")
             mark = _mark_name_from_condition(condition_id)
             named = data.get("name") or data.get("label") or mark or condition_label(condition_id)
-            if data.get("object_location"):
+            if data.get("hp_state"):
+                condition_line = summary = f"{data['name']} ends for {targets or actor}."
+            elif data.get("object_location"):
                 verb = "holds" if data["object_location"].startswith("hand:") else "carries"
                 condition_line = summary = f"{targets or actor} no longer {verb} {data['item_name']}."
             elif not (data.get("name") or data.get("label")) and not printed_name(named) and not str(condition_id or "").endswith(_CARRY + _STEALTH):

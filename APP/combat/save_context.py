@@ -455,7 +455,7 @@ def trigger_name(engine: Any) -> str:
     return trigger(engine)[1]
 
 
-def pick_creature(ctx, key, feet, *, include_self=False, enemy_of=None, optional=True, hearing=False, cells=None, exclude=()):
+def pick_creature(ctx, key, feet, *, include_self=False, enemy_of=None, optional=True, hearing=False, cells=None, exclude=(), prompt=None):
     """Choose a visible ally in reach, or an enemy beside a struck creature."""
     from .target_knowledge import can_see
     from .speech import can_hear_from
@@ -468,7 +468,7 @@ def pick_creature(ctx, key, feet, *, include_self=False, enemy_of=None, optional
               and engine._distance_actor_to_actor(enemy_of or actor, a) <= feet
               and (can_hear_from(engine, actor, a, ctx.source) if hearing else a is actor or can_see(engine, actor, a))}
     chosen = people and pick(engine, actor, key, ctx.action.display_name, list(people), labels=people,
-                             subject=enemy_of or actor, optional=optional)
+                             subject=enemy_of or actor, optional=optional, prompt=prompt)
     return engine.state.actors[chosen[0]] if chosen else None
 
 

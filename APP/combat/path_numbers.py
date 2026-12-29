@@ -146,9 +146,9 @@ def before_damage(ctx, target, dice):
 
 def _ask_paid(ctx, target, row):
     """The option of a paid hit its owner picks and pays for, None when it is spent, unaffordable or passed."""
-    from .needle import ask, checkpoint_id
-
+    from .alternative_payments import quote
     from .event_filters import _in_state
+    from .needle import ask, checkpoint_id
 
     options = [option["label"] for option in row["options"] if not option.get("while") or _in_state(ctx.engine, ctx.actor, ctx.actor, option["while"])]
     if not options or _paid_already(ctx, row) or any(ctx.actor.resources.get(resource, 0) < amount for resource, amount in row.get("costs") or []):
@@ -157,8 +157,8 @@ def _ask_paid(ctx, target, row):
     chosen = ask(ctx.engine, ctx.intent, checkpoint_id(ctx.engine, "path_hit", row["feature_id"], target.entity_id),
                  ctx.actor, f"choice:needle.path_hit.{row['feature_id']}", options,
                  allow_decline=True, target_id=target.entity_id,
-                 prompt=f"{row['name']}: {ctx.action.display_name} hit {target.display_name}; use it"
-                        f"{' (' + ', '.join(f'{amount} ' + resource.rsplit('.', 1)[-1].replace('_', ' ').title() for resource, amount in costs) + ')' if costs else ''}?")
+                 prompt=f"{row['name']}: {ctx.action.display_name} hit {target.display_name}; use it{f' ({quote(costs)})' if costs else ''}?",
+                 prompt_context={"cost": quote(costs)} if costs else None)
     if not chosen:
         return None
     for resource, amount in costs:

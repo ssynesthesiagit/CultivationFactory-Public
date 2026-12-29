@@ -389,6 +389,7 @@ def test_the_sheets_mount_pick_chooses_the_steed_or_none(tmp_path):
                                      "automatic_aspect_component_record_ids": ["BEASTMASTERY_BASE_RIDER_PACKAGE"]}}
     options = compile_character(sheet, actor_id=ME)["summon_options"]
     assert options["mount"] == "warhorse" and {row["key"] for row in options["mounts"]} >= {"warhorse", "tiger"}
+    assert "bone_horse" not in {row["key"] for row in options["mounts"] + options["beasts"]}   # the undead steed is no tamer's beast
     store = ButtonStore(tmp_path)
     saved = store.save_summons("0123abcd-0123", TabletopSummonsRequest(mount="tiger").model_dump(), options)["summons"]
     assert saved["mount"] == "tiger"

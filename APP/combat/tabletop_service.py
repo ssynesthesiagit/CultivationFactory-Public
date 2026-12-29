@@ -878,8 +878,11 @@ class TabletopService:
                                              "speed_ft": effective_movement(engine, actor) if actor.active else 0}
                            for actor in engine.state.actors.values()}
             from .posture import walking_extra, prone_conditions
+            from . import wheel_moves
             for row in presentation.get('actors', []):
                 actor = engine.state.actors.get(row['entity_id'])
+                if actor is not None and (circuit := wheel_moves.rules(engine, actor)):
+                    row["circuit"] = wheel_moves.status(circuit, actor.turn_flags, engine.state.round_number)
                 if actor is not None and (prone_conditions(actor) or walking_extra(engine, actor)):
                     row['walking_distance_remaining_ft'] = actor.movement_remaining_ft // (1 + walking_extra(engine, actor))
             presentation = {**presentation, "actors": [
@@ -1404,7 +1407,15 @@ class TabletopService:
                     group["stores_setting"] = is_setting_action(action)
                     # The engine's target kind, passed through as data: the bar groups a map-object action by it.
                     group["target_kind"] = str(action.target_kind)
-                    group["cost_label"] = _press_cost_label(action, _cost_text) + (" · text only" if text_only(row) else "")
+                    cost_text = _cost_text
+                    if action.costs and (form := action.parameters.get("typed", {})).get("move"):
+                        from .wheel_moves import prices
+                        owner = engine.state.actors[action.owner_id]
+                        costs = engine.effective_costs(owner, source, action.costs)
+                        options = prices(engine, owner, form["move_source"], costs)
+                        group["move_cost"] = " or ".join(options.values()) if options else f"{costs[0][1]} CP" if costs and costs[0][1] else "Free"
+                        cost_text = lambda _: group["move_cost"]
+                    group["cost_label"] = _press_cost_label(action, cost_text) + (" · text only" if text_only(row) else "")
                     if (action.parameters or {}).get("menu_parent"):
                         group["parent"] = action.parameters["menu_parent"]
                     from .paid_relocation import chooses_landing, player_controls, self_teleport_action

@@ -472,8 +472,6 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             elif foes and action.parameters.get("gated_damage"):
                 damage = max(damage_against(action, actor.entity_id, engine.state.actors[foe.entity_id]) for foe in foes)
             utility = int(action.parameters.get("rider_utility") or 0)
-            if any(e.get("type") == "creature_bar" and e.get("applies_to") == "self" and e["bar"].get("attack") == "any" for e in effects):
-                utility = 0  # it could no longer attack: a way to scout, never one to win the fight
             kinds = {e.get("type") for e in effects}
             non_damage_zone = "zone" in kinds and _plain_zone_effects(typed)
             if non_damage_zone:
@@ -488,13 +486,15 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 area_control = estimate_rider_utility(_one_hostile(typed), target_kind="HOSTILE_ENTITY",
                                                      economy=action.economy.value, source_id=typed.get("source") or action.source_definition_id)
             hit_percent = (75 if any(e.get("type") == "half_damage" for e in effects) else 50) if "save" in kinds else (65 if "attack" in kinds or action.attack_bonus is not None else 100)
-            setup = bool(not damage and action.target_kind == "SELF" and
-                         kinds & (LASTING_KINDS | {"modifier", "weapon_buff", "buff"}))
+            # A defence can hurt a foe later through its aura or a trigger without striking anyone now.
+            setup = action.target_kind == "SELF" and bool(
+                not damage and kinds & (LASTING_KINDS | {"modifier", "weapon_buff", "buff"})
+                or not around and kinds & {"ac_bonus", "resistance", "immunity", "general_flight"} and _self_only(action))
             # Recovery and utility rows (Pick up, Escape a grapple) keep their damage
             # price for scoring but must never become the turn's attack: their
             # nominal reach would plan the turn's movement and pull the fighter into
             # contact instead of using the strike it already has from here.
-            strike = bool(damage) and (action.damage is not None or action.attack_bonus is not None
+            strike = bool(damage) and not setup and (action.damage is not None or action.attack_bonus is not None
                                        or bool(kinds & STRIKE_KINDS)
                                        or bool(action.parameters.get("delivers_strike")))
             style = _spending_and_style(action, typed, effects, actor)
@@ -519,6 +519,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 "economy": action.economy.value, "setup": setup,
                 "defense": action.resolution_kind == "DODGE",
                 "guard": action.resolution_kind in {"DODGE", "DISENGAGE"},
+                "long_rest": "long rest" in str(typed.get("use_limit")).lower().replace("_", " "),
                 "conditions": [c for c in conditions if isinstance(c, str)],
                 **({"commands": True} if "command_summons" in kinds else {}),
                 **({"calls": True} if damage and "summon" in kinds else {}),
@@ -582,6 +583,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             **({"flank_positions": flank_positions} if flank_positions else {}),
             **({"exposed_bodies": bodies} if bodies else {}),
             **({"instinct": True} if actor.summon else {}),
+            "more_fights": getattr(engine, "more_fights", False),
             "renewing": sorted({e["resource_id"] for row in _rows(engine, actor.entity_id, "on_event")
                                 if not row.get("while") and (row.get("event") == "own_turn_start" or row.get("event") == "own_hit" and strikes)
                                 for e in row.get("effects", ()) if e.get("type") == "gain_resource" and e.get("flat", 0) >= actor.resource_maximums.get(e["resource_id"], 1)}),
@@ -986,6 +988,8 @@ def _activation_allowed(engine, actor, action, source, targets, catches):
             return False
     if _self_only(action):
         effects = _action_effects(action)
+        if effects and all(e["type"] == "end_effect" for e in effects):
+            return None  # Ending an active effect is not another cast of it.
         if actor.temporary_hp >= max(1, actor.maximum_hp // 10) and \
                 any(e.get("type") == "temp_hp" and e.get("applies_to") in (None, "self") for e in effects):
             return False  # recast once the shell is nearly gone

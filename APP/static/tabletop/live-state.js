@@ -71,6 +71,7 @@ export function liveActor(actor, {state, matchId, manual, sheet = null, draft = 
     damage_defenses: actor.damage_defenses || null,
     speed_ft: actor.speed_ft, fly_speed_ft: actor.fly_speed_ft, altitude_ft: actor.altitude_ft, hover: actor.hover, on_roof: actor.on_roof, roof_height_ft: actor.roof_height_ft,
     resources: (actor.resources || []).filter(row => !String(row.resource_id).startsWith("resource:uses.") && row.maximum > 0),
+    circuit: actor.circuit,
     conditions: (actor.conditions || []).filter(shownCondition).map(row => condition(row, conditionInfo)),
     // Its puppets, companions and spirits that are on the map.
     creatures: p.actors.filter(row => row.owner_id === id && row.summon_status === "present").map(row => ({display_name: row.display_name,
@@ -80,6 +81,7 @@ export function liveActor(actor, {state, matchId, manual, sheet = null, draft = 
     turn: {is_current: current, manual, waiting: current && manual && !menu, action: Boolean(actor.turn_state?.action), bonus_action: Boolean(actor.turn_state?.bonus_action),
       reaction: Boolean(actor.turn_state?.reaction), movement_ft: actor.movement_remaining_ft},
     pending_choice: pendingChoice || (state.pending_action ? {kind: "question"} : null),
+    move_costs: Object.fromEntries((own?.actions || []).filter(group => group.move_cost).map(group => [`act:${group.source_definition_id}`, group.move_cost])),
     legal_button_ids: offered, suggested, unavailable_reasons: reasons, menu_rows: own && sheet ? menuRows(own, reasons, sheet.buttons) : [],
     weapon_copies: actor.weapon_copies || [], equipment_state: actor.equipment_state || null,
     button_states: draft ? overlayButtonStates(states, draftButtonStates(draft, options)) : states,
