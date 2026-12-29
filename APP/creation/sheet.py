@@ -7,7 +7,7 @@ from typing import Any
 from app.core import canonical_json
 from character_creation.constructed_arts.records import construct_starting_kit
 from character_creation.feature_choices import contracts, creation_features
-from combat import immortal as combat_immortal, table_advance, table_method
+from combat import immortal as combat_immortal, manuals, table_advance, table_method
 from combat.armour import UNARMORED_AC_RULE
 from combat.factory_compiler import compile_character
 from combat.tabletop import auto_buttons, collapse_weapon_copies, sheet_summary
@@ -246,6 +246,7 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         return {"id": record_id, "cl": cl, "source": "level", **more, "at": at, **({"feature_choices": answers[record_id]} if record_id in answers else {})}
 
     table["talents"] = [*saved["talents"], *(learned(key, span[0] if climbs_from else 1, gm=False) for key in versions)]
+    table["manuals"] = [*saved["manuals"], *manuals.studied([{"id": key, "learned": []} for key in choices.get("manuals", ())], choices.get("study:1", ()))]
     paths, waiting = list(choices["path"]), (saved["levels"] or [{}])[-1].get("waiting", 0)
     top, stood = climbs_from or (1, dict.fromkeys(paths, 1))
     for cl in span:
@@ -286,9 +287,11 @@ def levels(rules: Any, saved: dict[str, Any], choices: dict[str, list[str]], spa
         recorded = [record_id for record_id in talents if record_id in choices.get("recorded", ())]
         table["talents"] = table["talents"] + [learned(record_id, cl, gm=False) for record_id in talents if record_id not in recorded]
         table["manuals"] = table["manuals"] + [{"id": f"journal.{record_id}", "name": names[record_id], "talents": [record_id], "cl": cl} for record_id in recorded]
+        studied = choices.get(f"study:{cl}", [])
+        table["manuals"] = manuals.studied(table["manuals"], studied)
         row["features"] = [{"id": each["canonical_id"], "name": each["display_name"]} for path_id, levels in passed.items() for level in levels
                            for each in level_features(rules, [path_id], [subpaths[path_id]] if path_id in subpaths else [], level)]
-        row["talents"] = [{"id": record_id, "name": names[record_id]} for record_id in [*aspects, *talents]]
+        row["talents"] = [{"id": record_id, "name": names[record_id]} for record_id in [*aspects, *talents, *studied]]
         top = cl
         rows.append({**row, "before": before, "after_key": table_advance.overlay_key(table)})
     return {**table, "levels": [*saved["levels"], *rows]}

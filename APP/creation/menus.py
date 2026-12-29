@@ -10,7 +10,7 @@ from typing import Any
 import path_keys
 from character_creation.starting_proficiency_authority import build_starting_proficiency_choice_contract
 from combat.factory_compiler import TYPED_AUTHORITY
-from combat import aspect_versions, summons
+from combat import aspect_versions, manuals, summons
 from combat.table_advance import base_abilities, base_ability_index
 from combat.table_foundation import fm
 from combat.table_levelup import ROOT
@@ -264,14 +264,21 @@ class Menus:
                         self.talents[art] = {**parent, "record": record, "open": True, "minimum": gift.get("minimum", {}).get(art, 1),
                                              "option": {"id": art, "name": name, "line": does_line(printed[art]), "does": purpose(art, printed[art]), "group": parent["option"]["group"]}}
             self.versions.setdefault(row["aspect_id"], []).append({"id": key, "name": row["name"], "line": plain_text(re.sub(r"^\W*\*\*[^*]+\*\*\s*", "", printed[key])), "group": records[row["aspect_id"]]["display_name"]})
+        self.manuals = [{"id": key, "name": row["name"], "line": row["about"], "group": next(one["name"] for one in self.aspects if one["id"] == row["aspect"]), "cl": row["cl"]} for key, row in manuals.books().items()]
+        self.manuals.sort(key=lambda row: (row["group"], row["cl"], row["name"]))
+        # Whoever owns a book can learn a page of it from the level that all its parts are printed at.
+        self.techniques = [{"id": row["id"], "name": row["name"], "line": f"{manuals.made_of(row['id'])}. {row['says']}", "group": book["name"], "book": book["id"],
+                            "cl": max([book["cl"], *(self.talents[part.split("#")[0]]["minimum"] for part in (row["base"], *row.get("with", ())) if part.split("#")[0] in self.talents)])}
+                           for book in self.manuals for row in manuals.books()[book["id"]]["techniques"]]
         # The long lists several choices share; what a character may take of them the walk says by id.
         self.lists = {
             "aspects": self.aspects, "backgrounds": self.backgrounds, "origins": self.origins, "talents": self.talent_options,
+            "manuals": self.manuals, "techniques": self.techniques,
             "insights": [{**row, "group": "Raise your scores"} for row in SCORE_RISES] + [{**row["option"], "group": "Insights"} for row in self.insights.values()] + self.inheritances,
         }
         self.names = {row["record_id"]: row["display_name"] for row in records.values()}
         self.names.update({key: row["option"]["name"] for table in (self.talents, self.insights) for key, row in table.items()})
-        self.names.update({row["id"]: row["name"] for row in (*self.methods, *(one for rows in self.versions.values() for one in rows))})
+        self.names.update({row["id"]: row["name"] for row in (*self.methods, *self.manuals, *self.techniques, *(one for rows in self.versions.values() for one in rows))})
 
     @cached_property
     def subpath_aspects(self) -> dict[str, set[str]]:
@@ -384,6 +391,10 @@ class Menus:
             return {"name": method["name"], "text": method["text"]}
         if record_id in self.insights:
             return {"name": self.names[record_id], "text": insight_text(self.insights[record_id]["record"])}
+        if record_id in manuals.techniques():
+            return {"name": self.names[record_id], "text": manuals.text(record_id)}
+        if record_id in manuals.books():
+            return {"name": self.names[record_id], "text": manuals.contents(record_id)}
         if record_id in self.treasures:
             return {"name": self.treasures[record_id]["name"], "text": self.treasures[record_id].get("text") or self.treasures[record_id]["property_text"]}
         return {"name": record.get("display_name") or "", "text": (record.get("display_projection") or {}).get("full_description") or record.get("summary") or ""}

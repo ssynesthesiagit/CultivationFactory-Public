@@ -1016,8 +1016,9 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     if added_forged or not isinstance(existing_forged, dict):
         # A sealed "no technique" marker stays only while nothing is added; a list gains the table's techniques.
         out["forged_techniques"] = [*(existing_forged if isinstance(existing_forged, list) else []), *added_forged]
-    # Manuals the table gave: listed with the character's training sources; their talents are then known (memorized, below).
-    out["training_sources"] = [*(out.get("training_sources") or []), *[manual_source(row) for row in table["manuals"]]]
+    out["manuals"] = [row for row in table["manuals"] if "learned" in row]
+    # An art out of the journal: listed with the character's training sources; its talents are then known (memorized, below).
+    out["training_sources"] = [*(out.get("training_sources") or []), *[manual_source(row) for row in table["manuals"] if "talents" in row]]
     if table["abilities"]:
         history = _ability_history(leveled, table["abilities"])
         require_ability_history(history)

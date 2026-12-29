@@ -2693,6 +2693,10 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     if only_owned:
         return {"mechanics": {**{key: mechanics[key] for key in ids if key in mechanics}, **immortal.held(owner_sheet, mechanics)}, "who": who, "numbers": numbers, "aspect_names": authority["aspect_names"]}
     arts = immortal.arts(owner_sheet, mechanics, who, ids)
+    from . import manuals
+
+    taught = manuals.worlds(owner_sheet, as_printed, int(numbers["cl"]))
+    arts.update(manuals.records(taught))
     mechanics, ids = {**mechanics, **arts}, [*ids, *arts]
     territories = {row["mechanic_id"]: row for row in dao.territories(mechanics)}  # last: an art is made of the Domain itself
     mechanics, ids = {**mechanics, **territories}, list(dict.fromkeys([*ids, *territories]))
@@ -3224,7 +3228,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         if potency and (any(resource == potency["resource_id"] for resource, _ in costs) or mechanic.get("path_id") == potency.get("path_id")):
             action_numbers = {**source_numbers, "potency": potency["bonus_value"]}  # e.g. Qi Technique Potency
         action_numbers = {**action_numbers, **{number: action_numbers[number] + more for number, more in (mechanic.get("more_numbers") or {}).items()}}
-        if len(options) >= 2 or options and (options[0].get("only_with") or all(effect.get("type") == "on_event" for effect in mechanic.get("effects") or [])):
+        if len(options) >= 2 or options and (mechanic.get("one_way") or options[0].get("only_with") or all(effect.get("type") == "on_event" for effect in mechanic.get("effects") or [])):
             # One action per printed option, sharing the base
             # ability's economy/cost/range/area/limits; the all-options action is never compiled, so
             # nothing applies every option at once any more (the bug tonight's tournament found).
@@ -3420,11 +3424,13 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     reaction_modifier_rows, reaction_modifier_ids = _attach_reaction_modifiers(generic_reactions, owned, mechanics, set(blocks["automated"]),
                                                                                primary=primary, pools=pools)
 
+    as_written = manuals.built_in(taught, built, primary, pools, foundation_resource)
     # Talents that change other abilities (owner 2026-09-25): an always-on modifier becomes part of the
     # ability it changes; an optional one ("you may...") is its own choice, "Water Lash + Water Whip".
     modifier_rows = reaction_modifier_rows + apply_modifiers(built, owned, mechanics, primary, pools,
                                                              automated=set(blocks["automated"]) | reaction_modifier_ids,
                                                              foundation_resource=foundation_resource, option_index=option_index)
+    built.update(as_written)
     for row in built.values():
         if row["mechanic"].get("weapon_reach"):
             reach = max([5, *(int(m[1]) for weapon in weapons if (m := re.search(r"Thrown (\d+)/", weapon["properties"]))),
@@ -3712,10 +3718,11 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         actions.extend(object_target_actions({**basic_info, "actions": delivered}) or [])
     # Areas an ability leaves on the map, and the talents that change them (owner 2026-09-27: Ashfall "had nothing
     # under it"; "we need a visual layer to show terrain effects").
-    actions = _zone_abilities(actions, mechanics, owned_ids, authority.get("aspect_names") or {},
-                              lambda mechanic_id, action_id: _costs(mechanics[mechanic_id], primary, pb, action_id, diagnostics, pools, powering,
-                                                                    foundation_resource=foundation_resource)[0],
-                              RESOURCE_IDS.get(primary, "resource:core.qi"))
+    cost_of = lambda mechanic_id, action_id: _costs(mechanics[mechanic_id], primary, pb, action_id, diagnostics, pools, powering,  # noqa: E731
+                                                    foundation_resource=foundation_resource)[0]
+    zoning = authority.get("aspect_names") or {}, cost_of, RESOURCE_IDS.get(primary, "resource:core.qi")
+    written, actions = [[row for row in actions if ((row.parameters.get("typed") or {}).get("source") in taught) is manual] for manual in (True, False)]
+    actions = [*_zone_abilities(actions, mechanics, owned_ids, *zoning), *manuals.as_taught(taught, written, *zoning)]
     # Summoned creatures and companions (owner 2026-09-27, combat/summons.py): the ability that calls one now summons it
     # (it used to run the creature's own statistics on the summoner -- Ghost Lantern's AC 14 as a bonus, Painted Beast's
     # Ink Fang as Ning Kai's attack), and a commanded group gets its "Command" Bonus Action.
@@ -5769,7 +5776,7 @@ def _core_modifier_pass(actions: list[ActionDefinition], owned: list[str], mecha
                  if mid not in automated and
                  (((mechanics.get(mid) or {}).get("modifier") or {}).get("scope") == "attack_or_aspect_technique"
                   or "any_attack" in ((mechanics.get(mid) or {}).get("modifier") or {}).get("scope_kinds", ())
-                  or ((mechanics.get(mid) or {}).get("modifier") or {}).get("scope") == "any_attack" and mechanics[mid].get("aspect_id") in _aspect_weapons())}
+                  or ((mechanics.get(mid) or {}).get("modifier") or {}).get("scope") == "any_attack" and mechanics[mid].get("aspect_id") in aspect_weapons())}
     wanted = [mid for mid in dict.fromkeys(owned) if mid not in automated and
               (mid in selectors or any(_norm_name(target) in _CORE_TARGETS
                for target in ((mechanics.get(mid) or {}).get("modifier") or {}).get("targets") or []))]
@@ -8014,14 +8021,14 @@ def _groups() -> dict[str, list[str]]:
     return ((json.loads(RULES.read_text(encoding="utf-8")).get("proficiency") or {}).get("groups") or {})
 
 
-def _aspect_weapons() -> dict[str, str]:
+def aspect_weapons() -> dict[str, str]:
     """The weapon group each weapon Aspect fights with (the Spear's "Approved Spear Weapons", the Saber's "Qualifying Sabers")."""
     return _weapon_rules().get("mastery_aspects") or {}
 
 
 def with_aspect_weapon(typed: dict[str, Any], aspect: str | None) -> bool:
     """Whether this attack is made with a weapon of this Aspect."""
-    return aspect in _aspect_weapons() and in_group(typed, _aspect_weapons()[aspect])
+    return aspect in aspect_weapons() and in_group(typed, aspect_weapons()[aspect])
 
 
 def weapon_item(typed: dict[str, Any] | None) -> str:

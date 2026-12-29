@@ -1,0 +1,4346 @@
+{
+ "manuals": [
+  {
+   "id": "manual.air.the_kite_makers_breath_primer",
+   "name": "The Kite-Maker's Breath Primer",
+   "aspect": "tianxia.aspect.air",
+   "cl": 1,
+   "about": "A child's copybook of folded kites, with a breathing exercise hidden in every fold.",
+   "techniques": [
+    {
+     "id": "manual.air.the_string_goes_taut",
+     "name": "The String Goes Taut",
+     "base": "AIR_BASE_WIND_LASH",
+     "option": "Pull 5 ft",
+     "with": [
+      "tianxia.talent.air.gale_push_drawing_breath_vector#drawing_breath"
+     ],
+     "damage": "slashing",
+     "says": "Your breath runs out like kite string, bites, and hauls the target a step nearer."
+    },
+    {
+     "id": "manual.air.a_door_kicked_by_the_gale",
+     "name": "A Door Kicked by the Gale",
+     "base": "AIR_BASE_WIND_LASH",
+     "option": "Push 5 ft",
+     "with": [
+      "tianxia.talent.air.gale_push_drawing_breath_vector#gale_push"
+     ],
+     "damage": "bludgeoning",
+     "says": "You breathe out once, hard, and the whole weight of the wind goes through that one breath."
+    },
+    {
+     "id": "manual.air.dust_off_the_sill",
+     "name": "Dust Off the Sill",
+     "base": "AIR_BASE_GATHER_CURRENT",
+     "option": "Scatter",
+     "says": "You turn one palm and the air around you empties of smoke, dust and stink."
+    }
+   ]
+  },
+  {
+   "id": "manual.air.letters_from_an_empty_sky",
+   "name": "Letters From an Empty Sky",
+   "aspect": "tianxia.aspect.air",
+   "cl": 5,
+   "about": "Six sheets of blank paper. Held up in a wind, they show the strokes that cut them.",
+   "techniques": [
+    {
+     "id": "manual.air.the_unwritten_stroke",
+     "name": "The Unwritten Stroke",
+     "base": "AIR_BASE_WIND_LASH",
+     "option": "Strip 5 ft of Speed",
+     "with": [
+      "tianxia.talent.air.sky_cleaving_pressure_invisible_blade_vector_cutting#invisible_blade_current"
+     ],
+     "damage": "slashing",
+     "says": "A blade of air that nobody sees coming, aimed at the legs."
+    },
+    {
+     "id": "manual.air.a_breath_owed",
+     "name": "A Breath Owed",
+     "base": "AIR_BASE_WIND_LASH",
+     "option": "Scatter",
+     "with": [
+      "tianxia.talent.air.breath_stealing_palm_vacuum_needle_breath_cutting"
+     ],
+     "damage": "bludgeoning",
+     "says": "Your palm takes the air out of the target's chest and does not give it back."
+    },
+    {
+     "id": "manual.air.walk_where_nothing_holds",
+     "name": "Walk Where Nothing Holds",
+     "base": "AIR_BASE_GATHER_CURRENT",
+     "option": "Lift",
+     "with": [
+      "tianxia.talent.air.flowing_airless_step_sky_step"
+     ],
+     "says": "You set your foot on nothing at all, and for one step it carries you."
+    }
+   ]
+  },
+  {
+   "id": "manual.alchemy.notes_of_a_pill_hall_sweeper",
+   "name": "Notes of a Pill Hall Sweeper",
+   "aspect": "tianxia.aspect.alchemy",
+   "cl": 1,
+   "about": "Stained kitchen paper. A servant wrote down what the masters threw away, and what it did to the rats.",
+   "techniques": [
+    {
+     "id": "manual.alchemy.sweepers_smoke",
+     "name": "Sweeper's Smoke",
+     "base": "ALCHEMY_BASE_FIELD_FORMULA",
+     "option": "Medicinal Smoke",
+     "with": [
+      "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification"
+     ],
+     "says": "You burn the scrapings of a dozen good furnaces, and the smoke still remembers what they were for."
+    },
+    {
+     "id": "manual.alchemy.sour_bottom_of_the_pot",
+     "name": "Sour Bottom of the Pot",
+     "base": "ALCHEMY_BASE_FIELD_FORMULA",
+     "option": "Corrosive Dregs (5-foot space)",
+     "with": [
+      "tianxia.talent.alchemy.binding_dregs_corrosive_distillate_furnace"
+     ],
+     "says": "You throw what nobody could clean off the cauldron."
+    },
+    {
+     "id": "manual.alchemy.nettle_dust",
+     "name": "Nettle Dust",
+     "base": "TAL_ALCHEMY_NUMBING_POWDER",
+     "option": "Basic throw",
+     "says": "One pinch in the face, and the hands forget what they were doing."
+    }
+   ]
+  },
+  {
+   "id": "manual.alchemy.the_physician_who_sold_both",
+   "name": "The Physician Who Sold Both",
+   "aspect": "tianxia.aspect.alchemy",
+   "cl": 5,
+   "about": "A shop ledger with two columns, cures on the left and the other thing on the right.",
+   "techniques": [
+    {
+     "id": "manual.alchemy.three_coughs_to_the_door",
+     "name": "Three Coughs to the Door",
+     "base": "tianxia.talent.alchemy.choking_smoke_pellet_backdraft_fumes_volatile#choking_smoke_pellet",
+     "with": [
+      "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#formula_intensification"
+     ],
+     "says": "The pellet breaks, and the way out seems much farther than it was."
+    },
+    {
+     "id": "manual.alchemy.the_left_hand_column",
+     "name": "The Left-Hand Column",
+     "base": "tianxia.talent.alchemy.pill_spirit_creation_advanced_pill_forging_core_recipes_realm_evolution#purification_formula",
+     "option": "End a poison or disease",
+     "says": "A cup of something black. It tastes like dying and does the opposite."
+    },
+    {
+     "id": "manual.alchemy.the_right_hand_column",
+     "name": "The Right-Hand Column",
+     "base": "tianxia.talent.alchemy.poison_pill_recipe_volatile",
+     "option": "Nerve Pill",
+     "damage": "poison",
+     "says": "A pill made to be thrown and not swallowed. The nerves go first."
+    }
+   ]
+  },
+  {
+   "id": "manual.ash.what_the_house_left_behind",
+   "name": "What the House Left Behind",
+   "aspect": "tianxia.aspect.ash",
+   "cl": 1,
+   "about": "A bundle of burnt pages. Only the ashes can still be read.",
+   "techniques": [
+    {
+     "id": "manual.ash.soot_in_the_teeth",
+     "name": "Soot in the Teeth",
+     "base": "ASH_BASE_ASHFALL",
+     "with": [
+      "tianxia.talent.ash.soot_in_the_lungs_ashfall_talent"
+     ],
+     "damage": "fire",
+     "says": "You shake out your sleeve and the air fills with the last day of a house."
+    },
+    {
+     "id": "manual.ash.the_warm_fingerprint",
+     "name": "The Warm Fingerprint",
+     "base": "ASH_BASE_CINDER_BRAND",
+     "with": [
+      "tianxia.talent.ash.ashen_trail_brand_augment"
+     ],
+     "damage": "fire",
+     "says": "You leave a thumbprint of live ash on the target, and it leaves a grey trail wherever it goes."
+    },
+    {
+     "id": "manual.ash.grey_snow",
+     "name": "Grey Snow",
+     "base": "ASH_BASE_ASHFALL",
+     "says": "Ash falls slowly over a place you choose, and everything under it feels old."
+    }
+   ]
+  },
+  {
+   "id": "manual.ash.the_cremators_second_book",
+   "name": "The Cremator's Second Book",
+   "aspect": "tianxia.aspect.ash",
+   "cl": 7,
+   "about": "The first book tells how to burn the dead with honour. This one was kept locked away.",
+   "techniques": [
+    {
+     "id": "manual.ash.a_field_for_nobody",
+     "name": "A Field for Nobody",
+     "base": "ASH_BASE_ASHFALL",
+     "with": [
+      "tianxia.talent.ash.burial_ground_ashfall_augment"
+     ],
+     "says": "You lay out a grave the size of a courtyard and let your enemies stand in it."
+    },
+    {
+     "id": "manual.ash.smother_the_lantern",
+     "name": "Smother the Lantern",
+     "base": "ASH_BASE_ASHFALL",
+     "with": [
+      "tianxia.talent.ash.smothering_cloud_ashfall_talent"
+     ],
+     "damage": "fire",
+     "says": "Hot ash comes down so thick that breath and light both give up."
+    },
+    {
+     "id": "manual.ash.collect_what_is_owed",
+     "name": "Collect What Is Owed",
+     "base": "tianxia.talent.ash.remnant_harvest",
+     "option": "Ash Detonation",
+     "damage": "fire",
+     "says": "You close your hand, and all the ash you left behind goes off at once."
+    }
+   ]
+  },
+  {
+   "id": "manual.athletics.rooftops_of_the_lower_market",
+   "name": "Rooftops of the Lower Market",
+   "aspect": "tianxia.aspect.athletics",
+   "cl": 1,
+   "about": "A courier's map of one city's roofs, with little jumping figures drawn on the gaps.",
+   "techniques": [
+    {
+     "id": "manual.athletics.off_the_awning",
+     "name": "Off the Awning",
+     "base": "ATHLETICS_BASE_ATHLETIC_TRAINING",
+     "option": "Tumble",
+     "says": "You go under the swing, across the cloth and out the far side."
+    },
+    {
+     "id": "manual.athletics.laundry_line",
+     "name": "Laundry Line",
+     "base": "ATHLETICS_BASE_ATHLETIC_TRAINING",
+     "option": "Rope Swing",
+     "says": "Any rope will do, and any height you can live with."
+    },
+    {
+     "id": "manual.athletics.festival_wheel_kick",
+     "name": "Festival Wheel Kick",
+     "base": "tianxia.talent.athletics.tumbling_recovery_capoeira_spin_technique#capoeira_spin",
+     "option": "Stand and strike",
+     "says": "You come off the ground feet first, and the crowd thinks it was a dance."
+    }
+   ]
+  },
+  {
+   "id": "manual.axes.the_woodcutter_who_would_not_bow",
+   "name": "The Woodcutter Who Would Not Bow",
+   "aspect": "tianxia.aspect.axes",
+   "cl": 1,
+   "about": "Notches cut in an axe handle. Read with the thumb, they are a lesson.",
+   "techniques": [
+    {
+     "id": "manual.axes.bite_and_leave_it",
+     "name": "Bite and Leave It",
+     "base": "TAL_AXES_HEWING_STRIKE",
+     "option": "Bite",
+     "with": [
+      "tianxia.talent.axes.rending_hew_hew_bite"
+     ],
+     "says": "You swing once, deep, and remember exactly where."
+    },
+    {
+     "id": "manual.axes.take_the_knee_out_from_under_it",
+     "name": "Take the Knee Out From Under It",
+     "base": "TAL_AXES_HEWING_STRIKE",
+     "option": "Hook: Prone",
+     "with": [
+      "tianxia.talent.axes.hook_the_giant_s_knee_poleaxe_armor_court_hook_guard#hook_the_giant_s_knee"
+     ],
+     "says": "The beard of the axe goes behind the knee, and the rest is weight."
+    },
+    {
+     "id": "manual.axes.a_tree_has_no_shield",
+     "name": "A Tree Has No Shield",
+     "base": "TAL_AXES_HEWING_STRIKE",
+     "option": "Split Guard",
+     "with": [
+      "tianxia.talent.axes.armor_joint_hook_dragon_felling_chop_hook#armor_joint_hook"
+     ],
+     "says": "You do not go through the guard. You open it like bark."
+    }
+   ]
+  },
+  {
+   "id": "manual.axes.ledger_of_the_hatchet_gang",
+   "name": "Ledger of the Hatchet Gang",
+   "aspect": "tianxia.aspect.axes",
+   "cl": 1,
+   "about": "A gang's account book. Between the debts somebody drew how to throw.",
+   "techniques": [
+    {
+     "id": "manual.axes.stuck_in_the_doorframe",
+     "name": "Stuck in the Doorframe",
+     "base": "TAL_AXES_CAST_AXE",
+     "option": "Halt Cast",
+     "says": "You throw to stop them where they stand."
+    },
+    {
+     "id": "manual.axes.paid_from_across_the_room",
+     "name": "Paid From Across the Room",
+     "base": "TAL_AXES_CAST_AXE",
+     "option": "Lodge",
+     "says": "The hatchet stays where it lands, and so does your eye."
+    },
+    {
+     "id": "manual.axes.knuckles_and_haft",
+     "name": "Knuckles and Haft",
+     "base": "tianxia.talent.axes.two_handed_commitment_close_haft_strike_hew#close_haft_strike",
+     "option": "Push 10 feet",
+     "says": "Too close to swing, so you do not swing."
+    }
+   ]
+  },
+  {
+   "id": "manual.axes.the_mountain_falls_once",
+   "name": "The Mountain Falls Once",
+   "aspect": "tianxia.aspect.axes",
+   "cl": 15,
+   "about": "A great axe head with no handle. Its flat is covered in writing as fine as hair.",
+   "techniques": [
+    {
+     "id": "manual.axes.the_pass_is_closed",
+     "name": "The Pass Is Closed",
+     "base": "tianxia.talent.axes.falling_mountain_judgment_hew",
+     "option": "45-foot cone",
+     "damage": "bludgeoning",
+     "says": "You bring the axe down as if it were the mountain, and the ground agrees."
+    },
+    {
+     "id": "manual.axes.cut_the_road_in_two",
+     "name": "Cut the Road in Two",
+     "base": "tianxia.talent.axes.falling_mountain_judgment_hew",
+     "option": "90-foot line",
+     "damage": "slashing",
+     "says": "One stroke, ninety feet long."
+    },
+    {
+     "id": "manual.axes.it_comes_home_at_moonrise",
+     "name": "It Comes Home at Moonrise",
+     "base": "tianxia.talent.axes.moon_cleaver_return_one_axe_opens_the_gate",
+     "option": "Moon-Cleaver Return",
+     "says": "You throw it away for good, and it comes back."
+    }
+   ]
+  },
+  {
+   "id": "manual.barrage.rain_drill_of_the_river_garrison",
+   "name": "Rain Drill of the River Garrison",
+   "aspect": "tianxia.aspect.barrage",
+   "cl": 1,
+   "about": "A wet drill manual for forty archers. You have to be all forty.",
+   "techniques": [
+    {
+     "id": "manual.barrage.heads_down",
+     "name": "Heads Down",
+     "base": "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz",
+     "option": "Suppressing Fire",
+     "says": "You do not have to hit them. You only have to make them believe it."
+    },
+    {
+     "id": "manual.barrage.go_while_i_shoot",
+     "name": "Go While I Shoot",
+     "base": "tianxia.talent.barrage.suppressing_fire_covering_volley_blitz",
+     "option": "Covering Volley",
+     "says": "You buy a friend a few steps with a few arrows."
+    },
+    {
+     "id": "manual.barrage.off_the_bell",
+     "name": "Off the Bell",
+     "base": "tianxia.talent.barrage.redirection_blitz",
+     "option": "For 1 CP",
+     "with": [
+      "tianxia.talent.barrage.ricochet_scripture_splitting_rhythm_stair_shot"
+     ],
+     "says": "The arrow asks a wall for directions."
+    }
+   ]
+  },
+  {
+   "id": "manual.beastmastery.songs_for_a_bad_tempered_mule",
+   "name": "Songs for a Bad-Tempered Mule",
+   "aspect": "tianxia.aspect.beastmastery",
+   "cl": 1,
+   "about": "A muleteer's songbook with bite marks. The songs really work.",
+   "techniques": [
+    {
+     "id": "manual.beastmastery.up_on_its_back",
+     "name": "Up on Its Back",
+     "base": "BEASTMASTERY_BASE_CLIMB_ONTO_A_BIGGER_CREATURE",
+     "with": [
+      "tianxia.talent.beastmastery.acrobatic_mount"
+     ],
+     "says": "You are on it before it has decided to mind."
+    },
+    {
+     "id": "manual.beastmastery.right_over_the_top",
+     "name": "Right Over the Top",
+     "base": "BEASTMASTERY_BASE_OVERRUN",
+     "option": "Overrun (Bonus Action)",
+     "with": [
+      "tianxia.talent.beastmastery.trampling_line_shared_saddle_rhythm_rider#trampling_line"
+     ],
+     "says": "You go through the gap whether there is one or not."
+    },
+    {
+     "id": "manual.beastmastery.low_voice_slow_hands",
+     "name": "Low Voice, Slow Hands",
+     "base": "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#beast_tamer",
+     "with": [
+      "tianxia.talent.beastmastery.beast_tamer_tamer_coercive#distant_tamer"
+     ],
+     "says": "You speak to the animal and not to the teeth."
+    }
+   ]
+  },
+  {
+   "id": "manual.beauty.the_courtesans_third_fan",
+   "name": "The Courtesan's Third Fan",
+   "aspect": "tianxia.aspect.beauty",
+   "cl": 1,
+   "about": "A paper fan with verses on both sides. The third side is the lesson.",
+   "techniques": [
+    {
+     "id": "manual.beauty.look_here_not_there",
+     "name": "Look Here, Not There",
+     "base": "BEAUTY_BASE_CATCH_THE_EYE",
+     "option": "Beauty Mark and Captivated",
+     "says": "For a breath or two you are the only thing in the room."
+    },
+    {
+     "id": "manual.beauty.lend_a_little_light",
+     "name": "Lend a Little Light",
+     "base": "BEAUTY_BASE_ADORN_THE_MOMENT",
+     "option": "Advantage on the next check",
+     "with": [
+      "tianxia.talent.beauty.courtly_grace_shared_spotlight_beautiful_warning#shared_spotlight"
+     ],
+     "says": "You straighten a friend's collar, and suddenly everyone listens to them."
+    },
+    {
+     "id": "manual.beauty.on_your_knees_darling",
+     "name": "On Your Knees, Darling",
+     "base": "tianxia.talent.beauty.red_lip_command",
+     "option": "Kneel",
+     "says": "You say it so gently that they are down before they feel insulted."
+    }
+   ]
+  },
+  {
+   "id": "manual.beauty.a_face_to_stop_the_drums",
+   "name": "A Face to Stop the Drums",
+   "aspect": "tianxia.aspect.beauty",
+   "cl": 10,
+   "about": "A silk portrait. The face is unfinished, because three painters forgot to go on.",
+   "techniques": [
+    {
+     "id": "manual.beauty.nobody_leaves",
+     "name": "Nobody Leaves",
+     "base": "tianxia.talent.beauty.captive_audience",
+     "with": [
+      "tianxia.talent.beauty.heaven_cannot_look_away_thousand_faces_of_the_heart#heaven_cannot_look_away"
+     ],
+     "says": "They could look away. It would feel like missing the end of the world."
+    },
+    {
+     "id": "manual.beauty.the_drums_stop",
+     "name": "The Drums Stop",
+     "base": "tianxia.talent.beauty.face_that_halts_the_army",
+     "says": "You step out in front of them with your head up, and the charge forgets what it was for."
+    },
+    {
+     "id": "manual.beauty.the_knife_behind_the_smile",
+     "name": "The Knife Behind the Smile",
+     "base": "BEAUTY_BASE_CATCH_THE_EYE",
+     "option": "Also Psychic damage",
+     "says": "A glance that they will still be thinking about when it hurts."
+    }
+   ]
+  },
+  {
+   "id": "manual.berserker.red_hand_broken_ground",
+   "name": "Red Hand, Broken Ground",
+   "aspect": "tianxia.aspect.berserker",
+   "cl": 3,
+   "about": "A clay tablet, cracked by the fist of whoever copied it last.",
+   "techniques": [
+    {
+     "id": "manual.berserker.stamp_the_yard_flat",
+     "name": "Stamp the Yard Flat",
+     "base": "tianxia.talent.berserker.shatter_earth_ruin",
+     "option": "Spaces within 5 feet",
+     "says": "You bring your foot down and everything next to you regrets it."
+    },
+    {
+     "id": "manual.berserker.the_ground_runs_ahead",
+     "name": "The Ground Runs Ahead",
+     "base": "tianxia.talent.berserker.shatter_earth_ruin",
+     "option": "20-foot line",
+     "with": [
+      "tianxia.talent.berserker.ruinous_tread_alter_terrain_atavism#alter_terrain"
+     ],
+     "says": "You hit the earth and the crack goes looking for somebody."
+    },
+    {
+     "id": "manual.berserker.throw_the_field_at_them",
+     "name": "Throw the Field at Them",
+     "base": "tianxia.talent.berserker.shatter_earth_ruin",
+     "option": "15-foot cone",
+     "says": "You do not reach them. The ground does."
+    }
+   ]
+  },
+  {
+   "id": "manual.blacksmith.the_anvil_remembers",
+   "name": "The Anvil Remembers",
+   "aspect": "tianxia.aspect.blacksmith",
+   "cl": 1,
+   "about": "An apprentice's slate, washed a hundred times and still readable by firelight.",
+   "techniques": [
+    {
+     "id": "manual.blacksmith.find_the_bad_weld",
+     "name": "Find the Bad Weld",
+     "base": "BLACKSMITH_BASE_EXPOSE_THE_FLAW",
+     "says": "Every thing that was made has a place where the maker was tired."
+    },
+    {
+     "id": "manual.blacksmith.hot_side_down",
+     "name": "Hot Side Down",
+     "base": "BLACKSMITH_BASE_FORGE_STRIKE",
+     "option": "Weapon",
+     "damage": "fire",
+     "says": "You hit as you would hit iron, and the heat goes in with it."
+    },
+    {
+     "id": "manual.blacksmith.good_enough_until_morning",
+     "name": "Good Enough Until Morning",
+     "base": "BLACKSMITH_BASE_CLOSE_THE_CRACK",
+     "option": "A damaged object, wall or Barrier",
+     "says": "Three blows and some spit. It will hold as long as it has to."
+    }
+   ]
+  },
+  {
+   "id": "manual.blacksmith.seven_quenchings_one_blade",
+   "name": "Seven Quenchings, One Blade",
+   "aspect": "tianxia.aspect.blacksmith",
+   "cl": 10,
+   "about": "A sword blank that was never finished. Each fold is a page.",
+   "techniques": [
+    {
+     "id": "manual.blacksmith.drown_the_heat",
+     "name": "Drown the Heat",
+     "base": "tianxia.talent.blacksmith.anvil_quench_detonation_quench",
+     "damage": "fire",
+     "says": "You quench the air itself, and it bursts."
+    },
+    {
+     "id": "manual.blacksmith.give_it_its_edge_back",
+     "name": "Give It Its Edge Back",
+     "base": "BLACKSMITH_BASE_SET_EDGE",
+     "with": [
+      "tianxia.talent.blacksmith.seven_hammer_revision_quench"
+     ],
+     "says": "Seven light taps along the edge, and the steel thinks it is new."
+    },
+    {
+     "id": "manual.blacksmith.i_know_how_you_were_made",
+     "name": "I Know How You Were Made",
+     "base": "tianxia.talent.blacksmith.unmake_by_knowing_ring_test_the_artifact#unmake_by_knowing",
+     "option": "A creature's gear or a Construct",
+     "says": "You name the smith's mistake aloud, and the thing comes apart along it."
+    }
+   ]
+  },
+  {
+   "id": "manual.blood.a_leech_gatherers_red_thread",
+   "name": "A Leech-Gatherer's Red Thread",
+   "aspect": "tianxia.aspect.blood",
+   "cl": 1,
+   "about": "Thin strips of dried leech skin, sewn together with red thread.",
+   "techniques": [
+    {
+     "id": "manual.blood.the_thread_pulls",
+     "name": "The Thread Pulls",
+     "base": "BLOOD_BASE_BLOOD_THREAD",
+     "with": [
+      "tianxia.talent.blood.crimson_mark_blood_hound_physician_s_pulse#crimson_mark"
+     ],
+     "damage": "piercing",
+     "says": "A line of your own blood, thin as a hair, with their name at the end of it."
+    },
+    {
+     "id": "manual.blood.hold_it_shut",
+     "name": "Hold It Shut",
+     "base": "BLOOD_BASE_COAGULATE",
+     "option": "End Bleeding",
+     "says": "You tell the blood to stay where it is."
+    },
+    {
+     "id": "manual.blood.a_knife_i_always_carry",
+     "name": "A Knife I Always Carry",
+     "base": "tianxia.talent.blood.blood_armament",
+     "option": "As a dagger",
+     "says": "They can search you as long as they like."
+    }
+   ]
+  },
+  {
+   "id": "manual.blood.the_warlords_open_vein",
+   "name": "The Warlord's Open Vein",
+   "aspect": "tianxia.aspect.blood",
+   "cl": 5,
+   "about": "A battle standard. What is written on it was red once.",
+   "techniques": [
+    {
+     "id": "manual.blood.spear_from_the_wrist",
+     "name": "Spear From the Wrist",
+     "base": "tianxia.talent.blood.blood_armament",
+     "option": "As a spear",
+     "says": "You open your palm and draw out a weapon as long as you are tall."
+    },
+    {
+     "id": "manual.blood.the_long_red_rope",
+     "name": "The Long Red Rope",
+     "base": "tianxia.talent.blood.blood_armament",
+     "option": "As a chain whip",
+     "says": "It moves with your heartbeat, and your heart is going fast."
+    },
+    {
+     "id": "manual.blood.not_today_not_this_one",
+     "name": "Not Today, Not This One",
+     "base": "BLOOD_BASE_COAGULATE",
+     "option": "Stabilize",
+     "says": "You put your hand on the dying, and the dying waits."
+    }
+   ]
+  },
+  {
+   "id": "manual.brute.how_to_move_a_bigger_man",
+   "name": "How to Move a Bigger Man",
+   "aspect": "tianxia.aspect.brute",
+   "cl": 1,
+   "about": "A tavern bouncer's advice, dictated to somebody who could write.",
+   "techniques": [
+    {
+     "id": "manual.brute.go_stand_over_there",
+     "name": "Go Stand Over There",
+     "base": "BRUTE_BASE_BRUTAL_SHOVE",
+     "with": [
+      "TAL_BRUTE_DIZZY_SPIN"
+     ],
+     "says": "You take them by the collar, turn them round twice and let go."
+    },
+    {
+     "id": "manual.brute.come_here_you",
+     "name": "Come Here, You",
+     "base": "BRUTE_BASE_BRUTAL_SHOVE",
+     "with": [
+      "TAL_BRUTE_GET_OVER_HERE"
+     ],
+     "says": "You shove them the wrong way on purpose."
+    },
+    {
+     "id": "manual.brute.purse_first",
+     "name": "Purse First",
+     "base": "BRUTE_BASE_BRUTAL_SHOVE",
+     "with": [
+      "TAL_BRUTE_ROBBERY"
+     ],
+     "says": "While they are busy with falling, you are busy with their belt."
+    }
+   ]
+  },
+  {
+   "id": "manual.brute.the_quarry_champion",
+   "name": "The Quarry Champion",
+   "aspect": "tianxia.aspect.brute",
+   "cl": 5,
+   "about": "Chalk marks on a stone block that nobody else has ever lifted.",
+   "techniques": [
+    {
+     "id": "manual.brute.face_down_in_the_gravel",
+     "name": "Face Down in the Gravel",
+     "base": "BRUTE_BASE_BRUTAL_SHOVE",
+     "with": [
+      "TAL_BRUTE_TAKEDOWN"
+     ],
+     "says": "You put your shoulder where their balance is."
+    },
+    {
+     "id": "manual.brute.all_the_way_to_the_wall",
+     "name": "All the Way to the Wall",
+     "base": "BRUTE_BASE_BRUTAL_SHOVE",
+     "with": [
+      "TAL_BRUTE_PERPETUAL_MOTION"
+     ],
+     "says": "You start pushing and see no reason to stop."
+    },
+    {
+     "id": "manual.brute.thrown_out",
+     "name": "Thrown Out",
+     "base": "BRUTE_BASE_BRUTAL_SHOVE",
+     "with": [
+      "tianxia.talent.brute.throw_focus"
+     ],
+     "says": "You pick them up. That is the hard part, and it is over."
+    }
+   ]
+  },
+  {
+   "id": "manual.chains.the_well_diggers_chain",
+   "name": "The Well-Digger's Chain",
+   "aspect": "tianxia.aspect.chains",
+   "cl": 1,
+   "about": "Nine links of a well chain with a line of writing on each.",
+   "techniques": [
+    {
+     "id": "manual.chains.haul_the_bucket",
+     "name": "Haul the Bucket",
+     "base": "TAL_CHAINS_CHAIN_LASH_BASE",
+     "option": "Pull 5 feet",
+     "with": [
+      "tianxia.talent.chains.grappling_chain_chain_counter_lash#grappling_chain"
+     ],
+     "damage": "bludgeoning",
+     "says": "The chain goes round, takes hold and comes back heavier."
+    },
+    {
+     "id": "manual.chains.keep_off_the_edge",
+     "name": "Keep Off the Edge",
+     "base": "TAL_CHAINS_CHAIN_LASH_BASE",
+     "option": "Push 5 feet",
+     "damage": "bludgeoning",
+     "says": "A wide, low swing that teaches people where to stand."
+    },
+    {
+     "id": "manual.chains.rust_kiss",
+     "name": "Rust Kiss",
+     "base": "TAL_CHAINS_CHAIN_LASH_BASE",
+     "option": "Strike only",
+     "damage": "slashing",
+     "says": "No tricks. Iron, speed and a bad edge."
+    }
+   ]
+  },
+  {
+   "id": "manual.daemonic_cultivation.the_smiling_tenant",
+   "name": "The Smiling Tenant",
+   "aspect": "tianxia.aspect.daemonic_cultivation",
+   "cl": 5,
+   "about": "A rental contract. The house in question is you.",
+   "techniques": [
+    {
+     "id": "manual.daemonic_cultivation.plant_the_second_voice",
+     "name": "Plant the Second Voice",
+     "base": "TAL_DAEMONIC_CULTIVATION_DEMON_SEED",
+     "with": [
+      "tianxia.talent.daemonic_cultivation.second_furnace_demon_heart_seed"
+     ],
+     "damage": "psychic",
+     "says": "You breathe something small into them, and it starts to talk."
+    },
+    {
+     "id": "manual.daemonic_cultivation.its_supper_bell",
+     "name": "Its Supper Bell",
+     "base": "tianxia.talent.daemonic_cultivation.black_claw_manifestation_dread_appetite_demon_mark#dread_appetite",
+     "with": [
+      "tianxia.talent.daemonic_cultivation.consume_fear_profane_breakthrough_pressure_demon_court_retainer#consume_fear_refine_command"
+     ],
+     "says": "They are afraid, and something in you sits down at the table."
+    },
+    {
+     "id": "manual.daemonic_cultivation.needle_of_the_uninvited",
+     "name": "Needle of the Uninvited",
+     "base": "tianxia.talent.daemonic_cultivation.parasite_meridian_needle_parasite",
+     "option": "Unarmed Strike",
+     "says": "Your finger goes in at the meridian, and something stays behind when you pull it out."
+    }
+   ]
+  },
+  {
+   "id": "manual.dark.the_lamp_thiefs_alphabet",
+   "name": "The Lamp-Thief's Alphabet",
+   "aspect": "tianxia.aspect.dark",
+   "cl": 1,
+   "about": "Black paper, black ink. You learn to read it by putting out the light.",
+   "techniques": [
+    {
+     "id": "manual.dark.night_that_eats",
+     "name": "Night That Eats",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "TAL_DARK_HUNGRY_DARKNESS"
+     ],
+     "says": "You open a dark that has been hungry for a long time."
+    },
+    {
+     "id": "manual.dark.mind_the_step",
+     "name": "Mind the Step",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "TAL_DARK_SNAGGING_DARKNESS"
+     ],
+     "says": "A dark with corners in it, and hands."
+    },
+    {
+     "id": "manual.dark.gone_at_the_second_glance",
+     "name": "Gone at the Second Glance",
+     "base": "TAL_DARK_MELD",
+     "with": [
+      "TAL_DARK_HIDE_IN_DARKNESS"
+     ],
+     "says": "You stand still in the shadow until there is only the shadow."
+    }
+   ]
+  },
+  {
+   "id": "manual.dark.prayers_said_without_a_candle",
+   "name": "Prayers Said Without a Candle",
+   "aspect": "tianxia.aspect.dark",
+   "cl": 1,
+   "about": "The prayer book of a blind order, pricked through the page with a needle.",
+   "techniques": [
+    {
+     "id": "manual.dark.fear_of_the_cellar",
+     "name": "Fear of the Cellar",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "TAL_DARK_FEARFUL_DARKNESS"
+     ],
+     "says": "The dark that children know about, and they are right."
+    },
+    {
+     "id": "manual.dark.ink_poured_on_the_floor",
+     "name": "Ink Poured on the Floor",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "TAL_DARK_SHADOW_SLICK"
+     ],
+     "says": "The dark runs over the ground, and the ground stops helping."
+    },
+    {
+     "id": "manual.dark.snuff",
+     "name": "Snuff",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "tianxia.talent.dark.darkness_augments_utility#extinguish"
+     ],
+     "says": "Every flame in reach goes out at the same moment."
+    }
+   ]
+  },
+  {
+   "id": "manual.dark.eleven_ways_through_a_closed_night",
+   "name": "Eleven Ways Through a Closed Night",
+   "aspect": "tianxia.aspect.dark",
+   "cl": 5,
+   "about": "A burglar's testament. The eleventh way has been cut out.",
+   "techniques": [
+    {
+     "id": "manual.dark.the_wall_nobody_built",
+     "name": "The Wall Nobody Built",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "tianxia.talent.dark.darkness_augments_utility#wall_of_darkness"
+     ],
+     "says": "You draw a line, and the night stands up on it."
+    },
+    {
+     "id": "manual.dark.a_cut_from_the_blind_side",
+     "name": "A Cut From the Blind Side",
+     "base": "TAL_DARK_MELD",
+     "with": [
+      "TAL_DARK_DARK_SLAUGHTER"
+     ],
+     "says": "They hear you breathe in. That is all they hear."
+    },
+    {
+     "id": "manual.dark.which_way_was_the_door",
+     "name": "Which Way Was the Door?",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "tianxia.talent.dark.creeping_lethargy_disorienting_darkness_darkness#disorienting_darkness"
+     ],
+     "says": "They know this room. They only no longer know where they are in it."
+    }
+   ]
+  },
+  {
+   "id": "manual.dark.the_midnight_bell_rings_thirteen",
+   "name": "The Midnight Bell Rings Thirteen",
+   "aspect": "tianxia.aspect.dark",
+   "cl": 15,
+   "about": "A bell clapper wrapped in black cloth. Unwrap it, and the day gets shorter.",
+   "techniques": [
+    {
+     "id": "manual.dark.thirteenth_hour",
+     "name": "Thirteenth Hour",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "tianxia.talent.dark.eclipse_of_the_black_sun_midnight"
+     ],
+     "says": "You ring in an hour that is on no clock, and the sun has no say in it."
+    },
+    {
+     "id": "manual.dark.the_night_stays",
+     "name": "The Night Stays",
+     "base": "DARK_BASE_DARKNESS",
+     "with": [
+      "tianxia.talent.dark.eternal_darkness_shadow_walker#eternal_darkness"
+     ],
+     "says": "You leave a piece of night behind, and no morning clears it away."
+    },
+    {
+     "id": "manual.dark.wear_it_like_a_coat",
+     "name": "Wear It Like a Coat",
+     "base": "tianxia.talent.dark.rapid_meld_cl_5",
+     "with": [
+      "tianxia.talent.dark.lightless_penumbra_meld_augment"
+     ],
+     "says": "The dark closes round you like a coat somebody holds out for you."
+    }
+   ]
+  },
+  {
+   "id": "manual.death.the_gravediggers_winter_lessons",
+   "name": "The Gravedigger's Winter Lessons",
+   "aspect": "tianxia.aspect.death",
+   "cl": 3,
+   "about": "Frozen notebooks from a year when the ground was too hard to dig.",
+   "techniques": [
+    {
+     "id": "manual.death.cold_handshake",
+     "name": "Cold Handshake",
+     "base": "TAL_DEATH_WITHERING_HAND",
+     "option": "Touch",
+     "damage": "cold",
+     "says": "You shake hands the way the dead do."
+    },
+    {
+     "id": "manual.death.it_carries_on_the_wind",
+     "name": "It Carries on the Wind",
+     "base": "TAL_DEATH_WITHERING_HAND",
+     "option": "Bolt",
+     "damage": "necrotic",
+     "says": "You do not have to be near. The dead never are."
+    },
+    {
+     "id": "manual.death.the_late_guest_bursts_in",
+     "name": "The Late Guest Bursts In",
+     "base": "tianxia.talent.death.withering_field_corpse_explosion#corpse_explosion",
+     "option": "Necrotic",
+     "says": "You ask one last favour of somebody who can no longer refuse."
+    }
+   ]
+  },
+  {
+   "id": "manual.destruction.proof_that_walls_are_lies",
+   "name": "Proof That Walls Are Lies",
+   "aspect": "tianxia.aspect.destruction",
+   "cl": 1,
+   "about": "A builder's textbook with every drawing crossed out and corrected.",
+   "techniques": [
+    {
+     "id": "manual.destruction.look_for_the_crack",
+     "name": "Look for the Crack",
+     "base": "TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
+     "with": [
+      "tianxia.talent.destruction.blast_types#fracturing_break"
+     ],
+     "damage": "force",
+     "says": "You hit it where it was already going to break."
+    },
+    {
+     "id": "manual.destruction.knock_the_wind_out",
+     "name": "Knock the Wind Out",
+     "base": "TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
+     "with": [
+      "tianxia.talent.destruction.blast_types#staggering_break"
+     ],
+     "damage": "thunder",
+     "says": "You throw a clap of thunder at the ribs."
+    },
+    {
+     "id": "manual.destruction.only_what_i_mean_to_break",
+     "name": "Only What I Mean to Break",
+     "base": "tianxia.talent.destruction.blast_shapes#calamity_form",
+     "option": "5-foot-radius burst",
+     "with": [
+      "tianxia.talent.destruction.blast_discipline#controlled_ruin"
+     ],
+     "damage": "force",
+     "says": "You let it go off, and it goes round your friends."
+    }
+   ]
+  },
+  {
+   "id": "manual.destruction.the_quarrymasters_last_charge",
+   "name": "The Quarrymaster's Last Charge",
+   "aspect": "tianxia.aspect.destruction",
+   "cl": 5,
+   "about": "A blasting plan for a mountain that is not on the map any more.",
+   "techniques": [
+    {
+     "id": "manual.destruction.the_long_fuse",
+     "name": "The Long Fuse",
+     "base": "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray",
+     "option": "One ray",
+     "with": [
+      "tianxia.talent.destruction.blast_types#crushing_break"
+     ],
+     "says": "One straight line from your hand to the far side of whatever is in the way."
+    },
+    {
+     "id": "manual.destruction.jump_first",
+     "name": "Jump First",
+     "base": "tianxia.talent.destruction.blast_shapes#leaping_ruin",
+     "with": [
+      "tianxia.talent.destruction.blast_types#staggering_break"
+     ],
+     "damage": "thunder",
+     "says": "You are in the air when it starts and among them when it lands."
+    },
+    {
+     "id": "manual.destruction.set_it_down_gently",
+     "name": "Set It Down Gently",
+     "base": "tianxia.talent.destruction.blast_shapes#calamity_pearl",
+     "option": "Condense a Sealed Pearl",
+     "says": "You roll all of it into a small bead and leave it lying about."
+    }
+   ]
+  },
+  {
+   "id": "manual.destruction.ruin_is_a_road",
+   "name": "Ruin Is a Road",
+   "aspect": "tianxia.aspect.destruction",
+   "cl": 10,
+   "about": "A travel diary. Behind the traveller, page by page, there is less and less of the world.",
+   "techniques": [
+    {
+     "id": "manual.destruction.through_and_out_the_back",
+     "name": "Through and Out the Back",
+     "base": "tianxia.talent.destruction.blast_shapes#ruin_crossing_step",
+     "option": "30-foot line (1 CP)",
+     "with": [
+      "tianxia.talent.destruction.blast_types#withering_break"
+     ],
+     "damage": "necrotic",
+     "says": "You walk straight ahead, and it falls down on both sides of you."
+    },
+    {
+     "id": "manual.destruction.on_a_short_leash",
+     "name": "On a Short Leash",
+     "base": "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether",
+     "with": [
+      "tianxia.talent.destruction.blast_types#crushing_break"
+     ],
+     "says": "You tie a piece of the end of the world to them."
+    },
+    {
+     "id": "manual.destruction.it_wanders_off",
+     "name": "It Wanders Off",
+     "base": "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity",
+     "with": [
+      "tianxia.talent.destruction.blast_types#scouring_break"
+     ],
+     "says": "You let it go. It has its own ideas about where."
+    }
+   ]
+  },
+  {
+   "id": "manual.destruction.the_end_with_notes",
+   "name": "The End, With Notes",
+   "aspect": "tianxia.aspect.destruction",
+   "cl": 17,
+   "about": "A single character, burnt into a slab of black iron. The notes fill nine volumes.",
+   "techniques": [
+    {
+     "id": "manual.destruction.a_line_to_the_horizon",
+     "name": "A Line to the Horizon",
+     "base": "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray",
+     "option": "One ray",
+     "with": [
+      "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#world_ending_line"
+     ],
+     "damage": "force",
+     "says": "You draw one line, and the world is shorter on the other side."
+    },
+    {
+     "id": "manual.destruction.everything_within_forty_feet",
+     "name": "Everything Within Forty Feet",
+     "base": "tianxia.talent.destruction.the_calamity_that_needs_no_element",
+     "option": "40-foot sphere",
+     "says": "You stop holding it back. It was never fire or thunder, it was only the end."
+    },
+    {
+     "id": "manual.destruction.what_pressure_does_to_stone",
+     "name": "What Pressure Does to Stone",
+     "base": "TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
+     "with": [
+      "tianxia.talent.destruction.unmaking_pressure_blast_type"
+     ],
+     "says": "You lean on the world until something gives."
+    }
+   ]
+  },
+  {
+   "id": "manual.disease.village_under_a_yellow_flag",
+   "name": "Village Under a Yellow Flag",
+   "aspect": "tianxia.aspect.disease",
+   "cl": 5,
+   "about": "The daybook of a plague doctor. The handwriting changes twice.",
+   "techniques": [
+    {
+     "id": "manual.disease.nobody_in_nobody_out",
+     "name": "Nobody In, Nobody Out",
+     "base": "DISEASE_BASE_RAISE_THE_QUARANTINE_VEIL",
+     "option": "Containment Mode",
+     "damage": "poison",
+     "says": "You hang a yellow veil in the air, and sickness stops at it."
+    },
+    {
+     "id": "manual.disease.first_day_shivers",
+     "name": "First Day: Shivers",
+     "base": "DISEASE_BASE_SOW_THE_FEVER_SEED",
+     "with": [
+      "tianxia.talent.disease.fever_symptom_1_cp_on_fever_seed_hit"
+     ],
+     "damage": "poison",
+     "says": "You plant it with a touch. By evening it has a name."
+    },
+    {
+     "id": "manual.disease.boil_the_cups",
+     "name": "Boil the Cups",
+     "base": "tianxia.talent.disease.purging_breath_action_touch_1_cp",
+     "option": "Suppress Sickened",
+     "with": [
+      "tianxia.talent.disease.merciful_quarantine_physician"
+     ],
+     "says": "You breathe out, clean and hot, and the sickness lets go of somebody."
+    }
+   ]
+  },
+  {
+   "id": "manual.dreams.the_night_watchmans_pillow",
+   "name": "The Night Watchman's Pillow",
+   "aspect": "tianxia.aspect.dreams",
+   "cl": 5,
+   "about": "A pillow stuffed with notes. You read it by sleeping on it.",
+   "techniques": [
+    {
+     "id": "manual.dreams.a_yawn_across_the_room",
+     "name": "A Yawn Across the Room",
+     "base": "DREAMS_BASE_DREAM_SEED",
+     "option": "Awake Unwilling Target",
+     "says": "You think of rain on a roof and make sure they think of it too."
+    },
+    {
+     "id": "manual.dreams.half_past_awake",
+     "name": "Half Past Awake",
+     "base": "DREAMS_BASE_DREAMSCAPE",
+     "with": [
+      "tianxia.talent.dreams.half_waking_haze_1_cp"
+     ],
+     "says": "The room turns into the one they always dream about."
+    },
+    {
+     "id": "manual.dreams.the_house_i_had_as_a_child",
+     "name": "The House I Had as a Child",
+     "base": "DREAMS_BASE_DREAMSCAPE",
+     "with": [
+      "tianxia.talent.dreams.symbolic_shelter_1_cp"
+     ],
+     "says": "You dream up four walls that you still know by heart, and they hold."
+    }
+   ]
+  },
+  {
+   "id": "manual.drunken_style.nine_cups_with_no_bottom",
+   "name": "Nine Cups With No Bottom",
+   "aspect": "tianxia.aspect.drunken_style",
+   "cl": 1,
+   "about": "A wine list. Order in the right sequence and you have a fighting style.",
+   "techniques": [
+    {
+     "id": "manual.drunken_style.the_second_cup",
+     "name": "The Second Cup",
+     "base": "TAL_DRUNKEN_STYLE_REELING_STEP",
+     "option": "Move first",
+     "says": "You stumble, and the stumble goes exactly where you wanted."
+    },
+    {
+     "id": "manual.drunken_style.the_fifth_cup",
+     "name": "The Fifth Cup",
+     "base": "TAL_DRUNKEN_STYLE_REELING_STEP",
+     "option": "Move first",
+     "with": [
+      "tianxia.talent.drunken_style.accidental_weapon_sleeve_bowl_and_boot_improvised"
+     ],
+     "says": "So sorry. Was that your face?"
+    },
+    {
+     "id": "manual.drunken_style.the_ninth_cup",
+     "name": "The Ninth Cup",
+     "base": "TAL_DRUNKEN_STYLE_REELING_STEP",
+     "option": "Reeling Step",
+     "says": "You lose your balance, and three people miss you because of it."
+    }
+   ]
+  },
+  {
+   "id": "manual.dual_wielding.two_swallows_over_one_pond",
+   "name": "Two Swallows Over One Pond",
+   "aspect": "tianxia.aspect.dual_wielding",
+   "cl": 10,
+   "about": "Two half books. Neither makes sense until both lie open.",
+   "techniques": [
+    {
+     "id": "manual.dual_wielding.the_swallows_cross",
+     "name": "The Swallows Cross",
+     "base": "tianxia.talent.dual_wielding.twin_blade_cross_slash",
+     "option": "One target in reach",
+     "damage": "slashing",
+     "says": "Two cuts arrive as one, from both sides."
+    },
+    {
+     "id": "manual.dual_wielding.their_shadows_cross_too",
+     "name": "Their Shadows Cross Too",
+     "base": "tianxia.talent.dual_wielding.twin_blade_cross_slash",
+     "option": "Crossed wave (30-foot line, 10 feet wide)",
+     "damage": "force",
+     "says": "The cross leaves your blades and keeps going."
+    },
+    {
+     "id": "manual.dual_wielding.seen_from_both_banks",
+     "name": "Seen From Both Banks",
+     "base": "tianxia.talent.dual_wielding.twin_blade_cross_slash",
+     "option": "Crossed wave (30-foot line, 10 feet wide)",
+     "damage": "slashing",
+     "says": "A wide stroke that takes the whole path at once."
+    }
+   ]
+  },
+  {
+   "id": "manual.dual_wielding.paired_blades_of_the_years_last_day",
+   "name": "Paired Blades of the Year's Last Day",
+   "aspect": "tianxia.aspect.dual_wielding",
+   "cl": 17,
+   "about": "Two scabbards with one text running round both of them.",
+   "techniques": [
+    {
+     "id": "manual.dual_wielding.a_thousand_strokes_before_new_year",
+     "name": "A Thousand Strokes Before New Year",
+     "base": "tianxia.talent.dual_wielding.ten_thousand_paired_cuts",
+     "option": "20 feet around you",
+     "damage": "slashing",
+     "says": "You turn once on your heel, and it sounds like firecrackers."
+    },
+    {
+     "id": "manual.dual_wielding.the_old_year_cut_to_ribbons",
+     "name": "The Old Year Cut to Ribbons",
+     "base": "tianxia.talent.dual_wielding.ten_thousand_paired_cuts",
+     "option": "30-foot cone",
+     "damage": "slashing",
+     "says": "You walk forward, and everything in front of you comes apart in strips."
+    },
+    {
+     "id": "manual.dual_wielding.one_heart_two_edges",
+     "name": "One Heart, Two Edges",
+     "base": "tianxia.talent.dual_wielding.one_intent_two_horizons",
+     "option": "Both horizons on one target",
+     "damage": "slashing",
+     "says": "Both blades want the same thing."
+    }
+   ]
+  },
+  {
+   "id": "manual.earth.sayings_of_the_ox_path",
+   "name": "Sayings of the Ox Path",
+   "aspect": "tianxia.aspect.earth",
+   "cl": 1,
+   "about": "A field stone with worn writing, once the doorstep of a farm school.",
+   "techniques": [
+    {
+     "id": "manual.earth.stand_like_the_ox",
+     "name": "Stand Like the Ox",
+     "base": "tianxia.talent.earth.deep_root_stance_body_bonus_action",
+     "with": [
+      "tianxia.talent.earth.ox_bearing_foundation_mule_shoulder_stone_structures#ox_bearing_foundation"
+     ],
+     "says": "You put your feet down and let them try."
+    },
+    {
+     "id": "manual.earth.ear_to_the_furrow",
+     "name": "Ear to the Furrow",
+     "base": "tianxia.talent.earth.tremor_listening_palm_bonus_action",
+     "with": [
+      "tianxia.talent.earth.mountain_root_body_province_road_tremor_court_buried_foundation#tremor_court_hearing"
+     ],
+     "says": "You lay your palm on the ground, and it tells you who is walking."
+    },
+    {
+     "id": "manual.earth.rooted_where_i_stand",
+     "name": "Rooted Where I Stand",
+     "base": "tianxia.talent.earth.deep_root_stance_body_bonus_action",
+     "says": "You stop being on the ground and start being part of it."
+    }
+   ]
+  },
+  {
+   "id": "manual.equipment.the_armorers_lullaby",
+   "name": "The Armorer's Lullaby",
+   "aspect": "tianxia.aspect.equipment",
+   "cl": 5,
+   "about": "A verse for every buckle, to be sung while dressing for war.",
+   "techniques": [
+    {
+     "id": "manual.equipment.dressed_before_the_knock",
+     "name": "Dressed Before the Knock",
+     "base": "tianxia.talent.equipment.instant_harness_underplate_channels#instant_harness",
+     "says": "You say the last line of the song, and every buckle is shut."
+    },
+    {
+     "id": "manual.equipment.shine_like_the_parade",
+     "name": "Shine Like the Parade",
+     "base": "tianxia.talent.equipment.mirror_bright_armor_guard",
+     "damage": "radiant",
+     "says": "The light finds you, and throws itself at whoever hits you."
+    },
+    {
+     "id": "manual.equipment.rings_within_rings",
+     "name": "Rings Within Rings",
+     "base": "tianxia.talent.equipment.circuit_armor_guard",
+     "says": "The plates start talking to each other, and they agree about keeping you alive."
+    }
+   ]
+  },
+  {
+   "id": "manual.fate.the_village_scribes_four_good_words",
+   "name": "The Village Scribe's Four Good Words",
+   "aspect": "tianxia.aspect.fate",
+   "cl": 3,
+   "about": "A cheap almanac. Four of its words were written by somebody who meant them.",
+   "techniques": [
+    {
+     "id": "manual.fate.go_home_grandfather",
+     "name": "Go Home, Grandfather",
+     "base": "tianxia.talent.fate.edicts#hallow_mandate_edict",
+     "option": "Ghosts and possessing spirits",
+     "says": "You write one line, politely, and the dead cannot cross it."
+    },
+    {
+     "id": "manual.fate.name_struck_from_the_door",
+     "name": "Name Struck From the Door",
+     "base": "tianxia.talent.fate.words#exorcising_name",
+     "option": "Radiant",
+     "damage": "radiant",
+     "says": "You call the thing by the name it hoped nobody remembered."
+    },
+    {
+     "id": "manual.fate.shut_your_mouth",
+     "name": "Shut Your Mouth",
+     "base": "tianxia.talent.fate.words_action_30_ft_unique#open_close_word",
+     "option": "Shut its mouth",
+     "says": "One word, one brush stroke, and the talking stops."
+    }
+   ]
+  },
+  {
+   "id": "manual.fate.the_magistrates_second_seal",
+   "name": "The Magistrate's Second Seal",
+   "aspect": "tianxia.aspect.fate",
+   "cl": 5,
+   "about": "The first seal is for the court. This one was found sewn into the magistrate's sleeve.",
+   "techniques": [
+    {
+     "id": "manual.fate.nothing_here_goes_well",
+     "name": "Nothing Here Goes Well",
+     "base": "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#misfortune_edict",
+     "with": [
+      "tianxia.talent.fate.edicts#consecrated_ground"
+     ],
+     "says": "You stamp the floor, and luck leaves the room."
+    },
+    {
+     "id": "manual.fate.no_lies_in_this_room",
+     "name": "No Lies in This Room",
+     "base": "tianxia.talent.fate.edicts#reveal_mandate_edict",
+     "with": [
+      "tianxia.talent.fate.edicts#consecrated_ground"
+     ],
+     "says": "The ink spreads underfoot, and whatever hides begins to show."
+    },
+    {
+     "id": "manual.fate.what_you_do_comes_back",
+     "name": "What You Do Comes Back",
+     "base": "tianxia.talent.fate.edicts_action_conc_1_min_10_ft_aura_15_ft_cl_5_20_ft_cl_11_25_ft_cl_17_2_cp#consequence_edict",
+     "with": [
+      "tianxia.talent.fate.edicts#consecrated_ground"
+     ],
+     "says": "You read the sentence first and wait for the crime."
+    }
+   ]
+  },
+  {
+   "id": "manual.fire.the_stokers_bad_habits",
+   "name": "The Stoker's Bad Habits",
+   "aspect": "tianxia.aspect.fire",
+   "cl": 1,
+   "about": "Greasy notes from a bathhouse boiler room, half of them warnings from the owner.",
+   "techniques": [
+    {
+     "id": "manual.fire.spit_in_the_furnace",
+     "name": "Spit in the Furnace",
+     "base": "FIRE_BASE_IGNITE",
+     "option": "Push Target",
+     "damage": "fire",
+     "says": "A spark, a bark of heat, and they are standing a step further back, on fire."
+    },
+    {
+     "id": "manual.fire.kick_the_coals",
+     "name": "Kick the Coals",
+     "base": "FIRE_BASE_IGNITE",
+     "option": "Fire Terrain Square",
+     "damage": "fire",
+     "says": "You do not aim at the man. You aim at the floor he needs."
+    },
+    {
+     "id": "manual.fire.boiler_room",
+     "name": "Boiler Room",
+     "base": "FIRE_BASE_CONFLAGRATION",
+     "with": [
+      "tianxia.talent.fire.heat_haze_conflagration_talent"
+     ],
+     "damage": "fire",
+     "says": "You let the heat out all at once, and the air itself goes wobbly."
+    }
+   ]
+  },
+  {
+   "id": "manual.fire.a_fire_has_no_master",
+   "name": "A Fire Has No Master",
+   "aspect": "tianxia.aspect.fire",
+   "cl": 8,
+   "about": "A monk's confession, written after the temple burned down. He is not sorry enough.",
+   "techniques": [
+    {
+     "id": "manual.fire.follow_the_dry_grass",
+     "name": "Follow the Dry Grass",
+     "base": "FIRE_BASE_CONFLAGRATION",
+     "with": [
+      "tianxia.talent.fire.wildfire_trail_conflagration_talent"
+     ],
+     "says": "You point at one place, and the fire decides to visit the neighbours too."
+    },
+    {
+     "id": "manual.fire.the_spark_under_the_ribs",
+     "name": "The Spark Under the Ribs",
+     "base": "FIRE_BASE_IGNITE",
+     "option": "Bonus vs Kindled",
+     "damage": "fire",
+     "says": "Whoever already burns, bursts."
+    },
+    {
+     "id": "manual.fire.hold_the_white_heat",
+     "name": "Hold the White Heat",
+     "base": "tianxia.talent.fire.white_hot_focus_overheat_talent",
+     "option": "Ignore one target's Fire Resistance",
+     "says": "You wait one breath longer than is safe, and nothing is fireproof any more."
+    }
+   ]
+  },
+  {
+   "id": "manual.flowers.the_widows_window_box",
+   "name": "The Widow's Window Box",
+   "aspect": "tianxia.aspect.flowers",
+   "cl": 1,
+   "about": "A garden diary. Around the third husband it becomes useful.",
+   "techniques": [
+    {
+     "id": "manual.flowers.good_evening_officer",
+     "name": "Good Evening, Officer",
+     "base": "FLOWERS_BASE_FRAGRANCE",
+     "with": [
+      "tianxia.talent.flowers.calming_perfume_1_cp"
+     ],
+     "says": "Everybody in the street suddenly feels it is too nice a night for violence."
+    },
+    {
+     "id": "manual.flowers.tea_roses",
+     "name": "Tea Roses",
+     "base": "TAL_FLOWERS_CULTIVATE_BLOSSOM",
+     "option": "On a willing creature",
+     "says": "A flower opens on the shoulder, and the wound under it closes."
+    },
+    {
+     "id": "manual.flowers.third_husbands_bouquet",
+     "name": "Third Husband's Bouquet",
+     "base": "TAL_FLOWERS_DELAYED_BLOOM",
+     "with": [
+      "tianxia.talent.flowers.thorned_bloom_conc_1_min_2_cp"
+     ],
+     "says": "You leave a seed with them. It opens when they have forgotten it."
+    }
+   ]
+  },
+  {
+   "id": "manual.flowers.the_garden_that_won_the_war",
+   "name": "The Garden That Won the War",
+   "aspect": "tianxia.aspect.flowers",
+   "cl": 7,
+   "about": "A general's flower catalogue, with the losses of the other side beside each bed.",
+   "techniques": [
+    {
+     "id": "manual.flowers.every_bud_at_once",
+     "name": "Every Bud at Once",
+     "base": "tianxia.talent.flowers.exploding_seed_blossom",
+     "option": "Detonate now",
+     "damage": "piercing",
+     "says": "You snap your fingers, and spring arrives in splinters."
+    },
+    {
+     "id": "manual.flowers.slow_poison_lovely_colour",
+     "name": "Slow Poison, Lovely Colour",
+     "base": "TAL_FLOWERS_DELAYED_BLOOM",
+     "with": [
+      "tianxia.talent.flowers.exploding_seed_blossom"
+     ],
+     "damage": "poison",
+     "says": "It is the prettiest thing they will carry all day."
+    },
+    {
+     "id": "manual.flowers.the_scent_stays",
+     "name": "The Scent Stays",
+     "base": "FLOWERS_BASE_FRAGRANCE",
+     "with": [
+      "TAL_FLOWERS_LINGERING_FRAGRANCE"
+     ],
+     "says": "Long after you left, the air still takes your side."
+    }
+   ]
+  },
+  {
+   "id": "manual.force.seven_ways_to_move_a_stubborn_door",
+   "name": "Seven Ways to Move a Stubborn Door",
+   "aspect": "tianxia.aspect.force",
+   "cl": 1,
+   "about": "A locksmith's joke book. The seventh way is not a joke.",
+   "techniques": [
+    {
+     "id": "manual.force.way_the_third_ask_loudly",
+     "name": "Way the Third: Ask Loudly",
+     "base": "TAL_FORCE_IMPACT",
+     "option": "Ranged",
+     "with": [
+      "tianxia.talent.force.sundering_pressure_impact_augment_1_cp"
+     ],
+     "damage": "force",
+     "says": "You push from across the room, and the door frame remembers it for years."
+    },
+    {
+     "id": "manual.force.way_the_fifth_lean",
+     "name": "Way the Fifth: Lean",
+     "base": "TAL_FORCE_IMPACT",
+     "option": "Melee",
+     "with": [
+      "tianxia.talent.force.hammerfall_impact_augment_1_cp"
+     ],
+     "damage": "bludgeoning",
+     "says": "Your whole weight, and then some weight that is not yours."
+    },
+    {
+     "id": "manual.force.way_the_seventh_go_over",
+     "name": "Way the Seventh: Go Over",
+     "base": "tianxia.talent.force.barriers_counters_movement#pressure_step",
+     "with": [
+      "tianxia.talent.force.force_mantle_anchored_passage_rising_step#rising_step"
+     ],
+     "says": "You step on the air as if somebody had left a stair there."
+    }
+   ]
+  },
+  {
+   "id": "manual.force.the_anchor_stone_letters",
+   "name": "The Anchor-Stone Letters",
+   "aspect": "tianxia.aspect.force",
+   "cl": 4,
+   "about": "Letters between two friends who never met, carved into both ends of one mountain pass.",
+   "techniques": [
+    {
+     "id": "manual.force.rope_made_of_nothing",
+     "name": "Rope Made of Nothing",
+     "base": "TAL_FORCE_SET_ANCHOR",
+     "option": "Willing creature",
+     "with": [
+      "tianxia.talent.force.force_mantle_anchored_passage_rising_step#anchored_passage"
+     ],
+     "says": "You tie a friend to a place, so that they can always be pulled back to it."
+    },
+    {
+     "id": "manual.force.stay_there_please",
+     "name": "Stay There, Please",
+     "base": "TAL_FORCE_IMPACT",
+     "option": "Ranged",
+     "with": [
+      "tianxia.talent.force.clinging_anchor_anchor_augment_1_cp_conc_1_min"
+     ],
+     "damage": "force",
+     "says": "The blow lands and does not leave."
+    },
+    {
+     "id": "manual.force.a_nail_in_the_world",
+     "name": "A Nail in the World",
+     "base": "TAL_FORCE_SET_ANCHOR",
+     "option": "Object or 5-foot surface",
+     "with": [
+      "tianxia.talent.force.force_mantle_anchored_passage_rising_step#anchored_passage"
+     ],
+     "says": "You fix one point of the world, and everything else has to go around it."
+    }
+   ]
+  },
+  {
+   "id": "manual.formations.chalk_string_and_patience",
+   "name": "Chalk, String and Patience",
+   "aspect": "tianxia.aspect.formations",
+   "cl": 1,
+   "about": "An apprentice's first array book. Most pages say \"again\".",
+   "techniques": [
+    {
+     "id": "manual.formations.draw_it_mean_it",
+     "name": "Draw It, Mean It",
+     "base": "FORMATIONS_BASE_SET_ARRAY",
+     "with": [
+      "FORMATIONS_BASE_KILLING_LINE"
+     ],
+     "damage": "fire",
+     "says": "Six chalk lines and one bad idea for whoever crosses them."
+    },
+    {
+     "id": "manual.formations.the_gate_is_closed_sir",
+     "name": "The Gate Is Closed, Sir",
+     "base": "FORMATIONS_BASE_SET_ARRAY",
+     "with": [
+      "FORMATIONS_BASE_LOCKING_GATE"
+     ],
+     "says": "You close the last line, and the yard no longer has a way out."
+    },
+    {
+     "id": "manual.formations.wipe_and_redraw",
+     "name": "Wipe and Redraw",
+     "base": "tianxia.talent.formations.gate_pulse_prepared_mastery#array_repair",
+     "option": "Heal the Eye",
+     "says": "You lick your thumb, rub out the broken stroke and draw it better."
+    }
+   ]
+  },
+  {
+   "id": "manual.formations.under_the_noodle_house",
+   "name": "Under the Noodle House",
+   "aspect": "tianxia.aspect.formations",
+   "cl": 5,
+   "about": "A full array drawn on the back of a menu, folded around a bill nobody paid.",
+   "techniques": [
+    {
+     "id": "manual.formations.the_kitchen_feeds_everyone",
+     "name": "The Kitchen Feeds Everyone",
+     "base": "FORMATIONS_BASE_SET_ARRAY",
+     "with": [
+      "FORMATIONS_BASE_NOURISHING_CYCLE"
+     ],
+     "says": "The lines glow like a stove, and your friends breathe easier."
+    },
+    {
+     "id": "manual.formations.fog_over_the_alley",
+     "name": "Fog Over the Alley",
+     "base": "FORMATIONS_BASE_SET_ARRAY",
+     "with": [
+      "FORMATIONS_BASE_VEILED_ROAD"
+     ],
+     "says": "You hide a whole street behind one careful curve."
+    },
+    {
+     "id": "manual.formations.the_floor_is_listening",
+     "name": "The Floor Is Listening",
+     "base": "FORMATIONS_BASE_SET_ARRAY",
+     "with": [
+      "FORMATIONS_BASE_SENSING_EYE"
+     ],
+     "says": "Nobody walks here without the lines telling you."
+    }
+   ]
+  },
+  {
+   "id": "manual.formations.the_siege_diagram_of_nine_courts",
+   "name": "The Siege Diagram of Nine Courts",
+   "aspect": "tianxia.aspect.formations",
+   "cl": 12,
+   "about": "A silk banner the size of a bed. It took nine masters and all of them quarrelled.",
+   "techniques": [
+    {
+     "id": "manual.formations.nine_courts_one_verdict",
+     "name": "Nine Courts, One Verdict",
+     "base": "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "with": [
+      "FORMATIONS_BASE_KILLING_LINE"
+     ],
+     "damage": "lightning",
+     "says": "You unroll the banner, and the battlefield turns into your drawing."
+    },
+    {
+     "id": "manual.formations.the_road_folds_shut",
+     "name": "The Road Folds Shut",
+     "base": "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "with": [
+      "tianxia.talent.formations.gate_pulse_prepared_mastery#shifting_gates"
+     ],
+     "damage": "force",
+     "says": "Wherever they run, it is the wrong gate."
+    },
+    {
+     "id": "manual.formations.quiet_in_the_ninth_court",
+     "name": "Quiet in the Ninth Court",
+     "base": "tianxia.talent.formations.court_of_the_ninefold_array_formation_domain",
+     "with": [
+      "FORMATIONS_BASE_SUPPRESSING_VEIN"
+     ],
+     "says": "Their arts run into the lines and come out small."
+    }
+   ]
+  },
+  {
+   "id": "manual.glass.the_glaziers_bitter_week",
+   "name": "The Glazier's Bitter Week",
+   "aspect": "tianxia.aspect.glass",
+   "cl": 1,
+   "about": "Seven short entries about broken windows. On the seventh day the glazier breaks one on purpose.",
+   "techniques": [
+    {
+     "id": "manual.glass.mind_the_splinters",
+     "name": "Mind the Splinters",
+     "base": "GLASS_BASE_GLASS_SHARD",
+     "with": [
+      "TAL_GLASS_SHARD_NEEDLE"
+     ],
+     "damage": "piercing",
+     "says": "A sliver so thin that they look for the wound first."
+    },
+    {
+     "id": "manual.glass.cracked_pane",
+     "name": "Cracked Pane",
+     "base": "GLASS_BASE_GLASS_SHARD",
+     "with": [
+      "GLASS_BASE_CORE_REFRACTION_RESPONSES#break_the_line"
+     ],
+     "damage": "slashing",
+     "says": "It breaks among them, and nobody stands where they stood."
+    },
+    {
+     "id": "manual.glass.put_a_window_there",
+     "name": "Put a Window There",
+     "base": "tianxia.talent.glass.contact_pane_action_touch_conc_1_min_1_cp",
+     "with": [
+      "tianxia.talent.glass.projected_panes_mobility_study#wall_touch_scripture"
+     ],
+     "says": "You breathe on the air, wipe it with your sleeve, and there is glass."
+    }
+   ]
+  },
+  {
+   "id": "manual.gravity.the_porters_trick",
+   "name": "The Porter's Trick",
+   "aspect": "tianxia.aspect.gravity",
+   "cl": 1,
+   "about": "How to carry four people's luggage. The heavy half is on the back.",
+   "techniques": [
+    {
+     "id": "manual.gravity.light_as_lunch",
+     "name": "Light as Lunch",
+     "base": "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT",
+     "option": "Willing: Body Lightening",
+     "says": "You lift the weight off a friend like a coat."
+    },
+    {
+     "id": "manual.gravity.heavy_as_rent",
+     "name": "Heavy as Rent",
+     "base": "TAL_GRAVITY_EXTERNAL_WEIGHT_SHIFT",
+     "option": "Unwilling: Burden",
+     "says": "They suddenly carry everything they ever owed."
+    },
+    {
+     "id": "manual.gravity.run_on_the_rice_paper",
+     "name": "Run on the Rice Paper",
+     "base": "tianxia.talent.gravity.weight_arts_counters#light_body_rush",
+     "option": "Dash",
+     "says": "You run so lightly that the ground does not notice."
+    }
+   ]
+  },
+  {
+   "id": "manual.gravity.which_way_is_down",
+   "name": "Which Way Is Down",
+   "aspect": "tianxia.aspect.gravity",
+   "cl": 11,
+   "about": "A book bound on the wrong side. It falls off the shelf upwards.",
+   "techniques": [
+    {
+     "id": "manual.gravity.down_is_over_there",
+     "name": "Down Is Over There",
+     "base": "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#local_down",
+     "option": "Down is east",
+     "says": "You point, and a whole yard falls sideways."
+    },
+    {
+     "id": "manual.gravity.the_ceiling_wants_you",
+     "name": "The Ceiling Wants You",
+     "base": "tianxia.talent.gravity.singularity_seed_local_down_black_star_grip_field_arts#local_down",
+     "option": "Down is up",
+     "says": "You nod at the sky, and the floor lets go of them."
+    },
+    {
+     "id": "manual.gravity.straight_line_home",
+     "name": "Straight Line Home",
+     "base": "tianxia.talent.gravity.field_arts#falling_line",
+     "option": "Line",
+     "says": "You choose where they fall, and the way there hurts."
+    }
+   ]
+  },
+  {
+   "id": "manual.guardian.rules_for_the_night_gate",
+   "name": "Rules for the Night Gate",
+   "aspect": "tianxia.aspect.guardian",
+   "cl": 1,
+   "about": "A guard's rule book. Rule nine is underlined twice.",
+   "techniques": [
+    {
+     "id": "manual.guardian.rule_two_nobody_runs",
+     "name": "Rule Two: Nobody Runs",
+     "base": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "with": [
+      "tianxia.talent.guardian.steel_hedge_zone"
+     ],
+     "says": "You take your post, and there is no quick way past you."
+    },
+    {
+     "id": "manual.guardian.rule_five_together",
+     "name": "Rule Five: Together",
+     "base": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "with": [
+      "tianxia.talent.guardian.assist_the_line_zone"
+     ],
+     "says": "You stand so that the friend beside you stands better."
+    },
+    {
+     "id": "manual.guardian.rule_nine_not_one_step",
+     "name": "Rule Nine: Not One Step",
+     "base": "GUARDIAN_BASE_PATROL_PRACTICE",
+     "with": [
+      "TAL_GUARDIAN_STAND_STILL"
+     ],
+     "says": "Whoever tries to slip by finds out why it is underlined."
+    }
+   ]
+  },
+  {
+   "id": "manual.illusion.the_shadow_play_mans_trunk",
+   "name": "The Shadow-Play Man's Trunk",
+   "aspect": "tianxia.aspect.illusion",
+   "cl": 1,
+   "about": "Puppets, coloured glass and a notebook of tricks that go too far for children.",
+   "techniques": [
+    {
+     "id": "manual.illusion.a_door_where_none_is",
+     "name": "A Door Where None Is",
+     "base": "TAL_ILLUSION_MINOR_ILLUSION",
+     "option": "Image",
+     "says": "You paint a door on the air. Somebody always tries the handle."
+    },
+    {
+     "id": "manual.illusion.the_tiger_in_the_lane",
+     "name": "The Tiger in the Lane",
+     "base": "TAL_ILLUSION_CREATE_FIGMENT",
+     "option": "Sight and sound",
+     "says": "It growls, it smells, and it bruises like a real one."
+    },
+    {
+     "id": "manual.illusion.two_of_me_none_of_me",
+     "name": "Two of Me, None of Me",
+     "base": "tianxia.talent.illusion.obscuring_glamer_action_60_ft_conc_1_min",
+     "option": "Blurred",
+     "says": "You move, and you also do not, and they cannot agree on which."
+    }
+   ]
+  },
+  {
+   "id": "manual.illusion.the_house_that_was_not_sold",
+   "name": "The House That Was Not Sold",
+   "aspect": "tianxia.aspect.illusion",
+   "cl": 9,
+   "about": "A deed for a mansion nobody has ever found twice.",
+   "techniques": [
+    {
+     "id": "manual.illusion.wall_of_good_manners",
+     "name": "Wall of Good Manners",
+     "base": "tianxia.talent.illusion.false_obstruction_action_60_ft_10_ft_cube_conc_1_min_1_cp",
+     "with": [
+      "tianxia.talent.illusion.high_tier_glamers_control#substantial_phantasm"
+     ],
+     "says": "There is a wall. There was always a wall. Knock on it."
+    },
+    {
+     "id": "manual.illusion.no_longer_at_home",
+     "name": "No Longer at Home",
+     "base": "tianxia.talent.illusion.high_tier_glamers_control#greater_invisibility",
+     "with": [
+      "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion"
+     ],
+     "says": "You leave the room without using the door, and stay in it."
+    },
+    {
+     "id": "manual.illusion.the_guest_who_stays",
+     "name": "The Guest Who Stays",
+     "base": "TAL_ILLUSION_CREATE_FIGMENT",
+     "option": "Sight and sound",
+     "with": [
+      "tianxia.talent.illusion.impossible_premise_world_of_false_premises_grand_illusions#permanent_illusion"
+     ],
+     "says": "You give it a face and a voice and permission to remain."
+    }
+   ]
+  },
+  {
+   "id": "manual.imbuement.the_sword_polishers_side_business",
+   "name": "The Sword-Polisher's Side Business",
+   "aspect": "tianxia.aspect.imbuement",
+   "cl": 1,
+   "about": "A price list. Under \"polish\" there is a second column in smaller writing.",
+   "techniques": [
+    {
+     "id": "manual.imbuement.sharper_than_yesterday",
+     "name": "Sharper Than Yesterday",
+     "base": "IMBUEMENT_BASE_PLACE_MANDATE",
+     "with": [
+      "tianxia.talent.imbuement.paired_mandate_families#clarify_and_cloud"
+     ],
+     "says": "You draw one character along the blade, and it wakes up in a mood."
+    },
+    {
+     "id": "manual.imbuement.rust_before_its_time",
+     "name": "Rust Before Its Time",
+     "base": "IMBUEMENT_BASE_FRAY_MANDATE",
+     "with": [
+      "tianxia.talent.imbuement.paired_mandate_families#sharpen_and_dull"
+     ],
+     "says": "You rub the character out of their armour with your thumb."
+    },
+    {
+     "id": "manual.imbuement.a_coat_against_winter",
+     "name": "A Coat Against Winter",
+     "base": "IMBUEMENT_BASE_PLACE_MANDATE",
+     "with": [
+      "tianxia.talent.imbuement.paired_mandate_families#elemental_mantle"
+     ],
+     "damage": "cold",
+     "says": "One stroke down the back, and the cold belongs to you."
+    }
+   ]
+  },
+  {
+   "id": "manual.imbuement.the_quartermasters_red_book",
+   "name": "The Quartermaster's Red Book",
+   "aspect": "tianxia.aspect.imbuement",
+   "cl": 6,
+   "about": "An army's inventory. It lists what every sword was told before the battle.",
+   "techniques": [
+    {
+     "id": "manual.imbuement.tell_the_whole_rack",
+     "name": "Tell the Whole Rack",
+     "base": "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#mass_mandate",
+     "option": "Imbue each of them",
+     "with": [
+      "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#name_the_army_s_gear"
+     ],
+     "says": "You walk along the line, and every weapon stands up straighter."
+    },
+    {
+     "id": "manual.imbuement.your_gear_has_doubts",
+     "name": "Your Gear Has Doubts",
+     "base": "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#mass_mandate",
+     "option": "Fray each of them",
+     "with": [
+      "tianxia.talent.imbuement.reverse_the_weight_of_heaven_unmake_the_king_s_armor_grand_awakening#name_the_army_s_gear"
+     ],
+     "says": "You read their equipment the bad news."
+    },
+    {
+     "id": "manual.imbuement.heavy_field_slow_feet",
+     "name": "Heavy Field, Slow Feet",
+     "base": "tianxia.talent.imbuement.mass_mandate_true_tempering_heavy_light_field#heavy_light_field",
+     "option": "Heavy Field",
+     "says": "You sign the ground, and everything on it gains weight."
+    }
+   ]
+  },
+  {
+   "id": "manual.ink.the_forgers_practice_sheets",
+   "name": "The Forger's Practice Sheets",
+   "aspect": "tianxia.aspect.ink",
+   "cl": 1,
+   "about": "Forty pages of other people's handwriting. By the end it is better than theirs.",
+   "techniques": [
+    {
+     "id": "manual.ink.splash_the_signature",
+     "name": "Splash the Signature",
+     "base": "INK_BASE_INK_LASH",
+     "with": [
+      "tianxia.talent.ink.painted_beast_ink_doppelganger_scripture_wall#ink_doppelganger"
+     ],
+     "damage": "slashing",
+     "says": "A flick of the brush, a black cut, and a second you standing in it."
+    },
+    {
+     "id": "manual.ink.i_know_where_you_live",
+     "name": "I Know Where You Live",
+     "base": "INK_BASE_PRESS_MARK",
+     "option": "Creature",
+     "says": "You press your thumb on their sleeve. The stain will not wash out."
+    },
+    {
+     "id": "manual.ink.spilled_inkwell",
+     "name": "Spilled Inkwell",
+     "base": "tianxia.talent.ink.combat_strokes_mobility#ink_cloud",
+     "option": "Lightly Obscured",
+     "says": "You knock it over by accident. It was never an accident."
+    }
+   ]
+  },
+  {
+   "id": "manual.ink.the_last_will_of_a_calligrapher",
+   "name": "The Last Will of a Calligrapher",
+   "aspect": "tianxia.aspect.ink",
+   "cl": 6,
+   "about": "One long scroll, one sentence, no mistakes.",
+   "techniques": [
+    {
+     "id": "manual.ink.a_thousand_strokes_one_breath",
+     "name": "A Thousand Strokes, One Breath",
+     "base": "tianxia.talent.ink.thousand_brushstrokes_marked_origin_strokes#thousand_brushstrokes",
+     "option": "15-foot cone from you",
+     "damage": "slashing",
+     "says": "You write the whole poem at once, and they are standing on the paper."
+    },
+    {
+     "id": "manual.ink.sign_here",
+     "name": "Sign Here",
+     "base": "tianxia.talent.ink.scripted_technique_ink_river_passage_name_testing_brush#name_testing_brush",
+     "option": "Test the name",
+     "says": "You hold out the brush. The name they write had better be theirs."
+    },
+    {
+     "id": "manual.ink.night_without_a_lamp",
+     "name": "Night Without a Lamp",
+     "base": "tianxia.talent.ink.combat_strokes_mobility#ink_cloud",
+     "option": "Heavily Obscured",
+     "says": "You empty the whole bottle over the world."
+    }
+   ]
+  },
+  {
+   "id": "manual.iron_fist.bricks_boards_and_then_your_cousin",
+   "name": "Bricks, Boards, and Then Your Cousin",
+   "aspect": "tianxia.aspect.iron_fist",
+   "cl": 2,
+   "about": "A back-yard training book by somebody with very hard hands and no friends left.",
+   "techniques": [
+    {
+     "id": "manual.iron_fist.feet_like_old_trees",
+     "name": "Feet Like Old Trees",
+     "base": "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn",
+     "says": "You sink your weight until the earth holds you by the ankles."
+    },
+    {
+     "id": "manual.iron_fist.knock_on_the_air",
+     "name": "Knock on the Air",
+     "base": "tianxia.talent.iron_fist.court_of_one_hundred_forms_martial_domain",
+     "with": [
+      "TAL_IRON_FIST_BREATH_EXTENDED_STRIKE"
+     ],
+     "says": "You punch, and it arrives before you do."
+    },
+    {
+     "id": "manual.iron_fist.bell_in_the_belly",
+     "name": "Bell in the Belly",
+     "base": "tianxia.talent.iron_fist.rooting_stance_bonus_action_0_cp_until_start_of_next_turn",
+     "with": [
+      "tianxia.talent.iron_fist.stance_of_the_rooted_bell_guard_prereq_rooting_stance_cl_10_passive"
+     ],
+     "says": "They hit you, and it rings, and the ringing is their problem."
+    }
+   ]
+  },
+  {
+   "id": "manual.jester.how_to_be_hit_by_everyone",
+   "name": "How to Be Hit by Everyone",
+   "aspect": "tianxia.aspect.jester",
+   "cl": 1,
+   "about": "A clown's teaching book. The pictures are funnier if you have broken ribs.",
+   "techniques": [
+    {
+     "id": "manual.jester.look_at_me_stupid",
+     "name": "Look at Me, Stupid",
+     "base": "JESTER_BASE_SET_THE_SCENE",
+     "option": "Strike the Fool",
+     "says": "You bow, slowly, with your chin out."
+    },
+    {
+     "id": "manual.jester.such_beautiful_form",
+     "name": "Such Beautiful Form!",
+     "base": "JESTER_BASE_SET_THE_SCENE",
+     "option": "Show Your Hand",
+     "says": "You applaud their stance until they have to look at it themselves."
+    },
+    {
+     "id": "manual.jester.trip_over_nothing",
+     "name": "Trip Over Nothing",
+     "base": "tianxia.talent.jester.setups_roles_acrobatics#painted_exit",
+     "option": "Fall Prone",
+     "says": "You fall down so well that the sword goes over you."
+    }
+   ]
+  },
+  {
+   "id": "manual.karma.the_moneylenders_clean_hands",
+   "name": "The Moneylender's Clean Hands",
+   "aspect": "tianxia.aspect.karma",
+   "cl": 1,
+   "about": "An account book without a single number in it. Everybody in it paid.",
+   "techniques": [
+    {
+     "id": "manual.karma.write_it_down",
+     "name": "Write It Down",
+     "base": "TAL_KARMA_INVOKE_THE_LEDGER",
+     "option": "Debt",
+     "says": "You look at them and make a small mark. They feel it."
+    },
+    {
+     "id": "manual.karma.put_it_on_my_account",
+     "name": "Put It on My Account",
+     "base": "TAL_KARMA_SETTLE_MINOR_ACCOUNT",
+     "option": "Grace: heal",
+     "says": "A kindness somebody owes you is paid to somebody who needs it."
+    },
+    {
+     "id": "manual.karma.interest",
+     "name": "Interest",
+     "base": "TAL_KARMA_SETTLE_MINOR_ACCOUNT",
+     "option": "Debt: spend an Imprint",
+     "damage": "psychic",
+     "says": "You collect, with everything that has grown on it since."
+    }
+   ]
+  },
+  {
+   "id": "manual.karma.heaven_keeps_receipts",
+   "name": "Heaven Keeps Receipts",
+   "aspect": "tianxia.aspect.karma",
+   "cl": 13,
+   "about": "A judge's book. The last page is always about the reader.",
+   "techniques": [
+    {
+     "id": "manual.karma.three_counts_against_you",
+     "name": "Three Counts Against You",
+     "base": "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#heavenly_retribution",
+     "option": "Consume 3 Debt Imprints",
+     "damage": "psychic",
+     "says": "You read out three things they did, and the sky agrees."
+    },
+    {
+     "id": "manual.karma.forgiven_this_once",
+     "name": "Forgiven, This Once",
+     "base": "TAL_KARMA_SETTLE_MINOR_ACCOUNT",
+     "option": "Grace: shelter",
+     "says": "You cross out one line, and nothing touches them."
+    },
+    {
+     "id": "manual.karma.the_whole_page",
+     "name": "The Whole Page",
+     "base": "tianxia.talent.karma.heavenly_retribution_ten_thousand_debts_return_to_source#heavenly_retribution",
+     "option": "Consume 5 Debt Imprints",
+     "damage": "radiant",
+     "says": "You stop counting and simply turn the book around."
+    }
+   ]
+  },
+  {
+   "id": "manual.life.granny_hus_bedside_rules",
+   "name": "Granny Hu's Bedside Rules",
+   "aspect": "tianxia.aspect.life",
+   "cl": 1,
+   "about": "A midwife's booklet, much washed. Rule one: do not panic. Rule two: do not let them see you panic.",
+   "techniques": [
+    {
+     "id": "manual.life.breathe_with_me",
+     "name": "Breathe With Me",
+     "base": "LIFE_BASE_BORROWED_BREATH",
+     "with": [
+      "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#life_seal_reach"
+     ],
+     "says": "You breathe in for two, and across the room somebody opens their eyes."
+    },
+    {
+     "id": "manual.life.up_you_get",
+     "name": "Up You Get",
+     "base": "LIFE_BASE_MEND_THE_PULSE",
+     "with": [
+      "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability"
+     ],
+     "says": "You press two fingers to the neck and give them no choice."
+    },
+    {
+     "id": "manual.life.let_me_see_that",
+     "name": "Let Me See That",
+     "base": "LIFE_BASE_PURIFY_THE_PULSE",
+     "option": "Remove Poisoned",
+     "with": [
+      "LIFE_BASE_READ_THE_PULSE"
+     ],
+     "says": "You sniff the wound, make a face and take the poison out."
+    }
+   ]
+  },
+  {
+   "id": "manual.life.the_field_surgeons_ninth_winter",
+   "name": "The Field Surgeon's Ninth Winter",
+   "aspect": "tianxia.aspect.life",
+   "cl": 5,
+   "about": "A war diary in a very steady hand. It gets shorter towards the end.",
+   "techniques": [
+    {
+     "id": "manual.life.everybody_in_this_tent",
+     "name": "Everybody in This Tent",
+     "base": "LIFE_BASE_MEND_THE_PULSE",
+     "with": [
+      "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#pulse_array_treatment"
+     ],
+     "says": "You lay your hands on one patient and heal the row."
+    },
+    {
+     "id": "manual.life.not_on_my_table",
+     "name": "Not on My Table",
+     "base": "tianxia.talent.life.purification_mastery_resuscitation#one_breath_resuscitation",
+     "with": [
+      "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability"
+     ],
+     "says": "Death had already signed. You tear up the paper."
+    },
+    {
+     "id": "manual.life.sew_first_swear_later",
+     "name": "Sew First, Swear Later",
+     "base": "tianxia.talent.life.deep_root_restoration_golden_marrow_meridian_repair#wound_memory_suturing",
+     "option": "Bleeding",
+     "with": [
+      "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability"
+     ],
+     "says": "You close it with thread made of your own breath."
+    }
+   ]
+  },
+  {
+   "id": "manual.life.the_hall_of_returning_breath",
+   "name": "The Hall of Returning Breath",
+   "aspect": "tianxia.aspect.life",
+   "cl": 15,
+   "about": "A temple plan. In every room, a drawing of somebody sitting up.",
+   "techniques": [
+    {
+     "id": "manual.life.nobody_dies_in_here",
+     "name": "Nobody Dies in Here",
+     "base": "tianxia.talent.life.life_domain_hall_of_returning_breath_immortal_sanctuary_apex",
+     "option": "Hall of Returning Breath",
+     "says": "You open the hall around you, and the dying stops at the door."
+    },
+    {
+     "id": "manual.life.two_beats_together",
+     "name": "Two Beats Together",
+     "base": "LIFE_BASE_MEND_THE_PULSE",
+     "with": [
+      "tianxia.talent.life.greater_mend_greater_invigorate_pulse_array_treatment#greater_mend"
+     ],
+     "says": "You lend your own heart to the work, and it works."
+    },
+    {
+     "id": "manual.life.death_asked_i_refused",
+     "name": "Death Asked, I Refused",
+     "base": "tianxia.talent.life.resurrection_world_womb_restoration_soul_lamp_continuity#yellow_spring_refusal_seal",
+     "with": [
+      "tianxia.talent.life.adrenaline_surge_1_cp_on_ally_life_ability"
+     ],
+     "says": "You press the seal on the forehead before the light goes out."
+    }
+   ]
+  },
+  {
+   "id": "manual.lightning.do_not_stand_under_the_bell_tower",
+   "name": "Do Not Stand Under the Bell Tower",
+   "aspect": "tianxia.aspect.lightning",
+   "cl": 1,
+   "about": "A warning sign, and then the notes of the one who stood there every storm.",
+   "techniques": [
+    {
+     "id": "manual.lightning.static_in_the_sleeve",
+     "name": "Static in the Sleeve",
+     "base": "TAL_LIGHTNING_GATHER_CHARGE",
+     "option": "Charge Yourself: Nerve Circuit",
+     "says": "You rub your sleeves together and wait for the hair to rise."
+    },
+    {
+     "id": "manual.lightning.snap",
+     "name": "Snap",
+     "base": "TAL_LIGHTNING_LIGHTNING_LASH",
+     "with": [
+      "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#meridian_stopping_spark"
+     ],
+     "damage": "lightning",
+     "says": "One finger, one spark, and their arm forgets its orders."
+    },
+    {
+     "id": "manual.lightning.clap_once",
+     "name": "Clap Once",
+     "base": "tianxia.talent.lightning.thunderclap_palm_action_15_ft_cone_0_cp",
+     "damage": "thunder",
+     "says": "You clap, and everyone near you hears nothing else for a while."
+    }
+   ]
+  },
+  {
+   "id": "manual.lightning.the_kite_the_key_and_the_fool",
+   "name": "The Kite, the Key and the Fool",
+   "aspect": "tianxia.aspect.lightning",
+   "cl": 5,
+   "about": "A travel book about chasing storms. The author changes twice.",
+   "techniques": [
+    {
+     "id": "manual.lightning.arrow_without_a_bow",
+     "name": "Arrow Without a Bow",
+     "base": "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#thunder_arrow",
+     "with": [
+      "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#meridian_stopping_spark"
+     ],
+     "damage": "lightning",
+     "says": "You draw a string that is not there and let go."
+    },
+    {
+     "id": "manual.lightning.thousand_sparks_from_one_coat",
+     "name": "Thousand Sparks From One Coat",
+     "base": "tianxia.talent.lightning.core_circuit_storm_techniques#thousand_spark_volley",
+     "option": "30-foot cone (5 CP)",
+     "damage": "lightning",
+     "says": "You shake yourself like a wet dog, only it is lightning."
+    },
+    {
+     "id": "manual.lightning.break_the_toy",
+     "name": "Break the Toy",
+     "base": "tianxia.talent.lightning.meridian_stopping_spark_overload_ward_control_arts#overload_ward",
+     "option": "A Ward or Formation",
+     "says": "You feed their fine array far more than it can eat."
+    }
+   ]
+  },
+  {
+   "id": "manual.lightning.the_hour_the_sky_stood_still",
+   "name": "The Hour the Sky Stood Still",
+   "aspect": "tianxia.aspect.lightning",
+   "cl": 11,
+   "about": "A charred robe with writing on the inside. The writing hums.",
+   "techniques": [
+    {
+     "id": "manual.lightning.wear_the_storm",
+     "name": "Wear the Storm",
+     "base": "tianxia.talent.lightning.core_circuit_storm_techniques#true_lightning_god_mantle",
+     "with": [
+      "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body"
+     ],
+     "damage": "lightning",
+     "says": "You put the storm on, and it fits."
+    },
+    {
+     "id": "manual.lightning.five_bells_for_the_fallen",
+     "name": "Five Bells for the Fallen",
+     "base": "tianxia.talent.lightning.core_circuit_storm_techniques#fivefold_thunder_circuit",
+     "option": "Dexterity saves",
+     "says": "Five claps, one after another, and there is no gap to stand in."
+    },
+    {
+     "id": "manual.lightning.feet_off_the_ground",
+     "name": "Feet Off the Ground",
+     "base": "tianxia.talent.lightning.lightning_god_body_flash_step#lightning_god_body",
+     "with": [
+      "tianxia.talent.lightning.sovereign_thunder_techniques#lightning_wings_of_the_heavenly_body"
+     ],
+     "says": "You let go of the earth the way lightning does, all at once."
+    }
+   ]
+  },
+  {
+   "id": "manual.magma.the_smith_at_the_craters_edge",
+   "name": "The Smith at the Crater's Edge",
+   "aspect": "tianxia.aspect.magma",
+   "cl": 5,
+   "about": "Written on a plate of black stone. Keep it off the table.",
+   "techniques": [
+    {
+     "id": "manual.magma.cool_your_head",
+     "name": "Cool Your Head",
+     "base": "TAL_MAGMA_SHAPE_THE_CRUST",
+     "option": "Cool one patch of Molten Terrain into Obsidian Terrain",
+     "says": "You wave a hand, and the burning ground sets like bread."
+    },
+    {
+     "id": "manual.magma.crack_the_kettle",
+     "name": "Crack the Kettle",
+     "base": "tianxia.talent.magma.core_volcanic_cataclysms#mantle_breach",
+     "option": "Fissure",
+     "damage": "fire",
+     "says": "You stamp, and a line of old fire opens under them."
+    },
+    {
+     "id": "manual.magma.break_what_they_hide_behind",
+     "name": "Break What They Hide Behind",
+     "base": "tianxia.talent.magma.core_volcanic_cataclysms#mantle_breach",
+     "option": "Rupture an object, structure, vehicle, Barrier or Formation Anchor",
+     "says": "The wall was made of stone. You remind it what stone was before."
+    }
+   ]
+  },
+  {
+   "id": "manual.metal.needles_nails_and_other_friends",
+   "name": "Needles, Nails and Other Friends",
+   "aspect": "tianxia.aspect.metal",
+   "cl": 1,
+   "about": "A tailor's tin box. The needles inside point at whoever opens it.",
+   "techniques": [
+    {
+     "id": "manual.metal.come_here_little_one",
+     "name": "Come Here, Little One",
+     "base": "METAL_BASE_MAGNET_HAND",
+     "option": "As a Bonus Action",
+     "says": "You hold out your hand, and somebody's knife decides to like you."
+    },
+    {
+     "id": "manual.metal.pin_the_sleeve",
+     "name": "Pin the Sleeve",
+     "base": "TAL_METAL_NEEDLE_FLICK",
+     "damage": "piercing",
+     "says": "You flick one finger. Something small arrives very fast."
+    },
+    {
+     "id": "manual.metal.that_is_mine_now",
+     "name": "That Is Mine Now",
+     "base": "tianxia.talent.metal.loadstone_tug_bonus_action_30_ft_1_cp",
+     "option": "Wrench its weapon away",
+     "says": "You crook a finger, and their sword leaves without them."
+    }
+   ]
+  },
+  {
+   "id": "manual.metal.iron_rain_on_a_tin_roof",
+   "name": "Iron Rain on a Tin Roof",
+   "aspect": "tianxia.aspect.metal",
+   "cl": 4,
+   "about": "A poem about a battle, in which every line ends with the same sound.",
+   "techniques": [
+    {
+     "id": "manual.metal.empty_the_tin",
+     "name": "Empty the Tin",
+     "base": "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan",
+     "option": "Formed metal",
+     "says": "You throw the whole box."
+    },
+    {
+     "id": "manual.metal.back_against_the_lodestone",
+     "name": "Back Against the Lodestone",
+     "base": "tianxia.talent.metal.loadstone_tug_bonus_action_30_ft_1_cp",
+     "option": "Push 15 feet",
+     "says": "Their armour would like to be elsewhere, and takes them along."
+    },
+    {
+     "id": "manual.metal.coin_nail_thimble",
+     "name": "Coin, Nail, Thimble",
+     "base": "tianxia.talent.metal.iron_bone_internal_method_hundred_needles_fan#hundred_needles_fan",
+     "option": "Scatter real needles, coins or filings",
+     "says": "You empty your pockets, and every piece knows the way."
+    }
+   ]
+  },
+  {
+   "id": "manual.monkey_style.the_fruit_thiefs_manual_of_honour",
+   "name": "The Fruit Thief's Manual of Honour",
+   "aspect": "tianxia.aspect.monkey_style",
+   "cl": 1,
+   "about": "Written with great dignity by somebody who was hiding in a tree at the time.",
+   "techniques": [
+    {
+     "id": "manual.monkey_style.scratch_hop_gone",
+     "name": "Scratch, Hop, Gone",
+     "base": "TAL_MONKEY_STYLE_CAPERING_FOOTWORK",
+     "says": "You look foolish for exactly as long as it helps."
+    },
+    {
+     "id": "manual.monkey_style.swing_from_your_own_stick",
+     "name": "Swing From Your Own Stick",
+     "base": "TAL_MONKEY_STYLE_CAPERING_FOOTWORK",
+     "with": [
+      "tianxia.talent.monkey_style.staff_swing_step_link"
+     ],
+     "says": "You plant the staff, let go of the ground, and land where nobody looked."
+    },
+    {
+     "id": "manual.monkey_style.the_court_is_laughing",
+     "name": "The Court Is Laughing",
+     "base": "tianxia.talent.monkey_style.court_of_the_laughing_sage_domain",
+     "option": "Bonus Action",
+     "says": "You sit down on an invisible throne and everybody else has a bad day."
+    }
+   ]
+  },
+  {
+   "id": "manual.music.songs_for_a_leaking_boat",
+   "name": "Songs for a Leaking Boat",
+   "aspect": "tianxia.aspect.music",
+   "cl": 1,
+   "about": "A ferryman's songbook. The rhythm keeps the crew rowing and the crocodiles away.",
+   "techniques": [
+    {
+     "id": "manual.music.row_you_dogs",
+     "name": "Row, You Dogs",
+     "base": "MUSIC_BASE_KEEP_THE_MEASURE",
+     "option": "March",
+     "with": [
+      "tianxia.talent.music.battle_cadence_while_keeping_the_measure_0_cp"
+     ],
+     "says": "You stamp the beat, and tired legs find they are not tired."
+    },
+    {
+     "id": "manual.music.sour_note",
+     "name": "Sour Note",
+     "base": "MUSIC_BASE_RESONANT_NOTE",
+     "with": [
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer"
+     ],
+     "damage": "thunder",
+     "says": "You play it wrong on purpose, and it hits them in the teeth."
+    },
+    {
+     "id": "manual.music.look_over_there",
+     "name": "Look Over There",
+     "base": "tianxia.talent.music.captivating_melody_action_30_ft_conc_1_min_1_cp",
+     "option": "Distract",
+     "says": "Three soft notes from the wrong direction."
+    }
+   ]
+  },
+  {
+   "id": "manual.music.the_song_the_garrison_forbade",
+   "name": "The Song the Garrison Forbade",
+   "aspect": "tianxia.aspect.music",
+   "cl": 5,
+   "about": "A tune without a title. Two forts fell while somebody whistled it.",
+   "techniques": [
+    {
+     "id": "manual.music.bring_the_roof_down",
+     "name": "Bring the Roof Down",
+     "base": "tianxia.talent.music.choruses_echoes_counter_harmonies#shattering_chorus",
+     "option": "30-foot cone",
+     "with": [
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer"
+     ],
+     "damage": "thunder",
+     "says": "You take a breath, and the windows go first."
+    },
+    {
+     "id": "manual.music.the_verse_that_itches",
+     "name": "The Verse That Itches",
+     "base": "tianxia.talent.music.dissonant_note_action_60_ft_1_cp",
+     "with": [
+      "tianxia.talent.music.choruses_echoes_counter_harmonies#echo_performer"
+     ],
+     "damage": "psychic",
+     "says": "A line they will hear in their sleep, between them and every thought."
+    },
+    {
+     "id": "manual.music.sharpen_the_tune",
+     "name": "Sharpen the Tune",
+     "base": "tianxia.talent.music.weapon_hymn_bonus_action_touch_or_30_ft_1_min_1_cp",
+     "option": "Thunder",
+     "says": "You hum along the blade, and the blade hums back."
+    }
+   ]
+  },
+  {
+   "id": "manual.poison.what_not_to_eat_volume_one",
+   "name": "What Not to Eat, Volume One",
+   "aspect": "tianxia.aspect.poison",
+   "cl": 1,
+   "about": "A herb book with small neat crosses. Each cross is a volunteer.",
+   "techniques": [
+    {
+     "id": "manual.poison.spoon_it_in",
+     "name": "Spoon It In",
+     "base": "POISON_BASE_DELIVER_THE_DOSE",
+     "with": [
+      "tianxia.talent.poison.poison_sense#toxin_poison"
+     ],
+     "damage": "poison",
+     "says": "You are quite sure of the amount. You have practised."
+    },
+    {
+     "id": "manual.poison.sour_the_blade",
+     "name": "Sour the Blade",
+     "base": "tianxia.talent.poison.coated_weapon_bonus_action_1_min_1_cp",
+     "with": [
+      "tianxia.talent.poison.poison_sense#toxin_acid"
+     ],
+     "says": "One careful line along the edge, and do not lick your thumb."
+    },
+    {
+     "id": "manual.poison.i_know_this_one",
+     "name": "I Know This One",
+     "base": "POISON_BASE_APPRAISE_THE_VENOM",
+     "with": [
+      "tianxia.talent.poison.mild_inoculation"
+     ],
+     "says": "You taste a little and know its name, its mother and its cure."
+    }
+   ]
+  },
+  {
+   "id": "manual.poison.the_dinner_of_lord_eel",
+   "name": "The Dinner of Lord Eel",
+   "aspect": "tianxia.aspect.poison",
+   "cl": 6,
+   "about": "A menu with eleven courses and one survivor.",
+   "techniques": [
+    {
+     "id": "manual.poison.first_course_a_mist",
+     "name": "First Course, a Mist",
+     "base": "tianxia.talent.poison.toxic_cloud_paralytic_dose_corrosive_dose#toxic_cloud",
+     "with": [
+      "tianxia.talent.poison.poison_sense#toxin_poison"
+     ],
+     "damage": "poison",
+     "says": "You lift the lid, and the steam goes looking for guests."
+    },
+    {
+     "id": "manual.poison.slow_dessert",
+     "name": "Slow Dessert",
+     "base": "tianxia.talent.poison.delayed_lingering_venom_body_arts#delayed_dose",
+     "with": [
+      "tianxia.talent.poison.poison_sense#toxin_necrotic"
+     ],
+     "says": "They thank you, they leave, and halfway home it begins."
+    },
+    {
+     "id": "manual.poison.bad_for_the_nerves",
+     "name": "Bad for the Nerves",
+     "base": "POISON_BASE_INGRAIN_THE_TOXIN",
+     "option": "Clouded Senses",
+     "says": "It does not hurt. It only moves everything a little to the left."
+    }
+   ]
+  },
+  {
+   "id": "manual.pressure_points.the_bathhouse_masseurs_chart",
+   "name": "The Bathhouse Masseur's Chart",
+   "aspect": "tianxia.aspect.pressure_points",
+   "cl": 1,
+   "about": "A drawing of a man with 361 dots on him. The man looks worried.",
+   "techniques": [
+    {
+     "id": "manual.pressure_points.dot_forty_one",
+     "name": "Dot Forty-One",
+     "base": "PRESSURE_POINTS_BASE_PRECISION_CONTACT",
+     "option": "Precision Contact",
+     "damage": "bludgeoning",
+     "says": "You press where the chart says. The arm goes to sleep and the owner screams."
+    },
+    {
+     "id": "manual.pressure_points.dot_forty_one_with_a_stick",
+     "name": "Dot Forty-One, With a Stick",
+     "base": "PRESSURE_POINTS_BASE_PRECISION_CONTACT",
+     "option": "Weapon",
+     "says": "The same dot, for people who do not wish to be touched."
+    }
+   ]
+  },
+  {
+   "id": "manual.protection.mothers_second_umbrella",
+   "name": "Mother's Second Umbrella",
+   "aspect": "tianxia.aspect.protection",
+   "cl": 1,
+   "about": "A pattern for sewing an umbrella that keeps off more than rain.",
+   "techniques": [
+    {
+     "id": "manual.protection.under_here_quick",
+     "name": "Under Here, Quick",
+     "base": "PROTECTION_BASE_AEGIS",
+     "with": [
+      "PROTECTION_BASE_SUCCOR"
+     ],
+     "says": "You hold it over somebody else first. That is the whole art."
+    },
+    {
+     "id": "manual.protection.too_slippery_to_hit",
+     "name": "Too Slippery to Hit",
+     "base": "PROTECTION_BASE_AEGIS",
+     "with": [
+      "tianxia.talent.protection.slippery_aegis"
+     ],
+     "says": "The blow lands and slides off as if it had changed its mind."
+    },
+    {
+     "id": "manual.protection.mind_the_handle",
+     "name": "Mind the Handle",
+     "base": "PROTECTION_BASE_AEGIS",
+     "with": [
+      "tianxia.talent.protection.punishment_aegis_succor"
+     ],
+     "says": "Whoever strikes the umbrella learns what the ribs are made of."
+    }
+   ]
+  },
+  {
+   "id": "manual.protection.a_wall_is_a_promise",
+   "name": "A Wall Is a Promise",
+   "aspect": "tianxia.aspect.protection",
+   "cl": 5,
+   "about": "The oath book of a fort that was never taken, only forgotten.",
+   "techniques": [
+    {
+     "id": "manual.protection.from_here_to_there",
+     "name": "From Here to There",
+     "base": "PROTECTION_BASE_WARD",
+     "with": [
+      "PROTECTION_BASE_BARRIER"
+     ],
+     "says": "You draw a line and stand behind it, and the line stands too."
+    },
+    {
+     "id": "manual.protection.no_shouting_in_the_temple",
+     "name": "No Shouting in the Temple",
+     "base": "PROTECTION_BASE_WARD",
+     "with": [
+      "tianxia.talent.protection.impedance_aegis_or_ward"
+     ],
+     "says": "Inside these four corners, arts stumble over their own feet."
+    },
+    {
+     "id": "manual.protection.brace_the_door",
+     "name": "Brace the Door",
+     "base": "tianxia.talent.protection.buttress_action_300_ft_1_cp",
+     "option": "Buttress (Action)",
+     "says": "You put your shoulder against what already protects them."
+    }
+   ]
+  },
+  {
+   "id": "manual.puppetry.the_toy_makers_apology",
+   "name": "The Toy-Maker's Apology",
+   "aspect": "tianxia.aspect.puppetry",
+   "cl": 1,
+   "about": "A letter to a child, explaining how the doll came to win the fight.",
+   "techniques": [
+    {
+     "id": "manual.puppetry.dance_little_soldier",
+     "name": "Dance, Little Soldier",
+     "base": "PUPPETRY_BASE_PUPPET_STRIKE",
+     "with": [
+      "tianxia.talent.puppetry.joint_catching_needle_tension"
+     ],
+     "damage": "piercing",
+     "says": "The doll bows, jumps, and gets its hook into a knee."
+    },
+    {
+     "id": "manual.puppetry.up_broom",
+     "name": "Up, Broom",
+     "base": "PUPPETRY_BASE_THREAD_THE_OBJECT",
+     "with": [
+      "tianxia.talent.puppetry.core_stagecraft_substitutions#ten_thousand_fingers_scripture"
+     ],
+     "says": "You tie a thread to it, and it stops being furniture."
+    },
+    {
+     "id": "manual.puppetry.my_own_strings",
+     "name": "My Own Strings",
+     "base": "PUPPETRY_BASE_PUPPET_STRIKE",
+     "with": [
+      "tianxia.talent.puppetry.self_marionette_method_vessel_body_refining"
+     ],
+     "damage": "bludgeoning",
+     "says": "You hang yourself on your own threads and let them do the hitting."
+    }
+   ]
+  },
+  {
+   "id": "manual.qiweaving.the_weavers_knot_sampler",
+   "name": "The Weaver's Knot Sampler",
+   "aspect": "tianxia.aspect.qiweaving",
+   "cl": 1,
+   "about": "A strip of cloth with thirty knots. The thirtieth cannot be untied and should not be tried.",
+   "techniques": [
+    {
+     "id": "manual.qiweaving.hold_my_thread",
+     "name": "Hold My Thread",
+     "base": "TAL_QIWEAVING_QI_BOND",
+     "says": "You hand a friend one end of your breath."
+    },
+    {
+     "id": "manual.qiweaving.pull_the_loose_end",
+     "name": "Pull the Loose End",
+     "base": "TAL_QIWEAVING_UNWEAVE_PATTERN",
+     "option": "A pattern on a creature",
+     "says": "Every art has a loose end. You wind it round a finger and walk away."
+    },
+    {
+     "id": "manual.qiweaving.tangled_weather",
+     "name": "Tangled Weather",
+     "base": "TAL_QIWEAVING_TURBULENT_FIELD",
+     "with": [
+      "tianxia.talent.qiweaving.friend_in_the_storm_turbulence"
+     ],
+     "says": "You pull the air into knots, and only your friends know the way through."
+    }
+   ]
+  },
+  {
+   "id": "manual.radiance.the_lamp_lighters_prayer_card",
+   "name": "The Lamp-Lighter's Prayer Card",
+   "aspect": "tianxia.aspect.radiance",
+   "cl": 1,
+   "about": "A card worn soft by one pocket. The prayer is four lines long, and it works.",
+   "techniques": [
+    {
+     "id": "manual.radiance.lamp_in_the_face",
+     "name": "Lamp in the Face",
+     "base": "tianxia.talent.radiance.blinding_flash_aura_action_15_ft_cone_or_10_ft_emanation_2_cp",
+     "option": "15-Foot Cone",
+     "says": "You open the shutter all at once."
+    },
+    {
+     "id": "manual.radiance.morning_comes_anyway",
+     "name": "Morning Comes Anyway",
+     "base": "tianxia.talent.radiance.gentle_dawn_purification_action_30_ft_1_cp",
+     "option": "End Frightened",
+     "says": "You hold up a small light, and the fear feels a bit silly."
+    },
+    {
+     "id": "manual.radiance.clean_hands_clean_heart",
+     "name": "Clean Hands, Clean Heart",
+     "base": "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#purifying_radiance",
+     "option": "Cleanse an ally",
+     "says": "The light goes through them like water through a cloth."
+    }
+   ]
+  },
+  {
+   "id": "manual.radiance.sermons_from_a_burning_mountain",
+   "name": "Sermons From a Burning Mountain",
+   "aspect": "tianxia.aspect.radiance",
+   "cl": 11,
+   "about": "A preacher's last speeches. The crowd is only mentioned in the first half.",
+   "techniques": [
+    {
+     "id": "manual.radiance.the_finger_of_noon",
+     "name": "The Finger of Noon",
+     "base": "tianxia.talent.radiance.sovereign_dawn_arts#heaven_opening_judgment",
+     "option": "Lance: 300-foot line",
+     "damage": "radiant",
+     "says": "You point, and noon goes where you point."
+    },
+    {
+     "id": "manual.radiance.noon_and_no_shade",
+     "name": "Noon, and No Shade",
+     "base": "tianxia.talent.radiance.sovereign_dawn_arts#heaven_opening_judgment",
+     "option": "Pillar: 25-foot radius within 150 feet",
+     "damage": "radiant",
+     "says": "The sky opens one eye and looks at one place."
+    },
+    {
+     "id": "manual.radiance.burn_out_the_rot",
+     "name": "Burn Out the Rot",
+     "base": "tianxia.talent.radiance.dawnmark_scripture_purifying_radiance#purifying_radiance",
+     "option": "Cleanse with Burning Purification",
+     "says": "It hurts. That is how you know it is leaving."
+    }
+   ]
+  },
+  {
+   "id": "manual.retribution.the_doorman_hits_second",
+   "name": "The Doorman Hits Second",
+   "aspect": "tianxia.aspect.retribution",
+   "cl": 1,
+   "about": "A thin book. Its first chapter is only the word \"wait\".",
+   "techniques": [
+    {
+     "id": "manual.retribution.wait",
+     "name": "Wait...",
+     "base": "RETRIBUTION_BASE_COUNTERSTRIKE",
+     "with": [
+      "tianxia.talent.retribution.spell_breaker_launching_uppercut_conditioning#read_the_tell"
+     ],
+     "says": "You watch the shoulder, never the fist."
+    },
+    {
+     "id": "manual.retribution.wait_now",
+     "name": "Wait... Now",
+     "base": "RETRIBUTION_BASE_COUNTERSTRIKE",
+     "with": [
+      "tianxia.talent.retribution.intercepting_strike_guard"
+     ],
+     "says": "They were so sure about that swing."
+    },
+    {
+     "id": "manual.retribution.that_was_your_turn",
+     "name": "That Was Your Turn",
+     "base": "RETRIBUTION_BASE_COUNTERSTRIKE",
+     "with": [
+      "tianxia.talent.retribution.counter_focus_focus"
+     ],
+     "says": "You breathe out, let it pass your ear and answer."
+    }
+   ]
+  },
+  {
+   "id": "manual.sabers.cavalry_songs_unclean_edition",
+   "name": "Cavalry Songs, Unclean Edition",
+   "aspect": "tianxia.aspect.sabers",
+   "cl": 1,
+   "about": "A soldier's songbook. Between the verses somebody drew saber cuts.",
+   "techniques": [
+    {
+     "id": "manual.sabers.first_verse_out_of_the_scabbard",
+     "name": "First Verse, Out of the Scabbard",
+     "base": "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber",
+     "says": "The song is over before the blade has finished leaving."
+    },
+    {
+     "id": "manual.sabers.the_verse_we_do_not_sing",
+     "name": "The Verse We Do Not Sing",
+     "base": "tianxia.talent.sabers.hard_draw_cut_entry_bonus_action_when_drawing_a_sheathed_saber",
+     "with": [
+      "SABERS_BASE_CRUEL_EDGE_METHOD"
+     ],
+     "says": "You turn the edge a little on the way out. It is not polite."
+    }
+   ]
+  },
+  {
+   "id": "manual.sand.the_well_diggers_curse",
+   "name": "The Well-Digger's Curse",
+   "aspect": "tianxia.aspect.sand",
+   "cl": 1,
+   "about": "Scratched into a bucket at the bottom of a dry well.",
+   "techniques": [
+    {
+     "id": "manual.sand.sand_in_every_fold",
+     "name": "Sand in Every Fold",
+     "base": "SAND_BASE_SCOURING_HAND",
+     "option": "Attack roll: reduce the target's Speed by 5 feet",
+     "damage": "slashing",
+     "says": "You throw a handful, and it finds the boots."
+    },
+    {
+     "id": "manual.sand.do_not_look_away",
+     "name": "Do Not Look Away",
+     "base": "SAND_BASE_SCOURING_HAND",
+     "option": "Dexterity save: deny its Opportunity Attacks",
+     "damage": "bludgeoning",
+     "says": "A gust of grit in the eyes, and you are already past."
+    },
+    {
+     "id": "manual.sand.grind_it_down",
+     "name": "Grind It Down",
+     "base": "tianxia.talent.sand.core_dune_glass_arts#erosion_scripture",
+     "option": "corrode an enemy's armor/shield by -2 AC",
+     "says": "A year of desert, spent on one shield in one breath."
+    }
+   ]
+  },
+  {
+   "id": "manual.sand.drink_last",
+   "name": "Drink Last",
+   "aspect": "tianxia.aspect.sand",
+   "cl": 9,
+   "about": "The rule of a caravan that always arrived with one camel too many.",
+   "techniques": [
+    {
+     "id": "manual.sand.the_desert_is_thirsty",
+     "name": "The Desert Is Thirsty",
+     "base": "tianxia.talent.sand.sovereign_desert_cataclysms#desert_drinks_the_river",
+     "option": "Dry the Body",
+     "damage": "necrotic",
+     "says": "You open your hand, and the water leaves them."
+    },
+    {
+     "id": "manual.sand.dust_where_the_river_was",
+     "name": "Dust Where the River Was",
+     "base": "tianxia.talent.sand.sovereign_desert_cataclysms#desert_drinks_the_river",
+     "option": "Break the Water",
+     "says": "You wave at the flood, and it is a dry bed with a surprised fish."
+    },
+    {
+     "id": "manual.sand.hold_the_dune_still",
+     "name": "Hold the Dune Still",
+     "base": "tianxia.talent.sand.core_dune_glass_arts#erosion_scripture",
+     "option": "Anchor Scour: hold a section or an anchor still",
+     "says": "The wind stops around one place because you told it to."
+    }
+   ]
+  },
+  {
+   "id": "manual.scoundrel.the_honest_merchant",
+   "name": "The Honest Merchant",
+   "aspect": "tianxia.aspect.scoundrel",
+   "cl": 1,
+   "about": "The cover is a lie. So is the price on it.",
+   "techniques": [
+    {
+     "id": "manual.scoundrel.your_shoe_is_untied",
+     "name": "Your Shoe Is Untied",
+     "base": "TAL_SCOUNDREL_DIRTY_TRICK",
+     "with": [
+      "tianxia.talent.scoundrel.reliances_reversals#steal_footing"
+     ],
+     "damage": "bludgeoning",
+     "says": "It works more often than any sword art."
+    },
+    {
+     "id": "manual.scoundrel.is_this_yours",
+     "name": "Is This Yours?",
+     "base": "TAL_SCOUNDREL_STEAL",
+     "with": [
+      "TAL_SCOUNDREL_SWITCHEROO"
+     ],
+     "says": "They still feel the purse. It is full of gravel now."
+    },
+    {
+     "id": "manual.scoundrel.handful_of_nothing",
+     "name": "Handful of Nothing",
+     "base": "TAL_SCOUNDREL_DIRTY_TRICK",
+     "with": [
+      "tianxia.talent.scoundrel.empty_sleeve_hand_quick_thievery#empty_sleeve_hand"
+     ],
+     "damage": "slashing",
+     "says": "They watch the left hand. Everyone watches the left hand."
+    }
+   ]
+  },
+  {
+   "id": "manual.scoundrel.portrait_of_a_man_who_was_never_there",
+   "name": "Portrait of a Man Who Was Never There",
+   "aspect": "tianxia.aspect.scoundrel",
+   "cl": 6,
+   "about": "An empty frame with instructions on the back.",
+   "techniques": [
+    {
+     "id": "manual.scoundrel.borrow_your_voice",
+     "name": "Borrow Your Voice",
+     "base": "TAL_SCOUNDREL_STEAL",
+     "with": [
+      "tianxia.talent.scoundrel.reliances_reversals#steal_voice"
+     ],
+     "says": "You touch your throat, then theirs, and one of you goes quiet."
+    },
+    {
+     "id": "manual.scoundrel.i_will_take_that_trick",
+     "name": "I Will Take That Trick",
+     "base": "tianxia.talent.scoundrel.reliances_reversals#steal_skill",
+     "with": [
+      "tianxia.talent.scoundrel.core_conceptual_robberies#steal_talent"
+     ],
+     "says": "They spent ten years on it. You spend a wink."
+    },
+    {
+     "id": "manual.scoundrel.good_coat_thank_you",
+     "name": "Good Coat, Thank You",
+     "base": "TAL_SCOUNDREL_STEAL",
+     "with": [
+      "tianxia.talent.scoundrel.core_conceptual_robberies#steal_equipment"
+     ],
+     "says": "They will notice when the wind blows."
+    }
+   ]
+  },
+  {
+   "id": "manual.shadow.the_lamp_goes_out_twice",
+   "name": "The Lamp Goes Out Twice",
+   "aspect": "tianxia.aspect.shadow",
+   "cl": 1,
+   "about": "A burglar's notes. Written entirely in the dark, and it shows.",
+   "techniques": [
+    {
+     "id": "manual.shadow.behind_you",
+     "name": "Behind You",
+     "base": "TAL_SHADOW_SHADOW_STEP",
+     "with": [
+      "tianxia.talent.shadow.shadow_ambush_binding_lurks#step_behind_the_body"
+     ],
+     "says": "You step into your shadow and out of theirs."
+    },
+    {
+     "id": "manual.shadow.teeth_on_the_wall",
+     "name": "Teeth on the Wall",
+     "base": "tianxia.talent.shadow.shadow_fang",
+     "damage": "necrotic",
+     "says": "The shadow on the wall bites, and the man bleeds."
+    },
+    {
+     "id": "manual.shadow.hold_my_shadow",
+     "name": "Hold My Shadow",
+     "base": "TAL_SHADOW_SECOND_SILHOUETTE",
+     "option": "Shadow Anchor",
+     "says": "You leave your shadow standing there, in case you want to come back."
+    }
+   ]
+  },
+  {
+   "id": "manual.shadow.the_man_with_two_shadows",
+   "name": "The Man With Two Shadows",
+   "aspect": "tianxia.aspect.shadow",
+   "cl": 7,
+   "about": "A police report. The witness statement was made by the second shadow.",
+   "techniques": [
+    {
+     "id": "manual.shadow.pull_the_other_leg",
+     "name": "Pull the Other Leg",
+     "base": "tianxia.talent.shadow.core_shadow_arts#seize_the_second_body",
+     "option": "Yank 20 Feet Via Its Shadow",
+     "says": "You step on their shadow and drag it. They follow, on their face."
+    },
+    {
+     "id": "manual.shadow.stay_where_you_fell",
+     "name": "Stay Where You Fell",
+     "base": "tianxia.talent.shadow.core_shadow_arts#seize_the_second_body",
+     "option": "Speed to 0 and No Reactions",
+     "says": "You nail the shadow to the ground with a look."
+    },
+    {
+     "id": "manual.shadow.we_were_never_alone",
+     "name": "We Were Never Alone",
+     "base": "TAL_SHADOW_SHADOW_STEP",
+     "with": [
+      "tianxia.talent.shadow.shadow_ambush_binding_lurks#two_shadows_crossing"
+     ],
+     "says": "You and your shadow change places, and so does the danger."
+    }
+   ]
+  },
+  {
+   "id": "manual.shield.the_pot_lid_regiment",
+   "name": "The Pot-Lid Regiment",
+   "aspect": "tianxia.aspect.shield",
+   "cl": 1,
+   "about": "A militia handbook from a village that could not afford shields.",
+   "techniques": [
+    {
+     "id": "manual.shield.behind_my_lid",
+     "name": "Behind My Lid",
+     "base": "tianxia.talent.shield.core_shield_mastery#seal_the_breach",
+     "says": "You hold it out for somebody else."
+    },
+    {
+     "id": "manual.shield.slide_down_the_stairs",
+     "name": "Slide Down the Stairs",
+     "base": "tianxia.talent.shield.shield_skate_bonus_action_when_dashing_or_moving_downhill",
+     "with": [
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#riding_the_falling_star"
+     ],
+     "says": "It was a lid, then a shield. Now it is a sled."
+    },
+    {
+     "id": "manual.shield.it_comes_back",
+     "name": "It Comes Back",
+     "base": "tianxia.talent.shield.projected_shield_face_returning_shield_disc#returning_shield_disc",
+     "damage": "bludgeoning",
+     "says": "You throw your only protection away, with great confidence."
+    }
+   ]
+  },
+  {
+   "id": "manual.smoke.the_incense_sellers_back_door",
+   "name": "The Incense Seller's Back Door",
+   "aspect": "tianxia.aspect.smoke",
+   "cl": 1,
+   "about": "A list of scents and prices. At the bottom: \"for leaving in a hurry, half price\".",
+   "techniques": [
+    {
+     "id": "manual.smoke.up_the_chimney",
+     "name": "Up the Chimney",
+     "base": "SMOKE_BASE_SMOKE_RESPONSES#slip_the_chimney_path",
+     "with": [
+      "TAL_SMOKE_SMOKE_STEP"
+     ],
+     "says": "You breathe out, and go with it."
+    },
+    {
+     "id": "manual.smoke.close_the_curtain",
+     "name": "Close the Curtain",
+     "base": "SMOKE_BASE_SMOKE_VEIL",
+     "with": [
+      "TAL_SMOKE_DENSE_VEIL"
+     ],
+     "says": "You drop one stick of incense, and the room is gone."
+    },
+    {
+     "id": "manual.smoke.sit_breathe_forgive",
+     "name": "Sit, Breathe, Forgive",
+     "base": "tianxia.talent.smoke.incense_calm_bonus_action_1_cp",
+     "says": "It is very hard to stay angry in this smell."
+    }
+   ]
+  },
+  {
+   "id": "manual.smoke.testimony_of_the_burnt_temple",
+   "name": "Testimony of the Burnt Temple",
+   "aspect": "tianxia.aspect.smoke",
+   "cl": 6,
+   "about": "Nobody wrote it. The smoke left it on the ceiling.",
+   "techniques": [
+    {
+     "id": "manual.smoke.cough_up_the_truth",
+     "name": "Cough Up the Truth",
+     "base": "SMOKE_BASE_SMOKE_VEIL",
+     "with": [
+      "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#black_lung_cloud"
+     ],
+     "damage": "poison",
+     "says": "The smoke goes in and will not come out."
+    },
+    {
+     "id": "manual.smoke.a_wall_you_can_walk_into",
+     "name": "A Wall You Can Walk Into",
+     "base": "SMOKE_BASE_SMOKE_VEIL",
+     "with": [
+      "tianxia.talent.smoke.choking_clouds_walls_chimney_teleports#wall_of_smoke"
+     ],
+     "says": "You draw a line of grey across the yard, and nobody sees past it."
+    },
+    {
+     "id": "manual.smoke.coal_without_a_fire",
+     "name": "Coal Without a Fire",
+     "base": "TAL_SMOKE_CINDER_WISP",
+     "with": [
+      "tianxia.talent.smoke.core_incense_smothering_arts#cinder_without_flame"
+     ],
+     "damage": "necrotic",
+     "says": "A small grey ember drifts over and settles in the heart."
+    }
+   ]
+  },
+  {
+   "id": "manual.sniper.one_arrow_one_winter",
+   "name": "One Arrow, One Winter",
+   "aspect": "tianxia.aspect.sniper",
+   "cl": 2,
+   "about": "A hunter's tally stick. One notch each year, never two.",
+   "techniques": [
+    {
+     "id": "manual.sniper.find_the_line",
+     "name": "Find the Line",
+     "base": "tianxia.talent.sniper.core_precision_arts#star_scraper_line",
+     "with": [
+      "tianxia.talent.sniper.sovereign_marksmanship#thread_the_closed_gate"
+     ],
+     "says": "You look along the arrow until the world is only the arrow."
+    },
+    {
+     "id": "manual.sniper.not_there_any_more",
+     "name": "Not There Any More",
+     "base": "tianxia.talent.sniper.shift_position_bonus_action",
+     "with": [
+      "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#sniper_s_nest_scripture"
+     ],
+     "says": "They look at the branch. It is still swinging."
+    },
+    {
+     "id": "manual.sniper.shoot_the_drawing",
+     "name": "Shoot the Drawing",
+     "base": "tianxia.talent.sniper.qi_line_sight_supernatural_trajectories#formation_anchor_shot",
+     "option": "Suppress one square of an area",
+     "says": "You put an arrow through the one stroke that holds it all together."
+    }
+   ]
+  },
+  {
+   "id": "manual.sound.the_deaf_bell_ringer",
+   "name": "The Deaf Bell-Ringer",
+   "aspect": "tianxia.aspect.sound",
+   "cl": 1,
+   "about": "Written by somebody who felt every note through the soles of their feet.",
+   "techniques": [
+    {
+     "id": "manual.sound.listen_with_your_heels",
+     "name": "Listen With Your Heels",
+     "base": "TAL_SOUND_READ_THE_VIBRATION",
+     "with": [
+      "tianxia.talent.sound.tremor_listening_silent_step_between_notes#tremor_listening"
+     ],
+     "says": "You go still, and the floor tells you who is breathing."
+    },
+    {
+     "id": "manual.sound.ring_the_glass",
+     "name": "Ring the Glass",
+     "base": "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter",
+     "option": "10-foot radius",
+     "damage": "thunder",
+     "says": "One note, held a little too long, and everything thin gives up."
+    },
+    {
+     "id": "manual.sound.down_the_corridor",
+     "name": "Down the Corridor",
+     "base": "tianxia.talent.sound.resonant_shatter_true_silence_sonic_mobility#resonant_shatter",
+     "option": "30-foot line",
+     "damage": "thunder",
+     "says": "You shout at the far end, and everything between hears it first."
+    }
+   ]
+  },
+  {
+   "id": "manual.sound.the_bell_that_was_buried",
+   "name": "The Bell That Was Buried",
+   "aspect": "tianxia.aspect.sound",
+   "cl": 11,
+   "about": "A temple's order to bury its own bell, with the reason cut out.",
+   "techniques": [
+    {
+     "id": "manual.sound.dig_it_up",
+     "name": "Dig It Up",
+     "base": "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
+     "option": "20-foot radius",
+     "damage": "thunder",
+     "says": "You strike the air as if the bell still hung there. It does."
+    },
+    {
+     "id": "manual.sound.it_rolls_downhill",
+     "name": "It Rolls Downhill",
+     "base": "tianxia.talent.sound.core_sonic_devastation_forbidden_silence#world_ringing_note",
+     "option": "60-foot line, 10 feet wide",
+     "damage": "thunder",
+     "says": "The note leaves your hand and does not stop for walls."
+    },
+    {
+     "id": "manual.sound.nobody_speaks_now",
+     "name": "Nobody Speaks Now",
+     "base": "tianxia.talent.sound.court_of_the_world_ringing_bell_domain",
+     "option": "Silent Court",
+     "says": "You lift one finger, and a whole courtyard goes mute."
+    }
+   ]
+  },
+  {
+   "id": "manual.source.the_dowsers_hazel_rod",
+   "name": "The Dowser's Hazel Rod",
+   "aspect": "tianxia.aspect.source",
+   "cl": 1,
+   "about": "A split stick with notes cut along both arms. It twitches near water, and near trouble.",
+   "techniques": [
+    {
+     "id": "manual.source.tap_the_stone",
+     "name": "Tap the Stone",
+     "base": "SOURCE_BASE_SOURCE_PULSE",
+     "with": [
+      "tianxia.talent.source.fault_finding_pulse"
+     ],
+     "says": "You knock on the ground, and it answers from under them."
+    },
+    {
+     "id": "manual.source.a_root_for_your_ankle",
+     "name": "A Root for Your Ankle",
+     "base": "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#earth_line_snare",
+     "with": [
+      "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#seal_burying_palm"
+     ],
+     "says": "You find the vein under the grass and tug."
+    },
+    {
+     "id": "manual.source.close_the_spring",
+     "name": "Close the Spring",
+     "base": "tianxia.talent.source.dragon_veins_earth_line_snare_source_locks#source_lock",
+     "says": "You put your heel on the place where the qi comes up."
+    }
+   ]
+  },
+  {
+   "id": "manual.space.the_folded_letter",
+   "name": "The Folded Letter",
+   "aspect": "tianxia.aspect.space",
+   "cl": 1,
+   "about": "One sheet, folded so well that it is bigger inside.",
+   "techniques": [
+    {
+     "id": "manual.space.around_the_corner_of_here",
+     "name": "Around the Corner of Here",
+     "base": "TAL_SPACE_FOLD_STEP",
+     "with": [
+      "tianxia.talent.space.step_behind_the_sleeve"
+     ],
+     "says": "You lift the edge of the world like a curtain and slip behind it."
+    },
+    {
+     "id": "manual.space.the_long_fold",
+     "name": "The Long Fold",
+     "base": "TAL_SPACE_FOLD_STEP",
+     "with": [
+      "tianxia.talent.space.extended_fold_repeatable_twice"
+     ],
+     "says": "You crease the distance and step over the crease."
+    },
+    {
+     "id": "manual.space.lid_on_the_box",
+     "name": "Lid on the Box",
+     "base": "tianxia.talent.space.dimensional_seal_action_60_ft_conc_1_min_2_cp",
+     "option": "A creature",
+     "says": "You smooth the last fold flat, and nobody leaves by it."
+    }
+   ]
+  },
+  {
+   "id": "manual.spear.the_conscripts_first_month",
+   "name": "The Conscript's First Month",
+   "aspect": "tianxia.aspect.spear",
+   "cl": 1,
+   "about": "A spear drill book, stained with rain and soup. It has saved more lives than any master.",
+   "techniques": [
+    {
+     "id": "manual.spear.stay_off_me",
+     "name": "Stay Off Me",
+     "base": "SPEAR_BASE_SPEAR_THRUST",
+     "option": "Push Target",
+     "says": "Long stick, short lesson."
+    },
+    {
+     "id": "manual.spear.in_the_boot",
+     "name": "In the Boot",
+     "base": "SPEAR_BASE_SPEAR_THRUST",
+     "option": "Reduce Speed",
+     "says": "You aim low. Heroes never guard their feet."
+    },
+    {
+     "id": "manual.spear.point_out_head_down",
+     "name": "Point Out, Head Down",
+     "base": "SPEAR_BASE_SPEAR_THRUST",
+     "option": "Gain AC",
+     "says": "You hide behind the only thing you have, and it is sharp."
+    }
+   ]
+  },
+  {
+   "id": "manual.spear.the_bridge_at_broken_reed",
+   "name": "The Bridge at Broken Reed",
+   "aspect": "tianxia.aspect.spear",
+   "cl": 10,
+   "about": "How one spear held a bridge from noon to night, told by the other side.",
+   "techniques": [
+    {
+     "id": "manual.spear.fishing_in_a_crowd",
+     "name": "Fishing in a Crowd",
+     "base": "tianxia.talent.spear.core_piercing_supremacy#meteor_net_spear_art",
+     "option": "15-foot cone",
+     "damage": "piercing",
+     "says": "The point is everywhere, and then it is somewhere."
+    },
+    {
+     "id": "manual.spear.all_in_a_row_thank_you",
+     "name": "All in a Row, Thank You",
+     "base": "tianxia.talent.spear.sovereign_army_breaking_arts#one_spear_pierces_the_army",
+     "option": "pushed 20 ft",
+     "damage": "force",
+     "says": "They came over the bridge in good order. They leave it the same way."
+    },
+    {
+     "id": "manual.spear.through_the_gate",
+     "name": "Through the Gate",
+     "base": "tianxia.talent.spear.core_piercing_supremacy#formation_piercing_point",
+     "option": "Spear Light",
+     "damage": "force",
+     "says": "You thrust at the air in front of the wall, and the wall gets a hole."
+    }
+   ]
+  },
+  {
+   "id": "manual.spirit_companions.the_fox_who_paid_rent",
+   "name": "The Fox Who Paid Rent",
+   "aspect": "tianxia.aspect.spirit_companions",
+   "cl": 1,
+   "about": "A household book with one odd lodger, who always pays in mushrooms.",
+   "techniques": [
+    {
+     "id": "manual.spirit_companions.come_out_lodger",
+     "name": "Come Out, Lodger",
+     "base": "SPIRIT_COMPANIONS_BASE_MANIFEST_THE_SPIRIT_NATURE",
+     "with": [
+      "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#external_spirit_source"
+     ],
+     "says": "You knock on your own chest, and somebody answers."
+    },
+    {
+     "id": "manual.spirit_companions.teeth_on_loan",
+     "name": "Teeth on Loan",
+     "base": "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#hosted_battle_form",
+     "option": "Claws, horns or bark: +1d6 damage once per turn",
+     "says": "You ask nicely, and get claws until supper."
+    },
+    {
+     "id": "manual.spirit_companions.sit_in_front_of_me",
+     "name": "Sit in Front of Me",
+     "base": "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#guardian_spirit_posture",
+     "option": "+PB AC",
+     "says": "It sits down before you, and it does not intend to move."
+    }
+   ]
+  },
+  {
+   "id": "manual.spirit_companions.the_shrine_with_no_door",
+   "name": "The Shrine With No Door",
+   "aspect": "tianxia.aspect.spirit_companions",
+   "cl": 6,
+   "about": "A pilgrim's sketchbook. Everything in it looks back.",
+   "techniques": [
+    {
+     "id": "manual.spirit_companions.their_house_their_rules",
+     "name": "Their House, Their Rules",
+     "base": "tianxia.talent.spirit_companions.deep_hosting_spirit_domains_multiple_bonds#manifest_spirit_domain",
+     "option": "Constitution save; allies gain +1 AC",
+     "says": "The shrine arrives around you, and it knows its friends."
+    },
+    {
+     "id": "manual.spirit_companions.trade_places_with_the_statue",
+     "name": "Trade Places With the Statue",
+     "base": "tianxia.talent.spirit_companions.avatar_hosting_court_between_breaths#avatar_hosting",
+     "option": "Bonus Action",
+     "says": "You step back inside yourself, and something older steps forward."
+    },
+    {
+     "id": "manual.spirit_companions.break_the_leash",
+     "name": "Break the Leash",
+     "base": "tianxia.talent.spirit_companions.combat_manifestations_weapon_spirits_oaths#break_the_cruel_seal",
+     "says": "You find the collar on the poor thing and take it off."
+    }
+   ]
+  },
+  {
+   "id": "manual.stars.the_astronomers_cold_feet",
+   "name": "The Astronomer's Cold Feet",
+   "aspect": "tianxia.aspect.stars",
+   "cl": 1,
+   "about": "Star charts drawn on a roof in winter, with remarks about soup.",
+   "techniques": [
+    {
+     "id": "manual.stars.that_one_there",
+     "name": "That One, There",
+     "base": "STARS_BASE_STARBOLT",
+     "damage": "cold",
+     "says": "You point at a star, and it takes that personally."
+    },
+    {
+     "id": "manual.stars.shooting_star_no_wish",
+     "name": "Shooting Star, No Wish",
+     "base": "STARS_BASE_STARBOLT",
+     "damage": "radiant",
+     "says": "It falls exactly where you looked."
+    },
+    {
+     "id": "manual.stars.weight_of_a_far_thing",
+     "name": "Weight of a Far Thing",
+     "base": "STARS_BASE_STARBOLT",
+     "damage": "force",
+     "says": "Small, bright, and much heavier than it looks."
+    }
+   ]
+  },
+  {
+   "id": "manual.sword.ten_thousand_cuts_unfinished",
+   "name": "Ten Thousand Cuts, Unfinished",
+   "aspect": "tianxia.aspect.sword",
+   "cl": 11,
+   "about": "A sword diary. It stops at cut nine thousand nine hundred and ninety-nine.",
+   "techniques": [
+    {
+     "id": "manual.sword.the_next_page",
+     "name": "The Next Page",
+     "base": "tianxia.talent.sword.sovereign_sword_arts#one_sword_ten_thousand_cuts",
+     "option": "Within reach",
+     "damage": "slashing",
+     "says": "You draw once. They count until they fall."
+    },
+    {
+     "id": "manual.sword.the_next_page_read_aloud",
+     "name": "The Next Page, Read Aloud",
+     "base": "tianxia.talent.sword.sovereign_sword_arts#one_sword_ten_thousand_cuts",
+     "option": "Sword Qi, 90 feet",
+     "damage": "force",
+     "says": "The same page, thrown across the field."
+    }
+   ]
+  },
+  {
+   "id": "manual.talismans.how_to_read_a_shop_sign",
+   "name": "How to Read a Shop Sign",
+   "aspect": "tianxia.aspect.talismans",
+   "cl": 1,
+   "about": "A child's reading book. The hard words are all seals.",
+   "techniques": [
+    {
+     "id": "manual.talismans.read_the_small_print",
+     "name": "Read the Small Print",
+     "base": "TALISMANS_BASE_READ_THE_SCRIPT",
+     "with": [
+      "tianxia.talent.talismans.seal_breaker_s_eye"
+     ],
+     "says": "You run a finger down the seal and find the word that opens it."
+    },
+    {
+     "id": "manual.talismans.read_it_twice",
+     "name": "Read It Twice",
+     "base": "TALISMANS_BASE_READ_THE_SCRIPT",
+     "says": "You read it once for what it says and once for what it does."
+    }
+   ]
+  },
+  {
+   "id": "manual.the_hidden_eye.the_inspectors_unfinished_tea",
+   "name": "The Inspector's Unfinished Tea",
+   "aspect": "tianxia.aspect.the_hidden_eye",
+   "cl": 1,
+   "about": "Case notes. The tea stain on page four solved the case.",
+   "techniques": [
+    {
+     "id": "manual.the_hidden_eye.you_limp_sir",
+     "name": "You Limp, Sir",
+     "base": "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "with": [
+      "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#physical_examination"
+     ],
+     "says": "One look from shoe to collar, and you know where it hurts."
+    },
+    {
+     "id": "manual.the_hidden_eye.eyes_shut_still_watching",
+     "name": "Eyes Shut, Still Watching",
+     "base": "tianxia.talent.the_hidden_eye.sight_beyond_sight_bonus_action_until_start_of_next_turn",
+     "option": "Tremorsense",
+     "says": "You close your eyes and listen with the rest of you."
+    },
+    {
+     "id": "manual.the_hidden_eye.everybody_look_left",
+     "name": "Everybody Look Left",
+     "base": "tianxia.talent.the_hidden_eye.cooperative_perception_expend_focus_60_ft_1_hour",
+     "with": [
+      "tianxia.talent.the_hidden_eye.analysis_coordination_awareness_evolutions#advisory_researcher"
+     ],
+     "says": "You say what you see, and suddenly they all see it."
+    }
+   ]
+  },
+  {
+   "id": "manual.the_hidden_eye.the_case_of_the_second_emperor",
+   "name": "The Case of the Second Emperor",
+   "aspect": "tianxia.aspect.the_hidden_eye",
+   "cl": 5,
+   "about": "A file that five offices have stamped \"closed\".",
+   "techniques": [
+    {
+     "id": "manual.the_hidden_eye.your_school_is_showing",
+     "name": "Your School Is Showing",
+     "base": "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "with": [
+      "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#arcane_dao_reader"
+     ],
+     "says": "The way they breathe tells you who taught them, and what was left out."
+    },
+    {
+     "id": "manual.the_hidden_eye.from_the_balcony",
+     "name": "From the Balcony",
+     "base": "tianxia.talent.the_hidden_eye.core_reconnaissance_counter_stalker_arts#inimical_gaze",
+     "with": [
+      "TAL_THE_HIDDEN_EYE_FAR_SIGHT_ANALYSIS"
+     ],
+     "says": "You need a railing, a cup of something and a long view."
+    },
+    {
+     "id": "manual.the_hidden_eye.tell_me_everything",
+     "name": "Tell Me Everything",
+     "base": "THE_HIDDEN_EYE_BASE_ANALYZE",
+     "with": [
+      "tianxia.talent.the_hidden_eye.approach_talents_alternate_ways_to_analyze#social_read"
+     ],
+     "says": "They say nothing at all, in great detail."
+    }
+   ]
+  },
+  {
+   "id": "manual.the_piercing_needle.embroidery_for_duellists",
+   "name": "Embroidery for Duellists",
+   "aspect": "tianxia.aspect.the_piercing_needle",
+   "cl": 1,
+   "about": "A sewing book. The patterns are all wrists.",
+   "techniques": [
+    {
+     "id": "manual.the_piercing_needle.one_two_not_three",
+     "name": "One, Two, Not Three",
+     "base": "TAL_FENCING_FEINT",
+     "with": [
+      "tianxia.talent.the_piercing_needle.exploit_feint_footwork_evolutions#three_step_feint"
+     ],
+     "says": "They parry the third thrust. There is no third thrust."
+    },
+    {
+     "id": "manual.the_piercing_needle.thread_the_buttonhole",
+     "name": "Thread the Buttonhole",
+     "base": "TAL_FENCING_FEINT",
+     "with": [
+      "tianxia.talent.the_piercing_needle.fencing_focus_feint"
+     ],
+     "says": "You show them the point, and put it where they are not looking."
+    },
+    {
+     "id": "manual.the_piercing_needle.a_cut_of_air",
+     "name": "A Cut of Air",
+     "base": "TAL_FENCING_FEINT",
+     "with": [
+      "tianxia.talent.the_piercing_needle.guard_thrust_arts#vacuum_cut"
+     ],
+     "says": "The needle misses. What follows the needle does not."
+    }
+   ]
+  },
+  {
+   "id": "manual.thread.the_spiders_marriage_contract",
+   "name": "The Spider's Marriage Contract",
+   "aspect": "tianxia.aspect.thread",
+   "cl": 1,
+   "about": "A love letter woven from one single thread. Do not pull it.",
+   "techniques": [
+    {
+     "id": "manual.thread.come_closer_dear",
+     "name": "Come Closer, Dear",
+     "base": "THREAD_BASE_DRAW_THE_LINE",
+     "option": "Pull",
+     "with": [
+      "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#reeling_silk_body"
+     ],
+     "damage": "slashing",
+     "says": "You wind them in, one turn at a time."
+    },
+    {
+     "id": "manual.thread.stay_for_tea",
+     "name": "Stay for Tea",
+     "base": "THREAD_BASE_DRAW_THE_LINE",
+     "option": "Snare",
+     "with": [
+      "tianxia.talent.thread.cutting_thread_passive_0_cp_mundane_1_cp_qi"
+     ],
+     "damage": "slashing",
+     "says": "The more they struggle, the better it holds."
+    },
+    {
+     "id": "manual.thread.mind_the_step",
+     "name": "Lift Your Feet",
+     "base": "tianxia.talent.thread.hidden_fiber_action_0_cp_1_cp_qi",
+     "option": "Trip-line",
+     "says": "One hair across the doorway, at ankle height."
+    }
+   ]
+  },
+  {
+   "id": "manual.thread.stitches_for_difficult_people",
+   "name": "Stitches for Difficult People",
+   "aspect": "tianxia.aspect.thread",
+   "cl": 4,
+   "about": "A surgeon's sewing book. The patients did not hold still.",
+   "techniques": [
+    {
+     "id": "manual.thread.tie_the_hands",
+     "name": "Tie the Hands",
+     "base": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_snare",
+     "option": "Arm Line",
+     "says": "One loop around a nerve nobody else can see."
+    },
+    {
+     "id": "manual.thread.sew_the_yard_shut",
+     "name": "Sew the Yard Shut",
+     "base": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#silk_web_field",
+     "option": "10-foot radius",
+     "says": "You throw the spool, and the yard is a web."
+    },
+    {
+     "id": "manual.thread.a_stitch_in_time",
+     "name": "A Stitch in Time",
+     "base": "tianxia.talent.thread.qi_thread_scripture_meridian_snares_silk_webs#meridian_stitch",
+     "option": "grant 2d8 + key mod HP",
+     "says": "In, out, knot, bite the thread. Next."
+    }
+   ]
+  },
+  {
+   "id": "manual.trap.the_rat_catchers_honest_trade",
+   "name": "The Rat-Catcher's Honest Trade",
+   "aspect": "tianxia.aspect.trap",
+   "cl": 1,
+   "about": "A trade book with prices for rats, large rats, and \"other\".",
+   "techniques": [
+    {
+     "id": "manual.trap.little_teeth",
+     "name": "Little Teeth",
+     "base": "TRAP_BASE_ACTIVATION_TRAP",
+     "option": "Caltrops or ball bearings",
+     "with": [
+      "TRAP_BASE_SET_TRAP"
+     ],
+     "says": "You drop them behind you without looking. You never look."
+    },
+    {
+     "id": "manual.trap.knee_high",
+     "name": "Knee-High",
+     "base": "TRAP_BASE_TRIPWIRE",
+     "with": [
+      "tianxia.talent.trap.razor_wire_snare"
+     ],
+     "says": "The wire is not there to trip them."
+    },
+    {
+     "id": "manual.trap.knock_before_entering",
+     "name": "Knock Before Entering",
+     "base": "TRAP_BASE_DART_MECHANISM",
+     "with": [
+      "TRAP_BASE_SET_TRAP"
+     ],
+     "says": "The door has a question for everybody who opens it."
+    }
+   ]
+  },
+  {
+   "id": "manual.unmaking.the_demolition_clerk",
+   "name": "The Demolition Clerk",
+   "aspect": "tianxia.aspect.unmaking",
+   "cl": 1,
+   "about": "Forms for pulling down houses, filled in by somebody who enjoyed it too much.",
+   "techniques": [
+    {
+     "id": "manual.unmaking.crack_in_the_plaster",
+     "name": "Crack in the Plaster",
+     "base": "TAL_UNMAKING_BLACK_TRACE",
+     "option": "Crack",
+     "damage": "force",
+     "says": "You draw one black line. Things begin to follow it."
+    },
+    {
+     "id": "manual.unmaking.loosen_the_pegs",
+     "name": "Loosen the Pegs",
+     "base": "tianxia.talent.unmaking.foundation_ruin_anti_structure_arts#dissolve_the_seam",
+     "option": "Ordinary (DC 13)",
+     "says": "Everything is held together by something. You talk to that something."
+    },
+    {
+     "id": "manual.unmaking.take_their_spell_apart",
+     "name": "Take Their Spell Apart",
+     "base": "tianxia.talent.unmaking.core_unraveling_execution#lattice_unraveling",
+     "option": "Unravel an ongoing effect",
+     "says": "You find the first knot, and the rest comes away in your hand."
+    }
+   ]
+  },
+  {
+   "id": "manual.verdant_growth.the_farmer_who_outlived_the_bandits",
+   "name": "The Farmer Who Outlived the Bandits",
+   "aspect": "tianxia.aspect.verdant_growth",
+   "cl": 1,
+   "about": "A seed calendar. The bandits are listed under \"compost\".",
+   "techniques": [
+    {
+     "id": "manual.verdant_growth.plant_a_friend",
+     "name": "Plant a Friend",
+     "base": "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "with": [
+      "tianxia.talent.verdant_growth.seed_pouch_method_graft"
+     ],
+     "says": "You drop a seed, spit on it and wait about one breath."
+    },
+    {
+     "id": "manual.verdant_growth.brambles_by_the_door",
+     "name": "Brambles by the Door",
+     "base": "TAL_VERDANT_GROWTH_SOW_LIVING_CLAIM",
+     "with": [
+      "tianxia.talent.verdant_growth.thorned_warning_thorn"
+     ],
+     "says": "Something green with opinions grows where you point."
+    },
+    {
+     "id": "manual.verdant_growth.bark_under_the_shirt",
+     "name": "Bark Under the Shirt",
+     "base": "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+     "with": [
+      "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#willow_bend_defense"
+     ],
+     "says": "Your skin remembers that it was once a tree, and bends."
+    }
+   ]
+  },
+  {
+   "id": "manual.verdant_growth.the_orchard_that_ate_the_fort",
+   "name": "The Orchard That Ate the Fort",
+   "aspect": "tianxia.aspect.verdant_growth",
+   "cl": 5,
+   "about": "A soldier's letter home about \"a few weeds on the wall\".",
+   "techniques": [
+    {
+     "id": "manual.verdant_growth.it_was_a_path_yesterday",
+     "name": "It Was a Path Yesterday",
+     "base": "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#cultivated_overgrowth",
+     "with": [
+      "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#willow_bend_defense"
+     ],
+     "says": "The ground stands up and has leaves."
+    },
+    {
+     "id": "manual.verdant_growth.graft_and_go",
+     "name": "Graft and Go",
+     "base": "tianxia.talent.verdant_growth.rooted_lineage_overgrowth_medicinal_grafts#graft_the_wound_shut",
+     "with": [
+      "tianxia.talent.verdant_growth.core_botanical_mastery#orchard_of_bitter_medicine"
+     ],
+     "says": "A green twig over the cut, and the body takes it for its own."
+    },
+    {
+     "id": "manual.verdant_growth.older_than_the_wall",
+     "name": "Older Than the Wall",
+     "base": "tianxia.talent.verdant_growth.bark_back_guard_canopy_graft_1_round",
+     "with": [
+      "tianxia.talent.verdant_growth.soft_step_under_leaves_farmer_s_patient_hand"
+     ],
+     "says": "You stand still, and the wood closes over you like a coat."
+    }
+   ]
+  },
+  {
+   "id": "manual.void.the_book_with_nothing_in_it",
+   "name": "The Book With Nothing In It",
+   "aspect": "tianxia.aspect.void",
+   "cl": 1,
+   "about": "Every page is blank. The longer you look, the blanker it gets.",
+   "techniques": [
+    {
+     "id": "manual.void.needle_for_the_unseen",
+     "name": "Needle for the Unseen",
+     "base": "TAL_VOID_VOID_NEEDLE",
+     "option": "Unsettle Invisibility",
+     "damage": "force",
+     "says": "You cannot see it either, but nothing can hide from nothing."
+    },
+    {
+     "id": "manual.void.a_hole_where_strength_was",
+     "name": "A Hole Where Strength Was",
+     "base": "TAL_VOID_VOID_NEEDLE",
+     "option": "Empty Vitality",
+     "damage": "necrotic",
+     "says": "A small emptiness goes in, and something leaves to make room."
+    },
+    {
+     "id": "manual.void.wear_the_blank_page",
+     "name": "Wear the Blank Page",
+     "base": "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#void_shell",
+     "damage": "force",
+     "says": "You put a thin layer of nothing between you and everything."
+    }
+   ]
+  },
+  {
+   "id": "manual.void.the_door_that_is_not",
+   "name": "The Door That Is Not",
+   "aspect": "tianxia.aspect.void",
+   "cl": 6,
+   "about": "A door frame drawn on a wall. The wall behind it is warm, and somewhere else.",
+   "techniques": [
+    {
+     "id": "manual.void.no_says_the_void",
+     "name": "No, Says the Void",
+     "base": "TAL_VOID_VOID_NEEDLE",
+     "option": "Cost Lock",
+     "with": [
+      "tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"
+     ],
+     "damage": "psychic",
+     "says": "You touch the art in their hand, and it was never learned."
+    },
+    {
+     "id": "manual.void.nobody_paid_for_this",
+     "name": "Nobody Paid for This",
+     "base": "TAL_VOID_VOID_NEEDLE",
+     "option": "Cost Lock",
+     "with": [
+      "tianxia.talent.void.cost_denying_needle_barrier_gnaw"
+     ],
+     "damage": "force",
+     "says": "Their qi reaches for its purse and finds a hole in it."
+    },
+    {
+     "id": "manual.void.seal_over_the_keyhole",
+     "name": "Seal Over the Keyhole",
+     "base": "tianxia.talent.void.still_talisman_action_touch_10_min_2_cp",
+     "option": "A doorway or object",
+     "says": "You press a scrap of blank paper on the lock, and it stops being a door."
+    }
+   ]
+  },
+  {
+   "id": "manual.warleader.the_drummer_boys_promotion",
+   "name": "The Drummer Boy's Promotion",
+   "aspect": "tianxia.aspect.warleader",
+   "cl": 1,
+   "about": "A camp diary. On page one a boy with a drum, on the last a general with a limp.",
+   "techniques": [
+    {
+     "id": "manual.warleader.here_is_where_we_stand",
+     "name": "Here Is Where We Stand",
+     "base": "WARLEADER_BASE_SET_THE_STANDARD",
+     "with": [
+      "tianxia.talent.warleader.layered_orders_tactical_mastery#layered_orders"
+     ],
+     "says": "You drive the pole into the mud, and suddenly there is a front line."
+    },
+    {
+     "id": "manual.warleader.all_the_flags_at_once",
+     "name": "All the Flags at Once",
+     "base": "WARLEADER_BASE_SET_THE_STANDARD",
+     "with": [
+      "tianxia.talent.warleader.sovereign_command_immortal_legions#ten_thousand_banners_doctrine"
+     ],
+     "says": "It sounds like many more of you than there are."
+    }
+   ]
+  },
+  {
+   "id": "manual.water.the_washerwomans_river",
+   "name": "The Washerwoman's River",
+   "aspect": "tianxia.aspect.water",
+   "cl": 1,
+   "about": "Stories for beating laundry to. The rhythm is the lesson.",
+   "techniques": [
+    {
+     "id": "manual.water.wring_it_out",
+     "name": "Wring It Out",
+     "base": "WATER_BASE_WATER_LASH",
+     "with": [
+      "tianxia.talent.water.pull_of_the_river_current"
+     ],
+     "damage": "slashing",
+     "says": "You snap the wet cloth, and the river comes along."
+    },
+    {
+     "id": "manual.water.let_it_go_by",
+     "name": "Let It Go By",
+     "base": "WATER_BASE_RETURN_THE_FLOW",
+     "option": "Move an Ally",
+     "says": "You do not stop the push. You show it the way past."
+    },
+    {
+     "id": "manual.water.rinse_that",
+     "name": "Rinse That",
+     "base": "tianxia.talent.water.cleansing_water_action_30_ft_0_cp",
+     "option": "End Poisoned",
+     "says": "Cold water, a hard thumb and no pity."
+    }
+   ]
+  },
+  {
+   "id": "manual.water.the_ferrymans_toll",
+   "name": "The Ferryman's Toll",
+   "aspect": "tianxia.aspect.water",
+   "cl": 5,
+   "about": "A list of what the river took, and what it gave back for it.",
+   "techniques": [
+    {
+     "id": "manual.water.pay_at_the_other_side",
+     "name": "Pay at the Other Side",
+     "base": "WATER_BASE_SHAPE_CURRENT",
+     "option": "Flowing Current",
+     "with": [
+      "tianxia.talent.water.living_current_water_pressure#drown_the_flame"
+     ],
+     "says": "You wave them aboard, and the current does the rest."
+    },
+    {
+     "id": "manual.water.fog_free_of_charge",
+     "name": "Fog, Free of Charge",
+     "base": "tianxia.talent.water.mist_veil_action_60_ft_15_ft_radius_conc_1_min_1_cp",
+     "option": "From open water",
+     "says": "You blow across the water, and the far bank is gone."
+    },
+    {
+     "id": "manual.water.the_river_takes_its_coin",
+     "name": "The River Takes Its Coin",
+     "base": "tianxia.talent.water.core_oceanic_arts#tidal_wave",
+     "option": "60-Foot Cone",
+     "damage": "bludgeoning",
+     "says": "It rises politely, and then it does not."
+    }
+   ]
+  },
+  {
+   "id": "manual.wax.the_candle_makers_seven_seals",
+   "name": "The Candle-Maker's Seven Seals",
+   "aspect": "tianxia.aspect.wax",
+   "cl": 5,
+   "about": "A box of old stamps. One of them is still warm.",
+   "techniques": [
+    {
+     "id": "manual.wax.stuck_to_the_floor",
+     "name": "Stuck to the Floor",
+     "base": "TAL_WAX_PRESS_SEAL",
+     "option": "Clinging Seal",
+     "says": "You drip, you press, and their boots belong to the ground."
+    },
+    {
+     "id": "manual.wax.shut_with_red_wax",
+     "name": "Shut With Red Wax",
+     "base": "TAL_WAX_PRESS_SEAL",
+     "option": "Closing Seal",
+     "says": "One stamp, and what was open is closed."
+    },
+    {
+     "id": "manual.wax.coat_against_the_cold",
+     "name": "Coat Against the Cold",
+     "base": "TAL_WAX_WAXEN_SHELL",
+     "with": [
+      "tianxia.talent.wax.medicinal_wax_augment"
+     ],
+     "says": "A thin warm skin that smells of honey and takes the blow."
+    }
+   ]
+  },
+  {
+   "id": "manual.wax.procession_by_candlelight",
+   "name": "Procession by Candlelight",
+   "aspect": "tianxia.aspect.wax",
+   "cl": 11,
+   "about": "A painting of forty monks. By daylight one sees that they are candles.",
+   "techniques": [
+    {
+     "id": "manual.wax.all_the_wicks_at_once",
+     "name": "All the Wicks at Once",
+     "base": "tianxia.talent.wax.hundred_seal_conflagration_wick_talent",
+     "option": "Every seal, candle and wax form",
+     "damage": "fire",
+     "says": "You blow, and instead of going out they all go up."
+    },
+    {
+     "id": "manual.wax.bend_do_not_break",
+     "name": "Bend, Do Not Break",
+     "base": "TAL_WAX_LIVING_WAX_FORM",
+     "option": "Soft Body",
+     "says": "You let your bones go warm, and the sword goes through a shape you no longer have."
+    },
+    {
+     "id": "manual.wax.in_the_mould",
+     "name": "In the Mould",
+     "base": "tianxia.talent.wax.wax_tomb_seal_talent",
+     "with": [
+      "tianxia.talent.wax.palace_raised_from_one_drip_effigy_of_the_absent_unmelting_scripture_sealed_archive#unmelting_scripture"
+     ],
+     "damage": "bludgeoning",
+     "says": "You pour, it sets, and there is a statue with a very surprised face."
+    }
+   ]
+  },
+  {
+   "id": "manual.weather.the_shepherds_weather_rhymes",
+   "name": "The Shepherd's Weather Rhymes",
+   "aspect": "tianxia.aspect.weather",
+   "cl": 1,
+   "about": "Silly rhymes for every sky. The sheep are always right.",
+   "techniques": [
+    {
+     "id": "manual.weather.red_sky_mind_your_eye",
+     "name": "Red Sky, Mind Your Eye",
+     "base": "WEATHER_BASE_CLOUD_SHROUD",
+     "option": "Heat (one strike)",
+     "with": [
+      "tianxia.talent.weather.scent_of_coming_rain_sky_bound_range_weather_cut"
+     ],
+     "says": "A small hot cloud follows your hand and lashes out."
+    },
+    {
+     "id": "manual.weather.wind_in_the_wool",
+     "name": "Wind in the Wool",
+     "base": "WEATHER_BASE_SKY_MANTLE",
+     "option": "Wind",
+     "with": [
+      "tianxia.talent.weather.foundation_atmospheric_control#mantle_of_clear_skies"
+     ],
+     "says": "You pull the wind around your shoulders like a fleece."
+    },
+    {
+     "id": "manual.weather.rain_before_noon",
+     "name": "Rain Before Noon",
+     "base": "WEATHER_BASE_GATHER_WEATHER",
+     "option": "Rain",
+     "with": [
+      "tianxia.talent.weather.foundation_atmospheric_control#weather_road"
+     ],
+     "says": "You say the rhyme backwards, and it rains here and nowhere else."
+    }
+   ]
+  },
+  {
+   "id": "manual.weather.the_summer_that_came_in_winter",
+   "name": "The Summer That Came in Winter",
+   "aspect": "tianxia.aspect.weather",
+   "cl": 12,
+   "about": "A village chronicle. One year has been scratched out, and the paper there is still wet.",
+   "techniques": [
+    {
+     "id": "manual.weather.turn_the_year_over",
+     "name": "Turn the Year Over",
+     "base": "tianxia.talent.weather.court_of_changing_skies_domain",
+     "option": "Cold",
+     "with": [
+      "tianxia.talent.weather.foundation_atmospheric_control#weather_road"
+     ],
+     "says": "You turn your hand, and the season turns with it."
+    },
+    {
+     "id": "manual.weather.the_white_mandate",
+     "name": "The White Mandate",
+     "base": "tianxia.talent.weather.nascent_weather_mandate_calamity_gates#blizzard_sun_furnace_mandate",
+     "option": "Blizzard Mandate",
+     "says": "You read out winter, and winter signs."
+    },
+    {
+     "id": "manual.weather.point_the_storm",
+     "name": "Point the Storm",
+     "base": "tianxia.talent.weather.core_stormlord_arts#stormlord_s_finger",
+     "option": "10 ft radius (Severity 3)",
+     "damage": "lightning",
+     "says": "You raise one finger. The sky has been waiting for it."
+    }
+   ]
+  },
+  {
+   "id": "manual.wrestling.the_pig_farmers_embrace",
+   "name": "The Pig-Farmer's Embrace",
+   "aspect": "tianxia.aspect.wrestling",
+   "cl": 1,
+   "about": "How to hold something that is stronger than you, angrier than you, and covered in mud.",
+   "techniques": [
+    {
+     "id": "manual.wrestling.goodnight_pig",
+     "name": "Goodnight, Pig",
+     "base": "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#choke_hold",
+     "option": "Work the Hold",
+     "says": "You hug it and do not let go. It gets sleepy."
+    },
+    {
+     "id": "manual.wrestling.over_the_fence",
+     "name": "Over the Fence",
+     "base": "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hard_whip",
+     "option": "Work the Hold",
+     "with": [
+      "tianxia.talent.wrestling.grandstanding_slam_expend_focus"
+     ],
+     "says": "You use its own rush, and point it at the fence."
+    },
+    {
+     "id": "manual.wrestling.arm_goes_here",
+     "name": "Arm Goes Here",
+     "base": "tianxia.talent.wrestling.slam_talents_apply_via_establish_work_the_hold#hammerlock",
+     "option": "Work the Hold",
+     "says": "Up behind the back, and suddenly everybody is reasonable."
+    }
+   ]
+  },
+  {
+   "id": "manual.wrestling.the_champion_nobody_could_lift",
+   "name": "The Champion Nobody Could Lift",
+   "aspect": "tianxia.aspect.wrestling",
+   "cl": 6,
+   "about": "A fight poster. On the back, in a different hand, how the champion was lifted.",
+   "techniques": [
+    {
+     "id": "manual.wrestling.down_comes_the_mountain",
+     "name": "Down Comes the Mountain",
+     "base": "tianxia.talent.wrestling.suplexes_joint_locks_soul_clinching#earth_shattering_slam",
+     "option": "Work the Hold",
+     "with": [
+      "tianxia.talent.wrestling.grandstanding_slam_expend_focus"
+     ],
+     "says": "You pick them up, turn once so that all can see, and let the ground decide."
+    },
+    {
+     "id": "manual.wrestling.shut_the_gate",
+     "name": "Shut the Gate",
+     "base": "tianxia.talent.wrestling.core_clinch_supremacy#cultivation_suppressing_grip",
+     "option": "Establish the Hold",
+     "says": "Your fingers find the place where their qi comes through, and close it."
+    },
+    {
+     "id": "manual.wrestling.hug_the_ghost",
+     "name": "Hug the Ghost",
+     "base": "tianxia.talent.wrestling.sovereign_throws_soul_seizing#soul_seizing_embrace",
+     "option": "Pin a ghost",
+     "says": "It has no body. You hold on to it all the same."
+    }
+   ]
+  },
+  {
+   "id": "manual.yang.the_roosters_sermon",
+   "name": "The Rooster's Sermon",
+   "aspect": "tianxia.aspect.yang",
+   "cl": 5,
+   "about": "A farmyard fable. The rooster is right, and knows it.",
+   "techniques": [
+    {
+     "id": "manual.yang.two_suns_before_breakfast",
+     "name": "Two Suns Before Breakfast",
+     "base": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#twofold_rising",
+     "option": "Kindle Two Creatures",
+     "says": "You crow, and two of them catch the morning full in the face."
+    },
+    {
+     "id": "manual.yang.the_sun_gets_up",
+     "name": "The Sun Gets Up",
+     "base": "tianxia.talent.yang.twofold_rising_seal_breaking_warmth_flame_mantle#twofold_rising",
+     "option": "Rising Thread and self-apply a Kindled Mark",
+     "damage": "radiant",
+     "says": "You light yourself first. Somebody has to begin."
+    }
+   ]
+  }
+ ]
+}

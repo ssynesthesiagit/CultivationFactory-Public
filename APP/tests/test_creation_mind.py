@@ -132,13 +132,14 @@ def test_a_rolled_fighter_leaves_at_home_what_it_cannot_carry(catalog_environmen
     state = create_app(catalog_environment["settings"]).state
     rules, table = state.creation.rules(), state.agent_seats.table
     news = "tianxia.treasure.consumable.146.news_sheet_dated_tomorrow"  # counted in sheets; its unit is no filler text
-    choices = {"path": ["tianxia.path.body_refining"], "aspect": ["tianxia.aspect.scoundrel"], "training:1": ["tianxia.aspect.fire"], "consumables": [news]}
+    choices = {"path": ["tianxia.path.body_refining"], "aspect": ["tianxia.aspect.scoundrel"], "training:1": ["tianxia.aspect.fire"], "consumables": [news],
+               "scores": ["STR:8", "DEX:15", "CON:14", "INT:8", "WIS:14", "CHA:12"], "treasure_armor": ["tianxia.mortal.armor.mountain_pattern_half_armor"]}  # too weak for both its armours
     draft = core.fill(rules, {"id": "x", "level": 8, "power": "heroic", "choices": choices}, seed=2)
-    assert all(draft["choices"][slot][:1] == picks for slot, picks in choices.items())
+    assert all(draft["choices"][slot][:len(picks)] == picks for slot, picks in choices.items())
     made = state.creation.make(draft)
     carried = equipment_list(table.combat._factory_owner_sheet(made))
     home = table.buttons.get(made)["left_behind"]
-    assert carried["over"] and "treasure_armor" in home and not table.sheet(made)["carrying"]["over"]
+    assert carried["over"] and any(".armor." in key for key in home) and not table.sheet(made)["carrying"]["over"]
     assert all(row["key"] not in home for row in carried["items"] if row["worn"] or ".weapon." in row["item_id"])
 
 
@@ -263,8 +264,11 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     table.undo_level(made)
 
     # When the Aspects they know have no art left, the level's own art waits; it is owed as soon as another Aspect has one for them.
-    few = state.creation.make(core.fill(rules, {"id": "few", "level": 7, "power": "heroic", "choices": {"path": ["tianxia.path.spirit_awakening"], "aspect": ["tianxia.aspect.water"]}}, seed=3))
-    leveling.rise(few, 8, leveling.look(few, 8, {}, fill=True)["choices"])
+    water = "tianxia.aspect.water"  # it has nine arts below level 10: one with the Aspect, one from the life before and one for each level
+    before = next(row for one in menus.backgrounds for row in menus.routes(one["id"]) if row["canonical_aspect_id"] == water)
+    chosen = {"path": ["tianxia.path.spirit_awakening"], "aspect": [water], "background_talent": [before["background_talent_choice_id"]], **{f"training:{cl}": [] for cl in range(1, 8)}}
+    few = state.creation.make(core.fill(rules, {"id": "few", "level": 7, "power": "heroic", "choices": chosen}))
+    leveling.rise(few, 8, leveling.look(few, 8, {"training:8": []}, fill=True)["choices"])
     assert leveling.stand(few)["saved"]["levels"][-1]["waiting"] == 1
     leveling.ways.write(few, "tianxia.aspect.sword", "taught", "Shen")
     owing, = (step for step in leveling.look(few, 9, {"training:9": ["tianxia.aspect.sword"]})["steps"] if step["slot"] == "talent:9")
