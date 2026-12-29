@@ -433,7 +433,7 @@ class Character:
             lines.append(f"GAINS | for the levels {', '.join(map(str, rises))}: better scores, or the name of one of these. Better scores come first unless one of these makes their every turn better")
             shape.append('"GAINS | " ' + ' "; " '.join(one_of(["better scores", *(title for title, one in insights.items() if one["cl"] <= cl)]) for cl in rises))
             take["GAINS"] = lambda said: gains.extend(said.split("; "))
-        free = sum(name.startswith(("aspect_talent", "talent:", "bonus:")) for name in waiting) + sum(EXTRA[self.draft["power"]][1] - len(slot["picked"]) for name, slot in waiting.items() if name.startswith("training:"))
+        free = sum(name.startswith(("aspect_talent", "talent:", "bonus:")) for name in waiting) + sum(min(EXTRA[self.draft["power"]][1], slot["needs"]) - len(slot["picked"]) for name, slot in waiting.items() if name.startswith("training:"))
         reach, waits = self.reach()
         by_name = called({key: menus.names[key] for key in reach})
         printed: dict[str, list[str]] = {}

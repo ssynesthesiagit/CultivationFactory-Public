@@ -2852,6 +2852,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
     from character_creation.constructed_arts.forged_technique import delivered_design
     from character_sheet.build_provenance import present_build_provenance
     from .action_text import forged_told, made_from
+    from . import manuals
     sheet = present_build_provenance(sheet)
     boundaries = insight_boundaries or {}
     sections = sheet.get("selected_record_sections") or {}
@@ -3023,6 +3024,9 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
          "text": "\n".join(filter(None, (technique.get("picture"), technique.get("idea"), f"Cost: {'; '.join((str(mechanic['cost'][0][0]['amount']) + ' CP', *technique['limits']))}.",
                                         *forged_told(technique, mechanic, numbers), made_from(technique))))}
         for technique in techniques or [] for mechanic in (delivered_design(technique),)]
+    books = [row for held in sheet.get("manuals") or []
+             for row in (entry({"record_id": held["id"], "display_name": manuals.books()[held["id"]]["name"], "full_description": manuals.contents(held["id"])}, "Manual", combat=False),
+                         *(entry({"record_id": key, "display_name": manuals.techniques()[key]["name"], "one_line_description": manuals.techniques()[key]["says"], "full_description": manuals.text(key)}, "Technique out of a manual") for key in held["learned"]))]
     being = sheet.get("being") or {}
     groups = [
         {"key": "aspects", "title": "Aspects", "aspects": aspects},
@@ -3034,7 +3038,7 @@ def sheet_library(sheet: dict[str, Any], buttons: list[dict[str, Any]], automate
         {"key": "cultivation", "title": "Method & Foundation",
          "entries": cultivation + foundation_features},
         {"key": "insights", "title": "Insights", "entries": [entry(row, "Insight", combat=False) for row in sections.get("insights") or []]},
-        {"key": "manuals", "title": "Manuals & Recorded Arts", "entries": [entry(row, "Manual", combat=False) for row in sections.get("manuals") or []]},
+        {"key": "manuals", "title": "Manuals & Recorded Arts", "entries": books + [entry(row, "Manual", combat=False) for row in sections.get("manuals") or []]},
         {"key": "origin", "title": "Background & Origin",
          "entries": [entry({"record_id": f"being.{name}", "display_name": name, "full_description": text}, kind, combat=False) for kind, name, text in peoples.told(being)] +
                     [entry(row, row.get("subsection") or "Origin", combat=row.get("record_id") in automated)
