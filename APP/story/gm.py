@@ -352,6 +352,7 @@ class Scene:
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
         self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
+        self.changed_hands = set()
         self.given: set[int] = set()  # what the game itself has handed over since the passage, which knows nothing of it, for treasures.passed()
         self.fell = self.cause = ""  # whether the character has gone down in this turn, "dying" or "dead", and what has killed them
         self.formed: int | None = None  # in whom a Core has formed in this turn: the passage that tells it knows no more of it than they do
@@ -472,7 +473,8 @@ class Scene:
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
         lines += [f"{item['name']}. Secret: {item['hidden']}" for item in things if item["hidden"]]
         if rare := treasures.among(things):
-            lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare))
+            lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare)
+                         + " What they are worth, of which a buyer gives half: " + ", ".join(f"{item['name']} {mortal.coins(treasures.price(item))}" for item in rare) + ".")
         if has["pools"]:
             lines += arts.sheet(one)
         lines += heights.sheet(one) + scars.sheet(one) + cores.sheet(one) * (one["id"] != self.formed) + forming.sheet(one) + insight.sheet(one)
@@ -514,12 +516,18 @@ class Scene:
             out.append(f"a stranger here, from {home['name']}, " + ("who has learned to speak as people do in this land" if learned else "who follows most of what is said here and answers in broken sentences, which people hear before they hear anything else"))
         return out
 
-    def goods(self, one: dict) -> str:
+    def goods(self, one: dict, fully: bool = True) -> str:
         """What somebody has, and what each treasure among it is worth and does. Whoever deals in such things has them for sale."""
         sells, purse = "wares" in one["data"], self.actor["data"]["coin"]
         dear = lambda item: f", more than {self.actor['name']} has" if sells and treasures.price(item) > purse else ""
-        has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}{dear(item)}: {item['about']})" if "treasure" in item["data"] else "") for item in self.items(one["id"])]
-        return f" {'For sale at their counter, each to be called by its name, and nothing besides:' if sells else 'Has'} {', '.join(has)}." if has else ""
+        items = self.items(one["id"])
+        worn = [item for item in items if item["data"].get("outfit") and not sells]
+        visible = [item["name"].rsplit(" +", 1)[0] + (f" of {row['material']['name']}" if "material" in (row := treasures.record(item)) else "") for item in worn if "uses" not in item["data"]]
+        wears = f" In plain sight: {', '.join(visible)}." if visible else ""
+        if not fully:
+            return wears
+        has = [item["name"] + (f" ({'' if sells else 'a treasure, worth '}{mortal.coins(treasures.price(item))}{dear(item)}: {item['about']})" if "treasure" in item["data"] else "") for item in items if item not in worn]
+        return wears + (f" {'For sale at their counter, each to be called by its name, and nothing besides:' if sells else 'Has'} {', '.join(has)}." if has else "")
 
     def person(self, one: dict, fully: bool, meaning: list[float] | None = None) -> str:
         """How the game master sees somebody. ``meaning`` is that of what is going on, which decides what comes back to them."""
@@ -536,6 +544,7 @@ class Scene:
             text += f" On their mind: {one['data']['wants']}"
         if one["hidden"]:
             text += f" Secret: {one['hidden']}"
+        text += self.goods(one, fully)
         if not fully:
             return text
         if high := heights.seen(level):
@@ -544,7 +553,6 @@ class Scene:
             text += " Known: " + "; ".join(facts) + "."
         for bond in world.rows("SELECT b.*, t.name FROM bond b JOIN thing t ON t.id=b.toward WHERE person=? AND (t.kind='person' OR t.id IN (SELECT value FROM json_each(?))) ORDER BY t.kind='player' DESC, abs(score) DESC LIMIT 4", one["id"], str(self.ids)):
             text += f" Toward {bond['name']} {mortal.signed(bond['score'])}: {bond['why']}."
-        text += self.goods(one)
         if older := one["data"].get("older"):
             text += " Their life so far, which only you know: " + " ".join(older[-3:])
             text += f" What drives them, which shows in what they do and is never said: {dao.every()[one['data']['dao']]['shadow' if one['data']['wrong'] else 'principle']}"
@@ -820,6 +828,12 @@ class Scene:
                 one["data"]["crew"]["rank"] = "boss"  # their boss may have died in this very passage
             if "project" in one["data"]:
                 self.world.bodies.bears(one, treasures.among(self.items(one["id"])))
+        for key in self.changed_hands:
+            one = self.world.thing(key)
+            if not one["state"] and "project" in one["data"]:
+                self.world.bodies.bears(one, treasures.among(self.items(key)))
+                self.world.change(key, data=one["data"])
+        self.changed_hands.clear()
         for one in (*self.players, self.party):
             if one["state"] == "dead" and "entered" in one["data"]:
                 self.world.change(one["id"], data=one["data"])
@@ -1003,7 +1017,13 @@ class Scene:
 
     def hand(self, marks, item: dict, holder: dict) -> None:
         """This is somebody else's now, or lies there."""
-        self.world.change(item["id"], f"Passed from {self.world.thing(item['holder'])['name']} to {holder['name']}", holder=holder["id"])
+        before = self.world.thing(item["holder"])
+        self.world.change(item["id"], f"Passed from {before['name']} to {holder['name']}", holder=holder["id"])
+        self.changed_hands.update(one["id"] for one in (before, holder) if one["kind"] == "person")
+        if holder["id"] in self.ids and (who := item["data"].get("taken", {}).get("who")):
+            foe = self.world.thing(who)
+            if before["id"] in (who, self.place["id"]) and foe["data"].get("lies", 0) > self.world.now:
+                standing.robbed(self.beside(holder["id"]), marks, foe)
         self.world.learns(self.ids, item["id"])
         self.given.add(item["id"])
         if item["holder"] in self.ids:

@@ -138,6 +138,9 @@ class Sheets:
 
     # Fights: how the next one goes is set by the test
 
+    def outfit(self, world, person):
+        pass
+
     def foe(self, person, level):
         assert "beast" in person["data"] or person["data"]["dao"]  # the arts are chosen by it
         self.kept[person["name"]] = {"level": level, "hp": 8, "versions": [], "arts": [], "own": [], "raised": [], "walks": (), **self.brings}
@@ -2759,6 +2762,36 @@ def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(pl
     assert "a whole realm above" in play.asked[-2] and f"{kin['name']} does not stop" in play.asked[-2] and seen["you"]["state"] == "dead"
 
 
+def test_an_elders_gear_passes_to_the_victor_and_the_house_hears_of_it(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    head = world.named(scene.land["head"]["name"], "person")
+    with world.saving():
+        elder = world.add("person", "Old Ru", "A sect elder", place=scene.place["id"], region="empire", data={"level": 3, "sect": "empire"})
+        friend = world.add("person", "Li Dan", "A friend", region="empire")
+        world.feels(friend, elder, 4, "lifelong friend")
+        blade, armour = [treasures.draw(random.Random(9), 1, kind, luck=0) for kind in ("weapon", "armour")]
+        for piece in (blade, armour):
+            piece["data"]["outfit"] = True
+            treasures.lay(world, piece, elder, "empire")
+    play.act(who, "Old Ru draws.", "TIME | 1 minute\nFIGHT | you | Old Ru | blood")
+    assert all(piece["name"].rsplit(" +", 1)[0] in play.asked[-2] for piece in (blade, armour))
+    seen = play.act(who, "He falls.", "TIME | 1 minute", kind="fight", text="")
+    assert seen["search"] == [{"name": "Old Ru", "id": elder}]
+    sword, coat = blade["name"], armour["name"]
+    seen = play.act(who, "You take his weapon.", f"TIME | 1 minute\nITEM | {sword} | | you", "now in your hand | YOU", text="I take his weapon.")
+    assert sword in world.bodies.borne[scene.actor["name"]] and world.bodies.borne["Old Ru"] == [coat]
+    seen = play.act(who, "The coat comes off.", "TIME | 1 minute", kind="search", text=str(elder))
+    assert not seen["search"] and not world.bodies.borne["Old Ru"]
+    assert all(world.bond(key, who["player"]) <= fight.HATE for key in (elder, head["id"], friend))
+    assert len(world.thing(who["player"])["data"]["house"]["faults"]) == 1
+    before = seen["standing"]["merit"]
+    seen = play.act(who, "The clerk pays.", "TIME | 1 minute", kind="sell", text=coat)
+    assert seen["standing"]["merit"] > before and world.thing(who["player"])["data"]["recognised"]["owner"] == "Old Ru"
+    assert sword in world.bodies.borne[scene.actor["name"]] and coat not in world.bodies.borne[scene.actor["name"]]
+
+
 def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     who, world = disciple(play, merit=210, hurt=5)
@@ -4541,6 +4574,13 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     held = view()["you"]
     seen = play.act(who, "They name the price.", "TIME | 1 minute", text=f"I go to {shop['name']} and buy {pill}.")  # dear for them now, and they have not heard what it costs
     assert seen["you"]["coin"] == held["coin"] and "has not bought it yet" in play.asked[-2]
+    new = play.born(land="jambudvipa")  # and somebody who still waits for the trial sells at the counter's price as well
+    with world.saving():
+        world.learns([new["player"]], coat := treasures.lay(world, treasures.draw(mortal.chance, 1, "wondrous"), new["player"], "jambudvipa"))
+    coat, cash = world.thing(coat), world.thing(new["player"])["data"]["coin"]
+    shop = next(row for row in play.game.view(new["party"], new["player"])["doors"] if row["kind"] == "shops")
+    seen = play.act(new, "They weigh it.", "TIME | 1 minute", text=f"I go to {shop['name']} and Sell {coat['name']}.")
+    assert treasures.price(coat) / 4 < seen["you"]["coin"] - cash < treasures.price(coat)
 
 
 def test_a_written_sale_changes_hands_at_the_criers_price(play, monkeypatch):

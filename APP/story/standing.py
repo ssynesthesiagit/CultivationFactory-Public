@@ -360,8 +360,9 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         return _means(words, ask, more)
     if "market" in scene.party["data"]:
         return _means(words, ask, meets.meant(scene) | cargo.meant(scene))
-    if kind:
+    if not {"hall", "cave", "door"} & scene.actor["data"].keys():
         every |= inns.meant(scene, words)
+    if kind:
         every |= meets.meant(scene)
         if (rim := forbidden.edge(scene)) and forbidden.allowed(scene, rim):
             every[rim["title"]] = ("errand", "", "go into the first depth")
@@ -394,7 +395,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
 
 def trades(scene, words: str) -> dict:
     """What they can buy where they stand, and what of theirs they can sell there."""
-    if "unit" not in (of(scene) or {}) or not purse.place(scene):
+    if "unit" not in (shop(scene) or {}) or not purse.place(scene):
         return {}
     unit = "merit" if shop(scene)["unit"] == "merit" else "CC"
     money = purse.funds(scene, unit)
@@ -619,6 +620,35 @@ def _done(scene, on: dict, more: int = 0) -> bool:
 
 def _worth(kind: dict, errand: dict) -> str:
     return f"{kind['pay'][errand['danger']]:g} {kind['unit']}" if "pay" in kind and "at" not in errand and "own" not in errand else ""
+
+
+def robbed(scene, marks, foe):
+    """Taking the first thing off somebody is the deed. Their friends and house hear of it too."""
+    from . import fight
+    world, one, data = scene.world, scene.actor, foe["data"]
+    if data.get("robbed") == data["lies"]:
+        return
+    why = f"robbed {foe['name']} as they lay beaten"
+    world.change(foe["id"], data=data | {"robbed": data["lies"]})
+    kin = {row["person"] for row in world.rows("SELECT person FROM bond WHERE toward=? AND score>=?", foe["id"], -fight.HATE)}
+    for key in ("circle", "band", "family"):
+        if group := data.get(key):
+            kin.update(row["id"] for row in world.rows(f"SELECT id FROM thing WHERE kind='person' AND region=? AND state='' AND json_extract(data,'$.{key}')=?", foe["region"], group))
+    house = data.get("sect")
+    if not house and re.search(r"\b(disciple|sect elder|sect master)\b", foe["about"], re.I) and world.town(scene.place["id"]) == world.town(world.named(scene.land["standing"]["disciple"]["at"], "place")["id"]):
+        house = scene.land["house"]
+    if house:
+        if head := world.named(mortal.region(house)["head"]["name"], "person"):
+            kin.add(head["id"])
+        kin.update(row["id"] for row in world.rows("SELECT id FROM thing WHERE kind='person' AND state='' AND json_extract(data,'$.sect')=?", house))
+        if one["data"]["sect"] == house and sect.of(one):
+            sect.fault(one, marks, why)
+    kin -= {one["id"], foe["id"]}
+    if not foe["state"]:
+        world.feels(foe["id"], one["id"], fight.SWORN, why)
+    for who in kin:
+        world.feels(who, one["id"], fight.HATE, why)
+    world.happened(f"{one['name']} {why}.", place=scene.place["id"], region=foe["region"], reach="town", about=[one["id"], foe["id"], *kin])
 
 
 def _heat(scene, more: int = 0) -> int:

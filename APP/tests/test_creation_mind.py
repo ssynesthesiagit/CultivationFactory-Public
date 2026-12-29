@@ -308,3 +308,34 @@ def test_an_art_that_holds_several_names_them_all(catalog_environment):
     said = {row["id"]: row["line"] for row in create_app(catalog_environment["settings"]).state.creation.rules().menus.talent_options}
     assert "Greater Darkness; Obfuscation" in said["tianxia.talent.dark.darkness_augments_utility"]
     assert said["tianxia.talent.dark.eternal_darkness_shadow_walker"].startswith("Eternal Darkness")
+
+
+def test_the_story_rolls_an_elders_arts_and_gear_once_and_the_gear_can_be_taken(catalog_environment, tmp_path, monkeypatch):
+    from story import body, forming, mortal
+    from story.world import World
+    state = create_app(catalog_environment["settings"]).state
+    bodies, world = Bodies(state, state.agent_seats.table), World(tmp_path)
+    monkeypatch.setattr(mortal, "chance", random.Random(18))
+    monkeypatch.setattr(body, "Dice", lambda: Dice(36))
+    with world.saving():
+        world.set("clock", 0)
+        elder = world.thing(world.add("person", "Ru", "A sect elder", region="empire", data={"level": 9, "dao": "Way of Fire", "path": "Qi Cultivation", "background": mortal.backgrounds()[0]["name"]}))
+    bodies.outfit(world, elder)
+    draft = elder["data"]["draft"]
+    assert draft["power"] == "rival/boss" and len(draft["choices"]["training:1"]) == 3
+    items = lambda: world.things("kind='item' AND holder=?", elder["id"])
+    worn = items()
+    assert {"weapon", "armour"} <= {row["data"]["treasure"]["kind"] for row in worn}
+    elder["data"].update(bodies.foe(elder, 9))
+    project = elder["data"]["project"]
+    bodies.bears(elder, worn)
+    assert bodies.of(elder)["foundation"]["grade"] not in (*forming.GREAT, "Forbidden")
+    assert len(bodies.owned.items(project)) == len(worn)
+    with world.saving():
+        for item in worn:
+            world.change(item["id"], holder=None)
+    bodies.bears(elder, items())
+    bodies.outfit(world, elder)
+    assert not items() and not bodies.owned.items(project)
+    assert not any(row.get("treasure") for row in equipment_list(bodies._sheet(project))["items"])
+    world.db.close()

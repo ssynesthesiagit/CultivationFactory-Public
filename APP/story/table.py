@@ -40,6 +40,7 @@ SETTLED = {
     "again": ["GO", "HEAL"],
     "join": ["COIN", "GO"],
     "part": ["COIN"],
+    "search": ["ITEM", "COIN", "FEELS", "GONE"],
     "fight": ["TIME", "FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
     "vow": ["TIME", "REST", "COIN", "GO", "ITEM"],
     "lesson": ["TIME", "REST", "COIN", "GO", "HEAL", "FIGHT"],
@@ -906,6 +907,8 @@ class Table:
     def _prepare(self, scene: gm.Scene) -> None:
         """If it has come to a fight here, it begins while the player still waits for how it starts, and reads it. What nobody waits for any more is dropped."""
         world, now, (needed, later) = self.world, scene.party["data"].get("fight"), great.meanwhile(scene)
+        for one in scene.people():
+            world.bodies.outfit(world, one)
         had = {key: one for key, one in self.booked.get(scene.party["id"], {}).items() if not (one.done() and one.exception())}  # what went wrong is tried again
         wanted = ([now["sides"]] if now and "match" not in now else []) + needed + later
         self.booked[scene.party["id"]] = {key: had.get(key) or self._books(scene, sides) for sides in wanted for key in [self._as_they_are(scene, sides)]}
@@ -934,6 +937,7 @@ class Table:
         days.born(self.world, [one for one in others if "beast" not in one["data"]], self._embed)  # a sheet is made from a life
         for one in others:
             if one["id"] not in self.made:
+                self.world.bodies.outfit(self.world, one)
                 self.made[one["id"]] = self.tailor.submit(self._sheet, one, treasures.among(self.world.things("kind='item' AND holder=? AND state='' ORDER BY id", one["id"])))
         return self.arena.submit(self._fight_out, sides, {one["id"]: self.made[one["id"]] for one in [place, *others] if one["id"] in self.made}, place, land, at, how, aside, many)
 
@@ -948,7 +952,9 @@ class Table:
         with self.world.saving():
             for one in [one for one, sheet in self.made.items() if sheet.done()]:
                 if not (made := self.made.pop(one)).exception():  # whatever could not be made is tried again when it is needed
-                    self.world.change(one, data=self.world.thing(one)["data"] | made.result())
+                    data = self.world.thing(one)["data"] | made.result()
+                    data.pop("draft", None)
+                    self.world.change(one, data=data)
 
     def _fight_out(self, sides: list[list[dict]], sheets: dict[int, Future], place: dict, land: dict, at: int, how: dict, aside: list[dict], many: int) -> list[dict]:
         """More than two sides go against each other two by two until one is left, and every fight on the way is there, the last one last. The odd one out goes on."""
@@ -1177,6 +1183,9 @@ class Table:
 
     def _buy(self, party_id: int, scene: gm.Scene, name: str) -> str:
         return self._told_and_marked(party_id, scene, standing.buy, name)
+
+    def _search(self, party_id, scene, who):
+        return self._told_and_marked(party_id, scene, treasures.search, who)
 
     def _sell(self, party_id: int, scene: gm.Scene, name: str) -> str:
         return self._told_and_marked(party_id, scene, standing.sell, name)
@@ -1511,6 +1520,7 @@ class Table:
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "forbidden": forbidden.view(scene), "springs": springs.view(scene), "groves": groves.view(scene), "veins": list(veins.view(scene)), "seats": list(veins.choices(scene)),
             "way": {**dao.every()[leads := dao.leads(one)], "even": [name for name in dao.first(one) if name != leads]} if "aspect" in one["data"] else None, "nature": dao.view(one), "sits": standing.sits(scene),
+            "search": [{"id": foe["id"], "name": foe["name"]} for foe in treasures.fallen(scene) if treasures.spoils(scene, foe)] if not fight.helpless(scene) else [],
             "money": purse.view(scene), "doors": inns.view(scene),
             "standing": standing.view(scene), "crew": bands.view(scene), "camps": wilds.cards_of_camps(scene), "sect": sect.view(scene), "scars": scars.view(scene), "born": peoples.view(scene.actor), "core": cores.view(scene.actor), "forming": forming.view(scene), "own": own.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": [*roads.view(scene), *beasts.view(scene), *herbs.view(scene)], "halls": halls.view(scene), "caves": caves.view(scene), "door": doors.view(scene), "riddles": mysteries.view(scene), "schemes": powers.view(scene) + heaven.view(scene), "cities": crossing.cities(scene), "wilds": wilds.view(scene), "wall": walls.view(scene), "stays": scene.stays or "First comes what you have begun." * bool(great.busy(scene)), "crossings": crossing.view(scene), "arts": arts.view(one), "heights": heights.gifts(one), "library": libraries.view(scene), "manuals": manuals.view(scene), "journal": journal.view(scene), "lanes": lanes.view(one), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **data, "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
