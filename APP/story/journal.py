@@ -13,6 +13,7 @@ import re
 
 from combat import aspect_versions
 from creation.ways import HOW
+from combat import manuals as library
 from . import arts, atlas, courses, dao, families, libraries, manuals, masterworks, mortal, standing, tongues
 from .world import DAY, clock_label, listed
 
@@ -38,7 +39,7 @@ SOUGHT = "({name} has asked around in {city} for three hours for a manual on {wh
 
 def in_books(key: str) -> bool:
     """The player can also write down what no book in the Story teaches."""
-    return key in {"version": dao.versions(), "art": manuals.teachable(), "way": {way["record"] for way in dao.every().values()}}[manuals.kind_of(key)]
+    return key in {"techniques": library.techniques(), "version": dao.versions(), "art": manuals.teachable(), "way": {way["record"] for way in dao.every().values()}}[manuals.kind_of(key)]
 
 
 def _subject(key: str) -> dict:
@@ -47,12 +48,18 @@ def _subject(key: str) -> dict:
 
 def shown(used: list[dict], versions) -> list[str]:
     """What a journal can take from somebody who has used these arts, and walks their Ways in these versions of them. For an art that no book teaches it takes the Way."""
-    keys = [art["key"] if art["key"] in manuals.teachable() else art["aspect"] for art in used if art["aspect"]] + [key for key in versions if in_books(key) and _subject(key)["aspect"] in {art["aspect"] for art in used}]
+    keys = [art["key"] if art["key"] in manuals.teachable() or art["key"] in library.techniques() else art["aspect"] for art in used if art["aspect"]] + [key for key in versions if in_books(key) and _subject(key)["aspect"] in {art["aspect"] for art in used}]
     return [key for key in keys if in_books(key)]
 
 
 def _awake(scene) -> list[dict]:
     return [one for one in scene.players if not one["state"] and one["body"]["level"]]
+
+
+def _titles(spec):
+    if spec["teaches"] == "techniques":
+        return [row["id"] for row in library.books()[spec["id"]]["techniques"]]
+    return [spec["id"]] if spec["teaches"] == "art" else []
 
 
 def _talk(scene) -> str:
@@ -63,10 +70,10 @@ def _talk(scene) -> str:
     dice = random.Random(f"{scene.world.reign} {town} {scene.world.now // DAY}")
     if dice.random() < 1 / 2:
         return ""
-    mine, met = arts.held(scene.actor), scene.actor["body"]["met"]
+    mine, met = arts.held(scene.actor), _rows(scene.actor)
     local = libraries.nearby(scene)
     lib = libraries.here(scene) or (dice.choice(local) if local else dice.choice(list(libraries.every(scene.land["key"]).values())))
-    low = [spec["id"] for spec in libraries.shelf(scene.world, lib, 1) if spec["teaches"] == "art" and spec["id"] not in mine]
+    low = [key for spec in libraries.shelf(scene.world, lib, 1) for key in _titles(spec) if key not in mine]
     if not low:
         return ""
     key = dice.choice(low)
@@ -79,7 +86,7 @@ def page(scene) -> str:
         return ""
     this = _subject(key)
     where = "A keeper can tell them where to find a manual on it."
-    talk = "They have just heard of" if key in scene.actor["body"]["met"] else "Somebody here speaks today of"
+    talk = "They have just heard of" if key in _rows(scene.actor) else "Somebody here speaks today of"
     return f"{talk} {this['name']}, an art of the {this['of']}. What it does, for you alone: {_does(key)} {where} Let it come up only where people talk, in a boast, a quarrel or a story of somebody it struck. Whoever is asked explains it as one who has seen it or done it. Nobody offers it as a choice."
 
 
@@ -99,7 +106,7 @@ def _stems(text: str) -> set[str]:
 
 @lru_cache(maxsize=1)
 def _told() -> dict[str, set[str]]:
-    return {key: _stems(f"{row['name']} {row['of']} {_does(key)}") for key, row in manuals.teachable().items()}
+    return {key: _stems(f"{row['name']} {row['of']} {_does(key)}") for key, row in (manuals.teachable() | {key: _subject(key) for key in library.techniques()}).items()}
 
 
 @lru_cache(maxsize=1)
@@ -114,14 +121,23 @@ def _kept(scene, words: str) -> dict[str, dict]:
     for lib in sorted(libraries.every(scene.land["key"]).values(), key=lambda lib: lib["town"] != town):
         for floor in range(1, len(lib["floors"]) + 1) if lib["town"] not in ruins else ():
             for spec in libraries.shelf(scene.world, lib, floor):
-                if spec["teaches"] == "art" and spec["id"] not in mine and _subject(spec["id"])["grade"] <= most:
-                    rows.setdefault(spec["id"], lib)
+                for key in _titles(spec):
+                    if key not in mine and _subject(key)["grade"] <= most:
+                        rows.setdefault(key, lib)
     fits = lambda key: sum(1 / spread[stem] for stem in sought & _told()[key])
     return {key: rows[key] for key in sorted(rows, key=lambda key: (-fits(key), rows[key]["town"] != town))[:NAMED]}
 
 
 def _noted(one: dict, keys) -> dict:
     return {"type": "got", "text": f"In {one['name']}'s journal: {listed([_subject(key) for key in keys])}"}
+
+
+def _lead(scene, one, key, how, source):
+    # The sheet's Ways journal only takes Aspects, versions and talents.
+    if key in library.techniques():
+        one["data"].setdefault("heard", {})[key] = {"how": how, "from": source}
+    else:
+        scene.world.bodies.meets(one, key, how, source)
 
 
 def hears(scene, prose: str) -> list[dict]:
@@ -133,12 +149,13 @@ def hears(scene, prose: str) -> list[dict]:
         named.add(talk)
     texts = [key for key in scene.texts if _subject(key)["name"] in prose]
     named.update(texts)
+    named.update(key for key, move in library.techniques().items() if move["name"] in prose)
     for one in _awake(scene):
         if not tongues.follows(scene.beside(one["id"])):
             continue
-        new = named - arts.held(one) - one["body"]["met"].keys()
+        new = named - arts.held(one) - _rows(one).keys()
         for key in new:
-            scene.world.bodies.meets(one, key, "heard", scene.place["name"])
+            _lead(scene, one, key, "heard", scene.place["name"])
         if heard := [key for key in dict.fromkeys((talk, *texts)) if key in new]:
             marks.append(_noted(one, heard))
         for key in texts:
@@ -155,8 +172,8 @@ def saw(scene, marks: list[dict], fighters: list[dict], story: str) -> None:
         for each in (each for each in fighters if each["id"] != one["id"]):
             keys = shown([art for art in arts.known(each) if art["name"] in story], [row["id"] for row in each["body"]["versions"]])
             seen |= {key: {"who": each["name"], "level": each["body"]["level"], "from": f"{each['name']}, {scene.place['name']}"} for key in keys if key not in mine}
-        for key in seen.keys() - one["body"]["met"].keys():
-            scene.world.bodies.meets(one, key, "witnessed", seen[key]["from"])
+        for key in seen.keys() - _rows(one).keys():
+            _lead(scene, one, key, "witnessed", seen[key]["from"])
         one["data"]["saw"] = {"until": scene.world.now + FRESH, "of": seen}
         if seen:
             marks.append(_noted(one, seen))
@@ -166,6 +183,8 @@ def saw(scene, marks: list[dict], fighters: list[dict], story: str) -> None:
 
 def _does(key: str) -> str:
     """What it does, in a sentence or two."""
+    if key in library.techniques():
+        return _subject(key)["says"]
     return dao.every()[_subject(key)["of"]]["principle"] if manuals.kind_of(key) == "way" else arts.art(key)["text" if manuals.kind_of(key) == "version" else "about"]
 
 
@@ -173,7 +192,7 @@ def _still(scene) -> dict[str, dict]:
     """What they have before their eyes from the last fight."""
     one = scene.actor
     seen = one["data"].get("saw", {"until": 0})
-    return {key: row for key, row in seen["of"].items() if key not in arts.held(one) | arts.met(one)} if seen["until"] > scene.world.now else {}
+    return {key: row for key, row in seen["of"].items() if key not in library.techniques() and key not in arts.held(one) | arts.met(one)} if seen["until"] > scene.world.now else {}
 
 
 def _sharper(one: dict) -> bool:
@@ -255,7 +274,7 @@ def _where(scene):
 
 def _seeks(scene, key):
     data, where = scene.actor["data"], _where(scene)
-    if any(item["data"]["treasure"]["id"] == key for item in manuals.books(scene)):
+    if any(item["data"]["treasure"]["id"] == library.techniques().get(key, {}).get("book", key) for item in manuals.books(scene)):
         return {"note": "You carry a manual on it."}
     if row := data.get("texts", {}).get(key):
         return {"note": row["note"]}
@@ -297,7 +316,8 @@ def seek(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
 # What is shown
 
 def _rows(one: dict) -> dict[str, dict]:
-    return {key: row for key, row in one["body"]["met"].items() if in_books(key) and key not in arts.held(one)}
+    held = arts.held(one)
+    return {key: row for key, row in (one["body"]["met"] | one["data"].get("heard", {})).items() if key not in held and in_books(key)}
 
 
 def _open(one: dict) -> dict[str, dict]:
@@ -328,7 +348,8 @@ def view(scene) -> dict | None:
         return {"shut": shut} if shut else {"shut": "", "said": _learns(key), "dc": manuals.shown_dc(one, kind, _subject(key))[0], "days": one["data"].get("halves", {}).get(key, 0),
                                             "firsts": [arts.art(each, *walks) for each in scene.world.bodies.first(one, key)] if kind == "way" else []}
 
-    return {"tablets": masterworks.journal(scene), "scriptures": [{"name": dao.methods()[key]["name"], "about": dao.methods()[key]["text"], "from": place} for key, place in one["data"].get("scriptures", {}).items()],
+    return {"books": [{"name": library.books()[key]["name"], "about": _subject(key)["says"]} for key in has.get("books", ())],
+            "tablets": masterworks.journal(scene), "scriptures": [{"name": dao.methods()[key]["name"], "about": dao.methods()[key]["text"], "from": place} for key, place in one["data"].get("scriptures", {}).items()],
             "ways": [{"name": name, "version": next((each["name"] for each in has["versions"] if each["group"] == name), ""), "open": [each["name"] for each in arts.open_to(one) if each["aspect"] == way["record"]]} for name, way in dao.every().items() if way["record"] in has["learned"]],
             "open": [row(key, each) | ready(key) for key, each in _open(one).items()], "closed": [row(key, each) | _seeks(scene, key) for key, each in _closed(one).items()],
             "fight": [{"said": _thinks(key), "name": _subject(key)["name"], "who": each["who"], "about": _does(key), "dc": hard(key, each["level"])} for key, each in still.items()], "twice": _sharper(one),

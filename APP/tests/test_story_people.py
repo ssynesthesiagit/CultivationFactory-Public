@@ -1,5 +1,5 @@
 import pytest
-from story import afar, atlas, book, danger, dao, days, families, fight, fresh, gm, heaven, hidden, mind, mortal, mysteries, pace, powers, purse, roads, signs, standing, table, treasures, walking, war
+from story import afar, atlas, book, danger, dao, days, families, fight, fresh, gm, heaven, hidden, jungle, mind, mortal, mysteries, pace, powers, purse, roads, signs, standing, table, treasures, walking, war
 
 from tests.story_play import GOES_ON, LEFT, begun, comes, disciple, gathered, play, scene_is, seed_country, unthreatened
 
@@ -474,6 +474,7 @@ def test_an_odd_piece_of_news_can_be_followed_for_a_lifetime(play, monkeypatch):
     who, world = disciple(play)
     court = written_above(world)
     monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(jungle, "guest", lambda one: False)  # whoever is set down in a land here has not come over its border
     for i in range(5):
         with world.saving():
             heaven._odd(world, court, world.now // table.DAY)

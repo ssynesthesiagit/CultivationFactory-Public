@@ -6,7 +6,7 @@ from math import hypot, prod
 from random import Random
 import re
 
-from . import atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, lanes, mortal, pace, roads, standing, walking
+from . import atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, jungle, lanes, mortal, pace, roads, standing, walking
 from .world import COUNT, DAY, HOUR, clock_label, counted, listed
 
 ROAD, PASSER = 1 / 100, 1 / 25  # on a day of travel, a hidden place and a matter on the road
@@ -61,7 +61,7 @@ def _along(scene, start: list, town: dict, beasts_here: list, crews: list) -> li
     scale = atlas.scale(scene.land["key"])
     def offset(at):
         return [(b - a) * size * atlas.KM / (100 * scale) for a, b, size in zip(start, at, sheet["size"])]
-    x, y = offset(atlas.stands(town["at"], scene.world.now))
+    x, y = offset(atlas.position(scene.world, town))
     def close(one, km):
         a, b = offset(one["at"])
         part = min(1, max(0, (a * x + b * y) / (x * x + y * y or 1)))
@@ -76,7 +76,7 @@ def _living(scene) -> list[dict]:
 def _road(scene, town, start, where, living, crews):
     key = scene.land["key"]
     wild = next((title for title in (where, town["title"]) if cities.get(key, title).get("road")), "")
-    far = atlas.way(key, start, atlas.stands(town["at"], scene.world.now))
+    far = atlas.way(key, start, atlas.position(scene.world, town))
     return far, wild, _along(scene, start, town, living, crews)
 
 
@@ -149,8 +149,8 @@ def cards(scene, towns: list[dict]) -> list[dict]:
         guide = lanes.guide(scene, town["title"]) if lane else ""
         if lane:
             where = lane["town"]
-            if key == "desert" and "Hidden" in routes[where] and not lanes.guide(scene, where):
-                where = "a hidden well"
+            if key in ("desert", "jungle") and "Hidden" in routes[where] and not lanes.guide(scene, where):
+                where = "a hidden well" if key == "desert" else "a hidden camp"
             town["heard"].append(f"{guide} knows the road." if guide else f"You do not know the road. Ask for {lane['pilot']} at {where}.")
             if "Hidden" in lane:
                 town["heard"].append("Nobody sells passage here. You need somebody who knows the road.")
@@ -161,6 +161,8 @@ def cards(scene, towns: list[dict]) -> list[dict]:
             unknown = sum(chance if not reason else -chance for (chance, _), reason in zip(risks, why)) > 0
             words = _reckon(_chance(risks)) + ", and nobody can say by what" * (unknown and _chance(risks) >= .05) + "."
             many, fare = atlas.passage(road[0], how, region=key)
+            if key == "jungle":
+                words += " Follow the walking song." if guide else " Without a song you risk fever, hungry ground and the wrong bank."
             if key == "desert":
                 words += f" Pack {many + 1} skins of water each, a copper a fill or work at the well."
                 words += " The caravan brings a guide." if how == atlas.CARAVAN else " Follow the well song to water." if guide else " Without the song you risk thirst and moving sand."
@@ -178,7 +180,7 @@ def cards(scene, towns: list[dict]) -> list[dict]:
 def page(scene, towns: dict, many: int) -> str:
     living, crews = _living(scene), _strangers(scene)
     start, where = atlas.spot(scene), atlas.where(scene).get("title", scene.land["map"]["town"])
-    far = lambda one: atlas.way(scene.land["key"], start, atlas.stands(one["at"], scene.world.now))
+    far = lambda one: atlas.way(scene.land["key"], start, atlas.position(scene.world, one))
     near = sorted(towns.values(), key=far)[:many]
     load = cargo.watched(scene)
     worst = [f"to {town['title']}, {_reckon(chance).lower()}" for town in near if (chance := _chance(perils(scene, town, "", _road(scene, town, start, where, living, crews), load))) >= .3]
@@ -290,6 +292,11 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
             foe = {"sea": True}
         elif foe["along"]:
             foe = dice.choice(foe["along"])
+    if land["key"] == "jungle" and town["title"] in lanes.every("jungle") and (not foe or "along" in foe):
+        if turn := lanes.turn(scene, town, how):
+            return crossing.turn(scene, marks, town, leaves, how, turn, lanes.every("jungle")[town["title"]]["Road"])
+        rule = dice.choice((jungle.RAIN if jungle.wet(world) else jungle.DRY, *jungle.PERILS))
+        return crossing.turn(scene, marks, town, leaves, how, rule + " Show the danger and wait for their answer.", rule, peril=True)
     if land["key"] == "desert" and how != atlas.CARAVAN and town["title"] in lanes.every("desert") and not (foe and "search" in foe):
         wind = lanes.wind(scene, days)
         dry = not lanes.well(scene) and any(not (item := lanes.skins(scene, one)) or item["data"]["water"] < days for one in scene.living)
@@ -315,7 +322,7 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
     if not (foe or drift or mouth or hidden.falls(1 - (1 - PASSER) ** days)):
         return ""
     part, who = dice.uniform(.2, .8), listed(scene.living)
-    at = [round(here + part * (there - here), 1) for here, there in zip(atlas.spot(scene), atlas.stands(town["at"], world.now))]
+    at = [round(here + part * (there - here), 1) for here, there in zip(atlas.spot(scene), atlas.position(scene.world, town))]
     sight = _wayside(scene, town["title"], leaves, at)
     wild = {}
     if drift:
@@ -329,11 +336,12 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
     elif ": " in sight:
         title, about = sight.split(": ", 1)
     else:
-        title, about = f"Off {leaves} on day {world.now // DAY}", sight
+        title, about = "", sight
     far, by, went = atlas.sets_out(scene, marks, {"at": at, "by": town["by"]}, how, planned=days)
     went += walking.nights(scene, marks, {"at": at}, far)
     scene.passes((world.now // DAY + far) * DAY + dice.choice((9, 14, 18)) * HOUR)
     world.happened(f"{who} left for {town['title']}.", place=scene.place["id"], region=land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
+    title = title or f"Off {leaves} on day {world.now // DAY + 1}"
     _place(scene, title, about, at, town["by"], **wild)
     scene.on_go(marks, title)
     pace.begins(scene, {})
@@ -523,7 +531,7 @@ def roam(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         town = title.removeprefix("The road outside ")
         at = atlas.beside(land, atlas.spot(scene), Random(title), (5, 15))
         landward = [one for one in cargo.every(land, "prey").values() if (one["country"] in ("water", "sea")) == (land == "ocean")]
-        country = min(landward, key=lambda one: atlas.way(land, at, atlas.stands(atlas.towns(land)[one["town"]]["at"], world.now)))["country"] if landward else "open"
+        country = min(landward, key=lambda one: atlas.way(land, at, atlas.position(scene.world, atlas.towns(land)[one["town"]])))["country"] if landward else "open"
         wild = {"title": title, "town": town, "at": at, "by": "along the road", "country": country, "bad": 1, "about": f"The road carries goods in and out of {town}.", "spots": roads.sights(scene.land, town)}
     else:
         wild = every(land)[title]

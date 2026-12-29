@@ -186,8 +186,10 @@ async function birth({ world, land, gate = land, background = "", spent = null, 
   const { people, hunger } = life.born ||= {}, thirst = hunger && { hunger }, called = (kind, id) => home.born[kind].find(one => one.id === id);
   const beings = [being("people", "People", "Human", people, value => ({ born: { ...thirst, ...value && { people: value, ...life.signs[value] ? { sign: life.signs[value] } : { likeness: home.born.likeness[0].id } } } })),
     life.born.likeness && being("likeness", "Likeness", "", life.born.likeness, value => ({ born: { ...thirst, people, likeness: value } })),
-    people === "Yao" && being("core", "Core from birth", "None", life.core?.id, value => ({ born: { ...life.born, sign: life.signs[value ? "house" : "Yao"] }, ...value && { core: { id: value } } })),
-    being("hunger", "Devil's hunger", "None", hunger, (value, core) => { const { hunger, ...others } = life.born; return { born: { ...others, ...value && { hunger: value } }, ...core && { core } }; })];
+    people === "Yao" && being("core", "Core from birth", "None", life.core?.id, value => ({ born: { ...life.born, sign: life.signs[value ? "house" : "Yao"] }, ...value && { core: { id: value } } }))];
+  const devil = el("details", { open: !!hunger }, el("summary", {}, "An unusual birth"),
+    el("p", {}, "A devil lives on something of other people’s, the last word for example, and goes hungry without it. It makes nobody stronger. It comes up all the time, and it changes how the whole game is played. An ordinary life is the better one to begin with."),
+    being("hunger", "Devil's hunger", "None", hunger, (value, core) => { const { hunger, ...others } = life.born; return { born: { ...others, ...value && { hunger: value } }, ...core && { core } }; }));
   const write = button(offer(), async () => {
     const from = untouched() ? before : { world, land, gate, background, past, drawn: onSlip(), who: own() };
     write.disabled = begin.disabled = other.disabled = told.readOnly = true;
@@ -275,7 +277,8 @@ async function birth({ world, land, gate = land, background = "", spent = null, 
       el("p", { className: "points-how" }, "A step up to 13 costs 1 point, to 14 or 15 it costs 2. All 27 have to be spent before the life begins."),
       el("label", { htmlFor: "rise" }, `${life.background} adds`, lifts),
       el("dl", {}, hp, field("Trained in", life.trained.join(", ")),
-        field(`Insight: ${life.insight.name}`, life.insight.text), field(land === "ocean" ? "What the net brought up" : "Carries", life.equipment.join(", ")), field(`${land === "ocean" ? "Still in your hand" : "From home"}: ${life.keepsake.name}`, life.keepsake.text))),
+        field(`Insight: ${life.insight.name}`, life.insight.text), field(land === "ocean" ? "What the net brought up" : "Carries", life.equipment.join(", ")), field(`${land === "ocean" ? "Still in your hand" : "From home"}: ${life.keepsake.name}`, life.keepsake.text)),
+      devil),
     el("div", { className: "birth-act" }, wrong, other, begin)));
   if (drawn) write.focus({ preventScroll: true }); else scrollTo(0, 0);
 }
@@ -872,8 +875,9 @@ function library(idle) {
       floor.books && group("On the shelves", floor.books.map(book => {
         const first = pick("The art it begins with", book.firsts.map(each => priced(each)));
         return el("li", { className: "entry" }, el("strong", {}, book.name), el("p", {}, book.about), book.why && el("p", { className: "muted" }, book.why),
+          !!book.moves.length && el("details", {}, el("summary", {}, "What is in it"), ...techniques(book.moves, idle && book.actions.train, key => send("library", "train | " + book.name + "=" + key))),
           idle && first, el("div", { className: "act-row" }, ...Object.entries(book.actions).map(([key, text]) => key === "train"
-            ? idle && button(text, () => send("library", "train | " + book.name + "=" + first.chosen))
+            ? idle && !book.moves.length && button(text, () => send("library", "train | " + book.name + "=" + first.chosen))
             : idle && Object.assign(act(key, text, book.name), { disabled: key === "copy" && book.poor }))));
       }), "The shelves are empty."))), nearby];
 }
@@ -990,7 +994,12 @@ function greatDay(free) {
 }
 
 /** What the next level lets the character choose: an art, and at some levels a school of their path, an insight or a higher score, a form of what their path brings, or an art of theirs that a Dao raises. */
-function reaching({ level, arts, many, schools, scores, insights, versions: rows, forms, raised }) {
+function reaching({ level, arts, study = [], many, schools, scores, insights, versions: rows, forms, raised }) {
+  const pages = study.map(one => el("label", { className: "tick" }, el("input", { type: "checkbox", value: one.id, onchange: () => {
+    const full = chosen().length === 3;
+    for (const label of pages) label.firstChild.disabled = full && !label.firstChild.checked;
+  }}), one.name + " · " + one.line));
+  const chosen = () => pages.filter(label => label.firstChild.checked).map(label => label.firstChild.value);
   const picks = Array.from({ length: many }, (_, at) => ({ art: pick(at ? "And one that has waited" : "The art it opens", [], () => fits()), of: pick("Of these, yours", []) })), walks = versions(rows, () => fits());
   const shapes = forms.map(one => ({ id: one.id, of: pick(`${one.name}, for good`, one.options.map(each => ({ key: each.id, name: each.name, means: each.text }))) })), high = pick("The Immortal Art you raise", raised.map(one => priced(one)));
   const which = pick("With", []), school = pick("Your school", schools.map(one => ({ key: one.id, name: one.name, means: `${one.about}\n\n${one.text}` })));
@@ -1006,8 +1015,8 @@ function reaching({ level, arts, many, schools, scores, insights, versions: rows
     walks.fill(Object.keys(rows), picks.map(({ art }) => art.chosen));
   }
   ability(); fits();
-  return { all: [...many ? picks.flatMap(({ art, of }) => [art, of]) : [el("p", {}, level > view.you.level ? "Your Ways have no art left for this level. It waits until you have come across another Way." : "This path is catching up with a higher one of yours, and a level like that brings no new art.")], walks.all, ...shapes.map(one => one.of), high, school, more, which],
-    text: (form = "") => [picks.map(({ art, of }) => `${art.chosen}=${of.chosen}`).join(" "), school.chosen, ...which.chosen ? [more.chosen, which.chosen] : ["", more.chosen], form, walks.text(), shapes.map(({ id, of }) => `${id}=${of.chosen}`).join(" "), high.chosen].join(" | ") };
+  return { all: [...many ? picks.flatMap(({ art, of }) => [art, of]) : [el("p", {}, level > view.you.level ? "Your Ways have no art left for this level. It waits until you have come across another Way." : "This path is catching up with a higher one of yours, and a level like that brings no new art.")], ...pages.length ? [el("p", {}, "Up to three techniques from your books, each in the place of an art you could practise"), ...pages] : [], walks.all, ...shapes.map(one => one.of), high, school, more, which],
+    text: (form = "") => [picks.map(({ art, of }) => `${art.chosen}=${of.chosen}`).join(" "), school.chosen, ...which.chosen ? [more.chosen, which.chosen] : ["", more.chosen], form, walks.text(), shapes.map(({ id, of }) => `${id}=${of.chosen}`).join(" "), high.chosen, chosen().join(" ")].join(" | ") };
 }
 
 const lines = text => text.split("\n").filter(Boolean).map(line => el("p", {}, line));
@@ -1053,20 +1062,28 @@ function sketch({ design, lines: does, cost, dc, days: takes, price, unit, cores
 
 const long = takes => !takes ? "some days" : takes === 1 ? "a day" : `${takes} days`;
 
+/** The techniques of a book: what each does, what it is made of, and how far one has come with it. */
+function techniques(moves, ready, learn) {
+  return moves.map(move => el("div", { className: "entry" }, el("p", {}, el("strong", {}, move.name), " · " + move.made), el("p", {}, move.says),
+    move.learned || move.missing ? el("p", { className: "muted" }, move.learned ? "You have learned it." : "It is on the missing leaves.") : ready && button("Study it", () => learn(move.key))));
+}
+
 /** A book that somebody carries: what it teaches, in what state it is, and what it takes to learn from it. */
 function book(one, idle) {
-  const { look, mend, seal, study, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each))));
+  const { look, mend, seal, moves, read, study, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each))));
   const small = text => el("p", { className: "muted" }, text), can = (ready, text, act) => Object.assign(button(text, act), { disabled: !ready });
   return el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure), ...taught ? method(taught) : [],
     mend && small(mend.here ? `The missing leaves are somewhere in this city. Finding them takes three hours and ${mend.skill} against ${mend.dc}, and whoever has them wants ${mend.cost}.` : `The missing leaves are in ${mend.city}. Without them everything in it is harder to learn, and what one makes up for them can stay in the body.`),
     look && small(`Two hours and ${look.skill} against ${look.dc} show whether it is whole and true.`),
     small(shut || `Learning from it takes ${long(takes)}${dc && `, and Cultivation against ${dc}`}.${twice ? " You roll twice and keep the better one." : ""}${kind === "method" ? " Failing exhausts you." : ""}${look ? " If something is wrong with it, that comes out then, and it may hurt you." : ""}`),
+    ...techniques(moves, idle && !shut, key => send("train", one.name + "=" + key)),
     idle && !shut && first,
     el("div", { className: "act-row" }, idle && look && can(look.ready, look.ready ? "Look through it" : "Look again tomorrow", () => send("examine", one.name)),
       idle && seal && button(seal, () => send("examine", one.name)),
       idle && study && button("Listen to the founder", () => send("train", one.name)),
       idle && mend?.here && can(mend.can, mend.ready ? `Find the leaves, ${mend.cost}` : "Ask again tomorrow", () => send("mend", one.name)),
-      idle && !shut && button(wakes ? "Try to wake by it" : { art: "Learn it", way: "Open this Way", version: "Read it", method: "Go over to it" }[kind], () => send("train", `${one.name}=${first.chosen}`)),
+      idle && read && button("Read it · 2 hours", () => send("train", one.name)),
+      idle && !moves.length && !shut && button(wakes ? "Try to wake by it" : { art: "Learn it", way: "Open this Way", version: "Read it", method: "Go over to it" }[kind], () => send("train", `${one.name}=${first.chosen}`)),
       idle && view.standing?.buys?.[one.name] && button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)), button("More", () => open(one.id)))));
 }
 
@@ -1119,17 +1136,19 @@ function grows(idle) {
 
 /** Hours of cultivation: how many, where, and what to turn over meanwhile. */
 function sitting() {
-  const { left, hour, cave, chamber, watch, back, bonus, mulls, grove } = view.sits, { costs } = view.standing, qi = view.arts.pools.map(pool => pool.name).join(" and ");
+  const { left, hour, cave, chamber, watch, back, bonus, mulls, grove, practices } = view.sits, { costs } = view.standing, qi = view.arts.pools.map(pool => pool.name).join(" and ");
   if (!left) return el("section", { className: "group" }, el("h3", {}, "Cultivate"), el("p", { className: "muted" }, "You have cultivated for ten hours since you last slept. A body bears no more between two nights."));
   const form = same(`sit ${view.you.id} ${JSON.stringify(view.sits)}`, () => el("form", { className: "entry" },
     el("label", { htmlFor: "sitting" }, `For how many hours? You have ${left} left before you sleep.`), el("input", { id: "sitting", type: "number", min: 1, max: left, value: Math.min(left, 2), required: true, inputMode: "numeric" }),
-    grove ? el("label", {}, "How do you sit here, and what do you give?", el("input", { name: "deed", type: "text" })) : null,
+    Object.keys(practices).length ? el("label", {}, "What do you practise?", el("select", { name: "wheel", required: true },
+      Object.entries(practices).map(([wheel, work]) => el("option", { value: wheel }, work)))) : null,
+    grove ? el("label", {}, "What do you give here?", el("input", { name: "deed", type: "text" })) : null,
     mulls.length ? el("fieldset", {}, el("legend", {}, "What do you turn over meanwhile?"), mulls.map((one, index) => el("label", { className: "tick" }, el("input", { type: "radio", name: "mull", value: one.key, checked: !index }),
       el("span", {}, `You ${one.what}. `, el("span", { className: "muted" }, `${one.sat} of ${one.takes} hours, then Cultivation ${bonus < 0 ? "−" : "+"}${Math.abs(bonus)} against ${one.dc}, for ${one.die}.`))))) : null));
-  const sits = where => form.reportValidity() && send("cultivate", `${form.querySelector("#sitting").value} | ${form.querySelector(":checked")?.value || ""} | ${where}${grove ? ` | ${form.elements.deed.value}` : ""}`);
+  const sits = where => form.reportValidity() && send("cultivate", `${form.querySelector("#sitting").value} | ${form.querySelector("input:checked")?.value || ""} | ${where}${form.elements.wheel ? ` | ${form.elements.wheel.value}` : ""}${grove ? ` | ${form.elements.deed.value}` : ""}`);
   form.onsubmit = event => { event.preventDefault(); sits(""); };
   return el("section", { className: "group" }, el("h3", {}, "Cultivate"),
-    el("p", {}, `Every hour gathers ${hour} attainment${cave ? ` in ${the(cave)}, twice what it would elsewhere` : grove ? `, or ${2 * hour} if you do as the place asks` : hour > view.you.level ? ", " + (hour / view.you.level) + " times the usual amount" : ""}.${back ? ` Two hours bring back all your ${qi}, once between two nights.` : ""}`),
+    el("p", {}, `Every hour gathers ${hour} attainment${Object.keys(practices).length ? " through work" : ""}${cave ? ` in ${the(cave)}, twice what it would elsewhere` : grove ? `, or ${2 * hour} if you do as the place asks` : hour > view.you.level ? ", " + (hour / view.you.level) + " times the usual amount" : ""}.${back ? ` Two hours bring back all your ${qi}, once between two nights.` : ""}`),
     el("p", {}, (view.sits.site ? "+" + view.sits.site + " to a breakthrough here." : "No extra points on a breakthrough here.") + (view.sits.calm ? " Ten undisturbed hours give advantage." : chamber ? " A paid chamber doubles attainment and gives you quiet." : "")),
     watch ? el("p", { className: "at-odds" }, `Nobody keeps watch here. Perception or Survival against ${watch}, or something comes too near and the hours are lost. A friend at your side makes it easier.`) : null,
     el("p", { className: "muted" }, mulls.length ? "What you have lived through can become an insight: a die that is thrown with every breakthrough, for good." : "Nothing that you have lived through is waiting to be understood. A win over somebody as strong as you, a book, a teacher, a far place, a war or a loss can stay with you."),
@@ -1230,7 +1249,8 @@ function streets(free) {
 
 function here() {
   const all = view.known.filter(one => one.here), idle = upright(), free = idle && !view.standing?.errand;
-  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...streets(free), ...library(free), ...languages(free),
+  const town = [streets(free), library(free)];
+  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...(view.library.title ? town.reverse() : town).flat(), ...languages(free),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     free && view.stones?.at ? button(`Go to ${the(view.stones.at)}`, () => send("yard", "")) : null,
     group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
@@ -1370,9 +1390,9 @@ function map() {
   if (view.vast.rooms) return quarters(view.vast);
   const { roads, halls, cities, wilds, camps, springs, groves, veins, forbidden, crossings, stays, region, map: sheet, standing, you: { level, max_hp, trial } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => REALMS.filter(from => from <= level).length, busy = trial === "climbing" || !upright();
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
-  const sea = region.key === "ocean", desert = region.key === "desert", days = many => many === 1 ? "a day" : `${many} days`;
+  const sea = region.key === "ocean", desert = region.key === "desert", jungle = region.key === "jungle", days = many => many === 1 ? "a day" : `${many} days`;
   const ship = one => `By ship it takes ${days(one.days)}. ${one.poor ? "Work for your passage" : `The fare is ${one.fare}`}.`;
-  const set = (kind, one, near = one.plant ? "Take it" : one.riddle ? "Find out what opens it" : "Go in") => !one.days ? button(near, () => send(kind, one.title), "primary") : sea ? button(`Sail there, ${days(one.days)}`, () => send(kind, one.title), "primary") : el("div", { className: "ways" }, one.poor ? null : button(`Ride there, ${days(one.days)}`, () => send(kind, one.title), "primary"), button(`Walk there, ${days(one.walk)}`, () => send(kind, `${one.title}, on foot`), one.poor ? "primary" : "quiet"));
+  const set = (kind, one, near = one.plant ? "Take it" : one.riddle ? "Find out what opens it" : "Go in") => !one.days ? button(near, () => send(kind, one.title), "primary") : sea ? button(`Sail there, ${days(one.days)}`, () => send(kind, one.title), "primary") : el("div", { className: "ways" }, one.poor ? null : button(`${jungle ? "Paddle" : "Ride"} there, ${days(one.days)}`, () => send(kind, one.title), "primary"), button(`Walk there, ${days(one.walk)}`, () => send(kind, `${one.title}, on foot`), one.poor ? "primary" : "quiet"));
   if (abroad) {
     const ways = crossings.map(way => el("li", { className: "entry" }, el("strong", {}, way.name), el("p", {}, way.line), el("p", { className: "muted" }, `${way.days} days away, ${way.by}. The passage costs ${way.fare}${way.works ? ", and whoever has not got it works for it on the way" : ""}. What you are here counts for nothing there, and it waits for you until you come back.`),
       on || busy || stays ? null : button(way.title, () => send("cross", way.title))));
@@ -1380,7 +1400,7 @@ function map() {
       : el("p", {}, "You have never seen a map with all the lands on it. They are painted, and dear, and most of them are wrong."), stays && el("p", {}, stays), group("The other lands", ways)];
   }
   const about = el("section", { className: "group", id: "place" }), painted = new Set(sheet.painted);
-  const mark = one => el("button", { type: "button", title: painted.has(one.title) && sheet.charted ? "" : one.title, ariaLabel: one.level === undefined ? one.title : `${one.title}, level ${one.level}`, onclick: () => choose(one),
+  const mark = one => el("button", { type: "button", title: painted.has(one.title) && sheet.charted ? "" : one.plant?.name ?? one.title, ariaLabel: one.level === undefined ? one.title : `${one.title}, level ${one.level}`, onclick: () => choose(one),
     className: one.vast ? "stamp vast" : one.forbidden ? "stamp forbidden" : one.peace || one.grove || one.rich ? "stamp wild" : one.band ? "stamp" : one.bad ? "stamp wild" : one.level === undefined ? `city ${one.house ? "seat" : ""} ${one.here ? "here" : ""}` : `stamp ${one.plant ? "herb" : one.board ? "hall" : ""} ${realm(one.level) > realm(level) ? "over" : one.level > level ? "above" : ""}` }, one.vast ? "✦" : one.forbidden ? "禁" : one.peace ? "◈" : one.rich ? "泉" : one.grove ? "✳" : one.band ? "△" : one.bad ? "▲" : one.level ?? "");
   const stops = Array.from({ length: 24 }, () => el("i", { className: "stop" }));  // where a camp stands in the course of the year
   const every = [...cities, ...roads, ...halls, ...wilds, ...camps, ...springs, ...groves, ...veins, ...forbidden, ...view.vast.places], marks = new Map(every.map(one => [one, mark(one)]));
@@ -1396,7 +1416,7 @@ function map() {
       el("fieldset", {}, el("legend", {}, "What for?"), ["Look around", "Hunt", "Search", "Gather", "Lie in wait"].map((aim, index) => el("label", { className: "tick" }, el("input", { type: "radio", name: "aim", value: aim.toLowerCase(), checked: !index }), aim)))));
     const enter = () => form.reportValidity() && send("roam", `${one.title} for ${form.querySelector("#stay").value} days to ${form.querySelector(":checked").value}`);
     form.onsubmit = event => { event.preventDefault(); enter(); };
-    return [el("p", {}, one.here ? "You are here." : sea ? ship(one) : `The way there: ${one.by}. ${one.poor ? `On foot it is ${days(one.walk)}, and ${desert ? "camels" : "horses"} cost more than you have` : `${desert ? "Camels" : "Fresh horses and boats"} take ${days(one.days)} and cost ${one.fare}`}.`), el("p", {}, one.said), el("p", {}, one.live), el("p", { className: "muted" }, `Danger ${one.bad} of 5: ${one.how}.`), ...one.near.map(text => el("p", {}, text)),
+    return [el("p", {}, one.here ? "You are here." : sea ? ship(one) : `The way there: ${one.by}. ${one.poor ? `On foot it is ${days(one.walk)}, and ${jungle ? "dugouts" : desert ? "camels" : "horses"} cost more than you have` : `${jungle ? "Dugouts" : desert ? "Camels" : "Fresh horses and boats"} take ${days(one.days)} and cost ${one.fare}`}.`), el("p", {}, one.said), el("p", {}, one.live), el("p", { className: "muted" }, `Danger ${one.bad} of 5: ${one.how}.`), ...one.near.map(text => el("p", {}, text)),
       ...on || busy || !standing || stays ? [goes(one)] : [form, button("Go in", enter, "primary")]];
   };
   const hunts = one => {
@@ -1434,7 +1454,7 @@ function map() {
       one.veil !== null && el("p", {}, "Veil strength " + one.veil + ". " + one.hours + " hours left this season."), goes(one),
       one.here && !busy && !stays && el("div", { className: "act-row" }, view.seats.map(choice => button(choice, () => send("vein", choice))))] : one.forbidden ? [el("p", {}, one.said), one.gate && el("p", {}, one.gate), el("p", {}, `Outside ${one.town}.`),
       ...one.here ? [standing && !busy && !on && !stays && one.wait ? button("Wait until it opens", () => send("depth", "wait")) : one.enter && standing && !busy && !on && !stays ? button("Go in", () => send("errand", one.title), "primary") : goes(one)] : [...ways(one), on || !standing || stays ? goes(one) : null]] : one.grove ? [el("p", {}, `${one.km} km from ${one.town}: ${one.by}.`), goes(one)] : one.bad ? roam(one) : one.ways ? [...ways(one), ...tells(one), on || !standing || stays ? goes(one) : null] : [
-      one.here ? null : !one.days ? el("p", { className: "muted" }, "It lies right before you.") : el("p", { className: "muted" }, sea ? ship(one) : `The way there: ${one.by}. ${desert ? "Camels" : "Fresh horses and boats"} take ${days(one.days)} and cost ${one.fare}${one.plant || one.band || one.peace ? "" : ", there and back"}${one.poor ? ", which is more than you have" : ""}. On foot it is ${days(one.walk)}.`),
+      one.here ? null : !one.days ? el("p", { className: "muted" }, "It lies right before you.") : el("p", { className: "muted" }, sea ? ship(one) : `The way there: ${one.by}. ${jungle ? "Dugouts" : desert ? "Camels" : "Fresh horses and boats"} take ${days(one.days)} and cost ${one.fare}${one.plant || one.band || one.peace ? "" : ", there and back"}${one.poor ? ", which is more than you have" : ""}. On foot it is ${days(one.walk)}.`),
       ...tells(one), ...opens(one), ...one.beast ? hunts(one) : [], goes(one)];
     // A town and a place inside it share a pin at every zoom.
     const together = sheet.charted ? every.filter(other => other !== one && other.at[0] === one.at[0] && other.at[1] === one.at[1]) : [];
@@ -1453,6 +1473,7 @@ function cultivation(match) {
   const { ways, open, closed } = view.journal, small = text => text && el("p", { className: "muted" }, text), idle = calm();
   const entry = (one, ...more) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name)), el("p", {}, one.about), small(`${one.from}.`), ...more));
   return [group("Your Ways", ways.filter(match).map(one => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.version && `, ${one.version}`), small(one.open.length ? `Open to you now: ${one.open.join(", ")}.` : "Nothing more of it is open to you at your level."))))),
+    group("Manuals read", view.journal.books.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
     group("Scriptures read", view.journal.scriptures.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about), small(one.from)))),
     group("Jade tablets", view.journal.tablets.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name),
       small("In hand: " + (one.held.join(", ") || "none") + ". Learned: " + (one.learned.join(", ") || "none") + "."), ...one.clues.map(small)))),

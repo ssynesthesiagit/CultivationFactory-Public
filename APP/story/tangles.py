@@ -81,7 +81,7 @@ def _lay(world, land, day):
         ground = tale["ground"]
         if "~" in ground and land != "ocean":
             ground = ground - {"~"} | {"="}
-        spots = {t: atlas.stands(towns[t]["at"], start * DAY) for t in free}
+        spots = {t: atlas.position(world, towns[t], start * DAY) for t in free}
         def score(t):
             near = _ground(land, *country.cell(land, spots[t]))
             return len(ground.intersection(near)), sum(g in ground for g in near)

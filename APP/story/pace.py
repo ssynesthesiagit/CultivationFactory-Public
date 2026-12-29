@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, bands, book, cargo, cities, danger, dao, days, fight, forbidden, forming, great, hidden, inns, mind, mortal, mysteries, peoples, purse, roads, sect, signs, standing, tales, walls
+from . import atlas, bands, book, cargo, cities, danger, dao, days, fight, forbidden, forming, great, hidden, inns, jungle, mind, mortal, mysteries, peoples, purse, roads, sect, signs, standing, tales, walls
 from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -34,12 +34,12 @@ LEAVES = """You read what is going on around somebody in a story and what they d
 ASKS = re.compile(r"\?|\bask", re.I)
 NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit|meditate|cultivate|rooms?)\b.*?\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
 MORNING = re.compile(r"\b(?:(?P<stays>for|until|till) (?:the |next )*(?:morning|night|dawn)|in the morning|next (?:morning|day)|at (?:dawn|first light)|tomorrow)\b", re.I)
-SLEEPS = """You read what somebody in a story does next and answer one question: do they spend the night with it, asleep or waiting for the morning, YES or NO?
+SLEEPS = """You read what somebody in a story does next and answer one question: do they spend the night with it, asleep or only waiting for the morning, YES or NO? Whoever works or stands guard through the night does neither.
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
     ("I sleep until the bell", "YES"), ("I ask her where I can sleep tonight", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
     ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
-    ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO"),
+    ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO"), ("I take the job and keep watch on the boat till dawn", "NO"),
     ("I take the best room in the inn for the night", "YES"), ("In the morning I look for the carter", "YES"), ("I tell her that I will come back in the morning", "NO")))
 SEEKS = """You read what somebody in a story does next and answer one question: do they go now to the other one, who is somewhere else in the same town, YES or NO?
 
@@ -48,6 +48,7 @@ SEEKS = """You read what somebody in a story does next and answer one question: 
     ("Goro", "I tell the clerk what Goro said", "NO"), ("Bao Ren", "I run to Bao Ren as fast as I can and shout that they are coming", "YES"), ("Sun Ai", "I wait at the gate for Sun Ai", "NO"), ("Goro", "I wash the blood off at the well and think of Goro", "NO"),
     ("Lin Hua", "I meet Lin Hua at the river", "YES"), ("Goro", "I follow the man who asked about Goro", "NO"), ("Bao Ren", "I challenge Bao Ren to a bout", "YES"), ("Sun Ai", "I ask Sun Ai to come along to the ferry", "YES")))
 SITS = re.compile(r"\b(meditat|cultivat|circulat|gather)\w*\b", re.I)
+WORKS = re.compile(r"[^.!?]*\b(hours?|day|night|practi[cs]e|cultivat\w*)\b[^.!?]*[.!?]*", re.I)  # a Wheel turns at work, so all that they say of it is the practice
 MEDITATES = """You read what somebody in a story does next and answer one question: do they sit down now and cultivate or meditate, for an hour or longer, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
@@ -159,11 +160,21 @@ def seeks(friend: dict, words: str, ask) -> bool:
 
 def meditates(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words are hours of cultivation, and how many: two if they do not say. They turn over what their words are about, or else whatever they were at."""
-    if (not scene.leads or forbidden.inside(scene)) and standing.left(scene.actor) > 0 and SITS.search(words) and ask(MEDITATES, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+    if (scene.leads and not forbidden.inside(scene)) or standing.left(scene.actor) <= 0:
+        return
+    wheel = ""
+    if work := jungle.practices(scene, scene.actor):
+        if not WORKS.search(words):
+            return
+        choices = "\n".join(f"{key}: {what}" for key, what in work.items())
+        wheel = ask(jungle.WORK, f"{choices}\nWhat they do: {words}\nAnswer:", 'root ::= "NONE" | ' + " | ".join(f'"{key}"' for key in work))
+        if wheel == "NONE":
+            return
+    if wheel or SITS.search(words) and ask(MEDITATES, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
         said = re.search(rf"\b(\d+|{'|'.join(COUNT)}) hours?\b", words.lower())
         about, mulls = {*re.findall(r"\w{4,}", words.lower())}, scene.actor["data"].get("mulls", [])
         turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
-        return "cultivate", f"{standing.SITS if re.search(r"\b(all|whole|spend the) day\b", words.lower()) else max(1, int(COUNT.get(said[1], said[1]))) if said else 2} | {turns['key']}"
+        return "cultivate", f"{standing.SITS if re.search(r"\b(all|whole|spend the) day\b", words.lower()) else max(1, int(COUNT.get(said[1], said[1]))) if said else 2} | {turns['key']}" + (f" |  | {wheel}" if wheel else "")
 
 
 def rests(scene, words: str, ask, done) -> list:
@@ -173,7 +184,7 @@ def rests(scene, words: str, ask, done) -> list:
         spot = NIGHT.search(words) or MORNING.search(words)
         found.append((spot.start(), next((dawn.end() for dawn in MORNING.finditer(words, spot.start()) if not dawn["stays"]), spot.end()), deed))
     if "cultivate" not in done and (deed := meditates(scene, words, ask)):
-        found.append((*SITS.search(words).span(), deed))
+        found.append((*(SITS.search(words) or WORKS.search(words)).span(), deed))
     if not found:
         return [words]
     start, end, deed = min(found, key=lambda one: one[0])

@@ -29,7 +29,7 @@
   "known": "Learn to lead four hundred wagons pulled by six thousand oxen. You'll be chasing a city with three centuries' head start.",
   "creed": "We teach riders to dodge a spear at full gallop and take the horse with them. You'll learn to pass the power you gather in your body into your mount. One breath and the wind lifts you both clear. We practise on the move. Everything you own had better fit behind your saddle because we won't turn round for it.",
   "law": "Never sleep in the same spot two nights running. A hand's breadth sideways counts.",
-  "walks": {"Body Refining": 45, "Qi Cultivation": 51, "Spirit Awakening": 4},
+  "walks": {"Body Refining": 45, "Qi Cultivation": 51, "Spirit Awakening": 4, "Chakra": 0},
   "beasts": 6,
   "paths": {},
   "power": "qi, the breath in all things, which a body can be woken to; whoever has it is stronger than ten who have not, and everything on the Steppe turns on it",

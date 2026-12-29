@@ -1,0 +1,1739 @@
+{
+  "key": "jungle",
+  "name": "Jungle of the Seven Wheels",
+  "native": "Satavana",
+  "hanzi": "七輪林",
+  "line": "The river took your house in the night. An old woman on an elephant hands you a spoon and asks how many people you can feed.",
+  "tribe": "people",
+  "tribes": [
+    "groves and lodges",
+    "village families"
+  ],
+  "script": "Old Sutra script",
+  "speech": [
+    "Jambu speech",
+    "Hand-sign of the deaf"
+  ],
+  "learned": "Canal dialect",
+  "looks": "Tianxia in the southern rains, steep roofs of folded banana leaves, red silt, blue tattoos, black tree roots as thick as walls, elephants in the doorways and white egrets on their backs",
+  "map": {
+    "size": [
+      1200,
+      1400
+    ],
+    "scale": 5.45,
+    "world": [
+      42.6,
+      78.4
+    ],
+    "peril": 0.05,
+    "painted": [],
+    "home": [
+      48,
+      57
+    ],
+    "town": "Reed Bend",
+    "lost": {},
+    "sheet": {
+      "name": "Painted Map of the Seven Wheels",
+      "value_gt": 40,
+      "text": "Red rivers fork across beaten bark. Three lines of tiny footprints run from dry ground to higher ground. A seam of scarlet thread goes all the way round the edge."
+    },
+    "none": "Nima sells maps under the Pole Roof. Old Seli will lend hers for a trip to the wells if you take her washing. Get the turns from a guide.",
+    "by": "on foot and in a dugout with a guide who knows the knot in the guest's cord",
+    "works": "they poled the dugout over the shoals and carried it round the falls"
+  },
+  "walks": {
+    "Body Refining": 14,
+    "Qi Cultivation": 1,
+    "Spirit Awakening": 5,
+    "Chakra": 80
+  },
+  "beasts": 10,
+  "paths": {
+    "Body Refining": "People make room at the head of the carrying pole and save the thick end of the meat for you.",
+    "Qi Cultivation": "They find it very funny that anyone would sit still to grow strong.",
+    "Spirit Awakening": "They leave a second place at the fire and watch to see who takes it.",
+    "Chakra": "A porter offers you the other end of the pole. A child puts a finger on your wrist to feel the change."
+  },
+  "sect": "Small Fig Grove",
+  "order": "Heart Grove",
+  "size": "small",
+  "known": "They take in children nobody can feed. Even the elephant makes room at supper.",
+  "creed": "Our youngest came in a fishing basket. Her father comes to eat here too when the river is bad. Learn to feel another pulse under your thumb. When it grows faint you will know who needs the next spoonful.",
+  "law": "Feed everyone under the roof before you put the pot away.",
+  "power": "chakra, the life a body keeps from a meal, a hunt, a dance or a night spent crying. A porter stands waist deep in running water while an ox slides past",
+  "money": "A gold tael (GT) buys ten silver taels (ST) or a hundred copper cash (CC). A family lives on 5 CC a day. In the east a lump of salt can hire a boat.",
+  "reigns": [
+    "Two Harvests",
+    "High Grass",
+    "Safe Crossing",
+    "First Thunder",
+    "Full Wells",
+    "Long Peace",
+    "Clear Rivers",
+    "Green Hills",
+    "Heavy Fruit",
+    "Quiet Hunt",
+    "Seven Voices",
+    "New Shoots"
+  ],
+  "stones": {
+    "at": "The Split Block",
+    "keeper": "Bora",
+    "listener": "Eri"
+  },
+  "quirks": [
+    "looks at a throat before a face",
+    "taps a rhythm on the bowl",
+    "smells the rain on a leaf",
+    "feels a wrist in greeting",
+    "squats on the dry end of a bench",
+    "eats the stalks first",
+    "checks the rafters for snakes",
+    "ties up a sleeve to remember a promise",
+    "keeps count on a string of pips",
+    "moves a seat into the path of a breeze"
+  ],
+  "wants": [
+    "needs a dry mat for a relative",
+    "wants a share of a tree above the flood",
+    "means to hear a promise sung again",
+    "needs somebody to cut a new paddle",
+    "has a sick elephant to get across the river",
+    "is hunting for a pot with a family name on it",
+    "wants a buyer for a bitter cure",
+    "needs to learn the way to a funeral",
+    "wants a debt reckoned in grain",
+    "hopes to get a sister home from the Bazaar"
+  ],
+  "start": "The Dry Shelf",
+  "gate": "The Fig Steps",
+  "host": "Old Seli, a lean woman of eighty with one foot on an elephant's knee",
+  "starts": {
+    "trial": "At Reed Bend you scraped by on millet and little fish. Last night the bank fell in and the river took the house, the traps and the millet. Old Seli hands you a spoon from her elephant's back. Get supper across to the Small Fig Grove. Find your first Wheel on the way and learn when to stop.",
+    "road": "The river took the hut where you scraped a living by the traps. Old Seli gives you a spoon and a lift on her elephant to the road. Your first Wheel turns as you pick up a stranger's load.",
+    "town": "One night took the house, the millet and the traps. Old Seli lifts you onto her elephant and hands you a spoon. The Root Village has a pot to fill and work for anyone who can stay on their feet."
+  },
+  "trial": {
+    "is": "carrying supper across a flooded Root Village. Old Seli offers a choice. Stand in the current and feel your heels settle, taste the stew and feel your belly heat, or let yourself cry for home and feel the tide go out. Follow the first Wheel you feel. Feed the far bank and keep enough sense to put down the spoon",
+    "words": "spoon|feed|carry|supper|cross|trial|wheel|pot",
+    "begins": "Old Seli tips {name}'s spoon over. Scratched underneath is the number of mouths at the grove yesterday. She points to a fresh row of sleeping mats. Her elephant Mudi offers an ear to hold.",
+    "dice": "BODY",
+    "left": [
+      "the spoon still dry",
+      "the pot packed for the crossing",
+      "one foot in the flood",
+      "the far bank underfoot",
+      "the last leaf plate full",
+      "a spoon washed clean"
+    ],
+    "count": "Supper is under way, with {left}.",
+    "along": {
+      "lot": "The Pots",
+      "count": 1,
+      "is": "The whole way {name} has {along}. Keep it in reach. Seli walks beside Mudi and lets the candidate choose what to do."
+    },
+    "end": "{host}, wipes the spoon on her skirt and wraps it in a fig leaf for {name}. Inside there is a dry mat beside a supper mate and a place in the first class",
+    "stages": [
+      {
+        "place": "The Broken Bank",
+        "hour": "dusk",
+        "events": 2,
+        "about": "Where the house stood there is open water. The smell of millet comes from the last fire. Seli feeds Mudi a pinch with her fingers.",
+        "work": "Count the mats. Pack enough supper. Seli puts a warm spoon in your hand and waits while you look at the water where home used to be. Taste the food, let the tears come or plant both feet and take the weight. Notice which feeling stays."
+      },
+      {
+        "place": "The Rope Ford",
+        "hour": "nightfall",
+        "events": 2,
+        "changes": true,
+        "about": "A low rope leads to the grove. Beside it a carrier stands like a post. Water is climbing his chin. His heels have sunk a hand deep.",
+        "work": "Cross with supper. Let one Wheel turn in the work. Root steadies a stance, Furnace turns the mouthful to heat, Water lets a sob rise and pass. Follow the candidate's own choice if another Wheel answers. The carrier has held too long. Get him to lift a foot before the river covers him."
+      },
+      {
+        "place": "The Last Mat",
+        "hour": "midnight",
+        "events": 2,
+        "about": "A row of open hands waits under the figs. The last hand belongs to the cook. He has eaten a whole pot and is scraping shavings off his spoon with his teeth.",
+        "work": "Share the meal and interrupt the cook's terrible hunger. Seli offers him a wrist to feel and asks him to count the people he knows. Show how the candidate lets the first feeling ease enough to notice another person. Put the spoon down when everyone has eaten."
+      }
+    ]
+  },
+  "standing": {
+    "refused": {
+      "is": "who brought the pot back from the flood and still wants a place at the grove",
+      "page": "At the last fire",
+      "errands": "ways",
+      "at": "The Dry Shelf"
+    },
+    "sectless": {
+      "is": "a free carrier with no grove to answer for them",
+      "page": "Village work",
+      "errands": "jobs",
+      "at": "The Pole Roof",
+      "clerk": "Nima",
+      "books": "The Leaf Stalls",
+      "chamber": "The Pool of Steps",
+      "mates": [
+        "Tiri",
+        "Olu",
+        "Renu"
+      ],
+      "bouts": {
+        "name": "The Long Load",
+        "at": "The Pole Roof",
+        "hour": 15,
+        "host": "Nima",
+        "comer": "a carrier off the ferry",
+        "about": "Two carriers shoulder the same pole and walk towards opposite doors. The first end outside wins.",
+        "between": "The carriers spend an hour with warm leaves over their shoulders"
+      },
+      "sale": {
+        "name": "What the River Left",
+        "at": "The Pole Roof",
+        "hour": 18,
+        "host": "Nima",
+        "comer": "a carrier off the ferry",
+        "about": "Call out the name of the owner and take it home to them. What nobody knows goes to the best offer."
+      }
+    },
+    "disciple": {
+      "is": "a Spoon Mate of the Small Fig Grove with a share in the common pot",
+      "wears": "a fig leaf folded round a wooden spoon",
+      "gives": "a wooden spoon, a dry mat beside a supper mate and a place in the first class",
+      "enters": "scratches another mark on the spoon and shows the new pair where to sleep",
+      "page": "Supper at the Small Fig Grove",
+      "errands": "duties",
+      "at": "The Eating Floor",
+      "clerk": "Piru",
+      "books": "The Leaf Loft",
+      "chamber": "The Pool of Steps",
+      "mat": "The High Beds",
+      "costs": {
+        "pill": 18,
+        "reading": 3,
+        "chamber": 16
+      },
+      "pay": {
+        "1": 8,
+        "2": 28,
+        "3": 85
+      },
+      "wants": [
+        "books",
+        "beasts"
+      ],
+      "bouts": {
+        "name": "One Dry Foot",
+        "at": "The Mud Ring",
+        "field": 8,
+        "hour": 14,
+        "host": "Ravi",
+        "comer": "a grove wrestler",
+        "healed": true,
+        "about": "Each stands with one foot on a dry brick. Make the other put a wet footprint on it.",
+        "between": "A healer works the mud out of every hurt and both are fit again in an hour"
+      },
+      "sale": {
+        "name": "The Full Loft",
+        "at": "The Eating Floor",
+        "hour": 17,
+        "host": "Piru",
+        "comer": "a grove wrestler",
+        "about": "People bid on the gifts a grown fosterling brought home. The first bid covers a week's suppers."
+      }
+    }
+  },
+  "crossings": {
+    "jambudvipa": {
+      "title": "Cross the thread to Jambudvipa",
+      "by": "on foot to Thread Market and by dugout under the red thread",
+      "work": "they carried the salt down the bank and baled out the dugout",
+      "about": "A guide unties the guest's knot at the last raft. Honey jars crowd the boat. At the first city landing a buyer pays for a whole valley with a handful of salt receipts.",
+      "sights": [
+        "a red thread brushes a paddle",
+        "a woman weighs a needle against a pip",
+        "a healer puts on long sleeves",
+        "a guard reads a debt aloud",
+        "a ferry takes on a coughing ox",
+        "the first stone wall rises above the trees"
+      ]
+    },
+    "empire": {
+      "title": "Go up the red river to the empire",
+      "by": "on a medicine barge up the red river past the Sun forts",
+      "work": "they hauled on the tow rope and kept the bark dry",
+      "about": "The watch unties the guest knot at Red Landing. At night paddles pass close to the barge. By day a Sun officer walks the bank and points to the trees he means to cut next year.",
+      "sights": [
+        "a sentry buys a leaf of venom",
+        "a nurse counts her salt",
+        "a red hull leaks through fresh lacquer",
+        "a painted hand reaches for the tow rope",
+        "a drummer takes off his uniform",
+        "a boat full of fruit slips under a chain"
+      ]
+    }
+  },
+  "returns": {
+    "jambudvipa": {
+      "title": "Take the dugout to the Jungle of the Seven Wheels",
+      "by": "by dugout to Thread Market and on foot with the guide who brings the guest's cord",
+      "work": "they poled through the reeds and carried a fever sling",
+      "about": "The boat stops outside the thread. The guide calls the guest by name and shows the knot sent by the host. A row of people walks everyone else back. The path to Reed Bend starts under the last raft.",
+      "sights": [
+        "a nurse steadies the sling",
+        "a red cord tightens in the rain",
+        "a basket of honey changes hands",
+        "a frog sits in a footprint",
+        "a drum answers from the trees",
+        "an elephant offers a knee"
+      ]
+    },
+    "empire": {
+      "title": "Go downriver to the Jungle of the Seven Wheels",
+      "by": "down the red river past the Sun forts to meet a guide at the thread",
+      "work": "they patched a salt barge and handed down the wet sacks",
+      "about": "The sentry insists that the whole river belongs to the Suns. At dusk he goes indoors. The guide waiting below Red Landing names the host who tied the knot and takes the guest ashore for Reed Bend.",
+      "sights": [
+        "a row of red shields dries on a wall",
+        "a boat slips past without a lamp",
+        "a guide holds up a knotted cord",
+        "a cook counts the salt sacks",
+        "a crocodile leaves the bank",
+        "fig leaves brush the roof of a hut"
+      ]
+    }
+  },
+  "hunters": [
+    "a salt buyer with a thumbprint on a leaf",
+    "a runner tracking a stolen drum by ear",
+    "a widow who recognised a spoon",
+    "a fort deserter with a price to earn",
+    "a hunter following the smell of cooked meat",
+    "a cousin who wants the family elephant back"
+  ],
+  "primer": [
+    "The jungle runs from the Serpent's Spine down to the salt coast. City buyers press from Jambudvipa in the west. The Sun forts move in from the east. The red river belongs to the Suns by day and to the clans after dark. A fever can finish a healthy visitor before the next fair.",
+    "At the red thread the guard looks at throat, breastbone and belly before face. Within the hour a row of neighbours walks anyone uninvited back to the last village. A knot sent by a host covers one guest and one load on the walk there and back. Ask again for another road. No lessons go with a visit.",
+    "Show chakra at work. A woman sings names till a whole river gets up to help. A hunter fasts three days beside a kill. A cook eats a bitter piece and sweats through his shirt. The first Wheel a person opens can turn too hard. Someone who goes on eating after the pot is empty needs help. Whoever drinks another person's life is hunted by every people together.",
+    "Whole places went missing in the First Ravening. On the Scar the earth still eats. A line of fresh shoots runs through the camps this morning. The pickers have packed. The salt buyers want a road through it. Six voices on the river have called for a meeting and everyone is listening for the seventh.",
+    "Reed Bend is a Root Village. People grow millet and trap fish. A family that cannot feed a child takes a mat to the Small Fig Grove and visits as often as it likes. Mother Luni eats last. Old Seli has an elephant called Mudi who comes into the kitchen backwards to keep her trunk out of trouble.",
+    "One night the bank goes and the candidate loses the little they had. Seli gives them a spoon and points across the water. Supper has to reach the grove. Let the player discover the first turn of a Wheel in the work and notice the danger when a man cannot stop.",
+    "The Fig Steps lead to the Eating Floor. A dry mat, a supper mate and a first lesson wait there. A spoon wrapped in a fig leaf gives its owner the right to lift the lid of any pot in the grove."
+  ],
+  "places": [
+    {
+      "name": "Reed Bend",
+      "about": "Millet dries in baskets above the roofs. The bank has fallen away and a row of front steps goes down into the river."
+    },
+    {
+      "name": "The Dry Shelf",
+      "in": "Reed Bend",
+      "about": "Flooded households share a shelf of rock with a fire at each end."
+    },
+    {
+      "name": "The Fig Steps",
+      "in": "Reed Bend",
+      "about": "Steps worn into one vast root go up to the grove. Mudi rests a knee against the bottom one."
+    },
+    {
+      "name": "The Pole Roof",
+      "in": "Reed Bend",
+      "about": "A carrier leaves a pole across two forks to show how much work they want."
+    },
+    {
+      "name": "The Leaf Stalls",
+      "in": "Reed Bend",
+      "about": "Pots, pickles and written leaves lie under a thatch that needs replacing."
+    },
+    {
+      "name": "The Split Block",
+      "in": "Reed Bend",
+      "about": "A stone block in two halves gives a clear note on one side and a dull one on the other."
+    },
+    {
+      "name": "The Pool of Steps",
+      "in": "Reed Bend",
+      "about": "Warm water covers a stair. People go down in pairs and come up breathing together."
+    },
+    {
+      "name": "The Trap Line",
+      "in": "Reed Bend",
+      "about": "Baskets tied to stakes lift a little each time a fish goes in."
+    },
+    {
+      "name": "The Rope Walk",
+      "in": "Reed Bend",
+      "about": "The rope makers stretch fibre across a dry channel between showers."
+    },
+    {
+      "name": "Small Fig Grove",
+      "about": "A ring of figs holds up a roof big enough for every mat in the village."
+    },
+    {
+      "name": "The Eating Floor",
+      "in": "Small Fig Grove",
+      "about": "A fresh leaf marks each place. Empty bowls stand in a row by the clerk."
+    },
+    {
+      "name": "The Leaf Loft",
+      "in": "Small Fig Grove",
+      "about": "Palm leaves hang in bundles by household. The oldest lists begin with an elephant."
+    },
+    {
+      "name": "The High Beds",
+      "in": "Small Fig Grove",
+      "about": "Two mats fit between each pair of posts. A spoon on a pillow saves a place."
+    },
+    {
+      "name": "The Pot Shed",
+      "in": "Small Fig Grove",
+      "about": "A low stove lets the smallest cook see into the pot."
+    },
+    {
+      "name": "The Mud Ring",
+      "in": "Small Fig Grove",
+      "about": "Two dry bricks stand in a circle of mud churned smooth by feet."
+    },
+    {
+      "name": "The Fallen Bank",
+      "about": "An intact kitchen wall slides down a layer of red clay."
+    },
+    {
+      "name": "The Egret Trees",
+      "about": "The white birds all face the same hole in the leaves."
+    },
+    {
+      "name": "The Old Firing Ground",
+      "about": "Black bowls stand open to the rain in a clearing full of thorns."
+    },
+    {
+      "name": "The Narrow Gut",
+      "about": "Two creeks meet under a fallen tree. A canoe is pinned against the trunk."
+    }
+  ],
+  "people": [
+    {
+      "name": "Old Seli",
+      "at": "The Fig Steps",
+      "about": "A woman of 80 with blue tattoos and one bare foot on an elephant's knee.",
+      "hidden": "She knew the bank would fall. She spent the night carrying people out and left her own house till last."
+    },
+    {
+      "name": "Piru",
+      "at": "The Eating Floor",
+      "about": "A man of 34 who counts with clean pebbles.",
+      "hidden": "His last three pebbles stand for deserters sleeping in the trap shed."
+    },
+    {
+      "name": "Aunt Bela",
+      "at": "The Eating Floor",
+      "about": "A woman of 66 with a scar across one palm.",
+      "hidden": "She gave the grove its law after her hungry brother stole a pot."
+    },
+    {
+      "name": "Ravi",
+      "at": "The Mud Ring",
+      "about": "A man of 47 with mud dry to the knee.",
+      "hidden": "He spent a flood standing in one place and still wakes with his feet clenched."
+    },
+    {
+      "name": "Esu",
+      "at": "The Pot Shed",
+      "about": "A man of 52 who sings each ingredient as it goes in.",
+      "hidden": "He once ate a day's provisions alone. He counts on his pupils to stop him."
+    },
+    {
+      "name": "Nima",
+      "at": "The Pole Roof",
+      "about": "A woman of 39 who balances a pole on one finger.",
+      "hidden": "She knows which houses have empty lofts and makes their owners take in guests."
+    },
+    {
+      "name": "Tiri",
+      "at": "The Pole Roof",
+      "about": "A girl of 17 with a painted carrying pole.",
+      "hidden": "She wants to take the entrance trial at the Falling School."
+    },
+    {
+      "name": "Olu",
+      "at": "The Pole Roof",
+      "about": "A man of 26 with a crooked smile.",
+      "hidden": "He still draws a soldier's pay at Red Landing."
+    },
+    {
+      "name": "Renu",
+      "at": "The Pole Roof",
+      "about": "A woman of 33 who can walk on her hands.",
+      "hidden": "A tiger follows her to collect a debt."
+    },
+    {
+      "name": "Bora",
+      "at": "The Split Block",
+      "about": "A man of 57 with a bag of sharp flakes.",
+      "hidden": "He kept half a stone that cried out at the first cut."
+    },
+    {
+      "name": "Eri",
+      "at": "The Split Block",
+      "about": "A woman of 62 who rests her chin on the block.",
+      "hidden": "She can hear a second market under the first."
+    },
+    {
+      "name": "Sadu",
+      "at": "The Trap Line",
+      "about": "A man of 73 who walks along the stakes.",
+      "hidden": "One trap is a letter box for a river spirit."
+    },
+    {
+      "name": "Uma",
+      "at": "The High Beds",
+      "about": "A girl of 16 who patches mats with green strips.",
+      "hidden": "She knows where Seli's house fetched up and wants help to raise it."
+    },
+    {
+      "name": "Dilu",
+      "at": "The High Beds",
+      "about": "A youth of 18 with a loud voice and soft feet.",
+      "hidden": "He gets up early to cook for the man who sent him here."
+    },
+    {
+      "name": "Hema",
+      "at": "The Rope Walk",
+      "about": "A woman of 45 with a silver thumb guard.",
+      "hidden": "She has woven a letter into the ferry rope."
+    },
+    {
+      "name": "Jori",
+      "at": "The Leaf Stalls",
+      "about": "A man of 29 who folds leaves into little birds.",
+      "hidden": "A city buyer pays him to mark the stalls with good medicine."
+    }
+  ],
+  "factions": [
+    {
+      "name": "Small Fig Grove",
+      "about": "Every household contributes to supper. Some want to start counting what their neighbours put in."
+    },
+    {
+      "name": "The Pole Carriers",
+      "about": "Nima's crews take the news across the flood before they carry goods."
+    },
+    {
+      "name": "The Salt Buyers",
+      "about": "Their receipts have taken whole valleys out of village hands."
+    },
+    {
+      "name": "The Sun Barges",
+      "about": "They carry axes upriver and come back with medicine and wounded men."
+    }
+  ],
+  "year": [
+    {
+      "name": "Seed Count",
+      "about": "Households lay seed on mats and pick out the swollen grains.",
+      "skies": [
+        "a warm wind",
+        "a veil of river mist | mist",
+        "bright heat on the bank"
+      ]
+    },
+    {
+      "name": "First Digging",
+      "about": "The oldest digger takes the first furrow and gets a lift home.",
+      "skies": [
+        "hot and still",
+        "a scattering of drops | rain",
+        "a pale sky"
+      ]
+    },
+    {
+      "name": "Honey Fair",
+      "about": "The first rafts take comb to the thread.",
+      "skies": [
+        "clear above the trees",
+        "a dark hill of cloud",
+        "a damp breeze"
+      ]
+    },
+    {
+      "name": "Dry Pots",
+      "about": "Pots go into the sun to show up the cracks.",
+      "skies": [
+        "fierce sun",
+        "a red haze",
+        "still heat"
+      ]
+    },
+    {
+      "name": "Cat Walk",
+      "about": "Hunters leave the last pools to the big cats.",
+      "skies": [
+        "distant thunder",
+        "a hard blue sky",
+        "wind full of dust"
+      ]
+    },
+    {
+      "name": "First Drop",
+      "about": "The first rain belongs to the people working on the roofs.",
+      "skies": [
+        "a short shower | rain",
+        "black banks of cloud",
+        "warm rain | rain"
+      ]
+    },
+    {
+      "name": "Loose Fibre",
+      "about": "Everyone tests the ferry ropes before the rise.",
+      "skies": [
+        "a low mist | mist",
+        "sheets of water | rain",
+        "a sharp wind"
+      ]
+    },
+    {
+      "name": "Frog Song",
+      "about": "The pepper sellers give up calling prices and hold up fingers.",
+      "skies": [
+        "steady rain | rain",
+        "a hot green dusk",
+        "broken cloud"
+      ]
+    },
+    {
+      "name": "High Mats",
+      "about": "The beds go up into the trees.",
+      "skies": [
+        "rolling thunder | storm",
+        "a wall of rain | rain",
+        "cloud at roof height | mist"
+      ]
+    },
+    {
+      "name": "Branch Roads",
+      "about": "People visit by rope and leave boats tied to the rafters.",
+      "skies": [
+        "a gale | storm",
+        "a soft drizzle | rain",
+        "one patch of blue"
+      ]
+    },
+    {
+      "name": "Deep Fish",
+      "about": "Fish from the bottom of the river come into the traps.",
+      "skies": [
+        "brown spray | rain",
+        "a little sun",
+        "a rumble from the hills | storm"
+      ]
+    },
+    {
+      "name": "Last Rise",
+      "about": "The watch puts a fresh notch in the flood pole.",
+      "skies": [
+        "a crooked line of lightning | storm",
+        "hot rain | rain",
+        "thick mist | mist"
+      ]
+    },
+    {
+      "name": "New Islands",
+      "about": "The first family to plant a stake may sow the new silt.",
+      "skies": [
+        "sun between showers",
+        "a sea breeze",
+        "brief rain | rain"
+      ]
+    },
+    {
+      "name": "House Hunt",
+      "about": "Boats go out to find missing walls and doors.",
+      "skies": [
+        "a white morning | mist",
+        "a warm breeze",
+        "a sudden shower | rain"
+      ]
+    },
+    {
+      "name": "Second Sowing",
+      "about": "Millet goes in where the flood left mud.",
+      "skies": [
+        "grey and cool",
+        "light rain | rain",
+        "a bright noon"
+      ]
+    },
+    {
+      "name": "Green Feast",
+      "about": "The first shoots go into a pot big enough to bathe in.",
+      "skies": [
+        "a thin haze",
+        "wind off the hills",
+        "clear and warm"
+      ]
+    },
+    {
+      "name": "Needle Fair",
+      "about": "The second trade at the thread buys needles for the year's mending.",
+      "skies": [
+        "a fresh breeze",
+        "a red sunset",
+        "a still morning"
+      ]
+    },
+    {
+      "name": "Ash Walk",
+      "about": "The herds carry home the ashes of travellers.",
+      "skies": [
+        "a high white sky",
+        "mist in the hollows | mist",
+        "a cold wind"
+      ]
+    },
+    {
+      "name": "Long Voices",
+      "about": "The drums repeat the year's promises from bank to bank.",
+      "skies": [
+        "clear air",
+        "a low moon",
+        "a cool morning"
+      ]
+    },
+    {
+      "name": "New Thatch",
+      "about": "Each household puts a roof on the house next door.",
+      "skies": [
+        "a warm noon",
+        "a stiff wind",
+        "a still blue sky"
+      ]
+    },
+    {
+      "name": "Tracks",
+      "about": "Hunters lay out the year's first kill for three days.",
+      "skies": [
+        "a hard sun",
+        "cloud on the ridge",
+        "a dry breeze"
+      ]
+    },
+    {
+      "name": "Full Granary",
+      "about": "The grove takes its share in full bowls.",
+      "skies": [
+        "hot dust",
+        "a bright dawn",
+        "a soft wind"
+      ]
+    },
+    {
+      "name": "Dry Crossing",
+      "about": "The ferry family takes a holiday while people wade.",
+      "skies": [
+        "a copper sky",
+        "a clear evening",
+        "a thin mist | mist"
+      ]
+    },
+    {
+      "name": "Last Meal",
+      "about": "Every house asks one person it quarrelled with to supper.",
+      "skies": [
+        "still and close",
+        "a warm night",
+        "clouds over the pass"
+      ]
+    }
+  ],
+  "wakings": [
+    "{name} slipped into a fish trap and came up with the catch. Sadu has cut the cane away and is waiting for a cough.",
+    "The river took the house out from under {name}. Seli has a foot on the last bit of floor and a hand on a cold wrist.",
+    "A fever took {name} in the night. The neighbours have come to carry the mat away and one end has begun to shake.",
+    "{name} took a bite of a fruit the birds left alone. Esu is putting a spoon between the teeth.",
+    "A rope parted under {name}. Mudi found the body and is blowing warm air into its face.",
+    "{name} stood in the path of a fleeing herd. The dust has settled and a woman is asking for a mirror to test for breath.",
+    "A snake slept in the basket {name} put on. A midwife is untying a blue cord above the bite.",
+    "{name} went to fetch water and the bank came down. Two diggers have reached a hand and are arguing over whose it is.",
+    "A broken limb brought {name} down with a load of honey. A man is wiping wax off both eyelids.",
+    "{name} went into a smoking hut for the last sack of seed. A woman has laid the body on the sack and gone for help."
+  ],
+  "corners": [
+    "A little shop sells dry ends of rope by the finger.",
+    "A woman hires out the shade of her elephant.",
+    "Two brothers split a fish along a line drawn by their mother.",
+    "The barber works on a stool above the flood.",
+    "A chicken sits on a nest in a hanging pot.",
+    "The best seat for the drums is under the floor.",
+    "A mat maker has woven her husband's debt into the border.",
+    "A cook keeps the sour pot far from the sweet one.",
+    "A tiger has left one clean print in the drying clay.",
+    "Three men are trying to lift a hat full of rain.",
+    "A line of spoons points to the house serving supper.",
+    "A family dries its papers on the back of a sleeping ox.",
+    "A widow paints a doorway on the wall she has left.",
+    "A dog earns its meals by finding lost sandals.",
+    "A boat under repair serves as a bed.",
+    "The last trap in the row holds a bunch of flowers."
+  ],
+  "wayside": [
+    "A traveller has hung a dry shirt at the start of a ford.",
+    "A drum rests on two stumps with a fresh stick beside it.",
+    "An old woman leads six pack goats over a sleeping snake.",
+    "A hunter has taken the thorns out of one side of a bush.",
+    "The footprints of a cat end at a ladder.",
+    "A fever sling swings empty above the path.",
+    "A white bird calls out the ferry price.",
+    "A broken wheel of red wood serves as a table.",
+    "A finger of new grass runs across the road and back.",
+    "A tree has grown round a set of clay steps.",
+    "A cook waits beside a fire for a pot to arrive.",
+    "Someone has sewn the split in a living trunk."
+  ],
+  "goings": [
+    "a cook is chasing a dog with a ladle",
+    "an elephant tries to back through a narrow door",
+    "a buyer rubs wet salt into a cloth",
+    "two sisters disagree over a cure for hiccups",
+    "a boy of fourteen holds a fishing contest in a ditch",
+    "a drummer waits for a frog to finish",
+    "somebody calls for the owner of a floating bed",
+    "a carpenter measures a living tree for a room",
+    "a runner takes a second breath and starts shouting again",
+    "a man offers a pair of dry feet for hire",
+    "a midwife sends the whole queue home",
+    "a potter listens to a jar",
+    "an old hunter hides a shaking hand",
+    "a woman leads a tame deer away from the meat stall"
+  ],
+  "newcomers": [
+    "The Dry Shelf | A farmer who arrived sitting on his door",
+    "The Dry Shelf | A woman with a fish in each pocket",
+    "The Pole Roof | A carrier looking for work on dry land",
+    "The Pole Roof | A buyer with a pole too short for the scales",
+    "The Leaf Stalls | A city doctor trying to buy a recipe",
+    "The Leaf Stalls | A needle seller with a coat full of holes",
+    "The Split Block | A digger with a stone wrapped in hair",
+    "The Trap Line | A fisher following a trail of empty baskets",
+    "The Trap Line | A naga woman looking for her ferry",
+    "The Rope Walk | A sailor learning to work on land",
+    "The Fig Steps | A man carrying a mat for his niece",
+    "The High Beds | A pupil with a brand new spoon",
+    "The Pot Shed | A cook with a promise to feed fifty",
+    "The Mud Ring | A wrestler with very clean feet",
+    "The Eating Floor | A drummer asking for the seat of a dead man"
+  ],
+  "names": {
+    "houses": [
+      [
+        "Vanakar",
+        "वणकर",
+        "weaver"
+      ],
+      [
+        "Kumbhar",
+        "कुम्भार",
+        "potter"
+      ],
+      [
+        "Lohana",
+        "लोहाणा",
+        "iron people"
+      ],
+      [
+        "Sonar",
+        "सोनार",
+        "goldsmith"
+      ],
+      [
+        "Navik",
+        "नाविक",
+        "boatman"
+      ],
+      [
+        "Malakar",
+        "मालाकार",
+        "garland maker"
+      ],
+      [
+        "Telikar",
+        "तेलिकर",
+        "oil presser"
+      ],
+      [
+        "Patwari",
+        "पटवारी",
+        "keeper of the field book"
+      ],
+      [
+        "Ghatage",
+        "घाटगे",
+        "of the river steps"
+      ],
+      [
+        "Nadkar",
+        "नदकर",
+        "river bank"
+      ],
+      [
+        "Pipalkot",
+        "पिपलकोट",
+        "fort of the fig tree"
+      ],
+      [
+        "Ambadi",
+        "अंबाडी",
+        "mango grove"
+      ],
+      [
+        "Tadvani",
+        "ताडवनी",
+        "palm wood"
+      ],
+      [
+        "Kelkar",
+        "केळकर",
+        "banana garden"
+      ],
+      [
+        "Nimgaon",
+        "निमगाव",
+        "neem village"
+      ],
+      [
+        "Bhorkar",
+        "भोरकर",
+        "of the dawn"
+      ],
+      [
+        "Jangade",
+        "जांगडे",
+        "catamaran"
+      ],
+      [
+        "Sagare",
+        "सागरे",
+        "sea"
+      ],
+      [
+        "Dongre",
+        "डोंगरे",
+        "hill"
+      ],
+      [
+        "Khadake",
+        "खडके",
+        "bare rock"
+      ],
+      [
+        "Kavathe",
+        "कवठे",
+        "wood apple"
+      ],
+      [
+        "Pathare",
+        "पाथरे",
+        "stone floor"
+      ],
+      [
+        "Gavali",
+        "गवळी",
+        "cowherd"
+      ],
+      [
+        "Mahout",
+        "महावत",
+        "elephant driver"
+      ],
+      [
+        "Dhangar",
+        "धनगर",
+        "shepherd"
+      ],
+      [
+        "Mitkar",
+        "मिठकर",
+        "salt maker"
+      ],
+      [
+        "Chandane",
+        "चांदणे",
+        "starlight"
+      ],
+      [
+        "Savale",
+        "सावळे",
+        "dusk coloured"
+      ],
+      [
+        "Tambade",
+        "तांबडे",
+        "red earth"
+      ],
+      [
+        "Pandhare",
+        "पांढरे",
+        "white"
+      ],
+      [
+        "Nilange",
+        "निलंगे",
+        "blue"
+      ],
+      [
+        "Halade",
+        "हळदे",
+        "turmeric"
+      ],
+      [
+        "Kesare",
+        "केसरे",
+        "saffron"
+      ],
+      [
+        "Mirekar",
+        "मिरेकर",
+        "pepper seller"
+      ],
+      [
+        "Jirange",
+        "जिरंगे",
+        "cumin"
+      ],
+      [
+        "Tilekar",
+        "टिळेकर",
+        "sesame field"
+      ],
+      [
+        "Varute",
+        "वरुटे",
+        "grinding stone"
+      ],
+      [
+        "Ukhale",
+        "उखळे",
+        "mortar"
+      ],
+      [
+        "Supekar",
+        "सुपेकर",
+        "winnowing basket"
+      ],
+      [
+        "Madake",
+        "मडके",
+        "clay jar"
+      ],
+      [
+        "Divekar",
+        "दिवेकर",
+        "lamp keeper"
+      ],
+      [
+        "Vatikar",
+        "वातीकर",
+        "wick maker"
+      ],
+      [
+        "Ghantage",
+        "घंटागे",
+        "bell"
+      ],
+      [
+        "Dholake",
+        "ढोलके",
+        "small drum"
+      ],
+      [
+        "Bansode",
+        "बनसोडे",
+        "bamboo"
+      ],
+      [
+        "Pankhade",
+        "पंखाडे",
+        "fan"
+      ],
+      [
+        "Chhatre",
+        "छत्रे",
+        "parasol"
+      ],
+      [
+        "Palkhede",
+        "पालखेडे",
+        "litter village"
+      ],
+      [
+        "Rathade",
+        "राठडे",
+        "chariot road"
+      ],
+      [
+        "Setukar",
+        "सेतुकर",
+        "bridge builder"
+      ],
+      [
+        "Vesikar",
+        "वेशीकर",
+        "of the town gate"
+      ],
+      [
+        "Kotwal",
+        "कोतवाल",
+        "keeper of the fort"
+      ],
+      [
+        "Paharkar",
+        "पहारकर",
+        "night watch"
+      ],
+      [
+        "Lekhak",
+        "लेखक",
+        "writer"
+      ],
+      [
+        "Pothikar",
+        "पोथीकर",
+        "leaf-book maker"
+      ],
+      [
+        "Vaidya",
+        "वैद्य",
+        "pulse doctor"
+      ],
+      [
+        "Shirsat",
+        "शिरसाट",
+        "first in the row"
+      ],
+      [
+        "Bhavsar",
+        "भावसार",
+        "dyer"
+      ],
+      [
+        "Kasar",
+        "कासार",
+        "bangle seller"
+      ],
+      [
+        "Vajantri",
+        "वाजंत्री",
+        "wedding musician"
+      ]
+    ],
+    "f": [
+      [
+        "Kamala",
+        "कमला",
+        "lotus"
+      ],
+      [
+        "Champa",
+        "चम्पा",
+        "yellow blossom"
+      ],
+      [
+        "Malati",
+        "मालती",
+        "night jasmine"
+      ],
+      [
+        "Ketaki",
+        "केतकी",
+        "screw pine"
+      ],
+      [
+        "Shefali",
+        "शेफाली",
+        "flower that falls at dawn"
+      ],
+      [
+        "Madhavi",
+        "माधवी",
+        "spring creeper"
+      ],
+      [
+        "Nalini",
+        "नलिनी",
+        "lotus pond"
+      ],
+      [
+        "Kusum",
+        "कुसुम",
+        "blossom"
+      ],
+      [
+        "Manjari",
+        "मंजरी",
+        "cluster of buds"
+      ],
+      [
+        "Latika",
+        "लतिका",
+        "small vine"
+      ],
+      [
+        "Ketu",
+        "केतु",
+        "banner"
+      ],
+      [
+        "Vani",
+        "वाणी",
+        "voice"
+      ],
+      [
+        "Kirti",
+        "कीर्ति",
+        "good name"
+      ],
+      [
+        "Smriti",
+        "स्मृति",
+        "what is remembered"
+      ],
+      [
+        "Medha",
+        "मेधा",
+        "wit"
+      ],
+      [
+        "Prajna",
+        "प्रज्ञा",
+        "understanding"
+      ],
+      [
+        "Nandini",
+        "नन्दिनी",
+        "gladness"
+      ],
+      [
+        "Mohini",
+        "मोहिनी",
+        "bewildering"
+      ],
+      [
+        "Chandni",
+        "चाँदनी",
+        "moonlight"
+      ],
+      [
+        "Rohini",
+        "रोहिणी",
+        "red star"
+      ],
+      [
+        "Tarika",
+        "तारिका",
+        "little star"
+      ],
+      [
+        "Usha",
+        "उषा",
+        "first light"
+      ],
+      [
+        "Sandhya",
+        "सन्ध्या",
+        "dusk"
+      ],
+      [
+        "Rajani",
+        "रजनी",
+        "night"
+      ],
+      [
+        "Varsha",
+        "वर्षा",
+        "rain"
+      ],
+      [
+        "Megha",
+        "मेघा",
+        "cloud"
+      ],
+      [
+        "Vidyut",
+        "विद्युत्",
+        "lightning"
+      ],
+      [
+        "Sarita",
+        "सरिता",
+        "stream"
+      ],
+      [
+        "Tarangini",
+        "तरंगिणी",
+        "full of waves"
+      ],
+      [
+        "Lahari",
+        "लहरी",
+        "ripple"
+      ],
+      [
+        "Mina",
+        "मीना",
+        "fish"
+      ],
+      [
+        "Hansa",
+        "हंसा",
+        "goose"
+      ],
+      [
+        "Mayuri",
+        "मयूरी",
+        "peahen"
+      ],
+      [
+        "Sarika",
+        "सारिका",
+        "talking bird"
+      ],
+      [
+        "Kokila",
+        "कोकिला",
+        "cuckoo"
+      ],
+      [
+        "Harini",
+        "हरिणी",
+        "doe"
+      ],
+      [
+        "Dhenu",
+        "धेनु",
+        "milk cow"
+      ],
+      [
+        "Mukta",
+        "मुक्ता",
+        "pearl"
+      ],
+      [
+        "Pravala",
+        "प्रवाला",
+        "coral"
+      ],
+      [
+        "Hira",
+        "हीरा",
+        "diamond"
+      ],
+      [
+        "Kanchan",
+        "कंचन",
+        "gold"
+      ],
+      [
+        "Rupa",
+        "रूपा",
+        "silver"
+      ],
+      [
+        "Tamra",
+        "ताम्रा",
+        "copper"
+      ],
+      [
+        "Chandana",
+        "चन्दना",
+        "sandalwood"
+      ],
+      [
+        "Kesar",
+        "केसर",
+        "saffron"
+      ],
+      [
+        "Elaichi",
+        "इलायची",
+        "cardamom"
+      ],
+      [
+        "Haldi",
+        "हल्दी",
+        "turmeric"
+      ],
+      [
+        "Sharada",
+        "शारदा",
+        "autumn"
+      ],
+      [
+        "Hemanti",
+        "हेमन्ती",
+        "early winter"
+      ],
+      [
+        "Vasanti",
+        "वासन्ती",
+        "spring"
+      ],
+      [
+        "Dipika",
+        "दीपिका",
+        "small lamp"
+      ],
+      [
+        "Jyoti",
+        "ज्योति",
+        "flame"
+      ],
+      [
+        "Arati",
+        "आरती",
+        "lamp swung in greeting"
+      ],
+      [
+        "Kavita",
+        "कविता",
+        "poem"
+      ],
+      [
+        "Katha",
+        "कथा",
+        "story"
+      ],
+      [
+        "Shruti",
+        "श्रुति",
+        "what was heard"
+      ],
+      [
+        "Vina",
+        "वीणा",
+        "lute"
+      ],
+      [
+        "Nupur",
+        "नूपुर",
+        "anklet bell"
+      ],
+      [
+        "Kshama",
+        "क्षमा",
+        "forgiveness"
+      ],
+      [
+        "Dhriti",
+        "धृति",
+        "holding fast"
+      ]
+    ],
+    "m": [
+      [
+        "Aruna",
+        "अरुण",
+        "red of morning"
+      ],
+      [
+        "Prabhat",
+        "प्रभात",
+        "daybreak"
+      ],
+      [
+        "Dinakar",
+        "दिनकर",
+        "maker of the day"
+      ],
+      [
+        "Nishant",
+        "निशान्त",
+        "end of the night"
+      ],
+      [
+        "Himal",
+        "हिमाल",
+        "snow"
+      ],
+      [
+        "Megharaj",
+        "मेघराज",
+        "king of clouds"
+      ],
+      [
+        "Pavan",
+        "पवन",
+        "wind"
+      ],
+      [
+        "Anil",
+        "अनिल",
+        "breeze"
+      ],
+      [
+        "Sagar",
+        "सागर",
+        "sea"
+      ],
+      [
+        "Nirjhar",
+        "निर्झर",
+        "waterfall"
+      ],
+      [
+        "Shaila",
+        "शैल",
+        "rock"
+      ],
+      [
+        "Bhudhar",
+        "भूधर",
+        "holder of the earth"
+      ],
+      [
+        "Ashoka",
+        "अशोक",
+        "without grief"
+      ],
+      [
+        "Champak",
+        "चम्पक",
+        "yellow blossom"
+      ],
+      [
+        "Tamal",
+        "तमाल",
+        "dark tree"
+      ],
+      [
+        "Palash",
+        "पलाश",
+        "flame tree"
+      ],
+      [
+        "Kadamb",
+        "कदम्ब",
+        "rain tree"
+      ],
+      [
+        "Bakul",
+        "बकुल",
+        "small sweet flower"
+      ],
+      [
+        "Keshav",
+        "केशव",
+        "long-haired"
+      ],
+      [
+        "Kunjan",
+        "कुंजन",
+        "warbling"
+      ],
+      [
+        "Hamsaraj",
+        "हंसराज",
+        "king of geese"
+      ],
+      [
+        "Garud",
+        "गरुड़",
+        "great kite"
+      ],
+      [
+        "Mayur",
+        "मयूर",
+        "peacock"
+      ],
+      [
+        "Shardul",
+        "शार्दूल",
+        "tiger"
+      ],
+      [
+        "Vyaghra",
+        "व्याघ्र",
+        "striped one"
+      ],
+      [
+        "Gajendra",
+        "गजेन्द्र",
+        "lord of elephants"
+      ],
+      [
+        "Vrishabh",
+        "वृषभ",
+        "bull"
+      ],
+      [
+        "Turag",
+        "तुरग",
+        "horse"
+      ],
+      [
+        "Makarand",
+        "मकरन्द",
+        "honey of flowers"
+      ],
+      [
+        "Bhramar",
+        "भ्रमर",
+        "bumblebee"
+      ],
+      [
+        "Vikram",
+        "विक्रम",
+        "great stride"
+      ],
+      [
+        "Dhananjay",
+        "धनंजय",
+        "winner of goods"
+      ],
+      [
+        "Parakram",
+        "पराक्रम",
+        "valour"
+      ],
+      [
+        "Abhay",
+        "अभय",
+        "without fear"
+      ],
+      [
+        "Achal",
+        "अचल",
+        "unmoved"
+      ],
+      [
+        "Dhruva",
+        "ध्रुव",
+        "pole star"
+      ],
+      [
+        "Shashank",
+        "शशांक",
+        "moon with the hare"
+      ],
+      [
+        "Tarak",
+        "तारक",
+        "star"
+      ],
+      [
+        "Prakash",
+        "प्रकाश",
+        "light"
+      ],
+      [
+        "Pradip",
+        "प्रदीप",
+        "lamp"
+      ],
+      [
+        "Tejas",
+        "तेजस",
+        "glow"
+      ],
+      [
+        "Ratan",
+        "रतन",
+        "jewel"
+      ],
+      [
+        "Manik",
+        "माणिक",
+        "ruby"
+      ],
+      [
+        "Hemant",
+        "हेमन्त",
+        "early winter"
+      ],
+      [
+        "Sharad",
+        "शरद",
+        "autumn"
+      ],
+      [
+        "Shravan",
+        "श्रावण",
+        "month of rain"
+      ],
+      [
+        "Magha",
+        "माघ",
+        "cold month"
+      ],
+      [
+        "Bharat",
+        "भरत",
+        "one who is kept"
+      ],
+      [
+        "Satya",
+        "सत्य",
+        "truth"
+      ],
+      [
+        "Vachan",
+        "वचन",
+        "given word"
+      ],
+      [
+        "Shapath",
+        "शपथ",
+        "oath"
+      ],
+      [
+        "Vivek",
+        "विवेक",
+        "telling apart"
+      ],
+      [
+        "Tarkesh",
+        "तर्केश",
+        "master of arguments"
+      ],
+      [
+        "Kovid",
+        "कोविद",
+        "well versed"
+      ],
+      [
+        "Sanjay",
+        "संजय",
+        "quite victorious"
+      ],
+      [
+        "Madhukar",
+        "मधुकर",
+        "bee"
+      ],
+      [
+        "Lavan",
+        "लवण",
+        "salt"
+      ],
+      [
+        "Surang",
+        "सुरंग",
+        "good colour"
+      ],
+      [
+        "Umang",
+        "उमंग",
+        "high spirits"
+      ],
+      [
+        "Yatin",
+        "यतिन",
+        "one who strives"
+      ]
+    ]
+  },
+  "remains": [
+    "A wet millet sack",
+    "Old Seli's wooden spoon"
+  ]
+}

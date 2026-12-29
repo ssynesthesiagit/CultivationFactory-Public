@@ -27,7 +27,7 @@
   "known": "Feed nine cities from rice fields that float in the air. The clerks carry spears and they'll take anyone willing to work.",
   "creed": "Got nobody to speak for you? Good, we can put you straight to work. You'll learn to draw power from the rice you eat and use it to ripen a whole terrace of grain. Each night you sit down and write out exactly how much power you spent. Somewhere down the canal a family could have eaten that rice.",
   "law": "Stay seated until your bowl is empty.",
-  "walks": {"Body Refining": 15, "Qi Cultivation": 84, "Spirit Awakening": 1},
+  "walks": {"Body Refining": 15, "Qi Cultivation": 84, "Spirit Awakening": 1, "Chakra": 0},
   "beasts": 3,
   "paths": {
     "Body Refining": "In the Empire that is work for soldiers, guards and porters. They are paid, sent round to the side door and discussed in their own hearing, and a good family gives them no daughter.",
@@ -67,6 +67,7 @@
   },
   "stones": {"at": "The Stone Yard", "keeper": "Cutter Meng", "listener": "Listener Tong"},
   "crossings": {
+    "jungle": {"title": "Go downriver to the Jungle of the Seven Wheels", "by": "down the red river past the Sun forts to meet a guide at the thread", "work": "they patched a salt barge and handed down the wet sacks", "about": "The sentry insists that the whole river belongs to the Suns. At dusk he goes indoors. The guide waiting below Red Landing names the host who tied the knot and takes the guest ashore for Reed Bend.", "sights": ["a row of red shields dries on a wall", "a boat slips past without a lamp", "a guide holds up a knotted cord", "a cook counts the salt sacks", "a crocodile leaves the bank", "fig leaves brush the roof of a hut"]},
     "desert": {"title": "Join the caravan to the Desert of Screaming Bones", "by": "with the silk train through the last western valley to Eren", "work": "they changed the wrappings on the bales and filled skins before dawn", "about": "The imperial escort turns back at Eren. A keeper counts out one dead porter for every two bales. At Tamar Well a bearer waits to see who has come all the way through.", "sights": ["a captain strips his badges off at the pass", "a well rope is drawn through a cake of wax", "a porter takes a bale on a bare shoulder blade", "a tailor locks away an embroidered coat", "the last stream runs out between two stones", "a guide sells the last line of a song"]},
     "ocean": {"title": "Sail to the Southern Ocean", "by": "on the rice ship south past Copper Fort", "work": "they shovelled rice out of the bilge and dried it on deck", "about": "The canal gives way to a brown sea. At Copper Fort a patrol nails a copper square under the rudder. That night the captain takes it off. A green net flies between two masts ahead.", "sights": ["a sailor pays the patrol with a sack of rice", "a red sash trails across the wake", "a bag of letters flies out on a kite"]},
     "yamato": {"title": "Sail to Yamato", "by": "by barge to the coast and then over the Grey Water in a rice ship",

@@ -4,10 +4,11 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import atlas, bands, houses, mortal, walls
+from . import atlas, bands, houses, jungle, mortal, walls
 from .world import DAY, HOUR
 
 LOSS = {
+    "jungle": " Last night the bank went. The house and all the millet went with it. Show how loud the frogs are when Seli asks who still needs feeding.",
     "ocean": " The sea took the ship and all they owned. Show how they came out of the water with only their clothes and the one treasure they held on to.",
     "desert": " The loss came in a single night. Raiders took the herd and everyone else at Rush Well. A bearer found {name} with the cut end of the well rope still in one hand."}
 RECORD = """LANE | town at the end of the road | pupil's name (or guide's for escort) | pilot, other or escort. Only when the whole verse has just been taught (pilot for the agreed price, other for another source or a friend), or somebody who knows it has agreed to guide them once (escort). A name, an offer or a scrap of verse teaches nothing."""
@@ -52,6 +53,8 @@ def knows(one: dict, land: str, title: str) -> bool:
 
 def guide(scene, title: str) -> str:
     key = scene.land["key"]
+    if key == "jungle" and (walker := jungle.guide(scene, title)):
+        return walker
     return next((one["name"] for one in scene.living if knows(one, key, title)), scene.party["data"].get("guides", {}).get(title, ""))
 
 
@@ -122,10 +125,12 @@ def hand(one):
 
 
 def follows(key, how):
-    return how in ("", atlas.WALKS) if key == "desert" else how == atlas.BOAT
+    return how in ("", atlas.WALKS) if key in ("desert", "jungle") else how == atlas.BOAT
 
 
 def blocked(scene, title, how, has_boat, fare):
+    if jungle.barred(scene, title):
+        return "A host there must send a guide with a knot for each guest."
     if how == atlas.CONVOY and any(one["data"]["coin"] < fare for one in scene.living):
         return "The convoy wants the full fare in advance."
     lane = every(scene.land["key"]).get(title, {})

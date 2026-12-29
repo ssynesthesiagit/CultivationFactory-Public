@@ -59,7 +59,7 @@ def read(file):
         levels, count, kind = line.split(" | ")
         low, high = map(int, levels.removeprefix("level ").split(" to "))
         leader, age = head.removeprefix("Head: ").rsplit(", ", 1)
-        one["powers"][name] = dict(low=low, high=high, count=int(count.replace(",", "")), kind=kind, aim=aim.removeprefix("Aim: "), leader=leader, age=int(age))
+        one["powers"][name] = dict(low=low, high=high, count=int(count.replace(",", "")), kind=kind, aim=aim.removeprefix("Aim: "), leader=leader, age=int(age), life=words[-1])
     for name, (line, *words), _ in houses.blocks(rooms[1]):
         depth, ground, holder, levels = line.split(" | ")
         low, high = map(int, levels.split())
@@ -231,12 +231,14 @@ def _people(scene, one, state):
         chief = not i and side not in state["chiefs"]
         level = power["high"] if chief else mortal.chance.randint(power["low"], power["high"])
         age = power["age"] if chief and side not in state["dead"] else mortal.chance.randint(21, 60)
-        who = scene.stranger(("Head of " if chief else "One of ") + side, level, age, side_of=state["sides"][side],
-                             dao=mortal.chance.choice(list(dao.aspects())), path=PATHS[power["kind"]])
-        if chief:
-            state["chiefs"][side] = who["id"]
-            if power["leader"] and side not in state["dead"]:
-                world.change(who["id"], name=power["leader"])
+        traits = dict(side_of=state["sides"][side], dao=mortal.chance.choice(list(dao.aspects())), path=PATHS[power["kind"]])
+        if chief and power["leader"] and side not in state["dead"]:
+            state["chiefs"][side] = world.add("person", power["leader"], f"Head of {side}, aged {age}.", hidden=power["life"],
+                                               place=scene.place["id"], region=one["land"], data=dict(level=level, age=age, **traits))
+        else:
+            who = scene.stranger(("Head of " if chief else "One of ") + side, level, age, **traits)
+            if chief:
+                state["chiefs"][side] = who["id"]
 
 
 def _peril(world, one, room, hero):

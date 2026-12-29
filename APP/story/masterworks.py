@@ -53,6 +53,8 @@ def drawn(reign):
         keys = [key for key, row in manuals.teachable().items() if row["of"] == school]
         dice.shuffle(keys)
         keys.sort(key=lambda key: abs(manuals.teachable()[key]["grade"] - work["grade"]))
+        books = [key for key in manuals._every("techniques", work["grade"]) if manuals.subject("techniques", key)["of"] == school]
+        keys = books + keys
         lands = [home, *dice.sample([key for key in mortal.LANDS if key != home], len(mortal.LANDS) - 1)]
         # Only some lands have clan repositories. Set those pieces first.
         for i, (kind, text) in sorted(enumerate(work["parts"]), key=lambda part: part[1][0] != "clan"):
@@ -62,7 +64,7 @@ def drawn(reign):
             spot, town = dice.choice(places)
             lands.remove(land)
             used.add((land, spot))
-            spec = manuals.written("art", keys[i], "whole", copy="Jade Tablet", work=title, part=i + 1)
+            spec = manuals.written(manuals.kind_of(keys[i]), keys[i], "whole", copy="Jade Tablet", work=title, part=i + 1)
             out[title, i + 1] = dict(land=land, town=town, spot=spot, kind=kind, text=text, spec=spec)
     return out
 
@@ -109,7 +111,8 @@ def study(scene, marks, spec):
             hidden.lies(scene, road | {"who": scene.strangers()[0].rpartition(", ")[0]}, atlas.beside(land, atlas.stands(atlas.towns(land)[near]["at"], world.now), random.Random(spot), atlas.WILD), land=land)
         world.learns([one["id"]], roads._same(world, "place", land, spot)["id"])
     text += " " + clue(world, title, other)
-    if part in learned or spec["id"] not in arts.held(one):
+    knows = any(move["learned"] for move in manuals.moves(one, spec)) if spec["teaches"] == "techniques" else spec["id"] in arts.held(one)
+    if part in learned or not knows:
         return text
     learned.append(part)
     marks.append({"type": "got", "text": f"{title}, piece {part}. {clue(world, title, other)}"})

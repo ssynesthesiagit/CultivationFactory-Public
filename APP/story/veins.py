@@ -12,7 +12,7 @@ from .world import DAY, HOUR, listed
 CONTEST = """Which roll decides this contest for a seat? Answer bout only for a fight between the contestants, wager for betting money, Athletics for a race or a feat of strength, or the skill or ability that most helps somebody do what it asks."""
 RULE = "root ::= " + " | ".join(map(json.dumps, ("bout", "wager", "Cultivation", *mortal.SKILLS, *mortal.ABILITIES.values())))
 RICH = ("", "A thin thread", "A steady flow", "A deep current", "A flood")
-PATH = {"qi": "Qi Cultivation", "body": "Body Refining", "soul": "Spirit Awakening", "any": "every path"}
+PATH = {"qi": "Qi Cultivation", "body": "Body Refining", "soul": "Spirit Awakening", "chakra": "Chakra", "any": "every path"}
 FLAGS = (0, 18, 24, 30, 37)
 TRACE = ("A wet footprint lies under the ledge.", "Somebody cut a branch here and fitted it back.", "There is cold ash under the stones.")
 ARRIVE = "({who} came to {title}, {by}. {about} {met} Show what they find.)"

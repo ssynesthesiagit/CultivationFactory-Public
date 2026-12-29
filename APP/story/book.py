@@ -70,7 +70,7 @@ def lessons() -> list[tuple[str, str, str]]:
 
 @lru_cache(maxsize=1)
 def _written() -> list[tuple[str, str, str]]:
-    return [(file.stem, title.strip(), text) for file in sorted(BOOK.glob("*.md"))
+    return [(file.stem, title.strip(), text) for file in sorted(BOOK.glob("*.md")) if file.stem in (*COMMON, *mortal.LANDS)
             for title, text in re.findall(r"^## ([^\n]+)\n(.*?)(?=^#|\Z)", file.read_text(encoding="utf-8"), re.M | re.S)] + [(land, title, text) for land in mortal.LANDS for title, text in atlas.pages(land)] + [("lessons", title, truth) for title, truth, _ in lessons()]
 
 
