@@ -34,6 +34,12 @@ def test_no_printed_power_is_silent():
     assert not silent
 
 
+def test_a_template_raises_the_strength_a_creature_is_listed_with():
+    listed = {form["name"]: form["strength"] for form in creatures.forms("wolf", False)}
+    assert (listed["Ordinary"], listed["Dire"], listed["Ancient"], listed["Primordial"]) == ("CR 1/4", "CR 1/2", "CR 2", "CR 6")
+    assert {form["name"]: form["strength"] for form in creatures.forms("river_dragon", True)}["Primordial"] == "CL 25–28"
+
+
 @pytest.mark.parametrize("build", [{"core": "demonic"}, {"core": "tennin", "cl": 7}, {"core": "demonic", "cl": 20}])
 def test_a_core_and_a_practice_come_with_their_pools_and_buttons(build):
     sheet = creatures.sheet({"animal": "wolf", "seed": 3, **build})
