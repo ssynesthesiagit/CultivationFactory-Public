@@ -353,19 +353,18 @@ function insightBlock() {
   const rows = (data.insights || []).filter((row) => !q || (row.name + " " + row.text).toLowerCase().includes(q));
   return h("details", { class: "def-block def-details", id: "grow-insights", open: $("grow-insights")?.open ?? true },
     h("summary", null, h("span", { class: "def-label" }, "Insights gained in play")),
-    h("p", { class: "def-note" }, "Record a lesson or reward without gaining a level. You gain the Insight's benefit, not its level-selection ability-score increase. The sheet explains which benefits the fight automates and which need the Game Master."),
+    h("p", { class: "def-note" }, "Record a lesson or reward without gaining a level. You gain the Insight's benefit, not its level-selection ability-score increase."),
     h("label", null, "Where it came from ", h("input", { class: "input", id: "grow-insight-note", maxlength: 240, value: insightDraft.note })),
     h("label", null, "Choice required by the Insight (if any) ", h("input", { class: "input", id: "grow-insight-choice", maxlength: 240, value: insightDraft.choice })),
-    h("p", { class: "def-note" }, "The GM override confirms story prerequisites and chosen options; it cannot bypass level, known-feature, or repeat limits."),
     h("input", { class: "input", type: "search", id: "grow-insight-q", placeholder: "Find an Insight…", value: insightDraft.query }),
     h("div", { class: "grow-list" }, ...rows.map((row) => h("details", { class: "grow-row" },
       h("summary", null, row.name),
       h("p", { class: "def-note", style: "white-space:pre-wrap" }, row.text),
       why(row) ? h("p", { class: "grow-why" }, why(row)) : null,
-      h("button", { type: "button", class: "btn", disabled: busy || (!row.legal && !gm() && !row.needs_choice) || null,
+      h("button", { type: "button", class: "btn", disabled: busy || (!row.legal && !row.needs_choice) || null,
         dataset: { growInsight: row.id } }, "Record Insight")))),
     ...(data.added.insights || []).map((row) => h("div", { class: "grow-row" },
-      h("span", null, row.name, " — ", row.note, row.choice ? " · " + row.choice : "", row.gm ? " (GM confirmed)" : ""),
+      h("span", null, row.name, " — ", row.note, row.choice ? " · " + row.choice : ""),
       h("button", { type: "button", class: "btn", disabled: busy || null,
         dataset: { growRemove: "insight", id: String(row.index) } }, "Remove"))));
 }
@@ -433,7 +432,7 @@ function onClick(event) {
   const insight = t.closest("[data-grow-insight]");
   if (insight) {
     void run("Insight not recorded", () => post("advancement/insight", {
-      record_id: insight.dataset.growInsight, note: insightDraft.note, choice: insightDraft.choice, gm: gm()
+      record_id: insight.dataset.growInsight, note: insightDraft.note, choice: insightDraft.choice
     }), async (result) => { data = result; await deps.reloadSheet(); });
     return;
   }

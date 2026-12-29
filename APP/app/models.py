@@ -252,7 +252,6 @@ class TabletopInsightRequest(StrictModel):
     record_id: str = Field(min_length=1, max_length=200)
     note: str = Field(default="From play", min_length=1, max_length=240)
     choice: str = Field(default="", max_length=240)
-    gm: bool = False
 
 
 class TabletopImmortalArtRequest(StrictModel):

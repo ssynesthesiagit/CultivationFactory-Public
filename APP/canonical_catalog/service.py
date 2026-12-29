@@ -370,8 +370,6 @@ class CanonicalCatalogAuthorityService:
         result["short_description"] = _first_line(full_text)
         result["full_description"] = full_text
         result["source_reference"] = deepcopy(row.get("source_provenance") or {})
-        result["source_prerequisites_text"] = raw.get("source_prerequisites_text") or raw.get("prerequisites") or ""
-        result["prerequisite_relations"] = deepcopy(row.get("prerequisites") or [])
         result["source_occurrence_count"] = len(row.get("source_occurrences") or [])
         result["owner_selectable"] = row.get("selectable") is True
         result["selection_disposition"] = "selectable" if row.get("selectable") is True else "retained_reference_only"
