@@ -5,7 +5,7 @@ Break the rule and you must leave. The floors run from bottom to top. Local talk
 house | yamato
 Known for: Sword, Iron Fist
 Keeper: Scroll Keeper Soan | he, 40 | white silk gloves | wants someone to read to him in private | speaks close to your ear
-Stranger: Earn four notches on castle duties and give them to Soan for two hours downstairs. | - | Persuasion
+Stranger: Earn four notches on castle duties and give them to Soan to read downstairs. | - | Persuasion
 Rule: Kneel to read.
 - By the open door pupils breathe in time with a long strip of silk that lifts off the wall. The scroll beneath teaches them to stand under a blow.
 - Show a brass cord to hold a sword for an hour. The worn grip fits your fingers into the founder's guard.
@@ -240,7 +240,7 @@ Secret: Saki sent her rivals over a freshly tarred roof to win the post contract
 house | tetsuhara
 Known for: Metal, Blacksmith, Sword
 Keeper: Gen | he, 57 | brass wedding band | wants a match for a short sword | speaks in pairs of sentences
-Stranger: Polish a jar of iron pages for an hour downstairs. | 2 | Persuasion
+Stranger: Polish a jar of iron pages to read downstairs. | 2 | Persuasion
 Rule: Dry your hands before taking a sword.
 - Brass hands show the grips scratched on the iron sheets below.
 - Paired blades ring when pupils find the stance that covers both owners.
@@ -326,7 +326,7 @@ Secret: Rin put the wrong weight on the tea scroll to help her brother outsell t
 city | Funazu
 Known for: Thread, Water
 Keeper: Jiro | he, 50 | a sail needle in his cap | wants his own boat back | shouts as if across water
-Stranger: Mend a torn flag for a morning among the lower racks. | 1 | Persuasion
+Stranger: Mend a torn flag to read among the lower racks. | 1 | Persuasion
 Rule: Fly nothing from the windows.
 - Flags crack in the sea breeze. Knots along the edges tell which fleet took the toll.
 - Widows match faded cloth to the flags ships wore when they vanished.

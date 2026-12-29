@@ -61,7 +61,9 @@ def _own(one, lib):
     return sect.of(one) and one["data"]["sect"] == lib["house"]
 
 
-def _up(one, lib):
+def _up(one, lib, now):
+    if one["data"].get("passes", {}).get(lib["title"], 0) > now:
+        return len(lib["floors"])
     if _own(one, lib):
         return sum(one["body"]["level"] >= level and sect.of(one)["court"] >= min(i, 2) for i, level in enumerate(LEVELS))
     if lib["kind"] != "clan" and not lib["price"] and re.search(r"walk in|freely|floors are free|anyone may|open to all", lib["terms"], re.I):
@@ -92,10 +94,17 @@ def _terms(lib):
     return lib["terms"] + (f" Admission costs {lib['price']} GT." if lib["price"] else "")
 
 
+def _favour(world, one, lib):
+    """How far up somebody is let who is owed one: a family that was helped opens the whole house, a job done in town one floor more than strangers see."""
+    if lib.get("family") in world.setting("helped", {}):
+        return len(lib["floors"])
+    return min(_guest(lib) + 1, len(lib["floors"]) - 1) if lib["kind"] != "clan" and lib["town"] in one["data"].get("service", []) else 0
+
+
 def _entry(scene, lib):
     one, world, title = scene.actor, scene.world, lib["title"]
     data, cost = one["data"], lib["price"]
-    up = _up(one, lib)
+    up = _up(one, lib, scene.world.now)
     if _own(one, lib) or up >= len(lib["floors"]):
         return {}
     clan = lib["kind"] == "clan"
@@ -107,7 +116,7 @@ def _entry(scene, lib):
             out["merit"] = f"Spend {cost} merit"
     if not up and data.get("refused_at", {}).get(title, -DAY) + DAY <= world.now:
         out["ask"] = f"Earn leave to read · {lib['skill']} against {_leave(lib)}"
-    if lib.get("family") in world.setting("helped", {}) or not clan and lib["town"] in data.get("service", []):
+    if _favour(world, one, lib) > up:
         out["service"] = "Call in a favour"
     escort = next((p for p in scene.living if _own(p, lib)), None)
     names = {m["name"] for m in sect.texts(lib["house"])["masters"]} if lib["house"] else set()
@@ -137,9 +146,25 @@ def _stock(reign, land, title, floor):
     return books
 
 
+@lru_cache(maxsize=1)
+def _rest(reign):
+    """Every text stands somewhere: what no shelf drew is spread over the floors of its grade."""
+    floors = [(land, title, floor) for land in mortal.LANDS for title, lib in every(land).items() for floor in range(1, len(lib["floors"]) + 1)]
+    drawn = {spec["id"] for place in floors for spec in _stock(reign, *place)}
+    dice, rest = random.Random(f"{reign} the rest"), {}
+    for grade in range(5):
+        homes = [place for place in floors if min(4, place[2]) == max(1, grade)]
+        for kind in ("art", "way", "method", "version"):
+            for key in manuals._every(kind, grade):
+                if key not in drawn:
+                    land, title, _ = place = dice.choice(homes)
+                    rest.setdefault(place, []).append(manuals.copy_of(dice, kind, key, every(land)[title].get("family")))
+    return rest
+
+
 def shelf(world, lib, floor):
     land, title = lib["land"], lib["title"]
-    books = _stock(world.reign, land, title, floor)
+    books = _stock(world.reign, land, title, floor) + _rest(world.reign).get((land, title, floor), [])
     if floor == len(lib["floors"]):
         books = books + masterworks.at(world, land, title)
     gaps = world.setting("gaps", {}).get(title, [])
@@ -149,7 +174,7 @@ def shelf(world, lib, floor):
 def stands(scene, key, lib, floor=0):
     """What the journal says of where a text is kept."""
     return dict(land=lib["land"], town=lib["town"], title=lib["title"], floor=floor,
-                note=f"{manuals.subject(manuals.kind_of(key), key)['name']} — {lib['title']}, {f'floor {floor}, ' * bool(floor)}in {lib['town']} ({mortal.region(lib['land'])['name']}). {lib['owner']}. {_terms(lib)}")
+                note=f"{manuals.subject(manuals.kind_of(key), key)['name']} — {lib['title']}, {f'floor {floor}, ' * bool(floor)}in {lib['town']} ({mortal.region(lib['land'])['name']}). {lib['owner'][0].upper()}{lib['owner'][1:]}. {_terms(lib)}")
 
 
 def find(scene, key):
@@ -160,7 +185,7 @@ def find(scene, key):
             if lib["town"] in ruins:
                 continue
             for floor in range(1, len(lib["floors"]) + 1):
-                if min(floor, 4) != grade and floor != len(lib["floors"]):
+                if min(floor, 4) != max(1, grade) and floor != len(lib["floors"]):
                     continue
                 if any(spec["id"] == key for spec in shelf(world, lib, floor)):
                     return stands(scene, key, lib, floor)
@@ -173,7 +198,7 @@ def page(scene):
     lines = []
     for i, words in enumerate(lib["floors"], 1):
         names = ", ".join(map(manuals.name, shelf(scene.world, lib, i))) or "empty"
-        lines.append(f"Floor {i}, {'open' if _up(scene.actor, lib) >= i else 'closed'}: {words} Titles: {names}.")
+        lines.append(f"Floor {i}, {'open' if _up(scene.actor, lib, scene.world.now) >= i else 'closed'}: {words} Titles: {names}.")
     return ROOM.format(**(lib | {"keeper": lib["keeper"].replace(" | ", ", "), "terms": _terms(lib), "floors": "\n".join(lines)}))
 
 
@@ -192,6 +217,7 @@ def _book(scene, lib, spec):
         if not (why := manuals._shut(scene, item)):
             actions["train"] = "Learn here"
         if "work" not in spec:
+            actions["reserve"] = "Lay aside a copy for ⅕"
             actions["copy"] = f"Copy · {cost} {'merit' if own else 'GT'}"
     if own and "loan" not in data:
         actions["borrow"] = "Borrow for a season"
@@ -204,7 +230,7 @@ def view(scene):
     places = [row["title"] for row in nearby(scene) if row != lib]
     if not lib:
         return {"places": places}
-    up, floors = _up(one, lib), []
+    up, floors = _up(one, lib, scene.world.now), []
     for i, words in enumerate(lib["floors"], 1):
         books = shelf(world, lib, i)
         floors.append({"number": i, "words": words, "books": [_book(scene, lib, spec) for spec in books]} if i <= up else
@@ -216,7 +242,7 @@ def view(scene):
 
 def _offers(scene) -> dict[str, tuple[str, str, str]]:
     """What can be done here, as the player may say it: the act, the words that name it, and what it asks for."""
-    now, said = view(scene), {"read": "Read {} here", "borrow": "Borrow {}", "copy": "Pay for a copy of {}"}
+    now, said = view(scene), {"read": "Read {} here", "borrow": "Borrow {}", "copy": "Pay for a copy of {}", "reserve": "Lay aside a copy of {}"}
     out = {f"Go into {title}": (f"visit | {title}", title, "") for title in now["places"]}
     if "title" not in now:
         return out
@@ -272,7 +298,7 @@ def act(scene, marks, chosen):
                 return roll, f"({keeper} refused them. No second try today.)"
         if action in ("pay", "merit"):
             (scene.on_coin if action == "pay" else scene.on_merit)(marks, one["name"], f"-{lib['price']} {'GT' if action == 'pay' else 'merit'}", title)
-        up = len(lib["floors"]) if action in ("with", "service") else _guest(lib)
+        up = len(lib["floors"]) if action == "with" else _favour(world, one, lib) if action == "service" else _guest(lib)
         data.setdefault("admitted", {})[title] = up
         return roll, f"({one['name']} chose to {choices[action].split(' ·')[0].lower()}. {keeper} lets them in up to floor {up}. {lib['terms']})"
     gaps = world.setting("gaps", {})
@@ -285,11 +311,11 @@ def act(scene, marks, chosen):
             days.settled(world, world.thing(loan["promise"]), "kept")
         return None, f"({one['name']} has returned {name} to {keeper}.)"
     name, _, first = name.partition("=")
-    spec = next(book for i in range(1, min(len(lib["floors"]), _up(one, lib)) + 1) for book in shelf(world, lib, i) if manuals.name(book) == name)
+    spec = next(book for i in range(1, min(len(lib["floors"]), _up(one, lib, scene.world.now)) + 1) for book in shelf(world, lib, i) if manuals.name(book) == name)
     item = treasures.made(spec, known=True)
     if action == "unseal":
         return manuals.unseal(scene, marks, item)
-    if action in ("read", "train", "copy") and (why := manuals.locked(one, spec)):
+    if action in ("read", "train", "copy", "reserve") and (why := manuals.locked(one, spec)):
         return None, f"({why})"
     if action == "train":
         return manuals.train(scene, marks, chosen, item)
@@ -307,6 +333,10 @@ def act(scene, marks, chosen):
             return roll, f"({keeper} caught {one['name']} trying to steal {name} and put them out empty-handed.)"
         hunter = scene.stranger(f"sent by {title} to recover {name}", lib["level"], 36, seeks=world.now + DAY)
         world.feels(hunter["id"], one["id"], fight.SWORN, f"seeks the stolen {name} for {title}")
+    if action == "reserve":
+        from . import purse
+        own = _own(one, lib)
+        return None, purse.reserve(scene, marks, item, item["worth"] // 100 if own else item["worth"], "merit" if own else "CC")
     if action == "copy":
         own = _own(one, lib)
         if (data.get("merit", 0) if own else data["coin"] / 100) < item["worth"] // 100:

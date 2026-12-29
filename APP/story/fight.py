@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, bands, beasts, bets, cargo, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, standing, treasures, war, veins
+from . import arts, bands, beasts, bets, cargo, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, purse, standing, treasures, veins, war
 from .world import COUNT, DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
@@ -307,10 +307,11 @@ def torn(scene, now: dict) -> dict[str, list[int]]:
 
 
 def begins(scene, sides: list[list[dict]], kind: str, told: bool = False) -> str:
-    """Blows are about to fall, and everybody is as strong as they are, whoever they fight. Returns what the game master is told if the passage is still
+    """Blows are about to fall, and everybody is as strong as they are, whoever they fight, and as hurt as a fight earlier that day has left them. The same people do not go at each other twice in a day. Returns what the game master is told if the passage is still
     to come (``told``), and nothing if a mortal is in it: that is left to the dice. If a passage has ended with it, and the character has no chance, they have one move left to get away."""
     world, one, data = scene.world, scene.actor, scene.party["data"]
-    rested = lambda each: world.now - each["data"].get("fought", world.now - DAY)
+    rested = lambda each: world.now - each["data"].get("fought", world.now - DAY) >= DAY
+    again = lambda each, others: not rested(each) and {other["id"] for other in others} <= set(each["data"].get("foes", ()))
     threat = data.get("threat") or {}
     if theirs := next((side for side in sides if threat.get("who") in [each["id"] for each in side]), None):  # whoever came along with them is in it too
         theirs += [world.thing(each) for each in threat.get("with", ()) if each not in [other["id"] for other in theirs]]
@@ -325,7 +326,7 @@ def begins(scene, sides: list[list[dict]], kind: str, told: bool = False) -> str
     if one not in sum(sides, []) and (played := next((each for each in sum(sides, []) if each["kind"] == "player"), None)):
         return begins(scene.beside(played["id"]), sides, kind, told)  # it is this one's fight, whoever's turn it is
     names = {"name": one["name"] if one in (*sides[0], *sides[1]) else listed(sides[0]), "foe": listed(sides[one not in sides[1]])}
-    fresh = [[each for each in side if "body" in each or rested(each) >= DAY] for side in sides]
+    fresh = [[each for each in side if "body" in each or not again(each, others)] for side, others in zip(sides, sides[::-1])]
     if not all(fresh) or {each["id"] for each in fresh[0]} & {each["id"] for each in fresh[1]}:
         return SPENT.format(**names)
     ours = next((side for side in fresh if one in side), None)
@@ -342,9 +343,10 @@ def begins(scene, sides: list[list[dict]], kind: str, told: bool = False) -> str
         if top(fresh[0]) > top(fresh[1]):
             names = {"name": names["foe"], "foe": names["name"]}
         return FAR.format(**names)
-    now = {"who": one["id"], "sides": [[each["id"] for each in side] for side in fresh], "bout": kind == "bout"}
+    now = {"who": one["id"], "sides": [[each["id"] for each in side] for side in fresh], "bout": kind == "bout",
+           "hurt": {str(each["id"]): each["data"]["stands"] for side in fresh for each in side if "stands" in each["data"] and not rested(each)}}
     if kind != "bout":
-        now["aside"] = [each["id"] for each in ready(scene, scene.people()) if each["id"] not in sum(now["sides"], []) and "beast" not in each["data"] and rested(each) >= DAY]
+        now["aside"] = [each["id"] for each in ready(scene, scene.people()) if each["id"] not in sum(now["sides"], []) and "beast" not in each["data"] and rested(each)]
         wants = torn(scene, now)
         now["aside"] = sorted(now["aside"], key=lambda each: str(each) not in wants)[:STAND]
     for each in (each for side in (*fresh, fighters(scene, now.get("aside", ()))) for each in side if "body" not in each):
@@ -427,7 +429,10 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
                 each["data"]["dice"] = each["body"]["level"] - left[each["id"]]["dice"]
             marks += gone
         else:
-            each["body"], each["data"]["fought"] = world.bodies.of(each), world.now
+            foes = [other["id"] for other in everybody if left[other["id"]]["on"] != left[each["id"]]["on"]]
+            today = each["data"].get("foes", []) if world.now - each["data"].get("fought", -DAY) < DAY else []
+            each["body"] = world.bodies.of(each)
+            each["data"].update(fought=world.now, foes=sorted({*today, *foes}), stands=max(1, left[each["id"]]["hp"]))
             world.change(each["id"], data=each["data"])
     at_war = "war" in one["data"]
     here, what, won = [*scene.ids, *(each["id"] for each in (*scene.people(), *everybody))], "a bout" if bout else "a fight", fought["won"]
@@ -468,6 +473,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
         others = [each for each in beaten if each not in players]
         for each in others:
             if not bout:
+                purse.beaten(scene, each)
                 each["data"]["lies"] = world.now + DAY
                 world.change(each["id"], data=each["data"])
             world.feels(each["id"], winner["id"], WON[bout], f"was beaten by them in {what}")

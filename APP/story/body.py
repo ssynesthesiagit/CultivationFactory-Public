@@ -224,7 +224,7 @@ class Bodies:
         if one["kind"] == "player" and "aspect" in one["data"] and one["data"].get("fights") != (by := dao.fights(one)):
             self.table.live_by(project, **by)
             one["data"]["fights"] = by
-        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if item["data"]["treasure"]["kind"] not in ("strange", "map", "manual", "lot", "flags")}
+        has = {f"{item['id']} {item['data'].get('uses', '')}".strip(): item["data"] for item in treasures if "dose" not in item["data"]["treasure"] and item["data"]["treasure"]["kind"] not in ("strange", "map", "manual", "lot", "flags")}
         for item in on.keys() - has.keys():
             self.owned.remove(project, on.pop(item))
         for item in has.keys() - on.keys():

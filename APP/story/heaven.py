@@ -270,8 +270,7 @@ def _arrives(world, court, visit, day):
         heard = news
         if land != key and mortal.chance.random() < WRONG:
             heard = "Travellers swear there were two of them. " + news
-        world.set(f"since {land}", [day, heard])
-        world.happened(heard, place=place, region=land, reach="region", at=day * DAY)
+        world.set(f"since {land}", [day, heard, world.happened(heard, place=place, region=land, reach="region", at=day * DAY)])
 
 
 def _does(world, one, key, town, place, day):

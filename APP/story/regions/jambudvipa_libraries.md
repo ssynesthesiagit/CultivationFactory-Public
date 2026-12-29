@@ -8,9 +8,9 @@ Keeper: Leaf-Keeper Somesh | he, 44 | long neck | wants a pupil to dispute his f
 Stranger: Pick a passage and tell Somesh where the teacher went wrong. He lets you read the first three storeys. | - | Persuasion
 Rule: Borrow only books you disagree with.
 - Readers knock cedar covers together to call for opponents. Each teacher answers the other eight on palm leaves.
-- On four and five, pupils stretch coloured thread across battle plans to show where an army could escape.
-- On six to eight, pupils vote on who gets the ladder to fetch a general's account of the battle.
-- On nine a crow demands an example of a failed siege before it lets you read how to surround a moving army.
+- On the second floor, pupils stretch coloured thread across battle plans to show where an army could escape.
+- On the third floor, pupils vote on who gets the ladder to fetch a general's account of the battle.
+- On the fourth floor a crow demands an example of a failed siege before it lets you read how to surround a moving army.
 Talk: "I won my first argument with a book the other fellow lent me."
 Secret: Somesh hid a plan of the finished temple among the kitchen accounts. It bears his handwriting and a date two springs ahead. He'll lend anything to learn who drew it.
 

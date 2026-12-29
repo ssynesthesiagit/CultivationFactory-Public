@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import danger, families, great, hidden, houses, mortal, pace, roads, treasures
+from . import danger, families, great, hidden, houses, mortal, pace, purse, roads, treasures
 from .world import COUNT, DAY, HOUR, listed, plain
 
 HEARD = """NIGHT MARKET: {title}, {where}, every {nights} nights, next {when}. {heard}
@@ -74,8 +74,9 @@ def stock(scene) -> list[dict]:
     return [item for item in laid if item["name"] not in sold]
 
 
-def buys(scene) -> dict[str, int]:
-    return {item["name"]: worth for item in scene.items(scene.actor["id"]) if (worth := treasures.price(item) if "treasure" in item["data"] else item["data"].get("worth"))}
+def buys(scene) -> dict[str, str]:
+    return {item["name"]: mortal.coins(paid) + (f" + {mortal.coins(trade)} in trade" if trade else "") for item in scene.items(scene.actor["id"])
+            if "cargo" not in item["data"] and ("treasure" in item["data"] or item["data"].get("worth")) for paid, trade in [purse.counter(scene, item)]}
 
 
 def cards(scene, towns: list[dict]) -> list[dict]:
@@ -88,8 +89,8 @@ def cards(scene, towns: list[dict]) -> list[dict]:
                 continue
             row = {"title": title, "where": one["where"], "nights": one["nights"], "left": left(scene, one)}
             if visit and visit["title"] == title:
-                row["goods"] = [{"name": item["name"], "cost": item["cost"], "money": bool(item["price"]), "can": item["price"] <= scene.actor["data"]["coin"]} for item in stock(scene)]
-                row["buys"] = {name: mortal.coins(worth) for name, worth in buys(scene).items()}
+                row["goods"] = [{"name": item["name"], "cost": item["cost"], "money": bool(item["price"]), "can": item["price"] <= purse.funds(scene, "CC")} for item in stock(scene)]
+                row["buys"] = buys(scene)
             town["meets"].append(row)
     return towns
 
@@ -109,7 +110,7 @@ def meant(scene) -> dict:
     if "market" in scene.party["data"]:
         return {"Go home": ("homeward", "leave home return back away out depart", "leave the night market")} | {
             item["name"]: ("buy", f"buy {item['name']}", item["cost"]) for item in stock(scene) if item["price"]} | {
-            f"Sell {name}": ("sell", f"sell {name}", mortal.coins(worth)) for name, worth in buys(scene).items()}
+            f"Sell {name}": ("sell", f"sell {name}", worth) for name, worth in buys(scene).items()}
     if scene.stays or great.busy(scene):
         return {}
     town = families.town(scene)
@@ -137,16 +138,18 @@ def go(scene, marks: list[dict], title: str) -> str:
     return GO.format(**one, waits=waits, who=listed(scene.living), low=one["levels"][0], high=one["levels"][1])
 
 
+def ware(visit, item):
+    return {"name": item["name"], "about": f"Bought at {visit['title']}.", "hidden": item["secret"], "data": {"market": visit["title"], "day": visit["day"], "worth": item["price"]}}
+
+
 def take(scene, marks: list[dict], item: dict) -> str:
     """Money is counted here; a thing or a deed has already been agreed in the passage."""
     visit, one, name, cost = scene.party["data"]["market"], scene.actor, item["name"], item["price"]
-    if cost > one["data"]["coin"]:
+    if not purse.charge(scene, marks, cost, "CC", name):
         return f"({one['name']} cannot pay {item['cost']} for {name}. The seller keeps it.)"
-    if cost:
-        scene.on_coin(marks, one["name"], f"-{cost} CC", f"for {name}")
     if cost >= mortal.COINS["GT"]:
         visit["shown"] = True
-    got = scene.world.add("item", name, f"Bought at {visit['title']}.", holder=one["id"], region=scene.land["key"], hidden=item["secret"], data={"market": visit["title"], "day": visit["day"], "worth": cost})
+    got = scene.world.add("item", holder=one["id"], region=scene.land["key"], **ware(visit, item))
     scene.world.learns([one["id"]], got)
     marks.append({"type": "got", "text": f"{one['name']} now carries: {name}"})
     return f"({one['name']} has bought {name} for {item['cost']}. Tell how it changes hands.)"
@@ -154,14 +157,14 @@ def take(scene, marks: list[dict], item: dict) -> str:
 
 def sell(scene, marks: list[dict], name: str) -> str:
     visit, one = scene.party["data"]["market"], scene.actor
-    if not (worth := buys(scene).get(name)):
+    if name not in buys(scene):
         return ""
     item = next(item for item in scene.items(one["id"]) if item["name"] == name)
-    scene.on_coin(marks, one["name"], f"+{worth} CC", f"for {name}")
+    paid = purse.sold(scene, marks, item)
     scene.world.change(item["id"], f"Sold by {one['name']} at {visit['title']}", holder=visit["keeper"])
-    if "treasure" in item["data"] or worth >= mortal.COINS["GT"]:
+    if "treasure" in item["data"] or item["data"]["worth"] >= mortal.COINS["GT"]:
         visit["shown"] = True
-    return f"({one['name']} has sold {name} for {mortal.coins(worth)}, no questions asked. Tell how it changes hands.)"
+    return f"({one['name']} has sold {name} for {paid}, no questions asked. Tell how it changes hands.)"
 
 
 def home(scene, marks: list[dict], words: str, ask) -> str:

@@ -70,7 +70,7 @@ Secret: Mira wrapped the carpenter's tools in that sheet to keep them from aucti
 house | sashes
 Known for: Harvest, Warleader
 Keeper: Han | he, 61 | rice shoots in his hatband | wants enough seed for a village | speaks as if calling the roll
-Stranger: Find a rower's home on a seized roll. Read the two lower shelves. | - | Persuasion
+Stranger: Find a rower's home on a seized roll. Read the lowest shelf. | - | Persuasion
 Rule: Leave each rower's pay tied to his oar.
 - Bamboo rolls rattle above the surf. A farmer can count how many harvests the collector took.
 - Red silk joins each lost field to the officer who bought it.

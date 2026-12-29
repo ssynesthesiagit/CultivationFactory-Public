@@ -8,10 +8,10 @@ Keeper: Qiao Lan | she, 58 | rice in her cuffs | wants a clerk who can cross the
 Stranger: Bring a farmer whose crop failed. A clerk watches you both read downstairs. | - | Persuasion
 Rule: Wash your hands before touching a book.
 - Bronze carp snap shut on pages showing sick rice roots.
-- On two and three, smell the samples to learn which mould spoils a bin.
-- Four to six hold tax appeals sorted by the depth of the flood.
-- On seven and eight, wet brushes sprout leaves as you copy planting charms.
-- A crane defends her nest on nine. Under it lies the recipe for raising a second crop before frost.
+- On the second floor, smell the samples to learn which mould spoils a bin.
+- The third floor holds tax appeals sorted by the depth of the flood.
+- On the fourth floor, wet brushes sprout leaves as you copy planting charms.
+- A crane defends her nest on the fifth floor. Under it lies the recipe for raising a second crop before frost.
 Talk: "My carp ate the cure halfway through."
 Secret: Lan taught the carp to fetch pages for her bedridden teacher. Tap his rice bowl against a bronze carp and name any book upstairs.
 
@@ -236,7 +236,7 @@ Secret: Po stitched his brother's company into the victory parade to spare them 
 house | duanmu
 Known for: Earth, Space
 Keeper: Duanmu Ning | she, 31 | dust on one sandal | wants letters from a travelling mason | asks when you left
-Stranger: Describe both ways across a pass. Ning gives you the first floor till dusk. | 2 | Persuasion
+Stranger: Describe both ways across a pass. Ning gives you the first floor. | 2 | Persuasion
 Rule: Leave the facing page for the traveller.
 - Messengers read outward journeys aloud to find companions for the road.
 - Letters pasted opposite show which inns still stand a century later.
@@ -274,7 +274,7 @@ Secret: Bei hid six rescued officers in a wreck to keep them out of prison. Thei
 house | game
 Known for: Formations, Traps
 Keeper: Lu Shan | he, 19 | black stone behind his ear | wants a partner willing to lose | thinks aloud
-Stranger: Finish an abandoned game. Shan gives you a desk downstairs for a day. | 1 | Persuasion
+Stranger: Finish an abandoned game. Shan gives you a desk downstairs. | 1 | Persuasion
 Rule: Leave unfinished games exactly where you stopped.
 - Tea boils beside open boards showing how to get infantry across a ford.
 - A privy door carries the solution to a siege that lasted eleven years.
@@ -349,7 +349,7 @@ Secret: Lan lined a scabbard with strips from the refusal lessons to stop a duel
 house | helian
 Known for: Shield, Sword
 Keeper: Helian An | he, 40 | nine wooden counters on a string | wants news of a missing stretcher party | gives the slowest time first
-Stranger: Carry a grown man up the steps. An opens both map rooms below the loft. | - | Persuasion
+Stranger: Carry a grown man up the steps. An opens the map room downstairs. | - | Persuasion
 Rule: Mark the journey home before leaving.
 - Guides call out walking times over maps of the western roads.
 - A shield unfolds into a stretcher beside drawings of the knots that hold it.
