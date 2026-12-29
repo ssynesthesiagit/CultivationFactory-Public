@@ -391,7 +391,8 @@ class Table:
                 market = "market" in scene.party["data"]
                 if market and kind not in (*danger.STAYS, "buy", "sell", "homeward"):
                     kind, text = "homeward", ""
-                said, meant = text, kind == "you" and (("lesson", text) if scene.actor["data"]["trial"] in ("weighing", "offered") else fight.looks(scene, text, self._judge))
+                learns = scene.actor["data"]["trial"] in ("weighing", "offered") and (lambda system, question, shape: models.ask(model, system, [question], heat=0.3, shape=shape))
+                said, meant = text, kind == "you" and (("lesson", calling.hears(scene, text, self._judge, learns)) if learns else fight.looks(scene, text, self._judge))
                 if meant:
                     kind, text = meant
                 deep = scene.leads and "rooms" in scene.leads["data"]["errand"]["is"]
@@ -399,12 +400,6 @@ class Table:
                     kind, text = "you", "I look around." if kind == "look" else "I sit down and rest."
                 if not deep and kind == "you" and gm.LOOKS.fullmatch(text.strip(" .!?")):
                     kind = "look"
-                if kind == "weigh":
-                    came = calling.opens(scene, lambda system, question, shape: models.ask(model, system, [question], heat=0.3, shape=shape))
-                    with world.saving():
-                        scene.actor["data"].update(trial="offered", offer={"ways": came})
-                        scene.keep()
-                    return self._show(party_id, busy=False)
                 if kind == "fight" and not (text := self._board(scene, text)):
                     return self._show(party_id, busy=False)
                 dropped = None if kind in (*APART, "fight") or fight.others(scene) or great.waits(scene) else scene.party["data"].pop("fight", None)
@@ -554,7 +549,7 @@ class Table:
         scene = gm.Scene(world, party_id, owed["next"])
         one, offered = scene.actor, []
         tried = ordeal(one)
-        if one["state"] == "dead" or one["data"].get("dying") or tried and not tried.lost(one, owed["stumbles"]) and tried.last(one):
+        if one["state"] == "dead" or one["data"].get("dying") or one["data"]["trial"] == "offered" or tried and not tried.lost(one, owed["stumbles"]) and tried.last(one):
             return  # there is nothing to choose
 
         def show(so_far: str) -> None:
@@ -568,7 +563,7 @@ class Table:
         beaten = one["id"] != owed["who"] and fight.fighters(scene, scene.party["data"].get("mercy", ()))  # their friend lies before them
         asker = world.thing(owed["who"]) if one["id"] != owed["who"] and not beaten else None  # or has just turned to them
         if one["data"]["trial"] == "weighing":
-            question, shape = calling.OFFER.format(name=one["name"]), calling.FOUR
+            question, shape = calling.OFFER.format(name=one["name"], question=calling.asked(one["data"])["text"]), calling.FOUR
         else:
             four, shape = dao.four(scene, owed["line"], scene.party["data"]["scene"] == 1 or self._counts(scene, 0 if owed.get("look") else 1), not (asker or beaten or tried or scene.leads or great.busy(scene)))
             passage = scene.last
@@ -981,7 +976,7 @@ class Table:
         data.update(trial="sectless" if "way" in data else "disciple", sect=land["key" if "way" in data else "house"], path=path, aspect=aspect, hurt=0, **({"dao": said} if said else {}))
         if data["trial"] == "disciple":
             data["house"] = sect.enters(self.world)
-        for over in ("offer", "dying", "calls", "passed"):
+        for over in ("offer", "dying", "calls", "passed", "answered"):
             data.pop(over, None)
         alone = data.pop("book", None)
         data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks)
@@ -1019,8 +1014,8 @@ class Table:
         return (f"({came}. They wake to the {aspect}, on the path{'s' * (len(one['body']['paths']) > 1)} of {' and '.join(one['body']['paths'])}. What it rests on: {way['principle']} Write the waking: what it does to the body, and how it moves for the first time when told, "
                 f"in the image of {way['nature']}, and what it costs, in the image of {way['tested']}. {then} The scripture: {method['text']})")
 
-    def _lesson(self, party_id: int, scene: gm.Scene, text: str) -> str:
-        return calling.answers(scene, text)
+    def _lesson(self, party_id: int, scene: gm.Scene, heard: tuple) -> str:
+        return calling.answers(scene, *heard)
 
     def _errand(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._told_and_marked(party_id, scene, standing.take, title)
@@ -1340,7 +1335,7 @@ class Table:
             "way": {**dao.every()[leads := dao.leads(one)], "even": [name for name in dao.first(one) if name != leads]} if "aspect" in one["data"] else None, "nature": dao.view(one), "sits": standing.sits(scene),
             "standing": standing.view(scene), "crew": bands.view(scene), "camps": wilds.cards_of_camps(scene), "sect": sect.view(scene), "scars": scars.view(scene), "born": peoples.view(scene.actor), "core": cores.view(scene.actor), "forming": forming.view(scene), "own": own.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": [*roads.view(scene), *beasts.view(scene), *herbs.view(scene)], "halls": halls.view(scene), "caves": caves.view(scene), "door": doors.view(scene), "riddles": mysteries.view(scene), "schemes": powers.view(scene), "cities": crossing.cities(scene), "wilds": wilds.view(scene), "wall": walls.view(scene), "stays": scene.stays or "First comes what you have begun." * bool(great.busy(scene)), "crossings": crossing.view(scene), "arts": arts.view(one), "heights": heights.gifts(one), "manuals": manuals.view(scene), "journal": journal.view(scene), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **data, "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
-                    "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "", "beaten": fight.helpless(scene),
+                    "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "", "question": calling.asked(one["data"]) if one["data"]["trial"] == "weighing" else None, "beaten": fight.helpless(scene),
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),
                     "mods": {key: mortal.signed(mortal.mod(score)) for key, score in one["body"]["scores"].items()},
                     "items": [card(item) for item in scene.items(one["id"])]},

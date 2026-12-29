@@ -382,9 +382,9 @@ function show() {
 /** What the game master offers after the last passage. Typing something else always works. */
 function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
-  const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [];
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), ...offered.map(text => button(text, () => send("you", text), "choice")), offered.length > 0 && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
-  document.querySelector("#say").placeholder = offered.length ? "Or do something else" : view.you.trial === "weighing" ? "What do you say?" : "What do you do?";
+  const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [], asked = view.you.question;
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked && el("p", {}, asked.number === 1 && `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you. `, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...offered.map(text => button(text, () => send("you", text), "choice")), offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
+  document.querySelector("#say").placeholder = asked ? "Or say it in your own words" : offered.length ? "Or do something else" : "What do you do?";
 }
 
 /** What the button says that hands a fight on the board over to the game: everybody gives only their own character, and then those whose players have left. */
@@ -536,7 +536,7 @@ function reading() {
     onsubmit: event => { event.preventDefault(); send("vow", [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen, plainly(known.value)].join(" | ")); } },
   el("fieldset", {}, el("legend", {}, "These Ways come closest to who you are. Take one, or say that none of them is yours."), ways.map((one, at) => card("way", one.name, !at, `${one.name}, ${one.kind === "plain" ? "a plain skill" : "a power"}`,
     one.why && el("span", { className: "deed" }, one.why), el("span", {}, one.does), el("span", { className: "muted" }, `When it goes wrong: ${one.wrong}`)))),
-  el("div", { className: "group" }, el("label", { htmlFor: "none" }, "None of them is yours? Say what has never let you go, or ask about any Way."), none, button("Say it", () => none.value.trim() ? send("you", plainly(none.value)) : none.focus())),
+  el("div", { className: "group" }, el("label", { htmlFor: "none" }, "None of them is yours? Say what you want instead, and others come. Or ask about any Way."), none, button("Say it", () => none.value.trim() ? send("you", plainly(none.value)) : none.focus())),
   path, books, kit, home, first, second, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone || view.you.school ? "Wake" : "Swallow it"));
   turn();
   return form;
@@ -737,19 +737,15 @@ function now(live) {
 /** What stands in place of the composer when this character cannot act. A fight that has not begun stands above it. */
 function composer() {
   const you = view.you, instead = document.querySelector("#instead");
-  let inside = null, talks = false;
+  let inside = null;
   if (view.soul.returns) inside = [el("p", {}, `${you.name} is dead. But a soul from the Foundation Realm comes round again: somewhere tonight somebody has just died, and the body is still warm.`), button("Find a body", () => again(you.id), "primary")];
   else if (you.state === "dead") inside = [el("p", {}, `${you.name} is dead. The world keeps what they did.`), button("Begin another life", () => { location.hash = ""; }, "primary")];
   else if (you.dying) inside = [el("p", {}, `${you.name} is dying. Each roll of 10 or more is a success. Three successes and the bleeding stops, three failures and this life is over.`),
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
-  else if (you.trial === "weighing") {
-    talks = true;
-    inside = [el("p", {}, `${you.school ? "This is the lesson before the waking." : you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} Say what has never let you go, ask about any Way, or try one. When you have heard enough, ${you.school ? "step forward" : "hear what it says"}.`), button(you.school ? "Step forward" : "Hear what it says", () => send("weigh", ""), "primary")];
-  }
   else if (view.fight) inside = [blows()];
   else if (you.beaten) inside = [el("section", { className: "blows" }, el("p", {}, "You lie there beaten and helpless. You can speak, and what becomes of you is for whoever still stands to say. If nobody does anything to you, you are back on your feet in an hour."), el("div", { className: "act-row" }, button("Lie still for an hour", () => send("rest", ""))))];
   else if (you.trial === "offered" || "open" in you) inside = [];
-  document.querySelector("#composer").hidden = Boolean(inside) && !talks && !(inside[0]?.className === "blows" && !view.fight?.match);
+  document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight?.match);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
   const tried = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
