@@ -327,10 +327,15 @@ def practise(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     return roll, f"({one['name']} practised {name} for {counted}, in the hours nobody else wanted, {CAME[roll['passed']]}. What it does: {does(new)}{helped} It is {clock_label(scene.world.now)}.)"
 
 
-def view(one: dict) -> dict | None:
+def used(one: dict, now: int) -> list[str]:
+    """The powers that they have used up, and when they will be there again."""
+    return [f"{name} (back after {'a week' if back == 'week' else f'a {back}'})" for left, back, name, _ in mortal.uses(one, now).values() if not left]
+
+
+def view(one: dict, now: int) -> dict | None:
     has = one["body"]
     if not has["pools"]:
         return None
-    return {"pools": [{"name": pool, "left": now, "most": has["pools"][pool]} for pool, now in left(one).items()], "method": {key: dao.method(one)[key] for key in ("name", "text", "holds", "rises", "does")}, "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"] and has["foundation"] | {"silent": scars.strain(one)},
+    return {"pools": [{"name": pool, "left": has_left, "most": has["pools"][pool]} for pool, has_left in left(one).items()], "used": used(one, now), "method": {key: dao.method(one)[key] for key in ("name", "text", "holds", "rises", "does")}, "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"] and has["foundation"] | {"silent": scars.strain(one)},
             "insights": [{"name": name, "text": plain(text)} for name, text in has["insights"]],
             "lesson": one["data"].get("lesson"), "practice": spare(one)}

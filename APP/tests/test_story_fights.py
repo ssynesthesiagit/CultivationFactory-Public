@@ -119,6 +119,37 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
         assert [one["you"]["hp"] for one in left] == [4 * won, 3 * won] and ["dying" in one["you"] for one in left] == [not won] * 2
         assert [gathered(now) > had for now, had in zip(left, before)] == [bool(won)] * 2
 
+def test_what_a_fight_uses_up_is_gone_until_the_rest_that_brings_it_back(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play, coin=500)
+    sheets, my = play.game.world.bodies, world.thing(who["player"])["name"]
+    hour, night, week = "resource:uses.gate", "resource:uses.war_god", "resource:uses.last_word"
+    has_used = {hour: [0, "short rest", "Gate"], night: [0, "long rest", "War-God"], week: [0, "week", "Last Word"]}
+    left = lambda name: {pool: use[0] for pool, use in mortal.uses(world.named(name, "person") if name != my else world.thing(who["player"]), world.now).items()}
+
+    def fights(name):
+        play.act(who, f"{name} swings at you.", f"TIME | 1 minute\nPERSON | {name} | a tall disciple, twenty-two | | here\nFIGHT | {name} | you | blood")
+        return play.act(who, "It is over.", "TIME | 1 minute", kind="fight", text="")
+
+    sheets.goes = {"won": 1, my: {"hp": 5, "uses": has_used}, "Kuang Ren": {"uses": has_used}}
+    seen = fights("Kuang Ren")
+    assert seen["arts"]["used"] == ["Gate (back after a short rest)", "War-God (back after a long rest)", "Last Word (back after a week)"] and "They have used these up" in play.asked[-1] + play.asked[-2]
+    sheets.goes = {"won": 1, my: {"hp": 5, "uses": has_used}}
+    fights("Lu Shan")  # and the next fight begins without them
+    assert sheets.how["uses"] == {who["player"]: {hour: 0, night: 0, week: 0}} and left("Kuang Ren") == {hour: 0, night: 0, week: 0} and left("Lu Shan") == {}
+    with world.saving():
+        world.set("clock", world.now + 90)
+    assert left("Kuang Ren") == {night: 0, week: 0} and left(my) == {hour: 0, night: 0, week: 0}  # others rest while time goes by, a player when they say so
+    me = world.thing(who["player"])
+    mortal.rest(me | {"body": sheets.of(me)}, False)
+    assert set(mortal.uses(me, world.now)) == {night, week}
+    play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
+    assert left(my) == {week: 0}
+    with world.saving():
+        world.set("clock", world.now + 7 * 1440)
+    assert left(my) == left("Kuang Ren") == {}
+
 
 def test_whoever_stands_by_may_come_in_and_whoever_hates_their_own_side_turns(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))

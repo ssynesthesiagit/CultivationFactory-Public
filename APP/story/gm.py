@@ -497,7 +497,7 @@ class Scene:
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare)
                          + " What they are worth, of which a buyer gives half: " + ", ".join(f"{item['name']} {mortal.coins(treasures.price(item))}" for item in rare) + ".")
         if has["pools"]:
-            lines += arts.sheet(one)
+            lines += [*arts.sheet(one), *([f"They have used these up in a fight, and cannot do them again before that: {', '.join(gone)}."] if (gone := arts.used(one, self.world.now)) else [])]
         lines += heights.sheet(one) + scars.sheet(one) + cores.sheet(one) * (one["id"] != self.formed) + forming.sheet(one) + insight.sheet(one)
         if one is not self.actor and "seems" in data:
             lines.append(heights.met(one))
