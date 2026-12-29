@@ -122,8 +122,8 @@ def _words(scene, title: str, foe: dict | None = None) -> dict:
         {"foe": foe["name"], "known": foe["about"].rstrip(".")} if foe else {})
 
 
-def _faces(scene, title: str, place: int, foe: dict, mine: bool) -> None:
-    scene.actor["data"]["cave"] = {"event": title, "at": place, "until": scene.world.now + DAY, "mine": mine}
+def _faces(scene, title: str, place: int, foe: dict, mine: bool, kind="cave") -> None:
+    scene.actor["data"][kind] = {"event": title, "at": place, "until": scene.world.now + DAY, "mine": mine}
     scene.party["data"]["fight"] = {"who": scene.actor["id"], "sides": [[scene.actor["id"]], [foe["id"]]], "bout": True}
 
 

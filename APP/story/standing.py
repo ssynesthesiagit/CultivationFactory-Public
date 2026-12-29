@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
+from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial, veins
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -787,7 +787,9 @@ def shelf(scene) -> list[dict]:
     every += [treasures.draw(week, 2 + step, week.choice(("wondrous", "weapon")), tuple(one["name"] for one in every)) for step in range(sect.of(scene.actor)["court"] if kind["unit"] == "merit" else 0)]
     sheet = [treasures.made({"kind": "map", "land": land})] if land not in atlas.maps(scene) else []
     copies = [treasures.made(spec, known=True) for spec in manuals.fair(scene, random.Random(f"{world.reign} {scene.actor['id']} {world.now // DAY // 7}"))] if kind["unit"] == "merit" else []
-    return [{**each, "cost": cost(scene, each["worth"])} for each in sheet + [each for each in every if "uses" in each["data"] or each["name"] not in there] + copies]
+    carried = {item["name"] for item in scene.items(scene.actor["id"])}
+    flags = [item for item in veins.goods() if item["name"] not in carried]
+    return [{**each, "cost": cost(scene, each["worth"])} for each in sheet + [each for each in every if "uses" in each["data"] or each["name"] not in there] + copies + flags]
 
 
 def shelved(scene, name: str) -> dict | None:
@@ -932,13 +934,13 @@ def _wall(one: dict, path: str) -> int:
     return 10 + (level + 1) * (2 if mortal.gate(level) else 1) + len(one["data"].get("unrest", []))
 
 
-def breakthrough(one: dict, path: str, calm: bool) -> dict:
+def breakthrough(one: dict, path: str, calm: bool, site: int = 0) -> dict:
     """The roll for the next level. Ten undisturbed hours give advantage.
     A Method that suits its Path carries whoever goes by it, and what a body has kept of earlier attempts holds it back."""
     edge = {(True, False): "advantage", (False, True): "disadvantage"}.get((calm, bool(_astray(one))), "")
     fell = [mortal.chance.randint(1, 20) for _ in range(2 if edge else 1)]
     kept, light = (min if edge == "disadvantage" else max)(fell), sum(mortal.roll(each["die"])[0] for each in one["data"].get("light", []))
-    bonus, dc = _bonus(one, path) + light, _wall(one, path)
+    bonus, dc = _bonus(one, path) + light + site, _wall(one, path)
     return mortal.lifted(one, {"skill": f"Breakthrough, with {light} from what they have understood," if light else "Breakthrough", "ability": one["body"]["paths"][path]["key"], "dc": dc, "dice": fell, "kept": kept, "bonus": bonus,
                                "total": kept + bonus, "edge": edge, "passed": kept + bonus >= dc, "left": ""}, "Breakthrough")
 
@@ -977,8 +979,14 @@ def climb(scene, marks: list[dict], chosen: str, ask) -> tuple[dict, str]:
         pay(scene, marks, -kind["costs"]["chamber"], f"ten hours in {kind['chamber']}")
     if spot := cave or kind["chamber" if calm else "mat"] if calm or here and "mat" in kind else "":
         scene.on_go(marks, spot)
+    _, bonus, calm = breath(scene, one, where == "chamber", path=path, hours=10, marks=marks)
+    if calm and not _quiet(scene):
+        watch = mortal.check(one, max(("Perception", "Survival"), key=lambda skill: mortal.able(one, skill)[2]), _watch(scene))
+        if not watch["passed"]:
+            scene.on_time(marks, "10 hours")
+            return mortal.staked(watch, "ten undisturbed hours"), BROKEN.format(name=one["name"], place=scene.place["name"], hours="ten hours", when=clock_label(scene.world.now))
     scene.on_time(marks, "10 hours")
-    level, gate, on, roll = one["body"]["paths"][path]["level"], _gate(one, path), _on(one, path), breakthrough(one, path, calm)
+    level, gate, on, roll = one["body"]["paths"][path]["level"], _gate(one, path), _on(one, path), breakthrough(one, path, calm, bonus)
     if not roll["passed"]:
         by = roll["dc"] - roll["total"]
         stake, stays = _thrown(one, path, by, gate)
@@ -986,8 +994,10 @@ def climb(scene, marks: list[dict], chosen: str, ask) -> tuple[dict, str]:
         came = cores.breaks(scene, marks, roll, by >= 5 or gate, ask) or (f"failed. Write it in the image of {way['tested']}: how near it was, what it cost the body" + (f", and that this deed of theirs stood in the way, against all the others: {deed}" if (deed := dao.against(one)) else ", and what they understand now that they did not before")
                 + "".join(f". {each['text']}" for each in stays if each["type"] == "odds"))
     elif gate:
+        if (site := veins.here(scene)) and site["kind"] == "hidden":
+            veins.save(scene.world, site["title"], traffic=veins.state(scene.world, site["title"]).get("traffic", 0) + 10)
         one["data"].update(storm=realm.storm(scene), opened=path)  # the realm is that path's until it has taken its form, whichever they work on meanwhile
-        stake, came = f"the gate of the {mortal.REALMS[mortal.realm(level + 1)]} is open, and Heaven has seen it", "and the wall gave way"
+        stake, came = f"the gate of the {mortal.REALMS[mortal.realm(level + 1)]} is open, and Heaven has seen it", "the wall gave way. The sky shows it for miles"
     else:
         stake, new = _grown(scene, path, reach)
         came = f"broke through to {mortal.rung(level + 1)}{on}. Write it in the image of {way['nature']}: what had to give way, what opened, and the first thing that is different when they stand up. {new}"
@@ -1007,20 +1017,50 @@ def left(one: dict) -> int:
 
 def _quiet(scene) -> bool:
     """Whether somebody can sit here for hours without looking up: at home, or in a town."""
-    return home(scene) or bool(scene.city) or bool(springs.here(scene))
+    return home(scene) or bool(scene.city) or bool(springs.here(scene)) or bool((site := veins.here(scene)) and veins.admitted(scene, scene.actor, site))
 
 
-def hour(scene, one: dict, chamber: bool = False, grove: bool = False) -> int:
-    """What this place gives this cultivator in an hour."""
-    depth = forbidden.inside(scene)
-    if spring := depth["is"] if depth else springs.here(scene):
-        path = spring["breath"][0]
-        twice = (depth or one["id"] in spring["welcome"]) and (path == "any" or any(name.lower().split()[0] == path for name in one["body"]["paths"]))
-        if twice and depth and depth["part"] >= 3:
-            return 3 * one["body"]["level"]
+def suits(paths, air):
+    """Whether the breath of a place feeds somebody on these paths."""
+    return air == "any" or any(name.lower().split()[0] == air.replace("soul", "spirit") for name in paths)
+
+
+def breath(scene, one, chamber=False, grove=False, path="", hours=0, marks=None):
+    """Attainment for the sitting (one hour for the page), the flat bonus and whether the ten hours are quiet. Only sitting draws from the common supply."""
+    world, level, depth = scene.world, one["body"]["level"], forbidden.inside(scene)
+    if depth:
+        site, strength = depth["is"], 3 if depth["part"] >= 3 else 2
+        air = site["breath"][0]
+    elif site := springs.here(scene):
+        strength, air = 2, site["breath"][0]
+        if one["id"] not in site["welcome"]:
+            return level * (hours or 1), 0, False
+    elif site := veins.here(scene):
+        strength, air = site["strength"], site["path"]
+        if not veins.admitted(scene, one, site):
+            return level * (hours or 1), 0, False
     else:
-        twice = chamber or grove or home(scene) and caves.held(scene.world, scene.actor)
-    return one["body"]["level"] * (2 if twice else 1)
+        quiet = bool(chamber or home(scene) and caves.held(world, scene.actor))
+        return level * (hours or 1) * (2 if quiet or grove else 1), 0, quiet
+    title = site["title"]
+    paths = [path] if path else one["body"]["paths"]
+    if not suits(paths, air):
+        return level * (hours or 1), 0, True
+    realm = mortal.realm(level) + 1
+    force = max(0, strength - max(0, realm - strength))
+    left = veins.left(world, title, strength)
+    if not force or not left:
+        return level * (hours or 1), 0, True
+    if hours:
+        draw = min(hours, left)
+        veins.save(world, title, used=40 * strength - left + draw)
+        if strength >= realm + 2:
+            roll = mortal.staked(mortal.check(one, "Constitution", 10 + strength), f"to bear the qi of {title}")
+            marks.append({"type": "done", "text": f"{one['name']}: {roll['text']}"})
+            if not roll["passed"]:
+                marks.extend(scars.leave(one, "vein", **mortal.chance.choice([mark for mark in scars.fits(one, "gate") if mark["kind"] == "injury"])))
+    points = level * ((hours or 1) + min(hours or 1, left) * (max(2, force) - 1))
+    return points, min(one["body"]["pb"], force) if left >= 10 else 0, True
 
 
 def called(scene, chosen: str, ask) -> str:
@@ -1058,14 +1098,15 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
     if where == "chamber" or cave:
         scene.on_go(marks, kind["chamber"] if where == "chamber" else cave)
     gift = groves.use(scene, marks, answer) if answer else ""
-    scene.on_time(marks, many(hours))
     back = ""
     for each in scene.living:
         if long := min(hours, left(each)):
             if mortal.sits(each, long) and each is one:
                 back = f" All of their {' and '.join(one['body']['pools'])} is back."
                 marks.append({"type": "heal", "text": f"All of your {' and '.join(one['body']['pools'])} is back"})
-            marks += gain(each, long * hour(scene, each, where == "chamber", bool(gift) and each is one))
+            points, _, _ = breath(scene, each, where == "chamber", bool(gift) and each is one, hours=long, marks=marks)
+            marks += gain(each, points)
+    scene.on_time(marks, many(hours))
     roll, over = None, ""
     if this := insight.turned(one, key):
         roll, got, over = insight.dawns(one, this, hours, name)
@@ -1079,7 +1120,10 @@ def sits(scene) -> dict | None:
     if not one["body"]["pools"]:
         return None
     kind, here = of(scene), home(scene)
-    return {"left": left(one), "hour": hour(scene, one), "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else _watch(scene),
+    rate, bonus, calm = breath(scene, one)
+    if len(one["body"]["paths"]) > 1 and (path := ripe(one)):
+        bonus = breath(scene, one, path=path)[1]
+    return {"left": left(one), "hour": rate, "site": bonus, "calm": calm, "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else _watch(scene),
             "back": not one["data"].get("filled"), "bonus": mortal.able(one, "Cultivation")[2], "mulls": insight.view(one)}
 
 
@@ -1175,7 +1219,7 @@ def view(scene) -> dict | None:
     giver = gives(scene, town)
     shown = lambda errand: {key: errand[key] for key in ("title", "about", "place", "hours", "danger", "who")} | {"pay": _worth(giver, errand)}
     mine = has(scene)
-    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "wall": able and {"dc": _wall(one, able), "bonus": _bonus(one, able), "astray": _astray(one)},
+    return {"kind": scene.rank, "at": kind["at"], "clerk": kind.get("clerk"), "town": scene.world.thing(scene.world.town(scene.world.named(kind["at"], "place")["id"]))["name"], "home": here, "merit": data.get("merit", 0), "heat": _heat(scene), "wall": able and {"dc": _wall(one, able), "bonus": _bonus(one, able) + breath(scene, one, path=able)[1], "astray": _astray(one)},
             "ripe": able and ({"gate": mortal.REALMS[mortal.realm(level + 1)], "readies": _readies(scene)} if _gate(one, able) and "open" not in data else (ahead := scene.world.bodies.ahead(one, able)) | {"foundations": forming.offered(one, ahead["foundations"]), "form": heights.form(one, able, level + 1) if _gate(one, able) and level >= forming.GATE else None}) | {"path": able, "level": one["body"]["paths"][able]["level"] + 1},
             "paths": [{"name": path, "level": row["level"], "attained": data.get("attained", {}).get(path, 0), "needed": need(one, path), "fed": path in fed} for path, row in one["body"]["paths"].items()],
             "shares": SHARES[(how := dao.method(one))["shares"]].format(**how) if len(fed) > 1 else "", "works": fed[0] if len(fed) > 1 and how["shares"] == "OWNER_DISTRIBUTED" else "",

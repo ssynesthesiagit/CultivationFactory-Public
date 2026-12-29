@@ -2491,6 +2491,7 @@ def test_what_the_others_do_in_a_fight_goes_into_the_journal_and_seldom_opens(pl
 
 
 def test_a_disciple_follows_a_title_to_another_house(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # keep the whole library visit in the same passage history
     monkeypatch.setattr(gm, "ENOUGH", 99)
     who, world = disciple(play, "Way of Ash", coin=50000)
     scene = gm.Scene(world, who["party"], who["player"])
@@ -4345,6 +4346,66 @@ def test_the_southern_ocean_opens_in_an_older_world(play, monkeypatch, tmp_path)
         seen = play.act(who, "Land ahead.", "TIME | 1 minute", "The voyage.", kind="cross", text=mortal.region(land)["crossings"][to]["title"])
         assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
     assert seen["you"]["trial"] == "disciple"
+
+
+def test_a_hidden_vein_is_found_veiled_and_shared(play, monkeypatch):
+    from story import veins
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(wilds, "meets", lambda *_: "")
+    monkeypatch.setattr(mind, "toward", lambda *_: 1)  # nobody they meet comes at them
+    who, world = disciple(play, coin=5000, merit=60, attained={QI: 296})
+    act = lambda kind, text: play.act(who, "Under the racks.", "TIME | 1 minute", kind=kind, text=text)
+    title, flags = "The Dry Seam", "Spiritual Veiling Flags"
+    assert act("buy", flags)["standing"]["merit"] == 10
+    act("travel", "Xiazhou")
+    assert title not in str(act("you", "Ask about signs of qi"))
+    assert title not in str(act("you", "Follow the sign"))
+    seen = act("you", "Follow the sign")
+    assert seen["place"]["name"] == title
+    card = lambda seen: next(one for one in seen["veins"] if one["title"] == title)
+    seen = act("vein", "Plant " + flags)
+    assert flags not in {item["name"] for item in seen["you"]["items"]} and card(seen)["veil"] == veins.FLAGS[1]
+    seen = act("cultivate", "2 | ")
+    assert gathered(seen) == 300 and card(seen)["hours"] == 38 and seen["sits"]["site"] == 1
+    bonus = standing._bonus(gm.Scene(world, who["party"]).actor, QI)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if high == 20 else low)
+    seen = act("rise", f"mat | {Sheets.ARTS[3]}= |  |  |  |  |  |  | ")
+    roll = next(line["data"] for line in reversed(seen["lines"]) if line["kind"] == "roll")
+    assert roll["bonus"] == bonus + 1 and len(roll["dice"]) == 2 and seen["you"]["level"] == 2
+    assert card(seen)["hours"] == 28
+    for breach in (1, 2):
+        act("travel", "Xiazhou")
+        with world.saving():
+            world.set("clock", world.now + days.SEASON * 1440)
+        seen = act("travel", title)
+        row = veins.state(world, title)
+        assert row["trace"] and row["breaches"] == breach and bool(row.get("visitor")) == (breach == 2), row
+        assert card(seen)["hours"] == 40
+    visitor = row["visitor"]
+    seen = act("vein", "Share it")
+    assert visitor in veins.state(world, title)["friends"] and seen["sits"]["hour"] == 4
+
+
+def test_a_seat_at_a_held_vein_is_won_in_a_bout(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    monkeypatch.setattr(wilds, "meets", lambda *_: "")
+    monkeypatch.setattr(mind, "toward", lambda *_: 1)  # nobody they meet comes at them
+    who, world = disciple(play, coin=5000)
+    act = lambda kind, text: play.act(who, "On the cliff.", "TIME | 1 minute", kind=kind, text=text)
+    seen = act("you", "I go to The Far Seat.")  # by way of Wanghai, days from here
+    assert world.now > 1440 and "Wanghai" in play.asked[-2]
+    assert seen["sits"]["hour"] == 1 and not seen["sits"]["site"] and "agreed or done yet" in play.asked[-2]
+    act("travel", "Wanghai")
+    seen = act("you", "I go to The Far Seat. Bout!")  # both halves of the sentence happen
+    assert seen["fight"]["bout"] and seen["fight"]["names"][1] == "Lu Shan"
+    seen = act("fight", "")
+    assert not seen["fight"] and seen["sits"]["hour"] == 3 and seen["sits"]["site"] == 2
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+    seen = act("cultivate", "2 | ")
+    assert seen["you"]["marks"][0]["kind"] == "injury"
+
+
 
 
 def test_four_days_north_then_a_job_and_a_bed(play, monkeypatch):

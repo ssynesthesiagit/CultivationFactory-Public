@@ -14,7 +14,7 @@ import re
 from . import caves, days, doors, halls, mind, mortal, standing, treasures, war
 from .world import DAY, HOUR, clock_label, counted
 
-STEPS = ("war", "hall", "cave", "door")  # what a character may be in the middle of, each under its name in their record
+STEPS = ("war", "hall", "cave", "door", "seat")  # what a character may be in the middle of, each under its name in their record
 NEAR = 8  # so many of those in the ring stand around it from the beginning, and whoever comes from elsewhere steps up when it is their turn
 TOLD = 4  # and so many bouts of a round are spoken of by name
 STAYS = 12 * HOUR  # nobody waits longer for somebody who has walked off
@@ -408,6 +408,8 @@ def now(scene) -> str:
         return war.now(scene, one)
     if "hall" in one["data"]:
         return halls.now(scene, one)
+    if "seat" in one["data"]:
+        return f"{one['name']} has a bout for a seat at {one['data']['seat']['event']}. No blow falls yet."
     if "cave" in one["data"]:
         return caves.now(scene, one)
     if "door" in one["data"]:
@@ -465,6 +467,9 @@ def leaves(scene, stay: bool = False) -> list[dict]:
             return []
     elif "hall" in scene.actor["data"]:
         halls.leaves(scene, marks)
+    elif "seat" in scene.actor["data"]:
+        data.pop("fight")
+        return [{"type": "gone", "text": f"The bout at {scene.actor['data'].pop('seat')['event']} is forfeited"}]
     elif "cave" in scene.actor["data"]:
         return [caves.leaves(scene)]
     elif "door" in scene.actor["data"]:
