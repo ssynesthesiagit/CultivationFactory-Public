@@ -146,6 +146,8 @@ def dawn(scene) -> dict:
 
 def page(scene) -> str:
     """What the game master always has before them of the wall they are behind, or before."""
+    if scene.city.get("title") in scene.world.setting("ruins", []):
+        return ""
     if this := gate(atlas.before(scene)):
         return (SHUT if shut(this, scene.world.now) else OPEN).format(name=scene.actor["name"], **this)
     home = {"title": scene.land["map"]["town"], "level": 1, "gate": scene.land["map"].get("gate")}

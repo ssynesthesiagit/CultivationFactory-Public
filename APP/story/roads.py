@@ -108,7 +108,7 @@ def sights(land: dict, *towns: str) -> list[str]:
 
 def settle_city(world, region: str, town: str) -> None:
     """The city's page adds to the places and people already there."""
-    if city := cities.get(region, town):
+    if town not in world.setting("ruins", []) and (city := cities.get(region, town)):
         rows = [("place", {"name": name, "about": about}, town) for name, about in city["places"].items()]
         _settle(world, region, rows + [("person", row, row["at"]) for row in cities.people(world, region, town)], {})
 
@@ -129,6 +129,8 @@ def _settle(world, region: str, rows: list, own: dict) -> None:
 
 
 def there(world, region: str, road: dict) -> dict:
+    if road["title"] in world.setting("ruins", []):
+        return _same(world, "place", region, road["title"])
     if "house" in road:  # a sect or a clan and its town come into a world with the first who go there
         settle(world, road["house"])
     powers.sits(world, region, road["title"])

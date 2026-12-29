@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cities, cores, courses, families, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
+from . import afar, beasts, book, cities, cores, courses, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -99,6 +99,7 @@ def go_on(world: World, land: dict, embed) -> None:
     since = range(max(lived, today - PAST) + 1, today + 1)
     town = lru_cache(maxsize=None)(lambda place: world.town(world.named(place, "place")["id"]))
     with world.saving():
+        heaven.go_on(world, today)
         for day in since:
             spirits.arrive(world, land, day)
             _comes(world, land, day * DAY, town)
@@ -128,7 +129,7 @@ def go_on(world: World, land: dict, embed) -> None:
 
 def people(world: World, land: dict) -> list[dict]:
     """Everybody alive in this land who has a name of their own and somewhere to be. A beast is nobody, and whoever rules a house has no part in what goes on by itself."""
-    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL AND json_extract(data,'$.rules') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
+    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL AND json_extract(data,'$.rules') IS NULL AND json_extract(data,'$.visitor') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
 def _comes(world: World, land: dict, at: int, town) -> None:

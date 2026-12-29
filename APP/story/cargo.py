@@ -16,11 +16,12 @@ HINT = "Somebody here needs a carrier, and only you know it. One small thing may
 BUYERS = "A fence, a crew in camp or a night market will buy it."
 SEARCH = """{guard} stops the party {where}. Use the part of this that fits here: {looks} The party carries {goods}. {hide} The search has only just begun. Show the first move and stop for an answer."""
 TAKEN = """Somebody has been watching a load of goods. By the end of this passage have they taken it from its owners?
-ALL if they have actually got the load by theft, trickery or force. PART if they got a good share of the goods, handed over out of fear or as a toll. Coins from somebody's purse are no part of the load. PASS if they let it pass or left it behind. NO if they only watch, follow, talk, warn, hire on, try and fail, or a fight is still to come.
+ALL if they have actually got the load by theft, trickery or force. PART if they got a good share of the goods, handed over out of fear or as a toll. Coins from somebody's purse are no part of the load. PASS if the load has gone on its way for good, or they left it behind. NO if it is still within reach: they watch, follow, talk, warn, hire on, or are caught at it, or a fight is still to come.
 They took the key and waited for dark. NO
 The last of the carts went by without a sound. PASS
 The driver threw them a third of the bales to let him through. PART
 The driver counted two coppers into their hand and asked them to mind the wheel. NO
+The guard drew her sword and told them to step away from the wagon. NO
 They brought the cart round the bend and drove away with the lot. ALL"""
 
 

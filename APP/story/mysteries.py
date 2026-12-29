@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from . import atlas, danger, fight, insight, mind, mortal, pace, powers, roads, standing, treasures
+from . import atlas, danger, fight, heaven, insight, mind, mortal, pace, powers, roads, standing, treasures
 from .world import DAY, clock_label
 
 MOST, BEGINS, AWAY = 2, 1 / 6, 1 / 3  # so many are open in a land at a time, so often a day brings one if there are fewer, and so often it is in a city where nobody plays
@@ -56,6 +56,8 @@ def goes_on(world, land: dict, at: int) -> None:
     town = atlas.called(land["key"], world.thing(world.town(mortal.chance.choice(there)["place"]))["name"])
     if mortal.chance.random() < AWAY:
         town = mortal.chance.choice(list(atlas.read(land["key"], "cities").values()))
+    if town and town["title"] in world.setting("ruins", []):
+        return
     place = roads.there(world, land["key"], town)["id"] if town else world.town(world.named(land["start"], "place")["id"])
     if place not in [one["place"] for one in now]:
         begins(world, land, place, at)
@@ -152,7 +154,7 @@ def looks(scene, marks: list[dict], title: str) -> tuple[dict | None, str]:
     world, one = scene.world, scene.actor
     this = next((each for each in (*near(scene), *powers.near(scene)) if each["name"] == title.removeprefix("Look into ") and len(each["data"]["clues"]) > found(one, each)), None)
     if not this:
-        return None, ""
+        return heaven.looks(scene, marks, title)
     many, hours = found(one, this), mortal.chance.randint(2, 5)
     where, clue = this["data"]["clues"][many]
     roll = mortal.staked(mortal.check(one, "Investigation", FIRST + NEXT * many), "to ask without being noticed")

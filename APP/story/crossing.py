@@ -88,8 +88,14 @@ def cities(scene) -> list[dict]:
     home = atlas.seats(scene.land["key"])[sheet["town"]] | {"by": atlas.where(scene).get("by", "")}
     visited = {home["title"], atlas.here(scene).get("title"), *one.get("been", [])}
     camp = lambda town: {"moves": atlas.SEASON - scene.world.now // DAY % atlas.SEASON, "stops": [atlas.stands(town["at"], season * atlas.SEASON * DAY) for season in range(atlas.YEAR)]}
-    return meets.cards(scene, wilds.cards(scene, [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now and not scene.place["data"].get("spring"), "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
+    cards = meets.cards(scene, wilds.cards(scene, [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now and not scene.place["data"].get("spring"), "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))]))
+
+    ruins = scene.world.setting("ruins", [])
+    for card in cards:
+        if card["title"] in ruins:
+            card.update(about=scene.world.named(card["title"], "place")["about"], gate="", meets=[], power={"rule": "", "lives": "", "terms": "", "office": ""})
+    return cards
 
 
 def _pays(scene, marks: list[dict], fare: int, works: str) -> str:
@@ -130,6 +136,10 @@ def travels(scene, marks: list[dict], title: str) -> str:
     sight = mortal.chance.choice(roads.sights(land, title, leaves.get("title") or land["map"]["town"])).rstrip(".")
     place, wall = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town), walls.gate(town)
     world.happened(f"{who} left for {title}.", place=scene.place["id"], region=land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
+    if place["state"] == "ruin":
+        scene.on_go(marks, place["name"])
+        pace.begins(scene, {})
+        return f"({who} reached {title} after {atlas.label(far)}. {place['about']} It is {clock_label(world.now)}.)"
     if late := walls.shut(wall, world.now):
         eyes = walls.late(scene, marks, wall)
         pace.begins(scene, {})

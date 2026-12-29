@@ -1,0 +1,322 @@
+One line from each part makes a life. The person at the other end of a tie is drawn from the other seats.
+The last part is drawn just once for a world. None of these lines goes straight into a passage.
+
+# Trade
+- dug wells and charged by the foot
+- kept the hot bath open all night
+- blew the horn when a ferry came in
+- stitched the torn ears of wrestlers
+- counted the sacks at a granary
+- washed the dead for burial
+- made shoes for people with one leg shorter
+- taught dancing to soldiers
+- took down last wishes for a penny
+- ran a lodging house for brides on the road
+- drove the last cart out of the salt pits
+- sold birds trained to call out a thief's name
+- painted the eyes on temple statues
+- delivered babies on both sides of a river
+- brewed the beer for funerals
+- cut the hair of prisoners
+- picked stones out of rice for a rich family
+- peddled fish sauce from a jar on each hip
+- raised hunting dogs for a judge
+- carried love letters through a wall in a hollow stick
+- made false teeth out of bone
+- hired out fine clothes by the hour
+- kept the names of the missing at a city gate
+- sang the part of the villain in a travelling play
+- pulled bad teeth at fairs
+- grew pears inside little clay pots
+- bled the sick with a silver knife
+- kept the weights and measures at a market
+- sold old roof tiles door to door
+- knocked on shutters to wake the bakers
+
+# Trouble
+- A neighbour took the blame for a theft and never came home.
+- The first time they had enough to eat they were too sick to keep it down.
+- Their best friend got married without telling them.
+- They spent ten years paying rent to a man who owned nothing.
+- They won a bet and had to collect it from a widow.
+- A song about their walk was sung at every wedding for a year.
+- They knew which beam would give way and kept quiet for money.
+- They came home rich and found a road where the house had been.
+- The town gave them a medal for a rescue their sister made.
+- They could never remember the face of the man who saved them.
+- An uncle sold their place at school to pay for a good funeral.
+- Their lover went blind and knew them at once by the sound of their knees.
+- They could read every letter except the last one from home, which got wet.
+- They were paid to cry at their own father's funeral by his other family.
+- They helped a friend escape and were the first person that friend robbed.
+- They gave away a coat with the family's savings in the hem.
+- Their mother came to visit and they passed her off as the cook.
+- They took in a stray dog that led the tax men straight to a hidden farm.
+- They spent a winter in the wrong prison because two names sounded alike.
+- They called for a doctor and three came, each asking for money first.
+- They promised two dying friends the same little patch of ground.
+- A flood carried off the bridge while they were arguing over the toll.
+- They had to choose which of two brothers could afford to eat that week.
+- Everybody laughed at a joke they made and one man never spoke again.
+- They sent money home for years to a house full of strangers.
+- Their aunt went to her grave thinking they were ashamed of her.
+- They made a fortune selling water in the dry year.
+- A cousin came back from war with orders to arrest them.
+- They let the wrong man out of a burning cell.
+- They missed their own wedding trying to find a cheaper horse.
+
+# Seat
+- decides who gets another morning
+- hears complaints against the rain
+- keeps the keys to the stairs
+- fixes the price of a good harvest
+- settles quarrels over the names of the dead
+- weighs the promises made in a sickroom
+- hires the people who strike with lightning
+- gives rivers leave to move
+- counts the years left to kings
+- hears the last appeal of a condemned town
+- sees to the meals of those on watch
+- chooses which prayers get read aloud
+- has the casting vote on a winter
+- pays the wages of the stars
+- sits up with the sun when it is ill
+- counts the people in every dream
+- takes in the swords of guests
+- gives out the voices used in thunder
+- reads the letters that come without an address
+- mends the holes worn in the sky by prayers
+- calls the roll after a plague
+- puts a limit on the height of mountains
+- assigns a witness to every oath
+- rules on the ownership of buried things
+- carries bad news to the highest seats
+- keeps a spare copy of every law
+- answers for the conduct of the moon
+- holds the purse for miracles
+- takes the minutes and decides what gets left out
+- gives the newly dead directions home
+
+# Want
+- make one village rich enough to buy the whole country round it
+- hear their mother say she was proud of them, once
+- give everybody the same number of days to live
+- stop the next war even if it costs both armies
+- see what their neighbours wrote on their grave
+- get leave to go home and grow old
+- make sure nobody else can ever climb as high
+- put a friend back in the body that was burnt years ago
+- get every poor family out of debt before supper
+- find out who laughed when they first took their seat
+- keep their own name out of all the songs
+- have every person who ever loved them at one table
+- win back a day's work they gave a cheat
+- take the power of life and death away from judges
+- get a younger sister a second chance to choose
+- let animals give evidence against people
+- put an end to hunger at the cost of taste
+- see the sea from the window they slept under as a child
+- make it impossible to mistake a stranger for an enemy
+- hear a true account of the day they left
+- get one honest vote of thanks from everybody alive
+- put their family first in line for every good thing
+- make their worst day a holiday everywhere
+- see what people do when nobody needs money
+- make the first refusal count for good
+- keep a promise to find a lost traveller on the road
+- give the dead a say in who inherits
+- have one hour a day in which nobody anywhere is afraid
+- catch whoever has been reading their letters
+- leave the world in the hands of somebody who likes it
+
+# Tie
+- hates the one who read out a private letter for a laugh
+- owes their seat to the one who withdrew a charge
+- loves the one who still saves them the crust
+- hates the one who sold a cure twice
+- owes a life to the one who took their place on a bad night
+- loves the one who can do all the voices from home
+- hates the one who gave their dog away
+- owes a favour to the one who put their name down first
+- loves the one who calls them by a pet name in company
+- hates the one who made them beg for a cup of water
+- owes a year's wages to the one who covered their watch
+- loves the one who comes to sit with them when it rains
+- hates the one who voted to leave a town to burn
+- owes their good name to the one who lied for them
+- loves the one who cheats at dice to let them win
+- hates the one who painted them kneeling
+- owes a secret to the one who brought word from home
+- loves the one who knows how to get them to sleep
+- hates the one who took credit for a broken siege
+- owes everything to the one who taught them to read the laws
+- loves the one who will tell them when they smell
+- hates the one who opened a door they were holding shut
+- owes a debt to the one who found a lost ring
+- loves the one who has never asked them for a thing
+- hates the one who picked a fight at a funeral
+- owes an apology to the one who got punished in their place
+- loves the one who sits beside them even in disgrace
+- hates the one who knows just where they came from
+- owes a hand to the one who pulled them out by the hair
+- loves the one who laughs before the end of their stories
+
+# Refusal
+- wake somebody sleeping on the ground
+- go into a house by the back
+- take a life for money
+- ask a second time
+- leave a dog tied up
+- forgive a false witness
+- eat while somebody watches hungry
+- draw blood in a kitchen
+- name the dead aloud
+- turn away a messenger
+- give anybody up to a crowd
+- put a price on water
+- touch a person who is kneeling
+- read a letter meant for another
+- let a guest go barefoot
+- tell a dying person a lie
+- enter a room with only one way out
+- take anything from a bride
+- make a bet on a life
+- burn a book
+- hand a thief back to the owner
+- cut down a fruit tree
+- punish the bearer of bad news
+- make somebody sing for their supper
+- swear on a grave
+- give orders to a frightened person
+- go past a call for help
+- keep the last of anything
+- shut a door in daylight
+- let anybody die alone
+
+# Sign
+- Every bucket hauled up from a well comes up full of red hair.
+- At noon the shadows run ahead and hide under beds.
+- Birds fly indoors and try to close the shutters.
+- The cattle face one town and back away from it.
+- Every cooking fire bends flat and points the same way.
+- Teeth ache until their owners turn their backs on the road.
+- People hear a foot coming down on the roof with every breath.
+- The bells in every temple split from lip to crown.
+- The water in a cup stands up as tall as a man.
+- A second sun comes up small enough to see the people on it.
+- Every door opens on the same empty street for a moment.
+- The horses sweat salt until their coats turn white.
+- Fish are falling into the courtyards with the hooks still in.
+- All the smoke in the land gathers into one black fist.
+- Every grave has fresh tracks leading away from it.
+- The last word anyone says comes back much louder from above.
+- People wake up holding fistfuls of roof thatch.
+- Every blade stands on its point and turns towards the road.
+- A cold wind blows up through the paving stones.
+- The moon can be seen through the floor at midday.
+- All the grain in the bins starts popping like corn over a fire.
+- Drops of hot wax fall out of a clear sky.
+- The hills give a single cough and every window rattles.
+- Every drum sounds once from the inside and the skin tears.
+- The river stops long enough for people to run across.
+- Dogs dig until their paws bleed and then lie in the holes.
+- Red handprints come up on the underside of every bridge.
+- The stars crowd together over one patch of ground.
+- The earth under every doorstep sinks a hand's breadth.
+- A long white seam opens in the sky and somebody puts an eye to it.
+
+# Shape
+- a barefoot woman with a stool under her arm
+- a sweating man in a wedding gown
+- a black ox with a man's hands
+- an old woman carrying her own head in a sling
+- a cook who has come out in a hurry with flour up to both elbows
+- a tall man with a tree growing out of his back
+- a crow as big as a ferry
+- a little round woman in a coat made of receipts
+- a young man whose face is the face of whoever looks at him
+- a blind beggar with a string of gold teeth round his neck
+- a bride with a sword through her waist
+- a washerwoman who wrings the rain out of her sleeves
+- a porter bent under an empty basket
+- a grey mare that speaks through a slit in her side
+- a handsome woman with the hands of a very old man
+- a guard in a helmet that covers the whole face
+- a very fat man floating a finger's breadth off the ground
+- a pale woman followed by a line of wet footprints
+- a thin clerk with a brush tucked through each ear
+- a white ape in a magistrate's robes
+- a tired man with a pillow strapped to his back
+- a rider sitting backwards on a wooden horse
+- a small woman made entirely of blue glass
+- a bald man with a little lamp burning in his mouth
+- a dancer who has to fold herself in half to get through a gate
+- a woman whose skirt is full of live mice
+- a smiling man with a fresh bandage over each eye
+- a big red dog with silver rings on all four feet
+- a soldier in a suit of armour stuffed with straw
+- a young woman carrying a much older copy of herself
+
+# Law
+- A lie comes out in the voice of the person it would hurt most.
+- Nobody can carry more than a hungry person can lift.
+- The person who gives an order feels the work in their own back.
+- A locked door opens for anybody who is afraid.
+- People who share a meal can hear one another think until dawn.
+- A promise made over water has to be kept before either party can sleep.
+- Anybody who strikes first takes the same blow.
+- The dead can speak to whoever washes them.
+- A stolen thing cries out when it passes its owner.
+- Anybody can walk across water while holding somebody's hand.
+- Nobody gets warm until the coldest person in the house is warm.
+- A wound closes when the person who gave it asks forgiveness.
+- A person running away is always faster than the one giving chase.
+- Whoever calls a name three times can be heard by its owner anywhere.
+- Anybody sent away hungry takes half the food in the house along.
+- The last person to fall asleep chooses what everybody dreams.
+- An oath broken leaves the words on both palms.
+- Every road taken after dark leads home.
+- A coin spent on medicine comes back in the morning.
+- Whoever laughs at a stranger wears that face until sunset.
+- A body cannot be buried until somebody tells the truth about it.
+- Fire goes out in the presence of a drawn sword.
+- A debt is paid when the lender forgets the exact sum.
+- Every wall lets the people on either side see each other.
+- Nobody can turn their back on a person asking for help.
+- A secret put in writing can be read through any number of covers.
+- Whoever takes a bribe tastes nothing else for a year.
+- A house stands empty if its owner throws anybody out in the rain.
+- The voice of a person in pain carries for a mile.
+- Whoever saves a life gets to borrow a year of it.
+
+# Matter
+- Someone wants all the dead back at their own tables. A family has finally learnt how to make their mother's soup the way she liked it.
+- The whole world is to be sold to the highest bidder because a clerk promised to make good a small loss before the accounts were read.
+- There may be no more night anywhere. Somebody on the late watch is terrified of the dark and has never admitted it.
+- All the seas are to be emptied into the sky to find a ring dropped over the side on a wedding trip.
+- One of them wants to try the last forty years again for everybody. The day before they began, a brother left angry.
+- Heaven has been offered as a prize to the first mortal who can get in. The one who made the offer misses having people round.
+- A judge wants the whole world called as witnesses at once because a friend died with nobody to speak for him.
+- Every soul may have to go back to its first body. Someone upstairs learnt that a favourite dog had been born again as a man who beats dogs.
+- The land is to be folded small enough to put in a pocket. Somebody going away for good can't bear to leave home behind.
+- A widow has asked for all the world's time in one lump so that she can nurse her husband through one more winter.
+- They are choosing a single language for all living things because a father could never understand his deaf daughter's jokes.
+- Every crop on earth may ripen on the same day every year. Somebody wants a holiday that even the poor can take.
+- Heaven is being pulled down by hand to make the stairs short enough for an old friend with bad knees.
+- They mean to share all power equally among the living. The best pupil in a school was always left to sweep the yard.
+- Every human face is to be made different from every other. Somebody was hanged for what a twin did.
+- The world is to have a second copy where every choice goes the other way. A bride still wonders about the man she turned down.
+- One of them has promised the wind its freedom for carrying a last kiss. Without it no sail turns for home and no cloud comes inland.
+- They want to put a roof over the world because a woman who begged for shelter once died within sight of a palace.
+- All children may grow to the age of their parents in one night. Someone wants to ask a grown son whether it was right to leave.
+- Nobody may ever forget anything again. The last person who knew a certain lullaby has died.
+- They are deciding whether to let the beasts own the land and set the rents. A hungry farmer once shared his last field with an ox.
+- One of them has learnt to turn pain into gold and wants every household to have the trick. A sister could never pay the doctor.
+- Every sleeper may get a vote on what happens tomorrow. Somebody was too shy to speak up at a meeting and lost a farm.
+- The stars are being taken down one by one to pay for a funeral grand enough to put a snobbish family to shame.
+- The world may be carried to a warmer place. Someone is sick of seeing the poor sell their beds for fuel every winter.
+- One of them wants to cut every road between the living and the dead because a ghost keeps coming to supper with an extra guest.
+- They may make a single household of everybody alive so that an orphan can give a good answer when asked whose they are.
+- All the mountains are to be ground down to fill one hole. Somebody heard a voice they recognised calling for help at the bottom.
+- The first person to wake each morning may get to choose who rules until dusk. Somebody who used to wake before the servants wants a turn.
+- They are looking for a place to send death itself into exile. The one who offered to take it there never meant to come back.
