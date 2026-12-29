@@ -546,7 +546,7 @@ def test_what_is_told_of_a_town_happens_there(play):
     scene, home = gm.Scene(world, who["party"], who["player"]), "Net Haven"
     found = [hidden.new(scene)["by"] for _ in range(30)]
     assert all(atlas.fits("ocean", by, {home}) for by in found) and any(home in by for by in found)
-    met = [pace.drawn(world, "ocean", "Ro", "Lin", "The road", near={"Sternfield"})["text"] for _ in range(60)]
+    met = [pace.drawn(world, "ocean", "Ro", "Lin", "The road", near={"Sternfield"})["text"] for _ in range(160)]
     assert all(atlas.fits("ocean", text, {"Sternfield"}) for text in met) and any("Sternfield" in text for text in met)
     assert not any("ditch" in text or "crossroads" in text for text in met)
 

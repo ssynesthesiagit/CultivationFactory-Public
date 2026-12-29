@@ -16,7 +16,7 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import gm, models, mortal, own, peoples, sect, slip, tales, voice
+from . import gm, models, mortal, own, peoples, sect, slip, tales, voice, writing
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -140,6 +140,12 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         with game.world.turn, game.world.saving():
             game.face(player, body if body.get("picture") else None)
         return {"ok": True}
+
+    @app.post("/api/story/lives/{player}/writing")
+    def writing_page(player: int, body: dict = Body()):
+        world = table(player).world
+        one = gm.Scene(world, world.thing(player)["data"]["party"], player).actor
+        return writing.offers(one, body.get("base"), body.get("with", []))
 
     @app.get("/api/story/lives/{player}/own")
     def make(player: int) -> list[dict]:

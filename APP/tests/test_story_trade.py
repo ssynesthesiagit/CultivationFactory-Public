@@ -732,3 +732,23 @@ def test_four_days_north_then_a_job_and_a_bed(play, monkeypatch):
         place = country.changes(world, "empire", *site["site"], {"burnt": True})
     assert place["id"] == seen["place"]["id"] and not country.here(gm.Scene(world, who["party"], who["player"]))["souls"]
     assert all(not world.thing(person)["place"] for person in place["data"]["residents"])
+
+
+def test_the_watch_takes_a_banned_slip_but_never_puts_a_price_on_the_reader(play):
+    from story import slips
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    row = next(r for r in slips.every().values() if r["kind"] == "word" and r["gives"].endswith(" | empire"))
+    with world.saving():
+        for coin in (500, 0):
+            scene.actor["data"]["coin"] = coin
+            item = treasures.made(dict(kind="slip", title=row["title"], n=1))
+            key = treasures.lay(world, item, who["player"], "empire")
+            assert row["title"] in cargo.entry(scene)
+            threat = scene.party["data"]["threat"]
+            roll, now = {"text": "Caught"}, world.now
+            cargo.caught(scene, roll, threat, world.thing(threat["who"]))
+            cargo.seized(scene, roll)
+            assert world.thing(key)["state"] == "gone" and "bounty" not in roll
+            assert scene.actor["data"]["coin"] == max(0, coin - 100)
+            assert world.now == now + (0 if coin else gm.DAY)

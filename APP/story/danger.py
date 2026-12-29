@@ -239,7 +239,7 @@ def stands(level: int) -> str:
 def hunts(scene) -> dict | None:
     """Somebody who hates the character and has come for them, if it is time for that. If they have lost before, or would, they bring somebody stronger than themselves."""
     world, one, dice = scene.world, scene.actor, mortal.chance
-    able = lambda each: not ({"keeps", "spirit"} & each["data"].keys()) and each["data"].get("age", 15) >= 15 and max(each["data"].get("fought", -DAY) + 2 * DAY, each["data"].get("lies", 0), each["data"].get("seeks", 0)) <= world.now
+    able = lambda each: not ({"keeps", "spirit"} & each["data"].keys()) and not each["data"].get("hunted_heir") and each["data"].get("age", 15) >= 15 and max(each["data"].get("fought", -DAY) + 2 * DAY, each["data"].get("lies", 0), each["data"].get("seeks", 0)) <= world.now
     hate = [each for row in world.rows("SELECT person,why FROM bond WHERE toward=? AND score<=?", one["id"], fight.HATE)
             if (each := world.thing(row["person"]) | {"why": row["why"]})["state"] == "" and each["region"] == scene.party["region"] and each["place"] and able(each) and not days.needed(world, scene.land, each)]
     if not hate or dice.random() >= HUNTS:
@@ -257,6 +257,9 @@ def comes(scene, threat: dict) -> dict:
     new = [world.add("person", *line.split(", ", 1), place=place, region=scene.party["region"], data=own | ({"level": level} if level else {})) for line, level in threat.get("new", ())]
     if "who" in threat:
         world.change(threat["who"], place=place)
+        foe = world.thing(threat["who"])
+        if foe["data"].get("tablet_hunter"):
+            world.change(foe["id"], data=foe["data"] | {"hunted_heir": True})
     who, *others = ([threat["who"]] if "who" in threat else []) + new
     return {"who": who, "with": others, **{key: threat[key] for key in ("wants", "now") if key in threat}}
 

@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import danger, families, great, hidden, houses, mortal, pace, purse, roads, treasures
+from . import danger, families, great, hidden, houses, manuals, mortal, pace, purse, roads, treasures
 from .world import COUNT, DAY, HOUR, listed, plain
 
 HEARD = """NIGHT MARKET: {title}, {where}, every {nights} nights, next {when}. {heard}
@@ -70,13 +70,20 @@ def stock(scene) -> list[dict]:
     visit, world = scene.party["data"]["market"], scene.world
     title, day = visit["title"], visit["day"]
     sold = {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='item' AND json_extract(data,'$.market')=? AND json_extract(data,'$.day')=?", title, day)}
-    laid = Random(f"{world.reign} {title} {day}").sample(every(scene.land["key"])[title]["goods"], 4)
+    dice = Random(f"{world.reign} {title} {day}")
+    land = scene.land["key"]
+    laid = dice.sample(every(land)[title]["goods"], 4)
+    if dice.random() < .5:
+        grade = max(1, treasures.carried(every(land)[title]["levels"][0]))
+        key = manuals.choose(dice, manuals._every("techniques", grade), land, "shop")
+        book = treasures.made(manuals.passed_on(dice, "techniques", key))
+        laid[-1] = book | dict(price=book["worth"], cost=mortal.coins(book["worth"]), secret=book["about"])
     return [item for item in laid if item["name"] not in sold]
 
 
 def buys(scene) -> dict[str, str]:
     return {item["name"]: mortal.coins(paid) + (f" + {mortal.coins(trade)} in trade" if trade else "") for item in scene.items(scene.actor["id"])
-            if "cargo" not in item["data"] and ("treasure" in item["data"] or item["data"].get("worth")) for paid, trade in [purse.counter(scene, item)]}
+            if treasures.tradable(item) and "cargo" not in item["data"] and ("treasure" in item["data"] or item["data"].get("worth")) for paid, trade in [purse.counter(scene, item)]}
 
 
 def cards(scene, towns: list[dict]) -> list[dict]:
@@ -139,6 +146,8 @@ def go(scene, marks: list[dict], title: str) -> str:
 
 
 def ware(visit, item):
+    if "data" in item:
+        return {"name": item["name"], "about": item["about"], "data": item["data"] | {"market": visit["title"], "day": visit["day"]}}
     return {"name": item["name"], "about": f"Bought at {visit['title']}.", "hidden": item["secret"], "data": {"market": visit["title"], "day": visit["day"], "worth": item["price"]}}
 
 

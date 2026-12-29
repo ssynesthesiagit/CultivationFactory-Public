@@ -34,5 +34,5 @@
  {"files": ["static/scene/catalog.json", "tools/scene/*.json"], "keys": ["about", "label"], "reason": "MAPS: what the grounds, walls and objects of a map are called"},
  {"files": ["authority/Tianxia_Typed_Mechanics_Authority_R1.json", "authority/typed_mechanics/abilities/*"], "keys": ["area"], "reason": "the two boons of a ley line circuit, Read the Dragon Vein and Imperial Anchor, by name"},
  {"files": ["combat/land/places.json", "combat/land/shipped.json"], "keys": ["about", "description", "say"], "reason": "MAPS: what the kinds of places and the shipped maps look like; no rule"},
- {"files": ["combat/rules/manuals.json"], "keys": ["about", "by", "fights", "name", "option", "says"], "reason": "MANUALS: the books and their techniques have names and asides of their own; what a technique does is printed with the ability and the talents it is made of"}
+ {"files": ["combat/rules/manuals.json"], "keys": ["about", "by", "fights", "name", "option", "outside", "says"], "reason": "MANUALS: the books, jade descriptions and sellers’ claims, and techniques have names and asides of their own; what a technique does is printed with the ability and the talents it is made of"}
 ]

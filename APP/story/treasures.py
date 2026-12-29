@@ -84,6 +84,9 @@ def _record(spec: str) -> dict:
     asked = json.loads(spec)
     if asked["kind"] == "map":
         return WORLD if asked["land"] == "world" else mortal.region(asked["land"])["map"]["sheet"]
+    if asked["kind"] == "slip":
+        from . import slips
+        return dict(name=asked["title"], text=slips.outside(asked), value_gt=slips.story(asked)["price"])
     if "dose" in asked or asked["kind"] in ("lot", "flags", "tongue"):  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
         return asked
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
@@ -134,7 +137,7 @@ def spoken(item: dict, words: str) -> bool:
 def _about(spec: dict) -> str:
     """What it is and does, in a sentence or two, for the game master."""
     has = _record(json.dumps(spec))
-    if "dose" in spec or spec["kind"] in ("strange", "map", "lot", "flags", "tongue"):
+    if "dose" in spec or spec["kind"] in ("strange", "map", "lot", "flags", "tongue", "slip"):
         return has["text"]
     rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
     if "chassis" not in has:
@@ -146,7 +149,8 @@ def _about(spec: dict) -> str:
 
 def there(world) -> set[str]:
     """What the world has already. Of a wonder or a weapon there is only one."""
-    return {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='item'")}
+    from . import slips
+    return set(slips.counts(world))
 
 
 def made(spec: dict, uses: int = 0, **more) -> dict:
@@ -180,7 +184,11 @@ def rolled(draft: dict, catalog: dict) -> list[dict]:
 def sort(item: dict) -> str:
     """What it is to somebody who buys: something from "beasts" or "plants", one of the "books" or one of the "relics"."""
     spec = item["data"]["treasure"]
-    return {"lot": "plants" if "plant" in spec else "beasts", "manual": "books", "tongue": "books", "consumable": "", "map": ""}.get(spec["kind"], "relics")
+    return {"lot": "plants" if "plant" in spec else "beasts", "slip": "books", "manual": "books", "tongue": "books", "consumable": "", "map": ""}.get(spec["kind"], "relics")
+
+
+def tradable(item):
+    return not item["data"].get("treasure", {}).get("forbidden")
 
 
 def carried(level: int) -> int:
@@ -188,14 +196,18 @@ def carried(level: int) -> int:
     return min(4, level // 5 + (level > 0))
 
 
-def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float = LUCK) -> dict:
+def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float = LUCK, land="", place="field") -> dict:
     """Any one of them, sooner one that is not ``taken``. The ``grade`` is that of the place or the person it comes from, whoever finds it, and
     once in a long while it is far better. Nobody forges a weapon of the Mortal grade."""
     while grade < 4 and dice.random() < luck:
         grade, luck = grade + 1, FURTHER
     kind = kind or dice.choices(list(KINDS), (KINDS if grade else {**KINDS, "weapon": 0}).values())[0]
     if kind == "manual":
-        return made(manuals.draw(dice, grade))
+        spec = manuals.draw(dice, grade, land, place)
+        if grade == 1 and place in ("shop", "field") and spec["copy"] != "Loose Sheet" and dice.randrange(3) == 0:
+            from . import slips
+            return made(slips.ordinary(manuals.written(spec["teaches"], spec["id"], "whole", copy="Jade Slip")))
+        return made(spec)
     grade = GRADES[max(grade, kind == "weapon")]
     if kind == "armour":
         chassis = dice.choice(owner_items.catalog()["armour"]["chassis"])["item_id"]
@@ -234,6 +246,9 @@ def keepsake(world) -> dict:
 
 def lay(world, one: dict, holder: int | None, region: str) -> int:
     """Put this one into the world, in somebody's hands or in a place."""
+    if "consigned" in one:
+        world.change(one["consigned"], holder=holder)
+        return one["consigned"]
     return world.add("item", one["name"], one["about"], holder=holder, region=region, data=one["data"], hidden=one.get("hidden", ""))
 
 
@@ -244,11 +259,14 @@ def perhaps(world, chance: float, grade: int, holder: int, region: str) -> int |
     if re.search(r"\b(library|archive|bookshop|school|caravan|scriptorium)\b", world.thing(holder)["name"], re.I):
         from . import tongues
         return lay(world, tongues.item(mortal.chance.choice(mortal.region(region)["speech"]), jade=bool(grade)), holder, region)
-    return lay(world, draw(mortal.chance, int(not grade) if mortal.chance.random() < STRAY else grade, taken=there(world)), holder, region)
+    return lay(world, draw(mortal.chance, int(not grade) if mortal.chance.random() < STRAY else grade, taken=there(world), land=region), holder, region)
 
 
 def pocket(world, one, holder):
     """A passer-by sometimes carries a keepsake of mortal make."""
+    from . import slips
+    if mortal.chance.randrange(10) == 0 and (jade := slips.draw(world, mortal.chance, one["region"], "person" if holder == one["id"] else "road")):
+        return lay(world, jade, holder, one["region"])
     if mortal.chance.random() < OWNED[False]:
         return lay(world, draw(mortal.chance, 0, "wondrous", there(world), luck=0), holder, one["region"])
 
@@ -259,7 +277,10 @@ def label(item: dict) -> str:
 
 def told(items: list[dict]) -> str:
     """For the game master: what they are called, and what they do."""
-    return " ".join(f"{label(item)}: {item['about']}" for item in items)
+    text = " ".join(f"{label(item)}: {item['about']}" for item in items)
+    if any(item["data"].get("treasure", {}).get("kind") == "slip" for item in items):
+        text += " The claims about jade may be wrong. Do not hint at what is inside."
+    return text
 
 
 def among(items: list[dict]) -> list[dict]:
@@ -328,6 +349,8 @@ def called(scene, words: str, ask) -> tuple[str, dict | None]:
                         f'root ::= "NOTHING" | ({names(once)}) " | " ({names(("me", *there))})').partition(" | ") if once else ("", "", "")
     item = once.get(used) or max(mine, key=lambda item: len(said & set(re.findall(r"\w+", item["name"].lower()))))
     says = text(item)
+    if item["data"]["treasure"]["kind"] == "slip":
+        return "(" + told([item]) + ")", None
     if used != item["name"]:
         return f"({one['name']} has the {item['name']}. What it does, and no more: {says})", None
     on = there.get(whom, one)

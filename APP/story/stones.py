@@ -213,7 +213,7 @@ def cut(scene, marks: list[dict], sold: bool = False) -> str:
             scene.on_coin(marks, one["name"], f"+{worth} CC", f"for the crystal in {name}")
     if inside == "thing":
         there = treasures.there(world)
-        what = treasures.draw(mortal.chance, 0, "strange", there) if mortal.chance.random() < MADE else treasures.draw(mortal.chance, stone["grade"], taken=there, luck=LUCK)
+        what = treasures.draw(mortal.chance, 0, "strange", there) if mortal.chance.random() < MADE else treasures.draw(mortal.chance, stone["grade"], taken=there, luck=LUCK, land=scene.land['key'], place='ruin')
         world.learns(scene.ids, treasures.lay(world, what, owner["id"], scene.land["key"]))
         if not sold:
             marks.append({"type": "got", "text": f"{one['name']} now carries: {what['name']}"})

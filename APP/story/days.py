@@ -88,7 +88,7 @@ def stock(world: World, one: dict) -> None:
     grade = one["data"].get("grade", 0)
     for _ in range(one["data"]["wares"] - sum(spec["kind"] != "map" for spec in goods)):
         kind = mortal.chance.choices(list(treasures.KINDS), (treasures.KINDS | {"strange": 0}).values())[0] if grade else ""
-        treasures.lay(world, treasures.draw(mortal.chance, grade, kind, treasures.there(world), 0 if "grade" in one["data"] else treasures.LUCK), one["id"], one["region"])
+        treasures.lay(world, treasures.draw(mortal.chance, grade, kind, treasures.there(world), 0 if "grade" in one["data"] else treasures.LUCK, land=one["region"], place="shop"), one["id"], one["region"])
 
 
 def go_on(world: World, land: dict, embed) -> None:
@@ -253,7 +253,7 @@ def _walks(world: World, land: dict, at: int) -> None:
         world.bodies.end(one)
         text = f"{one['name']} went to {title} and should have been back long ago. Nobody expects them any more."
     elif came < .4:
-        prize = treasures.draw(mortal.chance, treasures.carried(road["level"]), taken=treasures.there(world))
+        prize = treasures.draw(mortal.chance, treasures.carried(road["level"]), taken=treasures.there(world), land=land["key"], place="ruin")
         treasures.lay(world, prize, one["id"], land["key"])
         text = f"{one['name']} has come back from {title} with {treasures.the(prize['name'])}."
     else:
@@ -276,7 +276,9 @@ def offered(world: World, what: str, where: str, at: int, land="", level=1, know
     kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
     lots = [treasures.draw(dice, grade, kind, there) for kind, grade in zip(kinds, (1, 1, 1, 1 + (what == "sale")))]
     if what == "sale":
-        from . import masterworks
+        from . import masterworks, slips
+        if land and (jade := slips.draw(world, dice, land, "auction")):
+            lots.append(jade)
         pieces = [treasures.made(row["spec"], known=True) for row in masterworks.drawn(world.reign).values() if row["kind"] == "auction" and row["spot"] == where]
         lots += [piece for piece in pieces if piece["name"] not in there][:1]
     return sorted(lots, key=lambda one: one["worth"])

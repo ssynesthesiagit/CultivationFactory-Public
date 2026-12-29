@@ -246,6 +246,10 @@ def _people(scene, crew: dict, cover: bool) -> str:
     wants = wants.format(who=names[0], name=name)
     new = [(f"{who}, {looks}" if crew or not number else person.rpartition(", ")[0], level) for number, (person, who, level) in enumerate(zip(people, names, levels))]
     threat = danger.comes(scene, {"new": new, "wants": wants, **({"band": crew["title"]} if crew else {})})
+    if dice.randrange(10) == 0:
+        from . import slips, treasures
+        if jade := slips.draw(world, dice, land, "road"):
+            treasures.lay(world, jade, threat["who"], land)
     if crew:
         for each in (threat["who"], *threat["with"]):
             world.learns(scene.ids, each)

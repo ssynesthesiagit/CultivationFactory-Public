@@ -230,7 +230,8 @@ def patrol(item, how, many):
 
 
 def stop(scene, item, where):
-    run = run_of(item)
+    run = run_of(item) if "run" in item["data"] else dict(danger=1, looks="The watch checks jade for banned speeches.",
+                                                         goods=item["name"], hide="They have not found it yet.")
     if court := powers.hosts(scene.land["key"]).get(run["end"] if where == "on the road" else powers._here(scene)):
         guard = scene.stranger("Guard on search duty", LEVEL[run["danger"]], 0, host=court)
         who = f"{guard['name']}, a dead guard of the {court['sect']},"
@@ -242,8 +243,17 @@ def stop(scene, item, where):
     return SEARCH.format(guard=who, where=where, **run)
 
 
+def search_jade(scene, where):
+    from . import slips
+    if item := next((item for item in slips.held(scene) if slips.banned(item, scene.land["key"])), None):
+        return stop(scene, item, where)
+    return ""
+
+
 def entry(scene, landing=False):
     gone_by(scene)
+    if search := search_jade(scene, "at the gate"):
+        return search
     for item in loads(scene):
         if "run" not in item["data"]:
             continue
@@ -258,14 +268,18 @@ def entry(scene, landing=False):
 def caught(scene, roll, threat, foe):
     """The load is forfeit even if a fight gets them away. Book the loss with the roll."""
     item = scene.world.thing(threat["search"])
-    bad = run_of(item)["danger"]
+    bad = run_of(item)["danger"] if "run" in item["data"] else 1
     roll.update(seized=item["id"], text=f"{roll['text']}. {foe['name']} finds and confiscates {item['name']}")
     if bad >= 4:
         return danger.strikes(scene, roll, foe)
     scene.party["data"].pop("threat")
     if bad == 1:
-        roll["fine"] = min(scene.actor["data"]["coin"], item["data"]["worth"] // 10)
-        if roll["fine"]:
+        if "run" not in item["data"] and scene.actor["data"]["coin"] < 100:
+            roll["gaol"] = True
+            roll["text"] += ". They spend a day in gaol"
+        else:
+            roll["fine"] = min(scene.actor["data"]["coin"], item["data"].get("worth", 1000) // 10)
+        if roll.get("fine"):
             roll["text"] += f". The fine is {mortal.coins(roll['fine'])}"
     if bad == 3:
         roll["bounty"] = foe["id"]
@@ -277,8 +291,11 @@ def seized(scene, roll):
     item = scene.world.thing(roll["seized"])
     scene.world.change(item["id"], "Confiscated", state="gone")
     scene.marks.append({"type": "gone", "text": f"Confiscated: {item['name']}"})
-    days.settled(scene.world, scene.world.thing(item["data"]["run"]), "broken")
-    standing._heat(scene, run_of(item)["danger"])
+    if "run" in item["data"]:
+        days.settled(scene.world, scene.world.thing(item["data"]["run"]), "broken")
+        standing._heat(scene, run_of(item)["danger"])
+    elif roll.get("gaol"):
+        scene.on_time(scene.marks, "1 day")
     if fine := roll.get("fine"):
         scene.on_coin(scene.marks, scene.actor["name"], f"-{fine} CC", "in fines")
     if who := roll.get("bounty"):

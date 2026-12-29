@@ -320,6 +320,9 @@ def visit(scene, marks: list[dict]) -> str:
     """The character comes to the sale. What each thing is worth to somebody else is settled before the first bid."""
     world, one, event = scene.world, scene.actor, _event(scene, "sale")
     offered = coming(scene)["offered"]
+    for lot in offered:
+        if lot["data"].get("treasure", {}).get("kind") == "slip":
+            lot["consigned"] = treasures.lay(world, lot, None, scene.land["key"])
     buyers = dict(sales.bidders(scene, event)) if "hall" in event else {}
     sale = scene.party["data"]["sale"] = _gather(scene, event, [] if buyers else standing.levels(scene, 3), marks, buyers)
     sale["lot"] = 0
@@ -382,6 +385,8 @@ def bid(scene, marks: list[dict], says: str) -> str:
         world.learns(scene.ids, days.takes(world, rival, lot, "sale", _event(scene, "sale"), world.now))
         came = f"was opened at {asked} {unit}, and {rival['name']} has it for {max(asked, up_to + step)}. {'. '.join(against)}."
     else:
+        if "consigned" in lot:
+            world.change(lot["consigned"], holder=rival["id"])
         came = f"was opened at {asked} {unit}, nobody bid, and it goes back into the chest."
     world.set("clock", world.now + 20)
     sale["lot"] += 1
@@ -488,6 +493,9 @@ def leaves(scene, stay: bool = False) -> list[dict]:
     elif "door" in scene.actor["data"]:
         return [doors.leaves(scene)]
     elif "sale" in data:
+        for lot in now["lots"][now["lot"]:]:
+            if "consigned" in lot:
+                scene.world.change(lot["consigned"], holder=lot["rival"])
         _part(scene, data.pop("sale"))
     else:
         ring, _ = data.pop("ring"), data.pop("fight")

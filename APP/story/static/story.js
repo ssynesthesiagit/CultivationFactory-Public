@@ -1023,7 +1023,7 @@ const lines = text => text.split("\n").filter(Boolean).map(line => el("p", {}, l
 /** What the character can do with qi, and what they can practise. */
 const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.cost ? ` ${one.cost} ${paid(one)}` : ""), el("p", {}, one.text), ...acts));
 const treasure = (one, idle) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
-  el("div", { className: "act-row" }, one.eat ? idle && button("Eat it", () => send("eat", one.name)) : idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
+  el("div", { className: "act-row" }, one.jade ? idle && button("Read it", () => send("train", "jade " + one.id)) : one.eat ? idle && button("Eat it", () => send("eat", one.name)) : idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
 function arts(idle) {
   const { known, versions, practice, lesson, open, insights, method: carried, foundation } = view.arts;
   return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
@@ -1038,7 +1038,65 @@ function arts(idle) {
       el("p", { className: "muted" }, `Practice takes days, and a roll decides whether it was enough. You can still learn ${practice} this way before your next level.`),
       lesson && el("p", {}, `You were shown ${lesson}. With that the next one takes a day, and you roll twice and keep the better one.`),
       el("ul", {}, open.map(one => { const of = same(`yours ${view.you.id} ${one.name} ${JSON.stringify(one.asks)}`, () => pick("Of these, yours", asked(one))); return art(one, of, button("Practise it", () => send("practise", `${one.name}=${of.chosen}`))); }))) : null,
+    idle && same(`writing ${view.you.id} ${view.you.coin} ${JSON.stringify(view.writing)} ${known.map(row => row.name)}`, () => writing(view.writing)),
     idle && view.own && same(`own ${view.you.id} ${view.you.purse} ${view.you.merit} ${JSON.stringify(view.own)}`, () => making(view.own))];
+}
+
+/** Open the writing desk only when the player asks to start a page. */
+function writing(books) {
+  const path = `/lives/${view.you.id}/writing`, desk = el("div", { className: "entry" });
+  const start = button("Begin a page", async () => {
+    start.disabled = true;
+    const arts = await call(path, {});
+    if (!arts.length) return desk.replaceChildren("Learn an art you can perform, then put it on paper.");
+    const field = (caption, limit = 60) => el("label", {}, caption, el(limit === 60 ? "input" : "textarea", { rows: 2, maxLength: limit }));
+    const title = field("Book title"), about = field("What kind of book is it?", 180), fights = field("How you fight with it", 360);
+    const name = field("Technique name"), line = field("What it looks like", 240), panel = el("div");
+    const book = pick("Book", [...books.filter(row => row.pages < 8).map(row => ({ key: String(row.id), name: row.name + " · " + row.pages + " of 8" })), { key: "", name: "A new book" }], changeBook);
+    const base = pick("Art", arts, () => { name.lastChild.value = ""; line.lastChild.value = ""; show([]); });
+    let current, serial = 0;
+    function changeBook() {
+      current = books.find(row => String(row.id) === book.chosen);
+      title.lastChild.value = current?.name || "";
+      about.lastChild.value = current?.about || "";
+      fights.lastChild.value = current?.fights || "";
+      show([]);
+    }
+    async function show(built) {
+      const request = ++serial, keys = built.map(row => row.key);
+      panel.replaceChildren(el("p", { className: "muted" }, "Reading the page…"));
+      const offer = await call(path, { base: base.chosen, with: keys });
+      if (request !== serial) return;
+      const { more, choices, days, price, aspect } = offer;
+      name.lastChild.placeholder = offer.name;
+      title.lastChild.placeholder = `${view.you.name}'s ${offer.name}`;
+      about.lastChild.placeholder = "A notebook bound in thread.";
+      fights.hidden = !(current?.pages >= 3 && new Set([...current.ways, aspect]).size >= 2);
+      const options = values => [...new Set(values)].filter(Boolean).map(key => ({ key, name: key }));
+      const option = pick("How to use it", options(choices.map(row => row.option)), preview);
+      const damage = pick("Damage", [], preview), summary = el("p", {}), selected = () => choices.find(row => row.option === option.chosen && row.damage === damage.chosen);
+      function preview() {
+        damage.fill(options(choices.filter(row => row.option === option.chosen).map(row => row.damage)));
+        summary.textContent = selected().made + ".";
+      }
+      preview();
+      const add = pick("Add a talent", [{ key: "", name: "Choose a talent" }, ...more], () => {
+        if (add.chosen) show([...built, more.find(row => row.key === add.chosen)]);
+      });
+      const write = () => send("scribe", JSON.stringify({ item: Number(book.chosen), base: base.chosen, with: keys,
+        option: option.chosen, damage: damage.chosen, title: title.lastChild.value.trim(), about: about.lastChild.value.trim(),
+        name: name.lastChild.value.trim(), says: line.lastChild.value.trim(), fights: fights.lastChild.value.trim() }));
+      panel.replaceChildren(el("div", { className: "act-row" }, built.map(row => button("Remove " + row.name, () => show(built.filter(part => part !== row))))),
+        ...(more.length ? [add] : []), option, damage, name, line, fights,
+        el("h4", {}, "What the page teaches"), summary, ...offer.about.map(text => el("p", {}, text)),
+        bought(`Write it · ${days} days`, { can: view.you.coin >= price * 100, text: price + " GT" }, write));
+    }
+    desk.replaceChildren(book, title, about, base, panel);
+    changeBook();
+  });
+  desk.append(start);
+  return el("section", { className: "group" }, el("h3", {}, "Write it down"),
+    el("p", { className: "muted" }, "Each page teaches one art with up to three talents. You can add pages to the original. Copies keep the pages they had when you made them."), desk);
 }
 
 /** A technique of one's own: what they have begun, and what else their arts would make. */
@@ -1065,21 +1123,30 @@ const long = takes => !takes ? "some days" : takes === 1 ? "a day" : `${takes} d
 /** The techniques of a book: what each does, what it is made of, and how far one has come with it. */
 function techniques(moves, ready, learn) {
   return moves.map(move => el("div", { className: "entry" }, el("p", {}, el("strong", {}, move.name), " · " + move.made), el("p", {}, move.says),
-    move.learned || move.missing ? el("p", { className: "muted" }, move.learned ? "You have learned it." : "It is on the missing leaves.") : ready && button("Study it", () => learn(move.key))));
+    move.learned || move.missing || move.wait ? el("p", { className: "muted" }, move.learned ? "You know it." : move.missing ? "It is on the missing leaves." : move.wait) : ready && button(`Study it · Cultivation against ${move.dc}`, () => learn(move.key))));
 }
 
 /** A book that somebody carries: what it teaches, in what state it is, and what it takes to learn from it. */
 function book(one, idle) {
-  const { look, mend, seal, moves, read, study, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each))));
+  const { look, mend, seal, moves, read, study, pages, donate, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each))));
   const small = text => el("p", { className: "muted" }, text), can = (ready, text, act) => Object.assign(button(text, act), { disabled: !ready });
   return el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure), ...taught ? method(taught) : [],
     mend && small(mend.here ? `The missing leaves are somewhere in this city. Finding them takes three hours and ${mend.skill} against ${mend.dc}, and whoever has them wants ${mend.cost}.` : `The missing leaves are in ${mend.city}. Without them everything in it is harder to learn, and what one makes up for them can stay in the body.`),
     look && small(`Two hours and ${look.skill} against ${look.dc} show whether it is whole and true.`),
     small(shut || `Learning from it takes ${long(takes)}${dc && `, and Cultivation against ${dc}`}.${twice ? " You roll twice and keep the better one." : ""}${kind === "method" ? " Failing exhausts you." : ""}${look ? " If something is wrong with it, that comes out then, and it may hurt you." : ""}`),
     ...techniques(moves, idle && !shut, key => send("train", one.name + "=" + key)),
+    ...idle ? view.writing.filter(row => row.id === one.id).map(row => same(`retitle ${row.id} ${row.name}`, () => {
+      const title = el("input", { value: row.name, maxLength: 60, ariaLabel: "Book title" });
+      return el("details", {}, el("summary", {}, "Rename the original"), title,
+        button("Save title", () => { if (title.value.trim()) send("retitle", row.id + " " + title.value.trim()); }));
+    })) : [],
     idle && !shut && first,
     el("div", { className: "act-row" }, idle && look && can(look.ready, look.ready ? "Look through it" : "Look again tomorrow", () => send("examine", one.name)),
       idle && seal && button(seal, () => send("examine", one.name)),
+      idle && !!pages && can(view.you.coin >= pages * 200, `Copy by hand · ${long(pages)}, ${2 * pages} GT`, () => send("copy", String(one.id))),
+      idle && !!pages && !!view.manuals.recipients.length && el("details", {}, el("summary", {}, "Give it to someone"),
+        el("div", { className: "act-row" }, view.manuals.recipients.map(who => button(who.name, () => send("givebook", one.id + " " + who.id))))),
+      idle && donate && view.library.title && button(`Leave it with ${view.library.title}`, () => send("donate", String(one.id))),
       idle && study && button("Listen to the founder", () => send("train", one.name)),
       idle && mend?.here && can(mend.can, mend.ready ? `Find the leaves, ${mend.cost}` : "Ask again tomorrow", () => send("mend", one.name)),
       idle && read && button("Read it · 2 hours", () => send("train", one.name)),
@@ -1475,6 +1542,7 @@ function cultivation(match) {
   return [group("Your Ways", ways.filter(match).map(one => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.version && `, ${one.version}`), small(one.open.length ? `Open to you now: ${one.open.join(", ")}.` : "Nothing more of it is open to you at your level."))))),
     group("Manuals read", view.journal.books.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
     group("Scriptures read", view.journal.scriptures.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about), small(one.from)))),
+    group("Voices in jade", view.journal.jade.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
     group("Jade tablets", view.journal.tablets.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name),
       small("In hand: " + (one.held.join(", ") || "none") + ". Learned: " + (one.learned.join(", ") || "none") + "."), ...one.clues.map(small)))),
     group("Open to you", open.filter(match).map(one => {

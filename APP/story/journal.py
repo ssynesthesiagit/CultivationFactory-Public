@@ -57,6 +57,8 @@ def _awake(scene) -> list[dict]:
 
 
 def _titles(spec):
+    if "book" in spec:
+        return []  # a handwritten book opens in the reader’s journal on reading
     if spec["teaches"] == "techniques":
         return [row["id"] for row in library.books()[spec["id"]]["techniques"]]
     return [spec["id"]] if spec["teaches"] == "art" else []
@@ -71,8 +73,8 @@ def _talk(scene) -> str:
     if dice.random() < 1 / 2:
         return ""
     mine, met = arts.held(scene.actor), _rows(scene.actor)
-    local = libraries.nearby(scene)
-    lib = libraries.here(scene) or (dice.choice(local) if local else dice.choice(list(libraries.every(scene.land["key"]).values())))
+    local = [lib for lib in libraries.nearby(scene) if lib["kind"] != "shelf"]
+    lib = libraries.here(scene) or (dice.choice(local) if local else dice.choice(list(libraries._houses(scene.land["key"]).values())))
     low = [key for spec in libraries.shelf(scene.world, lib, 1) for key in _titles(spec) if key not in mine]
     if not low:
         return ""
@@ -82,12 +84,13 @@ def _talk(scene) -> str:
 
 def page(scene) -> str:
     """What people here may be talking of today, and where a manual on it may be had."""
+    sign = masterworks.sign(scene) if tongues.follows(scene) else ""
     if not (key := _talk(scene)):
-        return ""
+        return sign
     this = _subject(key)
     where = "A keeper can tell them where to find a manual on it."
     talk = "They have just heard of" if key in _rows(scene.actor) else "Somebody here speaks today of"
-    return f"{talk} {this['name']}, an art of the {this['of']}. What it does, for you alone: {_does(key)} {where} Let it come up only where people talk, in a boast, a quarrel or a story of somebody it struck. Whoever is asked explains it as one who has seen it or done it. Nobody offers it as a choice."
+    return (sign + " " if sign else "") + f"{talk} {this['name']}, an art of the {this['of']}. What it does, for you alone: {_does(key)} {where} Let it come up only where people talk, in a boast, a quarrel or a story of somebody it struck. Whoever is asked explains it as one who has seen it or done it. Nobody offers it as a choice."
 
 
 def asks(scene, words: str) -> str:
@@ -118,7 +121,7 @@ def _kept(scene, words: str) -> dict[str, dict]:
     """Texts that stand on a shelf of this land: first those that speak of what is asked for, then what is kept nearby."""
     town, ruins, sought, spread = families.town(scene), scene.world.setting("ruins", []), _stems(words), _spread()
     mine, most, rows = arts.held(scene.actor), manuals._step(scene.actor["body"]["level"])[0] + 1, {}
-    for lib in sorted(libraries.every(scene.land["key"]).values(), key=lambda lib: lib["town"] != town):
+    for lib in sorted(libraries.every(scene.land["key"], scene.world.seed).values(), key=lambda lib: lib["town"] != town):
         for floor in range(1, len(lib["floors"]) + 1) if lib["town"] not in ruins else ():
             for spec in libraries.shelf(scene.world, lib, floor):
                 for key in _titles(spec):
@@ -140,6 +143,15 @@ def _lead(scene, one, key, how, source):
         scene.world.bodies.meets(one, key, how, source)
 
 
+@lru_cache(maxsize=1)
+def _by_word():
+    index = {}
+    for key, move in library.techniques().items():
+        word = max(re.findall(r"\w+", move["name"]), key=len)
+        index.setdefault(word, []).append((key, move["name"]))
+    return index
+
+
 def hears(scene, prose: str) -> list[dict]:
     """Ways named in the passage, versions named with them, and the art people speak of here today."""
     named = {way["record"] for name, way in dao.every().items() if name in prose}
@@ -149,7 +161,7 @@ def hears(scene, prose: str) -> list[dict]:
         named.add(talk)
     texts = [key for key in scene.texts if _subject(key)["name"] in prose]
     named.update(texts)
-    named.update(key for key, move in library.techniques().items() if move["name"] in prose)
+    named.update(key for word in set(re.findall(r"\w+", prose)) for key, title in _by_word().get(word, ()) if title in prose)
     for one in _awake(scene):
         if not tongues.follows(scene.beside(one["id"])):
             continue
@@ -348,7 +360,9 @@ def view(scene) -> dict | None:
         return {"shut": shut} if shut else {"shut": "", "said": _learns(key), "dc": manuals.shown_dc(one, kind, _subject(key))[0], "days": one["data"].get("halves", {}).get(key, 0),
                                             "firsts": [arts.art(each, *walks) for each in scene.world.bodies.first(one, key)] if kind == "way" else []}
 
-    return {"books": [{"name": library.books()[key]["name"], "about": _subject(key)["says"]} for key in has.get("books", ())],
+    read = [manuals.describe(has["written"][key]) if key in has.get("written", {}) else _subject(key) for key in has.get("books", ())]
+    return {"books": [{"name": book["name"], "about": book["says"]} for book in read],
+            "jade": [{"name": title, "about": note} for title, note in one["data"].get("jade_notes", {}).items()],
             "tablets": masterworks.journal(scene), "scriptures": [{"name": dao.methods()[key]["name"], "about": dao.methods()[key]["text"], "from": place} for key, place in one["data"].get("scriptures", {}).items()],
             "ways": [{"name": name, "version": next((each["name"] for each in has["versions"] if each["group"] == name), ""), "open": [each["name"] for each in arts.open_to(one) if each["aspect"] == way["record"]]} for name, way in dao.every().items() if way["record"] in has["learned"]],
             "open": [row(key, each) | ready(key) for key, each in _open(one).items()], "closed": [row(key, each) | _seeks(scene, key) for key, each in _closed(one).items()],

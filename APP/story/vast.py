@@ -341,8 +341,10 @@ def _live(scene, marks, one, room, state, choice):
             return roll, "(They searched for an hour and found nothing.)"
         state["taken"].append(name)
         _save(world, one, state)
+        from . import masterworks
+        masterworks.claim(scene, one["title"] + " / " + name, marks)
         kind = "manual" if room["manual"] else ""
-        item = treasures.draw(mortal.chance, treasures.carried(room["low"]), kind, treasures.there(world))
+        item = treasures.draw(mortal.chance, treasures.carried(room["low"]), kind, treasures.there(world), land=one["land"], place="ruin")
         found = treasures.lay(world, item, scene.place["id"], one["land"])
         scene.hand(marks, world.thing(found), hero)
         return roll, f"(They find and keep {item['name']}. Show where it was hidden. {_local(one, room['Worth'])})"
@@ -412,7 +414,7 @@ def _offers(scene, one, state, room):
         cost = one["meal"]
         if hero["data"]["coin"] >= cost:
             yield MEAL, "buy eat meal food", f"{cost} CC"
-        for item in treasures.among(scene.items(hero["id"])):
+        for item in filter(treasures.tradable, treasures.among(scene.items(hero["id"]))):
             yield "Trade away " + item["name"], "sell trade", mortal.coins(treasures.price(item) // 2)
 
 

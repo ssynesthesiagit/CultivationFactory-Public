@@ -133,7 +133,7 @@ def _leader(scene, war: dict) -> dict:
     each = world.thing(war["leader"]) if "leader" in war else scene.stranger(war["leads"], *_like(level))
     war["leader"] = each["id"]
     if not treasures.among(scene.items(each["id"])):
-        treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world)), each["id"], scene.land["key"])
+        treasures.lay(world, treasures.draw(mortal.chance, treasures.carried(level), taken=treasures.there(world), land=scene.land['key']), each["id"], scene.land["key"])
     return each
 
 

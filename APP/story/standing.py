@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, scars, sect, signs, springs, treasures, trial, veins
+from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, scars, sect, signs, slips, springs, treasures, trial, veins
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -332,13 +332,15 @@ def offers(scene) -> str:
     rows = [f"- {one['title']} ({one['place']}{', ' * ('pay' in kind and 'own' not in one) + _worth(kind, one)}): {one['about']}" for one in every]
     counter = inns.here(scene, "shops")
     if every and "unit" in kind and "town" not in kind and "band" not in kind and not counter:
-        if mine := treasures.among(scene.items(scene.actor["id"])):
+        if mine := list(filter(treasures.tradable, treasures.among(scene.items(scene.actor["id"])))):
             rows.append(f"{kind['clerk']} buys what {scene.actor['name']} has: " + ", ".join(f"{item['name']} ({_brings(scene, item)})" for item in mine))
         rows.append(f"{kind['clerk']} is out of {(want := herbs.wanted(scene))['plant']} this week, which grows near {want['town']}, and gives {_brings(scene, herbs.lot(want))} to whoever brings one.")
     if "unit" in kind and purse.place(scene):
         stock = shelf(scene)
         unit = shop(scene)["unit"]
         rows.append("For sale this week. Quote these prices: " + ", ".join(f"{one['name']} ({_says(unit, one['cost'])})" for one in stock))
+        if jade := [item for item in stock if item["data"]["treasure"]["kind"] == "slip"]:
+            rows.append(treasures.told(jade))
         if ripe(scene.actor) and (aids := [item for item in stock if item.get("use") == "Break through"]):
             rows.append("Have a teacher or apothecary point out what helps at the wall: " + ", ".join(f"{item['name']}: {item['about']}" for item in aids))
     return "\n".join(([kind["offers"].format(**kind)] if every else []) + rows)
@@ -404,7 +406,7 @@ def trades(scene, words: str) -> dict:
     unit = "merit" if shop(scene)["unit"] == "merit" else "CC"
     money = purse.funds(scene, unit)
     return {one["name"]: ("buy", f"{one['name']} buy", f"costs {_says(unit, one['cost'])}") for one in shelf(scene) if (one["cost"] if unit == "merit" else one["worth"]) <= money} | {
-        f"Sell {item['name']}": ("sell", item["name"], f"brings {_brings(scene, item)}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
+        f"Sell {item['name']}": ("sell", item["name"], f"brings {_brings(scene, item)}") for item in treasures.among(scene.items(scene.actor["id"])) if treasures.tradable(item) and SELLS.search(words)}
 
 
 def unheard(scene, name: str) -> str:
@@ -799,6 +801,9 @@ def _home(scene, road: dict, done: bool, on: dict) -> list[dict]:
 def rid(scene, road: dict) -> list[dict]:
     """A town is rid of its beast, and pays for it."""
     marks = []
+    if "ground" in road:
+        from . import masterworks
+        masterworks.claim(scene, road["ground"], marks)
     pay(scene, marks, beasts.over(scene, road), f"what the people of {road['town']} give for being rid of {road['name']}", "GT")
     return marks + [mark for each in scene.living for mark in gain(each, beasts.WORTH * road["level"])]
 
@@ -877,7 +882,7 @@ def shelf(scene) -> list[dict]:
     grade = max(1, treasures.carried(scene.actor["body"]["level"]))
     extra, wonder, weapon = (treasures.draw(week, grade, each) for each in ("consumable", "wondrous", "weapon"))
     far = treasures.draw(week, min(4, grade + 1), week.choice(("wondrous", "weapon")), (wonder["name"],))
-    every = [wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"], far["name"])), far, *([] if kind["unit"] == "merit" else [treasures.draw(week, grade, "manual", luck=0)])]  # what is used up is sold one by one
+    every = [wonder, weapon, treasures.draw(week, 0, week.choice(("wondrous", "strange")), (wonder["name"], far["name"])), far, *([] if kind["unit"] == "merit" else [treasures.draw(week, grade, "manual", luck=0, land=scene.land["key"], place="shop")])]  # what is used up is sold one by one
     there, land = treasures.there(world), scene.land["key"]
     every += [treasures.draw(week, 2 + step, week.choice(("wondrous", "weapon")), tuple(one["name"] for one in every)) for step in range(sect.of(scene.actor)["court"] if kind["unit"] == "merit" else 0)]
     sheet = [treasures.made({"kind": "map", "land": land})] if land not in atlas.maps(scene) else []
@@ -892,6 +897,16 @@ def shelf(scene) -> list[dict]:
     goods = sheet + [each for each in goods if "uses" in each["data"] or each["name"] not in there] + copies + flags
     if counter:
         goods = inns.wares(scene, counter, goods, week, grade)
+    from . import libraries
+    lib = libraries.here(scene)
+    place = {"shelf": "shrine", "city": "library", "clan": "clan", "house": "sect"}[lib["kind"]] if lib else "inn" if inns.here(scene, "inns") else "sect" if kind["unit"] == "merit" else "stall"
+    jade = random.Random(f"{world.seed} {scene.place['name']} {world.now // DAY // 7} jade")
+    if jade.randrange(8):
+        stock = slips.counts(world).copy()
+        for i in range(jade.randint(1, 3) if place == "stall" else 1):
+            if item := slips.draw(world, jade, land, place, stock, cheap=place == "stall" and not i):
+                goods.append(item)
+                stock[item["name"]] = slips.every()[item["name"]]["copies"]
     return [{**each, "cost": _cost(kind["unit"], each["worth"])} for each in goods]
 
 
@@ -941,6 +956,8 @@ def sell(scene, marks: list[dict], name: str) -> str:
         return meets.sell(scene, marks, name)
     world, one, kind = scene.world, scene.actor, shop(scene)
     item = next(each for each in treasures.among(scene.items(one["id"])) if each["name"] == name)
+    if not treasures.tradable(item):
+        return "(Nobody will buy it.)"
     clerk = world.named(kind["clerk"], "person", near=scene.place["id"])
     if not clerk:
         clerk = world.thing(world.add("person", kind["clerk"], "Keeps the counter.", region=scene.land["key"], place=scene.place["id"]))
@@ -1354,4 +1371,4 @@ def view(scene) -> dict | None:
             "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
             "shelf": [{"name": each["name"], "use": each.get("use"), "text": treasures.text(each), "cost": {"text": _says(money, each["cost"]), "can": funds >= (each["cost"] if money == "merit" else each["worth"])}} for each in wares],
             "wants": {"sorts": kind.get("wants", []), "plant": (want := herbs.wanted(scene))["plant"], "town": want["town"], "title": want["title"], "worth": _brings(scene, herbs.lot(want))} if here and unit else None,
-            "buys": {item["name"]: _brings(scene, item) for item in treasures.among(scene.items(one["id"]))} if selling else {}}
+            "buys": {item["name"]: _brings(scene, item) for item in treasures.among(scene.items(one["id"])) if treasures.tradable(item)} if selling else {}}

@@ -548,3 +548,103 @@ def test_a_seat_at_a_held_vein_is_won_in_a_bout(play, monkeypatch):
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
     seen = act("cultivate", "2 | ")
     assert seen["you"]["marks"][0]["kind"] == "injury"
+
+
+def test_jade_speaks_only_to_its_reader_and_breaks_on_the_last_use(play, monkeypatch):
+    from story import slips, tongues
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    one, marks = scene.actor, []
+    data = one["data"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    for kind in ("thought", "lesson", "word", "place", "person", "tongue", "false", "idle", "art", "method", "version"):
+        row = next(r for r in slips.every().values() if r["kind"] == kind and r["land"] == "empire")
+        title, gives = row["title"], row["gives"]
+        item = treasures.made(dict(kind="slip", title=title, n=1))
+        assert row["inside"] not in treasures.told([item]) and "hair crack" in item["about"]
+        with world.saving():
+            key = treasures.lay(world, item, one["id"], "empire")
+            if kind in manuals.KINDS:
+                spec = slips.book(item["data"]["treasure"])
+                data.setdefault("unsealed", []).append(manuals.name(spec))
+            _, text = manuals.train(scene, marks, f"jade {key}")
+            assert row["inside"] in text and row["inside"] in slips.card(one, world.thing(key))
+            assert world.thing(key)["state"] == "cracked" and world.thing(key)["holder"] is None
+            if kind == "thought":
+                assert data["mulls"][-1]["what"] == gives
+            elif kind == "lesson":
+                assert data["lesson"] == data["jade_notes"][title] == gives
+            elif kind == "word":
+                assert gives.split(" | ")[1] in data["jade_notes"][title]
+            elif kind == "place":
+                assert data["jade_notes"][title] in world.setting("found")
+            elif kind == "person":
+                assert world.named(gives.split(",")[0], "person")["data"]["wants"] == gives.split(" | ")[1]
+            elif kind == "tongue":
+                assert tongues.known(one)[gives] > 0
+            elif kind == "false":
+                assert data["marks"][-1]["feels"] in gives
+            elif kind == "idle":
+                assert title not in data["jade_notes"]
+            elif kind == "method":
+                assert spec["id"] in data.get("scriptures", {}) or one["body"]["method"] == gives
+            else:
+                assert spec["id"] in arts.held(one) | arts.met(one)
+
+
+def test_a_broken_fighting_slip_still_counts_against_the_carving(play, monkeypatch):
+    from story import slips
+    import random
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    key = next(k for k in manuals._every("techniques", 1) if manuals.library.books()[k]["cl"] == 1)
+    book = manuals.library.books()[key] | dict(form="slip", copies=1, uses=1, land="empire", outside="A white chip.")
+    monkeypatch.setitem(manuals.library.books(), key, book)
+    monkeypatch.setattr(manuals, "subject", manuals.subject.__wrapped__)
+    monkeypatch.setattr(manuals, "_every", manuals._every.__wrapped__)
+    assert key not in manuals._every("techniques", 1)
+    row = slips.every.__wrapped__()[book["name"]]
+    monkeypatch.setattr(slips, "every", lambda: {row["title"]: row})
+    monkeypatch.setattr(world.bodies, "studies", lambda one, book, *args: one["data"].update(studied=book), raising=False)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    with world.saving():
+        draw = lambda: slips.draw(world, random.Random(1), "empire", "road")
+        item = treasures.lay(world, draw(), who["player"], "empire")
+        assert not draw()
+        slips.read(scene, [], world.thing(item))
+        assert scene.actor["data"]["studied"] == key
+        assert world.thing(item)["state"] == "cracked" and not draw()
+
+
+def test_forbidden_pieces_have_real_homes_and_an_unnamed_picture(play, monkeypatch):
+    from story import libraries
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    pieces = masterworks.drawn(world.reign)
+    works = {name for name, work in masterworks.every().items() if "price" in work}
+    for title in works:
+        rows = [pieces[title, i] for i in range(1, 5)]
+        assert len({r["land"] for r in rows}) == 4
+        for row in rows:
+            land, spot, kind = row["land"], row["spot"], row["kind"]
+            assert kind in ("deep", "grave", "ruler", "beast", "vast", "forbidden")
+            assert spot in dict(masterworks._spots(kind, land)) and spot not in libraries.every(land)
+            assert not treasures.tradable(treasures.made(row["spec"]))
+    assert works and not masterworks.journal(scene)
+    assert not any(w in str(standing.shelf(scene)) for w in works)
+    title = next(name for name in works if pieces[name, 1]["spec"]["teaches"] == "art")
+    spec, other = pieces[title, 1]["spec"], pieces[title, 2]
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+    with world.saving():
+        for _ in range(2):
+            masterworks.study(scene, [], spec)
+        assert scene.actor["data"]["marks"][-1]["weight"] == 1
+        clue, = masterworks.journal(scene)[0]["clues"]
+        assert clue in pieces[title, 1]["text"] and other["spot"] not in clue and other["town"] not in clue
+        monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+        for land in ("empire", "ladder"):
+            lib = next(row for row in libraries.every(land).values() if len(row["floors"]) >= 4)
+            choice, = masterworks.research(scene, lib).values()
+            masterworks.trace(scene, [], lib, choice[0].split(" | ")[1])
+            assert not masterworks.research(scene, lib)
+        assert other["town"] in masterworks.journal(scene)[0]["clues"][0]

@@ -224,7 +224,7 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
 
 def test_a_disciple_follows_a_title_to_another_house(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # keep the whole library visit in the same passage history
-    monkeypatch.setattr(gm, "ENOUGH", 99)
+    monkeypatch.setattr(mind, "toward", lambda *_: 1)  # nobody picks a fight on the way
     who, world = disciple(play, "Way of Ash", coin=50000)
     scene = gm.Scene(world, who["party"], who["player"])
     assert set(manuals.teachable()) <= {spec["id"] for land in mortal.LANDS for lib in libraries.every(land).values() for floor in range(1, len(lib["floors"]) + 1) for spec in libraries.shelf(world, lib, floor)}
@@ -405,3 +405,35 @@ def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, 
     assert sum(end in news for one in world.setting("war empire/bells").values() for end in one["ends"]) == 2
     away = {one["name"] for one in play.game.view(who["party"], who["player"])["known"]}
     assert mortal.region("empire")["standing"]["disciple"]["clerk"] not in away
+
+
+def test_every_town_can_read_and_only_one_reader_finds_the_odd_thing(play, monkeypatch):
+    from story import atlas
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    for land in mortal.LANDS:
+        places = list(libraries.every(land, world.seed).values())
+        cities = {lib["town"] for lib in places if lib["kind"] == "city"}
+        shelves = [lib for lib in places if lib["kind"] == "shelf"]
+        assert {lib["town"] for lib in shelves} == atlas.towns(land).keys() - cities
+        for lib in shelves:
+            assert libraries._up(scene.actor, lib, world.now) == len(lib["floors"]) == 1
+            books = libraries.shelf(world, lib, 1)
+            assert 4 <= len(books) <= 7
+            assert all(manuals.teaching(b)["grade"] == 1 and manuals.teaching(b)["level"] <= 3 and manuals.teaching(b).get("form") not in ("legacy", "slip") for b in books)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    with world.saving():
+        for season in range(10):
+            world.set("clock", season * atlas.SEASON * gm.DAY + 8 * gm.HOUR)
+            if lib := next((lib for lib in libraries.every("empire", world.seed).values() if lib["kind"] == "shelf" and libraries.odd(scene, lib)), None):
+                break
+        scene.on_go([], lib["title"], lib["floors"][0], lib["town"])
+        line, found = libraries.odd(scene, lib)
+        assert line in libraries.page(scene) and line in str(libraries.view(scene))
+        choice = next(k for k in libraries.meant(scene) if line in k)
+        libraries.act(scene, [], choice)
+        assert line not in libraries.page(scene) and choice not in libraries.meant(scene)
+        if isinstance(found, str):
+            assert found in scene.actor["data"]["passes"]
+        else:
+            assert found["name"] in {item["name"] for item in scene.items(who["player"])}
