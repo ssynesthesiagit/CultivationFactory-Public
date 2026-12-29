@@ -10,7 +10,7 @@ from typing import Any
 
 import path_keys
 from character_creation import feature_choices
-from combat import immortal, table_advance, table_foundation, table_growth, table_method
+from combat import immortal, manuals, table_advance, table_foundation, table_growth, table_method
 from combat.table_levelup import entered_subpaths
 
 from app.core import canonical_json
@@ -34,6 +34,7 @@ PURPOSE = {
     "rise": "Raise one score by 2, two scores by 1, or take one of the Insights that have come to you on the way. From level 22 on, a Secret Inheritance may come instead.",
     "rise_ability": "The Insight raises one score too.",
     "training": "Up to three more arts, if you trained for them: talents of your Aspects, and the Aspects and arts that stand open in your journal.",
+    "study": "A technique out of one of your manuals takes the place of one of the extra arts. You can do it just as it is written, and in no other way.",
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",
     "gift": "Your version of the Aspect brings this talent.",
@@ -48,7 +49,7 @@ INSIGHTS = 8  # so many come to somebody at one rise
 
 
 WAITED = "One for this level, and those that have waited until your Aspects had more to teach."
-LABELS = {"rise": "Ability scores or an Insight", "training": "Extra arts", "talent": "A new talent"}  # the level stands beside them
+LABELS = {"rise": "Ability scores or an Insight", "training": "Extra arts", "study": "Techniques from your manuals", "talent": "A new talent"}  # the level stands beside them
 
 
 class Best(Dice):
@@ -102,6 +103,7 @@ class Climb(Walk):
         self.founded = table_foundation.possessed(sheet)
         self.choices = {"path": list(have["paths"]), "aspect": self.draft["aspect"] or block["aspect_record_ids"][:1], "method": [table_method.primary_id(sheet)],
                         **{f"key:{path_id}": [path_keys.sheet_key(sheet, path_id)] for path_id in have["paths"]}}
+        self.books, self.studied = [row["id"] for row in sheet.get("manuals") or []], manuals.learned(sheet)
         self.waiting = (self.now["saved"]["levels"] or [{}])[-1].get("waiting", 0)
         if self.founded:
             self.choices.update(foundation=[foundation["foundation_id"]])

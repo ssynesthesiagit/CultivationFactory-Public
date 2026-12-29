@@ -196,7 +196,7 @@ class Bodies:
 
     def _make(self, name: str, concept: str, level: int, choices: dict[str, list[str]]) -> str:
         """A finished character of the game's own. In the Story nobody starts with more arts than their levels give, or with treasures."""
-        none = [*(f"training:{number}" for number in range(1, level + 1)), "treasure_weapon", "treasure_armor", "wondrous", "consumables", "bought"]
+        none = [*(f"{slot}:{number}" for slot in ("training", "study") for number in range(1, level + 1)), "manuals", "treasure_weapon", "treasure_armor", "wondrous", "consumables", "bought"]
         return self.state.creation.make({"name": name, "idea": concept, "level": level, "power": "heroic", "choices": {**dict.fromkeys(none, []), **choices}})
 
     def _born_with(self, insight: str, data: dict) -> list[str]:

@@ -4,12 +4,13 @@ import {api, enc, sessionToken} from "/static/tabletop/api.js";
 const at = (path, body, method) => api(`/api/creation${path}`, {body, method});
 let lists = {}; // what the choices share: the names and first lines are always the same, only what is open changes
 export const start = async () => { const said = await at("/start"); ({lists} = said); return said; };
+const OWN = new Set(["manuals", "techniques"]); // only those that this character could own, and that stand in its manuals
 /** The answer of the rules, with the shared lists whole again. An art it does not mention belongs to an Aspect not known yet. */
 export async function lookAt(draft, trying) {
   const said = await at("/look", trying ? {draft, try: true} : {draft});
   if (trying) return said;
   const whole = (name, row) => ({...row, ...said.lists[name][row.id] || name === "talents" && {legal: false, why_not: `Needs ${row.group}.`}});
-  return {...said, lists: Object.fromEntries(Object.keys(said.lists).map(name => [name, lists[name].map(row => whole(name, row))]))};
+  return {...said, lists: Object.fromEntries(Object.keys(said.lists).map(name => [name, lists[name].filter(row => !OWN.has(name) || said.lists[name][row.id]).map(row => whole(name, row))]))};
 }
 export const text = id => at(`/text/${enc(id)}`);
 export const fill = (draft, chapters) => at("/fill", {draft, chapters});

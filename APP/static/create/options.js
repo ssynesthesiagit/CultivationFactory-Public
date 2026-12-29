@@ -173,7 +173,7 @@ export function createPicker(title, actions) {
     unfold.hidden = !shut;
     put(unfold, mine.length ? several && room ? "Learn more, or change" : "Change" : `Choose from ${options.filter(o => !isClosed(o)).length}`);
     unfold.setAttribute("aria-label", `${unfold.textContent}: ${title}`);
-    put(tally, need ? `${need} still to choose` : extras ? mine.length ? `${mine.length} chosen` : "Only if you like" : several && (extra || room) ? `${mine.length || "None"} chosen${extra ? `, ${extra} of them extra` : ""}${room ? `, room for ${room} more` : ""}` : several || whole ? "All chosen" : "");
+    put(tally, need ? `${need} still to choose` : extras ? mine.length ? `${mine.length} chosen` : "Only if you like" : several && (extra || room) ? `${mine.length || "None"} chosen${extra && extra < mine.length ? `, ${extra} of them extra` : ""}${room ? `, room for ${room} more` : ""}` : several || whole ? "All chosen" : "");
     tally.classList.toggle("is-open", need > 0);
     const pinOf = (slot, what) => { const pin = pinButton(actions, slot.slot, what); pins.push(pin); return pin.node; }, heads = mine.length && (alone && options.length <= SHORT || whole);
     places.hidden = options.length <= SHORT || many || whole || !mine.length;

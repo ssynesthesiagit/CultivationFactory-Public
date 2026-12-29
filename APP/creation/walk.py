@@ -9,7 +9,7 @@ from typing import Any, Callable, Iterable
 
 import path_keys
 from character_creation import acquisition_choices, feature_choices
-from combat import aspect_versions, table_advance, table_foundation, table_growth
+from combat import aspect_versions, manuals, table_advance, table_foundation, table_growth
 from combat.realm_bands import TOP
 from combat.resource_labels import resource_name
 from combat.table_levelup import source
@@ -90,6 +90,8 @@ class Walk:
         self.taught: dict[str, list[str]] = {}
         self.armed: set[str] = set()  # what the kit has put into the pack already
         self.founded = False  # whether the Foundation has been asked for
+        self.books: list[str] = []  # the manuals it owns, and the techniques it has learned out of them
+        self.studied: list[str] = []
         self.made = {"forged": 0, "immortal": 0}  # arts of its own the character has already
         self.steps()
 
@@ -101,6 +103,7 @@ class Walk:
         self.body()
         self.note(1, (row["id"] for row in self.menus.aspects), lambda key: self.why_aspect(key, known_is_fine=True))
         self.dao()
+        self.library()
         for cl in range(1, self.level + 1):
             self.grow(cl)
         self.versions()
@@ -336,25 +339,48 @@ class Walk:
         """Those that may be taken at this level."""
         return [row["option"] for row in self.menus.insights.values()]
 
+    def library(self) -> None:
+        """The martial manuals it owns."""
+        if self.have["paths"]:
+            self.books = self.slot("arts", "manuals", "Martial manuals", self.menus.manuals, needs=6 * manuals.dice(self.level), why=self.why_manual, optional=True, shared="manuals")
+
+    def why_manual(self, book_id: str) -> str | None:
+        book = manuals.books()[book_id]
+        return f"Written for level {book['cl']}." if book["cl"] > self.level else self.why_aspect(book["aspect"], known_is_fine=True)
+
+    def study(self, cl: int) -> list[str]:
+        """The techniques it learns out of its manuals at this level, each in the place of an extra art."""
+        waiting = [row for row in self.menus.techniques if row["book"] in self.books and row["cl"] <= cl and row["id"] not in self.studied]
+        places = 3 - len(self.wanted.get(f"training:{cl}", []))
+        if not waiting or places < 1:
+            return []
+        name = f"study:{cl}"
+        picked = self.slot("arts", name, f"Techniques from your manuals at level {cl}", waiting, needs=places, optional=True, shared="techniques", level=cl)
+        if self.rolls("arts", optional=True):
+            self.choices[name] = picked  # a level at which the dice learned none stays without one
+        self.studied += picked
+        return picked
+
     def train(self, cl: int) -> None:
-        """Up to three extra arts: a new Aspect with one of its talents, another talent, or an art out of a manual without its Aspect."""
+        """Up to three extra arts: a new Aspect with one of its talents, another talent, an art out of the journal without its Aspect, or a technique out of a manual."""
+        places = 3 - len(self.study(cl))
         name, label = f"training:{cl}", f"Extra arts of level {cl}"
         wanted = sorted(self.wanted.get(name, []), key=lambda key: key in self.menus.talents)
         picked: list[str] = []
-        for record_id in wanted[:3]:
+        for record_id in wanted[:places]:
             reason = None if self.recorded(record_id) else self.why_talent(record_id) if record_id in self.menus.talents else self.why_aspect(record_id)
             if reason:
                 self.dropped.append({"slot": name, "label": label, "id": record_id, "name": self.menus.names.get(record_id, ""), "why": reason})
             else:
                 picked.append(record_id)
                 self.train_one(cl, record_id)
-        while self.rolls("arts", optional=True) and name not in self.wanted and len(picked) < self.dice.extra(self, cl):
+        while self.rolls("arts", optional=True) and name not in self.wanted and len(picked) < min(places, self.dice.extra(self, cl)):
             record_id = self.dice.train(self, cl)
             if record_id is None:
                 break
             picked.append(record_id)
             self.train_one(cl, record_id)
-        self.show("arts", name, label, picked, [], 3, lambda _: None, True, "talents", more="aspects", level=cl)
+        self.show("arts", name, label, picked, [], places, lambda _: None, True, "talents", more="aspects", level=cl)
 
     def recorded(self, record_id: str) -> bool:
         """Whether it can be learned as a Recorded Art now: exactly as it is written, without its Aspect."""
@@ -632,6 +658,8 @@ class Walk:
             "backgrounds": {}, "origins": {},
             "aspects": {row["id"]: state(row["id"], self.why_aspect) for row in self.menus.aspects},
             "talents": {key: state(key, self.why_talent) for key in self.near()},
+            "manuals": {row["id"]: {"cl": 1} for row in self.menus.manuals if self.have["paths"] and self.why_manual(row["id"]) is None},
+            "techniques": {row["id"]: {"cl": row["cl"]} for row in self.menus.techniques if row["book"] in self.books},
         }
         if self.have["paths"] and self.level >= RISE_LEVELS[0]:
             stands = self.standing()

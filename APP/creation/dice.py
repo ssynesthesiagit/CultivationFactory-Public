@@ -4,6 +4,8 @@ from __future__ import annotations
 import random
 from typing import Any
 
+from combat import manuals
+from combat.factory_compiler import aspect_weapons
 from combat.realm_bands import REALMS
 from combat.table_advance import default_spread
 from factory_authoring import names, path_access
@@ -34,7 +36,7 @@ class Dice:
         if name == "people":
             return [options[0]["id"]]  # Human; another people is the player's own choice
         if optional:
-            needs = 0 if name in ("wielded", "second_path", "versions", "core", "hunger") or name.startswith("raise:") else 1
+            needs = self.found(walk.level) if name == "manuals" else self.random.randint(0, 1) if name.startswith("study:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger") or name.startswith("raise:") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -48,6 +50,10 @@ class Dice:
             if ":" in row["id"]:
                 options = [option for option in options if option["id"][-1] == row["id"][-1] and option["id"][:3] != row["id"][:3]]
         return picked
+
+    def found(self, level: int) -> int:
+        """How many manuals came to somebody on the way to this level."""
+        return sum(self.random.randint(1, 6) for _ in range(manuals.dice(level)))
 
     @staticmethod
     def forged(level: int) -> int:
@@ -169,6 +175,18 @@ class Dice:
         return fit
 
     _aspect_talent = _bonus = _gift = _talent
+
+    def _manuals(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        """Mostly on the Aspects it follows and those that go with them, and rather those written for its level."""
+        aspect_id, main = manuals.books()[option["id"]]["aspect"], walk.choices.get("aspect", [""])[0]
+        return (1.0 + option["cl"] / 4) * (12.0 if aspect_id == main else 8.0 if aspect_id in walk.have["aspects"] else 0.2 + walk.menus.beside[main][aspect_id])
+
+    def _study(self, walk: Any, name: str, option: dict[str, Any]) -> float:
+        """What it can do with the weapon it fights with, and cannot do yet."""
+        row = manuals.techniques()[option["id"]]
+        if row["aspect"] in aspect_weapons() and row["aspect"] not in walk.have["aspects"]:
+            return 0.01
+        return (1.0 + option["cl"] / 4) * (0.05 if {row["base"], *row.get("with", ())} <= walk.have["talents"] else 1.0)
 
     def _versions(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return 12.0 if self.main(walk, option) else 1.0
