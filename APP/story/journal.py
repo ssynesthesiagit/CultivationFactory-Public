@@ -6,30 +6,32 @@ in the library of their sect or with somebody in a city. The journal lies with t
 """
 from __future__ import annotations
 
+from collections import Counter
+from functools import lru_cache
 import random
 import re
 
 from combat import aspect_versions
 from creation.ways import HOW
-from . import arts, atlas, courses, dao, manuals, mortal, sect, standing, treasures
+from . import arts, atlas, courses, dao, families, libraries, manuals, masterworks, mortal, standing
 from .world import DAY, clock_label, listed
 
-ASKS = re.compile(r"\b(hear|heard|se(?:e|en)|saw|tell|told|news|talk|rumou?rs?|gossip|stor(?:y|ies)|arts?|techniques?)\b", re.I)
+ASKS = re.compile(r"\b(hear|heard|se(?:e|en)|saw|tell|told|news|talk|rumou?rs?|gossip|stor(?:y|ies)|arts?|techniques?|books?|reading|library|house|manuals?)\b", re.I)
+TEXTS = re.compile(r"\b(arts?|techniques?|books?|texts?|scrolls?|manuals?|tablets?|scriptures?|(?:learn|teach)\w*|taught)\b", re.I)
+NAMED = 6  # texts that somebody may know of when they are asked
 FRESH = 7 * DAY  # so long a fight stays before their eyes
 SIGHT = 20  # against this, half the level of whoever used it, and 2 more for each step that it is rarer
 SHARPER = "Comprehension Through Battle"  # the Insight that gives a second roll
-HOLDS, COURT = (0, .6, .3, .1, 0), .15  # how often a library has a manual on something, by its grade, and how much more it shows to whoever stands higher
 CITY = 10  # against this, and 2 for each step that it is rarer, they find somebody in a city who has one
 
 TOLD = "(If {name} asks people here what they have seen or heard of, or about arts, then somebody has this to tell: {talk})"
+KEPT = "(If {name} asks for a way to do something or for a book on it: of all the texts that can be had in this land, these come closest.\n{rows}\nWhoever is asked and could know calls the one that fits by its name, says in their own words what people tell of it, and in which library it stands. If none of them does what is asked for, nobody here has heard of a text that does.)"
 THOUGHT = "({name} has gone through that fight again for an hour, blow by blow, for one thing in it: {what}, as {who} used it. {came} It is {when}. Write where they sit and how they go through it with their hands, {ends}.)"
 CAUGHT = "They see now how it is done, and could begin to learn it. What it does: {does} They cannot do it yet: that takes days."
 LOST = "It went too fast. They know what it did, and not how."
 ALONE = "({name} has worked for {days} at {what}, alone, from what stands in their journal ({source}). {came} It is {when}. {ends})"
 ASKED = "({name} has asked in {books} for a manual on {what}, and has told whoever keeps the books there where they came across it. {came} It is {when}. Write whom they ask and how they describe it, {ends}.)"
-THERE = {True: "There is one. It is being copied for them, and they can have the copy at {at} for {price}.", False: "There is none, or none that somebody of their standing gets to hear about."}
 SOUGHT = "({name} has asked around in {city} for three hours for a manual on {what}. {came} It is {when}. Write whom they ask and what is said, {ends}.)"
-BOUGHT = {True: "Somebody has one, and has sold it to them for {price}: the {book}. {about}", False: "People have heard of it. Nobody has one today."}
 
 
 # What they come across
@@ -62,26 +64,58 @@ def _talk(scene) -> str:
     if dice.random() < 1 / 2:
         return ""
     mine, met = arts.held(scene.actor), scene.actor["body"]["met"]
-    low = {key: art for key, art in manuals.teachable().items() if art["grade"] == 1 and key not in mine}
-    near = [key for key, art in low.items() if art["aspect"] in mine or art["aspect"] in met]
-    key = dice.choice(near if dice.random() < 2 / 3 and near else list(low))
-    return key if key not in met or met[key]["how"] == "heard" and low[key]["name"] in scene.last else ""
+    local = libraries.nearby(scene)
+    lib = libraries.here(scene) or (dice.choice(local) if local else dice.choice(list(libraries.every(scene.land["key"]).values())))
+    low = [spec["id"] for spec in libraries.shelf(scene.world, lib, 1) if spec["teaches"] == "art" and spec["id"] not in mine]
+    if not low:
+        return ""
+    key = dice.choice(low)
+    return key if key not in met or met[key]["how"] == "heard" and _subject(key)["name"] in scene.last else ""
 
 
 def page(scene) -> str:
     """What people here may be talking of today, and where a manual on it may be had."""
     if not (key := _talk(scene)):
         return ""
-    this, where = _subject(key), "A manual on it may turn up in a city."
-    if _where(scene) == "library":
-        where = "The library has a manual on it." if _there(scene, key) else f"The library has none for a disciple of {scene.actor['name']}'s standing."
+    this = _subject(key)
+    where = "A keeper can tell them where to find a manual on it."
     talk = "They have just heard of" if key in scene.actor["body"]["met"] else "Somebody here speaks today of"
     return f"{talk} {this['name']}, an art of the {this['of']}. What it does, for you alone: {_does(key)} {where} Let it come up only where people talk, in a boast, a quarrel or a story of somebody it struck. Whoever is asked explains it as one who has seen it or done it. Nobody offers it as a choice."
 
 
 def asks(scene, words: str) -> str:
-    """The talk of the day, when the player's words turn to what people have seen and heard."""
-    return TOLD.format(name=scene.actor["name"], talk=talk) if ASKS.search(words) and (talk := page(scene)) else ""
+    """The talk of the day, when the player's words turn to what people have seen and heard, and the texts that there are, when they ask for one."""
+    talk = TOLD.format(name=scene.actor["name"], talk=talk) if ASKS.search(words) and (talk := page(scene)) else ""
+    scene.texts = _kept(scene, words) if TEXTS.search(words) else {}
+    rows = "\n".join(f"- {_subject(key)['name']}, of the {_subject(key)['of']}: {_does(key)} It stands in {lib['title']}, {lib['town']}." for key, lib in scene.texts.items())
+    return "\n".join(filter(None, (talk, rows and KEPT.format(name=scene.actor["name"], rows=rows))))
+
+
+def _stems(text: str) -> set[str]:
+    return {word[:5] for word in re.findall(r"[a-z]{4,}", text.lower())}
+
+
+@lru_cache(maxsize=1)
+def _told() -> dict[str, set[str]]:
+    return {key: _stems(f"{row['name']} {row['of']} {_does(key)}") for key, row in manuals.teachable().items()}
+
+
+@lru_cache(maxsize=1)
+def _spread() -> Counter:
+    return Counter(stem for stems in _told().values() for stem in stems)
+
+
+def _kept(scene, words: str) -> dict[str, dict]:
+    """Texts that stand on a shelf of this land: first those that speak of what is asked for, then what is kept nearby."""
+    town, ruins, sought, spread = families.town(scene), scene.world.setting("ruins", []), _stems(words), _spread()
+    mine, most, rows = arts.held(scene.actor), manuals._step(scene.actor["body"]["level"])[0] + 1, {}
+    for lib in sorted(libraries.every(scene.land["key"]).values(), key=lambda lib: lib["town"] != town):
+        for floor in range(1, len(lib["floors"]) + 1) if lib["town"] not in ruins else ():
+            for spec in libraries.shelf(scene.world, lib, floor):
+                if spec["teaches"] == "art" and spec["id"] not in mine and _subject(spec["id"])["grade"] <= most:
+                    rows.setdefault(spec["id"], lib)
+    fits = lambda key: sum(1 / spread[stem] for stem in sought & _told()[key])
+    return {key: rows[key] for key in sorted(rows, key=lambda key: (-fits(key), rows[key]["town"] != town))[:NAMED]}
 
 
 def _noted(one: dict, keys) -> dict:
@@ -95,12 +129,18 @@ def hears(scene, prose: str) -> list[dict]:
     marks, talk = [], _talk(scene)
     if talk and _subject(talk)["name"] in prose:
         named.add(talk)
+    texts = [key for key in scene.texts if _subject(key)["name"] in prose]
+    named.update(texts)
     for one in _awake(scene):
         new = named - arts.held(one) - one["body"]["met"].keys()
         for key in new:
             scene.world.bodies.meets(one, key, "heard", scene.place["name"])
-        if talk in new:
-            marks.append(_noted(one, [talk]))
+        if heard := [key for key in dict.fromkeys((talk, *texts)) if key in new]:
+            marks.append(_noted(one, heard))
+        for key in texts:
+            if scene.texts[key]["title"] in prose:  # and where it stands
+                one["data"].setdefault("texts", {}).setdefault(key, libraries.stands(scene, key, scene.texts[key]))
+                scene.world.change(one["id"], data=one["data"])
     return marks
 
 
@@ -184,47 +224,40 @@ def learn(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     roll, days = arts.trains(scene, marks, key, dc + (mortal.roll(f"1d{die}")[0] if die else 0))
     mortal.staked(roll, f"{this['name']}, after {days} alone")
     art = manuals.gains(scene, kind, this, key, first, row["how"], row["from"]) if roll["passed"] else arts.art(key, *one["body"]["walks"]) if kind == "art" else None
+    voice = ""
     if roll["passed"]:
         marks.append(manuals.knows(one, kind, this, art))
-    return roll, ALONE.format(name=one["name"], days=days, what=this["name"], source=_came(row), came=manuals.CAME[roll["passed"]].format(does=manuals.shown(kind, this, art)), when=clock_label(scene.world.now), ends=manuals.PASSES[roll["passed"]])
+        for title, read in one["data"].get("fragments", {}).items():
+            for part in read:
+                spec = masterworks.drawn(scene.world.reign)[title, part]["spec"]
+                if spec["id"] == key and manuals.name(spec) == row["from"]:
+                    voice = " " + masterworks.study(scene, marks, spec)
+    return roll, ALONE.format(name=one["name"], days=days, what=this["name"], source=_came(row), came=manuals.CAME[roll["passed"]].format(does=manuals.shown(kind, this, art)) + voice, when=clock_label(scene.world.now), ends=manuals.PASSES[roll["passed"]])
 
 
 # Asking for a manual
 
-def _where(scene) -> str:
-    """Whom they can ask here: the "library" of their sect, or people in a "city". Whoever has no sect also asks where they get their work."""
-    unit = (standing.of(scene) or {}).get("unit")
-    home = unit and standing.home(scene)
-    return "library" if home and unit == "merit" else "city" if home or atlas.here(scene) else ""
+def _where(scene):
+    if libraries.here(scene):
+        return "library"
+    if atlas.here(scene):
+        return "city"
+    if standing.of(scene) and standing.home(scene):
+        return "library" if scene.rank == "disciple" else "city"
+    return ""
 
 
-def _there(scene, key: str) -> bool:
-    """Whether the library has a copy for somebody of their standing."""
-    return random.Random(f"{scene.world.reign} {scene.land['key']} {key}").random() < HOLDS[_subject(key)["grade"]] + COURT * sect.of(scene.actor)["court"]
-
-
-def _costs(key: str, known: bool) -> int:
-    """In copper. In a city nobody has looked through it, and the copy that a sect makes is known to be whole."""
-    return manuals.price({"data": {"treasure": manuals.written(manuals.kind_of(key), key, "whole"), "known": known}})
-
-
-def _seeks(scene, key: str) -> dict:
-    """What they can do here and now to get a manual on this, or what has come of it already."""
-    one, where = scene.actor, _where(scene)
-    data, cost = one["data"], _costs(key, False)
+def _seeks(scene, key):
+    data, where = scene.actor["data"], _where(scene)
     if any(item["data"]["treasure"]["id"] == key for item in manuals.books(scene)):
         return {"note": "You carry a manual on it."}
-    if key in data.get("copied", ()):
-        return {"note": "The library has had it copied for you. It is for sale where you spend your merit."}
+    if row := data.get("texts", {}).get(key):
+        return {"note": row["note"]}
     if not where:
         return {}
-    if where == "library":
-        return {"note": "The library has nothing on it for somebody of your standing."} if data.get("asked", {}).get(key, -1) >= sect.of(one)["court"] else {"said": _looks(key), "note": "An hour in the library, to ask whether it has a manual on it."}
     if data.get("sought", {}).get(key, -DAY) + DAY > scene.world.now:
-        return {"note": "Nobody here has a manual on it today."}
-    if data["coin"] < cost:
-        return {"note": f"A manual on it would cost you {mortal.coins(cost)} here."}
-    return {"said": _looks(key), "note": f"Three hours of asking around, and {manuals.best(one, manuals.SEEKS)} against {_rare(key)}. Whoever has a manual on it wants {mortal.coins(cost)}, and nobody has looked through it."}
+        return {"note": "Nobody could tell you today."}
+    return {"said": _looks(key), "note": "An hour with the keeper." if where == "library" else f"Three hours of asking around, {manuals.best(scene.actor, manuals.SEEKS)} against {_rare(key)}."}
 
 
 def _rare(key: str) -> int:
@@ -232,31 +265,27 @@ def _rare(key: str) -> int:
 
 
 def seek(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
-    """Ask for a manual: in the library of their sect, which has one or not, or in a city, for a roll and a price."""
+    """The keeper knows the shelves. Elsewhere the character needs a lead."""
     one, world = scene.actor, scene.world
     key = next(key for key in _closed(one) if chosen == _looks(key))
-    this, data, kind = _subject(key), one["data"], standing.of(scene)
+    what, data, roll = _subject(key)["name"], one["data"], None
     if _where(scene) == "library":
-        scene.on_go(marks, kind["books"])
+        if not libraries.here(scene):
+            scene.on_go(marks, standing.of(scene)["books"])
         scene.on_time(marks, "1 hour")
-        if there := _there(scene, key):
-            data["copied"] = [*data.get("copied", []), key]
-            marks.append({"type": "got", "text": f"At {kind['at']} now: a fair copy of a manual on {this['name']}"})
-        else:
-            data["asked"] = {**data.get("asked", {}), key: sect.of(one)["court"]}
-        return None, ASKED.format(name=one["name"], books=kind["books"], what=this["name"], when=clock_label(world.now), ends="and what the copy looks like" if there else "and how the answer sounds",
-                                  came=THERE[there].format(at=kind["at"], price=standing.says(scene, standing.cost(scene, _costs(key, True)))))
-    roll = mortal.staked(mortal.check(one, manuals.best(one, manuals.SEEKS), _rare(key)), f"to find a manual on {this['name']}")
-    scene.on_time(marks, "3 hours")
-    data["sought"] = {**data.get("sought", {}), key: world.now}
-    came = BOUGHT[False]
-    if roll["passed"]:
-        book, cost = treasures.made(manuals.passed_on(mortal.chance, manuals.kind_of(key), key)), _costs(key, False)
-        scene.on_coin(marks, one["name"], f"-{cost} CC", f"for the {book['name']}")
-        world.learns([one["id"]], treasures.lay(world, book, one["id"], scene.land["key"]))
-        marks.append({"type": "got", "text": f"{one['name']} now carries: {book['name']}"})
-        came = BOUGHT[True].format(price=mortal.coins(cost), book=book["name"], about=book["about"])
-    return roll, SOUGHT.format(name=one["name"], city=world.thing(world.town(scene.place["id"]))["name"], what=this["name"], came=came, when=clock_label(world.now), ends="and how it changes hands" if roll["passed"] else "and who has sent them to the next door")
+        prompt = ASKED
+    else:
+        roll = mortal.staked(mortal.check(one, manuals.best(one, manuals.SEEKS), _rare(key)), f"to find a manual on {what}")
+        scene.on_time(marks, "3 hours")
+        prompt = SOUGHT
+    came = "Nobody here can tell them today."
+    if (not roll or roll["passed"]) and (row := libraries.find(scene, key)):
+        data.setdefault("texts", {})[key] = row
+        came = row["note"]
+        marks.append({"type": "got", "text": f"{what}: {came}"})
+    else:
+        data.setdefault("sought", {})[key] = world.now
+    return roll, prompt.format(name=one["name"], books=scene.place["name"], city=world.thing(world.town(scene.place["id"]))["name"], what=what, came=came, when=clock_label(world.now), ends="and the directions they give" if key in data.get("texts", {}) else "and where the trail runs out")
 
 
 # What is shown
@@ -293,7 +322,8 @@ def view(scene) -> dict | None:
         return {"shut": shut} if shut else {"shut": "", "said": _learns(key), "dc": manuals.shown_dc(one, kind, _subject(key))[0], "days": one["data"].get("halves", {}).get(key, 0),
                                             "firsts": [arts.art(each, *walks) for each in scene.world.bodies.first(one, key)] if kind == "way" else []}
 
-    return {"ways": [{"name": name, "version": next((each["name"] for each in has["versions"] if each["group"] == name), ""), "open": [each["name"] for each in arts.open_to(one) if each["aspect"] == way["record"]]} for name, way in dao.every().items() if way["record"] in has["learned"]],
+    return {"tablets": masterworks.journal(scene), "scriptures": [{"name": dao.methods()[key]["name"], "about": dao.methods()[key]["text"], "from": place} for key, place in one["data"].get("scriptures", {}).items()],
+            "ways": [{"name": name, "version": next((each["name"] for each in has["versions"] if each["group"] == name), ""), "open": [each["name"] for each in arts.open_to(one) if each["aspect"] == way["record"]]} for name, way in dao.every().items() if way["record"] in has["learned"]],
             "open": [row(key, each) | ready(key) for key, each in _open(one).items()], "closed": [row(key, each) | _seeks(scene, key) for key, each in _closed(one).items()],
             "fight": [{"said": _thinks(key), "name": _subject(key)["name"], "who": each["who"], "about": _does(key), "dc": hard(key, each["level"])} for key, each in still.items()], "twice": _sharper(one),
             "work": courses.due(one), "notes": scene.world.bodies.notes(one)}

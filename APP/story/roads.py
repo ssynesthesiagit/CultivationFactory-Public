@@ -99,6 +99,10 @@ def settle(world, key: str) -> None:
     _settle(world, land["key"], [("place", row, row.get("in")) for row in land["places"]], own)
     settle_city(world, land["key"], land["map"]["town"])
     _settle(world, land["key"], [("person", row, row["at"]) for row in (*land["people"], head)] + [("faction", row, row.get("at")) for row in (*land["factions"], *land.get("circles", ()))], own)
+    from . import masterworks
+    for row in masterworks.drawn(world.reign).values():
+        if row["kind"] == "person" and row["land"] == land["key"] and row["town"] == land["map"]["town"]:
+            masterworks.carried(world, land["key"], _same(world, "person", land["key"], row["spot"]))
 
 
 def sights(land: dict, *towns: str) -> list[str]:
@@ -168,6 +172,9 @@ def prize(scene, road: dict, place: dict) -> int:
     In a place on no map it is a grade better, and mostly what a master has left there, and nobody gets at it before the end of the way."""
     new = lambda: treasures.draw(mortal.chance, grade(road), taken=treasures.there(scene.world))
     if "teaches" in road:
+        from . import masterworks
+        if "left" not in road and (pieces := masterworks.at(scene.world, scene.land["key"], road["title"])):
+            return treasures.lay(scene.world, treasures.made(pieces[0], known=True), None, scene.land["key"])
         dead = None if "left" in road else manuals.legacy(scene, grade(road), road.get("way", ""))
         return road.get("left") or treasures.lay(scene.world, treasures.made(dead[0], **dead[1]) if dead else new(), None, scene.land["key"])
     if left := treasures.unknown(scene, treasures.among(scene.items(place["id"]))):

@@ -18,7 +18,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, insight, journal, lanes, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
+from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, insight, journal, lanes, libraries, manuals, masterworks, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -2188,7 +2188,7 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
 
 
 def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
-    monkeypatch.setattr(gm, "ENOUGH", 99)  # no summary in between
+    monkeypatch.setattr(gm, "ENOUGH", 999)  # no summary in between
     monkeypatch.setattr(danger, "hunts", lambda *_: None)
     who, world = disciple(play, merit=5)
     mine, told = next(iter(world.bodies.kept.values())), ("Done.", "TIME | 1 minute")
@@ -2420,14 +2420,14 @@ def test_a_lesson_in_the_morning_and_an_art_heard_of_over_tea(play, monkeypatch)
         for day in range(40):
             world.set("clock", day * gm.DAY + 8 * gm.HOUR)
             lessons.add(tales.page(scene))
-            if (key := journal._talk(scene)) and manuals.teachable()[key]["of"] != "Way of Ash" and journal._there(scene, key):
+            if (key := journal._talk(scene)) and manuals.teachable()[key]["of"] != "Way of Ash":
                 mornings.append((world.now, key))
         morning, key = mornings[0]
         world.set("clock", morning)
     name, lesson = arts.art(key)["name"], tales.page(scene)
     assert len(lessons) == 40 and lesson.startswith("Today's lesson for the beginners")
     seen = play.act(who, "Tea is served.", "TIME | 2 hours")
-    assert lesson in play.asked[-2] and name in play.asked[-2] and "The library has a manual on it." in play.asked[-2] and not seen["journal"]["closed"]
+    assert lesson in play.asked[-2] and name in play.asked[-2] and not seen["journal"]["closed"]
     seen = play.act(who, f'"I saw him use {name} once," says the porter.', "TIME | 1 minute", text="I listen.")
     heard, = seen["journal"]["closed"]
     note = f"In {seen['you']['name']}'s journal: {name}"
@@ -2436,9 +2436,9 @@ def test_a_lesson_in_the_morning_and_an_art_heard_of_over_tea(play, monkeypatch)
     seen = play.act(who, f'"That was {name}," he says, and shows you the scar.', "TIME | 1 minute", text="I ask what it did to him.")
     assert heard["about"] in play.asked[-2] and [line["text"] for line in seen["lines"]].count(note) == 1
     seen = play.act(who, "The ink is wet.", "TIME | 1 minute", kind="seek", text=heard["said"])
-    copy = f"Fair Copy of {name}"
-    assert copy in [ware["name"] for ware in seen["standing"]["shelf"]]
-    play.act(who, "You pay.", "TIME | 1 minute", kind="buy", text=copy)
+    copy = next(book["name"] for book in seen["library"]["floors"][0]["books"] if book["name"].endswith(name))
+    seen = play.act(who, "You pay.", "TIME | 1 minute", kind="library", text=f"copy | {copy}")
+    assert seen["standing"]["merit"] == 40
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
     seen = play.act(who, "At last it comes.", "TIME | 1 minute", kind="train", text=copy)
     assert world.now > morning + gm.DAY and name in [art["name"] for art in seen["arts"]["known"]]
@@ -2477,23 +2477,73 @@ def test_what_the_others_do_in_a_fight_goes_into_the_journal_and_seldom_opens(pl
     seen = does("learn", f"{alone['said']}={alone['firsts'][0]['key']}", True)
     assert "Way of Water" in [one["name"] for one in seen["ways"]] and next(one for one in seen["open"])["shut"].startswith("It belongs to a Way of yours")
 
-    # The library of the sect has a manual on it or not. In a city somebody may sell one
-    monkeypatch.setattr(journal, "HOLDS", (0,) * 5)
+    # A failed enquiry in town leaves the journal closed and costs no coin.
     asked = lambda key: next(one for one in book()["closed"] if one["name"].startswith(manuals.subject(manuals.kind_of(key), key)["name"]))
-    does("seek", asked(version)["said"], True)
-    assert "There is none" in play.asked[-2] and "nothing on it" in asked(version)["note"] and "said" not in asked(version)
-    monkeypatch.setattr(journal, "HOLDS", (1,) * 5)
-    does("seek", asked(fire[0])["said"], True)
-    assert f"Fair Copy of {arts.art(fire[0])['name']}" in [ware["name"] for ware in play.game.view(who["party"], who["player"])["standing"]["shelf"]]
     with monkeypatch.context() as there:
-        there.setattr(standing, "home", lambda scene: False)
         there.setattr(atlas, "here", lambda scene: atlas.read("empire", "cities")["Heiquan"])
-        does("seek", asked(version)["said"], True)
-    assert [item["data"]["treasure"]["id"] for item in manuals.books(gm.Scene(world, who["party"], who["player"]))] == [version]
+        does("seek", asked(version)["said"], False)
+        assert "said" not in asked(version)
+    assert not manuals.books(gm.Scene(world, who["party"], who["player"])) and world.thing(who["player"])["data"]["coin"] == 100000
     play.act(who, "Somebody speaks of the Way of Thunder and of the Way of Lightning.", "TIME | 1 minute", text="I listen.")
     assert [one["from"] for one in book()["closed"] if one["name"] == "The Way of Lightning"] == [f"Only heard of: {world.thing(world.thing(who['player'])['place'])['name']}"]
     play.act(who, kind="note", text="The bald one leans left.")
     assert [note["text"] for note in book()["notes"]] == ["The bald one leans left."] and not play.act(who, kind="note", text="The bald one leans left.")["journal"]["notes"]
+
+
+def test_a_disciple_follows_a_title_to_another_house(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    who, world = disciple(play, "Way of Ash", coin=50000)
+    scene = gm.Scene(world, who["party"], who["player"])
+    lib, key = next((lib, spec["id"]) for lib in libraries.every("empire").values() if lib["house"] and lib["house"] != "empire"
+                    for spec in libraries.shelf(world, lib, 1) if spec["teaches"] == "art" and manuals.teachable()[spec["id"]]["level"] == 1
+                    and manuals.teachable()[spec["id"]]["of"] != "Way of Ash" and libraries.find(scene, spec["id"])["title"] == lib["title"])
+    # Whoever asks around hears of texts that there are, and the journal keeps where they stand.
+    does, told = manuals.teachable()[key], lambda art, there: play.act(who, f"\"{art},\" they say, \"in {there}.\"", "TIME | 1 minute", text=f"I ask in which book {arts.art(key)['about']} is taught.")["journal"]
+    seen = told(does["name"], lib["title"])
+    assert f"- {does['name']}, of the {does['of']}: " in play.asked[-2] and f"It stands in {lib['title']}, {lib['town']}." in play.asked[-2]
+    assert next(one["note"] for one in seen["closed"] if one["name"] == does["name"]).startswith(f"{does['name']} — {lib['title']}, in {lib['town']}")
+    assert len(told("The Stroke Nobody Wrote Down", lib["title"])["closed"]) == len(seen["closed"])
+    world.change(who["player"], data={k: v for k, v in world.thing(who["player"])["data"].items() if k != "texts"})
+    view = play.game.view(who["party"], who["player"])
+    seen = play.act(who, "The keeper points.", "TIME | 1 minute", kind="seek", text=view["journal"]["closed"][0]["said"])
+    assert any(seen["journal"]["closed"][0]["note"] in card["heard"] for card in seen["cities"] if card["title"] == lib["town"])
+    seen = play.act(who, "You arrive.", "TIME | 1 minute", kind="travel", text=lib["town"])
+    assert lib["title"] in seen["library"]["places"]
+    act = lambda text: play.act(who, "The book.", "TIME | 1 minute", kind="library", text=text)
+    assert "books" not in act("visit | " + lib["title"])["library"]["floors"][0]
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    keeper = lib["keeper"].partition(" | ")[0]
+    first = play.act(who, "The book.", "TIME | 1 minute", text=f"Win {keeper}'s leave to read: I tell them where the teacher went wrong.")["library"]["floors"][0]
+    name = next(item["name"] for item in first["books"] if item["name"].endswith(arts.art(key)["name"]))
+    assert act("read | " + name)["journal"]["open"][0]["name"] == arts.art(key)["name"]
+    start = world.now
+    seen = act("train | " + name)
+    assert world.now >= start + 2 * gm.DAY and arts.art(key)["name"] in [row["name"] for row in seen["arts"]["known"]]
+
+
+def test_four_pieces_of_a_jade_tablet_teach_an_inheritance(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    who, world = disciple(play, "Way of Ash")
+    title = "The West Wind"
+    work = dict(land="empire", way="Way of Air", grade=1, founder="A sailor.", broken="Lost at sea.", voice="Breathe.", whole="The tide turns.",
+                parts=[(kind, "A corner of jade.") for kind in ("library", "person", "clan", "auction")])
+    monkeypatch.setattr(masterworks, "every", lambda: {title: work})
+    monkeypatch.setattr(masterworks, "drawn", masterworks.drawn.__wrapped__)
+    pieces = masterworks.drawn(world.reign)
+    assert len({row["land"] for row in pieces.values()}) == 4
+    with world.saving():
+        for row in pieces.values():
+            item = treasures.made(row["spec"], known=True)
+            world.learns([who["player"]], treasures.lay(world, item, who["player"], "empire"))
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 2 if high == 100 else high)
+    for index, part in enumerate((3, 1, 4, 2), 1):
+        body = world.bodies.kept[world.thing(who["player"])["name"]]
+        body["level"] = 5 if index < 4 else 6
+        spec = pieces[title, part]["spec"]
+        seen = play.act(who, "The founder speaks.", "TIME | 1 minute", kind="train", text=manuals.name(spec))
+        assert len(seen["journal"]["tablets"][0]["learned"]) == index
+        assert world.thing(who["player"])["data"].get("attained", {}).get(QI, 0) == (0, 10, 10, 30)[index - 1]
+    assert any(key in dao.versions() for key in arts.met(gm.Scene(world, who["party"], who["player"]).actor))
 
 
 def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monkeypatch):

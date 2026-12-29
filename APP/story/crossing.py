@@ -96,6 +96,7 @@ def cities(scene) -> list[dict]:
 
     ruins = scene.world.setting("ruins", [])
     for card in cards:
+        card["heard"] += [row["note"] for row in one.get("texts", {}).values() if row["land"] == scene.land["key"] and row["town"] == card["title"]]
         if card["title"] in ruins:
             card.update(about=scene.world.named(card["title"], "place")["about"], gate="", meets=[], power={"rule": "", "lives": "", "terms": "", "office": ""})
     return cards

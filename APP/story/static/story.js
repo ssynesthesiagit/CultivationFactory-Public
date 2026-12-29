@@ -822,6 +822,24 @@ const WANTS = { beasts: "what comes out of a beast", plants: "plants that hold q
 /** How far they are to the next level of a path. */
 const climbs = ({ name, level, attained, needed, fed }, several) => !fed ? [el("p", { className: "muted" }, `${name}, level ${level}. Your Method does not feed this path.`)] : !needed ? [el("p", {}, `There is no step above this one${several ? ` in ${name}` : ""}.`)]
   : [el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}${several ? ` in ${name}` : ""}`), el("progress", { max: needed, value: attained, ariaLabel: `Attainment${several ? ` in ${name}` : ""}` })];
+function library(idle) {
+  const { places, title, keeper, terms, entry, floors, give } = view.library;
+  const act = (action, text, name = "") => idle && button(text, () => send("library", action + " | " + name));
+  const nearby = idle && group("Libraries nearby", places.map(name => el("li", {}, act("visit", name, name))));
+  if (!title) return [nearby];
+  return [el("h3", {}, title), el("p", {}, keeper, terms && ". " + terms),
+    el("div", { className: "act-row" }, ...Object.entries(entry).map(([key, text]) => act(key, text)), give && act("return", "Return " + give, give)),
+    ...floors.map(floor => el("details", { open: floor.number === 1 && !!floor.books },
+      el("summary", {}, "Floor " + floor.number + (floor.books ? "" : " · closed")), el("p", {}, floor.words),
+      floor.books && group("On the shelves", floor.books.map(book => {
+        const first = pick("The art it begins with", book.firsts.map(each => priced(each)));
+        return el("li", { className: "entry" }, el("strong", {}, book.name), el("p", {}, book.about), book.why && el("p", { className: "muted" }, book.why),
+          idle && first, el("div", { className: "act-row" }, ...Object.entries(book.actions).map(([key, text]) => key === "train"
+            ? idle && button(text, () => send("library", "train | " + book.name + "=" + first.chosen))
+            : idle && Object.assign(act(key, text, book.name), { disabled: key === "copy" && book.poor }))));
+      }), "The shelves are empty."))), nearby];
+}
+
 function standing() {
   const { kind, merit, heat, paths, shares, works, ripe, home, city, camp, errand, board, costs, shelf, wants, books, chamber } = view.standing, { dc, bonus, astray } = view.standing.wall || {}, { purse, light = [] } = view.you, dice = light.map(one => one.die), words = STANDING[kind], fed = paths.filter(one => one.fed && one.needed);
   const still = !errand && upright(), free = home && still, door = view.door, crew = view.crew, member = camp && crew?.title === camp;
@@ -864,6 +882,7 @@ function standing() {
     free && !one.shut && button(`Ask for it: ${one.by}`, () => send("cave", one.title))))]) : null,
   free && wants ? el("section", { className: "group" }, el("h3", {}, `What the ${view.region.tribe} buys`), el("p", {}, `This week it is out of ${wants.plant}, which grows near ${wants.town}, and gives ${wants.worth} to whoever brings one.`),
     el("p", {}, `${wants.sorts.length ? `It always gives the full worth for ${wants.sorts.map(one => WANTS[one]).join(" and for ")}, and half` : "It gives half"} of what a thing is worth for anything else. What you could sell stands under "You".`), el("div", { className: "act-row" }, button("Show it on the map", () => { road = wants.title; tab = "map"; side(); lift(); }, "quiet"))) : null,
+  ...library(still),
   free && shelf.length ? group("On the shelf this week", shelf.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), ...lines(one.text), bought("Buy it", one.cost, () => send("buy", one.name))))) : null];
 }
 
@@ -996,7 +1015,7 @@ const long = takes => !takes ? "some days" : takes === 1 ? "a day" : `${takes} d
 
 /** A book that somebody carries: what it teaches, in what state it is, and what it takes to learn from it. */
 function book(one, idle) {
-  const { look, mend, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each))));
+  const { look, mend, seal, study, shut, kind, method: taught, dc, twice, days: takes, wakes, firsts } = view.manuals.books[one.id], first = same(`first ${one.id} ${JSON.stringify(firsts)}`, () => pick("The art it begins with", firsts.map(each => priced(each))));
   const small = text => el("p", { className: "muted" }, text), can = (ready, text, act) => Object.assign(button(text, act), { disabled: !ready });
   return el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure), ...taught ? method(taught) : [],
     mend && small(mend.here ? `The missing leaves are somewhere in this city. Finding them takes three hours and ${mend.skill} against ${mend.dc}, and whoever has them wants ${mend.cost}.` : `The missing leaves are in ${mend.city}. Without them everything in it is harder to learn, and what one makes up for them can stay in the body.`),
@@ -1004,6 +1023,8 @@ function book(one, idle) {
     small(shut || `Learning from it takes ${long(takes)}${dc && `, and Cultivation against ${dc}`}.${twice ? " You roll twice and keep the better one." : ""}${kind === "method" ? " Failing exhausts you." : ""}${look ? " If something is wrong with it, that comes out then, and it may hurt you." : ""}`),
     idle && !shut && first,
     el("div", { className: "act-row" }, idle && look && can(look.ready, look.ready ? "Look through it" : "Look again tomorrow", () => send("examine", one.name)),
+      idle && seal && button(seal, () => send("examine", one.name)),
+      idle && study && button("Listen to the founder", () => send("train", one.name)),
       idle && mend?.here && can(mend.can, mend.ready ? `Find the leaves, ${mend.cost}` : "Ask again tomorrow", () => send("mend", one.name)),
       idle && !shut && button(wakes ? "Try to wake by it" : { art: "Learn it", way: "Open this Way", version: "Read it", method: "Go over to it" }[kind], () => send("train", `${one.name}=${first.chosen}`)),
       idle && view.standing?.buys?.[one.name] && button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)), button("More", () => open(one.id)))));
@@ -1119,7 +1140,7 @@ function you() {
 
 function here() {
   const all = view.known.filter(one => one.here), idle = upright(), free = idle && !view.standing?.errand;
-  return [el("h2", {}, view.place.name), el("p", {}, view.place.about),
+  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...library(free),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     free && view.stones?.at ? button(`Go to ${the(view.stones.at)}`, () => send("yard", "")) : null,
     group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
@@ -1260,6 +1281,9 @@ function cultivation(match) {
   const { ways, open, closed } = view.journal, small = text => text && el("p", { className: "muted" }, text), idle = calm();
   const entry = (one, ...more) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name)), el("p", {}, one.about), small(`${one.from}.`), ...more));
   return [group("Your Ways", ways.filter(match).map(one => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.version && `, ${one.version}`), small(one.open.length ? `Open to you now: ${one.open.join(", ")}.` : "Nothing more of it is open to you at your level."))))),
+    group("Scriptures read", view.journal.scriptures.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about), small(one.from)))),
+    group("Jade tablets", view.journal.tablets.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name),
+      small("In hand: " + (one.held.join(", ") || "none") + ". Learned: " + (one.learned.join(", ") || "none") + "."), ...one.clues.map(small)))),
     group("Open to you", open.filter(match).map(one => {
       const first = pick("The art it begins with", (one.firsts || []).map(each => priced(each)));
       return entry(one, small(one.shut || `Learning it alone takes ${long(one.days)}, and Cultivation against ${one.dc}. A manual or a teacher would give you a second roll.`),
