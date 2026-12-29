@@ -15,7 +15,7 @@ APP = Path(__file__).resolve().parents[1]
 AUTHORITY = APP / "authority/Tianxia_Body_Refining_Variants_R1.json"
 # Keep the generated-byte pin in code; runtime/public packages need only JSON.
 # Rebuild the authority and update this pin together after source changes.
-AUTHORITY_SHA256 = "a3aee8fc07c93f4a5e1f6f6fde4a7447628685cd6e16a14e10a363394187d28a"
+AUTHORITY_SHA256 = "1c9a62754ac3608660d22d5c48b94f82e3e2040360750676fb342252d6275353"
 BODY = "tianxia.path.body_refining"
 
 

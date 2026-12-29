@@ -4341,7 +4341,7 @@
   },
   "bible_treasures": {
    "path": "authority/bible/06_treasury_and_armory/04_treasures_and_artifacts.md",
-   "sha256": "dcf1d29685a75997ce193a938a9955a399aaefd68ed41d083d7aec28bcd383bb"
+   "sha256": "024bf30fc09a9b94f2d6e427bb53d7e56a9e18e66cbf26415dc0923acac2c5be"
   }
  },
  "wondrous": [
@@ -7973,11 +7973,11 @@
    "name": "Sect-Guardian Heaven Bell",
    "number": 173,
    "source": {
-    "line_end": 2784,
+    "line_end": 2785,
     "line_start": 2773,
-    "section_sha256": "0a92f1486c765b40bb0f7b025c48585bfaeae4b65c5ea8a2b10d4b6340d67227"
+    "section_sha256": "32ad10d407b9a8c80193cb2331c40e1caf6853759aeab5d58db0299de2ceda74"
    },
-   "text": "The bell requires 30 days to install and protects a 10-mile-radius sect domain.\nIt detects hostile armies, Imperial-grade power activations, planar breaches, major Formation damage, and registered members reduced to 0 Hit Points within the domain.\nThe bell can maintain three continuous domain blessings chosen during installation:\n- Advantage on saving throws against Charmed and Frightened;\n- resistance to ordinary extreme weather;\n- authorized creatures cannot be surprised while conscious;\n- hostile teleportation requires a DC 19 Charisma saving throw;\n- linked Formation Anchors gain 100 Temporary Hit Points at dawn.\nOnce per month, the bell can release a Heaven Peal. Hostile creatures chosen by the bell's authorized keeper within 1 mile make a DC 19 Constitution saving throw, taking `20d8` thunder damage and becoming Stunned for 1 minute on a failure, repeating the save at the end of each turn. On success, they take half damage.",
+   "text": "The bell requires 30 days to install and protects a 10-mile-radius sect domain.\nIt detects hostile armies, Imperial-grade power activations, planar breaches, major Formation damage, and registered members reduced to 0 Hit Points within the domain.\nThe bell can maintain three continuous domain blessings chosen during installation:\n- Advantage on saving throws against Charmed and Frightened;\n- resistance to ordinary extreme weather;\n- authorized creatures cannot be surprised while conscious;\n- hostile teleportation requires a DC 19 Charisma saving throw;\n- linked Formation Anchors gain 100 Temporary Hit Points at dawn.\nResistance to ordinary extreme weather and immunity to surprise apply outside combat only.\nOnce per month, the bell can release a Heaven Peal. Hostile creatures chosen by the bell's authorized keeper within 1 mile make a DC 19 Constitution saving throw, taking `20d8` thunder damage and becoming Stunned for 1 minute on a failure, repeating the save at the end of each turn. On success, they take half damage.",
    "treasure_id": "tianxia.treasure.wondrous.173.sect_guardian_heaven_bell",
    "value_gt": 100000
   },
@@ -8080,9 +8080,9 @@
    "source": {
     "line_end": 2727,
     "line_start": 2721,
-    "section_sha256": "5723a90fd5b8325554ddc10631437fde709b9230878b07831ae0b93e275a510f"
+    "section_sha256": "d37cac760406a4576dcd9d748d1d1af6f9f968939f043cfcf67cdfa3ebb9b331"
    },
-   "text": "While carrying the pearl, you can breathe water, gain a Swim Speed of 120 feet, and are immune to ordinary water pressure and forced movement caused by water.\nThe pearl has 9 charges and regains `1d8 + 1` after a Long Rest.\n**Subdue the Ocean.** As an Action, expend 5 charges to control water in a 10-mile-radius area for up to 1 hour, requiring Concentration. You can calm or raise waves, redirect currents, open a dry passage up to 300 feet wide, lower or raise local water level by up to 100 feet, or restrain one water-based Imperial effect using an opposed ability check.\nThe effect cannot drain an ocean, flood an entire continent, or override an Immortal water law.",
+   "text": "While carrying the pearl, you can breathe water, gain a Swim Speed of 120 feet, and are immune to ordinary water pressure and forced movement caused by water.\nThe pearl has 9 charges and regains `1d8 + 1` after a Long Rest.\n**Subdue the Ocean.** As an Action, expend 5 charges to control water in a 10-mile-radius area for up to 1 hour, requiring Concentration. You can calm or raise waves, redirect currents, open a dry passage up to 300 feet wide, lower or raise local water level by up to 100 feet, or restrain one water-based Imperial effect using an opposed ability check. Raising or lowering local water level (along with large-scale wave, current, and dry-passage shaping) applies outside combat only.\nThe effect cannot drain an ocean, flood an entire continent, or override an Immortal water law.",
    "treasure_id": "tianxia.treasure.wondrous.178.ocean_subduing_sovereign_pearl",
    "value_gt": 100000
   },
@@ -8655,8 +8655,8 @@
    "name": "Belt of Primordial Might (+6)",
    "number": 203,
    "source": {
-    "line_end": 2790,
-    "line_start": 2786,
+    "line_end": 2791,
+    "line_start": 2787,
     "section_sha256": "0ab9d1248d1edc40e041a1d2e9cd0183d1bcdf156910ec4bfc0ce1a60b096312"
    },
    "text": "While wearing and attuned to this mountain-forged imperial girdle, you gain a **+6 enhancement bonus to Strength**.\nThis bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Strength, may exceed your Realm's normal Ability Score Cap, applies immediately to Strength-based rolls and carrying capacity, and counts toward Stamina maximum and Strength prerequisites after 24 continuous hours worn and attuned.",
@@ -8680,8 +8680,8 @@
    "name": "Gloves of Heaven-Step Reflexes (+6)",
    "number": 204,
    "source": {
-    "line_end": 2796,
-    "line_start": 2792,
+    "line_end": 2797,
+    "line_start": 2793,
     "section_sha256": "11cf03aec81ff352efeaeb63eb43d881d230165d2f448add844514a5603838b3"
    },
    "text": "While wearing and attuned to these cloud-void silk gauntlets, you gain a **+6 enhancement bonus to Dexterity**.\nThis bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Dexterity, may exceed your Realm's normal Ability Score Cap, applies immediately to Dexterity-based rolls, AC, and Initiative, and counts toward Stamina maximum and Dexterity prerequisites after 24 continuous hours worn and attuned.",
@@ -8705,8 +8705,8 @@
    "name": "Amulet of Undying Vitality (+6)",
    "number": 205,
    "source": {
-    "line_end": 2802,
-    "line_start": 2798,
+    "line_end": 2803,
+    "line_start": 2799,
     "section_sha256": "3d3354aac698b7194c783f5a62ffa3940eea3580dec79680e3a1b1a7906651c4"
    },
    "text": "While wearing and attuned to this phoenix-heart jade talisman, you gain a **+6 enhancement bonus to Constitution**.\nThis bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Constitution, may exceed your Realm's normal Ability Score Cap, immediately raises your current and maximum Hit Points by `3 × Overall CL` (and removes that amount if unattuned or removed, down to a minimum of 1 current HP), and counts toward Stamina maximum and Constitution prerequisites after 24 continuous hours worn and attuned.",
@@ -8730,8 +8730,8 @@
    "name": "Headband of Celestial Intellect (+6)",
    "number": 206,
    "source": {
-    "line_end": 2808,
-    "line_start": 2804,
+    "line_end": 2809,
+    "line_start": 2805,
     "section_sha256": "d7482a3ee55d13eb5c67f2f855eb6bbaac38fe2945deb7fab2ac003716432046"
    },
    "text": "While wearing and attuned to this heaven-mark violet-gold crown band, you gain a **+6 enhancement bonus to Intelligence**.\nThis bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Intelligence, may exceed your Realm's normal Ability Score Cap, applies immediately to Intelligence-based checks, saves, attacks, and Save DCs, and counts toward Qi maximum, training time, and Intelligence prerequisites after 24 continuous hours worn and attuned.",
@@ -8755,8 +8755,8 @@
    "name": "Brow-Jade of Primordial Wisdom (+6)",
    "number": 207,
    "source": {
-    "line_end": 2814,
-    "line_start": 2810,
+    "line_end": 2815,
+    "line_start": 2811,
     "section_sha256": "a993a5930e26d493001b5a18f74d99761d45002f1a530be470046c3eb5802e24"
    },
    "text": "While wearing and attuned to this origin-jade third-eye jewel, you gain a **+6 enhancement bonus to Wisdom**.\nThis bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Wisdom, may exceed your Realm's normal Ability Score Cap, applies immediately to Wisdom-based checks, saves, attacks, and Save DCs, and counts toward Resonance maximum, training time, and Wisdom prerequisites after 24 continuous hours worn and attuned.",
@@ -8780,8 +8780,8 @@
    "name": "Cloak of Heaven's Mandate (+6)",
    "number": 208,
    "source": {
-    "line_end": 2820,
-    "line_start": 2816,
+    "line_end": 2821,
+    "line_start": 2817,
     "section_sha256": "0a1470c45dec47e89f904e26c2a803c796061e92cd0133c10bc108de8891d6d8"
    },
    "text": "While wearing and attuned to this star-woven sovereign cloak, you gain a **+6 enhancement bonus to Charisma**.\nThis bonus follows the Ability Enhancement rules above: it does not stack with other enhancement bonuses to Charisma, may exceed your Realm's normal Ability Score Cap, applies immediately to Charisma-based checks, saves, attacks, and Save DCs, and counts toward Qi maximum and Charisma prerequisites after 24 continuous hours worn and attuned.",
@@ -8801,8 +8801,8 @@
    "name": "Heaven Meridian Needle Case",
    "number": 209,
    "source": {
-    "line_end": 2990,
-    "line_start": 2986,
+    "line_end": 2991,
+    "line_start": 2987,
     "section_sha256": "147593c51726c80087ecf4c3004ad8cc3a6dc78fa710a7880a56b2501a902445"
    },
    "text": "Holds twelve sky-silver meridian needles targeting upper-dantian and crown channels. Has **5 charges** and regains `1d4 + 1` charges at dawn.\n- **Clear the Crown (Action, 1 charge):** Touch a willing creature or hit with a finesse needle attack (reach 5 ft, thrown 20/60 ft). On a willing target, end one Charmed, Frightened, or Stunned condition from a Saint-grade or weaker effect. On a hostile hit, deal **`2d6` psychic damage** and impose Disadvantage on Concentration saves until the start of your next turn.",
@@ -8822,8 +8822,8 @@
    "name": "Earth Meridian Needle Case",
    "number": 210,
    "source": {
-    "line_end": 2996,
-    "line_start": 2992,
+    "line_end": 2997,
+    "line_start": 2993,
     "section_sha256": "2e16df0d1befa6575eb7126e5ab781bed6854c707e907471ab96ab7541696738"
    },
    "text": "Holds twelve heavy bronze-jade needles targeting lower-dantian and stance channels. Has **5 charges** and regains `1d4 + 1` charges at dawn.\n- **Anchor the Root (Action, 1 charge):** Touch a willing creature to grant **`3d8` Temporary Hit Points** and Advantage against forced movement and Prone for 1 minute. On a hostile needle hit (reach 5 ft, thrown 20/60 ft), deal **`2d6` piercing damage** and force a DC 15 Strength save or reduce the target's Speed to **0** until the start of your next turn.",
@@ -8843,8 +8843,8 @@
    "name": "Human Meridian Needle Case",
    "number": 211,
    "source": {
-    "line_end": 3002,
-    "line_start": 2998,
+    "line_end": 3003,
+    "line_start": 2999,
     "section_sha256": "c152ab3e5c2cd0d347745b277e19c40d42c1aae431bfdc25509f9f5c3dcc8e67"
    },
    "text": "Holds twelve warm gold-alloy needles targeting heart-meridian and qi-circulation gates. Has **5 charges** and regains `1d4 + 1` charges at dawn.\n- **Unblock the Vessel (Action, 1 charge):** Touch a willing creature to restore **`3d8 + PB` Hit Points** and allow an immediate repeat saving throw against one ongoing poison or disease. On a hostile needle hit (reach 5 ft, thrown 20/60 ft), deal **`2d6` necrotic damage** and force a DC 15 Constitution save or block the target from regaining Hit Points until the start of your next turn.",
@@ -8864,8 +8864,8 @@
    "name": "Pulse-Reading Jade Dial",
    "number": 212,
    "source": {
-    "line_end": 3008,
-    "line_start": 3004,
+    "line_end": 3009,
+    "line_start": 3005,
     "section_sha256": "b27544ce25efcb98dd7761450545bcb2bc2746667c4b1fa58e9514b492952eef"
    },
    "text": "A palm-sized pale jade compass etched with meridian rings.\n- **Read the Pulse (Bonus Action):** Inspect one creature you can see within **30 feet**. You learn its approximate remaining Hit Points (healthy, Bloodied, or critical), whether it is under a poison, disease, curse, or meridian disruption, and which of its physical saving throws (Strength, Dexterity, or Constitution) is lowest. You gain **Advantage** on your next Wisdom (Medicine) check or Way of Pressure Points attack against that target before the end of your next turn.",
@@ -8884,8 +8884,8 @@
    "name": "Three-Star Command Ring",
    "number": 213,
    "source": {
-    "line_end": 3033,
-    "line_start": 3028,
+    "line_end": 3034,
+    "line_start": 3029,
     "section_sha256": "714eb15a8fe9b24612722121bfcaa18d29f9841c3486898b5a4d9ef57058a768"
    },
    "text": "A star-silver command band set with three sockets (crimson, white, and black) that links up to three attuned flying swords into one mental formation.\n- **Sword-Orbit Command (Bonus Action):** Release or recall up to **three** attuned swords within **60 feet**, flying them up to **40 feet** per turn and making your normal weapon attacks through any linked sword within range without holding it in your hand.\n- **Tri-Point Guard (Reaction, 3/Long Rest):** When an attack targets you or an ally within 15 feet of a linked sword, intercept the blow to reduce incoming damage by **`3d8 + your Proficiency Bonus`**.",
@@ -8904,8 +8904,8 @@
    "name": "Black Tortoise Helm",
    "number": 214,
    "source": {
-    "line_end": 3051,
-    "line_start": 3047,
+    "line_end": 3052,
+    "line_start": 3048,
     "section_sha256": "7d0fcadde5458800ef988246db81b23903a74ec16bea006b32076f2faf1581c8"
    },
    "text": "A heavy bronze-and-obsidian war helm forged in the likeness of the northern guardian tortoise.\n- **Steadfast Mind:** While wearing and attuned to the helm, you gain **Darkvision 60 feet**, **Immunity to the Frightened condition** from Sovereign-grade or weaker effects, and **Advantage** on Wisdom and Constitution saving throws against illusions, psychic trauma, and stunning shockwaves.",
@@ -8924,8 +8924,8 @@
    "name": "Earth-Sealing Belt",
    "number": 215,
    "source": {
-    "line_end": 3057,
-    "line_start": 3053,
+    "line_end": 3058,
+    "line_start": 3054,
     "section_sha256": "c1a39f2933467e3e7a64140c11f3df54c809ee83d3a20c96d816be8a39c7c39e"
    },
    "text": "A thick plate-linked war sash inlaid with mountain-root jade weights.\n- **Gravity Anchor (Bonus Action, 3/Long Rest):** Stamp your heel to anchor yourself and a **15-foot-radius circle** of ground until the start of your next turn. Hostile creatures inside treat the area as Difficult Terrain, cannot fly higher than 5 feet off the ground, and must succeed on a **DC 17 Strength saving throw** or have their Speed halved until the end of their turn.",
@@ -8943,8 +8943,8 @@
    "name": "Heaven Gate",
    "number": 216,
    "source": {
-    "line_end": 3063,
-    "line_start": 3059,
+    "line_end": 3064,
+    "line_start": 3060,
     "section_sha256": "607a755719882a7230fb7583f00e462996cdb750808b95d82a3eb0d5309c8ae1"
    },
    "text": "A white-jade formation pillar inscribed with the *Qian* (Heaven) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, authorized allies within **30 feet** gain **`+1` to saving throws** and Advantage against Fear and suppression auras. When triggered as a Gate pulse, unleashes a beam of pure **force damage**.",
@@ -8962,8 +8962,8 @@
    "name": "Earth Gate",
    "number": 217,
    "source": {
-    "line_end": 3069,
-    "line_start": 3065,
+    "line_end": 3070,
+    "line_start": 3066,
     "section_sha256": "2cdc3b120364148a5548c3234a267e2672171b0eb12ad3915d9371789ae61c95"
    },
    "text": "An ochre-stone formation pillar inscribed with the *Kun* (Earth) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, authorized allies within **30 feet** cannot be knocked Prone and gain Resistance to falling and crushing damage. When triggered as a Gate pulse, erupts with heavy **bludgeoning damage** and Difficult Terrain.",
@@ -8981,8 +8981,8 @@
    "name": "Fire Gate",
    "number": 218,
    "source": {
-    "line_end": 3075,
-    "line_start": 3071,
+    "line_end": 3076,
+    "line_start": 3072,
     "section_sha256": "2c126d561024bbd83d7b081e3ba9be3eaec0c114c0da0c8d1e985ba510a14ca1"
    },
    "text": "A vermilion-bronze formation pillar inscribed with the *Li* (Fire) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, sheds bright cleansing light across **30 feet** that grants allies Resistance to fire damage and reveals non-Sovereign illusions. When triggered as a Gate pulse, sweeps enemies with searing **fire damage**.",
@@ -9000,8 +9000,8 @@
    "name": "Water Gate",
    "number": 219,
    "source": {
-    "line_end": 3081,
-    "line_start": 3077,
+    "line_end": 3082,
+    "line_start": 3078,
     "section_sha256": "846b71b9a6d706d7dcb2f96b1f7eed830501bac39f4297e97c6a739c0a31da4f"
    },
    "text": "A deep-blue jade formation pillar inscribed with the *Kan* (Water) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, authorized allies within **30 feet** gain Resistance to cold damage and halve hostile forced movement against them. When triggered as a Gate pulse, crashes with freezing **cold damage** that slows targets by 10 feet.",
@@ -9019,8 +9019,8 @@
    "name": "Thunder Gate",
    "number": 220,
    "source": {
-    "line_end": 3087,
-    "line_start": 3083,
+    "line_end": 3088,
+    "line_start": 3084,
     "section_sha256": "b81039141a5f69d9c9c4e4f6c590168463f1b408affce6d4b21fdb900dceecf2"
    },
    "text": "A storm-iron formation pillar inscribed with the *Zhen* (Thunder) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, authorized allies within **30 feet** gain **`+2` to Initiative** and `+5 feet` Speed. When triggered as a Gate pulse, strikes with **lightning or thunder damage** that strips Reactions on a failed save.",
@@ -9038,8 +9038,8 @@
    "name": "Wind Gate",
    "number": 221,
    "source": {
-    "line_end": 3093,
-    "line_start": 3089,
+    "line_end": 3094,
+    "line_start": 3090,
     "section_sha256": "700a420524a33200ec2bfe08254eed6b7daf9225caaff2292c69b5c52101612b"
    },
    "text": "A pale-jade formation pillar inscribed with the *Xun* (Wind) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, disperses mundane smoke, fog, and poison vapors within **30 feet** and imposes Disadvantage on mundane ranged attacks crossing the boundary. When triggered as a Gate pulse, lashes enemies with **slashing wind damage** and pushes them 10 feet.",
@@ -9057,8 +9057,8 @@
    "name": "Mountain Gate",
    "number": 222,
    "source": {
-    "line_end": 3099,
-    "line_start": 3095,
+    "line_end": 3100,
+    "line_start": 3096,
     "section_sha256": "864c35e86cedf2234f003f6b3ce862632b7ea1417541c2caaedd466a5523052f"
    },
    "text": "A granite-and-iron formation pillar inscribed with the *Gen* (Mountain) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, grants authorized allies within **30 feet** Half Cover (`+2 AC`) and halts unauthorized creatures from passing through the gate's 15-foot arc without passing a DC 17 Strength save. When triggered as a Gate pulse, crushes enemies with **force damage** and pins Speed to 0 until their next turn.",
@@ -9076,8 +9076,8 @@
    "name": "Lake Gate",
    "number": 223,
    "source": {
-    "line_end": 3105,
-    "line_start": 3101,
+    "line_end": 3106,
+    "line_start": 3102,
     "section_sha256": "9fa0a74b5bea299309e0f594a726534a2f2ae8ba603c98597e80f47604d14fbd"
    },
    "text": "A silver-mirror formation pillar inscribed with the *Dui* (Lake) trigram (**AC 19, 75 HP**).\n- **Gate Blessing:** While deployed as part of an array, authorized allies starting their turn within **30 feet** while Bloodied regain **`PB` Hit Points** (once per round) and gain Advantage on saves against Poisoned. When triggered as a Gate pulse, releases a resonant **psychic or radiant wave** that disrupts hostile Concentration.",
@@ -9095,8 +9095,8 @@
    "name": "Rotating Trigram Command Board",
    "number": 224,
    "source": {
-    "line_end": 3112,
-    "line_start": 3107,
+    "line_end": 3113,
+    "line_start": 3108,
     "section_sha256": "f97048e11a270343ef797978c674499c7b2fa04f06667bc60f24c1178f0a8ecc"
    },
    "text": "An octagonal rosewood-and-jade command plate with rotating bronze trigram rings.\n- **Array Control (Bonus Action):** Sense the exact condition and position of every linked Gate within **1 mile**, rotate active Gate polarities, or transfer up to **25 Hit Points** between two deployed Gates once per round.\n- **Emergency Relocation (Action, 3/Long Rest):** Teleport one deployed Gate up to **60 feet** to another unoccupied grounded space within the array without breaking active Formation links.",
@@ -9114,8 +9114,8 @@
    "name": "Azure Crown of Office",
    "number": 225,
    "source": {
-    "line_end": 3118,
-    "line_start": 3114,
+    "line_end": 3119,
+    "line_start": 3115,
     "section_sha256": "78f7c51354d46b8eb4281d695a7ddd73be0b956fd521f0a8768fdce89fa6a48a"
    },
    "text": "A tall azure-gold ceremonial diadem signifying supreme administrative authority.\n- **Unclouded Sovereign Mind:** While wearing and attuned to the crown, you have **Immunity to Charmed and Frightened**, **Advantage** on Wisdom (Insight) checks to detect lies or coercion, and you can understand and speak any language spoken by a creature within **60 feet**.",
@@ -9134,8 +9134,8 @@
    "name": "Jade Seal of Decrees",
    "number": 226,
    "source": {
-    "line_end": 3130,
-    "line_start": 3126,
+    "line_end": 3131,
+    "line_start": 3127,
     "section_sha256": "b7d8caf9be61e5a39926d53d4ae91349407617af424defbc5f9dc17d13c6d555"
    },
    "text": "A square block of flawless azure imperial jade carved with a coiled dragon handle.\n- **Seal of Law (Action, 3/Long Rest):** Stamp an edict, contract, or the air before you to project a **60-foot-radius zone of solemn order** for **10 minutes**. Creatures inside know instantly if a written seal is genuine, and one hostile creature you name must succeed on a **DC 19 Charisma saving throw** or be unable to take Reactions or cross within 15 feet of a designated envoy until the end of its next turn.",
@@ -9153,8 +9153,8 @@
    "name": "Thousand-Li Audience Mirror",
    "number": 227,
    "source": {
-    "line_end": 3136,
-    "line_start": 3132,
+    "line_end": 3137,
+    "line_start": 3133,
     "section_sha256": "d55b6a3fd7e75b9b6310cb9a6bfea376a7ffecf6ff7e4d3d81815453bdc3a928"
    },
    "text": "A bronze-backed silver court mirror framed in azure cloud scrollwork.\n- **Distant Audience (Action, 3/Long Rest):** Open a clear two-way sight-and-sound projection for up to **1 hour** with any willing creature, official hall, or matching mirror within **1,000 miles** on the same plane. Imperial concealment can contest the connection with an opposed ability check against DC 19.",
@@ -9173,8 +9173,8 @@
    "name": "Bell of Loyal Names",
    "number": 228,
    "source": {
-    "line_end": 3142,
-    "line_start": 3138,
+    "line_end": 3143,
+    "line_start": 3139,
     "section_sha256": "082bd5ff89e6ebbccba4e53d38f3d4d1b02db95ddb2800a9e9d8712d7b25dd41"
    },
    "text": "A hand-held imperial chime of azure bronze engraved with an empty register that records up to **100 sworn names**.\n- **Summon the Roll (Action, 3/Long Rest):** Ring the bell to send a clear mental chime to any chosen registered allies within **10 miles**, alerting them to danger or a gathering point and granting registered allies within **60 feet** **`4d8` Temporary Hit Points** and an immediate repeat saving throw against any Charmed, Frightened, or possession effect.",

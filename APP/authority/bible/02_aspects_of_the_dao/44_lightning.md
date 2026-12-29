@@ -165,7 +165,7 @@ Spend up to 5 Charge. For each Charge, choose a different **Conductive** enemy i
 
 - **Inner Lightning-God:** You cannot cast Lightning attacks beyond 30 feet (melee/close arcs only); gain *Electric Fist Method* and *Lightning-God Body* (when eligible) as bonus talents, and add `+PB` Lightning to 1 melee hit per turn.
 - **Grounded Conductor:** You cannot fly with Lightning talents; gain Immunity to forced movement while touching the ground and reduce *Overload Ward* / *Static Guard* costs by 1 CP.
-- **Thunder Without Storm:** Your Lightning deals **Thunder** damage and knocks foes Prone/back more easily, but loses Conductive Arc bonuses; gain *Thunderclap Palm* free.
+- **Thunder Without Storm:** Your Lightning deals **Thunder** damage and knocks foes Prone or back more easily (`+2` to the save DC or opposed check), but loses Conductive Arc bonuses; gain *Thunderclap Palm* free.
 - **Oath of the Safe Hand:** Your Lightning arcs never harm allies or innocent bystanders (automatic exclusion); gain *Grounding Breath* free, but cannot use *World-Nerve Judgment* recklessly in populated halls.
 - **Storm-Dependent:** Outdoors under rain or storm clouds, reduce all Lightning CP costs by 1 (min 1) and add `+10 ft` Arc Distance; indoors/underground, pay +1 CP on area Lightning talents of Foundation tier or higher.
 

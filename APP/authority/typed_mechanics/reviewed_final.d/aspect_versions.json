@@ -6955,7 +6955,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "beceb850baa258cb7ca8daf8993703ef4ced2be64979f80f3469f6a0c96d6a3a",
+   "text_sha256": "45640566d166fa772e3954713b75c436b33c6100958eff452f725c61ba865b0a",
    "automation_coverage": "FULL",
    "version": {
     "gives": [
@@ -7953,7 +7953,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "7ef33496bf77103b24ac2ab11e2f3f5e07cf757db7984600ab603ee08d4be119",
+   "text_sha256": "cc47a291931639bbb3e2aa708d06baa18930ff2e115ae00ce94ae9a16a3f2701",
    "automation_coverage": "FULL",
    "version": {
     "never": [
@@ -11232,7 +11232,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "a2be51ba95a9ca2e16742d735fb9e5602ccfcf59c784cfc869b5732d85af2471",
+   "text_sha256": "133b7aade16681d16f9caf58974d347c13447fa48371bf71ea35a2433d05a07c",
    "automation_coverage": "FULL",
    "version": {
     "gives": [
@@ -14131,7 +14131,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c9f02abeffa5197940fadf4d819aed5a20b751e38d1c434c14539675edc25e04",
+   "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
    "automation_coverage": "FULL",
    "version": {
     "gives": [
@@ -14214,7 +14214,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c9f02abeffa5197940fadf4d819aed5a20b751e38d1c434c14539675edc25e04",
+   "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
    "automation_coverage": "FULL",
    "version": {
     "gives": [
@@ -14266,7 +14266,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c9f02abeffa5197940fadf4d819aed5a20b751e38d1c434c14539675edc25e04",
+   "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
    "automation_coverage": "FULL",
    "version": {
     "brings": {
@@ -14332,7 +14332,7 @@
    "after": null,
    "options": null,
    "min_cp_cost": null,
-   "text_sha256": "c9f02abeffa5197940fadf4d819aed5a20b751e38d1c434c14539675edc25e04",
+   "text_sha256": "31a54c469e60ed69842be7cbd47c205183d87c04bba35f14ab30af007d7e3f88",
    "automation_coverage": "FULL",
    "version": {},
    "upgrades": [

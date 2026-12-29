@@ -3636,7 +3636,7 @@ Gate of No Return does not permanently exile a major enemy, destroy a route, era
 When **Deny Passage** stops a crossing, you may send the traveler through another of your **Threshold Marks** within 90 feet instead of returning it to its starting space. Choose an empty space beside that Mark. You may immediately use **Threshold Step** for free from the same exit, arriving on its opposite side.
 
 ### CL33 — The Jailer Walks Both Ways
-While you **Walk the Border**, you may step through an adjacent **Gate of No Return Anchor** as a Bonus Action. You appear beside the exile inside its prison. You and the exile can target each other there. When your turn ends or the prisoner escapes, return beside the Gate’s original space or any of your marked thresholds within 90 feet of it.
+While you **Walk the Border**, you may step through an adjacent **Gate of No Return Anchor** as a Bonus Action. You appear beside the exile inside its prison. You and the exile can target each other there. When your turn ends or the exile returns or escapes, return beside the Gate’s original space or any of your marked thresholds within 90 feet of it.
 
 ## 18. Knot Weaver
 

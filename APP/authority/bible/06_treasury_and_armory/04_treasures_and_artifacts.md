@@ -2723,7 +2723,7 @@ The cauldron cannot create Immortal matter, grant a cultivation Realm, or safely
 
 While carrying the pearl, you can breathe water, gain a Swim Speed of 120 feet, and are immune to ordinary water pressure and forced movement caused by water.
 The pearl has 9 charges and regains `1d8 + 1` after a Long Rest.
-**Subdue the Ocean.** As an Action, expend 5 charges to control water in a 10-mile-radius area for up to 1 hour, requiring Concentration. You can calm or raise waves, redirect currents, open a dry passage up to 300 feet wide, lower or raise local water level by up to 100 feet, or restrain one water-based Imperial effect using an opposed ability check.
+**Subdue the Ocean.** As an Action, expend 5 charges to control water in a 10-mile-radius area for up to 1 hour, requiring Concentration. You can calm or raise waves, redirect currents, open a dry passage up to 300 feet wide, lower or raise local water level by up to 100 feet, or restrain one water-based Imperial effect using an opposed ability check. Raising or lowering local water level (along with large-scale wave, current, and dry-passage shaping) applies outside combat only.
 The effect cannot drain an ocean, flood an entire continent, or override an Immortal water law.
 
 ### Moon-Palace Preservation Coffin
@@ -2781,6 +2781,7 @@ The bell can maintain three continuous domain blessings chosen during installati
 - authorized creatures cannot be surprised while conscious;
 - hostile teleportation requires a DC 19 Charisma saving throw;
 - linked Formation Anchors gain 100 Temporary Hit Points at dawn.
+Resistance to ordinary extreme weather and immunity to surprise apply outside combat only.
 Once per month, the bell can release a Heaven Peal. Hostile creatures chosen by the bell's authorized keeper within 1 mile make a DC 19 Constitution saving throw, taking `20d8` thunder damage and becoming Stunned for 1 minute on a failure, repeating the save at the end of each turn. On success, they take half damage.
 
 ### Belt of Primordial Might (+6)

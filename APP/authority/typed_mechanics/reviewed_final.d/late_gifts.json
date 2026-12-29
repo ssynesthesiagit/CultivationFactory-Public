@@ -28022,7 +28022,7 @@
    "automation_coverage": "FULL"
   },
   "tianxia.tradition.spirit.boundary_walker.feature.the_jailer_walks_both_ways": {
-   "text_sha256": "a2c9c0cd8d37a311c585509fe35165e6d57767216b2f3d82b4448bcc8dde82fb",
+   "text_sha256": "edccc3f1c0b9ed450ec9b4a0acf5afe365fd64190511ca98736f9e4576ab6825",
    "activation": {
     "economy": "bonus_action",
     "trigger": null,

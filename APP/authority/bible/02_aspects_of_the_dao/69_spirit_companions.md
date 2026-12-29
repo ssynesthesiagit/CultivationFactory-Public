@@ -151,7 +151,7 @@ A willing Major Spirit lends a willing ally one single-target attack Expression.
 - **Hosted-Vessel Scripture:** Cannot summon free-roaming spirits—all Major Bonds dwell inside bodies, weapons, armor, or items; gain *Host the Small God* or *Spirit-Ridden Weapon* free.
 - **Nameless Courtesy Scripture:** Never use True Names to bind or compel; gain *Spirit Speech* or *True Name Mercy* free.
 - **One-Spirit Devotion Scripture:** Forever capped at **1 Major Spirit Bond**—that sole partner gains **+1 bonus Nature Expression** at Mortal, **+1** at Foundation, **+1 manifestation upgrade** at Core, and special Great Spirit evolution at Nascent.
-- **Parasite Host Scripture:** Gain *Host the Small God* free (your sole Major Bond lives inside you); taking a Critical Hit, failing a death save, or breaking Taboo adds `+1` Strain, risking dramatic bodily shift at Strain 3.
+- **Parasite Host Scripture:** Gain *Host the Small God* free (your sole Major Bond lives inside you); taking a Critical Hit, failing a death save, or breaking Taboo adds `+1` Strain, and at Strain 3 the hosted spirit refuses—closing its Expressions until the end of the fight—and risks a dramatic bodily shift.
 - **Shrine-Bound Scripture:** Gain *Shrine Anchor* free, but your spirit operates cleanly only within **`CL` miles** of its shrine (beyond that requires a Cultivation Check `DC 10 + 2×CP` or fails with +1 Strain).
 
 ---

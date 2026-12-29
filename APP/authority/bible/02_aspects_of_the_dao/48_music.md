@@ -143,7 +143,7 @@ Choose up to five enemies inside your Measure. Each makes a **Wisdom save**, tak
 
 ## Variant Scriptures
 
-- **War Drum:** Heavy percussion only; gain *Battle Cadence* and *Bell of Warning* free, `+15 ft` Measure radius, and Thunder damage bonuses, but cannot learn *Captivating Melody* or subtle social illusions.
+- **War Drum:** Heavy percussion only; gain *Battle Cadence* and *Bell of Warning* free, `+15 ft` Measure radius, and **`+PB` Thunder damage** once per turn on a Music technique that deals Thunder damage, but cannot learn *Captivating Melody* or subtle social illusions.
 - **Qin-Heart:** Stringed serenity and precision; gain *Harmonizing Breath* and *Heart-Sound Palace* (+1 Save DC for Psychic/Spirit Music), but cannot deal Siege/Thunder demolition damage.
 - **Funeral Bell:** Specialize in dirges, undead-banishing, and soul pressure; gain *Spirit-Calling Tune* free and `+1d8` vs undead/spirits, but lose *Rallying Song* / upbeat haste buffs.
 - **Soloist:** Your Music buffs affect **only yourself** (doubling your personal *Keep the Measure* and *War Song* bonuses and cutting CP cost by 1, min 1); you cannot buff allies with Measures.
