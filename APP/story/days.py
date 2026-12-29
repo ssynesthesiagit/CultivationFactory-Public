@@ -263,7 +263,12 @@ def offered(world: World, what: str, where: str, at: int) -> list[dict]:
     """What there is to win or to buy at this place on this day, the best of it last. The world has none of it yet. A sale has one thing that hardly anybody there can pay for."""
     dice, there = random.Random(f"{world.reign} {where} {at // DAY}"), treasures.there(world)
     kinds = ["consumable", "wondrous", "weapon", dice.choice(("wondrous", "weapon"))]
-    return sorted((treasures.draw(dice, grade, kind, there) for kind, grade in zip(kinds, (1, 1, 1, 1 + (what == "sale")))), key=lambda one: one["worth"])
+    lots = [treasures.draw(dice, grade, kind, there) for kind, grade in zip(kinds, (1, 1, 1, 1 + (what == "sale")))]
+    if what == "sale":
+        from . import masterworks
+        pieces = [treasures.made(row["spec"], known=True) for row in masterworks.drawn(world.reign).values() if row["kind"] == "auction" and row["spot"] == where]
+        lots += [piece for piece in pieces if piece["name"] not in there][:1]
+    return sorted(lots, key=lambda one: one["worth"])
 
 
 def over(world: World, where: str, day: int) -> None:

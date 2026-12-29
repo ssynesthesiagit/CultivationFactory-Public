@@ -43,11 +43,12 @@ def falls(chance: float) -> bool:
 def new(scene, at: list | None = None) -> dict:
     """One of this land that nobody has ever found, and who sits before it. If its way in names a town, that town is near."""
     land, near = scene.land["key"], atlas.near(scene, at)
-    fits = lambda one: atlas.fits(land, one["by"], near)
+    found = scene.world.setting("found", {})
+    fits = lambda one: one["title"] not in found and atlas.fits(land, one["by"], near)
     one = falls(folds.OFTEN) and folds.new(scene)
     if not one and falls(DEEP):
         places = atlas.read(land, "deep") | atlas.read(land, "springs")
-        if free := sorted(title for title in places.keys() - scene.world.setting("found", {}).keys() if fits(places[title])):
+        if free := sorted(title for title in places if fits(places[title])):
             one = places[scene.world.fresh.unheard(free) or mortal.chance.choice(free)]
     one = one or scene.world.fresh.take(land, "hidden", fits)
     return {**one, "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]}  # what they want is to go in
@@ -57,9 +58,9 @@ def mouth(scene, one: dict) -> str:
     return (folds.MOUTH if "entry" in one else MOUTH).format(**one, name=scene.actor["name"])
 
 
-def lies(scene, one: dict, at: list, near: bool = False) -> int:
+def lies(scene, one: dict, at: list, near: bool = False, land: str = "") -> int:
     """It is in the world from now on, on this spot of the map, or right beside where they are."""
-    world, land, (name, looks) = scene.world, scene.land["key"], one["who"].split(", ", 1)
+    world, land, (name, looks) = scene.world, land or scene.land["key"], one["who"].split(", ", 1)
     place = roads.there(world, land, one)["id"]
     if near:
         world.change(place, place=world.town(scene.place["id"]))

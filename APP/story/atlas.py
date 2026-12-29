@@ -333,6 +333,8 @@ def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
     rows = [one | told(scene, one, ways) for one in every.values()]
     told_of = lambda one: any(re.search(rf"\b{re.escape(name.lower())}\b", heard) for name in (one["title"], one.get("sect", one["title"])))
     def known_here(one):
+        if any(row["land"] == scene.land["key"] and row["town"] == one["title"] for row in scene.actor["data"].get("texts", {}).values()):
+            return True
         if routes.get(one["title"], {}).get("Hidden"):
             return one["title"] in been or lanes.guide(scene, one["title"]) or re.search(rf"\b{re.escape(one['title'].lower())}\b", heard)
         return charted or one["title"] in been or one["days"] <= NEAR or "teaches" in one or one.get("size") in ("great", "vast") or told_of(one)

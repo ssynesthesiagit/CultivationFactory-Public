@@ -74,7 +74,6 @@ OWN = {  # errands for one person only, for which nobody pays: what is told of t
                "won": "{name} stands before {what} at {at}, who looks at what has come of it for longer than it needs and is content. {what} says so in very few words, or does something instead of saying it",
                "lost": "{name} stands before {what} at {at} and has to say how it went. {what} will do without it, and thinks the less of them",
                "head": "For {what}", "else": "{what} does without it and thinks the less of you"}}
-SETTLES = {"family": families.done, "crew": bands.joined, "proof": forming.proven, "rank": sect.raised, "master": sect.pleased}
 BENEATH = ", and {name} is far beneath that: nothing there holds back, and {mate} knows it too"
 KEEPS = ("The place is kept by {keeper}.", "{keeper}, who kept the place, is dead, and it has not been kept since.")
 PARTS = (
@@ -140,7 +139,9 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Challenge the boss (one bout for the crew)", "I call the boss out in front of everyone", "Challenge the boss"),
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "Open it. All the way through", "Cut on"),
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I take the nine silver", "Sell it to Fat Qian"),
-    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I ask Qian what he sees in it that I don't", "NOTHING")))
+    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I ask Qian what he sees in it that I don't", "NOTHING"),
+    ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru if a rowing song counts as a verse, and sing him the one my mother had", "Win Old Ru's leave to read"),
+    ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru what kind of verse he likes", "NOTHING")))
 TILL = 100_000  # copper cash: more than that nobody pays out over a counter in this land
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
@@ -642,7 +643,8 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool, look: bool 
     if "own" in errand:
         if "back" in errand and not left:
             scene.on_go(marks, errand["back"])
-        return marks + SETTLES[errand["own"]](scene, errand["what"], done) + (gain(one, ATTAINED[errand["danger"]] * one["body"]["level"]) if done else [])
+        settles = {"family": families.done, "crew": bands.joined, "proof": forming.proven, "rank": sect.raised, "master": sect.pleased}[errand["own"]]
+        return marks + settles(scene, errand["what"], done) + (gain(one, ATTAINED[errand["danger"]] * one["body"]["level"]) if done else [])
     if "pay" not in kind:
         if done:
             data.update(trial="weighing", way=on["title"], teacher=world.thing(on["mate"])["name"])
@@ -663,6 +665,8 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool, look: bool 
     if not done:
         marks.append({"type": "gone", "text": f"Unpaid: {on['title']}"})
         return marks
+    if "town" in on and on["town"] not in data.get("service", []):
+        data.setdefault("service", []).append(on["town"])
     pay(scene, marks, kind["pay"][errand["danger"]], on["title"], kind["unit"])
     if "band" in errand:
         bands.served(scene, marks, on["title"])
