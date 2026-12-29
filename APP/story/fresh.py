@@ -15,7 +15,7 @@ from threading import Lock
 from typing import NamedTuple
 
 from .houses import blocks as _blocks
-from . import atlas, book, mortal, powers, trial, war
+from . import atlas, bands, book, mortal, powers, trial, war
 
 LOW, MANY = 4, 4  # when fewer than so many of a kind are waiting, so many are written
 NAME = 80  # so many letters of a text tell it from every other
@@ -55,6 +55,7 @@ MATTERS = {
 ERRAND = """An errand is a piece of work that somebody can take on for an evening or a day: {where}.
 The first line is what is to be done, as an order of three to seven words. Below it stands what people say of it: one or two sentences, 45 words at most, what is to be done there and what is odd about it, so that one would like to know more. It names no pay.
 Then come three lines. Each is one thing that may be wrong with it, which nobody has been told, 15 to 35 words, and each would make it another story: something that is there, and what it wants of whoever has taken the work."""
+CREW = "a job for {title}, a crew of {kind}. {known} Their law: {law}"
 ERRANDS = {
     "duties": "a duty of the {sect}, which its lowest are given for merit",
     "jobs": "a job for people with a little qi and no papers, paid in gold and never spoken of",
@@ -171,15 +172,18 @@ def kinds(key: str) -> dict[str, Kind]:
                     lambda: {"made": f"{roll('Troubles', *([] if who else ['People']), chance.choice(('Things', 'People', 'Strange')))}{_page(key)}. Behind it: {roll('Turns')}, or: {roll('Turns')}"},
                     lambda rolled, head, rows, ways: [part, head, ways] if len(ways) == 2 and _holds(head, needs) and _holds(" ".join(ways), set(), needs) else None)
 
-    def errand(kind: str, where: str) -> Kind:
+    def errand(kind: str, where: str, crew: dict | None = None) -> Kind:
         spots = [f"{name}: {what}" for name, what in about.items() if name != land["start"] and any(row["name"] == name and row.get("in") in ((land["sect"],) if kind == "duties" else (land["map"]["town"],)) for row in land["places"])]
+
+        if crew:
+            spots = [one["place"] for one in crew["jobs"].values()]
 
         def rolls() -> dict:
             spot = chance.choice(mortal.tables()["Spots"] if kind == "town" else spots)
             return {"place": spot.partition(":")[0] if kind != "town" else f"{spot[0].upper()}{spot[1:]} of {{town}}", "hours": chance.randint(2, 9), "danger": 3 if kind == "openings" else chance.choice((1, 1, 2, 2, 3)),
                     "made": f"At {spot}. {roll(chance.choice(('Troubles', 'Strange')) if kind != 'openings' else 'Strange', *[chance.choice(('Things', 'People'))] * chance.randint(0, 1))}{_page(key)}. One of the things that may be wrong: {roll('Turns')}"}
 
-        return Kind(ERRAND.format(where=where.format(**said)), set(), list(book.errands("town" if kind == "town" else key, "jobs" if kind == "town" else kind).values()),
+        return Kind(ERRAND.format(where=where.format(**said)), set(), list(crew["jobs"].values()) if crew else list(book.errands("town" if kind == "town" else key, "jobs" if kind == "town" else kind).values()),
                     lambda one: f"## {one['title']}\n{one['about']}\n{_dashed(one['wrongs'])}", rolls,
                     lambda rolled, head, rows, ways: {"title": head.rstrip("."), **{part: rolled[part] for part in ("place", "hours", "danger")}, "who": "", "about": " ".join(rows), "wrongs": ways}
                     if rows and len(ways) == 3 and "{" not in " ".join((head, *rows, *ways)) else None)
@@ -286,6 +290,8 @@ def kinds(key: str) -> dict[str, Kind]:
     out |= {"mystery": riddle(), "plot": plot(), "war": battle()}
     for kind, where in ERRANDS.items():
         out[kind] = errand(kind, where)
+    for title, crew in bands.every(key).items():
+        out[title] = errand(title, CREW.format(**crew), crew)
     return out | {"hidden": place()}
 
 
@@ -327,10 +333,11 @@ class Shelf:
                 return one
         return ""
 
-    def lacks(self, key: str) -> list[str]:
+    def lacks(self, key: str, crews=()) -> list[str]:
         """The kinds of which this land needs new ones."""
         waiting = self._read()["waiting"]
-        return [kind for kind in kinds(key) if len(waiting.get(f"{key} {kind}", ())) < LOW]
+        skip = bands.every(key).keys() - set(crews) if "/" not in key else set()
+        return [kind for kind in kinds(key) if kind not in skip and len(waiting.get(f"{key} {kind}", ())) < LOW]
 
     def write(self, key: str, kind: str, ask) -> None:
         """Have some more of them written. ``ask`` gets what the writer is and what is asked for, and returns the answer."""

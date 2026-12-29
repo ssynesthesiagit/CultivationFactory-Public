@@ -6,7 +6,7 @@ from math import hypot, prod
 from random import Random
 import re
 
-from . import atlas, bands, beasts, cities, crossing, danger, hidden, houses, mortal, pace, roads
+from . import atlas, bands, beasts, cities, crossing, danger, dao, hidden, houses, mortal, pace, roads, standing
 from .world import COUNT, DAY, HOUR, clock_label, counted, listed
 
 ROAD, PASSER = 1 / 100, 1 / 25  # on a day of travel, a hidden place and a matter on the road
@@ -21,6 +21,8 @@ SOLD = " What {name} has got out of it so far is sold there to whoever deals in 
 STOP = 'Stop before {name}, who is "you", has said or done anything about it.'
 BEFORE = 'Say who is there and how many, what they carry and how strong they look, all in what one sees. Give no warning. '
 COVER = '{name} sees them from cover. Nobody has seen {name} yet. What they mean to do has not happened: show what gives it away.'
+BROUGHT = "({people} have taken {who} along to {camp}, the camp of {title}. There is no quarrel now. It took a day. {about} Tell a little of the way there, then how they bring {name} before {boss} and what it takes to join them. Stop before {name} answers.)"
+ARRIVE = "({who} came to {camp}, the camp of {title}, in {days}, {by}. {how} {about} Tell the way in two sentences, then what they see there. {met})"
 QUIET = 'Nothing came of it. Show this one spot from close up: {spot} Nothing is lost and they are still there.'
 
 
@@ -38,10 +40,14 @@ def every(land: str) -> dict[str, dict]:
 
 
 def _crews(scene) -> list[dict]:
-    """No crew holds together after the death of its boss."""
-    key = scene.land["key"]
-    dead = {row["name"] for row in scene.world.rows("SELECT name FROM thing WHERE region=? AND kind='person' AND state='dead'", key)}
-    return [one for one in bands.every(key).values() if one["boss"].partition(" | ")[0] not in dead]
+    """A crew without anybody left to lead it has gone for good."""
+    met = scene.world.setting("crews", {})
+    return [one for title, one in bands.every(scene.land["key"]).items() if title not in met or met[title]["boss"]]
+
+
+def _strangers(scene) -> list[dict]:
+    ours = {bands.of(one) for one in scene.living}
+    return [one for one in _crews(scene) if one["title"] not in ours]
 
 
 def _near(land: str, at: list, one: dict) -> bool:
@@ -75,7 +81,7 @@ def _road(scene, town, start, where, living, crews):
 def perils(scene, town: dict, how: str, road=None) -> list[tuple[float, dict]]:
     """Each chance is for the whole way. A carter reckons the same stretch four ways."""
     sheet = scene.land["map"]
-    far, wild, along = road or _road(scene, town, atlas.spot(scene), atlas.where(scene).get("title", sheet["town"]), _living(scene), _crews(scene))
+    far, wild, along = road or _road(scene, town, atlas.spot(scene), atlas.where(scene).get("title", sheet["town"]), _living(scene), _strangers(scene))
     many, _ = atlas.passage(far, how)
     scale = atlas.WAYS[how][4]
     return [(1 - (1 - sheet["peril"] * (3 if wild else 1) * scale) ** many, {"wild": wild})] + [(scale / (8 if "beast" in one else 6), one) for one in along]
@@ -96,23 +102,31 @@ def _heard(scene) -> set[str]:
     return {row["name"] for row in scene.world.rows("SELECT name FROM thing JOIN knows ON thing.id=knows.thing WHERE who=? AND kind='place'", scene.actor["id"])}
 
 
-def _known(one, known, heard, towns):
+def _heard_of(scene) -> set[str]:
+    towns = {scene.city.get("title"), scene.land["map"]["town"], *scene.actor["data"].get("been", [])}
+    met = {row["title"] for row in scene.world.rows("SELECT DISTINCT json_extract(data,'$.band') AS title FROM thing JOIN knows ON thing.id=knows.thing WHERE who=? AND region=? AND kind IN ('person','place')", scene.actor["id"], scene.land["key"])}
+    return met | {one["title"] for one in _crews(scene) if one["town"] in towns}
+
+
+def _known(one, known, heard):
     if "wild" in one:
         return f"{one['wild']} lies in wild country." if one["wild"] else ""
     if "beast" in one:
         return f"{one['name']}, {one['kind']}, lives at {one['title']}." if one["title"] in known else ""
-    return f"{one['title']}: {one['known']}" if one["town"] in towns or one["camp"].partition(" | ")[0] in heard else ""
+    return f"{one['title']}: {one['known']}" if one["title"] in heard else ""
 
 
 def cards(scene, towns: list[dict]) -> list[dict]:
     """Only what this character can account for goes on the card."""
-    living, crews, known, heard = _living(scene), _crews(scene), beasts.known(scene), _heard(scene)
+    living, crews, known, heard = _living(scene), _strangers(scene), beasts.known(scene), _heard_of(scene)
     start, where = atlas.spot(scene), atlas.where(scene).get("title", scene.land["map"]["town"])
+    all_ = _crews(scene)
     for town in towns:
+        town["heard"] = [_known(one, known, heard) for one in all_ if one["title"] in heard and one["town"] == town["title"]]
         if town["here"]:
             continue
         road = _road(scene, town, start, where, living, crews)
-        why = [_known(one, known, heard, (where, town["title"])) for _, one in perils(scene, town, "", road)]
+        why = [_known(one, known, heard) for _, one in perils(scene, town, "", road)]
         town["ways"] = []
         for how in reversed(atlas.WAYS):
             risks = perils(scene, town, how, road)
@@ -120,12 +134,12 @@ def cards(scene, towns: list[dict]) -> list[dict]:
             words = _reckon(_chance(risks)) + ", and nobody can say by what" * (unknown and _chance(risks) >= .05) + "."
             many, fare = atlas.passage(road[0], how)
             town["ways"].append({"how": how, "name": atlas.WAYS[how][0], "days": many, "wait": how == atlas.CARAVAN, "fare": mortal.coins(fare) if fare else "no fare", "poor": any(each["data"]["coin"] < fare for each in scene.living), "said": words})
-        town["why"] = [line for line in why if line]
+        town["why"] = [line for line in why if line and line not in town["heard"]]
     return towns
 
 
 def page(scene, towns: dict, many: int) -> str:
-    living, crews = _living(scene), _crews(scene)
+    living, crews = _living(scene), _strangers(scene)
     start, where = atlas.spot(scene), atlas.where(scene).get("title", scene.land["map"]["town"])
     far = lambda one: atlas.way(scene.land["key"], start, atlas.stands(one["at"], scene.world.now))
     near = sorted(towns.values(), key=far)[:many]
@@ -147,11 +161,27 @@ def _camp(scene, crew: dict) -> str:
     title, about = crew["camp"].split(" | ")
     world, land = scene.world, scene.land["key"]
     place = _place(scene, title, about, crew["at"], beasts.WAYS[crew["country"]], band=crew["title"])
+    settles(world, land, place, crew)
+    return title
+
+
+def settles(world, land: str, place: int, crew: dict) -> None:
+    """Keep the same leaders, also in camps that were on the map before anybody could join."""
+    crews = world.setting("crews", {})
+    if crew["title"] in crews:
+        return
+    row = {"land": land, "camp": place, "done": []}
     for rank, level in (("boss", crew["level"]), ("second", crew["levels"][1])):
         name, looks, secret = crew[rank].split(" | ")
-        if not roads._same(world, "person", land, name):
-            world.add("person", name, looks, hidden=secret, place=place, region=land, data={"level": level, "path": crew["path"], "band": crew["title"]})
-    return title
+        there = roads._same(world, "person", land, name)
+        if not there:
+            row[rank] = world.add("person", name, looks, hidden=secret, place=place, region=land, data={"level": level, "path": crew["path"], "dao": mortal.chance.choice(list(dao.aspects())), "band": crew["title"]})
+        else:
+            row[rank] = None if there["state"] else there["id"]
+    row["deputy"] = row["second"]
+    if not row["boss"]:
+        row.update(boss=row["second"], second=None)
+    world.set("crews", crews | {crew["title"]: row})
 
 
 @lru_cache(maxsize=None)
@@ -176,6 +206,12 @@ def _people(scene, crew: dict, cover: bool) -> str:
     wants = wants.format(who=names[0], name=name)
     new = [(f"{who}, {looks}" if crew or not number else person.rpartition(", ")[0], level) for number, (person, who, level) in enumerate(zip(people, names, levels))]
     threat = danger.comes(scene, {"new": new, "wants": wants, **({"band": crew["title"]} if crew else {})})
+    if crew:
+        for each in (threat["who"], *threat["with"]):
+            world.learns(scene.ids, each)
+        if not crew["force"]:
+            pace.begins(scene, {"who": threat["who"]})
+            return pace.HAND.format(matter=wants, name=name, record=f"{crew['title']}: {looks} {', '.join(names)}")
     if not cover:
         scene.party["data"]["threat"] = threat
     who = "; ".join(f"{who}, {danger.stands(level)}" for who, level in zip(names, levels))
@@ -226,21 +262,85 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
     pace.begins(scene, {})
     if foe:
         met = _beast(scene, marks, foe, False) if "beast" in foe else _people(scene, foe if "force" in foe else {}, False)
+    elif mouth:
+        met = _mouth(scene, marks, at)
     else:
-        met = _mouth(scene, marks, at) if mouth else _matter(scene, "The road")
+        near = [one for one in _strangers(scene) if not one["force"] and atlas.way(land["key"], at, one["at"]) / atlas.ROAD <= 80]
+        met = _people(scene, dice.choice(near), False) if near and hidden.falls(.5) else _matter(scene, "The road")
     return CROSSES.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves, to=town["title"], by=by, how=went, days=atlas.label(far), when=clock_label(world.now), sight=sight.rstrip("."), met=met)
+
+
+# A crew's camp
+
+
+def camps(scene) -> dict[str, dict]:
+    """Hearing of the crew does not tell anybody the way there."""
+    return {one["name"]: {key: one["data"][key] for key in ("band", "by", "at")} | {"title": one["name"], "about": one["about"]} for one in scene.world.things(
+        "kind='place' AND region=? AND json_extract(data,'$.band') IS NOT NULL AND id IN (SELECT thing FROM knows WHERE who=?)", scene.land["key"], scene.actor["id"])}
+
+
+def cards_of_camps(scene) -> list[dict]:
+    out = []
+    for name, camp in camps(scene).items():
+        crew = bands.every(scene.land["key"])[camp["band"]]
+        boss = scene.world.thing(bands.heads(scene.world, camp["band"])["boss"])
+        work = standing.camp(scene, crew) if boss else []
+        out.append(camp | atlas.told(scene, camp) | {"here": name == atlas.where(scene).get("title"), "boss": boss and boss["name"], "jobs": [{key: job[key] for key in ("title", "about")} for job in work]})
+    return out
+
+
+def guides(scene) -> dict:
+    crews = scene.world.setting("crews", {})
+    if not crews or not crossing._towns(scene):
+        return {}
+    threat = scene.party["data"].get("threat")
+    return {f"Go with {title}": ("camp", f"{title} come take along follow join boss camp leader chief bring meet work them you", "they take you to their boss, a day away")
+            for one in scene.people() if (title := one["data"].get("band")) and crews[title]["boss"] and (not threat or one["id"] == threat["who"]) and (threat or not (camp := bands.here(scene)) or camp["title"] != title)}
+
+
+def brought(scene, marks: list[dict], choice: str) -> str:
+    if choice not in guides(scene):
+        return ""
+    title, world = choice.removeprefix("Go with "), scene.world
+    row = bands.heads(world, title)
+    camp = world.thing(row["camp"])
+    people = [one for one in scene.people() if one["data"].get("band") == title]
+    pace.begins(scene, {})
+    scene.passes(world.now + DAY)
+    for one in scene.living:
+        if not world.bond(row["boss"], one["id"]) and row["boss"] != one["id"]:
+            world.feels(row["boss"], one["id"], 1, "was brought to camp by our own people")
+    scene.on_go(marks, camp["name"])
+    for one in people:
+        world.change(one["id"], place=camp["id"])
+    return BROUGHT.format(people=listed(people), who=listed(scene.living), name=scene.actor["name"], camp=camp["name"], about=camp["about"], title=title, boss=world.thing(row["boss"])["name"])
+
+
+def arrives(scene, marks, camp, far, by, how):
+    scene.on_go(marks, camp["title"])
+    crew = bands.every(scene.land["key"])[camp["band"]]
+    row = bands.heads(scene.world, camp["band"])
+    pace.begins(scene, {})
+    if not row["boss"]:
+        met = "The camp is empty."
+    elif crew["force"] and crew in _strangers(scene) and not any(scene.world.bond(row["boss"], one["id"]) > 0 for one in scene.living):
+        met = _people(scene, crew, False)
+    else:
+        met = crew["they"] + " " + pace.wakes(scene, marks)
+    return ARRIVE.format(who=listed(scene.living), camp=camp["title"], title=camp["band"], days=atlas.label(far), by=by, how=how, about=camp["about"], met=met)
 
 
 # Going out into the wild
 
 
 def view(scene) -> list[dict]:
-    land, known, heard, crews = scene.land["key"], beasts.known(scene), _heard(scene), _crews(scene)
+    land, known, heard, crews = scene.land["key"], beasts.known(scene), _heard_of(scene), _crews(scene)
     start, here = atlas.spot(scene), atlas.where(scene).get("wild")
     out = []
-    towns = {scene.city.get("title"), scene.land["map"]["town"], *scene.actor["data"].get("been", [])}
+    closest = {one["title"]: min(every(land), key=lambda title: atlas.way(land, one["at"], every(land)[title]["at"])) for one in crews if one["title"] in heard}
     for wild in sorted(every(land).values(), key=lambda one: atlas.way(land, start, one["at"]))[:MANY]:
-        near = [why for one in (*known.values(), *crews) if _near(land, wild["at"], one) and (why := _known(one, known, heard, towns))]
+        near = [_known(one, known, heard) for one in known.values() if _near(land, wild["at"], one)]
+        near += [_known(one, known, heard) for one in crews if closest.get(one["title"]) == wild["title"]]
         out.append({key: wild[key] for key in ("title", "by", "at", "about", "said", "live", "bad")} | atlas.told(scene, wild) | {"here": here == wild["title"], "near": near, "how": SAID[wild["bad"] - 1]})
     return out
 
@@ -271,7 +371,7 @@ def _beast(scene, marks, one, passed):
 def _find(scene, marks, wild, aim, passed):
     dice, world, land, at = mortal.chance, scene.world, scene.land["key"], wild["at"]
     heard = _heard(scene)
-    near = [one for one in _crews(scene) if _near(land, at, one)]
+    near = [one for one in _strangers(scene) if _near(land, at, one)]
     camps = [one for one in near if one["camp"].partition(" | ")[0] not in heard]
     plants = [one for title, one in atlas.plants(land).items() if _near(land, at, one) and world.setting("plants", {}).get(title, 0) <= world.now // DAY]
     weights = {"mouth": 12 if aim == "search" else 3, "beast": 18 if aim == "hunt" else 3, "matter": 4, "danger": wild["bad"]}

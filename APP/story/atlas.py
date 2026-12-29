@@ -40,13 +40,26 @@ RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {r
 
 @lru_cache(maxsize=None)
 def read(region: str, kind: str) -> dict[str, dict]:
-    """The "roads", the "cities" or the "hidden" places of a land."""
-    return _read((mortal.REGIONS / f"{region}_{kind}.md").read_text(encoding="utf-8"))
+    """The roads, cities and places on no map of a land."""
+    file = mortal.REGIONS / f"{region}_{kind}.md"
+    return {} if kind == "deep" and not file.exists() else _read(file.read_text(encoding="utf-8"))
 
 
 def _read(text: str) -> dict[str, dict]:
-    return {title: {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": re.findall(r"^- (.+)$", lines, re.M), "gate": gate, "grounds": grounds} | ({"at": [*map(float, spot.split())]} if spot else {"teaches": teaches})
-            for title, level, spot, by, keeper, about, lines, teaches, gate, grounds in re.findall(r"^## (.+)\n(\d+) \| (?:([\d. ]+) \| )?(.+)\n(.+)\n(.+)\n((?:- .+\n?)+)(?:Left there: (.+))?(?:Gate: (.+))?(?:Grounds: (.+))?", text, re.M)}
+    out = {}
+    for block in re.split(r"^## ", text, flags=re.M)[1:]:
+        head, *rooms = re.split(r"^### ", block, flags=re.M)
+        title, way, keeper, about, *more = head.splitlines()
+        level, *spot, by = way.split(" | ")
+        notes = dict(line.split(": ", 1) for line in more if line and not line.startswith("- "))
+        one = {"title": title, "level": int(level), "by": by, "keeper": keeper, "about": about, "lines": [line[2:] for line in more if line.startswith("- ")], "gate": notes.get("Gate", ""), "grounds": notes.get("Grounds", "")}
+        out[title] = one | ({"at": [*map(float, spot[0].split())]} if spot else {"teaches": notes["Left there"]})
+        if rooms:
+            out[title].update(whose=notes["Who"], rule=notes["Rule"], rooms=[])
+            for room in rooms:
+                name, *rows = room.strip().splitlines()
+                out[title]["rooms"].append({"title": name} | {key.lower(): value for key, value in (row.split(": ", 1) for row in rows if row)})
+    return out
 
 
 def stands(at: list, now: int) -> list:
@@ -99,7 +112,7 @@ def cities(house: str) -> dict[str, dict]:
 @lru_cache(maxsize=None)
 def plants(region: str) -> dict[str, dict]:
     """The plants of a land that hold qi (herbs.py), each by the name of the ground that it grows on."""
-    text, towns, out = (mortal.REGIONS / f"{region}_plants.md").read_text(encoding="utf-8"), read(region, "cities"), {}
+    text, towns, out = (mortal.REGIONS / f"{region}_plants.md").read_text(encoding="utf-8"), read(region, "cities") | seats(region), {}
     for name, level, town, gift, about, takes, gives in re.findall(r"^## (.+)\n(\d+) \| (.+) \| (\w+)\n(.+)\n(.+)\n(.+)", text, re.M):
         title = f"Where {name} Grows"
         out[title] = {"title": title, "plant": name, "level": int(level), "town": town, "gift": gift, "by": towns[town]["by"], "at": beside(region, towns[town]["at"], Random(name), WILD), "about": about, "takes": takes, "gives": gives}

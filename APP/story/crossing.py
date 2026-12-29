@@ -65,7 +65,7 @@ def meant(scene, words: str) -> dict:
     home = lambda title: " home" * (title == scene.land["map"]["town"])
     lands = {title: (way, mortal.region(way["to"])) for title, way in every(scene).items()}  # called by its whole name: silver is money, and a ladder leads to every loft
     return {title: ("cross", f"{land['name']} {land['native']} {SAILS}", _worth(scene, way)) for title, (way, land) in lands.items() if any(roads.called(name, words) for name in (land["name"], land["native"], *SAILS.split()))} | {
-        title + atlas.walks(words): ("travel", title + home(title), atlas.long(atlas.away(scene, one))) for title, one in _towns(scene).items() if any(roads.called(name, words) for name in (title, home(title)))}
+        title + atlas.walks(words): ("travel", title + home(title), atlas.long(atlas.away(scene, one))) for title, one in (_towns(scene) | wilds.camps(scene)).items() if any(roads.called(name, words) for name in (title, home(title)))}
 
 
 def view(scene) -> list[dict]:
@@ -96,7 +96,7 @@ def _pays(scene, marks: list[dict], fare: int, works: str) -> str:
 def travels(scene, marks: list[dict], title: str) -> str:
     """Take everybody in the party to another city of this land, or home. Returns what the game master is told."""
     title, way = atlas.how(title)
-    world, one, land, town, leaves = scene.world, scene.actor, scene.land, _towns(scene)[title], atlas.where(scene)
+    world, one, land, town, leaves = scene.world, scene.actor, scene.land, (_towns(scene) | wilds.camps(scene))[title], atlas.where(scene)
     who, back = listed(scene.living), town["at"] == land["map"]["home"]
     town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
     fare = atlas.passage(atlas.away(scene, town), way)[1]
@@ -104,6 +104,9 @@ def travels(scene, marks: list[dict], title: str) -> str:
     if met := wilds.meets(scene, marks, town, leaves.get("title") or land["map"]["town"], goes):
         return met
     far, by, how = atlas.sets_out(scene, marks, town, way)
+    if "band" in town:
+        scene.passes(world.now + far * DAY)
+        return wilds.arrives(scene, marks, town, far, by, how)
     scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice(walls.hours(scene, town)) * HOUR)
     sight = mortal.chance.choice(roads.sights(land, title, leaves.get("title") or land["map"]["town"])).rstrip(".")
     place, wall = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town), walls.gate(town)
