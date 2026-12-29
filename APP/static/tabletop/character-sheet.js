@@ -87,7 +87,8 @@ export function createVitals(sheet, press) {
   function paintState() {
     const conditions = actor?.conditions || [];
     const creatures = actor?.creatures || [];
-    const drawn = JSON.stringify([pools(), creatures, conditions, actor?.damage_defenses]);
+    const circuit = summary?.circuit, moves = actor?.circuit;
+    const drawn = JSON.stringify([pools(), creatures, conditions, actor?.damage_defenses, moves]);
     if (drawn === stateDrawn) return;
     stateDrawn = drawn;
     const chip = (tone, tip, text, lasts) => h("span", {class: `chip chip-${tone}${lasts ? " is-steady" : ""}`, tabindex: 0, tip}, text);
@@ -96,6 +97,19 @@ export function createVitals(sheet, press) {
     const chips = [
       ...conditions.map(c => chip(c.tone === "beneficial" ? "good" : c.tone === "neutral" ? "plain" : "bad", () => ({condition: c}), c.display_name, c.steady)),
       ...DEFENCES.flatMap(([key, label, tone]) => (actor?.damage_defenses?.[key] || []).map(row => chip(tone, () => defenceTip(key, row), `${label} ${row.damage_type || row.condition}`, tone === "good" && !row.until)))];
+    if (circuit) {
+      const title = name => name[0].toUpperCase() + name.slice(1);
+      const tip = () => [
+        `Move number N = ${circuit.n}. Open Wheels, lowest to highest:`,
+        circuit.order.map(title).join(" → "),
+        circuit.center.length && `Center: ${circuit.center.map(title).join(", ")}. Paid form costs no CP.`,
+        moves?.credit && `Next paid ${title(moves.credit)} Move costs no CP.`,
+        moves && `Used this round: ${[...moves.used.map(title), ...moves.directions].join(", ") || "none"}.`,
+      ].filter(Boolean).join("\n");
+      const coin = moves?.last ? "Last: " + title(moves.last) : "First Move";
+      chips.unshift(h("button", {type: "button", class: "chip", "data-tip-click": "", tip},
+        `Wheels · N ${circuit.n}${moves ? " · " + coin : ""}`));
+    }
     const lasting = chips.filter(node => node.classList.contains("is-steady"));
     put(steady, `+${lasting.length}`);
     state.replaceChildren(
@@ -182,19 +196,25 @@ export function createFight(sheet, {press, presets}) {
   const best = h("section", {class: "suggested", "aria-label": "Suggested"}, h("h2", null, "Suggested"), h("div", {class: "entries"}));
   const strip = createStrip("Pinned buttons"), quick = createStrip("Your next few abilities");
 
-  const entryOf = row => entries.find(entry => entry.ways.some(way => way.rows.includes(row))) || row;
+  const entryOf = row => entries.find(entry => entry.ways.some(way => way.rows.includes(byId.get(row.id)))) || row;
+  const liveCost = row => actor?.move_costs?.[row.id] || row.detail?.cost;
 
   // Buttons that stand apart from the list.
   function createStrip(label) {
     const node = h("div", {class: "pinned", role: "group", "aria-label": label, hidden: true});
     let ways = [], shown = null;
-    const update = () => ways.forEach(paintWay);
+    const update = () => ways.forEach(way => {
+      paintWay(way);
+      const row = way.now.row;
+      put(way.note, [way.own, row.detail?.range, liveCost(row)].filter(Boolean).join(" · "));
+    });
     return {node, update, show(rows) {
       if (shown === (shown = rows.map(row => row.id).join())) return;
       ways = rows.map(row => {
-        const way = {rows: [row]}, ways = entryOf(row).ways || [], own = ways.length > 1 && ways.find(each => each.rows.includes(row)).label;
-        const said = [own, ...facts(row).filter(([kind]) => ["range", "cost"].includes(kind)).map(([, text]) => text)].filter(Boolean);
-        way.node = h("button", {type: "button", class: "btn way", style: row.color && {"--tint": row.color}, tip: () => rowTip(way.now.row, way), onclick: () => use(way)}, h("span", null, row.label), h("small", null, said.join(" · ")));
+        const way = {rows: [row]}, ways = entryOf(row).ways || [], own = ways.length > 1 && ways.find(each => each.rows.includes(byId.get(row.id))).label;
+        way.own = own;
+        way.note = h("small");
+        way.node = h("button", {type: "button", class: "btn way", style: row.color && {"--tint": row.color}, tip: () => rowTip(way.now.row, way), onclick: () => use(way)}, h("span", null, row.label), way.note);
         return way;
       });
       node.replaceChildren(...ways.map(way => way.node));
@@ -291,7 +311,7 @@ export function createFight(sheet, {press, presets}) {
 
   // What a press now does, on each button only what sets it apart. A form changes the numbers of an ability while it lasts.
   function paintFacts(entry) {
-    const drawn = [entry.version, entry.best, ...entry.ways.map(way => way.now.row.id)].join();
+    const drawn = [entry.version, entry.best, ...entry.ways.flatMap(way => [way.now.row.id, way.now.row.detail?.cost])].join();
     if (entry.drawn === drawn) return;
     entry.drawn = drawn;
     const ways = entry.ways.filter(way => entry.version === undefined || way.version === entry.version), all = ways.map(way => facts(way.now.row, entry.best ? "" : entry.section));
@@ -327,6 +347,8 @@ export function createFight(sheet, {press, presets}) {
 
   function paintWay(way) {
     way.now = readWay(way, refuse);
+    const row = way.now.row, cost = liveCost(row);
+    if (cost !== row.detail?.cost) way.now.row = {...row, detail: {...row.detail, cost}};
     const {refusal} = way.now, on = way.rows.some(isOn);
     if (way.refusal !== refusal) {
       way.refusal = refusal;

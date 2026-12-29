@@ -124,6 +124,17 @@ def test_falling_releases_the_ally_before_the_circuit_step(cl, expected):
     assert not any(c.condition_id.endswith(".restrained") for c in f.ally.conditions.values())
 
 
+def test_burning_blood_gives_no_shield_for_the_gunwale_to_answer():
+    from combat.gate2_engine import lose_hp
+    from tests.test_chakra_path import picking
+    with picking("Rising"):
+        f = joined(12, ["eye", "water", "root"], "a-hand-on-the-gunwale")
+    lose_hp(f.e, f.me, f.me.current_hp // 2 + 1, "cost")
+    with picking("points"):
+        f.me_uses("Slip the Net: Slip through")
+    assert f.me.temporary_hp == f.ally.temporary_hp == 0
+
+
 def test_opening_can_keep_the_credit_and_read_the_enemy():
     from combat.wheel_moves import LAST
     f = joined(10, ["water", "eye", "heart"], "read-the-next-blow", "red-milk-of-the-banyan")

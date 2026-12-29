@@ -2852,6 +2852,9 @@ def owner_funded(engine, actor, owner_id, source, terms, *, spend=False):
 
 def funded_action(engine, actor, action, *, spend=False):
     """None for ordinary actions and loans paid by the borrower."""
+    if action.costs and action.parameters.get("typed", {}).get("move"):
+        from .wheel_moves import fund
+        return fund(engine, actor, action, spend)
     if action.owner_id != actor.entity_id:
         typed = action.parameters.get("typed") or {}
         terms = typed.get("lent")

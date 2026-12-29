@@ -2086,5 +2086,26 @@
     }
    }
   }
+ },
+ "tianxia.path.chakra.feature.burning_blood": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "blood": {
+    "name": "Burning Blood",
+    "dice": {
+     "count": "$N",
+     "sides": 6
+    },
+    "strike": "tianxia.path.chakra.feature.open_palm",
+    "hp_each": "$pb"
+   }
+  }
  }
 }

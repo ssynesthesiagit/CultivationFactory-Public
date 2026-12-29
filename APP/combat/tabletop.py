@@ -1670,6 +1670,10 @@ def sheet_summary(sheet: dict[str, Any], *, bundle: dict[str, Any] | None = None
     speed = _json(stats.get("speed")) or {}
     resource = _json(stats.get("primary_resource")) or {}
     paths = identity.get("paths") or []
+    circuit = next((row for row in (bundle or {}).get("typed_passives", ()) if row["block"] == "circuit"), None)
+    if circuit:
+        from .wheel_moves import form_values
+        n = form_values(circuit["numbers"]["cl"], pb)["$N"]
     owned = table_advance.known(sheet)
     path_key_abilities = []
     for path_id in owned["paths"]:
@@ -1705,6 +1709,7 @@ def sheet_summary(sheet: dict[str, Any], *, bundle: dict[str, Any] | None = None
         "technique_save_dc": save_dc,
         "resource": {"name": resource.get("name") or "Qi", "maximum": int(resource.get("maximum") or 0)},
         "resources": compiled_resource_pools(resource, bundle),
+        **({"circuit": {"order": circuit["order"], "center": circuit["center"], "n": n}} if circuit else {}),
     }
 
 

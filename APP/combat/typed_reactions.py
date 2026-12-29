@@ -2107,6 +2107,10 @@ def _paid_as_able(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, Any
     """"1 CP or Focus": the row at the first of its printed prices the creature can pay now."""
     if row.get("move") and actor.turn_flags.get(wheel_moves.CREDIT) == row["feature_id"]:
         return {**row, "costs": []}
+    if row.get("move"):
+        costs = engine.effective_costs(actor, row["feature_id"], _listed_costs(row))
+        if options := wheel_moves.prices(engine, actor, row["feature_id"], costs):
+            return {**row, "prices": options, "points": costs[0][1]}
     if credit := row.get("cost_credit"):
         from .typed_executor import held_in
 
@@ -2154,12 +2158,12 @@ def _generic_affordable(engine, actor: Any, row: dict[str, Any]) -> bool:
     from .deferred_damage import reservable
     from .mark_limits import payable
 
-    if row.get("stamp_instance"):
+    if row.get("stamp_instance") or row.get("prices"):
         return True
     for grant in row.get("effects") or ():
         if grant.get("type") == "wheel_use" and grant.get("pay"):
             return any(t.get("move") == grant["position"] and t["paid_form"]
-                       and engine._can_pay(actor, button.costs, source_id=button.source_definition_id)
+                       and (wheel_moves.fund(engine, actor, button, False) or engine._can_pay(actor, button.costs, source_id=button.source_definition_id))
                        for key in actor.action_ids for button in [engine.action_catalog[key]]
                        for t in [button.parameters.get("typed") or {}])
     if row.get("funded_by"):
@@ -2328,7 +2332,9 @@ def _spend_generic(engine: Any, actor: Any, row: dict[str, Any]) -> bool:
         if resource_id == "movement":
             from .flight import restrict
             restrict(engine, actor, amount)
-    if row.get("funded_by"):
+    if row.get("pay_hp"):
+        wheel_moves.pay_hp(engine, actor, row["feature_id"], row["points"])
+    elif row.get("funded_by"):
         from .zones import owner_funded
         if not owner_funded(engine, actor, row["funded_by"], row["feature_id"], row["lent_to"], spend=True):
             return False
@@ -2851,6 +2857,11 @@ def _consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint: str, *,
 
         with trigger_scope(engine, checkpoint, **trigger):
             return _consent(engine, row, reactor, checkpoint, intent=intent)
+    if options := row.get("prices"):
+        choice = wheel_moves.payment(engine, reactor, row["name"], options, reaction=True,
+                                     attack=row.get("kind") == "own_hit")
+        row["pay_hp"] = choice == "blood"
+        return bool(choice)
     mode_decision = None
     if row.get("consent_source_id") and _asking(engine, reactor, row):
         intent = intent if intent is not None else getattr(engine, "_active_intent", None)
@@ -4724,7 +4735,9 @@ def on_save(engine: Any, target: Any, ability: str, dc: int, roll: Any, source_i
             continue  # not answerable (denied, Silenced, mark, reach), or kept for a marked creature
         if owner.turn_flags.get(wheel_moves.CREDIT) == row["feature_id"]:
             row = {**row, "cost": 0}
-        if ability not in row["abilities"] or not _holds(engine, owner, row["resource_id"], row["cost"]):
+        if row.get("assist_ft") and (options := wheel_moves.prices(engine, owner, row["feature_id"], [(row["resource_id"], row["cost"])])):
+            row = {**row, "prices": options}
+        if ability not in row["abilities"] or not (row.get("prices") or _holds(engine, owner, row["resource_id"], row["cost"])):
             continue
         if row.get("unless_proficient"):
             from .save_proficiencies import is_proficient
@@ -4773,7 +4786,10 @@ def on_save(engine: Any, target: Any, ability: str, dc: int, roll: Any, source_i
 
         with reaction_dispatch(), reaction_resolution(engine, owner, row["feature_id"], independent=True):
             _open(engine, {**row, "reaction": reaction}, owner, (target.entity_id,), "SAVE_RESULT_BEFORE_DECLARED", {"ability": ability, "dc": dc, "total": roll.total})
-            engine._spend_resource(owner, row["resource_id"], row["cost"], row["feature_id"])
+            if row.get("pay_hp"):
+                wheel_moves.pay_hp(engine, owner, row["feature_id"], row["cost"])
+            else:
+                engine._spend_resource(owner, row["resource_id"], row["cost"], row["feature_id"])
             if row.get("once"):
                 _spend_once(engine, owner, row)
             if row.get("assist_ft"):

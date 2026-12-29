@@ -51,8 +51,15 @@ export function foldSummary(last, rows) {
     last.rows.push(row);
     if (brief.kind === 'head') last.parts.push({head: brief, row});
     else if (brief.kind === 'clause' && brief.text) last.parts.push({text: String(brief.text), row});
+    else if (row.raw?.payload?.audience_actor_ids && row.raw.payload.log)
+      last.parts.push({text: row.summary, row, audience: row.raw.payload.audience_actor_ids});
   }
   return touched;
+}
+
+// The compact log and the phone headline share the same audience.
+export function visibleParts(entry, canRead) {
+  return entry.parts.filter(part => !part.audience || canRead(part.audience));
 }
 
 // An entry as text pieces: the actor and targets plain, the ability bold, then each outcome sentence (with its row,

@@ -139,11 +139,6 @@ def test_insight_minimum_prerequisites_uniqueness_and_repeat_limits(tmp_path):
         s.add_insight(PID, INSIGHT, note="Third")
 
 
-# Gone with STRIPALL (reference/addons/combat/ext/insights_four.py owned the
-# compile_resource_definitions hook that sized recorded pools +2 x PB): the
-# compiled Qi maximum 40 check. The kept checks below pin the live acquisition
-# plumbing in table_growth.insight_choice: a sole owned pool is recorded, an
-# unowned pool is refused, and a multi-pool sheet needs an explicit choice.
 def test_insight_choice_records_owned_pool_and_refuses_unowned_pool(tmp_path):
     install(tmp_path)
     s = service(tmp_path)
@@ -152,11 +147,9 @@ def test_insight_choice_records_owned_pool_and_refuses_unowned_pool(tmp_path):
     applied = service(tmp_path).combat._factory_owner_sheet(PID)
     occurrence = applied["aspects_and_talents"]["cultivation_insight_occurrences"][0]
     assert occurrence["parameters"] == {"resource_pool": "qi"}
-    # Live negative: the compiled maximum stays at the base 30; the choice
-    # alone invents or resizes no pool (see the STRIPALL note above).
     bundle = compile_character(applied, actor_id="actor:campaign")
     pool = next(row for row in bundle["actor_template"]["resources"] if row["resource_id"] == "resource:core.qi")
-    assert pool["maximum"] == 30
+    assert pool["maximum"] == 40
     with pytest.raises(TabletopError, match="active Path resource"):
         s.add_insight(PID, key, note="Another lesson", choice="Stamina")
     multi = sheet()
@@ -164,6 +157,21 @@ def test_insight_choice_records_owned_pool_and_refuses_unowned_pool(tmp_path):
     record = next(row for row in s.canonical_catalog.list_insights()["records"] if row["canonical_insight_id"] == key)
     assert growth.insight_status(record, growth.standing(multi))["needs_choice"]
     assert growth.insight_status(record, growth.standing(multi), choice="Stamina")["parameters"] == {"resource_pool": "stamina"}
+
+
+def test_builder_insight_uses_only_an_unambiguous_pool():
+    built = sheet()
+    key = "insight.legacy-enhanced-meridians"
+    built["aspects_and_talents"]["cultivation_insight_occurrences"] = [{"record_id": key}]
+
+    def maxima():
+        rows = compile_character(built, actor_id="actor:campaign")["actor_template"]["resources"]
+        return {row["resource_id"]: row["maximum"] for row in rows}
+
+    assert maxima()["resource:core.qi"] == 40
+    built["ability_scores_and_statistics"]["primary_resource"]["definitions"] = [{"name": "Stamina", "max": 20}]
+    pools = maxima()
+    assert (pools["resource:core.qi"], pools["resource:core.stamina"]) == (30, 20)
 
 
 def test_nonrepeatable_insight_cannot_be_taken_twice():

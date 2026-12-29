@@ -13,6 +13,7 @@ from combat.gate4_context import build_decision_context
 from combat.gate4_controller import LocalDeterministicController
 from combat.gate4_models import LocalControllerPolicy
 from combat.gate5_service import CombatService
+from combat.tactics import TacticsController
 from combat.target_knowledge import personal_memory
 from combat.work_budget import WorkBudget
 from factory_authoring.aspect_dao import character_dao, controller_policy, sheet_dao
@@ -118,6 +119,23 @@ def test_what_already_strengthens_it_is_not_used_again(tmp_path):
         used.append(candidate.source_definition_id)
         session.engine.execute_intent(choice.intent)
     assert sum(source.endswith("iron_bone_internal_method") for source in used) == 1, used
+
+
+@pytest.mark.parametrize("player", (LocalDeterministicController, TacticsController))
+def test_the_great_form_is_taken_at_once_and_saved_only_while_more_fights_follow(tmp_path, player):
+    form = "tianxia.talent.dark.night_sovereign_incarnation_sovereign_form"
+    combat, _, session = fight(tmp_path, [form], melee=True, foe_at=FAR)
+    actor = session.engine.state.actors[OWNER]
+
+    def takes_it(more_fights, hit_points, foe):
+        session.engine.more_fights, actor.current_hp, session.engine.state.actors[FOE].current_hp = more_fights, hit_points, foe
+        context = context_for(combat, session)
+        chosen = player().choose_primary_action(context).intent.candidate_id
+        return next(c for c in context.legal_candidates if c.candidate_id == chosen).source_definition_id.endswith("sovereign_form")
+
+    whole = actor.maximum_hp
+    cases = (False, whole, whole // 3), (True, whole, whole // 3), (True, whole, whole), (True, whole // 3, whole // 3)
+    assert [takes_it(*case) for case in cases] == [True, False, True, True]
 
 
 def test_finishing_a_foe_beats_hurting_a_fresh_one(tmp_path):
@@ -322,3 +340,31 @@ def test_a_fights_level_counts_for_the_computer_and_not_for_a_suggestion(tmp_pat
         session = combat._load_session(mid)
         combat._local_choice(session, combat._legal_candidates(session, knowledge_only=True))
     assert asked == [("tactics", None), ("daoheart", 1)]
+
+
+def test_scouting_does_not_cost_the_rest_of_the_fight():
+    from combat.gate4_policy import PolicyLibrary
+    from tests.test_powers_path_spirit import spirit, press
+
+    fight = spirit()
+    policy = PolicyLibrary(ROOT).fallback()
+    context = build_decision_context(fight.e, policy, for_ai=True)
+    plan = Worth(context)
+    project = next(c for c in context.legal_candidates if plan.actions.get(c.source_definition_id, {}).get("bars_offence"))
+    assert sum(plan.ability(project).values()) <= 0
+    press(fight, project.display_name)
+    context = build_decision_context(fight.e, policy, for_ai=True)
+    assert context.tactics["actions"][selected(context)[1].source_definition_id]["return_to_body"]
+
+
+def test_defence_is_worth_using_even_when_it_damages_later():
+    from combat.gate4_policy import PolicyLibrary
+    from tests.h1_support import duel
+
+    engine = duel("tianxia.talent.blood.blood_emperor_incarnation_vital_tide_apex", cl=15, primary="Stamina")
+    context = build_decision_context(engine, PolicyLibrary(ROOT).fallback(), for_ai=True)
+    plan = Worth(context)
+    form = next(c for c in context.legal_candidates if c.kind == "BONUS_ACTION" and c.metadata.get("expected_damage"))
+    parts = plan.ability(form)
+    assert not parts["harm"] and sum(parts.values()) > 0
+    assert not plan.actions[form.source_definition_id]["attack"]

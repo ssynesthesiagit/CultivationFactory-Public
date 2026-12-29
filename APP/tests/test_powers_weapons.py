@@ -174,3 +174,23 @@ def test_a_melee_or_ranged_attack_is_a_melee_attack_beside_its_target():
     f = Fight(["TAL_LIGHTNING_LIGHTNING_LASH"])
     press(f, "Lightning Lash", (15, 4, 4, 4, 4, 4))
     assert [e.payload["mode"] for e in f.e.events if e.event_type == "ATTACK_ROLLED"] == ["NORMAL"]
+
+
+@pytest.mark.parametrize("advance", [True, False])
+def test_spear_thrust_can_draw_an_ally_only_after_stepping(monkeypatch, advance):
+    from combat import needle, typed_reactions
+
+    f = Fight(["SPEAR_BASE_SPEAR_THRUST", "tianxia.talent.spear.the_butt_of_the_spear"], kit=carrying("qiang"), cl=21)
+    f.foe.position = f.foe.position.model_copy(update={"x": 5})
+    origin, ally = f.me.position, f.ally.position
+
+    def choose(engine, intent, checkpoint, actor, choice, options, **kw):
+        if choice == "choice:needle.rider_step":
+            return [options[1 if advance else 0]]
+        return options[:1]
+
+    monkeypatch.setattr(needle, "ask", choose)
+    press(f, "Spear Thrust: Close Distance", (19, 5, 5, 5))
+    assert (f.me.position != origin) == advance
+    assert f.ally.position == (origin if advance else ally)
+    assert typed_reactions._qualified_ac(f.e, f.foe, f.ally, {}, False)[0] == int(advance)

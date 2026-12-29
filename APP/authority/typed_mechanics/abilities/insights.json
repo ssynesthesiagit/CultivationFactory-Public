@@ -15809,6 +15809,7 @@
   }
  },
  "insight.legacy-enhanced-meridians": {
+  "chosen_pool_bonus": 2,
   "activation": {
    "economy": "passive",
    "trigger": null,

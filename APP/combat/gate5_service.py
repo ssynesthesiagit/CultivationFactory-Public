@@ -984,6 +984,7 @@ class CombatService:
         session.engine.typed_control_modes = dict(metadata.get("participant_control_modes") or {}) if metadata else {}
         session.engine.computer_skill = (metadata or {}).get("computer_skill") or {}
         session.engine.computer_players = (metadata or {}).get("computer_players") or {}
+        session.engine.more_fights = bool((metadata or {}).get("more_fights"))
         # Plain read-only policy data for a resolving placement's second stage;
         # no method replacement and no extra fight-state or execution authority.
         session.engine.placement_policies = {
@@ -1300,6 +1301,7 @@ class CombatService:
         computer_skill: dict[str, int] | None = None,
         computer_players: dict[str, str] | None = None,
         light: str | None = None,
+        more_fights: bool = False,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (playtest combat).
 
@@ -1313,6 +1315,7 @@ class CombatService:
         `computer_players` says which computer player plays a fighter, by actor id: daoheart, tactics or mixed (combat/computer_players.py); without it Daoheart.
         `computer_skill` says how well, 1 to 5, by actor id; without it by the fighter's own effort, or as well as it can when no player was named either.
         `light` is the hour the fight is fought at (combat/lighting.py CHOICES); without it the map's own.
+        `more_fights`: others may follow that day, so the computer saves what only a Long Rest brings back until this one is a danger.
         """
         from .limits import MAX_FIGHTERS_PER_SIDE
 
@@ -1390,7 +1393,7 @@ class CombatService:
             return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                               control_modes=control_modes, match_seed=match_seed, display_name=display_name,
                                               maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill,
-                                              computer_players=computer_players)
+                                              computer_players=computer_players, more_fights=more_fights)
         fixture_positions = {aid: (spot.x, spot.y) for aid, spot in grid.starting_positions.items() if aid in opponents}
         occupied: set[tuple[int, int]] = set()
         for aid, pos in fixture_positions.items():
@@ -1444,7 +1447,7 @@ class CombatService:
         return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                           control_modes=control_modes, match_seed=match_seed, display_name=display_name,
                                           maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill,
-                                          computer_players=computer_players)
+                                          computer_players=computer_players, more_fights=more_fights)
 
     def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, whose: str) -> None:
         """Refuse incomplete setup before the engine or persistence sees it."""
@@ -1561,7 +1564,7 @@ class CombatService:
                 "pools": prefight.starting_pools(bundle)}
 
     def _finish_factory_match(self, bundles, primary, teams, positions, arena, factory_ids, opponents, *, control_modes,
-                              match_seed, display_name, maximum_rounds, surprised=None, turns=None, computer_skill=None, computer_players=None) -> dict[str, Any]:
+                              match_seed, display_name, maximum_rounds, surprised=None, turns=None, computer_skill=None, computer_players=None, more_fights=False) -> dict[str, Any]:
         from .settings_service import presets_for_roster
         presets = presets_for_roster(self, primary)
         seed = (match_seed or f"FACTORY-{secrets.token_hex(12)}").strip()[:200]
@@ -1587,6 +1590,7 @@ class CombatService:
             "participant_control_modes": modes,
             "computer_players": computer_players or {},
             "computer_skill": computer_skill,
+            "more_fights": more_fights,
             "ui_preferences": {},
             "factory_match": {
                 "project_ids": [aid[len(FACTORY_ACTOR_PREFIX):] for aid in factory_ids],

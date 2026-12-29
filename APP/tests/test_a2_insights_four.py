@@ -86,11 +86,10 @@ def test_blood_boil_ranged_deliveries_stay_ranged(tmp_path,item_id,variant):
 # in APP/combat.
 
 
-# Gone with STRIPALL (the add-on's compile_resource_definitions hook sized
-# the recorded pools): the Qi/Stamina/Resonance bonus entries (108/120/112).
-# The kept entry is the live negative: an occurrence naming a pool the
-# character does not have invents nothing (maximum stays 100, no Qi pool).
 @pytest.mark.parametrize('primary,pools,pb,expected',[
+ ('Qi',['Qi'],4,108),
+ ('Stamina',['Stamina','stamina'],5,120),
+ ('Resonance',['Resonance'],6,112),
  ('Resonance',['Qi'],4,100)])
 def test_enhanced_meridians_recorded_occurrences(tmp_path,primary,pools,pb,expected):
     occ=[{'insight_id':MERIDIANS,'occurrence_id':str(i),'parameters':{'resource_pool':pool}}

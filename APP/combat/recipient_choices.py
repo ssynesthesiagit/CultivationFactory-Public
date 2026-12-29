@@ -351,6 +351,7 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
     if spec.get("spare_radius_ft"):
         from . import typed_executor as te, action_geometry, save_context
         from .gate2_engine import MOVE_QUESTION
+        from .immortal import _nested
         from .typed_amounts import dice_terms
         cells = {needle.cell_id(p): p for p in te.area_cells(ctx.engine, action_geometry.point(ctx.engine, ctx.actor), ctx.intent.destination, area)}
         pocket = {key: [t for t in ctx.targets if ctx.engine._distance_actor_to_cell(t, cell) <= spec["spare_radius_ft"]] for key, cell in cells.items()}
@@ -360,7 +361,7 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
         spared = pocket[chosen]
         ctx.targets[:] = [t for t in ctx.targets if t not in spared]
         ctx.typed["_area_recipients_preselected"] = True
-        damage = next(row for row in te._walk_rows(ctx.typed["effects"]) if row["type"] == "damage")
+        damage = next(_nested(ctx.typed["effects"], "damage"))
         hp = spec["shield_per_die"] * dice_terms(te._effect_dice(ctx, damage), resolve=ctx.formula)[0]
         for ally in spared:
             if ally.team_id == ctx.actor.team_id:

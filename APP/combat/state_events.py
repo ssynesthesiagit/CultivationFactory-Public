@@ -18,6 +18,11 @@ def dispatch(engine, event):
     try:
         from .hit_settlement import after_damage
 
+        if event.event_type in ("DAMAGE_COMMITTED", "HEALING_APPLIED", "HIT_POINTS_SET", "MAXIMUM_HP_CHANGED"):
+            from .wheel_moves import sync
+            for key in event.target_ids:
+                if key in engine.state.actors:
+                    sync(engine, engine.state.actors[key])
         # A committed damage receipt inside a hit waits for that hit's consequences.
         if not (event.event_type == 'DAMAGE_COMMITTED' and after_damage(engine, lambda: _observe(engine, event))):
             try:

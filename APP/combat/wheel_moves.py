@@ -13,7 +13,7 @@ CREDIT = "once_per_round:free_form"
 
 def form_values(cl, pb):
     n = 1 + (cl >= 5) + (cl >= 10) + (cl >= 15) + (cl >= 21)
-    return {"$cl": cl, "$N": n, "$extra": n + 1, "$step": n * 5, "$double_step": n * 10,
+    return {"$cl": cl, "$pb": pb, "$N": n, "$extra": n + 1, "$step": n * 5, "$double_step": n * 10,
             "$protect": pb + n, "$shield": cl if cl >= 21 else 10 if cl >= 17 else 5,
             "$guard": n * (2 if cl >= 36 else 1), "$force": 3 if cl >= 17 else 2,
             "$dice": 1 + min(4, cl // 5)}
@@ -32,10 +32,20 @@ def rules(engine, actor):
         (row for row in engine.typed_passive_rows.get(actor.entity_id, ()) if row["block"] == "circuit"), None))
 
 
+def status(rule, flags, turn):
+    """The coin stays put across rounds. Move and direction uses expire."""
+    return {"last": flags.get(LAST), "credit": rule["moves"].get(flags.get(CREDIT)),
+            "used": [wheel for source, wheel in rule["moves"].items() if flags.get("once_per_round:typed." + source) == turn],
+            "directions": [name for name in ("Rising", "Falling") if flags.get("once_per_round:" + name) == turn]}
+
+
 def compile_circuit(index, ranks, ids, mechanics, numbers):
     """Bind the printed order once, independently of the order in which Wheels opened."""
     moves = {row["move"]: name for name, row in index.items() if name in ranks["open"]}
     grants = {k: v for key in ids for k, v in mechanics.get(key, {}).get("circuit", {}).items()}
+    if blood := grants.get("blood"):
+        source = next(key for key in ids if "blood" in mechanics.get(key, {}).get("circuit", {}))
+        blood.update(source=source, path=mechanics[source]["path_id"], state="condition:typed.state." + source.split(".")[-1])
     if "ally_shield" in grants:
         grants["ally_shield_source"] = next(key for key in ids if "ally_shield" in mechanics.get(key, {}).get("circuit", {}))
     for cl, gifts in grants.pop("levels", {}).items():
@@ -59,6 +69,109 @@ def compile_circuit(index, ranks, ids, mechanics, numbers):
             deepen(mechanics[source], mechanics[deep].get("circuit", {}))
     return {"block": "circuit", "feature_id": next(key for key in ids if mechanics.get(key, {}).get("circuit")),
             "moves": moves, "order": list(moves.values()), "center": ranks["center"], "primary": ranks["open"][0], "numbers": numbers, **grants}
+
+
+def burning(engine, actor):
+    if 0 < actor.current_hp * 2 <= actor.maximum_hp:
+        return (rules(engine, actor) or {}).get("blood")
+
+
+def unsheltered(engine, actor, source, giver):
+    blood = giver == actor.entity_id and burning(engine, actor)
+    if blood:
+        action = engine.action_catalog.get(source)
+        feature = action.parameters.get("typed", {}).get("source", source) if action else source
+        return feature.startswith(blood["path"] + ".")
+
+
+def sync(engine, actor):
+    """The visible state follows actual HP, including loss paid outside damage resolution."""
+    from .temp_hp_terms import held_grant, lose
+    blood = (rules(engine, actor) or {}).get("blood")
+    if not blood:
+        return
+    state, source = blood["state"], blood["source"]
+    if engine._has_condition(actor, state):
+        if not burning(engine, actor):
+            engine._remove_condition(actor, state, source)
+    elif burning(engine, actor):
+        grant = actor.temporary_hp and held_grant(engine.events, actor.entity_id)
+        if grant and unsheltered(engine, actor, grant[0], engine.events[grant[2] - 1].actor_id):
+            lose(engine, actor, source, actor.entity_id, blood["name"])
+        engine._apply_condition(actor, state, source, actor.entity_id, expires_on=None,
+                                unavoidable=True, data={"name": blood["name"], "hp_state": True})
+
+
+def heat(ctx, subject, kind, *, strike=None, melee=False):
+    """Add to the confirmed hit or the Move's roll before its save divisor."""
+    from .typed_executor import _roll
+    actor, engine = ctx.actor, ctx.engine
+    blood = burning(engine, actor)
+    if not blood or actor is subject:
+        return 0
+    flag = "typed_once_turn:" + blood["source"]
+    if actor.turn_flags.get(flag):
+        return 0
+    moves = rules(engine, actor)["moves"]
+    if not (melee or ctx.typed.get("source") in moves or ctx.typed.get("source") == blood["strike"] or
+            strike and any(source in moves for source, _ in strike.get("component_sources", ()))):
+        return 0
+    actor.turn_flags[flag] = True
+    amount = _roll(replace(ctx, effect_source=blood["source"]), ctx.dice(blood["dice"]), "DAMAGE",
+                   critical=ctx.critical_hit, damage_label=blood["name"])
+    if strike is None:
+        return amount
+    strike.setdefault("damage_components", []).append((amount, kind))
+    strike.setdefault("component_sources", []).append((blood["source"], {}))
+
+
+def prices(engine, actor, source, costs):
+    """Move prices after waivers. The last HP is never available."""
+    from .control_modes import ai_controlled
+    from .typed_reactions import _holds
+    blood = costs and burning(engine, actor)
+    if not blood or source not in rules(engine, actor)["moves"] or actor.turn_flags.get(CREDIT) == source:
+        return
+    (pool, points), = costs
+    hp = points * blood["hp_each"]
+    if not hp or hp >= actor.current_hp or ai_controlled(engine, actor) and (actor.current_hp - hp) * 5 < actor.maximum_hp:
+        return
+    return {**({"points": f"{points} CP"} if _holds(engine, actor, pool, points) else {}), "blood": f"{hp} HP"}
+
+
+def payment(engine, actor, name, options, *, reaction=False, attack=False):
+    from .control_modes import ai_controlled
+    if ai_controlled(engine, actor):
+        return "blood" if attack or "points" not in options else "points"
+    choice = pick(engine, actor, "move_price", name, list(options), labels=options, subject=actor,
+                  optional=reaction, prompt=f"{name} — how will you pay?",
+                  prompt_context={"cost": " or ".join(options.values())})
+    return choice[0] if choice else None
+
+
+def pay_hp(engine, actor, source, points):
+    from .gate2_engine import lose_hp
+    from .typed_reactions import on_amount
+    blood = burning(engine, actor)
+    amount = lose_hp(engine, actor, points * blood["hp_each"], source + ".hp_cost", floor=1)
+    on_amount(engine, {"kind": "hp_paid", "actor": actor, "subject": actor, "amount": amount, "source_id": blood["source"]})
+
+
+def fund(engine, actor, action, spend):
+    from .cost_reductions import quote, cut_used
+    source = action.source_definition_id
+    costs, used = quote(engine, actor, source, action.costs)
+    options = prices(engine, actor, action.parameters["typed"]["move_source"], costs)
+    if options:
+        if not spend:
+            return True
+        if payment(engine, actor, action.display_name, options, attack=action.parameters.get("expected_damage", 0) > 0) == "blood":
+            from .technique_interception import frame
+            frame(engine, actor.entity_id, source)["paid_hp"] = True
+            pay_hp(engine, actor, source, costs[0][1])
+            for key, points in used:
+                cut_used(engine, actor, key, points, source)
+            return True
 
 
 def deepen(row, gifts):
@@ -216,12 +329,14 @@ def begin(ctx, source):
 def protect(ctx, rule, direction, shield):
     from .typed_executor import run_effects
     engine, actor = ctx.engine, ctx.actor
-    amount = shield
+    sheltered = not burning(engine, actor)
+    amount = shield = shield * sheltered
     if direction == "Falling":
-        target = pick_creature(ctx, "protect", rule["protect_ft"], include_self=True, optional=False)
         falling = rule["protect"]
+        target = pick_creature(ctx, "protect", rule["protect_ft"], include_self=True, optional=False,
+                               prompt=f"Falling: who gains {falling} temporary HP and can stand up?")
         if target is actor:
-            amount += falling
+            amount += falling * sheltered
         else:
             engine._grant_temp_hp(target, falling, ctx.source, actor.entity_id)
         stand(ctx, target)
@@ -284,6 +399,7 @@ def protected(ctx, target, amount):
 
 
 def initiative(engine, actor):
+    sync(engine, actor)
     rule = rules(engine, actor)
     if rule and rule.get("opening"):
         keep = rule.get("keep_credit")

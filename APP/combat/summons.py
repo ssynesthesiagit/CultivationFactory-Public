@@ -312,7 +312,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
     summoning: dict[str, dict[str, Any]] = {}
     groups: list[tuple[str, str, dict[str, Any], dict[str, Any], int]] = []
     options: dict[str, Any] = {"groups": [], "tamer": False, "beast_limit": max(1, pb),
-                               "beasts": [{"key": key, "name": row["name"], "cr": row.get("cr")} for key, row in (table.get("beasts") or {}).items()]}
+                               "beasts": [{"key": key, "name": row["name"], "cr": row.get("cr")} for key, row in table["beasts"].items() if row.get("creature_type", "Beast") == "Beast"]}
     extra_slots = {key: slot for key in ids if (slot := ((mechanics.get(key) or {}).get("activation") or {}).get("summon"))}
     bond = next((key for key, row in extra_slots.items() if row.get("bonded_animal")), None)
     for source_id, source in {**table["sources"], **extra_slots}.items():
@@ -372,7 +372,7 @@ def compile_summons(ids: list[str], mechanics: dict[str, Any], *, owner_id: str,
             groups.append((f"beast{index}.{pick}", "tamer", table["sources"]["tamer"], table["beasts"][pick], 1))
     # Mounts (combat/mounts.py): a rider with the Rider Package starts the fight in the saddle of a
     # Large beast; the sheet's ``mount`` pick ("" = none) replaces the default.
-    options["mounts"] = [{"key": key, "name": row["name"]} for key, row in (table.get("beasts") or {}).items() if row.get("mountable")]
+    options["mounts"] = [{"key": key, "name": row["name"]} for key, row in table["beasts"].items() if row.get("mountable") and row.get("creature_type", "Beast") == "Beast"]
     steed = next((slot["steed"] for slot in extra_slots.values() if "steed" in slot), None)
     rider = bool(steed) or owned >= set(table["sources"]["rider"]["requires"])
     if rider:

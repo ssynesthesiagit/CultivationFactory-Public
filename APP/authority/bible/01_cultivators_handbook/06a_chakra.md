@@ -25,7 +25,7 @@ Use **Chakra CL** for these features and **Overall CL** for the five Ability Sco
 |---:|---:|---|
 | **1** | 1 | Chakra Awakening, Open Palm, Chakra Response, Primary Wheel, First Breath, Pulse Reading, Embodied Chakra Practice |
 | **2** | 1 | Vital Assimilation |
-| **3** | 1 | **Deepen your Primary Wheel** |
+| **3** | 1 | Burning Blood, **Deepen your Primary Wheel** |
 | **4** | 1 | Ability Score Improvement or Cultivation Insight |
 | **5** | 2 | Second Wheel, Retained Wheel Foundation, Rising and Falling, Extra Attack (2), Chakra Forging |
 | **6** | 2 | **Deepen your Foundation Wheel** (or your other Wheel if the first is already Deepened) |
@@ -98,6 +98,16 @@ After recovery, regain additional Chakra Points equal to your PB or gain Tempora
 
 **No Action** | **Range:** Self | **Trigger:** You roll Initiative | **Use Limit:** Once per scene  
 Use the free form of your Primary Move immediately without a Bonus Action or waive the CP cost of its next paid form this fight. The immediate Move counts as your first Move and spends that Wheel's use for round one.
+
+### CL 3 — Burning Blood
+
+While you have half your maximum Hit Points or fewer, but at least 1, your blood burns.
+
+- **Hotter.** Once per turn, when you deal damage to a creature with a Move, an Open Palm strike or a melee weapon attack, deal `N`d6 extra damage of the same type.
+- **Paid in blood.** You may pay the Chakra Point cost of a Move with Hit Points instead: your PB for each point. This cannot bring you below 1 Hit Point, and nothing reduces the loss.
+- **No shelter.** You gain no Temporary Hit Points from your Chakra Path features, and you lose the ones they gave you when the burning starts.
+
+It ends at once when you are healed above half.
 
 ### CL 5 — Retained Wheel Foundation
 

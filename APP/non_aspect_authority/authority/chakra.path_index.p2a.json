@@ -8,9 +8,9 @@
   "source": {
     "factory_path": "authority/bible/01_cultivators_handbook/06a_chakra.md",
     "corpus_path": "authority/bible/01_cultivators_handbook/06a_chakra.md",
-    "sha256": "accca00430126e5f3e1bcfcb29717da9d00b441021d6850c2b9fb167ee8f56cd",
-    "bytes": 16926,
-    "line_count": 224
+    "sha256": "332120570b7be6d6d56bcfc38cd469fa227ff855e00e845dd3ac6f693703906e",
+    "bytes": 17657,
+    "line_count": 234
   },
   "path_profile": {
     "key_ability": {
@@ -122,6 +122,10 @@
     {
       "cl": 3,
       "features": [
+        {
+          "canonical_id": "tianxia.path.chakra.feature.burning_blood",
+          "display_name": "Burning Blood"
+        },
         {
           "canonical_id": "tianxia.path.chakra.feature.deepen_primary_wheel",
           "display_name": "Deepen Primary Wheel"
@@ -899,6 +903,27 @@
       "notes": []
     },
     {
+      "canonical_id": "tianxia.path.chakra.feature.burning_blood",
+      "display_name": "Burning Blood",
+      "aliases": [],
+      "feature_kind": "path_feature",
+      "minimum_cl": 3,
+      "granted_at_cl": [
+        3
+      ],
+      "source_cl_basis": "effective_path_cl_unless_explicit_source_rule_states_otherwise",
+      "source_sections": [
+        {
+          "source_heading": "CL 3 — Burning Blood",
+          "source_line_start": 102,
+          "source_line_end": 110
+        }
+      ],
+      "shared_rule_id": null,
+      "authority_resolution": null,
+      "notes": []
+    },
+    {
       "canonical_id": "tianxia.path.chakra.feature.retained_wheel_foundation",
       "display_name": "Retained Wheel Foundation",
       "aliases": [],
@@ -911,8 +936,8 @@
       "source_sections": [
         {
           "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 102,
-          "source_line_end": 108
+          "source_line_start": 112,
+          "source_line_end": 118
         }
       ],
       "shared_rule_id": null,
@@ -932,8 +957,8 @@
       "source_sections": [
         {
           "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 102,
-          "source_line_end": 108
+          "source_line_start": 112,
+          "source_line_end": 118
         }
       ],
       "shared_rule_id": null,
@@ -953,8 +978,8 @@
       "source_sections": [
         {
           "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 102,
-          "source_line_end": 108
+          "source_line_start": 112,
+          "source_line_end": 118
         }
       ],
       "shared_rule_id": null,
@@ -974,8 +999,8 @@
       "source_sections": [
         {
           "source_heading": "CL 7 — Vital Grounding",
-          "source_line_start": 119,
-          "source_line_end": 124
+          "source_line_start": 129,
+          "source_line_end": 134
         }
       ],
       "shared_rule_id": null,
@@ -995,8 +1020,8 @@
       "source_sections": [
         {
           "source_heading": "CL 10 — Living Circuit",
-          "source_line_start": 130,
-          "source_line_end": 136
+          "source_line_start": 140,
+          "source_line_end": 146
         }
       ],
       "shared_rule_id": null,
@@ -1016,8 +1041,8 @@
       "source_sections": [
         {
           "source_heading": "CL 11 — Stable Wheel Circuit",
-          "source_line_start": 138,
-          "source_line_end": 146
+          "source_line_start": 148,
+          "source_line_end": 156
         }
       ],
       "shared_rule_id": null,
@@ -1037,8 +1062,8 @@
       "source_sections": [
         {
           "source_heading": "CL 13 — Open Wheel Authority",
-          "source_line_start": 148,
-          "source_line_end": 150
+          "source_line_start": 158,
+          "source_line_end": 160
         }
       ],
       "shared_rule_id": null,
@@ -1058,8 +1083,8 @@
       "source_sections": [
         {
           "source_heading": "CL 15 — Inner Mandala",
-          "source_line_start": 152,
-          "source_line_end": 154
+          "source_line_start": 162,
+          "source_line_end": 164
         }
       ],
       "shared_rule_id": null,
@@ -1079,8 +1104,8 @@
       "source_sections": [
         {
           "source_heading": "CL 17 — Name Held in the Body",
-          "source_line_start": 156,
-          "source_line_end": 162
+          "source_line_start": 166,
+          "source_line_end": 172
         }
       ],
       "shared_rule_id": null,
@@ -1100,8 +1125,8 @@
       "source_sections": [
         {
           "source_heading": "CL 20 — Living Mandala",
-          "source_line_start": 164,
-          "source_line_end": 168
+          "source_line_start": 174,
+          "source_line_end": 178
         }
       ],
       "shared_rule_id": null,
@@ -1163,8 +1188,8 @@
       "source_sections": [
         {
           "source_heading": "CL 9 — Deep Pulse Reading",
-          "source_line_start": 126,
-          "source_line_end": 128
+          "source_line_start": 136,
+          "source_line_end": 138
         }
       ],
       "shared_rule_id": null,
@@ -1272,8 +1297,8 @@
       "source_sections": [
         {
           "source_heading": "CL 5 — Retained Wheel Foundation",
-          "source_line_start": 102,
-          "source_line_end": 108
+          "source_line_start": 112,
+          "source_line_end": 118
         }
       ],
       "shared_rule_id": null,
@@ -1419,8 +1444,8 @@
       "source_sections": [
         {
           "source_heading": "CL 20 — Living Mandala",
-          "source_line_start": 164,
-          "source_line_end": 168
+          "source_line_start": 174,
+          "source_line_end": 178
         }
       ],
       "shared_rule_id": null,
@@ -1440,8 +1465,8 @@
       "source_sections": [
         {
           "source_heading": "CL 20 — Living Mandala",
-          "source_line_start": 164,
-          "source_line_end": 168
+          "source_line_start": 174,
+          "source_line_end": 178
         }
       ],
       "shared_rule_id": null,
@@ -1482,8 +1507,8 @@
       "source_sections": [
         {
           "source_heading": "CL 5 — Rising and Falling",
-          "source_line_start": 110,
-          "source_line_end": 117
+          "source_line_start": 120,
+          "source_line_end": 127
         }
       ],
       "shared_rule_id": null,
@@ -1493,6 +1518,6 @@
   ],
   "counts": {
     "progression_levels": 20,
-    "unique_feature_records": 54
+    "unique_feature_records": 55
   }
 }

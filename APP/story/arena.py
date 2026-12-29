@@ -62,7 +62,7 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dic
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], arena_id=MAP_PREFIX + land, light=light, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
             starts=starts, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
             turns={actor(everybody[int(who)]): {"team": TEAMS[to], "when": actor(everybody[whom])} for who, (to, whom) in how.get("turns", {}).items()}, computer_skill={actor(one): skill(one) for one in everybody.values()},
-            computer_players={actor(one): TACTICS if one["data"].get("crowd") else HEART for one in everybody.values()})["match_id"]
+            more_fights=True, computer_players={actor(one): TACTICS if one["data"].get("crowd") else HEART for one in everybody.values()})["match_id"]
     finally:
         maps.delete(land)
     combat.controller.canon(match, {one["data"]["project"]: one["data"].get("pages", []) for one in everybody.values()})

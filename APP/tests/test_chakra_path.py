@@ -79,6 +79,16 @@ def test_both_ends_use_the_remaining_move_before_the_rising_strike():
             assert fight.me.turn_flags["once_per_round:typed." + source] == fight.e.state.round_number
 
 
+def test_free_move_questions_do_not_quote_the_paid_form():
+    with picking("wait"):
+        fight = bout(5, ["root", "eye"])
+    with patch.object(fight.e, "_reaction_decision", wraps=fight.e._reaction_decision) as answers:
+        h.use(fight.e, "Sink the Heel")
+    direction = next(call.kwargs["context"] for call in answers.call_args_list
+                     if "Rising" in call.kwargs.get("context", {}).get("needle_options", ()))
+    assert direction["cost"] == "none"
+
+
 def test_defer_opening_waives_only_the_first_paid_form():
     with picking("wait"):
         fight = bout(5, ["water", "eye"], mixed=True)
@@ -207,3 +217,62 @@ def test_paid_heat_is_part_of_the_punch_before_guard_and_temporary_hp():
     assert answer["pending_before"] == 18 and answer["spend"] == 3
     assert blow["rolled_or_pending_damage"] == 27 and blow["temporary_hp_absorbed"] == 3
     assert f.foe.temporary_hp == 1 and f.foe.current_hp == f.foe.maximum_hp
+
+
+def test_burning_at_half_drops_only_own_shelter_and_ends_on_healing():
+    from combat.gate2_engine import lose_hp
+    with picking("wait"):
+        f = bout(3, ["root"])
+    source = INDEX["wheels"]["root"]["move"]
+    e, me = f.e, f.me
+    half = me.maximum_hp // 2
+    e._grant_temp_hp(me, 8, source, h.ME)
+    lose_hp(e, me, me.current_hp - half - 1, "cost")
+    assert me.temporary_hp == 8 and not wheel_moves.burning(e, me)
+    lose_hp(e, me, 1, "cost")
+    state = wheel_moves.burning(e, me)["state"]
+    assert e._has_condition(me, state) and me.temporary_hp == 0
+    e._grant_temp_hp(me, 8, source, h.ME)
+    assert me.temporary_hp == 0
+    e._grant_temp_hp(f.ally, 8, source, h.ME)
+    assert f.ally.temporary_hp == 8
+    e._heal(me, 1, source, h.ME)
+    assert not e._has_condition(me, state)
+    e._grant_temp_hp(me, 5, "other", h.ME)
+    lose_hp(e, me, 1, "cost")
+    assert me.temporary_hp == 5
+
+
+def test_blood_pays_the_last_affordable_move_and_never_the_last_hp():
+    from combat.gate2_engine import lose_hp
+    with picking("wait"):
+        f = bout(5, ["eye", "water"])
+    h.give(f.e, h.ME, chakra=0)
+    lose_hp(f.e, f.me, f.me.current_hp - 4, "cost")
+    f.e._grant_temp_hp(f.me, 5, "other", h.ALLY)
+    button = "Slip the Net: Take an ally"
+    with picking("Falling", h.ALLY):
+        f.me_uses(button, h.ALLY)
+    assert f.me.current_hp == 1 and f.me.temporary_hp == 5 and f.pool("chakra") == 0
+    assert f.ally.temporary_hp == 5
+    f.next_round()
+    h.ready(f.e)
+    assert button not in {c.display_name for c in f.e.legal_candidates()}
+
+
+def test_burning_adds_one_same_type_component_across_two_hits():
+    from combat.gate2_engine import lose_hp
+    with picking("wait"):
+        f = bout(10, ["eye", "furnace", "water"])  # Deepened Furnace follows the push back into reach.
+    lose_hp(f.e, f.me, f.me.current_hp // 2, "cost")
+    h.give(f.e, h.ME, chakra=0)
+    h.ready(f.e)
+    h.script(f.e, [16, 4, 4, 4, 4, 4, 4, 4, 4, 16, 4])
+    with picking("Falling"):
+        events = h.use(f.e, "Open Palm attack", h.FOE)
+    first, second = [e.payload for e in events if e.event_type == "DAMAGE_COMMITTED" and h.FOE in e.target_ids]
+    base, fire, extra = first["damage_components"]
+    assert extra["damage_type"] == base["damage_type"] == "BLUDGEONING" and extra["amount"] == 12
+    assert fire["damage_type"] == "FIRE" and f.me.current_hp == f.me.maximum_hp // 2 - 8
+    assert first["rolled_or_pending_damage"] == base["amount"] + fire["amount"] + 12
+    assert "damage_components" not in second

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {pathToFileURL} from 'node:url';
-import {foldSummary, mapObjectFeed, summaryPieces} from '../static/tabletop/feed-presentation.js';
+import {foldSummary, mapObjectFeed, summaryPieces, visibleParts} from '../static/tabletop/feed-presentation.js';
 import {rollModeHover, rollModeLabel} from '../static/tabletop/roll_mode_display.js';
 
 const node = () => ({
@@ -28,8 +28,8 @@ export function renderLog(increments, {detail = false, open = false, grouped = f
   globalThis.document = document;  // rollModeLabel builds its label in its own module scope
   const feed = node();
   const {appendFeed, renderSummaryEntry} = new Function('$', 'document', 'settleFeed', 'mapObjectFeed', 'foldSummary',
-    'summaryPieces', 'rollModeHover', 'rollModeLabel', code + '; return {appendFeed, renderSummaryEntry};')(
-    id => id === '#ttFeed' ? feed : {checked: detail}, document, () => {}, mapObjectFeed, foldSummary, summaryPieces,
+    'summaryPieces', 'visibleParts', 'rollModeHover', 'rollModeLabel', code + '; return {appendFeed, renderSummaryEntry};')(
+    id => id === '#ttFeed' ? feed : {checked: detail}, document, () => {}, mapObjectFeed, foldSummary, summaryPieces, visibleParts,
     rollModeHover, rollModeLabel);
   const original = JSON.stringify(increments);
   for (const rows of increments) appendFeed(rows);
@@ -49,6 +49,12 @@ export function renderLog(increments, {detail = false, open = false, grouped = f
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   if (process.env.NODE_TEST_CONTEXT) {
+    test('a private reading appears in the summary only for its audience', () => {
+      const row = {summary: '80% HP', brief: {kind: 'quiet'}, raw: {payload: {log: '80% HP', audience_actor_ids: ['reader']}}};
+      const [entry] = foldSummary(null, [row]);
+      assert.equal(visibleParts(entry, ids => ids.includes('reader'))[0].text, row.summary);
+      assert.deepEqual(visibleParts(entry, ids => ids.includes('other')), []);
+    });
     test('headline and outcomes occupy separate lines without losing the original roll or damage row', () => {
       const head = {actor: 'Bram Holt', targets: 'Aster Vale', ability: 'Test Strike'};
       const attack = {event_type: 'ATTACK_ROLLED'};

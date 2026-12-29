@@ -1965,6 +1965,9 @@ def _deal_in_chain(ctx: Context, subject: ActorState, amount: int, damage_type: 
             bonus = deliver_to_recipient(ctx, subject, amount)
             if type(bonus) is int:
                 amount += bonus
+            if amount and not ctx.attack_damage_context:
+                from .wheel_moves import heat
+                amount += heat(ctx, subject, damage_type)
             # Reduce the combined amount once, preserving rounding and the shared cached roll.
             amount //= divisor
             if cover := ctx.damage_cache.pop(("covered", subject.entity_id, damage_type), None):
@@ -3580,6 +3583,10 @@ def _block_attack_in_chain(ctx: Context, effect: dict[str, Any]) -> None:
 
                         if attacker.team_id != defender.team_id:
                             _own_hit(child, defender, provenance.kind == "ranged", adding=True)
+                        from .wheel_moves import heat
+                        from .weapon_delivery import is_weapon_hit
+                        heat(child, defender, resolved_spec["damage_type"], strike=resolved_spec,
+                             melee=provenance.kind == "melee" and is_weapon_hit(child, effect))
                         held_damage = sum(int(held["amount"]) for held in held_roll_modifiers(
                             engine, attacker, "damage", ctx.source, target=defender.entity_id,
                             damage_type=resolved_spec.get("damage_type"), weapon=_attack_weapon(ctx, effect)))
@@ -6249,6 +6256,10 @@ def healing_pending(engine: Any, subject: ActorState, amount: int, healer: Any, 
         return max(0, amount)
 
     from .typed_reactions import on_healing_pending, support_added
+    if kind == "temp_hp" and healer is subject:
+        from .wheel_moves import unsheltered
+        if unsheltered(engine, subject, source, healer.entity_id):
+            return 0
     if kind == "hp" and subject.current_hp == 0 and not _restored(engine, subject, healer or subject, source):
         return 0
     if healer is not None and (subject.current_hp < subject.maximum_hp if kind == "hp" else amount > subject.temporary_hp):
@@ -8890,6 +8901,9 @@ def activation_reactions(ctx: Context) -> bool:
     if not typed_reactions._source_attack_kinds(typed) and not declare_technique(ctx):
         return False
     numbers = typed.setdefault("numbers", {})
+    from .technique_interception import frame
+    if typed.get("move") and frame(engine, actor.entity_id, action.source_definition_id).get("paid_hp"):
+        action = action.model_copy(update={"costs": ()})
     numbers["_cost"] = sum(int(amount) for _resource, amount in action.costs)
     numbers["_cp_cost"] = sum(int(amount) for resource, amount in action.costs
                               if resource in CP_POOLS)

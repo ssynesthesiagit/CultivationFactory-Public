@@ -19,7 +19,7 @@ import {doorMenu} from "./door-interaction.js";
 import {expandSource, retainMenuInspection, menuInspectionKey} from './assisted-menu.js';
 import {heightControl, heightFeet, flightText, movesAtHeight, heightMovement, startHeightLevel, roofLevelsAt, movementVerb, routeText, movementControl, appendTip} from "./flight-ui.js?v=rel6-2";
 import {renderFightSetup} from "./fight-setup-prompt.js?v=setupgate1";
-import {foldSummary, mapObjectFeed, summaryPieces} from "./feed-presentation.js?v=tablelook1";
+import {foldSummary, mapObjectFeed, summaryPieces, visibleParts} from "./feed-presentation.js?v=tablelook1";
 import {rollModeHover, rollModeLabel} from "./roll_mode_display.js?v=rollreason1";
 import {concentrationCard} from "./concentration.js?v=sol179";
 import {renderInformation} from "./information.js?v=bloodsense-1";
@@ -285,6 +285,12 @@ function reconcileViewerIdentity() {
   if (changed) {
     app.viewerKey = key;
     resetViewerPresentation();
+    // A reading belongs to the fighter who learned it, even when the screen changes hands.
+    const feed = $("#ttFeed");
+    for (const item of feed.children) {
+      if (item.summaryEntry?.parts.some(part => part.audience)) renderSummaryEntry(item.summaryEntry);
+    }
+    if (feed.lastElementChild?.summaryEntry) phone.say(feed);
   }
   if (view.status === "gm") app.fog = NO_FOG_VIEW;
   else if (!view.ready || !fogOn(app.fog)) app.fog = DEFAULT_FOG_VIEW;
@@ -2079,26 +2085,27 @@ async function useGroup(group, {preferTargets = [], previewed = false, composed 
   if (preferred) return previews(preferred)
     ? chooseFromList(group, [preferred]) : actOnce(preferred.candidate_id);
   const actorId = app.menu?.actor_id;
+  // Only a choice entirely about the user belongs in a list. A choice between self and an ally needs both tokens.
+  if (options.every(o => !o.area && !o.destination && o.target_ids.every(id => id === actorId))) return chooseFromList(group, options);
   const byTarget = new Map();
   for (const option of options) {
     for (const id of option.target_ids) {
-      if (id === actorId && option.target_ids.length === 1 && !option.area) continue;
+      if (id === actorId && option.target_ids.length === 1 && option.destination && !option.area) continue;
       if (!byTarget.has(id)) byTarget.set(id, []);
       byTarget.get(id).push(option);
     }
   }
   const areas = options.filter(option => option.area && option.area.center);
   const destinations = options.filter(option => option.destination && !option.area);
-  const selfOnly = options.filter(option => !option.area && !option.destination && option.target_ids.every(id => id === actorId));
-  if (!byTarget.size && !areas.length && !destinations.length && selfOnly.length) return chooseFromList(group, selfOnly);
   return new Promise(resolve => {
     // One open choice for the table, whichever window started it. A new choice replaces the open
     // one cleanly: the older prompt resolves as "not used" instead of hanging, so clicking an
     // action in the pop-out sheet can no longer strand a placement on the main window.
     const open = app.targeting;
+    const places = destinations.map(({destination: at}) => `${at.x},${at.y}`), heights = new Set(places).size < places.length;
     const what = [byTarget.size && "a creature or object", (areas.length || destinations.length) && "a square"].filter(Boolean).join(" or ");
     app.targeting = {group, actorId, decisionId: app.menu?.decision_id, stateVersion: app.menu?.state_version,
-                     byTarget, areas, destinations, resolve, hintText: `${group.label}: choose ${what}`};
+                     byTarget, areas, destinations, resolve, hintText: `${group.label}: choose ${what}${heights ? ". Then you choose the height." : ""}`};
     app.pendingChoice = {kind: areas.length || destinations.length ? "placement" : "target", label: group.label, actor_id: actorId,
                          prompt: `${what} for ${group.label}`};
     if (open) open.resolve(false);
@@ -3625,7 +3632,8 @@ function renderSummaryEntry(entry) {
   const item = entry.item;
   item.summaryEntry = entry;
   item.dataset.type = "SUMMARY";
-  const pieces = summaryPieces(entry);
+  item.summaryParts = visibleParts(entry, audience => isGMView() || audience.some(isOwnedActor));
+  const pieces = summaryPieces({...entry, parts: item.summaryParts});
   item.hidden = !pieces.length;
   if (entry.kind === "turn") {
     item.className = "is-step";

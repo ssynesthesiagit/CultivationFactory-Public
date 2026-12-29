@@ -179,8 +179,8 @@ export function createPhone(table) {
     const item = [...feed.children].findLast(row => row.matches(":not(.is-step, [hidden])") && row.textContent);
     if (!item) return null;
     // Who did what, and under it what came of it: hit points if any changed, else a reaction, else the roll. The log has the rest.
-    const parts = item.summaryEntry?.parts || [], head = parts.find(part => part.head)?.head;
-    const came = OUTCOMES.map(types => parts.filter(({row}) => types.includes(row?.event_type))).find(rows => rows.length) || [];
+    const parts = item.summaryParts || [], head = parts.find(part => part.head)?.head;
+    const came = OUTCOMES.map(types => parts.filter(({row}) => types.includes(row?.event_type))).find(rows => rows.length) || parts.filter(part => part.audience);
     $("#ttSaid").replaceChildren(...head
       ? [h("span", null, `${head.actor === actorById(table.actingId())?.display_name ? "" : `${head.actor}: `}${head.ability}${head.targets ? ` → ${head.targets}` : ""}`),
         h("b", null, came.map(({text}, index) => index < came.length - 1 ? text.replace(/ \(\d+ HP left\)/, "") : text).join(" "))]
