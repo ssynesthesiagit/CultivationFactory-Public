@@ -367,7 +367,7 @@ APP/static/tabletop/object-arrange.test.mjs	Shared-square objects lay out withou
 APP/static/tabletop/objects.test.mjs	Objects show their authoritative stats and doors their state	APP/static/tabletop/object-presentation.js:editorObjectStats/tableObjectTokens
 APP/static/tabletop/occluders.test.mjs	Sight blockers, bamboo/trees and walls compute line of sight and fog	APP/static/tabletop/vision.js:opacityGrid/lineOfSight/crossBlocks/centerlineTerrain/mapCenterlines; fog_polygon.js:blockerSegments/visibilityPolygons; sight-lines.js:cellSegments
 APP/static/tabletop/option-groups.test.mjs	An unchanged poll does not redraw the bar	APP/static/tabletop/tabletop.js:render/renderObservedState
-APP/static/tabletop/powering_picker.test.mjs	Pool picker saves optimistically, batches, rolls back on failure, and keeps order	APP/static/tabletop/powering_picker.js:PoweringPicker
+APP/static/tabletop/powering_picker.test.mjs	Pool picker saves with the page timers of a browser, batches, rolls back on failure, and keeps order	APP/static/tabletop/powering_picker.js:PoweringPicker
 APP/static/tabletop/ruler.test.mjs	Ruler measures engine-accurate distance and draws a line/tag for right-drag	APP/static/tabletop/ruler.js:rulerMeasure/rulerCells/rulerMarkup/createMapRuler
 APP/static/tabletop/rules_overlay.test.mjs	Rules overlay toggle, Shift+R and memory work on table and editor	APP/static/tabletop/board.js:createBoard/setZones; tabletop.html and mapeditor.html overlay controls
 APP/static/tabletop/sensed-token.test.mjs	Sensed unseen creatures show the subtle look and plain Spiritual Sense line	APP/static/tabletop/vision.js:tokenSensePresentation/tokenHiddenByFog; board.js:createBoard

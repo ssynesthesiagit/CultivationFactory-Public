@@ -3,19 +3,21 @@
 // Regression: clicking each "Which pool pays" dropdown used to
 // reload the whole sheet per change, blocking the next. The fix lives in powering_picker.js: an
 // optimistic, debounced, in-order batched save with rollback on rejection. These tests pin that
-// contract with a fake clock and a manually-controlled `post`, so no network or real timers run.
+// contract with fake page timers and a manually-controlled `post`, so no network or real timers run.
 
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PoweringPicker, POWERING_DEBOUNCE_MS } from "./powering_picker.js";
 
+// Stands in for the page's timers and, like a browser, refuses to run as another object's method.
 function fakeClock() {
   let now = 0;
   let nextId = 1;
   const jobs = new Map();
+  const own = (caller) => { if (caller !== undefined && caller !== globalThis) throw new TypeError("Illegal invocation"); };
+  globalThis.setTimeout = function (fn, ms) { own(this); const id = nextId++; jobs.set(id, { fn, at: now + (ms || 0) }); return id; };
+  globalThis.clearTimeout = function (id) { own(this); jobs.delete(id); };
   return {
-    setTimeout(fn, ms) { const id = nextId++; jobs.set(id, { fn, at: now + (ms || 0) }); return id; },
-    clearTimeout(id) { jobs.delete(id); },
     advance(ms) {
       now += ms;
       for (const [id, job] of [...jobs]) { if (job.at <= now) { jobs.delete(id); job.fn(); } }
@@ -40,7 +42,7 @@ test("several quick changes coalesce into one batched request, in entry order", 
   const calls = [];
   const clock = fakeClock();
   const picker = new PoweringPicker({
-    choices: { ...baseChoices }, post: (p) => { calls.push(p); return Promise.resolve({}); }, clock,
+    choices: { ...baseChoices }, post: (p) => { calls.push(p); return Promise.resolve({}); },
   });
   picker.set("act:lotus", "Stamina");   // Qi -> Stamina
   picker.set("act:hunger", "Qi");       // Stamina -> Qi
@@ -66,7 +68,7 @@ test("a change made while a save is in flight is sent on the next in-order reque
   let which = 0;
   const post = (p) => { calls.push(p); which += 1; return which === 1 ? first.promise : second.promise; };
   const clock = fakeClock();
-  const picker = new PoweringPicker({ choices: { ...baseChoices }, post, clock });
+  const picker = new PoweringPicker({ choices: { ...baseChoices }, post });
 
   picker.set("act:lotus", "Stamina");          // optimistic
   clock.advance(POWERING_DEBOUNCE_MS + 1);     // fires the batched request
@@ -96,7 +98,7 @@ test("set all at once is optimistic, batched and coalesced", () => {
   const calls = [];
   const clock = fakeClock();
   const picker = new PoweringPicker({
-    choices: { ...baseChoices }, post: (p) => { calls.push(p); return Promise.resolve({}); }, clock,
+    choices: { ...baseChoices }, post: (p) => { calls.push(p); return Promise.resolve({}); },
   });
   const changed = picker.setAll("Stamina");
   assert.equal(changed, true);
@@ -119,7 +121,6 @@ test("on rejection, un-acked edits roll back to the saved choices and the failur
   const picker = new PoweringPicker({
     choices: { ...baseChoices },
     post: (p) => { calls.push(p); return Promise.reject(new Error("not a choosable ability")); },
-    clock,
     onRollback: () => { rolled.push(1); },
     toast: (message, ms) => { errors.push({ message, ms }); },
   });
@@ -145,7 +146,7 @@ test("flush() drains pending and resolves when the in-flight request settles", a
   let which = 0;
   const post = (p) => { calls.push(p); which += 1; return which === 1 ? first.promise : second.promise; };
   const clock = fakeClock();
-  const picker = new PoweringPicker({ choices: { ...baseChoices }, post, clock });
+  const picker = new PoweringPicker({ choices: { ...baseChoices }, post });
   picker.set("act:lotus", "Stamina");
   const p = picker.flush();    // drains immediately, returns the in-flight promise
   assert.equal(calls.length, 1);
@@ -161,7 +162,7 @@ test("adopt() re-seeds from a fresh sheet and clears pending edits", () => {
   const calls = [];
   const clock = fakeClock();
   const picker = new PoweringPicker({
-    choices: { ...baseChoices }, post: (p) => { calls.push(p); return Promise.resolve({}); }, clock,
+    choices: { ...baseChoices }, post: (p) => { calls.push(p); return Promise.resolve({}); },
   });
   picker.set("act:lotus", "Stamina");   // pending, not yet sent
   const fresh = { "act:lotus": "Qi", "act:empty": "Stamina" };
@@ -178,7 +179,7 @@ test("flush waits for a second edit queued during an in-flight save", async () =
   const first = deferred();
   const second = deferred();
   const post = (payload) => { calls.push(payload); return calls.length === 1 ? first.promise : second.promise; };
-  const picker = new PoweringPicker({ choices: { ...baseChoices }, post, clock });
+  const picker = new PoweringPicker({ choices: { ...baseChoices }, post });
   picker.set("act:lotus", "Stamina");
   clock.advance(POWERING_DEBOUNCE_MS);              // first save in flight
   picker.set("act:empty", "Stamina");               // edit while the first save is in flight

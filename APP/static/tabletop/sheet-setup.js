@@ -61,9 +61,9 @@ export function initSetup(page) {
     const saved = Object.fromEntries(rows.map(([id, row]) => [id, row.pool]));
     if (picker && !picker.hasPending) picker.adopt(saved);
     picker ||= new PoweringPicker({choices: saved, post: next => send(url("powering"), {choices: next}), onRollback: draw,
-      onSaved: () => { clearTimeout(picker.reload); picker.reload = setTimeout(async () => { await picker.flush(); await page.reloadSheet(); }, 350); }, // the printed costs follow the pool
+      onSaved: () => { toast("ok", "Saved", "New fights use these pools.", 2200); clearTimeout(picker.reload); picker.reload = setTimeout(async () => { await picker.flush(); await page.reloadSheet(); }, 350); }, // the printed costs follow the pool
       toast: (message, ms) => toast("error", "Not saved", message, ms)});
-    return part("Which pool pays", "Applies to fights started after this is saved; a fight already under way keeps the bundle it began with.",
+    return part("Which pool pays", `${NEXT} A fight already under way keeps its pools.`,
       line("Set all to", pools.map(pool => h("button", {type: "button", class: "btn", onclick: () => { picker.setAll(pool); draw(); }}, pool))),
       rows.map(([id, row]) => line(row.name, pick(`Which pool pays for ${row.name}`, picker.choices[id] || row.pool, pools.map(pool => [pool, pool]), pool => picker.set(id, pool)))));
   }
