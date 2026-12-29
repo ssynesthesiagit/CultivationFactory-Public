@@ -788,7 +788,7 @@ class CoreCatalogImporter:
                 raw=raw,
                 summary=_summary(raw),
                 dependencies=_string_list(insight.get("owning_canonical_aspect_ids") or []) + [
-                    key for need in insight["prerequisites"] for key in need["any_of"] if isinstance(key, str)
+                    key for need in insight["prerequisites"] for key in need.get("any_of", ()) if isinstance(key, str)
                 ],
                 acquisition_channels=["cultivation-insight-selection"] if selectable else ["reference-only"],
                 unresolved_notes=[] if selectable else ["This retained source concept is not selectable."],

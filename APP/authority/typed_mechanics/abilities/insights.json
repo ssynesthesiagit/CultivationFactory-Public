@@ -1902,22 +1902,7 @@
       "area": {
        "shape": "sphere",
        "size_ft": 20,
-       "centered_on_self": true,
-       "printed_recipient_seal": {
-        "inclusive": false,
-        "other_creatures": false,
-        "chosen": false,
-        "payload_scopes": {
-         "6e7142a62e9d66fb66d679d3fddb4f9fe8833112d507b16f61a0f0031407bb2a": "hostile"
-        },
-        "cues": {
-         "enemy": true,
-         "allies": false,
-         "choice": false,
-         "in_area": false,
-         "self": false
-        }
-       }
+       "centered_on_self": true
       }
      }
     ]
@@ -1964,21 +1949,6 @@
        "shape": "sphere",
        "size_ft": 15,
        "centered_on_self": true,
-       "printed_recipient_seal": {
-        "inclusive": false,
-        "other_creatures": false,
-        "chosen": false,
-        "payload_scopes": {
-         "790dce6642949560ecef454c251ab1a6ed94ffcf7a0c707d5191b343c7d42b58": "hostile"
-        },
-        "cues": {
-         "enemy": true,
-         "allies": false,
-         "choice": false,
-         "in_area": false,
-         "self": false
-        }
-       },
        "follows_owner": true
       }
      }
@@ -2026,21 +1996,6 @@
        "centered_on_self": true,
        "shape": "sphere",
        "size_ft": 30,
-       "printed_recipient_seal": {
-        "inclusive": false,
-        "other_creatures": false,
-        "chosen": false,
-        "payload_scopes": {
-         "4c25e5cc418ff49b1c9a3bb43f36952376579d9449e6da092efeb4646f503b11": "hostile"
-        },
-        "cues": {
-         "enemy": false,
-         "allies": false,
-         "choice": false,
-         "in_area": false,
-         "self": false
-        }
-       },
        "follows_owner": true
       }
      }
@@ -5985,7 +5940,7 @@
         "applies_to": "target",
         "conditions": [
          "poisoned",
-         "blinded",
+         "charmed",
          "frightened"
         ],
         "select": "any",
@@ -5994,10 +5949,7 @@
         "check": {
          "name": "Cultivation Check"
         },
-        "on_success": "end",
-        "kinds": [
-         "curse"
-        ]
+        "on_success": "end"
        }
       ],
       "economy": "bonus_action",
@@ -7597,7 +7549,6 @@
         "hostile_only": true
        },
        {
-        "recipient_text": "Hostile creatures of your choice in the area make a Strength saving throw.",
         "type": "save",
         "applies_to": "enemies_in_area",
         "ability": "str",
@@ -7669,18 +7620,19 @@
           "on": [
            "start"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "if_condition",
             "condition": "restrained",
-            "effects": []
+            "effects": [],
+            "applies_to": "enemies_in_area"
            },
            {
             "type": "if_condition",
             "condition": "buried",
             "unless": "restrained",
-            "effects": []
+            "effects": [],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -8237,22 +8189,7 @@
    "shape": "cylinder",
    "radius_ft": 20,
    "height_ft": 20,
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "16703754bd27e2c550cd7b4243130ee6a6d7bae4201f148218ac1302a41dfd61": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "kind": "minutes",
@@ -8308,7 +8245,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "suppress_area",
@@ -8317,7 +8255,8 @@
     "check": {
      "name": "Cultivation Check"
     },
-    "until": "start_of_your_next_turn"
+    "until": "start_of_your_next_turn",
+    "applies_to": "area"
    }
   ],
   "pick_of": "insight.elemental-mastery",
@@ -8364,7 +8303,8 @@
       "check": {
        "name": "Cultivation Check"
       },
-      "until": "start_of_your_next_turn"
+      "until": "start_of_your_next_turn",
+      "applies_to": "area"
      }
     ]
    }
@@ -10982,7 +10922,8 @@
       "check": {
        "name": "Cultivation Check"
       },
-      "until": "end_of_turn"
+      "until": "end_of_turn",
+      "applies_to": "area"
      },
      {
       "type": "rider_step",
@@ -11348,13 +11289,13 @@
               "enter",
               "start"
              ],
-             "who": "ally",
              "effects": [
               {
                "type": "prepare_next_jump",
                "feet": 10,
                "consent": true,
-               "label": "Air Current: Lift"
+               "label": "Air Current: Lift",
+               "applies_to": "allies_in_area"
               }
              ]
             }
@@ -11397,13 +11338,12 @@
               "enter",
               "start"
              ],
-             "who": "hostile",
              "effects": [
               {
                "type": "save",
                "ability": "str",
                "dc": "technique_save_dc",
-               "applies_to": "target",
+               "applies_to": "enemies_in_area",
                "on_fail": [
                 {
                  "type": "directed_forced_movement",
@@ -11541,13 +11481,13 @@
            "enter",
            "start"
           ],
-          "who": "ally",
           "effects": [
            {
             "type": "prepare_next_jump",
             "feet": 10,
             "consent": true,
-            "label": "Air Current: Lift"
+            "label": "Air Current: Lift",
+            "applies_to": "allies_in_area"
            }
           ]
          },
@@ -11556,13 +11496,12 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "save",
             "ability": "str",
             "dc": "technique_save_dc",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "directed_forced_movement",
@@ -11608,13 +11547,13 @@
            "enter",
            "start"
           ],
-          "who": "ally",
           "effects": [
            {
             "type": "prepare_next_jump",
             "feet": 10,
             "consent": true,
-            "label": "Air Current: Lift"
+            "label": "Air Current: Lift",
+            "applies_to": "allies_in_area"
            }
           ]
          }
@@ -11662,13 +11601,13 @@
            "enter",
            "start"
           ],
-          "who": "ally",
           "effects": [
            {
             "type": "prepare_next_jump",
             "feet": 10,
             "consent": true,
-            "label": "Air Current: Lift"
+            "label": "Air Current: Lift",
+            "applies_to": "allies_in_area"
            }
           ]
          }
@@ -11715,13 +11654,13 @@
            "enter",
            "start"
           ],
-          "who": "ally",
           "effects": [
            {
             "type": "prepare_next_jump",
             "feet": 10,
             "consent": true,
-            "label": "Air Current: Lift"
+            "label": "Air Current: Lift",
+            "applies_to": "allies_in_area"
            }
           ]
          }
@@ -11762,13 +11701,12 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "save",
             "ability": "str",
             "dc": "technique_save_dc",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "directed_forced_movement",
@@ -11814,13 +11752,12 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "save",
             "ability": "str",
             "dc": "technique_save_dc",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "directed_forced_movement",
@@ -11865,13 +11802,12 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "save",
             "ability": "str",
             "dc": "technique_save_dc",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "directed_forced_movement",
@@ -12745,14 +12681,13 @@
        "on": [
         "enter"
        ],
-       "who": "any",
        "name": "Charged space",
        "first_entrant": true,
        "effects": [
         {
          "type": "mark",
          "mark": "Charged",
-         "applies_to": "target",
+         "applies_to": "creatures_in_area",
          "duration": {
           "kind": "until_start_of_your_next_turn"
          }
@@ -14778,12 +14713,11 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "mark",
           "mark": "Fracture Mark",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": {
            "kind": "until_removed"
           }
@@ -22483,7 +22417,8 @@
       "type": "gain_resource",
       "applies_to": "self",
       "resource_id": "resource:core.qi",
-      "formula": "pb"
+      "formula": "pb",
+      "most": "target_cl"
      }
     ],
     "once_group": "qi_devourer"
@@ -22499,7 +22434,8 @@
       "type": "gain_resource",
       "applies_to": "self",
       "resource_id": "resource:core.qi",
-      "formula": "pb"
+      "formula": "pb",
+      "most": "target_cl"
      }
     ],
     "once_group": "qi_devourer",
@@ -22596,22 +22532,7 @@
        "label": "Outbreak Mode",
        "area": {
         "shape": "sphere",
-        "size_ft": 10,
-        "printed_recipient_seal": {
-         "inclusive": false,
-         "other_creatures": false,
-         "chosen": false,
-         "payload_scopes": {
-          "79aa53a9c8f99353e615ddd2b2d58583962b77fcb853951f2db0a72e44c54cff": "hostile"
-         },
-         "cues": {
-          "enemy": true,
-          "allies": false,
-          "choice": false,
-          "in_area": true,
-          "self": false
-         }
-        }
+        "size_ft": 10
        },
        "effects": [
         {
@@ -22623,7 +22544,6 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "save",
@@ -22679,7 +22599,8 @@
             }
            ]
           }
-         ]
+         ],
+         "applies_to": "enemies_in_area"
         }
        ]
       }
@@ -25662,7 +25583,6 @@
      "effects": [
       {
        "type": "save",
-       "recipient_text": "Each creature in the line makes a Dexterity saving throw.",
        "applies_to": "creatures_in_area",
        "ability": "dex",
        "dc": "technique_save_dc",

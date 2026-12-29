@@ -207,3 +207,16 @@ def test_a_caught_ally_does_not_fall():
     here = f.ally.position
     f.save(ALLY, "STR", success=False, condition="prone")
     assert not has(f.ally, "prone") and f.ally.position != here
+
+
+def test_fearless_catches_a_reduced_blade_but_not_a_full_hit(monkeypatch):
+    monkeypatch.setattr(h1, "foe_bundle", lambda *a, **k: h1.bundle([], actor_id=FOE, primary="Stamina", cl=10, kit=WORN))
+    for defense, roll, caught in ((None, 2, True), (None, 18, False), ("resistance", 18, True), ("immunity", 18, True)):
+        f = fight(DEFENSE, "version.shield.fearless", SHIELD + "catch_blade_deflect_counter", kit=WORN)
+        if defense:
+            f._give(ME, {"type": defense, "damage_types": ["piercing", "slashing", "bludgeoning"],
+                         "applies_to": "target", "duration": "one_minute"})
+        f.e.state.current_actor_id, f.foe.action_available = FOE, True
+        script(f.e, [roll, 4, 1, 20, 1, 20] if roll == 18 else [roll, 4, 20, 1])
+        use(f.e, "Bi Shou (Dagger) attack", ME, FOE)
+        assert has(f.foe, "disarmed") == caught

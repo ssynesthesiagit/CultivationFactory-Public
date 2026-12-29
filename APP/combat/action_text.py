@@ -880,8 +880,8 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
                          else _others(effect, typed) + ".")
     from .forged import _walk
 
-    if any(effect.get("type") == "ignore_resistance" for effect in _walk(effects)):
-        lines.append("Its damage ignores Resistance.")
+    if bypass := next((effect for effect in _walk(effects) if effect.get("type") == "ignore_resistance"), None):
+        lines.append("Its damage ignores Resistance and treats Immunity as Resistance." if bypass.get("immunity_as_resistance") else "Its damage ignores Resistance.")
     if missed := [row for effect in effects for row in effect.get("on_miss") or [] if row.get("type") == "if_missed_by"]:
         lines.append(f"If you miss by {missed[0]['min']} or more, " + _join(_outcomes(missed[0]["effects"], typed, who="you")) + ".")
     return lines
@@ -972,7 +972,10 @@ def forged_lines(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
     held = [effect for effect in _walk(typed.get("effects")) if effect.get("type") == "zone" or effect.get("type") in _LASTS and not (effect.get("duration") or effect.get("expires_on"))]
     if (held or (typed.get("duration") or {}).get("concentration")) and (duration := _duration_line(row, typed)):
         lines.append(duration)
-    return lines + _own_lines(typed)
+    if any(row.get("type") == "zone" and row.get("inside") for row in typed["effects"]):
+        from .forged import rules
+        lines.append(rules()["augments"]["domain_effect"]["line"])
+    return lines + _own_lines(typed) + typed.get("requirements", [])
 
 
 def forged_told(technique: dict[str, Any], mechanic: dict[str, Any], numbers: dict[str, Any]) -> list[str]:

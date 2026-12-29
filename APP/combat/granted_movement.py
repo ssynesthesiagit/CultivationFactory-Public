@@ -894,6 +894,8 @@ def reposition(ctx, row):
                 cells = [closest] if not row.get("within_ft") or engine.grid.distance_ft(center, closest) <= ctx.formula(row["within_ft"]) else []
         if row.get("beside_center"):
             ends = zones.owned(engine, controller, row["beside_center"], inside=row.get("inside"), linked_from=subject if row.get("through") else None)
+            if row.get("other"):
+                ends = [end for end in ends if not zones._inside(engine, subject, end)]
             cells = [cell for cell in cells if any(engine.grid.distance_ft(cell, end.center) <= 5 for end in ends)]
             if row.get("engage"):
                 cells = [cell for cell in cells if engine._distance_actor_to_cell(ctx.target, cell) <= row["engage"]]
@@ -916,6 +918,8 @@ def reposition(ctx, row):
         elif not teleport:
             around, body = engine._occupied_volumes_except(subject.entity_id), engine._footprint(subject)
             def fits(a, b):
+                if row.get("continuous") and not any(zones._inside(engine, subject, zone, position=b) for zone in fields):
+                    return False
                 if row.get("water_only"):
                     from .swimming import in_water
                     if not in_water(engine, subject, b):
@@ -979,6 +983,12 @@ def reposition(ctx, row):
                        default=engine.grid.distance_ft(cell, controller.position))
         # "move and make one attack" (``to_strike``: true, or the state of the one it is to strike): the square nearest to its prey comes first.
         near = (lambda cell: min(engine.grid.distance_ft(cell, other.position) for other in prey)) if prey else (lambda cell: -score(cell))
+        automatic = None
+        if row.get("through") and row.get("chooser") == "target":
+            # A gate is a shortcut only if it advances the walk already chosen.
+            goal = ctx.intent.destination if ctx.intent and ctx.intent.actor_id == subject.entity_id else None
+            near = lambda cell: engine.grid.distance_ft(cell, goal) if goal else 0
+            automatic = [needle.cell_id(cell) for cell in cells if near(cell) < near(subject.position)]
         order = sorted(cells, key=lambda cell: (near(cell), cell.y, cell.x, cell.z))
         verb = "teleport" if teleport else "move"
         heights = same_square_heights(order)
@@ -988,7 +998,7 @@ def reposition(ctx, row):
                 subject if row.get("chooser") == "target" else controller, "choice:needle.subject_destination", [needle.cell_id(cell) for cell in order],
                 labels={needle.cell_id(cell): destination_label(f"{verb.title()} {subject.display_name} to {cell.x},{cell.y}", cell,
                                                                 levels=heights[(cell.x, cell.y)]) for cell in order},
-                preferred=[needle.cell_id(order[0])], allow_decline=True,
+                preferred=[needle.cell_id(order[0])], allow_decline=True, automatic_options=automatic,
                 name=str(ctx.action.display_name), target_id=subject.entity_id,
                 prompt_context={"affected_id": subject.entity_id, "action_name": str(ctx.action.display_name)},
                 prompt=f"{ctx.action.display_name}: choose an unoccupied square "
@@ -1304,6 +1314,12 @@ def _take_step(ctx: Any, row: dict[str, Any], intent: Any, feet: int, note: str 
         ignored = tuple(engine.state.actors) if row.get('no_oa') else ((ctx.target.entity_id,) if ctx.target else ())
         route = options[chosen[0]]
         engine._resolve_movement(actor, route, intent, granted_ft=feet, ignore_oa_from=ignored)
+        if row.get('keep_passed') and actor.position in route.canonical_path[1:]:
+            from .typed_reactions import physical_melee_reach
+            path = route.canonical_path[:route.canonical_path.index(actor.position)+1]
+            reach = physical_melee_reach(engine, actor) or 5
+            ctx.damage_cache['_passed'] = {a.entity_id for a in engine.state.actors.values()
+                                           if any(engine._distance_actor_to_cell(a, p) <= reach for p in path)}
         if along := row.get('along_path'):
             from .typed_executor import run_effects
             path = route.canonical_path

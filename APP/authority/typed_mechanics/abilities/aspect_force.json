@@ -1122,22 +1122,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5236fd62b2ca0e7c51fe9d0e3dfc949a60f29543c5e1220e9b0d5591f2360925": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1148,7 +1133,8 @@
    {
     "type": "origin_choice",
     "mark": "Pressure Anchor",
-    "reach_ft": 60
+    "reach_ft": 60,
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -1162,7 +1148,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1349,22 +1334,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2f41288771bb9f33cd540baa57802ef10dabbcbb4dd8a05725a8652e89ddfe42": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1386,7 +1356,8 @@
     "default": [
      "Knock Prone"
     ],
-    "cast_only": true
+    "cast_only": true,
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -1404,7 +1375,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1493,7 +1463,6 @@
       "grounded"
      ]
     },
-    "recipient_text": "- **Enemies:** Grounded difficult terrain, Disadvantage breaking your Barriers, and starting turn grounded forces a Strength save: **Fail** = **`3d8` Force or Bludgeoning** plus push 10 ft, knock **Prone**, or set Speed to **0** (half damage on success)",
     "inside": [
      {
       "id": "answering_world_allies",
@@ -1886,22 +1855,7 @@
    "shape": "line",
    "size_ft": 30,
    "width_ft": 5,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "4b61eb9956daea82f312439a561184057b58c5b881eb4e83010d7d86303aa7c3": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -1912,7 +1866,8 @@
    {
     "type": "origin_choice",
     "mark": "Pressure Anchor",
-    "reach_ft": 60
+    "reach_ft": 60,
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -2117,22 +2072,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "173805783e486977e0cb2854aedf7046923dbae32d826f8d0d61c1026ae8a023": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -2473,22 +2413,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8d40b18cfd682f947aa5c48bebc99cc5ea4b13cbd4753c4dc22d73fee0c4d4e9": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2499,7 +2424,8 @@
    {
     "type": "origin_choice",
     "mark": "Pressure Anchor",
-    "reach_ft": 90
+    "reach_ft": 90,
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -2518,11 +2444,9 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "enemies entering or starting turn inside save (Strength)",
         "applies_to": "enemies_in_area",
         "ability": "str",
         "dc": "technique_save_dc",
@@ -2569,11 +2493,13 @@
           "duration": "instant"
          },
          {
-          "type": "speed",
+          "type": "condition",
+          "condition": "mountain_pressure",
           "applies_to": "target",
-          "movement_mode": "fly",
-          "flat": -999,
-          "duration": "until_start_of_next_turn",
+          "condition_data": {
+           "cannot_gain_altitude": 1,
+           "label": "Invisible Mountain: cannot fly higher"
+          },
           "expires_on": "START_OF_TARGET_NEXT_TURN"
          }
         ],
@@ -2609,22 +2535,7 @@
    "shape": "line",
    "size_ft": 60,
    "width_ft": 10,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8e83e3202a1004607b033514dc3a39360eb8d8d5f0b0e66c9d1272dc09fcbdbb": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -2635,7 +2546,8 @@
    {
     "type": "origin_choice",
     "mark": "Pressure Anchor",
-    "reach_ft": 60
+    "reach_ft": 60,
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -2714,7 +2626,8 @@
      "force",
      "bludgeoning"
     ],
-    "multiplier": 2
+    "multiplier": 2,
+    "applies_to": "area"
    }
   ]
  },
@@ -2750,7 +2663,8 @@
    {
     "type": "origin_choice",
     "mark": "Pressure Anchor",
-    "reach_ft": 90
+    "reach_ft": 90,
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -3186,22 +3100,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 10,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f80edf3152257c5307344d3c9bbaaee295bd411962f4c34b6e06f9be4ba6e1af": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -3212,14 +3111,15 @@
    {
     "type": "origin_choice",
     "mark": "Pressure Anchor",
-    "reach_ft": 60
+    "reach_ft": 60,
+    "applies_to": "area"
    },
    {
-    "type": "rider_choose_area_recipients"
+    "type": "rider_choose_area_recipients",
+    "applies_to": "area"
    },
    {
     "type": "save",
-    "recipient_text": "enemies only",
     "applies_to": "enemies_in_area",
     "ability": "str",
     "dc": "technique_save_dc",

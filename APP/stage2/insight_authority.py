@@ -12,6 +12,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from character_creation.starting_proficiency_authority import _tool_key
 from rule_files import rule_json
 
 
@@ -140,9 +141,12 @@ def compile_insight_stage2_authority(raw: dict[str, Any], record_id: str) -> dic
 def need_met(need: dict[str, Any], owned: Counter[str], scores: dict[str, int]) -> list[Any]:
     """What meets one requirement of an Insight: each owned option as often as it is owned, each score that is high enough. Empty: not met."""
     met, count = [], need.get("count", 1)
-    for option in need["any_of"]:
+    for option in need.get("any_of", ()):
         if isinstance(option, str):
             met += [option] * owned[option]
+        elif "proficiency" in option:
+            if owned[_tool_key(option["proficiency"])]:
+                met.append(option)
         else:
             (name, least), = option.items()
             met += [option] * (scores[ABILITY_NAME_TO_ID[name]] >= least)

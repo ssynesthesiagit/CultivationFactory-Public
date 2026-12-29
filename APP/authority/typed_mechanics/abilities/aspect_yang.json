@@ -1317,25 +1317,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b5ed5482485721b7f6687ad6656d68c7c43f307e8db32e29878b56f1359acb2b": "hostile",
-     "cba290be198d9459e7a039b39e545a3cbe549d3f8a98fb43918cb897a9397a34": "hostile",
-     "b4f8e53269336b48f608574828c96909c4097ac9c9ffeb422bcca6daa72e9d43": "hostile",
-     "224278c802fdee8c0c87ad21b2cbd34deb41fe398a34ee8507158082e0023a73": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": 1,
@@ -1355,7 +1337,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_target_state",
@@ -1387,7 +1368,8 @@
            }
           }
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -1422,7 +1404,8 @@
        }
       }
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "on_event",
@@ -1457,7 +1440,8 @@
     "aspects": [
      "tianxia.aspect.illusion",
      "tianxia.aspect.dark"
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "on_event",
@@ -1492,7 +1476,8 @@
     "aspects": [
      "tianxia.aspect.illusion",
      "tianxia.aspect.dark"
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -2300,22 +2285,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e422ed8bfc95b7fc2b97e0b5f22c53b07562560b93a03010582016b26a0025ec": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": 1,
@@ -2333,12 +2303,11 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "mark",
         "mark": "Kindled Mark",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         },
@@ -2350,7 +2319,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_target_state",
@@ -2382,7 +2350,8 @@
           ],
           "duration": "instant"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -3531,7 +3500,8 @@
     "default": [
      "Grasping Bloom"
     ],
-    "cast_only": true
+    "cast_only": true,
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -3548,12 +3518,11 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "name": "Grasping Bloom",
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "dice": {
            "count": 2,
            "sides": 6
@@ -3577,17 +3546,16 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "name": "Ripening Bloom",
         "effects": [
          {
           "type": "temp_hp",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "formula": "pb"
          },
          {
           "type": "speed",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "amount": 5,
           "duration": "until_start_of_next_turn"
          }
@@ -3595,7 +3563,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -3619,23 +3588,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "bf970f467bf77ef1f2d2c13b0a8ae4b0a7d1a6d89b6169ec848aff0af076a8c4": "hostile",
-     "68a1697dad7b81d20fb9fca8f66d6b60da1e1b4e4a5f61a73e2134022a108eed": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -3674,12 +3627,11 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "requires_mark": "Overkindled Mark",
       "effects": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "dice": {
          "count": 2,
          "sides": 8
@@ -3710,7 +3662,8 @@
        "kind": "until_end_of_your_next_turn"
       }
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ]
  },

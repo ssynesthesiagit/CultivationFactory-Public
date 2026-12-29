@@ -769,22 +769,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "84b534ab99cf618dd342a020ddc81e2d7762402e103aa97a57aeff214379132b": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": null,
@@ -796,7 +781,8 @@
     "type": "rider_choose_area_recipients",
     "hostile_only": true,
     "perceived_only_for_automatic": true,
-    "count": "pb"
+    "count": "pb",
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -1474,7 +1460,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "state",
@@ -3189,22 +3176,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "229f779843b67023c8e1d32cfd00c21b1e224d5995751340f0a7e40dffc27119": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": null,
@@ -3213,7 +3185,8 @@
   },
   "effects": [
    {
-    "type": "rider_choose_area_recipients"
+    "type": "rider_choose_area_recipients",
+    "applies_to": "area"
    },
    {
     "type": "menu",
@@ -3232,7 +3205,8 @@
     "default": [
      "Fall Prone",
      "Speed 0 until the end of your next turn"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "save",

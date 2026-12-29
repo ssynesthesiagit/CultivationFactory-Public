@@ -3,7 +3,7 @@ import pytest
 
 from combat import needle
 from combat.gate2_runtime_models import ActionIntent
-from tests.foundation_fight import Fight
+from tests.foundation_fight import Fight, picking
 from tests.h1_support import FOE, ME, ready, script, use
 
 T = "tianxia.talent."
@@ -247,3 +247,11 @@ def test_consume_fear(monkeypatch, talents, gained):
     f.foe.reaction_available = True
     press(f, "Dread Appetite", dice=[1] * 8)
     assert marked(f.foe, "reaction_denied") == bool(talents)
+
+
+def test_splitting_step_leaves_a_second_enemy_without_provoking():
+    f = Fight(["TAL_AXES_HEWING_STRIKE", T + "axes.splitting_step_low_chop_movement_hew#splitting_step"], kit=AXE)
+    f.ally.team_id = f.foe.team_id
+    with picking("Splitting Step", "Walk to 3,5"):
+        f.me_hits("Fu (Short Axe) attack: Hewing Strike: Hamper")
+    assert here(f, f.me) == (3, 5) and f.ally.reaction_available

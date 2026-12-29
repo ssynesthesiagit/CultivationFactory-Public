@@ -363,22 +363,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 120,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "bc89432626f274197f7786c2eed44f8e508a99a99c3f1feb6242c43c8f18c0ad": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": null,
@@ -473,7 +458,8 @@
      "slashing",
      "force"
     ],
-    "ignore_threshold": true
+    "ignore_threshold": true,
+    "applies_to": "area"
    },
    {
     "type": "choose_effects",
@@ -1789,22 +1775,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 45,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a642779609cfd8217673c454c956bf7e5636820252ec778c57461347a57d2936": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -1814,7 +1785,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Enemies in the area make a Strength save",
     "applies_to": "enemies_in_area",
     "ability": "str",
     "dc": "technique_save_dc",
@@ -1898,22 +1868,7 @@
     "area": {
      "centered_on_self": true,
      "shape": "cone",
-     "size_ft": 45,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "a642779609cfd8217673c454c956bf7e5636820252ec778c57461347a57d2936": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 45
     },
     "effects": [
      {
@@ -1993,7 +1948,6 @@
         "type": "half_damage"
        }
       ],
-      "recipient_text": "Enemies in the area make a Strength save",
       "type": "save"
      }
     ],
@@ -2004,22 +1958,7 @@
      "centered_on_self": true,
      "shape": "line",
      "size_ft": 90,
-     "width_ft": 5,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "a642779609cfd8217673c454c956bf7e5636820252ec778c57461347a57d2936": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 5
     },
     "effects": [
      {
@@ -2099,7 +2038,6 @@
         "type": "half_damage"
        }
       ],
-      "recipient_text": "Enemies in the area make a Strength save",
       "type": "save"
      }
     ],
@@ -4425,22 +4363,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "df263b98df3eea5849dcfee8d3e3727086382a264f40d668b149e7f40365a9a2": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": null,
@@ -4452,12 +4375,12 @@
    {
     "type": "rider_choose_area_recipients",
     "automatic_side": "ENEMY",
-    "automatic_perceived_only": true
+    "automatic_perceived_only": true,
+    "applies_to": "area"
    },
    {
     "type": "save",
-    "recipient_text": "Enemies in the area make a Dexterity saving throw.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -4533,32 +4456,18 @@
     "area": {
      "centered_on_self": true,
      "shape": "cone",
-     "size_ft": 20,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "df263b98df3eea5849dcfee8d3e3727086382a264f40d668b149e7f40365a9a2": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 20
     },
     "effects": [
      {
       "automatic_perceived_only": true,
       "automatic_side": "ENEMY",
-      "type": "rider_choose_area_recipients"
+      "type": "rider_choose_area_recipients",
+      "applies_to": "area"
      },
      {
       "ability": "dex",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "dc": "technique_save_dc",
       "on_fail": [
        {
@@ -4626,7 +4535,6 @@
         "type": "half_damage"
        }
       ],
-      "recipient_text": "Enemies in the area make a Dexterity saving throw.",
       "type": "save"
      }
     ],
@@ -4637,32 +4545,18 @@
      "centered_on_self": true,
      "shape": "line",
      "size_ft": 30,
-     "width_ft": 5,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "df263b98df3eea5849dcfee8d3e3727086382a264f40d668b149e7f40365a9a2": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 5
     },
     "effects": [
      {
       "automatic_perceived_only": true,
       "automatic_side": "ENEMY",
-      "type": "rider_choose_area_recipients"
+      "type": "rider_choose_area_recipients",
+      "applies_to": "area"
      },
      {
       "ability": "dex",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "dc": "technique_save_dc",
       "on_fail": [
        {
@@ -4730,7 +4624,6 @@
         "type": "half_damage"
        }
       ],
-      "recipient_text": "Enemies in the area make a Dexterity saving throw.",
       "type": "save"
      }
     ],
@@ -4847,6 +4740,7 @@
     "type": "rider_step",
     "applies_to": "self",
     "distance_ft": 5,
+    "no_oa": true,
     "label": "Splitting Step",
     "after_bite_ft": 15,
     "after_attack": true
@@ -4867,6 +4761,7 @@
      "type": "rider_step",
      "applies_to": "self",
      "distance_ft": 5,
+     "no_oa": true,
      "label": "Splitting Step",
      "after_bite_ft": 15,
      "after_attack": true

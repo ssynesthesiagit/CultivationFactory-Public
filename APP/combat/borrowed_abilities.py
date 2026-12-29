@@ -311,6 +311,15 @@ def ordered_casts(ctx, row):
         go_off(ctx, cast, _start(bearer.position), [owner], None)
 
 
+def choose_preparation(ctx, row):
+    pool = row["resource_id"]
+    if ctx.actor.resources.get(pool):
+        action = _pick(ctx, techniques(ctx.engine, ctx.actor, row), row["name"])
+        if action:
+            ctx.engine._spend_costs(ctx.actor, [(pool, 1)], ctx.source)
+            ctx.typed["payment"][pool] = action.source_definition_id
+
+
 def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
     """With ``by`` "target" that creature uses one of the giver's techniques, choosing its own aim.
     ``from: "actor"`` starts it from the event actor while keeping the giver’s numbers.
@@ -324,6 +333,8 @@ def cast_technique(ctx: Any, row: dict[str, Any]) -> None:
 
     from .typed_reactions import can_react, spend_reaction
 
+    if pool := row.get("readied_from"):
+        row = {**row, "readied": ctx.typed["payment"][pool]}
     if row.get("at") == "here":  # place it exactly where this effect starts, even on empty ground
         action = _pick(ctx, techniques(ctx.engine, ctx.actor, row), row["name"])
         if action:

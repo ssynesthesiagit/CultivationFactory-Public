@@ -240,3 +240,19 @@ def test_movement_and_size(ability, monkeypatch):
             base = press(plain, "Unarmed Strike", (19, 3, 3, 3))
             assert press(f, "Unarmed Strike", (19, 3, 3, 3)) - base == extra
             assert press(f, "Unarmed Strike", (19, 3, 3, 3)) == base
+
+
+@pytest.mark.parametrize('extra', [None, IF + 'focusing_breath_focus', FORM + 'palm_feint'])
+def test_iron_fist_step_only_evades_the_struck_enemy(extra):
+    palm = extra == FORM + 'palm_feint'
+    ids = [OG] if palm else [OG, 'TAL_IRON_FIST_CENTERED_BREATH']
+    f = Fight(ids + ([extra] if extra else []), focus=1, cl=5)
+    f.ally.team_id = f.foe.team_id
+    strike = 'Unarmed Strike (Iron Fist)'
+    if palm:
+        strike += ' + Palm Feint'
+        press(f, strike)  # Open the target first.
+    with picking('Centered Breath', 'Palm Feint', 'Walk to 3,5'):
+        press(f, strike)
+    assert f.me.position.y == 5
+    assert f.foe.reaction_available and not f.ally.reaction_available

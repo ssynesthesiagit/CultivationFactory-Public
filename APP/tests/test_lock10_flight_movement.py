@@ -153,3 +153,18 @@ def test_table_flight_altitude_and_allowance_survive_reload(monkeypatch, tmp_pat
     assert token["hover"] is True
     assert token["flying_movement_remaining_ft"] == 20
     assert replays(loaded)
+
+
+def test_lazy_flight_prices_match_all_native_destinations_and_modes():
+    from combat import lazy_menu, movement_menu
+    from tests.foundation_fight import Fight
+
+    f = Fight([], cl=15)
+    grant(f.e, f.me, speed=60)
+    with lazy_menu.query(), movement_menu.capture() as rows:
+        f.e.legal_candidates()
+    native = [c for c in f.e.legal_candidates() if c.kind == 'MOVE']
+    assert any(c.destination.z for c in native)
+    assert {(x, y, z, cost, mode) for x, y, z, cost, mode, *_ in rows} == {
+        (c.destination.x, c.destination.y, c.destination.z, c.movement_cost_ft,
+         c.metadata.get('movement_mode', 'walk')) for c in native}

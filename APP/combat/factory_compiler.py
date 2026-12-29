@@ -4,8 +4,8 @@ Owner 2026-09-24: combat is modular and rebuilt from current data, so this
 compiler holds no per-character code.  Stats come from the owner character
 sheet; weapons and armour from the constructed starting kit; abilities from
 the typed mechanics authority (``factory_authoring.typed_mechanics``), each
-becoming a ``TYPED`` action run by ``combat/typed_executor.py``.  Whatever the
-bundle cannot automate yet is listed in its diagnostics and shown to the GM.
+becoming a ``TYPED`` action run by ``combat/typed_executor.py``.  Compilation diagnostics
+remain separate from the character’s playable abilities.
 
 Rules applied, each from the rules text itself:
 - AC: one calculation applies.  Worn armour replaces the sheet's unarmored AC
@@ -20,6 +20,8 @@ Rules applied, each from the rules text itself:
 """
 
 from __future__ import annotations
+
+from .area_recipients import trigger_who
 
 import copy
 import hashlib
@@ -589,7 +591,7 @@ def _require_maximum_hp(stats: dict[str, Any]) -> int:
 
     raise FoundryError("COMBAT_HIT_POINTS_INVALID",
                         "This character's sheet has no valid maximum Hit Points, so they cannot be sent into a fight. "
-                        "Re-create the character, or ask the Game Master to fix their hit points.", status_code=409)
+                        "Re-create the character to restore their hit points.", status_code=409)
 
 
 def _attack_ability(options, *, sheet, owned_ids, mods, source, kind):
@@ -974,17 +976,7 @@ def _selected_insight_ids(block: dict[str, Any]) -> list[str]:
 
 def _admit_insight_ids(ids: list[str], mechanics: dict[str, Any], diagnostics: list[str],
                        boundaries: dict[str, dict[str, Any]]) -> list[str]:
-    """Let the owned Insights with a reviewed typing reach grants and hooks; the rest stay with the Game Master.
-
-    ``boundaries`` collects, per owned Insight id, exactly how far the table got:
-    what the fight applies by itself, what the Game Master still rules, what the
-    reviewer only recorded about the record, and one plain sentence saying so. The
-    sheet library reads it so a player can tell an automated resistance from a partly
-    implemented one from a rule the fight skips; nothing here grants a benefit.
-    Reasons and sentences carry no internal id, file name or build word: the machine
-    id stays in the ``id`` field. ``reason`` keeps the rejection that stopped an
-    Insight, so the sentence a player reads still says why instead of only that.
-    """
+    """Admit selectable Insights and explain any rejected sheet entries."""
     insight_ids = {key for key in ids if isinstance(key, str) and key.startswith("insight.")}
     if not insight_ids:
         return ids
@@ -1008,13 +1000,11 @@ def _admit_insight_ids(ids: list[str], mechanics: dict[str, Any], diagnostics: l
         name = str(selected.get("name") or mechanic.get("name") or "")
         label = name or "This Insight"  # an unknown id has no printed name; the sheet supplies its own
         if reason:
-            text = selected.get("text") or _rules_text().get(key)
-            printed = str(text or "").strip()
-            note = f"{label}: {reason}. Manual rules: {printed or 'Consult its source-backed Insight entry.'}"
+            note = f"{label}: {reason}."
             if note not in diagnostics:
                 diagnostics.append(note)
             boundaries[key] = {
-                "id": key, "name": name, "status": "manual", "reason": reason,
+                "id": key, "name": name, "status": "unavailable", "reason": reason,
                 "table_applies": [], "explanation": "",
             }
             continue
@@ -1190,9 +1180,6 @@ def _insight_boundaries(boundaries: dict[str, dict[str, Any]], applied: dict[str
     does by itself for it (an always-on benefit, a reaction, a button, a change to
     another ability). With no combat grant, the Insight belongs to the build.
 
-    An Insight the exact-source gate rejected keeps the reason it was rejected in
-    its own sentence, so a player whose working Insight suddenly stopped can see
-    what changed instead of only reading that the Game Master must rule it.
     """
     rows: list[dict[str, Any]] = []
     for key in sorted(boundaries):
@@ -1203,12 +1190,10 @@ def _insight_boundaries(boundaries: dict[str, dict[str, Any]], applied: dict[str
         reason = str(row.get("reason") or "")
         if names:
             row["status"] = "automated"
-            row["explanation"] = (f"{label} works by itself in a fight: " + "; ".join(names)
-                                  + ". Nothing about it is left for your Game Master.")
+            row["explanation"] = f"{label} works by itself in a fight: " + "; ".join(names) + "."
         elif reason:
-            row["status"] = "manual"
-            row["explanation"] = (f"{label} is not run by the fight table: {reason}. Your Game Master rules it "
-                                  "from the printed text.")
+            row["status"] = "unavailable"
+            row["explanation"] = f"{label} is unavailable: {reason}."
         else:
             row["status"] = "build"
         rows.append({field: row[field] for field in _BOUNDARY_FIELDS})
@@ -2311,6 +2296,7 @@ def _generic_reaction(mechanic_id: str, mechanic: dict[str, Any], *, pb: int, nu
     rows = [{
         "feature_id": mechanic_id, "block": "generic", "name": mechanic["name"], "kind": match.kind,
         **{flag: activation[flag] for flag in ("family", "announcement") if activation.get(flag)},
+        **({"stands_for": mechanic["stands_for"]} if mechanic.get("stands_for") else {}),
         **({"pay_effects": payment} if (payment := activation.get("pay_on", {}).get(match.kind)) else {}),
         **({"range_scale": mechanic["range_scale"]} if mechanic.get("range_scale") else {}),
         **({"subject_relation": mechanic["subject_relation"]} if mechanic.get("subject_relation") else {}),
@@ -2429,7 +2415,10 @@ def _default_reaction_option(options: list[dict[str, Any]], kind: str) -> int:
         return _OPTION_VALUE.get(effect.get("type"), 0) + (4 if effect.get("type") in answers else 0)
 
     def value(option: dict[str, Any]) -> int:
-        return sum(worth(effect) for effect in _walk(option.get("effects") or []))
+        effects = option.get("effects") or []
+        if any(effect.get("type") == "on_summon" for effect in effects):
+            return 1  # the character may have no servant to receive it
+        return sum(worth(effect) for effect in _walk(effects))
 
     return max(range(len(options)), key=lambda index: (value(options[index]), -index))
 
@@ -2644,6 +2633,15 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     # occurrence-sensitive providers still read the original owner sheet.
     ids = list(dict.fromkeys(ids))
     mechanics, item_pools = stocked(treasures, mechanics, int(numbers["pb"]))
+    # Pay with one piece from the same stock as its ordinary use, or with the printed price.
+    for key in ids:
+        if items := mechanics.get(key, {}).get("or_consume"):
+            silver = kit.get("coin_cc", 0) // 10
+            pool = "resource:item.silver_taels"
+            item_pools.append({"name": "Silver Taels", "resource_id": pool,
+                               "definition": ResourceDefinition(resource_id=pool, initial=silver, maximum=silver)})
+            pieces = [[{"resource": mechanics[item]["name"], "amount": 1}] for item in items if treasures.get(item)]
+            mechanics[key] = {**mechanics[key], "cost": [*pieces, *mechanics[key]["cost"]]}
     ids, mechanics = per_charged_item(ids, mechanics, treasures)
     as_printed = with_picks(ids, mechanics, owner_sheet)  # what a Forged Technique is made of: the art itself, not what else its owner has built into it
     ids, mechanics = with_expressions(ids, as_printed, owner_sheet)
@@ -3105,6 +3103,9 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         # A native source can belong to a lower-attainment or suppressed Path.
         # Use its level for ranges, areas, reaction rows and execution alike.
         source_numbers = subpath_numbers.get(mechanic_id, numbers)
+        if stat := mechanic.get("key_ability"):
+            source_numbers = {**source_numbers, "key_mod": mods[stat], "attack_bonus": pb + mods[stat],
+                              "save_dc": 8 + pb + mods[stat]}
         economy = mechanic["activation"]["economy"]
         if economy == "ritual" and is_rite(mechanic):  # cast before the fight, never in it
             economy = "action"
@@ -3142,7 +3143,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                 else:
                     skipped["reaction"].append(mechanic["name"])
             elif (economy == "no_action" or (economy == "passive" and not mechanic.get("modifier"))) and (mechanic.get("free") or (
-                    # A costed passive trigger is an optional activation even when its effect is a rider the GM resolves.
+                    # A costed passive trigger is an optional activation.
                     # Compile its generic row so the activation cost gates the Ask-me window before those effects run.
                     economy == "passive" and bool(mechanic.get("cost"))
                     and bool((mechanic.get("activation") or {}).get("trigger"))
@@ -3235,6 +3236,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                          **({"inward_line": option["inward_line"]} if option.get("inward_line") else {}),
                          **{flag: True for flag in ("ignores_half_cover", "ignores_cover") if option.get(flag)},
                          "aspect": mechanic.get("aspect_id"),
+                         **({"hold_at_1hp": mechanic["hold_at_1hp"]} if mechanic.get("hold_at_1hp") else {}),
                          **({"option_from": option["from"]} if option.get("from") else {}),  # the talent that adds this choice
                          # A printed "Prerequisite: CL N+" gate, enforced at admission by activation_requirements.
                          **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
@@ -3274,6 +3276,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                  "area": _aimed_area(mechanic, source_numbers.get("cl")),
                  "range_ft": range_ft, "source": mechanic_id, "ability": True,
                  "aspect": mechanic.get("aspect_id"),
+                 **({"hold_at_1hp": mechanic["hold_at_1hp"]} if mechanic.get("hold_at_1hp") else {}),
                  **({"inward_line": mechanic["inward_line"]} if mechanic.get("inward_line") else {}),
                  # A printed "Prerequisite: CL N+" gate, enforced at admission by activation_requirements.
                  **({"min_cl": int(mechanic["min_cl"])} if mechanic.get("min_cl") else {}),
@@ -3352,6 +3355,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                  "area": _aimed_area(mechanic, numbers.get("cl")),
                  "range_ft": range_ft, "source": technique_id, "ability": True,
                  "aspect": mechanic.get("aspect_id"),
+                 **({"requirements": mechanic["requirements"]} if mechanic.get("requirements") else {}),
                  "forged_from": mechanic["forged_from"], "forged_slot": forged_index, "base_form": mechanic["base_form"], "picture": technique.get("picture"), "made_from": made_from(technique)}
         # Preserve printed ownership/limit provenance for opaque forged action
         # IDs. This is descriptive metadata; the existing fight-use policy and
@@ -3399,6 +3403,12 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                                                              automated=set(blocks["automated"]) | reaction_modifier_ids,
                                                              foundation_resource=foundation_resource, option_index=option_index)
     for row in built.values():
+        if row["mechanic"].get("weapon_reach"):
+            reach = max([5, *(int(m[1]) for weapon in weapons if (m := re.search(r"Thrown (\d+)/", weapon["properties"]))),
+                         *(10 for weapon in weapons if "Reach" in weapon["properties"])])
+            for way in (row, *row["variants"]):
+                if way["range_ft"]:
+                    way["typed"]["range_ft"] = way["range_ft"] = min(reach, way["range_ft"])
         row_numbers = row['typed']['numbers'] if row['typed'].get('source') in subpath_grants else numbers
         actions.append(_action_definition(row, actor_id, row_numbers))
         for variant in row["variants"]:
@@ -3644,6 +3654,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     actions, core_rows = _core_modifier_pass([*actions, opportunity], owned, mechanics, primary, pools, automated=set(blocks["automated"]),
                                              foundation_resource=foundation_resource, actor_id=actor_id, numbers=numbers)
     opportunity = next(a for a in actions if a.source_definition_id == opportunity.source_definition_id)
+    opportunity.parameters["typed"].pop("use_modifiers", None)
     # Only the reaction uses it: neither the attack nor a version of it with a modifier is an action of one's own turn.
     actions = [a for a in actions if not (a.parameters.get("typed") or {}).get("opportunity_of")]
     paid_owners = {choice["id"]: choice["name"] for action in [*actions, opportunity]
@@ -4462,7 +4473,7 @@ _LASTING = ("minutes", "rounds", "hours", "scene", "until_start_of_next_turn", "
 # it, how big it is -- never a per-ability name. A row that states none is unchanged.
 _ZONE_RECORD_KEYS = ("name", "anchor_id", "until_cleared", "center", "trap", "unoccupied", "ground_state", "own_ground", "size_delta_ft", "size_while", "modes", "mode", "modes_while",
                      "lightly_obscured_viewer_ids", "owner_sees", "team_sees", "visual", "deals", "leash_ft", "leash_from", "serves_as", "part_of_area", "at_once", "holds_marks", "dispels", "suppresses", "mark", "becomes", "second_area", "also_at",
-                     "centre_object", "shots", "shot_cover", "overlap", "ask_place", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "facets", "replaces", "keeps_objects", "divides", "line", "sections")
+                     "centre_object", "shots", "shot_cover", "overlap", "lift", "ask_place", "apart", "more_blocks", "at_least", "talents", "bars_shapes", "joins", "closed_in", "along", "facets", "replaces", "keeps_objects", "divides", "line", "sections")
 _ZONE_WORDS = re.compile(r"\bterrain\b|\barea becomes\b|\bremains? (?:where|in place)|\bobscured\b|\b(?:cloud|fog|mist|smoke|field|zone|"
                          r"domain|wall|pool|patch|ring|circle|aspect of|aura|fragrance|dreamscape)\b|\benters? (?:the|its|that) (?:area|zone|field)|"
                          r"\bstarts? (?:its|their) turn (?:in|inside|within)", re.I)
@@ -4874,20 +4885,14 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
     printed_start = _START_PRINTED.search(printed)
     if printed_start and "start" not in moments:
         moments.append("start")
-        text = f"{text} {printed_start.group(0)}"  # who it names (an enemy, a hostile creature) decides "who" below
     if area.get("shape") == "line" and _CROSS.search(text):
         # Earthbind Line: "crosses the line" is its own moment (combat/zones.py's on_moved/_crosses_line),
         # not "enter" -- gated to a line-shaped area since "crosses" has no directional meaning for a blob.
         moments.append("cross")
     if effects and moments:  # the ability is already a zone: "enters the Updraft / the aura ... or starts its turn there"
         # "A creature that enters the area ... or starts its turn there makes a save": the ability's own effects again then.
-        # "who" here is only the policy this reading of the prose gives the
-        # trigger; it is not a reviewed roster. The reviewed roster, when the
-        # authority data states one, is carried separately in "roster" so the
-        # delayed-area recipient seam can tell the two apart.
         triggers.append({"id": f"{row.source_definition_id}:own", "name": mechanic.get("name"), "on": moments,
-                         "who": "hostile" if re.search(r"\bhostile\b|\benem(?:y|ies)\b|\bunwilling\b", text, re.I)
-                         else "ally" if re.search(r"\ball(?:y|ies)\b|\bwilling\b", text, re.I) else "any",
+                         "who": trigger_who(effects),
                          "effects": copy.deepcopy(effects)})
     # A reviewed typing's own triggers for the zone it makes ("triggers" on the zone effect): Gravity Domain's and World as
     # Canvas's Strength saves belong to a creature starting its turn in (or entering) the area, not to the moment of casting,
@@ -4912,7 +4917,6 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
             # when their later moment arrives. The activation itself still carries the deferred row and stays inert.
             triggers = [{"id": f"{row.source_definition_id}:wall", "name": mechanic.get("name"), "on": list(wall["enter"].get("on") or ["enter"]),
                          "who": wall["enter"].get("who") or "any",
-                         **({"roster": str(wall["enter"]["who"]).strip().lower()} if wall["enter"].get("who") else {}),
                          "effects": [{**effect, "deferred": False} for effect in copy.deepcopy(effects)]}]
     keep = any(isinstance(effect, dict) and effect.get("type") == "zone" and effect.get("keep_inferred_triggers") for effect in typed.get("effects") or [])
     if made and not keep:  # Explicit timing replaces the source-text inference, which may also collect creation-time buffs
@@ -4925,8 +4929,7 @@ def _zone_spec(row: ActionDefinition, mechanic: dict[str, Any], aspect_names: di
                     for effect in stated_zones if effect.get("menu")}
     for index, (effect, trigger) in enumerate(made):
         (option_parts[id(effect)]["triggers"] if effect.get("menu") else triggers).append({"id": f"{row.source_definition_id}:zone{index}", "name": mechanic.get("name"), "on": list(trigger.get("on") or ["enter", "start"]),
-                         "who": trigger.get("who") or "hostile",
-                         **({"roster": str(trigger["who"]).strip().lower()} if trigger.get("who") else {}),
+                         **({"who": trigger["who"]} if "who" in trigger else {}),
                          "effects": copy.deepcopy(trigger.get("effects") or []),
                          **{key: copy.deepcopy(trigger[key]) for key in ("exchange", "per_round", "first_each_round", "first_entrant", "spend_area", "once_per_creature", "requires_mark", "requires_kind", "within_ft", "while", "is", "all_areas", "exclude_owner", "voluntary") if key in trigger}})
     blocks = _area_blocks_for_cl(area, (typed.get("numbers") or {}).get("cl"))
@@ -5619,12 +5622,8 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
                                  or effect.get("type") not in ("advantage", "disadvantage")])
         triggers = []
         if moments and effects:
-            # Who meets it, from the sentence that says when ("A creature that enters ...": anyone; "a hostile creature").
-            sentence = next((line for line in re.split(r"(?<=[.!?])\s+|\n", f"{trigger_text}\n{body}") if _ENTER.search(line) or _START.search(line)),
-                            trigger_text)
             triggers = [{"id": linked_id, "name": linked.get("name"), "on": moments,
-                         "who": "hostile" if re.search(r"\bhostile\b|\benem|\bunwilling\b", sentence, re.I)
-                         else "ally" if re.search(r"\ball(?:y|ies)\b|\bwilling\b", sentence, re.I) else "any",
+                         "who": trigger_who(effects),
                          "effects": copy.deepcopy(effects),
                          # Hungry Darkness: "may take this damage only once per round" (combat/zones.py _run)
                          **({"per_round": True} if re.search(r"only once per round", text, re.I) else {})}]
@@ -5650,11 +5649,6 @@ def _zone_shapes(name: str, family: str, mechanics: dict[str, Any], owned: list[
                     value = copy.deepcopy(explicit[0][key])
                     for change in [change for rule in value for change in rule.get("modifiers") or []] if key == "inside" else []:
                         change["value"] = by_cl(change.pop("value_by_cl", None), typed.get("numbers") or {}, change.get("value"))
-                    if key == "triggers":
-                        # These triggers are reviewed data too: keep their
-                        # declared roster separate from the derived policy.
-                        value = [{**row, **({"roster": str(row["who"]).strip().lower()} if row.get("who") else {})}
-                                 if isinstance(row, dict) else row for row in value]
                     shapes[linked_id][key] = value
     if pair and not pair.get("any") and pair["with"] not in shapes:
         pair = None  # the talent it needs is not one this character's area can carry
@@ -7256,10 +7250,6 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
                 continue
             effects = _changed(effects, modifier)
             if not optional:
-                if base["typed"].get("area"):
-                    from .area_recipients import preserve_transformed_payload_scopes
-                    base["typed"]["area"] = preserve_transformed_payload_scopes(
-                        base["typed"]["area"], folded, effects)
                 base["typed"]["effects"] = effects
                 base["modifiers"].append(key)
                 if not base.get("way_of"):
@@ -7288,10 +7278,6 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
                 continue  # an unavailable substitution must not consume variant capacity
             typed = {**base["typed"], "effects": effects,
                      "variant_of": base["action_id"], "modifier": {"id": key, "name": mechanic["name"], "precondition": modifier.get("precondition") or ""}}
-            if typed.get("area"):
-                from .area_recipients import preserve_transformed_payload_scopes
-                typed["area"] = preserve_transformed_payload_scopes(
-                    typed["area"], folded, effects)
             # An optional replacement is printed as the base ability with part of it swapped out, so the
             # variant inherits rules text describing the part that is now gone. Record the trade here (once,
             # from the two effect trees) for combat/ext/replacement_variants.py to present and the AI to score.
@@ -7304,6 +7290,17 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
                     and all(value == base["typed"].get(name) for name, value in typed.items() if name not in _VARIANT_LABELS)):
                 entry.setdefault("unchanged", []).append(base["name"])
                 continue  # it would cost more and do what the ability does already
+            # A paid menu of additive effects changes no targeting or delivery. Keep the choices
+            # on the ability, not a copy of the whole ability per effect and payment.
+            menu = mechanics[key]["modifier"]
+            if (menu.get("all_targets") and menu.get("options") and menu.get("cost") and menu.get("when") == "use"
+                    and not any(o.get("modifier") for o in menu["options"])):
+                choices = base["typed"].setdefault("use_modifiers", {}).setdefault(key, {
+                    "name": mechanics[key]["name"], "payments": [cost_delta([*costs, *spend], base["costs"]) for _, costs, _ in payments],
+                    "options": []})
+                choices["options"].append({"label": mechanic["name"], "effects": added})
+                entry["applied"].append(base["name"])
+                continue
             for row, (way, costs, paying) in enumerate(payments):
                 # The first way to pay keeps the name and id the modifier's variant always had; each other is "... (2 Stamina)".
                 variant_id = f"{base['action_id']}+{hashlib.sha256((choice_key + (f'#pay{way}' if way else '')).encode('utf-8')).hexdigest()[:10]}"
@@ -7414,10 +7411,6 @@ def _compose_recipe_modifier(variant, part):
     typed['effects'] = _changed(_attach(original_effects, part['added'], part['when'],
                                         zone_saves=(modifier.get("scope") or "named") == "named",
                                         at_mark=part.get("at_mark")), modifier)
-    if typed.get("area"):
-        from .area_recipients import preserve_transformed_payload_scopes
-        typed["area"] = preserve_transformed_payload_scopes(
-            typed["area"], original_effects, typed["effects"])
     range_ft, economy, _traits = _optional_variant_fields(variant, typed, modifier, part['key'])
     return {'typed': typed, 'range_ft': range_ft, 'economy': economy}
 
@@ -7645,10 +7638,6 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
                 duration = _augmented_duration({**(duration or {}), **(modifier.get("duration") or {})}, part["traits"])
             keys = [part["choice"] for part in parts]
             names = [part["name"] for part in parts]
-            if typed.get("area"):
-                from .area_recipients import preserve_transformed_payload_scopes
-                typed["area"] = preserve_transformed_payload_scopes(
-                    typed["area"], base["typed"]["effects"], effects)
             typed = {**typed, "effects": effects, "duration": duration, "augments": [part["key"] for part in parts],
                      "variant_of": base["action_id"], "modifier": {"id": "+".join(keys), "name": " + ".join(names), "precondition": ""}}
             action_id = f"{base['action_id']}+aug.{hashlib.sha256('|'.join(sorted(keys)).encode('utf-8')).hexdigest()[:10]}"
@@ -7675,6 +7664,14 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
 
 def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, Any]) -> ActionDefinition:
     mechanic = row["mechanic"]
+    if mechanic.get("free_half_range") and not row["costs"]:
+        if row["range_ft"]:
+            row["typed"]["range_ft"] = row["range_ft"] = row["range_ft"] // 2
+        effects = row["typed"]["effects"] = copy.deepcopy(row["typed"]["effects"])
+        for part in _walk(effects):
+            for branch in ("on_hit", "on_fail", "effects"):
+                if part.get(branch):
+                    part[branch] = [r for r in part[branch] if r.get("source_modifier") not in mechanic["free_without"]]
     area = row["typed"].get("area") or mechanic.get("area") or {}
     if area.get("size_ft_by_cl"):
         # CL-scaled radius_ft only (Domain Pressure): NOT written back into typed["area"], which resolve_typed reads
@@ -7694,12 +7691,7 @@ def _action_definition(row: dict[str, Any], actor_id: str, numbers: dict[str, An
     # metadata with execution and area-risk previews; no ability-specific cases.
     from .area_recipients import scoped_area
     if typed.get("area"):
-        # Some typed descriptions omit the printed recipient sentence. Read
-        # the cached authority once during compilation, never in menu refreshes.
-        # A sealed area (authority build) never reads prose; only legacy unsealed records do.
-        sealed = (typed["area"] or {}).get("printed_recipient_seal") is not None
-        recipient_text = "" if sealed else _rules_text().get(str(mechanic.get("mechanic_id") or ""), _texts(mechanic))
-        typed["area"] = scoped_area(typed["area"], typed.get("effects"), recipient_text, typed=typed)
+        typed["area"] = scoped_area(typed["area"], typed.get("effects"))
     parameters = {"typed": typed, "expected_damage": _expected_damage(row["typed"]["effects"], numbers, source=row["action_id"])}
     if (row["typed"].get("replacement") or {}).get("reliable"):
         # What the guaranteed rider is worth choosing for, kept out of ``expected_damage`` so the AI's

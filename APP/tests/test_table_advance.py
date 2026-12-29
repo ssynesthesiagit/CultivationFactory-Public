@@ -150,3 +150,13 @@ def test_a_forged_zone_is_laid_on_the_map_in_a_fight():
     [zone] = zones.typed_zones(engine)
     assert zone.trigger_profile["name"] == "Magma Court" and zone.concentration_link and zone.trigger_profile["triggers"]
     assert foe.current_hp < before  # DC 30: the Lava Spit effect lands
+
+
+def test_a_version_trades_one_trained_skill_not_both():
+    skills = [{"skill": name, "proficiency": "proficient", "bonus": 5} for name in ("Medicine", "Sleight of Hand")]
+    sheet = {**BASE, "ability_scores_and_statistics": {**BASE["ability_scores_and_statistics"], "skills": skills}}
+    for held in (skills, skills[1:]):
+        sheet["ability_scores_and_statistics"]["skills"] = held
+        out = table_advance.apply(sheet, {"talents": [{"id": "version.pressure_points.weapon_point_stylist"}]})
+        assert out["ability_scores_and_statistics"]["skills"] == held[1:]
+        assert table_advance.apply(out, {"talents": [{"id": "another"}]})["ability_scores_and_statistics"]["skills"] == held[1:]

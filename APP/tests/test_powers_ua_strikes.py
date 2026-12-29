@@ -191,3 +191,37 @@ def test_the_projected_talent_lengthens_the_strike(projected, reaches):
     ready(f.e)
     f.e.state.current_actor_id = ME
     assert any(c.display_name == "Forge-Strike" and FOE in (c.target_ids or ()) for c in f.e.legal_candidates()) is reaches
+
+
+@pytest.mark.parametrize("height,remaining", [(10, 2), (6, 0)])
+def test_burden_blocks_ascent_not_flight(height, remaining):
+    f = fight(T + "earth.landslide_argument_burden_the_flying_thing_burden#burden_the_flying_thing")
+    f.foe.fly_speed_ft = 60
+    place(f.foe, 4, 6, height)
+    mark(f, "Burden Mark")
+    cast(f, "Burden the Flying Thing", 1)
+    profile = flight.profile(f.e, f.foe)
+    assert f.foe.position.z == remaining and ("prone" in names(f.foe)) == (remaining == 0)
+    assert profile.speed_ft == 60 and not profile.can_ascend
+
+
+def test_invisible_mountain_blocks_ascent_not_flight():
+    f = fight(T + "force.invisible_mountain_rampart_of_still_air_meridian_of_impact#invisible_mountain")
+    f.foe.fly_speed_ft = 60
+    place(f.foe, 4, 6)
+    cast(f, "Invisible Mountain", 1)
+    foe_turn(f, 1)
+    profile = flight.profile(f.e, f.foe)
+    assert "prone" in names(f.foe) and profile.speed_ft == 60 and not profile.can_ascend
+
+
+@pytest.mark.parametrize('power, title', [
+    ('monkey_style.court_of_the_laughing_sage_domain', 'Court of the Laughing Sage'),
+    ('the_piercing_needle.court_of_measured_openings_martial_domain', 'Court of Measured Openings'),
+    ('spirit_companions.avatar_hosting_court_between_breaths#avatar_hosting', 'Avatar Hosting'),
+])
+def test_open_with_an_action_and_keep_the_bonus_action(power, title):
+    f = fight(T + power)
+    cast(f, title + ': Action')
+    assert not f.me.action_available and f.me.bonus_action_available
+    assert 'state.' + title.lower().replace(' ', '_') in names(f.me)

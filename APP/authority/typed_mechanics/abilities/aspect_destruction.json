@@ -490,23 +490,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 5,
-   "exclude_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5711cd28232e3ed15db4fab6468130ae290d35a6881f356018a9a55084400a3f": "hostile",
-     "203fc6a66d4d8bdde68f5083a4089ebac4e34a0d12f8810128b311bf0bd14859": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "exclude_self": false
   },
   "duration": {
    "amount": null,
@@ -516,7 +500,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -570,7 +554,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -629,29 +613,12 @@
     },
     "area": {
      "shape": "cone",
-     "size_ft": 30,
-     "recipients": "all",
-     "harmful_recipients": "all",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "5418ca6b57ed5cdffb97062e3224c183c5135274d31b0e3ebb773ac121433265": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 30
     },
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -716,29 +683,12 @@
     "area": {
      "shape": "line",
      "size_ft": 120,
-     "width_ft": 5,
-     "recipients": "all",
-     "harmful_recipients": "all",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "5418ca6b57ed5cdffb97062e3224c183c5135274d31b0e3ebb773ac121433265": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 5
     },
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -810,7 +760,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -860,24 +810,7 @@
     ],
     "area": {
      "shape": "cube",
-     "size_ft": 5,
-     "recipients": "all",
-     "harmful_recipients": "all",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "5711cd28232e3ed15db4fab6468130ae290d35a6881f356018a9a55084400a3f": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 5
     },
     "range": {
      "kind": "feet",
@@ -915,14 +848,12 @@
     },
     "area": {
      "shape": "cube",
-     "size_ft": 5,
-     "recipients": "all",
-     "harmful_recipients": "all"
+     "size_ft": 5
     },
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -986,9 +917,7 @@
     },
     "area": {
      "shape": "cube",
-     "size_ft": 5,
-     "recipients": "all",
-     "harmful_recipients": "all"
+     "size_ft": 5
     },
     "activation": {
      "requires_weapon": "tianxia.mortal.weapon.dan_gong"
@@ -996,7 +925,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1060,9 +989,7 @@
     },
     "area": {
      "shape": "cube",
-     "size_ft": 5,
-     "recipients": "all",
-     "harmful_recipients": "all"
+     "size_ft": 5
     },
     "effects": [
      {
@@ -1082,7 +1009,6 @@
         "on": [
          "enter"
         ],
-        "who": "any",
         "effects": [
          {
           "type": "save",
@@ -1135,7 +1061,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "other_creatures_in_area"
      },
      {
       "type": "remove_condition",
@@ -1616,27 +1543,7 @@
   "area": {
    "shape": "line",
    "size_ft": 10,
-   "width_ft": 5,
-   "recipients": "all",
-   "exclude_self": true,
-   "include_self": false,
-   "harmful_recipients": "all",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5711cd28232e3ed15db4fab6468130ae290d35a6881f356018a9a55084400a3f": "hostile",
-     "50719259200883e1ab8921b0229943aedd361e30808704cc973a6b00a2e307c1": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "amount": null,
@@ -1646,7 +1553,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1707,7 +1614,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1772,31 +1679,12 @@
     "area": {
      "shape": "line",
      "size_ft": 30,
-     "width_ft": 5,
-     "recipients": "all",
-     "exclude_self": true,
-     "include_self": false,
-     "harmful_recipients": "all",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "0a245984c9de609e0c73813988a9d880d7df7bbd9be30ec3adb6014ef3633860": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 5
     },
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -3172,7 +3060,8 @@
      "name": "Cultivation Check"
     },
     "section": "all",
-    "until": "start_of_your_next_turn"
+    "until": "start_of_your_next_turn",
+    "applies_to": "area"
    }
   ]
  },
@@ -3606,22 +3495,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "565c1d9151db943e0d691f6fa48f1f5587d141d4299dc79b989ae6f9f410dbd6": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3647,7 +3521,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3754,22 +3627,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "060aa07aba9a3765f87a4a6062d4b8ffed1d01915c63c2cf7665a407af75c919": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3789,11 +3647,10 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -3819,7 +3676,7 @@
        },
        {
         "type": "ac_bonus",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "amount": -1,
         "duration": "concentration"
        }
@@ -3829,11 +3686,10 @@
       "on": [
        "leave"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "ac_bonus",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "amount": 0,
         "duration": "concentration"
        }
@@ -4048,7 +3904,7 @@
    "effects": [
     {
      "type": "extra_damage",
-     "applies_to": "target",
+     "applies_to": "other_creatures_in_area",
      "dice": {
       "count": 4,
       "sides": 8
@@ -4060,7 +3916,8 @@
     },
     {
      "type": "shatter_barriers",
-     "lands": "before"
+     "lands": "before",
+     "applies_to": "area"
     }
    ],
    "target_kind": "CELL",
@@ -4161,22 +4018,7 @@
   "area": {
    "shape": "line",
    "size_ft": 10,
-   "width_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "715ec79a3754eda43109a235ceb93a0ee8cd9b51b2663e76af6ceb6ee8e751df": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "kind": "minutes",
@@ -4186,7 +4028,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "name": "Calamity Curtain",
     "wall": {
      "see_through": true,
@@ -4200,11 +4042,10 @@
       "on": [
        "enter"
       ],
-      "who": "any",
       "effects": [
        {
         "type": "save",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -4309,7 +4150,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -4490,22 +4331,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "69526610c5f98206c4c51ed8a74d9aefc14f71fffe298bbe6f6c605c932ce2d8": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 5
   },
   "duration": {
    "kind": "minutes",
@@ -4515,18 +4341,17 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "area",
+    "applies_to": "creatures_in_area",
     "name": "Wandering Calamity",
     "triggers": [
      {
       "on": [
        "enter"
       ],
-      "who": "any",
       "effects": [
        {
         "type": "save",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -4678,33 +4503,19 @@
      "shape": "line",
      "size_ft": 300,
      "width_ft": 15,
-     "spreads": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "b497c19bf9f1faf48c901a0a56b9da0add9220348b152dbc7fc6d325cee47526": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "spreads": true
     },
     "effects": [
      {
       "type": "ignore_resistance",
       "damage_types": [
        "force"
-      ]
+      ],
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -4783,7 +4594,8 @@
       ]
      },
      {
-      "type": "shatter_barriers"
+      "type": "shatter_barriers",
+      "applies_to": "area"
      }
     ]
    },
@@ -4791,33 +4603,19 @@
     "label": "40-foot sphere",
     "area": {
      "shape": "sphere",
-     "size_ft": 40,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "b497c19bf9f1faf48c901a0a56b9da0add9220348b152dbc7fc6d325cee47526": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 40
     },
     "effects": [
      {
       "type": "ignore_resistance",
       "damage_types": [
        "force"
-      ]
+      ],
+      "applies_to": "area"
      },
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -4896,7 +4694,8 @@
       ]
      },
      {
-      "type": "shatter_barriers"
+      "type": "shatter_barriers",
+      "applies_to": "area"
      }
     ]
    }
@@ -4972,22 +4771,7 @@
    "shape": "line",
    "size_ft": 120,
    "width_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "bc7e0d6e0fed70c99bb041e23080678ccae1a6924b51819bc466309c68ea1340": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant"
@@ -4998,18 +4782,20 @@
     "mark": "Ruin Trace",
     "reach_ft": 120,
     "only": true,
-    "uses_up": true
+    "uses_up": true,
+    "applies_to": "area"
    },
    {
     "type": "origin_choice",
     "mark": "Sealed Pearl",
     "reach_ft": 120,
     "only": true,
-    "uses_up": true
+    "uses_up": true,
+    "applies_to": "area"
    },
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -5221,5 +5007,371 @@
     }
    ]
   }
+ },
+ "version.destruction.hand_of_ruin_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament",
+      "tianxia.talent.destruction.blast_shapes#returning_calamity"
+     ],
+     "from_cl": 1
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "DESTRUCTION_BASE_DEEPEN_THE_CALAMITY",
+     "DESTRUCTION_BASE_UNADORNED_RUIN",
+     "TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
+     "tianxia.talent.destruction.blast_discipline",
+     "tianxia.talent.destruction.blast_discipline#controlled_ruin",
+     "tianxia.talent.destruction.blast_shapes",
+     "tianxia.talent.destruction.blast_shapes#calamity_form",
+     "tianxia.talent.destruction.blast_shapes#calamity_pearl",
+     "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray",
+     "tianxia.talent.destruction.blast_shapes#leaping_ruin",
+     "tianxia.talent.destruction.blast_shapes#returning_calamity",
+     "tianxia.talent.destruction.blast_shapes#ruin_crossing_step",
+     "tianxia.talent.destruction.blast_shapes#ruin_tempered_armament",
+     "tianxia.talent.destruction.blast_type_refinements",
+     "tianxia.talent.destruction.blast_type_refinements#ashen_denial",
+     "tianxia.talent.destruction.blast_type_refinements#breaching_proof",
+     "tianxia.talent.destruction.blast_type_refinements#break_the_guard",
+     "tianxia.talent.destruction.blast_type_refinements#hammer_through_the_line",
+     "tianxia.talent.destruction.blast_type_refinements#ruinous_interruption",
+     "tianxia.talent.destruction.blast_types",
+     "tianxia.talent.destruction.blast_types#crushing_break",
+     "tianxia.talent.destruction.blast_types#fracturing_break",
+     "tianxia.talent.destruction.blast_types#scouring_break",
+     "tianxia.talent.destruction.blast_types#staggering_break",
+     "tianxia.talent.destruction.blast_types#withering_break",
+     "tianxia.talent.destruction.calamity_sovereign_incarnation_sovereign_form",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#break_the_formation_anchor",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#calamity_chain_reaction",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#calamity_chain_reaction_collapsing_aftermath",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#calamity_without_mercy",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#catastrophe_engine",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#collapsing_aftermath",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#ruin_that_remembers",
+     "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break",
+     "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#calamity_without_ornament",
+     "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#destructive_domain_court_of_the_last_impact",
+     "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#the_mountain_admits_it_can_break",
+     "tianxia.talent.destruction.destructive_domain_field_of_falling_forms_domain",
+     "tianxia.talent.destruction.heaven_cracking_release_world_ending_line",
+     "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#heaven_cracking_release",
+     "tianxia.talent.destruction.heaven_cracking_release_world_ending_line#world_ending_line",
+     "tianxia.talent.destruction.hollow_calamity",
+     "tianxia.talent.destruction.persistent_blast_shapes",
+     "tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain",
+     "tianxia.talent.destruction.persistent_blast_shapes#calamity_mantle",
+     "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether",
+     "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity",
+     "tianxia.talent.destruction.the_calamity_that_needs_no_element",
+     "tianxia.talent.destruction.the_ruin_underfoot",
+     "tianxia.talent.destruction.unmaking_pressure_blast_type"
+    ],
+    "set": {
+     "weapon_reach": true
+    }
+   }
+  ]
+ },
+ "version.destruction.slow_building_ruin_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
+     "tianxia.talent.destruction.blast_shapes#calamity_form",
+     "tianxia.talent.destruction.blast_shapes#calamity_pearl",
+     "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray",
+     "tianxia.talent.destruction.blast_shapes#leaping_ruin",
+     "tianxia.talent.destruction.blast_shapes#returning_calamity",
+     "tianxia.talent.destruction.blast_shapes#ruin_crossing_step",
+     "tianxia.talent.destruction.blast_type_refinements#hammer_through_the_line",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#calamity_chain_reaction",
+     "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#destructive_domain_court_of_the_last_impact",
+     "tianxia.talent.destruction.destructive_domain_field_of_falling_forms_domain",
+     "tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain",
+     "tianxia.talent.destruction.persistent_blast_shapes#calamity_mantle",
+     "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether",
+     "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity",
+     "tianxia.talent.destruction.the_calamity_that_needs_no_element",
+     "tianxia.talent.destruction.the_ruin_underfoot"
+    ],
+    "set": {
+     "free_half_range": true,
+     "free_without": [
+      "tianxia.talent.destruction.blast_types#crushing_break",
+      "tianxia.talent.destruction.blast_types#fracturing_break",
+      "tianxia.talent.destruction.blast_types#scouring_break",
+      "tianxia.talent.destruction.blast_types#staggering_break",
+      "tianxia.talent.destruction.blast_types#withering_break",
+      "tianxia.talent.destruction.unmaking_pressure_blast_type"
+     ]
+    }
+   },
+   {
+    "of": [
+     "DESTRUCTION_BASE_DEEPEN_THE_CALAMITY"
+    ],
+    "change": {
+     "match": {
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        1,
+        40,
+        2,
+        8
+       ]
+      ]
+     },
+     "set": {
+      "dice_by_cl": [
+       [
+        1,
+        40,
+        4,
+        8
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "DESTRUCTION_BASE_DEEPEN_THE_CALAMITY"
+    ],
+    "change": {
+     "match": {
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        1,
+        40,
+        3,
+        8
+       ]
+      ]
+     },
+     "set": {
+      "dice_by_cl": [
+       [
+        1,
+        40,
+        5,
+        8
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "DESTRUCTION_BASE_DEEPEN_THE_CALAMITY"
+    ],
+    "change": {
+     "match": {
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        1,
+        11,
+        3,
+        8
+       ],
+       [
+        12,
+        13,
+        4,
+        8
+       ],
+       [
+        14,
+        40,
+        5,
+        8
+       ]
+      ]
+     },
+     "set": {
+      "dice_by_cl": [
+       [
+        1,
+        11,
+        5,
+        8
+       ],
+       [
+        12,
+        13,
+        6,
+        8
+       ],
+       [
+        14,
+        40,
+        7,
+        8
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "DESTRUCTION_BASE_DEEPEN_THE_CALAMITY"
+    ],
+    "change": {
+     "match": {
+      "type": "extra_damage",
+      "dice_by_cl": [
+       [
+        1,
+        15,
+        4,
+        8
+       ],
+       [
+        16,
+        17,
+        5,
+        8
+       ],
+       [
+        18,
+        19,
+        6,
+        8
+       ],
+       [
+        20,
+        40,
+        7,
+        8
+       ]
+      ]
+     },
+     "set": {
+      "dice_by_cl": [
+       [
+        1,
+        15,
+        6,
+        8
+       ],
+       [
+        16,
+        17,
+        7,
+        8
+       ],
+       [
+        18,
+        19,
+        8,
+        8
+       ],
+       [
+        20,
+        40,
+        9,
+        8
+       ]
+      ]
+     }
+    }
+   }
+  ],
+  "version": {
+   "without": []
+  }
+ },
+ "version.destruction.siege_bound_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [],
+  "version": {
+   "brings": {
+    "tianxia.talent.destruction.blast_type_refinements#breaching_proof": 5
+   }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "TAL_DESTRUCTION_DESTRUCTIVE_BLAST",
+     "tianxia.talent.destruction.blast_shapes#calamity_form",
+     "tianxia.talent.destruction.blast_shapes#calamity_pearl",
+     "tianxia.talent.destruction.blast_shapes#heaven_piercing_ray",
+     "tianxia.talent.destruction.blast_shapes#leaping_ruin",
+     "tianxia.talent.destruction.blast_shapes#returning_calamity",
+     "tianxia.talent.destruction.blast_shapes#ruin_crossing_step",
+     "tianxia.talent.destruction.blast_type_refinements#hammer_through_the_line",
+     "tianxia.talent.destruction.catastrophe_engine_ruin_that_remembers_tactical_ruin#calamity_chain_reaction",
+     "tianxia.talent.destruction.destructive_domain_court_of_the_last_impact_the_mountain_admits_it_can_break#destructive_domain_court_of_the_last_impact",
+     "tianxia.talent.destruction.destructive_domain_field_of_falling_forms_domain",
+     "tianxia.talent.destruction.persistent_blast_shapes#calamity_curtain",
+     "tianxia.talent.destruction.persistent_blast_shapes#calamity_mantle",
+     "tianxia.talent.destruction.persistent_blast_shapes#ruin_binding_tether",
+     "tianxia.talent.destruction.persistent_blast_shapes#wandering_calamity",
+     "tianxia.talent.destruction.the_calamity_that_needs_no_element",
+     "tianxia.talent.destruction.the_ruin_underfoot"
+    ],
+    "change": {
+     "match": {
+      "type": "damage"
+     },
+     "set": {
+      "dice_for_kind": {
+       "kinds": [
+        "construct",
+        "barrier",
+        "object"
+       ],
+       "add": 2,
+       "otherwise": -1
+      }
+     }
+    }
+   }
+  ]
  }
 }

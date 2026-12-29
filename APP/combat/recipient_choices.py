@@ -38,18 +38,6 @@ def apply(ctx):
 
 
 # Shared rider outcome helpers
-def describe_untyped_roll_mode(ctx: Any, row: dict[str, Any], mode: str) -> str | None:
-    """Missing roll descriptors remain GM text, using printed evidence rather than 'on None'.
-
-    This applies to any incomplete generated roll-mode row; it grants no mode
-    and changes nothing for a row with a real roll descriptor.
-    """
-    if row.get("type") not in ("advantage", "disadvantage") or str(row.get("on") or "").strip():
-        return None
-    evidence = str(row.get("evidence") or "").strip()
-    return evidence or "The rule does not identify the roll affected; the GM must identify it before applying this benefit or penalty."
-
-
 def chosen_area_scale(action: Any, info: dict[str, Any]) -> Any:
     """Seal a selected area's CL size before menus and recipient queries.
 
@@ -390,7 +378,6 @@ def choose_area_recipients(ctx: Any, spec: dict[str, Any]) -> None:
                 and not (row.get("type") == "zone" and not ctx.typed.get("zone_spec"))]
     harmful = [row for row in payloads if classify_effect(row, ignore_self=True) is True]
     # The selector is bookkeeping, not a benefit that admits friendly targets.
-    # A zone row without the native zone_spec also resolves only as a GM note.
     # Mixed/opaque benefits still keep their legal friendly choices. Pure harm
     # offers only creatures eligible for at least one actual harmful payload.
     # Save consequences stay bound to the save's recipients: half damage on

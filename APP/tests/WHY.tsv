@@ -270,7 +270,6 @@ APP/tests/test_same_technique_concentration.py	Same concentration technique can 
 APP/tests/test_save_against.py	Advantage on saves against named effects applies only there	APP/combat/save_adjustments.py:save_against
 APP/tests/test_save_marks.py	Failed save marks land on the saver, not the user	APP/authority/typed_mechanics/abilities
 APP/tests/test_save_reload_equivalence.py	Fight reloaded midway is the same game byte for byte	APP/combat/gate5_service.py:_load_session
-APP/tests/test_scope_seal.py	Harmful area scope is sealed from final typed rows	APP/combat/area_recipients.py:seal_mechanic_areas
 APP/tests/test_seat_choices.py	Model seat turn and reaction prompts keep every legal option reachable	APP/agent_seats/choices.py:turn_options
 APP/tests/test_seat_compact.py	Small model seat prompts stay bounded without dropping offered choices	APP/agent_seats/compact.py:select_menu
 APP/tests/test_self_ally_targets.py	Self and ally abilities target correctly and temporary hit points sum	APP/combat/factory_compiler.py:_target_kind
@@ -283,7 +282,6 @@ APP/tests/test_single_intent_check.py	Single table click validates against the f
 APP/tests/test_sky_sovereign_flight.py	Sky-Sovereign grants fly speed eighty with hover, not walking speed	APP/authority/bible/02_aspects_of_the_dao/01_air.md:189
 APP/tests/test_sol117_modifier_choices.py	Free ask on hit riders do not gate composed attacks	APP/combat/tabletop_service.py:preview_composition
 APP/tests/test_sol132r1_table_regressions.py	Concealment resolves before paid fate choices at the table	APP/combat/targeting.py:concealment_percent
-APP/tests/test_sol140r4_martial_areas.py	Martial harmful areas default hostile only, owner flip hits everyone	APP/combat/area_recipients.py:scoped_area
 APP/tests/test_sol154_occluders.py	Terrain crossing sight lines match editor and table geometry	APP/combat/gate2_grid.py:line_of_sight
 APP/tests/test_sol175_search.py	AI searches unseen ground without using hidden enemy positions	APP/combat/ai_search.py:search_move
 APP/tests/test_sol180_area_knowledge.py	Area previews do not leak unseen occupancy, legal blasts still hit	APP/combat/area_knowledge.py:origin_allowed

@@ -47,7 +47,7 @@ def proficient(rules: Any, choices: dict[str, list[str]]) -> dict[str, list[str]
             held.setdefault(name, []).append(background_id)
     for name in choices.get("origin_skill", []):
         held.setdefault(name, []).append(choices["origin"][0])
-    for path_id in choices["path"]:
+    for path_id in choices.get("path", []):
         for name in choices.get(f"skills:{path_id}", []):
             held.setdefault(name, []).append(path_id)
     return held
@@ -125,7 +125,8 @@ def level_one(rules: Any, draft: dict[str, Any]) -> dict[str, Any]:
         },
         "background_and_origin": {"background_record_id": (choices.get("background") or [None])[0], "origin_record_id": (choices.get("origin") or [None])[0],
                                   "background_talent_record_id": route["canonical_talent_id"] if route else None,
-                                  "background": {"ability_score_change": numbers(choices.get("background_ability", []))}},
+                                  "background": {"ability_score_change": numbers(choices.get("background_ability", [])),
+                                                 "tool_proficiencies": [name for name in held if name not in SKILL_ABILITY]}},
         "equipment": equipment,
         "ability_scores_and_statistics": {
             "abilities": [{"ability": name, "score": scores[name], "modifier": modifiers[name]} for name in ABILITIES],

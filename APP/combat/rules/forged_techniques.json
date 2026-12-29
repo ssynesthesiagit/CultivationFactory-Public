@@ -29,6 +29,8 @@
  "same_deed": {"slowed": "held", "restrained": "held", "grappled": "held", "pinned": "held", "stunned": "stilled", "paralyzed": "stilled", "incapacitated": "stilled", "extra_damage": "damage", "healing": "heal", "temp_hp": "heal", "teleport": "move_self"},
  "default_save": "DEX",
  "augments": {
+  "domain_effect": {"serves": ["hold"], "turn": "By Right of Dominion", "difficult": "hostile", "inside": [{"id": "domain_law", "name": "Law of Stillness", "who": "hostile", "rule": {"no_reactions": true}}], "line": "In your zone or aura, foes cross difficult terrain and cannot take Reactions.", "seen": "Enemies struggle to take a step, too slow to answer."},
+  "conceptual_effect": {"serves": ["finish", "sweep"], "turn": "Beyond the Flesh", "line": "Its damage ignores Resistance and treats Immunity as Resistance.", "seen": "The wound appears even on those no blade could cut."},
   "increased_damage": {"serves": ["close", "finish", "sweep", "answer"], "turn": "With Full Weight", "extra_dice": 1, "default_sides": 8, "line": "One more die of damage.", "seen": "It lands harder than anyone braced for."},
   "extended_range": {"serves": ["finish", "hold", "shelter"], "turn": "Out of the Distance", "multiplier": 2, "line": "It reaches twice as far.", "seen": "Nobody thought it could reach that far."},
   "expanded_area": {"serves": ["close", "sweep", "hold", "shelter"], "turn": "Thrown Wide", "add_ft": 10, "line": "It reaches 10 feet wider.", "seen": "It spreads wider than anyone can run."},
@@ -46,6 +48,10 @@
  },
  "save_for": {"prone": "STR", "grappled": "STR", "restrained": "STR", "pinned": "STR", "frightened": "WIS", "charmed": "WIS", "incapacitated": "WIS", "stunned": "CON", "paralyzed": "CON", "poisoned": "CON", "blinded": "CON", "deafened": "CON", "reaction_denied": "CON", "burning": "DEX"},
  "drawbacks": {
+  "preparation": {"needs": ["prepared"], "line": "Spend your previous turn in place to prepare it.", "seen": "Your feet trace a seal without leaving the spot."},
+  "long_invocation": {"needs": ["unmoved", "hearing"], "line": "Speak the invocation before walking this turn.", "seen": "The chant begins before your first step."},
+  "restricted_environment": {"needs": ["grounded"], "line": "You must stand on firm ground.", "seen": "The ground answers through your heels."},
+  "material_focus": {"needs": ["armed"], "line": "Hold a weapon as the focus.", "seen": "The weapon in your hand hums."},
   "self_damage": {"formula": "pb", "damage_type": "force", "line": "It hurts you a little each time.", "seen": "It takes a little of your own blood along."},
   "backlash": {"missed_by": 5, "formula": "pb", "damage_type": "force", "line": "Miss by 5 or more, and it turns on you.", "seen": "When it misses badly, it comes back to you."},
   "exhausting": {"line": "Each use leaves you with a level of Exhaustion.", "seen": "Afterwards your knees shake."},

@@ -153,7 +153,7 @@
   "bound_footwork": {},
   "bound_balance": {"save_mode": {"DEX": "DISADVANTAGE"}},
   "bound_limb": {},
-  "bound": {"no_dash": true},
+  "bound": {"no_dash": true, "speed_delta": -10, "escape_checks": "DISADVANTAGE"},
   "anchored": {"holds_fast": true, "teleport_save": {"ability": "CHA"}, "save_against": {"mode": "ADVANTAGE", "against": ["prone"]}},
   "tied_together": {"pill_tone": "harmful"},
   "weapon_locked": {"pill_tone": "harmful"},

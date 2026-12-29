@@ -489,23 +489,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6ba68b615bfc06d8be8a5c4d97e7e379defd306e00e1fbed347daa134e65b68b": "hostile",
-     "d615d1ae57b69d95412a2f5121b9bf9d2b9457461b82e487ec73439c917a6429": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -526,12 +510,11 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Dream Seed",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
@@ -542,12 +525,11 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Dream Seed",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_start_of_your_next_turn"
         }
@@ -594,8 +576,7 @@
           "type": "half_damage",
           "applies_to": "target"
          }
-        ],
-        "recipient_text": "Enemies: enemies starting their turn inside save (Wisdom)"
+        ]
        }
       ]
      }
@@ -622,7 +603,8 @@
       },
       "reading": "Allies inside have Resistance to Psychic damage and Advantage on saves against Charmed, Frightened and Dream Sleep."
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "mark",
@@ -1495,7 +1477,6 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
@@ -1538,13 +1519,14 @@
            "duration": "until_start_of_next_turn"
           }
          ],
-         "applies_to": "target"
+         "applies_to": "enemies_in_area"
         }
        ]
       }
      ],
      "inside": []
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1635,13 +1617,12 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "ability": "wis",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
@@ -1700,7 +1681,8 @@
        "reading": "Allies inside gain Advantage on saves against Charmed, Frightened, Dream Sleep and Illusions."
       }
      ]
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ],
   "min_cl": 7
@@ -2277,22 +2259,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "841071605d51c7d297cf3024fc0600a214b13487efaafa9d498933f4a6b7f62f": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": 1,
@@ -2319,7 +2286,8 @@
      "Difficult terrain for enemies",
      "Enemies cannot take Reactions",
      "Enemies have Disadvantage on Wisdom saves"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -2371,11 +2339,10 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "healing",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "flat": 0,
           "formula": "pb",
           "damage_types": [],
@@ -2383,7 +2350,7 @@
          },
          {
           "type": "remove_condition",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "condition": "frightened"
          }
         ],
@@ -2419,10 +2386,8 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
-        "recipient_text": "Enemies entering or starting their turn inside save (Wisdom) or take 8d8 Psychic damage (half on success)",
         "type": "save",
         "applies_to": "enemies_in_area",
         "ability": "WIS",

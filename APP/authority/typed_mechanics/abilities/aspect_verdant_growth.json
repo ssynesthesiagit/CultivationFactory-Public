@@ -627,7 +627,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "target",
+    "applies_to": "creatures_in_area",
     "distance_ft": 5,
     "duration": "one_minute",
     "name": "Living Claim",
@@ -689,22 +689,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 120,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "00ca317d98547eed6e13f66e243c17ac62e61fd11d34688cab937a72921d45e7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 120
   },
   "duration": {
    "amount": 1,
@@ -819,11 +804,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "flat": 10
        }
       ]
@@ -848,22 +832,7 @@
   "area": {
    "shape": "cube",
    "size_ft": 5,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f1c258f918ff7b5ae1f63dc7be91e82622f12c52e57ac44d36e197edd1a2f1a6": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -873,7 +842,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "target",
+    "applies_to": "creatures_in_area",
     "distance_ft": 5,
     "duration": "one_minute",
     "name": "Living Claim",
@@ -929,7 +898,8 @@
        "bark_back"
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -1003,22 +973,7 @@
    "centered_on_self": false,
    "follows_owner": false,
    "shape": "emanation",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b5f9e293b35968b810e193448cd636ea1fd7c9678025c3482d8aef32081d98fe": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "kind": "minutes",
@@ -1585,12 +1540,11 @@
               "enter",
               "start"
              ],
-             "who": "ally",
              "first_entrant": true,
              "effects": [
               {
                "type": "healing",
-               "applies_to": "target",
+               "applies_to": "allies_in_area",
                "dice": {
                 "count": 5,
                 "sides": 10
@@ -1598,7 +1552,7 @@
               },
               {
                "type": "remove_condition",
-               "applies_to": "target",
+               "applies_to": "allies_in_area",
                "condition": "poisoned"
               }
              ]
@@ -1680,22 +1634,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "fd71280d245c567939de48ca9164d37ee66d6a8dd7024d48aca9a1f671604e7e": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1753,7 +1692,8 @@
        "bludgeoning"
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "while_active": [
@@ -1778,7 +1718,7 @@
     "effects": [
      {
       "type": "zone",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "distance_ft": 5,
       "duration": "one_minute",
       "name": "Living Claim",
@@ -2074,22 +2014,7 @@
   "area": {
    "shape": "square",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b1cf211a3c48d92fcb10a167e348fd8fde434fb28f13d2d1400fdf552018e8b5": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -2107,12 +2032,11 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Growth Mark",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         },
@@ -2126,11 +2050,10 @@
        "traverse",
        "leave"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "dice": {
          "count": 2,
          "sides": 6
@@ -2154,7 +2077,8 @@
     }
    },
    {
-    "type": "select_zone_terrain_enemies"
+    "type": "select_zone_terrain_enemies",
+    "applies_to": "area"
    }
   ]
  },
@@ -3054,13 +2978,12 @@
       "on": [
        "created"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "dex",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "damage",

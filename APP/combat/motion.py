@@ -179,6 +179,7 @@ def speed_adjustment(engine: Any, actor: Any, *, replacing_source: str | None = 
     if movement_mode is not None:
         return delta  # keyed rows never borrow WALK-scoped condition adjustments
     delta += sum(int(condition.data.get("speed_delta", 0)) for condition in actor.conditions.values())
+    delta += sum(row.get("speed_delta", 0) for row in typed_executor.condition_rules(actor))
     delta -= 5 * (typed_executor.counted_level(actor) - typed_executor.level(actor))  # its own levels stand in "speed_delta"
     return delta
 
@@ -765,6 +766,8 @@ def _exempt(ctx, row, target):
 def traverse(ctx, row, route, feet, target=None):
     from .movement_paths import resolve
     path, _cost, through = route
+    if row.get("retrace"):
+        ctx.damage_cache.setdefault("outward", [ctx.actor.position]).extend(path[1:])
     target = target if target is not None else ctx.target
     with traits(ctx.engine, ctx.actor, row, through) as crossed:
         spent = resolve(ctx.engine, ctx.actor, path, ctx.source, kind="granted", feet=feet,
@@ -933,9 +936,48 @@ def finish(ctx):
         return
     row, feet, used, target_id = pending
     target = ctx.engine.state.actors.get(target_id)
-    if feet < ctx.engine.grid.square_size_ft:
+    if feet >= ctx.engine.grid.square_size_ft:
+        options = routes(ctx.engine, ctx.actor, row, feet, used)
+        route = choose_route(ctx, row, options, feet, "finish", target)
+        if route is not None:
+            _, crossed = traverse(ctx, row, route, feet, target)
+            used = used | crossed
+    if back := row.get("retrace"):
+        retrace(ctx, row, back, used)
+
+
+def retrace(ctx, row, back, used):
+    """Pay for missed foes after the last leg, then strike them as the return passes them."""
+    from .save_context import pick
+    from .typed_executor import run_effects
+    from .movement_paths import resolve
+
+    engine, actor, pool = ctx.engine, ctx.actor, back["pool"]
+    path = ctx.damage_cache["outward"][::-1]
+    missed = {a.entity_id: a.display_name for a in ctx.damage_cache.get("missed_foes", ()) if a.active}
+    limit = min(len(missed), actor.resources.get(pool, 0))
+    if not limit or actor.position != path[0]:
         return
-    options = routes(ctx.engine, ctx.actor, row, feet, used)
-    route = choose_route(ctx, row, options, feet, "finish", target)
-    if route is not None:
-        traverse(ctx, row, route, feet, target)
+    chosen = pick(engine, actor, "retrace", back["name"], list(missed), labels=missed, subject=actor,
+                  maximum=limit, preferred=list(missed)[:limit], choose="Choose enemies to attack on the way back.")
+    if not chosen:
+        return
+    engine._spend_resource(actor, pool, len(chosen), ctx.source)
+    pending = [engine.state.actors[key] for key in chosen]
+    start = 0
+    with traits(engine, actor, {**row, "without_gain": pool}, used):
+        for i, cell in enumerate(path):
+            if cell in [engine.state.actors[key].position for key in used]:
+                continue
+            here = [foe for foe in pending if engine._distance_actor_to_cell(foe, cell) <= (ctx.action.reach_ft or 5)]
+            if not here and i < len(path) - 1:
+                continue
+            if i > start:
+                resolve(engine, actor, path[start:i+1], ctx.source, kind="granted", feet=2 * engine._effective_speed(actor),
+                        intent=ctx.intent, provokes=False)
+                if actor.position != cell or not actor.active:
+                    break
+                start = i
+            for foe in here:
+                pending.remove(foe)
+                run_effects(ctx.on_hit_context(foe, damage_cache={"delivery": ctx.damage_cache.get("delivery")}), back["effects"])

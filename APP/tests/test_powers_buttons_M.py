@@ -180,3 +180,31 @@ def test_a_charge_that_ends_in_the_technique():
         assert f.e.state.actors[ME].position.x > 3 and (took > 0) == ((foe.x, foe.y) != (6, 6))
         seen.add(took > 0)
     assert True in seen
+
+
+def test_battering_ram_and_living_weapon_use_strength_for_damage(monkeypatch):
+    from tests import h1_support
+    sheet = h1_support.sheet
+
+    def strong(*args, **kwargs):
+        data = sheet(*args, **kwargs)
+        scores = data["ability_scores_and_statistics"]["abilities"]
+        next(a for a in scores if a["ability"] == "STR").update(score=20, modifier=5)
+        return data
+
+    monkeypatch.setattr(h1_support, "sheet", strong)
+    f = Fight(["TAL_BRUTE_LIVING_BATTERING_RAM"], cl=10)
+    again(f)
+    script(f.e, [19, 19, 1, 1, 1, 1, 1])
+    assert lost(f, "Living Battering Ram", FOE) == 3 + 5  # 3d6 + Strength, not INT (+2)
+
+    f = Fight([T + "wrestling.slam_talents_apply_via_establish_work_the_hold#living_weapon"], cl=12)
+    f.ally.team_id = f.foe.team_id
+    f.e.state.current_actor_id = ME
+    ready(f.e)
+    script(f.e, [1] * 12)
+    use(f.e, "Grapple", FOE)
+    script(f.e, [19] + [1] * 20)
+    before = f.ally.current_hp
+    assert lost(f, "Living Weapon: Establish the Hold", FOE) == 3 + 5
+    assert before - f.ally.current_hp == 3 + 5

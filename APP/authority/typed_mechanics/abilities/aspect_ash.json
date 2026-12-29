@@ -49,7 +49,8 @@
     "effects": [
      {
       "type": "linger_area",
-      "record": "ASH_BASE_ASHFALL"
+      "record": "ASH_BASE_ASHFALL",
+      "applies_to": "area"
      }
     ]
    }
@@ -392,22 +393,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "cone",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8e8b2324c4dd2a0e7f88ed3a1d4cbd1589bacd64de24649294fc90ff9cd37529": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "amount": null,
@@ -480,7 +466,8 @@
       "type": "half_damage"
      }
     ],
-    "type": "save"
+    "type": "save",
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -1508,22 +1495,7 @@
    "centered_on_self": false,
    "terrain": [
     "ash terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "973607c06090eaad93d4bf194fba0c1370a5d28b8c4d4cb3f6bec18edad7d461": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "amount": 1,
@@ -1549,7 +1521,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1807,22 +1778,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "33c1a292ea15470d8c2cba5c284b1f024b6108ea9c82ca6be2552d93db401f93": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "amount": 1,
@@ -1848,7 +1804,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1998,7 +1953,8 @@
     }
    },
    {
-    "type": "put_out_lights"
+    "type": "put_out_lights",
+    "applies_to": "area"
    }
   ],
   "min_cl": 17,
@@ -2116,22 +2072,7 @@
    "centered_on_self": true,
    "terrain": [
     "ash terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3c9f1fca59e5782ae097887e815e8705671effb8505424fd472cd522eb209ceb": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "minutes",
@@ -2157,11 +2098,10 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -2658,22 +2598,7 @@
    "centered_on_self": false,
    "terrain": [
     "ash terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ea7d96be889db6c8f05df97262fe704bac99b5fd628bc4366554bd4c416e8454": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "amount": null,
@@ -2747,7 +2672,8 @@
       "applies_to": "target",
       "duration": "until_start_of_your_next_turn"
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    },
    {
     "type": "zone",
@@ -2863,7 +2789,8 @@
      {
       "type": "change_ground",
       "from": "remnant",
-      "squares": 1
+      "squares": 1,
+      "applies_to": "area"
      },
      {
       "type": "state",
@@ -2890,22 +2817,7 @@
     "area": {
      "shape": "square",
      "size_ft": 5,
-     "on_own": "remnant",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "8f5f7ab16890609ba39bb77c8e4e8f32c5d0f48ee933d788f0ffc281f686e4df": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "on_own": "remnant"
     },
     "effects": [
      {
@@ -2959,7 +2871,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -2978,7 +2891,8 @@
      {
       "type": "change_ground",
       "from": "remnant",
-      "squares": 1
+      "squares": 1,
+      "applies_to": "area"
      },
      {
       "type": "temp_hp",
@@ -3002,7 +2916,8 @@
      {
       "type": "change_ground",
       "from": "remnant",
-      "squares": 1
+      "squares": 1,
+      "applies_to": "area"
      },
      {
       "type": "movement",
@@ -3082,13 +2997,12 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "ability": "con",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
@@ -3176,13 +3090,12 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "ability": "con",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
@@ -3273,22 +3186,7 @@
    "centered_on_self": false,
    "terrain": [
     "ash terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5999a8dd634e0115c353026db8caaeb26b9df9e23f263631465deb7cd793b208": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "amount": 1,
@@ -3314,11 +3212,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -3409,8 +3306,7 @@
      }
     ],
     "difficult": "hostile",
-    "obscured": "light",
-    "recipient_text": "- **Enemies:** Cannot Dash, cannot gain Temporary HP, have Disadvantage on Concentration saves, and reduce healing by `2 × PB`"
+    "obscured": "light"
    }
   ],
   "min_cl": 15,

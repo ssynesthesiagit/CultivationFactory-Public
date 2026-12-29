@@ -1332,38 +1332,8 @@
           "label": "Climb at half Speed",
           "effects": [
            {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "monster_shape"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_swim"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_eyes"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_nose"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_venom"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_horns"
-           },
-           {
             "type": "condition",
-            "condition": "monster_shape",
+            "condition": "monster_shape_0",
             "applies_to": "self",
             "duration": "until_long_rest",
             "condition_data": {
@@ -1377,38 +1347,8 @@
           "label": "Swim at half Speed",
           "effects": [
            {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "monster_shape"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_climb"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_eyes"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_nose"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_venom"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_horns"
-           },
-           {
             "type": "condition",
-            "condition": "monster_shape",
+            "condition": "monster_shape_1",
             "applies_to": "self",
             "duration": "until_long_rest",
             "condition_data": {
@@ -1421,41 +1361,6 @@
          {
           "label": "+1 AC without armor",
           "effects": [
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "monster_shape"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_climb"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_swim"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_eyes"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_nose"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_venom"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_horns"
-           },
            {
             "type": "if_target_state",
             "states": [
@@ -1480,36 +1385,6 @@
           "label": "Darkvision 60 feet",
           "effects": [
            {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "monster_shape"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_climb"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_swim"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_nose"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_venom"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_horns"
-           },
-           {
             "type": "state",
             "name": "monster_eyes",
             "label": "Borrow the Monster's Shape: Darkvision 60 feet",
@@ -1529,38 +1404,8 @@
           "label": "Keen Smell",
           "effects": [
            {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "monster_shape"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_climb"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_swim"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_eyes"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_venom"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_horns"
-           },
-           {
             "type": "condition",
-            "condition": "monster_shape",
+            "condition": "monster_shape_4",
             "applies_to": "self",
             "duration": "until_long_rest",
             "condition_data": {
@@ -1578,36 +1423,6 @@
           "label": "Venom glands: Poison damage once per turn",
           "effects": [
            {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "monster_shape"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_climb"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_swim"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_eyes"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_nose"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_horns"
-           },
-           {
             "type": "state",
             "name": "monster_venom",
             "label": "Borrow the Monster's Shape: your proficiency bonus as Poison damage once per turn on a hit",
@@ -1620,36 +1435,6 @@
           "label": "Horns or fangs: a larger unarmed die",
           "effects": [
            {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "monster_shape"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_climb"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_swim"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_eyes"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_nose"
-           },
-           {
-            "type": "remove_condition",
-            "applies_to": "self",
-            "condition": "state.monster_venom"
-           },
-           {
             "type": "state",
             "name": "monster_horns",
             "label": "Borrow the Monster's Shape: your unarmed die is one step larger, up to a d10",
@@ -1660,7 +1445,19 @@
           ]
          }
         ],
-        "allow_decline": true
+        "allow_decline": true,
+        "clear_first": [
+         "monster_shape",
+         "state.monster_swim",
+         "state.monster_eyes",
+         "state.monster_nose",
+         "state.monster_venom",
+         "state.monster_horns",
+         "state.monster_climb",
+         "monster_shape_0",
+         "monster_shape_1",
+         "monster_shape_4"
+        ]
        }
       ]
      }
@@ -2489,22 +2286,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1c6b6d4818610d6d7f1eecfbbbeb67a10eaa007a0473961785189742cfc2ec0d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2539,7 +2321,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2586,11 +2367,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "temp_hp",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "pb"
        }
       ]
@@ -3000,22 +2780,7 @@
   },
   "area": {
    "shape": "cone",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "371017f61b8d84ed33ddc2cd4840365664b07efa7244daec8028583ab9100a17": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "instant",
@@ -3028,7 +2793,6 @@
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Creatures in the cone make Constitution saving throws.",
       "applies_to": "creatures_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
@@ -3089,7 +2853,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -4304,22 +4069,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 120,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8a885669dd2ee20570fb160c413241abfe5416e43898a0d2899d01003ae49a23": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 120
   },
   "duration": {
    "amount": 1,
@@ -4331,7 +4081,6 @@
     "type": "zone",
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "enter",
        "start"
@@ -4339,7 +4088,6 @@
       "effects": [
        {
         "type": "save",
-        "recipient_text": "Enemies that enter or start their turn inside make Wisdom saving throws.",
         "applies_to": "enemies_in_area",
         "ability": "wis",
         "dc": "technique_save_dc",
@@ -4581,7 +4329,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -4596,7 +4345,8 @@
       "flat": 1,
       "resource_id": "resource:named.devoured_essence"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -4634,22 +4384,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 40,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b30eeab4d5f7476903f94cdfa85d7fa8234efa685e05d6cfd185582ea691b07e": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -4666,7 +4401,6 @@
       "effects": [
        {
         "type": "save",
-        "recipient_text": "Enemies save",
         "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
@@ -4748,7 +4482,8 @@
       ]
      }
     ],
-    "per_defeat": []
+    "per_defeat": [],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -5018,5 +4753,66 @@
    }
   ],
   "version": {}
+ },
+ "version.daemonic_cultivation.beast_demon_scripture": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "effects": [
+     {
+      "type": "if_creature_kind",
+      "kinds": [
+       "beast",
+       "monstrosity",
+       "fiend"
+      ],
+      "effects": [
+       {
+        "type": "gain_resource",
+        "resource_id": "resource:named.devoured_essence",
+        "amount": 1,
+        "applies_to": "self"
+       }
+      ]
+     }
+    ],
+    "by": "self"
+   }
+  ],
+  "version": {
+   "brings": {
+    "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape": 1
+   }
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#borrow_the_monster_s_shape",
+     "TAL_DAEMONIC_CULTIVATION_DEVOUR_ESSENCE",
+     "tianxia.talent.daemonic_cultivation.bloodless_devouring_borrow_the_monster_s_shape_black_merit_smile#bloodless_devouring"
+    ],
+    "change": {
+     "match": {
+      "type": "choose_effects",
+      "name": "Borrow the Monster's Shape"
+     },
+     "set": {
+      "count": 2
+     }
+    }
+   }
+  ]
  }
 }

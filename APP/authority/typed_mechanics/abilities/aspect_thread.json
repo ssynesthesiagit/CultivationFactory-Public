@@ -1701,7 +1701,8 @@
        "reach_ft": 5,
        "stays": true
       },
-      "triggers": []
+      "triggers": [],
+      "applies_to": "area"
      }
     ]
    },
@@ -1725,7 +1726,8 @@
        "reach_ft": 5,
        "stays": true
       },
-      "triggers": []
+      "triggers": [],
+      "applies_to": "area"
      }
     ],
     "cost": [
@@ -1868,22 +1870,7 @@
    "shape": "wall",
    "size_ft": 30,
    "thick_ft": 5,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e196b33a39a00628d78ed226325ea82db6b7034e85839a216cfce193035710a7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -1893,7 +1880,7 @@
   "effects": [
    {
     "type": "zone",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "duration": "minutes",
     "difficult": "hostile",
     "triggers": [
@@ -1901,7 +1888,6 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "with_reaction",
@@ -1972,7 +1958,8 @@
            }
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -2983,22 +2970,7 @@
   "area": {
    "shape": "square",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "22e737e2e79c6ee2f89f8030be925ad08fb58a1ae739ea5b94c6b304b3dd7b97": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3014,7 +2986,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3059,29 +3030,15 @@
     "sections": {
      "ac": "save_dc",
      "hp": 1
-    }
+    },
+    "applies_to": "enemies_in_area"
    }
   ],
   "options": [
    {
     "area": {
      "shape": "square",
-     "size_ft": 15,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "22e737e2e79c6ee2f89f8030be925ad08fb58a1ae739ea5b94c6b304b3dd7b97": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 15
     },
     "effects": [
      {
@@ -3092,7 +3049,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
@@ -3137,7 +3093,8 @@
       "sections": {
        "ac": "save_dc",
        "hp": 1
-      }
+      },
+      "applies_to": "enemies_in_area"
      }
     ],
     "label": "15-foot square"
@@ -3145,22 +3102,7 @@
    {
     "area": {
      "shape": "sphere",
-     "size_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "22e737e2e79c6ee2f89f8030be925ad08fb58a1ae739ea5b94c6b304b3dd7b97": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 10
     },
     "effects": [
      {
@@ -3171,7 +3113,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
@@ -3216,7 +3157,8 @@
       "sections": {
        "ac": "save_dc",
        "hp": 1
-      }
+      },
+      "applies_to": "enemies_in_area"
      }
     ],
     "label": "10-foot radius"
@@ -3716,22 +3658,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7efc324f635056405043bdcb4c57bebfd4046a32b93775a4538b7d5d6341295c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3812,7 +3739,8 @@
     ]
    },
    {
-    "type": "zone"
+    "type": "zone",
+    "applies_to": "area"
    }
   ],
   "tags": [
@@ -4147,22 +4075,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "eafb7388ccb2f20916af97cc3ee07ae34867e955a9f949197e23f7ed5cfec3b9": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -4243,7 +4156,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "options": [
@@ -4279,12 +4193,11 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "requires_mark": "Thread Line",
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "dice": {
            "count": 4,
            "sides": 10
@@ -4298,7 +4211,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -4335,12 +4249,11 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "requires_mark": "Thread Line",
         "effects": [
          {
           "type": "damage",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "dice": {
            "count": 4,
            "sides": 10
@@ -4354,7 +4267,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      }
     ]
    }
@@ -4639,7 +4553,7 @@
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "dex",
         "dc": "technique_save_dc",
         "on_fail": [

@@ -162,3 +162,34 @@ def test_a_core_answers_with_what_serves_best(monkeypatch):
     before = kiln.pool("stamina")
     kiln._give(h1.ME, {"type": "gain_resource", "applies_to": "self", "resource_id": "cp", "flat": 1})
     assert kiln.pool("stamina") == before + 1
+
+
+def test_holding_two_captives_withholds_the_crabs_movement_until_release(monkeypatch):
+    from combat import movement_budget, movement_explanations
+    monkeypatch.setattr(h1, 'sheet', lambda animal, **_: creatures.sheet({'animal': animal, 'core': 'base'}))
+    e = h1.duel('crab_citizen', ally_mids='crab_citizen')
+    crab = e.state.actors[h1.ME]
+    foes = [a for a in e.state.actors.values() if a is not crab]
+    for foe in foes:
+        e._apply_condition(foe, 'condition:typed.grappled', 'test', h1.ME, expires_on=None)
+    crab.movement_remaining_ft = 0
+    movement_budget.start_turn(e, crab)
+    assert e._effective_speed(crab) == 0
+    assert 'Double Ledger' in str(movement_explanations.describer(e, h1.ME)(None))
+    for foe in foes:
+        e._remove_condition(foe, 'condition:typed.grappled', 'test')
+    assert crab.movement_remaining_ft == e._effective_speed(crab) == 30
+
+
+def test_a_ghost_is_both_a_ghost_and_undead(monkeypatch):
+    monkeypatch.setattr(h1, 'sheet', lambda animal, **_: creatures.sheet({'animal': animal, 'core': 'base'}))
+    assert set(h1.duel('hungry_ghost').state.actors[h1.ME].creature_types) == {'Ghost', 'Undead'}
+
+
+def test_give_strength_needs_a_hit_point_to_give(monkeypatch):
+    monkeypatch.setattr(h1, 'sheet', lambda animal, **_: creatures.sheet({'animal': animal, 'core': 'base'}))
+    e = h1.duel('ananta_naga', ally_mids='crab_citizen')
+    e.state.actors[h1.ALLY].current_hp -= 4
+    for hp in (2, 1):
+        e.state.actors[h1.ME].current_hp = hp
+        assert any(c.display_name == 'Give Strength' for c in e.legal_candidates()) == (hp > 1)

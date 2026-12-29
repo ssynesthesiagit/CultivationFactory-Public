@@ -42,6 +42,14 @@
      }
     ]
    }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "AIR_BASE_GATHER_CURRENT"
+    ],
+    "plus_range_ft": -10
+   }
   ]
  },
  "synergy.body.ash": {
@@ -4191,22 +4199,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9a0965a2cb87632dfa35359148e6b265587cd5ecc0937457b0e3b142377a79ab": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "kind": "instant",
@@ -4218,12 +4211,14 @@
     "type": "move_to_aim",
     "distance_ft": 120,
     "radius_ft": 20,
-    "chosen_after_arrival": true
+    "chosen_after_arrival": true,
+    "applies_to": "area"
    },
    {
     "type": "rider_choose_area_recipients",
     "perceived_only_for_automatic": true,
-    "after_arrival": true
+    "after_arrival": true,
+    "applies_to": "area"
    },
    {
     "type": "spend_pool_scaled",
@@ -4236,13 +4231,13 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
       "on_fail": [
        {
         "type": "damage",
-        "applies_to": "creatures_in_area",
+        "applies_to": "target",
         "dice": {
          "count": 8,
          "count_formula": null,
@@ -4324,7 +4319,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "resistance",
@@ -4351,7 +4347,8 @@
      "count": 4,
      "sides": 8
     },
-    "damage_type": "force"
+    "damage_type": "force",
+    "applies_to": "area"
    }
   ]
  },
@@ -5094,7 +5091,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -5481,22 +5478,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "23fc83bdc1fc100526b2fa3d2895436731027a3a29a2edeb6daa4fb147c38258": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "until_start_of_next_turn",
@@ -5506,7 +5488,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -6178,22 +6160,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 10,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "0be996cde1839753aa5f7bbba576bd5caa87d60e56f5274efc860983116f92ec": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -6215,7 +6182,8 @@
     "attacks": {
      "group": "staff"
     },
-    "state": "heavenly_staff_barrier"
+    "state": "heavenly_staff_barrier",
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -6236,14 +6204,15 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
-        "type": "opportunity_attack"
+        "type": "opportunity_attack",
+        "applies_to": "enemies_in_area"
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -6306,7 +6275,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -6324,7 +6294,8 @@
       "becomes": 0,
       "duration": "until_end_of_turn"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "options": []
@@ -13542,7 +13513,8 @@
     "at_least": {
      "count": 34,
      "sides": 10
-    }
+    },
+    "applies_to": "area"
    }
   ],
   "options": []
@@ -13805,21 +13777,6 @@
    "centered_on_self": false,
    "size_ft_by_size": {
     "Huge": 40
-   },
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "da698c83e95b0407d9a3e7160c7f4c72285f97f014152f460cdff8b6e987172e": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
    }
   },
   "duration": {
@@ -13830,7 +13787,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -14295,22 +14252,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 10,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "8d67810b16d180963f191c44126b08415b7e249231f29934cdd6350178c13872": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -14344,7 +14286,6 @@
     ],
     "triggers": [
      {
-      "who": "ally",
       "on": [
        "enter",
        "start"
@@ -14353,13 +14294,12 @@
       "effects": [
        {
         "type": "temp_hp",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "pb"
        }
       ]
      },
      {
-      "who": "hostile",
       "on": [
        "start"
       ],
@@ -14428,7 +14368,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -16333,7 +16274,7 @@
             "type": "forced_movement",
             "applies_to": "target",
             "distance_ft": 20,
-            "direction": "perpendicular",
+            "direction": "rotate",
             "on_collision": [
              {
               "type": "damage",
@@ -16716,24 +16657,7 @@
   },
   "area": {
    "shape": "cylinder",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1ffad2439d827f9b92a7e707a7398422084f7b972813150269b32161a89fd8a0": "hostile",
-     "b48d2728b4f98b3734591a51f7e257af27de9e9fad9137dc9bdaf134ca4853f3": "hostile",
-     "5d635685695039f0c5ac3cea404747294895c24e6c0cee1387c51f572e65ad28": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "kind": "minutes",
@@ -16759,7 +16683,8 @@
       }
      }
     ],
-    "name": "Heaven-Binding Prison"
+    "name": "Heaven-Binding Prison",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "save",
@@ -16814,7 +16739,8 @@
      "POISON",
      "PSYCHIC"
     ],
-    "creation_kind": "anchor"
+    "creation_kind": "anchor",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -16838,7 +16764,8 @@
     "on": "enemy",
     "condition": "restrained",
     "subject": "prison_tether",
-    "name": "Prison Tether loosens"
+    "name": "Prison Tether loosens",
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -17144,7 +17071,7 @@
           "type": "save",
           "ability": "dex",
           "dc": "technique_save_dc",
-          "applies_to": "creatures_in_area",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "damage",
@@ -17165,7 +17092,8 @@
           ]
          }
         ],
-        "second_aim_at": 3
+        "second_aim_at": 3,
+        "applies_to": "enemies_in_area"
        }
       ],
       "needs": "distinct 2 resource:named.devoured_essence"
@@ -17624,22 +17552,7 @@
      "shape": "line",
      "size_ft": 30,
      "width_ft": 5,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "2506ac2b9a5f5db74e8963705534a7c0287a814b9b9624d80e62950385b57934": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "range": {
      "kind": "self"
@@ -17649,7 +17562,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -17745,22 +17658,7 @@
      "shape": "line",
      "size_ft": 30,
      "width_ft": 5,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "e50bfec57f61cc63fab4b821d3bee5da549b16d689b0f90e533bcbcc69c2ac9d": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "range": {
      "kind": "self"
@@ -17770,7 +17668,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -17867,22 +17765,7 @@
      "shape": "line",
      "size_ft": 30,
      "width_ft": 5,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "dc01cd712e06a668ffd4366b5457744ba313b30da8645a27a8965f4c4977c2d1": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "range": {
      "kind": "self"
@@ -17892,7 +17775,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -18857,22 +18740,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "51b5893c5e278a6efc004f5226f8fdd0e1a0878bca30a9966eae7f7d1e909cf7": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant",
@@ -18948,7 +18816,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -29172,23 +29041,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 10,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "bb534cbb64cd46f4d2eb2d3e8de0fd7f28b7b369cc37c783ff082ecd2bc715bb": "hostile",
-     "d9d0be02aa66c690296462b9c8a129256870b98c1b44bb2f0b4943452b1eea52": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -29205,7 +29058,8 @@
     "unarmed_types": [
      "force",
      "slashing"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "applies_to": "self",
@@ -29214,7 +29068,7 @@
     "type": "ac_bonus"
    },
    {
-    "applies_to": "target",
+    "applies_to": "enemies_in_area",
     "damage_types": [
      "force",
      "slashing"
@@ -29244,7 +29098,8 @@
     "kind": "reach_bonus",
     "label": "Sword Saint Incarnation",
     "state": "sword_saint_incarnation",
-    "type": "path_passive"
+    "type": "path_passive",
+    "applies_to": "area"
    },
    {
     "duration": "one_minute",
@@ -29322,11 +29177,11 @@
       "on": [
        "enter",
        "start"
-      ],
-      "who": "hostile"
+      ]
      }
     ],
-    "type": "zone"
+    "type": "zone",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "general_flight",
@@ -30777,7 +30632,7 @@
   "effects": [
    {
     "type": "on_event",
-    "event": "attacked",
+    "event": "strike_settled",
     "effects": [
      {
       "type": "attack",
@@ -30843,7 +30698,8 @@
          "of": "tianxia.subpath.body.mantis_style.feature.joint_lock",
          "free": true
         }
-       ]
+       ],
+       "after_trade": "modifier"
       }
      ]
     }
@@ -31181,22 +31037,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b4143a7cc1babdcbb81bc6ae1400a5e349b6372dd48baa9c40145c6b6f188c80": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "kind": "instant",
@@ -31208,16 +31049,18 @@
     "type": "move_to_aim",
     "distance_ft": 60,
     "radius_ft": 15,
-    "chosen_after_arrival": true
+    "chosen_after_arrival": true,
+    "applies_to": "area"
    },
    {
     "type": "rider_choose_area_recipients",
     "perceived_only_for_automatic": true,
-    "after_arrival": true
+    "after_arrival": true,
+    "applies_to": "area"
    },
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "on_fail": [
      {
@@ -31289,23 +31132,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 10,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "65a0297308ea4edb9811569bde61dd4af1bb5ca9a66c6bf3888938b999c8f30d": "hostile",
-     "77b209ed20f3c05a6a7e1ecb51382b5d466c9f3235762a14e2369e8384e9ccf4": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -31332,7 +31159,8 @@
      "force",
      "radiant"
     ],
-    "anchored": true
+    "anchored": true,
+    "applies_to": "area"
    },
    {
     "type": "resistance",
@@ -31356,11 +31184,12 @@
    {
     "type": "zone",
     "follows_owner": true,
-    "difficult": "hostile"
+    "difficult": "hostile",
+    "applies_to": "area"
    },
    {
     "type": "extra_damage",
-    "applies_to": "target",
+    "applies_to": "enemies_in_area",
     "dice": {
      "count": 4,
      "sides": 8
@@ -31469,7 +31298,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -32069,23 +31899,7 @@
    "shape": "cone",
    "size_ft": 30,
    "centered_on_self": false,
-   "recipients": "hostile",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c793252a7d267fe1eb411e9aed784312826a37b5d4bca38714369d0383d3c3ea": "hostile",
-     "41a31288b4e6a6ea479fa2cda104988e75b19f11518512963260281326078f81": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "recipients": "hostile"
   },
   "duration": {
    "kind": "instant",
@@ -32095,7 +31909,7 @@
   "effects": [
    {
     "type": "if_bloodied",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "effects": [
      {
       "type": "disadvantage",
@@ -33932,22 +33746,7 @@
    "size_ft": 120,
    "width_ft": 15,
    "centered_on_self": true,
-   "to_aim": true,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a4d6c6da4da949618c0b83424b806b39913f6f7f5cfa12bcbfeaed51ac4298d3": "all"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "to_aim": true
   },
   "duration": {
    "kind": "instant",
@@ -34016,7 +33815,7 @@
       ]
      }
     ],
-    "recipient_text": "Each creature whose space the line crosses or that is within 5 feet of it makes a Dexterity saving throw"
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "move_to_aim",
@@ -34031,7 +33830,8 @@
        "force"
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -34415,7 +34215,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -34603,22 +34403,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ffe6c7e77e478211a1c0ef9cccf323fe59a1f98cfb42146f150c47b199f9bf45": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -34636,7 +34421,7 @@
    },
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "on_fail": [
      {
@@ -34700,22 +34485,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ae3d8296e9e9a3ff4477d07a53adc227f83a26fe1d43df895031dd5f8786ae77": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -34725,7 +34495,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "con",
     "on_fail": [
      {
@@ -34905,7 +34675,7 @@
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "dex",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -34960,23 +34730,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 10,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e161d64b21e0d1aa4ab86ff6f51fedf2bd2200235059878bac9afe63f034729d": "hostile",
-     "2067e44eda065d0b68c5e8c58980e31e872f91d0aee835f7dde67dc8a23016c7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -34989,7 +34743,8 @@
     "name": "ryujin_ascendant_form",
     "label": "Ryūjin Ascendant Form",
     "duration": "one_minute",
-    "effect_kind": "transformation"
+    "effect_kind": "transformation",
+    "applies_to": "area"
    },
    {
     "type": "general_flight",
@@ -35004,7 +34759,8 @@
    {
     "type": "size_change",
     "size": "Large",
-    "duration": "one_minute"
+    "duration": "one_minute",
+    "applies_to": "area"
    },
    {
     "type": "immunity",
@@ -35028,22 +34784,21 @@
     "feet": 5,
     "attacks": "unarmed",
     "state": "ryujin_ascendant_form",
-    "label": "Ryūjin Ascendant Form"
+    "label": "Ryūjin Ascendant Form",
+    "applies_to": "area"
    },
    {
     "type": "zone",
     "follows_owner": true,
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "start"
       ],
       "effects": [
        {
-        "recipient_text": "A hostile creature that starts its turn within 10 feet makes a Constitution saving throw.",
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "on_fail": [
          {
@@ -35062,11 +34817,12 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "extra_damage",
-    "applies_to": "target",
+    "applies_to": "enemies_in_area",
     "dice": {
      "count": 3,
      "sides": 6
@@ -35115,7 +34871,7 @@
       "type": "save",
       "ability": "dex",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -35230,22 +34986,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 5,
-   "landing": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "fac40c8c1f796a9786ab85c16196f57a72c5bbc576164325fdc45ff50890c11d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": true,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "landing": true
   },
   "duration": {
    "kind": "instant",
@@ -35371,7 +35112,7 @@
               "effects": [
                {
                 "type": "save",
-                "applies_to": "target",
+                "applies_to": "enemies_in_area",
                 "ability": "con",
                 "disadvantage_if_marked": "Ride the Fork",
                 "dc": "technique_save_dc",
@@ -40228,7 +39969,7 @@
             "type": "save",
             "ability": "dex",
             "dc": "technique_save_dc",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "damage",
@@ -40440,23 +40181,7 @@
    "size_ft": 120,
    "width_ft": 15,
    "centered_on_self": true,
-   "to_aim": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9f58183d55568d74d1d23e040607c658ebfd2f63c236bf130d326a4d960447c6": "hostile",
-     "1591d0ece81b9b93ae47d31936fad082f32fc1d5f548713ca099a72c78b3dc0e": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "to_aim": true
   },
   "duration": {
    "kind": "instant",
@@ -40503,11 +40228,12 @@
    {
     "type": "rider_choose_area_recipients",
     "after_arrival": true,
-    "count": "pb"
+    "count": "pb",
+    "applies_to": "area"
    },
    {
     "type": "attack",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "attack_kind": "cultivation_melee",
     "strike_with": "weapon",
     "count": 1,
@@ -40588,7 +40314,8 @@
       "applies_to": "target",
       "condition": "heaven_divided_cut"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -40761,22 +40488,7 @@
    "shape": "line",
    "size_ft": 30,
    "width_ft": 5,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6da1dd348a7c499779c5751b36f41bf623864113fc1e63547d174222d76fd362": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": null,
@@ -40860,7 +40572,8 @@
       "on": "",
       "duration": "instant"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "rider_step",
@@ -41051,22 +40764,7 @@
    "shape": "cone",
    "size_ft": 20,
    "centered_on_self": false,
-   "recipients": "hostile",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "fbf76c213937dab99f41a6d41a1b1345b166cfecab19b9dc1b2ced90c0412edd": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "recipients": "hostile"
   },
   "duration": {
    "kind": "instant",
@@ -41609,11 +41307,10 @@
         "on": [
          "created"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "ability": "dex",
           "dc": "technique_save_dc",
           "on_fail": [
@@ -41692,22 +41389,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "27c1c335a4b873864248a8747cde86fdeec8f139d9b2c8ed1a167cbf6304c23b": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "instant"
@@ -41718,7 +41400,8 @@
     "name": "Yokozuna Presence",
     "duration": "until_start_of_your_next_turn",
     "follows_owner": true,
-    "difficult": "hostile"
+    "difficult": "hostile",
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -42914,22 +42597,7 @@
   "area": {
    "shape": "line",
    "size_ft": 300,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7ef4a554dc6e9a7ea3b4c473616515daf9233cf3a341fa1b320499b89a75168d": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -42988,14 +42656,16 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "ignore_resistance",
     "damage_types": [
      "piercing",
      "force"
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "ignores_cover": true
@@ -43022,22 +42692,7 @@
    "shape": "line",
    "size_ft": 120,
    "width_ft": 5,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e9d8a607ccfcb6397afe76364e68a3d261a36788d753d278db33a6c538074e43": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": null,
@@ -43117,7 +42772,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "replaces_attack": 1
@@ -43911,7 +43567,7 @@
       "type": "save",
       "ability": "con",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -44051,7 +43707,7 @@
               "type": "save",
               "ability": "con",
               "dc": "technique_save_dc",
-              "applies_to": "target",
+              "applies_to": "enemies_in_area",
               "on_fail": [
                {
                 "type": "damage",
@@ -45878,7 +45534,8 @@
            }
           ]
          }
-        ]
+        ],
+        "applies_to": "area"
        }
       ]
      }
@@ -46077,7 +45734,7 @@
       "type": "save",
       "ability": "wis",
       "dc": "technique_save_dc",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "on_fail": [
        {
         "type": "damage",
@@ -47915,7 +47572,8 @@
     "immune": [
      "POISON",
      "PSYCHIC"
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -48082,13 +47740,61 @@
      {
       "type": "teleport",
       "applies_to": "target",
-      "where": "Guarded Threshold",
-      "distance_ft": "any"
+      "distance_ft": "any",
+      "beside_center": "Guarded Threshold",
+      "chooser": "target",
+      "optional": true,
+      "other": true
      }
     ]
    }
   ],
-  "options": []
+  "options": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.subpath.body.vermilion_gate_guardian_body.feature.guardian_at_the_gate"
+    ],
+    "change": {
+     "match": {
+      "kind": "moved",
+      "crosses": "guarded threshold"
+     },
+     "set": {
+      "where": {
+       "by": "enemy"
+      },
+      "range_ft": null
+     }
+    },
+    "rows": {
+     "forced_movement": {
+      "direction": "toward_area",
+      "area": "Guarded Threshold",
+      "other": true
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.subpath.body.vermilion_gate_guardian_body.feature.guardian_at_the_gate"
+    ],
+    "change": {
+     "match": {
+      "type": "attack",
+      "attack_kind": "melee"
+     },
+     "before": [
+      {
+       "type": "origin_choice",
+       "area": "Guarded Threshold",
+       "anywhere": true,
+       "only": true
+      }
+     ]
+    }
+   }
+  ]
  },
  "tianxia.subpath.body.vermilion_gate_guardian_body.feature.threshold_between_worlds": {
   "activation": {
@@ -49050,23 +48756,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 10,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5817fc8925695038ad68d8a86eb2a18c69125d82ce3855120fe0f17b26f35cdd": "hostile",
-     "0b44abef0742cf8f57ce6dd526781479a99b134069567be8af1f77d7d9a1ae29": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -49089,7 +48779,8 @@
       "prone",
       "teleported"
      ]
-    }
+    },
+    "applies_to": "area"
    },
    {
     "type": "size_change",
@@ -49160,7 +48851,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -49177,7 +48869,8 @@
     "straight_ft": 20,
     "limit": "once_per_turn",
     "once_group": "world_bearing_elephant_king:charge",
-    "while": "world_bearing_elephant_king"
+    "while": "world_bearing_elephant_king",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -49230,7 +48923,8 @@
     "limit": "once_per_turn_per_target",
     "once_group": "world_bearing_elephant_king:trample",
     "straight_ft": 20,
-    "while": "world_bearing_elephant_king"
+    "while": "world_bearing_elephant_king",
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -50570,22 +50264,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": true,
-    "chosen": false,
-    "payload_scopes": {
-     "ec889505060cc8ce79e79e4952bb2bf8ee445943602e81bbeee807c4e9008101": "other_creatures"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "amount": null,
@@ -50597,14 +50276,13 @@
    {
     "type": "save",
     "exclude_self": true,
-    "recipient_text": "The aspect is centered on you and affects each other creature in the area once. You are not a target. Allies are affected unless another feature protects them.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
      {
       "type": "damage",
-      "applies_to": "creatures_in_area",
+      "applies_to": "target",
       "dice": {
        "count": 6,
        "sides": 6
@@ -50616,14 +50294,14 @@
      },
      {
       "type": "condition",
-      "applies_to": "creatures_in_area",
+      "applies_to": "target",
       "condition": "prone"
      }
     ],
     "on_success": [
      {
       "type": "half_damage",
-      "applies_to": "creatures_in_area",
+      "applies_to": "target",
       "damage_types": [
        "bludgeoning",
        "force"

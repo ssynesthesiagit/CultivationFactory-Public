@@ -43,6 +43,7 @@ from typing import Any, Callable, Iterable, Literal
 
 from .relation_models import opposed
 from . import senses, damage_context, joined_areas, object_interaction, traps, concentration, zone_sources
+from .area_recipients import trigger_who
 from .terrain_patches import create_patch, terrain_triggers as ground_triggers
 from .gate2_runtime_models import ActorState, Position, ZoneState
 from rule_files import rule_json
@@ -50,8 +51,6 @@ from .read_queries import enumeration_cache, pure, read_frame, shared_query
 from .shot_geometry import sight_action
 from .effect_cover import stats
 from .spatial_areas import surface_recipient, uses_shape, zone_contains
-from .area_recipients import delayed_area_context
-from .effect_harm import classify_effect
 from .zone_subjects import allowed
 from .space import point
 from .event_filters import touches, _in_state
@@ -192,6 +191,39 @@ def wall_plan(actor: ActorState) -> list[tuple[int, int]]:
     bends; "Wall point", combat/effect_cover.py)."""
     row = next((condition for condition in actor.conditions.values() if condition.condition_id == WALL_PLAN), None)
     return [tuple(point) for point in ((row.data or {}).get("points") or [])] if row is not None else []
+
+
+def divide_wall(ctx, field, rule):
+    """Lay the surviving length in separate straight runs, all inside the same field."""
+    from .needle import cell_id
+    from .save_context import pick
+
+    for wall in owned(ctx.engine, ctx.actor, rule["wall"]):
+        cells = {cell_id(p): p for p in field.affected_cells}
+        laid = []
+        for part in range(rule["parts"]):
+            left = len(wall.affected_cells) - len(laid)
+            if not left or not cells:
+                break
+            start = pick(ctx.engine, ctx.actor, "wall_start", rule["wall"], list(cells), subject=ctx.actor)
+            if not start:
+                break
+            a = cells[start[0]]
+            runs = {}
+            for key, b in cells.items():
+                dx, dy = abs(a.x - b.x), abs(a.y - b.y)
+                if max(dx, dy) >= left or dx and dy and dx != dy:
+                    continue
+                way = [a.model_copy(update={"x": x, "y": y}) for x, y in ctx.engine.grid.ray_cells(a, b)]
+                if way and all(cell_id(p) in cells for p in way):
+                    runs[key] = way
+            end, = pick(ctx.engine, ctx.actor, "wall_end", rule["wall"], list(runs), subject=ctx.actor,
+                        preferred=[max(runs, key=lambda k: len(runs[k]))], optional=False)
+            for p in runs[end]:
+                laid.append(cells.pop(cell_id(p)))
+        if laid:
+            reshape(ctx.engine, wall, cells=laid)
+            sync_walls(ctx.engine)
 
 
 def clear_wall_plan(engine: Any, actor: ActorState, source: str) -> None:
@@ -499,6 +531,27 @@ def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> Zon
     if ctx.damage_cache.get(key):
         return None
     ctx.damage_cache[key] = True
+    if lift := spec.get("lift"):
+        from .needle import cell_id
+        from .save_context import pick
+        from .effect_cover import open_panel
+
+        terrain = owned(engine, actor, lift["terrain"])
+        cells = {cell_id(p): p for area in terrain for p in area.affected_cells
+                 if engine._distance_actor_to_cell(actor, p) <= lift["range_ft"]}
+        limit = min(len(cells), lift["count"])
+        if not limit:
+            return None
+        selected = pick(engine, actor, "lift", spec["name"], list(cells), subject=actor,
+                        maximum=limit, preferred=list(cells)[:limit], optional=False)
+        made = None
+        for key in selected:
+            cell = cells[key]
+            for area in terrain:
+                if cell in area.affected_cells:
+                    open_panel(engine, area, (cell,))
+            made = _create(ctx, {**spec, "cells": [cell]}, cell)
+        return made
     if spec.get("count"):  # "create up to three": each is laid down in turn
         made = [zone for _ in range(int(spec["count"])) if (cell := _asked_place(ctx, spec)) and (zone := _create(ctx, spec, cell))]
         return made[0] if made else None
@@ -628,6 +681,17 @@ def _create(ctx: Any, spec: dict[str, Any], center: Position) -> ZoneState | Non
     if anchored is not None:
         zone = anchored
     from .borrowed_abilities import ready_casts
+    for trigger in zone.trigger_profile["triggers"]:
+        packet = trigger.get("effects")
+        if packet and not trigger.get("who"):
+            # Bind the common scope once. The packet runs on one entrant, not a second area.
+            trigger["who"] = trigger_who(packet)
+            scopes = {row.get("applies_to") for row in packet}
+            if scopes == {"other_creatures_in_area"}:
+                trigger["exclude_owner"] = True
+            if len(scopes) == 1 and scopes <= {"enemies_in_area", "allies_in_area", "creatures_in_area", "other_creatures_in_area"}:
+                for row in packet:
+                    row.pop("applies_to", None)
     ready_casts(ctx, zone.trigger_profile["triggers"])
     if name := (wall or {}).get("release_prepared"):
         from .borrowed_abilities import prepared_actions, _pick
@@ -971,27 +1035,20 @@ def shaped_spec(engine: Any, actor: Any, spec: dict[str, Any], *, free=None) -> 
             "inside": [*(spec.get("inside") or []), *[rule for row in rows for rule in row.get("inside") or []]]}, need
 
 
-def prospective_effects(engine: Any, zone: ZoneState, creature: ActorState) -> list[tuple[dict[str, Any], list[dict[str, Any]]]]:
+def prospective_effects(engine: Any, zone: ZoneState, creature: ActorState) -> list[list[dict[str, Any]]]:
     """Pure applicable delayed effect groups for area-safety placement risk.
 
     Use runtime immunity, ownership and per-trigger recipient gates. Each
     group represents a possible exposure, not every future turn summed.
 
-    Every group is returned as ``(trigger_or_rule, effects)`` so a caller reads
-    the reviewed roster of the rule that produced the packet (its ``roster`` key,
-    see ``_applies``/``roster_scope``). ``_applies`` filters triggers, so the
-    surviving groups cannot be lined up against the profile's trigger list by
-    position: a misaligned pairing would scope one trigger's packet by another
-    trigger's roster. The move-through rule is a group of its own and is never
-    dropped from the list.
     """
     if not subject_allowed(engine, zone, creature):
         return []
-    groups = [(trigger, trigger.get('effects') or []) for trigger in zone.trigger_profile.get('triggers') or []
+    groups = [trigger.get('effects') or [] for trigger in zone.trigger_profile.get('triggers') or []
               if _applies(engine, zone, creature, trigger)]
     rule = zone.trigger_profile.get('move_through')
     if rule and _applies(engine, zone, creature, rule):
-        groups.append((rule, _through_effects(rule)))
+        groups.append(_through_effects(rule))
     return groups
 
 
@@ -1797,8 +1854,6 @@ def delayed_area_effect_context(engine: Any, zone: ZoneState, creature: ActorSta
     from . import typed_executor
     # An area carried by the creature the caster entered still acts outside that body.
     carried = zone.trigger_profile.get("anchor_id")
-    # The recipient policy in typed["area"] is not the geometry of this
-    # delayed activation. Save checkpoints must recheck the actual zone.
     return typed_executor.Context(engine, owner, action, intent, typed, [creature], creature,
                                   {"_potency_used": True, "_delayed_zone": zone},
                                   effect_resolution="stored_consequence" if carried and carried == typed_executor.host_of(owner) else "ordinary")
@@ -1860,9 +1915,10 @@ def _run_trigger(engine: Any, zone: ZoneState, creature: ActorState, trigger: di
     typed = {"effects": copy.deepcopy(trigger.get("effects") or []), "numbers": dict(zone.trigger_profile.get("numbers") or {}),
              "weapon": None, "duration": {"kind": "instant"}, "source": trigger.get("id") or zone.source_definition_id,
              "_area_centre": (zone.center.x, zone.center.y)}  # "pulled 10 feet toward the center" (typed_executor._push)
+    for effect in typed["effects"]:
+        effect.setdefault("applies_to", "target")
     from .area_safety import weakened
     weakened(engine, zone, typed["effects"])
-    typed.update(delayed_area_context(engine, zone, typed["effects"], who=trigger.get("roster")))
     payload = {"zone_id": zone.zone_id, "trigger": trigger.get("name"), "moment": moment}
     if zone.owner_id == MAP_OWNER and moment in {"enter", "start"}:
         # Map zones are derived from the sealed battlefield, so persist only their usage record.
@@ -1930,27 +1986,7 @@ def _area_action(zone: ZoneState, owner: ActorState | None) -> Any:
 
 
 def _applies(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[str, Any], *, default_who="hostile") -> bool:
-    """Shared trigger/continuous recipients, owner harm policy and eligibility veto.
-
-    Triggers default to foes; continuous rules default to everyone. Benefits and
-    unclassified rules retain their saved roster. Owner overrides never bypass
-    zone_recipient_allowed, zone_subject_allowed or talent immunity.
-    """
-    # General owner/data recipient seam for delayed area harm. Mixed packets
-    # keep their original roster; their leaf effects use the transient context.
-    # Only a hazard packet that is delivered (a trigger, or a move-through rule
-    # carrying its own effects) takes the area's harm roster. A continuous
-    # "inside" row states its own roster and is not a delivery: Pure Darkness's
-    # hearing clause applies to everyone inside, its maker included, however
-    # hostile the area's damage trigger is.
-    # A trigger whose roster the reviewed data declares keeps it: the roster is
-    # its own key ("roster"), not the derived "who" policy above. The seam fills
-    # in a packet whose recipients are unscoped, it does not replace an explicit
-    # "any"/"ally" roster with the enemies-only default (Turbulent
-    # Field's reviewed "who": "any" was narrowed to hostile, so neither
-    # teammates nor the Field's own owner could trigger it). A compiler-derived
-    # "who" (for example its enemies-only fallback) is only eligibility policy,
-    # so a printed "each creature" packet still reaches everyone.
+    """Check the trigger or continuous rule’s roster and eligibility requirements."""
     if trigger.get("within_ft") and max(abs(creature.position.x - zone.center.x), abs(creature.position.y - zone.center.y)) * 5 > trigger["within_ft"]:
         return False  # a smaller area inside this one (World as Canvas's 20-foot Binding Zone)
     if trigger.get("from_severity") and severity(engine, zone, creature) < trigger["from_severity"]:
@@ -1959,37 +1995,7 @@ def _applies(engine: Any, zone: ZoneState, creature: ActorState, trigger: dict[s
         owner = engine.state.actors.get(zone.owner_id)  # missing from what a fighter knows while its owner is out of sight
         if owner is None or not _in_state(engine, owner, creature, trigger["is"]):
             return False
-    declared = trigger.get("roster")
-    who = declared or trigger.get("who") or default_who
-    effects = trigger.get("effects") or []
-    # A reviewed roster names who may take the packet, but an owner ruling
-    # (area_recipient_overrides) outranks it, exactly as scoped_area applies
-    # the ruling before the roster for the packet's own recipients.
-    if effects:
-        harmful_packet = all(classify_effect(row, ignore_self=True, source_id=zone.source_definition_id) is True for row in effects)
-        # Only a harmful packet takes the area's harm roster. A benefit-only
-        # trigger declared for allies keeps its own roster: the area's printed
-        # "each creature" harm scope is permission for its harm, not for a
-        # healing row, so reading it here would widen a benefit to enemies.
-        context = delayed_area_context(engine, zone, effects, who=declared) if harmful_packet else None
-        if context:
-            scope = context["area"].get("harmful_recipient_override", context["area"].get("harmful_recipients"))
-            if scope == "all":
-                who = "any"
-            elif scope == "hostile" or declared is None:
-                who = "hostile"
-    elif classify_effect(trigger, source_id=zone.source_definition_id) is True:
-        # A harmful continuous "inside" row states its own roster, but an owner
-        # ruling on the area still outranks it, exactly as it outranks the row's
-        # own packet when the ruling narrows or widens who the harm reaches.
-        # Only an actual ruling changes this row's eligibility: a benefit or an
-        # unclassified row keeps its saved roster untouched.
-        context = delayed_area_context(engine, zone, [trigger])
-        if context:
-            from .area_recipient_rules import recipient_override
-            ruling = recipient_override(context.get("area_recipient_context") or {})
-            if ruling:
-                who = "any" if ruling["recipients"] == "everyone" else "hostile"
+    who = trigger.get("who") or (trigger_who(trigger["effects"]) if trigger.get("effects") else default_who)
     if who == "self":  # "you", in your own area
         return creature.entity_id == zone.owner_id and allowed(engine, zone, creature, trigger)
     return (who == "any" or (allied_to if who == "ally" else hostile_to)(engine, zone, creature)) and allowed(engine, zone, creature, trigger)
@@ -2626,9 +2632,6 @@ def on_moved(engine: Any, mover: ActorState, start: Position, end: Position, *, 
         if rule and not forced and intersects and (rule.get("who") == "any" or hostile_to(engine, zone, mover)) \
                 and crossed and allowed(engine, zone, mover, rule):
             _run(engine, zone, mover, {"id": f"{zone.zone_id}:move_through", "name": "moving through the terrain",
-                 # A reviewed roster on the rule scopes this delivery exactly as a
-                 # trigger's does, so area-risk previews and execution agree.
-                 **({"roster": str(rule["roster"]).strip().lower()} if rule.get("roster") else {}),
                  "effects": _through_effects(rule)},
                  "move_through")
     _sync_geometry(engine, mover, finalize=finalize)

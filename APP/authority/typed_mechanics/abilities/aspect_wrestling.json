@@ -1928,7 +1928,7 @@
            "count": 2,
            "sides": 6
           },
-          "formula": "key_ability_modifier",
+          "formula": "self_mod_str",
           "damage_types": [
            "bludgeoning"
           ]
@@ -1969,7 +1969,7 @@
              "count": 2,
              "sides": 6
             },
-            "formula": "key_ability_modifier",
+            "formula": "self_mod_str",
             "damage_types": [
              "bludgeoning"
             ]

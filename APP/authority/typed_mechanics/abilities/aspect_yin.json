@@ -2943,22 +2943,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "587f59278446041600eb1890f2a22b09f50de8fd8179a58fd9dcdda62dc92fd3": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "amount": 1,
@@ -2991,7 +2976,8 @@
        "label": "The veil closes around it: Heavily Obscured"
       }
      }
-    ]
+    ],
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -3015,24 +3001,7 @@
   "area": {
    "centered_on_self": true,
    "shape": "emanation",
-   "size_ft": 30,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d3a1e0472931c032da53c7591cc9431472762e7db5ffd65973088ae785fca062": "hostile",
-     "785e1fa7b6c1004af396b9539763bb8b4d1641d6fb1abb7d6af5bcf42ccaa24d": "hostile",
-     "382f7a0274a7636219a570134a3523b60fa6fbd40305ea843e160e51f18de5e9": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 30
   },
   "duration": {
    "amount": 1,
@@ -3069,7 +3038,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_marked",
@@ -3093,7 +3061,8 @@
           "flat": -10,
           "duration": "until_start_of_next_turn"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -3118,7 +3087,8 @@
       }
      }
     ],
-    "once_group": "waning_return.mark"
+    "once_group": "waning_return.mark",
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "on_event",
@@ -3138,7 +3108,8 @@
       }
      }
     ],
-    "once_group": "waning_return.mark"
+    "once_group": "waning_return.mark",
+    "applies_to": "creatures_in_area"
    }
   ]
  },

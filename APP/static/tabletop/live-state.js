@@ -57,6 +57,7 @@ export function liveActor(actor, {state, matchId, manual, sheet = null, draft = 
   // The chosen augment combination stands in for its ability (alias_of). A header listed before its choices were checked can
   // be one the server already refuses.
   const offered = own ? [...own.actions.flatMap(group => [group.source_definition_id, group.alias_of]).filter(Boolean).map(source => `act:${source}`), ...drafted,
+    ...rows.flatMap(entry => (entry.modifiers || []).filter(row => row.candidate_id).map(row => row.button_id)),
     ...(own.end_turn ? ["turn:end"] : [])].filter(key => !reasons[key]) : [];
   // In an Assisted turn the server ranks the abilities (source:<ability>) and their targets (<candidate>).
   const ability = ranked => own.actions.find(group => ranked === `source:${group.source_definition_id}` || group.options?.some(option => option.candidate_id === ranked));

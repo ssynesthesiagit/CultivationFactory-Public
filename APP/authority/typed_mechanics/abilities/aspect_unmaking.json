@@ -867,22 +867,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a4030d9d092b0b0884ded254bdb16694a8c0994e3ef2df2bdcb580b101cdfa01": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -898,12 +883,10 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "Enemies entering/starting turn make a Con save",
-        "applies_to": "creatures_in_area",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "on_fail": [
          {
@@ -969,7 +952,8 @@
        ]
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "options": []
@@ -1025,7 +1009,8 @@
       "failed_damage": {
        "count": 4,
        "sides": 10
-      }
+      },
+      "applies_to": "area"
      }
     ]
    },
@@ -1274,25 +1259,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "b37532d46f81c4bc724cc06633255c7635d32e5b238c3f9539876b0655096c84": "hostile",
-     "73c534a6cb0d8cae24be745f12c8d6a05e0ee5542b8e565c3bfa25b2e06048e1": "hostile",
-     "6dcfdc27e2738d1e5625a3375eba4f70a7248fde7cb78e5be5d0a5132a3df102": "hostile",
-     "e18a321bcc1f636a23e9db3714f55db57ce862f1220e6fcf204fe2354ea206ec": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1309,7 +1276,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_target_state",
@@ -1349,7 +1315,8 @@
            }
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      },
@@ -1357,11 +1324,10 @@
       "on": [
        "technique"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -1393,7 +1359,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -1418,7 +1385,8 @@
       ],
       "on_hit_bonus": null
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -1436,7 +1404,8 @@
       "applies_to": "target",
       "expires_on": "END_OF_CURRENT_TURN"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -1493,7 +1462,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "options": [],
@@ -1525,22 +1495,7 @@
    "shape": "line",
    "size_ft": 300,
    "centered_on_self": false,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "38ea653280061a9e4ce179b57502477f6558a5be2fa9586a3698d5a871db6960": "all"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -1550,7 +1505,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Each creature in the line makes a Dexterity saving throw.",
     "applies_to": "creatures_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -2235,22 +2189,7 @@
   "area": {
    "shape": "line",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e28a150c9012ede236b9f1c8682d51d47e8406649a9481e0ac1f3f0634c693e1": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -2260,7 +2199,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "flat": 0,
     "formula": "none",
     "damage_types": [],
@@ -2328,7 +2267,8 @@
    },
    {
     "type": "overdraw_rule",
-    "targets": "one_failed_save"
+    "targets": "one_failed_save",
+    "applies_to": "area"
    }
   ],
   "options": []
@@ -2501,22 +2441,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 60,
-   "evidence": "60-foot cone",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "0fed1d6ff4d0e38ad76fb176a7e932803caa0c4073004b41d578b1915a6c5735": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "evidence": "60-foot cone"
   },
   "duration": {
    "kind": "instant"
@@ -2541,7 +2466,7 @@
       "effects": [
        {
         "type": "save",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
         "on_fail": [
@@ -2581,7 +2506,8 @@
       "resource_id": "cp",
       "amount": 10
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "options": []
@@ -3549,22 +3475,7 @@
    "shape": "line",
    "size_ft": 60,
    "centered_on_self": false,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "368160bd1e115b8250c98b1c83245cc8a51ca2c7655770b6628cf043df7916cf": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "kind": "instant",
@@ -3574,7 +3485,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "flat": 0,
     "formula": "none",
     "damage_types": [],
@@ -3649,7 +3560,8 @@
    {
     "type": "overdraw_rule",
     "targets": "every_failed_save",
-    "then_backlash": true
+    "then_backlash": true,
+    "applies_to": "area"
    }
   ],
   "options": []

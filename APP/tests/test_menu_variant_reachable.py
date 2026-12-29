@@ -11,7 +11,7 @@ from agent_seats.runner import SeatRunner
 from combat import embedding_rank, menu_rank
 from combat.critical_attacks import modifier_index, variant_replaced
 from combat.placement_menu import query as placement_query
-from tests.hunt36_support import LEFT, RIGHT, fight, turn, send
+from tests.hunt36_support import LEFT, RIGHT, fight, turn
 
 
 @pytest.mark.parametrize("mode,owned", [
@@ -30,13 +30,10 @@ def test_all_legal_candidates_reachable_in_table_and_seat_pages(tmp_path, monkey
     # Exact paid variants are reachable when their owning rider is enabled.
     # A disabled rider must not silently reappear through a paid variant.
     engine = combat._load_session(mid).engine
-    toggles = [a.source_definition_id for a in engine.action_catalog.values()
-               if a.owner_id == LEFT and (a.parameters.get("attack_modifier_setting") or {}).get("field") == "on"]
+    from tests.hunt36_support import save_choices, toggle_sources
+    toggles = toggle_sources(table, mid)
     assert toggles
-    for source in toggles:
-        engine = combat._load_session(mid).engine
-        send(combat, table, mid, next(c.candidate_id for c in engine.legal_candidates()
-                                    if c.source_definition_id == source))
+    save_choices(table, mid, LEFT, toggles)
     engine = combat._load_session(mid).engine
     native_sources = {c.source_definition_id for c in engine.legal_candidates()}
     # Table menus issue lazy square pickers; compare the same complete query

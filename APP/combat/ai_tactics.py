@@ -73,6 +73,15 @@ def _found(engine, actor, action, rows, foes):
 
     found = {}
     for row in rows:
+        if row.get("from") and row.get("to") == row["from"] and row["from"][0].startswith("mark:"):
+            # A line joining marks has zero search radius. Use the same best aim as the choice.
+            from .extra_targets import _aimed_shape
+            from .typed_executor import Context
+
+            bodies = [engine.state.actors[foe.entity_id] for foe in foes]
+            inside, _ = _aimed_shape(Context(engine, actor, action, None, {}, []), row, actor, preview=bodies)
+            found.update(dict.fromkeys(foe.entity_id for foe in foes if inside(foe.position)))
+            continue
         feet = feet_from_user(engine, actor, action, row)
         near = sorted((_distance(actor.position, foe.position), foe.entity_id) for foe in foes if fits(engine, actor, engine.state.actors[foe.entity_id], row))
         within = [foe for away, foe in near if (away <= feet if feet else ASKS & row.keys())]
@@ -90,7 +99,7 @@ def _one_hostile(value):
         return [found for row in value for found in (_one_hostile(row["effects"]) if _picks_enemies(row) else [_one_hostile(row)])]
     if isinstance(value, dict):
         return {key: ("target" if key == "applies_to" and item in
-                      ("creatures_in_area", "enemies_in_area") else _one_hostile(item))
+                      ("creatures_in_area", "other_creatures_in_area", "enemies_in_area", "chosen_enemies_in_area") else _one_hostile(item))
                 for key, item in value.items()}
     return value
 
@@ -477,6 +486,18 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
         rows = (engine.action_catalog[aid].parameters.get("typed") or {}).get("effects")
         if info["control"] and rows and all(_ends_this_turn(row) for row in rows):
             info.update({"setup": True, "this_turn": True} if strikes - {info["economy"]} else {"control": 0, "too_late": True})
+    # A release delivers the already aimed technique, not an empty self action.
+    for aid, info in actions.items():
+        for row in (engine.action_catalog[aid].parameters.get("typed") or {}).get("effects") or ():
+            if row.get("type") != "release_delayed" or not row.get("state"):
+                continue
+            for held in actor.conditions.values():
+                if held.condition_id == "condition:typed.state." + row["state"] and held.source_definition_id in actions:
+                    targets = [foe.entity_id for foe in foes if foe.entity_id in held.data["targets"]]
+                    if targets:
+                        original = actions[held.source_definition_id]
+                        info.update({k: original[k] for k in ("damage", "control", "attack", "hit_percent", "attack_bonus", "save", "half", "elements") if k in original})
+                        info["finds"] = targets
     active = {c.source_definition_id for c in actor.conditions.values()}
     active.update(m.source_definition_id for m in actor.modifiers.values() if not m.consumed)
     if actor.concentration:
@@ -742,8 +763,16 @@ def note_free_setting(engine: Any, actor: Any, action: Any, candidate: Any, inte
     """
     if getattr(engine, "_activation_stored_intent", None) != getattr(intent, "intent_id", None):
         return
-    if _is_free_setting(action):
+    if _free_switch(action):
+        actor.turn_flags["ai_switch:" + candidate.source_definition_id] = 1
+    elif _is_free_setting(action):
         actor.turn_flags[setting_history_key(candidate)] = 1
+
+
+def _free_switch(action):
+    return (action and action.economy == "NONE" and action.target_kind == "SELF" and not action.costs
+            and any(row.get("type") == "state" and row.get("ends")
+                    for row in _effects((action.parameters.get("typed") or {}).get("effects", ()))))
 
 
 def _is_free_setting(action: Any) -> bool:
@@ -775,7 +804,8 @@ def reset_setting_history(engine: Any, event_type: str, kwargs: dict[str, Any]) 
 
 def free_setting_metadata(actor: Any, candidate: Any, action: Any) -> dict[str, int]:
     """AI-only projection of its own declaration history; never removes a choice."""
-    if _is_free_setting(action) and actor.turn_flags.get(setting_history_key(candidate)):
+    if actor.turn_flags.get("ai_switch:" + candidate.source_definition_id) or (
+            _is_free_setting(action) and actor.turn_flags.get(setting_history_key(candidate))):
         return {"ai_repeated_setting": 1}
     return {}
 

@@ -124,3 +124,17 @@ def test_overdrive_lends_attunement_but_not_possession():
     f.e.state.round_number += 10
     turn_started(f.e, f.me)
     assert not available() and suppressed(f.e, ME, 'wondrous.1', 'refinement')
+
+
+def test_paired_resonance_needs_two_mark_families_and_never_grants_a_spendable_second_mark():
+    from combat import typed_executor as ex
+    from tests.foundation_fight import FOE, script
+
+    known = ['tianxia.talent.qiweaving.paired_resonance_harmonic', 'TAL_SHADOW_SECOND_SILHOUETTE']
+    for paired in (False, True):
+        f = Fight(known + (['TAL_FORCE_IMPACT'] if paired else []), cl=20, qi=20)
+        script(f.e, [20] * 15)
+        f.me_uses('Second Silhouette: Unwilling Creature', FOE)
+        assert ex.bears_mark(f.foe, ME, 'Shadow Mark')
+        assert not ex.bears_mark(f.foe, ME, 'Pressure Anchor')
+        assert ex._bore_mark(None, f.foe, ME, 'Pressure Anchor') == paired

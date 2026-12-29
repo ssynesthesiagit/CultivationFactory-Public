@@ -2736,23 +2736,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "112fef4f8801bebe3390bf040a4451b333fdb88b175f420dc935ae4c48fa4965": "hostile",
-     "7f5658a31a28459335640db43015bbbd0a76c21294d4b04a195a802b84bf797c": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "amount": null,
@@ -2836,7 +2820,7 @@
        }
       ],
       "on_miss": [],
-      "applies_to": "creatures_in_area"
+      "applies_to": "other_creatures_in_area"
      }
     ]
    },
@@ -2929,7 +2913,7 @@
     "effects": [
      {
       "type": "if_creature_kind",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "kinds": [
        "fiend",
        "undead",
@@ -3227,12 +3211,11 @@
       "on": [
        "enter"
       ],
-      "who": "ally",
       "once_per_creature": true,
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "dice": {
          "count": 6,
          "sides": 10

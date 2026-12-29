@@ -91,13 +91,13 @@
          "enter",
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "prepare_next_jump",
           "feet": 10,
           "consent": true,
-          "label": "Air Current: Lift"
+          "label": "Air Current: Lift",
+          "applies_to": "allies_in_area"
          }
         ]
        }
@@ -137,22 +137,7 @@
        40,
        20
       ]
-     ],
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "8bceb43b2a357f3f38004a269e25098a98e227901cec28c6d10a7d8900563324": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": true,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     ]
     },
     "effects": [
      {
@@ -170,13 +155,12 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "directed_forced_movement",
@@ -236,7 +220,8 @@
       "check": {
        "name": "Air Check"
       },
-      "until": "start_of_your_next_turn"
+      "until": "start_of_your_next_turn",
+      "applies_to": "area"
      }
     ]
    },
@@ -282,7 +267,8 @@
        "small"
       ],
       "distance_ft": 20,
-      "within_ft": 20
+      "within_ft": 20,
+      "applies_to": "area"
      }
     ]
    },
@@ -1018,13 +1004,13 @@
             "enter",
             "start"
            ],
-           "who": "ally",
            "effects": [
             {
              "type": "prepare_next_jump",
              "feet": 10,
              "consent": true,
-             "label": "Air Current: Lift"
+             "label": "Air Current: Lift",
+             "applies_to": "allies_in_area"
             }
            ]
           }
@@ -1087,13 +1073,12 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "save",
              "ability": "str",
              "dc": "technique_save_dc",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "on_fail": [
               {
                "type": "directed_forced_movement",
@@ -1159,7 +1144,8 @@
          "check": {
           "name": "Air Check"
          },
-         "until": "start_of_your_next_turn"
+         "until": "start_of_your_next_turn",
+         "applies_to": "area"
         }
        ]
       },
@@ -1210,7 +1196,8 @@
           "small"
          ],
          "distance_ft": 20,
-         "within_ft": 20
+         "within_ft": 20,
+         "applies_to": "area"
         }
        ]
       },
@@ -1779,13 +1766,13 @@
            "enter",
            "start"
           ],
-          "who": "ally",
           "effects": [
            {
             "type": "prepare_next_jump",
             "feet": 10,
             "consent": true,
-            "label": "Air Current: Lift"
+            "label": "Air Current: Lift",
+            "applies_to": "allies_in_area"
            }
           ]
          }
@@ -1848,13 +1835,12 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "save",
             "ability": "str",
             "dc": "technique_save_dc",
-            "applies_to": "target",
+            "applies_to": "enemies_in_area",
             "on_fail": [
              {
               "type": "directed_forced_movement",
@@ -1919,7 +1905,8 @@
         "check": {
          "name": "Air Check"
         },
-        "until": "start_of_your_next_turn"
+        "until": "start_of_your_next_turn",
+        "applies_to": "area"
        }
       ]
      },
@@ -1970,7 +1957,8 @@
          "small"
         ],
         "distance_ft": 20,
-        "within_ft": 20
+        "within_ft": 20,
+        "applies_to": "area"
        }
       ]
      },
@@ -2545,22 +2533,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "sphere",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c0779df7d856aae8dc062bb1eddd1d159344a79e4bd8ffc5a86ddd2e1ba0edf2": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "amount": 1,
@@ -2586,7 +2559,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2772,7 +2744,8 @@
         "check": {
          "name": "Air Check"
         },
-        "until": "start_of_your_next_turn"
+        "until": "start_of_your_next_turn",
+        "applies_to": "area"
        }
       ]
      }
@@ -2950,22 +2923,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 40,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9da92680d6dfdaee43c6af41ffd135a32df2d9d2cb04ea26738b38c6edc48092": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3005,13 +2963,12 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "str",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -3187,23 +3144,7 @@
   "area": {
    "shape": "cylinder",
    "size_ft": 20,
-   "height_ft": 50,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2c924e245095f29f175087fbebef6b9def31930fdc772b1a5dacf13547d98ef4": "hostile",
-     "9bfc465088eb1b1e85fe914b605bf50ce87cc5957e56b9c709f71da8471547e2": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "height_ft": 50
   },
   "duration": {
    "amount": 1,
@@ -3294,7 +3235,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3393,22 +3333,7 @@
   "area": {
    "shape": "cylinder",
    "size_ft": 15,
-   "height_ft": 40,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1fdd7a87613d1a47bd399786c41813cfb9605406377719f9c7a67a96674dd381": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "height_ft": 40
   },
   "duration": {
    "amount": null,
@@ -3419,8 +3344,7 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Creatures in the area make a Strength saving throw.",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "str",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3775,9 +3699,10 @@
        "who": "self",
        "effects": [
         {
-         "type": "free_feet",
-         "applies_to": "target",
-         "quiet": 10
+         "type": "movement",
+         "applies_to": "self",
+         "distance_ft": 10,
+         "no_opportunity_attacks": true
         }
        ],
        "per_round": true
@@ -4157,22 +4082,7 @@
    "centered_on_self": false,
    "shape": "line",
    "size_ft": 300,
-   "width_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ee5ad18e47075b082242c8b839618a534032feb4392bf2e51153ce2101f0657c": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "width_ft": 15
   },
   "duration": {
    "amount": null,
@@ -4183,7 +4093,7 @@
   "effects": [
    {
     "ability": "dex",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "dc": "technique_save_dc",
     "on_fail": [
      {
@@ -4265,7 +4175,6 @@
       "type": "forced_movement"
      }
     ],
-    "recipient_text": "Creatures in the line make a Dexterity saving throw.",
     "type": "save"
    }
   ],
@@ -4289,22 +4198,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 120,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3ffd1cc3904839eb6111b7fd5d0d5a50e38ef718da09f1f47e56cf7637790729": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -4744,22 +4638,7 @@
   "area": {
    "shape": "line",
    "size_ft": 120,
-   "width_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "4601d43ef5e052428a883907a719ec8890ff96325b68908cfd58acdb8f6c35a9": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 10
   },
   "duration": {
    "amount": 10,
@@ -4782,7 +4661,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -4874,22 +4752,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "739de243040abe3f2ce5a46eea2a0a5457dcd5176343313e6391414897a07d0c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": 1,
@@ -4926,7 +4789,6 @@
     },
     "triggers": [
      {
-      "who": "hostile",
       "on": [
        "enter",
        "start"
@@ -4977,7 +4839,8 @@
           "type": "half_damage",
           "applies_to": "creatures_in_area"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -5048,7 +4911,7 @@
            "type": "save",
            "ability": "dex",
            "dc": "technique_save_dc",
-           "applies_to": "target",
+           "applies_to": "enemies_in_area",
            "on_fail": [
             {
              "type": "condition",
@@ -5231,22 +5094,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "346730c701fccbac37a3208c7655666c0b8196f2009089d3368077468ac8c48b": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "until_end_of_turn"
@@ -5305,21 +5153,7 @@
    "shape": "cylinder",
    "size_ft": 15,
    "height_ft": 40,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a3b9af05f485699a0873713d65a1de292b019663ff1a4ebe2630991d6a9d37a7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "include_self": true
   },
   "duration": {
    "amount": 1,
@@ -5343,7 +5177,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -5433,11 +5266,10 @@
        "on": [
         "enter"
        ],
-       "who": "ally",
        "effects": [
         {
          "type": "rider_step",
-         "applies_to": "target",
+         "applies_to": "allies_in_area",
          "distance_ft": 15,
          "distance_by_cl": [
           [
@@ -5686,7 +5518,6 @@
        "enter",
        "cross"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",

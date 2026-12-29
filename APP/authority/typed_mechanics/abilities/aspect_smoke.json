@@ -366,7 +366,7 @@
      {
       "type": "mark",
       "mark": "Smoke Trace",
-      "applies_to": "target",
+      "applies_to": "other_creatures_in_area",
       "duration": {
        "kind": "until_end_of_your_next_turn"
       }
@@ -417,12 +417,11 @@
        "on": [
         "leave"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "mark",
          "mark": "Smoke Trace",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "duration": {
           "kind": "until_end_of_your_next_turn"
          }
@@ -2197,24 +2196,7 @@
   "area": {
    "shape": "cube",
    "size_ft": 20,
-   "blocks": 3,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "46d4123325466e1b744406d9c33607ff23f2dbbc74b54de2427192de59e1c257": "hostile",
-     "43ea14c3f33bb30dfc8de4d1196c972963a03bb38bcb79ff926b1e7fbdad9f10": "hostile",
-     "f302876e4b8ed742f0ee05a7d7bbc6b62fa667d968577e10e855a9b4fbf2d87a": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "blocks": 3
   },
   "duration": {
    "kind": "minutes",
@@ -2234,7 +2216,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2307,7 +2288,8 @@
     "range_from_user": true,
     "range_ft": 1000,
     "sight": false,
-    "choice_name": "One more Smoke Trace"
+    "choice_name": "One more Smoke Trace",
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "on_event",
@@ -2335,7 +2317,8 @@
      }
     ],
     "by": "self",
-    "while": "smoke_domain"
+    "while": "smoke_domain",
+    "applies_to": "creatures_in_area"
    }
   ]
  },

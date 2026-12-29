@@ -134,6 +134,8 @@ class RoofGeometry:
         if a[2] == b[2]:
             return False
         low, high = sorted((a[2] * 5, b[2] * 5))
+        if not any(low < height <= high for height in self.walk_heights):
+            return False
         anchors = product({a[0], b[0]}, {a[1], b[1]})
         horizontal = {cell for x, y in anchors
                       for cell in (footprint.occupied_cells((x, y)) if footprint is not None else ((x, y),))}

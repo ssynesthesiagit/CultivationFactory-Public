@@ -168,3 +168,12 @@ def test_dune_sovereign_s_mercy(sand, hp):
         press(f, next(b for b in buttons(f) if b.startswith(at)), None)
     f.foe_hits(f.me.current_hp + 5)
     assert f.me.current_hp == hp
+
+
+def test_dawn_physician_quick_cleanse_ends_charm_not_blindness():
+    f = Fight(["insight.dawn-physician", T + "radiance.dawnmark_scripture_purifying_radiance#purifying_radiance"], qi=30)
+    for condition in ("blinded", "charmed"):
+        f.save(ALLY, "CON", success=False, condition=condition)
+    press(f, "Purifying Radiance: Cleanse as a Bonus Action (once per scene)", ALLY, dice=(20,))
+    assert not has(f.ally, "charmed") and has(f.ally, "blinded")
+    assert f.me.action_available and not f.me.bonus_action_available

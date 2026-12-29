@@ -1799,22 +1799,7 @@
      40,
      60
     ]
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "0bcd5e039182ab47d9648efda4e29d49d377759622921abd8a9089b507fa58c2": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "amount": null,
@@ -1826,7 +1811,8 @@
    {
     "type": "rider_choose_area_recipients",
     "automatic_side": "ENEMY",
-    "automatic_perceived_only": true
+    "automatic_perceived_only": true,
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -2016,11 +2002,13 @@
     ],
     "save_categories": [
      "spirit_feature"
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "origin_choice",
-    "summon": "soul_fragment"
+    "summon": "soul_fragment",
+    "applies_to": "area"
    }
   ],
   "min_cl": 5
@@ -6073,23 +6061,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 40,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d04b4f82ca3c2653e31e1fcd5145864d9ed7022e35538ca3b7f43953409ded5a": "hostile",
-     "acd860c0af5576127d11d9019cb9c2443eef4bfa7f9e5b1bc6a7348f187f6d42": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": true,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -6133,11 +6105,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "movement",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "mode": "move",
         "distance_ft": 5,
         "no_opportunity_attacks": true,
@@ -6197,7 +6168,8 @@
     ],
     "below": 10,
     "limit": "once_per_round",
-    "each_target": true
+    "each_target": true,
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -6214,7 +6186,8 @@
      }
     ],
     "limit": "once_per_round",
-    "once_group": "procession_of_the_black_river.1"
+    "once_group": "procession_of_the_black_river.1",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -6232,7 +6205,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "answers": [
@@ -7580,13 +7554,12 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "save",
           "ability": "cha",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "on_fail": [
            {
             "type": "loop_back",
@@ -8542,22 +8515,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3a2b359c945510275e2f63a7322d7512520d612d800416a200d3aaf81102f881": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "special",
@@ -8586,7 +8544,8 @@
       "applies_to": "target",
       "formula": "5*pb"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -8741,7 +8700,8 @@
       ],
       "sight": false
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -8761,7 +8721,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "while_active": [
@@ -9141,22 +9102,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f6235c94384d552744873f6cdd8a4b656b7c7634400593295a9f20f484390bd5": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": true,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "special",
@@ -9288,7 +9234,8 @@
      }
     ],
     "limit": "once_per_round",
-    "once_group": "all_eyes_open.1"
+    "once_group": "all_eyes_open.1",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -9304,7 +9251,8 @@
        "psychic"
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -9326,7 +9274,8 @@
       "type": "end_areas",
       "own": "all eyes open"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "while_active": [
@@ -9383,7 +9332,6 @@
           "on": [
            "enter"
           ],
-          "who": "hostile",
           "effects": [
            {
             "type": "if_marked",
@@ -9487,7 +9435,8 @@
                }
               ]
              }
-            ]
+            ],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -10462,12 +10411,14 @@
      }
     ],
     "limit": "once_per_turn",
-    "once_group": "witness_note.1"
+    "once_group": "witness_note.1",
+    "applies_to": "area"
    },
    {
     "type": "zone",
     "name": "Threshold Notation",
-    "at_once": "pb"
+    "at_once": "pb",
+    "applies_to": "area"
    }
   ],
   "modifier": {
@@ -10571,7 +10522,7 @@
         "type": "rider_step",
         "applies_to": "self",
         "distance_ft": 10,
-        "no_oa": true,
+        "no_oa_from_target": true,
         "label": "Approach: a spiritual step",
         "way": "approached"
        }
@@ -10608,7 +10559,7 @@
         "type": "rider_step",
         "applies_to": "self",
         "distance_ft": 10,
-        "no_oa": true,
+        "no_oa_from_target": true,
         "label": "Orbit: a spiritual step",
         "way": "orbited"
        }
@@ -10645,7 +10596,7 @@
         "type": "rider_step",
         "applies_to": "self",
         "distance_ft": 10,
-        "no_oa": true,
+        "no_oa_from_target": true,
         "label": "Depart: a spiritual step",
         "way": "departed"
        }
@@ -10828,7 +10779,7 @@
           "type": "rider_step",
           "applies_to": "self",
           "distance_ft": 10,
-          "no_oa": true,
+          "no_oa_from_target": true,
           "label": "Depart from the Pole",
           "way": "departed"
          }
@@ -10932,23 +10883,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 40,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6d85146481e826e2d262c399e6abc2588718ff61a4a464bad93b1e0cdb5c26ac": "hostile",
-     "46ea2e0a19591479f23c01ecc9a4fe01d99ea67b96e31b9c86566bae1733e6a7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -10987,7 +10922,8 @@
       "applies_to": "target",
       "formula": "2*pb"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -11009,7 +10945,8 @@
       "applies_to": "target",
       "expires_on": "START_OF_TARGET_NEXT_TURN"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -11029,7 +10966,8 @@
       "applies_to": "target",
       "distance_ft": 10
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -11085,7 +11023,8 @@
       "applies_to": "self",
       "duration": "until_start_of_your_next_turn"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -11104,7 +11043,8 @@
       "consume": "next",
       "duration": "until_end_of_turn"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "answers": [
@@ -11140,7 +11080,7 @@
     "effects": [
      {
       "type": "contest_against",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "actor_check": {
        "kind": "cultivation"
       },
@@ -11359,7 +11299,7 @@
           "type": "rider_step",
           "applies_to": "self",
           "distance_ft": 10,
-          "no_oa": true,
+          "no_oa_from_target": true,
           "label": "Approach: a spiritual step",
           "way": "approached"
          }
@@ -11396,7 +11336,7 @@
           "type": "rider_step",
           "applies_to": "self",
           "distance_ft": 10,
-          "no_oa": true,
+          "no_oa_from_target": true,
           "label": "Orbit: a spiritual step",
           "way": "orbited"
          }
@@ -11433,7 +11373,7 @@
           "type": "rider_step",
           "applies_to": "self",
           "distance_ft": 10,
-          "no_oa": true,
+          "no_oa_from_target": true,
           "label": "Depart: a spiritual step",
           "way": "departed"
          }
@@ -11756,7 +11696,7 @@
             "type": "rider_step",
             "applies_to": "self",
             "distance_ft": 10,
-            "no_oa": true,
+            "no_oa_from_target": true,
             "label": "Depart from the Pole",
             "way": "departed"
            }
@@ -11921,7 +11861,7 @@
            "type": "rider_step",
            "applies_to": "self",
            "distance_ft": 10,
-           "no_oa": true,
+           "no_oa_from_target": true,
            "label": "Approach: a spiritual step",
            "way": "approached"
           }
@@ -11958,7 +11898,7 @@
            "type": "rider_step",
            "applies_to": "self",
            "distance_ft": 10,
-           "no_oa": true,
+           "no_oa_from_target": true,
            "label": "Orbit: a spiritual step",
            "way": "orbited"
           }
@@ -11995,7 +11935,7 @@
            "type": "rider_step",
            "applies_to": "self",
            "distance_ft": 10,
-           "no_oa": true,
+           "no_oa_from_target": true,
            "label": "Depart: a spiritual step",
            "way": "departed"
           }
@@ -12318,7 +12258,7 @@
              "type": "rider_step",
              "applies_to": "self",
              "distance_ft": 10,
-             "no_oa": true,
+             "no_oa_from_target": true,
              "label": "Depart from the Pole",
              "way": "departed"
             }
@@ -12969,7 +12909,7 @@
       "type": "rider_step",
       "applies_to": "self",
       "distance_ft": 5,
-      "no_oa": true,
+      "no_oa_from_target": true,
       "label": "Step Beyond the Angle"
      },
      {
@@ -13011,7 +12951,7 @@
             "type": "rider_step",
             "applies_to": "self",
             "distance_ft": 10,
-            "no_oa": true,
+            "no_oa_from_target": true,
             "label": "Leave the Needle Behind",
             "way": "departed"
            }
@@ -13051,7 +12991,7 @@
         "type": "rider_step",
         "applies_to": "self",
         "distance_ft": 10,
-        "no_oa": true,
+        "no_oa_from_target": true,
         "label": "Leave the Needle Behind",
         "way": "departed"
        }
@@ -15265,7 +15205,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "name": "Dream Refuge",
       "effects": [
        {
@@ -15310,7 +15249,7 @@
           "applies_to": "target"
          }
         ],
-        "applies_to": "target"
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -16267,8 +16206,11 @@
       "limit": "pb",
       "limit_with": [
        "Living Entry: the fall",
-       "Living Entry: the failure"
-      ]
+       "Living Entry: the failure",
+       "Living Entry: the save",
+       "Living Entry: lost concentration"
+      ],
+      "separate": true
      }
     ],
     "conditions": [
@@ -16297,10 +16239,14 @@
       "limit": "pb",
       "limit_with": [
        "Living Entry",
-       "Living Entry: the failure"
-      ]
+       "Living Entry: the failure",
+       "Living Entry: the save",
+       "Living Entry: lost concentration"
+      ],
+      "separate": true
      }
-    ]
+    ],
+    "other_source": true
    },
    {
     "type": "on_event",
@@ -16320,8 +16266,70 @@
       "limit": "pb",
       "limit_with": [
        "Living Entry",
-       "Living Entry: the fall"
-      ]
+       "Living Entry: the fall",
+       "Living Entry: the save",
+       "Living Entry: lost concentration"
+      ],
+      "separate": true
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "SAVE_ROLLED",
+    "by": "any",
+    "on": "any",
+    "subject": "marked recorded soul",
+    "while": "living_chronicle",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Living Entry: the save",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "applies_to": "target",
+      "limit": "pb",
+      "limit_with": [
+       "Living Entry",
+       "Living Entry: the fall",
+       "Living Entry: the failure",
+       "Living Entry: lost concentration"
+      ],
+      "entry": "$event:sequence",
+      "separate": true
+     }
+    ],
+    "abilities": [
+     "INT",
+     "WIS",
+     "CHA"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "CONCENTRATION_ENDED",
+    "by": "any",
+    "on": "any",
+    "subject": "marked recorded soul",
+    "while": "living_chronicle",
+    "effects": [
+     {
+      "type": "mark",
+      "mark": "Living Entry: lost concentration",
+      "duration": {
+       "kind": "until_removed"
+      },
+      "applies_to": "target",
+      "limit": "pb",
+      "limit_with": [
+       "Living Entry",
+       "Living Entry: the fall",
+       "Living Entry: the failure",
+       "Living Entry: the save"
+      ],
+      "entry": "$event:sequence",
+      "separate": true
      }
     ]
    },
@@ -16448,6 +16456,40 @@
             "applies_to": "target"
            }
           ]
+         },
+         {
+          "type": "extra_targets",
+          "count": "any",
+          "choose": false,
+          "who": "any",
+          "exclude_self": false,
+          "sight": false,
+          "range_ft": 600,
+          "bearing_mark": "Living Entry: the save",
+          "effects": [
+           {
+            "type": "spend_mark",
+            "mark": "Living Entry: the save",
+            "applies_to": "target"
+           }
+          ]
+         },
+         {
+          "type": "extra_targets",
+          "count": "any",
+          "choose": false,
+          "who": "any",
+          "exclude_self": false,
+          "sight": false,
+          "range_ft": 600,
+          "bearing_mark": "Living Entry: lost concentration",
+          "effects": [
+           {
+            "type": "spend_mark",
+            "mark": "Living Entry: lost concentration",
+            "applies_to": "target"
+           }
+          ]
          }
         ]
        }
@@ -16524,7 +16566,8 @@
      {
       "type": "spend_mark",
       "mark": "Living Entry",
-      "applies_to": "target"
+      "applies_to": "target",
+      "separate": true
      }
     ]
    },
@@ -16584,7 +16627,8 @@
      {
       "type": "spend_mark",
       "mark": "Living Entry: the fall",
-      "applies_to": "target"
+      "applies_to": "target",
+      "separate": true
      }
     ]
    },
@@ -16644,7 +16688,65 @@
      {
       "type": "spend_mark",
       "mark": "Living Entry: the failure",
-      "applies_to": "target"
+      "applies_to": "target",
+      "separate": true
+     }
+    ]
+   },
+   {
+    "name": "Rewrite the Margin: reroll a save",
+    "economy": "no_action",
+    "duration": {
+     "kind": "instant"
+    },
+    "use_limit": "once per turn",
+    "once_group": "rewrite_margin",
+    "range": {
+     "kind": "feet",
+     "feet": 60
+    },
+    "target": {
+     "text": "A Recorded Soul",
+     "any_side": true,
+     "requires_mark": "Living Entry: the save"
+    },
+    "options": [
+     {
+      "label": "Keep it within you",
+      "needs": [
+       "chronicle_internal"
+      ],
+      "cost": [
+       [
+        {
+         "resource": "resonance",
+         "amount": 5
+        }
+       ]
+      ]
+     },
+     {
+      "label": "Set it beside you",
+      "needs": [
+       "chronicle_external"
+      ],
+      "cost": [
+       [
+        {
+         "resource": "resonance",
+         "amount": 4
+        }
+       ]
+      ]
+     }
+    ],
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Living Entry: the save",
+      "applies_to": "target",
+      "reroll": true,
+      "separate": true
      }
     ]
    }
@@ -20077,27 +20179,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 40,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "68d6b26861bb8d61409285c364a18ac67cef68e6d377d6c9f62271f6a850038f": "hostile",
-     "93aa0fc2a1d57c5db0f8aff741dae2a0dd87b37a21ae7909cd7af0eb2acf731f": "hostile",
-     "fe86d35091e3c2ab525eb1be1adb58fafac1a1ea578401500a4d49761c9a671a": "hostile",
-     "f9c756992ba17f9a5b89055e745ce095f3d59a0864d69268ddd97eed0a3c83dc": "hostile",
-     "61527b4777c3dcd750c3739c4757db6c2c568d5f95f7d57c7424a5c909395894": "hostile",
-     "4c54225a2045f976679e3060886ffd597eafad57b33966771594029b2b709704": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -20144,7 +20226,8 @@
       }
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -20170,7 +20253,8 @@
       }
      }
     ],
-    "limit": "once_per_round"
+    "limit": "once_per_round",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -20192,7 +20276,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -20214,7 +20299,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -20236,7 +20322,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -20258,7 +20345,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -20301,7 +20389,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -20379,7 +20468,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -20511,7 +20601,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -20530,7 +20621,8 @@
       "select": "any",
       "count": "all"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "while_active": [
@@ -20802,7 +20894,7 @@
               "type": "rider_step",
               "applies_to": "self",
               "distance_ft": 15,
-              "no_oa": true
+              "no_oa_from_target": true
              }
             ]
            },
@@ -21317,7 +21409,7 @@
               "type": "rider_step",
               "applies_to": "self",
               "distance_ft": 15,
-              "no_oa": true
+              "no_oa_from_target": true
              }
             ]
            },
@@ -22852,7 +22944,7 @@
              {
               "type": "rider_step",
               "distance_ft": 10,
-              "no_oa": true,
+              "no_oa_from_target": true,
               "applies_to": "self"
              }
             ]
@@ -23113,7 +23205,7 @@
              {
               "type": "rider_step",
               "distance_ft": 10,
-              "no_oa": true,
+              "no_oa_from_target": true,
               "applies_to": "self"
              }
             ]
@@ -24727,7 +24819,7 @@
               "type": "rider_step",
               "applies_to": "self",
               "distance_ft": 15,
-              "no_oa": true
+              "no_oa_from_target": true
              }
             ]
            },
@@ -25063,7 +25155,7 @@
               "type": "rider_step",
               "applies_to": "self",
               "distance_ft": 15,
-              "no_oa": true
+              "no_oa_from_target": true
              }
             ]
            },
@@ -25609,22 +25701,7 @@
    "shape": "emanation",
    "size_ft": 60,
    "centered_on_self": true,
-   "recipients": "hostile",
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "159cd26e6b324fd69d972df42227f1e31fcdbf7781af0b52fbd63ecca475e261": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "recipients": "hostile"
   },
   "duration": {
    "kind": "instant",
@@ -25634,7 +25711,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "target",
+    "applies_to": "other_creatures_in_area",
     "ability": "cha",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -25872,7 +25949,8 @@
      "radiant",
      "psychic"
     ],
-    "multiplier": 2
+    "multiplier": 2,
+    "applies_to": "area"
    },
    {
     "type": "extra_targets",
@@ -25948,7 +26026,8 @@
       ]
      }
     ],
-    "exclude_self": false
+    "exclude_self": false,
+    "applies_to": "area"
    }
   ]
  },
@@ -25979,7 +26058,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "ability": "wis",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -26152,29 +26231,15 @@
         ]
        }
       ],
-      "exclude_self": false
+      "exclude_self": false,
+      "applies_to": "area"
      }
     ],
     "area": {
      "shape": "emanation",
      "size_ft": 30,
      "centered_on_self": true,
-     "recipients": "hostile",
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "3ddd202e4f94954184e1e8b1cffc77df6d7be6e8b49fcc3d5c47c4b195c1e168": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": true,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "recipients": "hostile"
     }
    },
    {
@@ -28120,22 +28185,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "111876422b39aea17d2a95a9c158af051f70e29663e9967c010dfba4a9a6cb4c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "scene",
@@ -28217,7 +28267,8 @@
      }
     ],
     "limit": "once_per_round",
-    "once_group": "vessel_of_ten_thousand_sorrows.1"
+    "once_group": "vessel_of_ten_thousand_sorrows.1",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "choose_effects",
@@ -28315,7 +28366,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "answers": [
@@ -29020,24 +29072,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 40,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "eb66c6df2bb10a371c988478a86b4d8eee4ad5e225cefdce804e0878b5ebcdd1": "hostile",
-     "9eaa2b483539b7d6993a0dc389901148b8290ce181ac6051f1bacdd9b984604d": "hostile",
-     "a2e0147fe4965de8382fe1b9753bfc350bfcec1eea983c47bafab454436790d3": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "scene",
@@ -29241,7 +29276,8 @@
     ],
     "limit": "once_per_turn",
     "once_group": "crown_of_borrowed_light.1",
-    "subject": "marked Resonance|marked Savored"
+    "subject": "marked Resonance|marked Savored",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -29269,7 +29305,8 @@
      }
     ],
     "limit": "once_per_round",
-    "once_group": "crown_of_borrowed_light.2"
+    "once_group": "crown_of_borrowed_light.2",
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -29297,7 +29334,8 @@
      }
     ],
     "limit": "once_per_round",
-    "once_group": "crown_of_borrowed_light.2"
+    "once_group": "crown_of_borrowed_light.2",
+    "applies_to": "enemies_in_area"
    }
   ],
   "answers": [
@@ -37808,24 +37846,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "39b4febc109205ca776ba9e7d23b6040561bd0bb9083d00270082da675054ba1": "hostile",
-     "e3cb9f8dce010145753c66c94aa89fc63f106d1a7edd0c203ebd54e4c5ab3d49": "hostile",
-     "a3c722a4f1bdb89329b9ae80699fb02705644ab4248972c32748cc3c4ded43a7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": true,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -37851,12 +37872,11 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Handspan Subject",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         }
@@ -37913,7 +37933,8 @@
       ],
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ],
   "answers": [
@@ -39195,23 +39216,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 40,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "3c91f563178e5b0ebd5fbd981d81dc70b86a1e811e26d1574827d80d73fbb972": "hostile",
-     "dc368c660349739db1911d6f1704c9ff6b3415433fd6353abcba280594a6cc9f": "allies"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -39311,7 +39316,8 @@
       ],
       "chooser": "target"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -39357,7 +39363,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "upgrades": [
@@ -39427,7 +39434,8 @@
         },
         "duration": "until_start_of_your_next_turn"
        }
-      ]
+      ],
+      "applies_to": "self"
      },
      {
       "type": "teleport",
@@ -40934,7 +40942,8 @@
        }
       }
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "roll_target": {
@@ -41005,7 +41014,8 @@
       ],
       "exclude_self": false
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "answers": [
@@ -41091,7 +41101,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "self"
      }
     ]
    }
@@ -41612,7 +41623,6 @@
             "on": [
              "start"
             ],
-            "who": "ally",
             "name": "Purifying Ground",
             "effects": [
              {
@@ -41656,7 +41666,8 @@
                 ],
                 "chooser": "target"
                }
-              ]
+              ],
+              "applies_to": "allies_in_area"
              }
             ]
            },
@@ -41665,7 +41676,6 @@
              "enter",
              "start"
             ],
-            "who": "hostile",
             "name": "Purifying Ground",
             "effects": [
              {
@@ -41688,7 +41698,8 @@
                 "next": true,
                 "expires_on": "END_OF_CURRENT_TURN"
                }
-              ]
+              ],
+              "applies_to": "enemies_in_area"
              }
             ]
            }
@@ -41708,7 +41719,6 @@
             "on": [
              "enter"
             ],
-            "who": "hostile",
             "name": "Welcoming Ground",
             "effects": [
              {
@@ -41741,7 +41751,8 @@
                 ],
                 "applies_to": "target"
                }
-              ]
+              ],
+              "applies_to": "enemies_in_area"
              }
             ]
            }
@@ -42428,23 +42439,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5ab5b3395f093d53f1bf9fc592b581565af50c2d94fa44519497d86895fbb997": "hostile",
-     "9da6633fcb9d6f60c9a847f2f54d9e6eec6bc2a2c8023b48e720a459d7a952f0": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "hours",
@@ -42485,7 +42480,6 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "name": "Purifying Ground",
         "effects": [
          {
@@ -42529,7 +42523,8 @@
             ],
             "chooser": "target"
            }
-          ]
+          ],
+          "applies_to": "allies_in_area"
          }
         ]
        },
@@ -42538,7 +42533,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "name": "Purifying Ground",
         "effects": [
          {
@@ -42561,11 +42555,13 @@
             "next": true,
             "expires_on": "END_OF_CURRENT_TURN"
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "bound_object",
@@ -42579,7 +42575,8 @@
       "immune": [
        "poison",
        "psychic"
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    },
@@ -42594,7 +42591,6 @@
         "on": [
          "enter"
         ],
-        "who": "hostile",
         "name": "Welcoming Ground",
         "effects": [
          {
@@ -42627,11 +42623,13 @@
             ],
             "applies_to": "target"
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "bound_object",
@@ -42645,7 +42643,8 @@
       "immune": [
        "poison",
        "psychic"
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    },
@@ -42654,7 +42653,8 @@
     "effects": [
      {
       "type": "zone",
-      "name": "Restorative Ground"
+      "name": "Restorative Ground",
+      "applies_to": "area"
      },
      {
       "type": "bound_object",
@@ -42668,7 +42668,8 @@
       "immune": [
        "poison",
        "psychic"
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    }
@@ -45832,7 +45833,6 @@
            "enter",
            "start"
           ],
-          "who": "hostile",
           "name": "Gut Circle",
           "effects": [
            {
@@ -45857,7 +45857,8 @@
               },
               "expires_on": "START_OF_TARGET_NEXT_TURN"
              }
-            ]
+            ],
+            "applies_to": "enemies_in_area"
            }
           ]
          }
@@ -46997,7 +46998,8 @@
      {
       "type": "origin_choice",
       "mark": "Mycelial Node",
-      "reach_ft": 120
+      "reach_ft": 120,
+      "applies_to": "area"
      },
      {
       "type": "state",
@@ -47028,7 +47030,8 @@
       ],
       "vulnerable": [
        "FIRE"
-      ]
+      ],
+      "applies_to": "area"
      }
     ],
     "area": {
@@ -47106,22 +47109,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "703749be4cf561055345cc9f10d032de1b23eabea73dccd40bfc79137347d659": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -47132,7 +47120,8 @@
    {
     "type": "origin_choice",
     "mark": "Mycelial Node",
-    "reach_ft": 120
+    "reach_ft": 120,
+    "applies_to": "area"
    },
    {
     "type": "zone",
@@ -47143,7 +47132,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_marked",
@@ -47163,7 +47151,8 @@
           "on": "next Wisdom save",
           "expires_on": "END_OF_CURRENT_TURN"
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ],
       "once_per_creature": true
@@ -47173,7 +47162,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -47351,7 +47339,8 @@
       ]
      }
     ],
-    "obscured": "light"
+    "obscured": "light",
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -49916,22 +49905,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 40,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c7247864eb3cdbc3adc36aac617e31f856100e3adde358417f6a0f56b91b8c19": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -49955,7 +49929,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_not_marked",
@@ -50186,7 +50159,8 @@
            }
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ],
       "name": "Hall of Spoken Deeds"
@@ -50195,7 +50169,6 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "name": "Willing Declaration",
       "effects": [
        {
@@ -50266,7 +50239,8 @@
          }
         ],
         "chooser": "target",
-        "stance": "helpful"
+        "stance": "helpful",
+        "applies_to": "allies_in_area"
        }
       ]
      }
@@ -50284,7 +50258,8 @@
     "guards_zone": true,
     "resist": [
      "PSYCHIC"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -50386,7 +50361,8 @@
       "chooser": "target",
       "stance": "helpful"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -50488,7 +50464,8 @@
       "chooser": "target",
       "stance": "helpful"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -50590,7 +50567,8 @@
       "chooser": "target",
       "stance": "helpful"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -50692,7 +50670,8 @@
       "chooser": "target",
       "stance": "helpful"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -50794,7 +50773,8 @@
       "chooser": "target",
       "stance": "helpful"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -50813,7 +50793,8 @@
       "flat": 1,
       "resource_id": "resource:named.credence"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -50832,7 +50813,8 @@
       "flat": 1,
       "resource_id": "resource:named.credence"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "while_active": [
@@ -58437,23 +58419,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "9029459075fd74057d0b078041123b7ba1a8f6e1915df9a91be5a5936d7d7722": "hostile",
-     "030fad1671edc8c44c982fd1c3319e2e01cf14bb25eb7f79814601588fd90d8b": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "scene",
@@ -58511,7 +58477,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -58528,7 +58495,8 @@
       },
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -58562,7 +58530,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -58576,7 +58545,8 @@
       "applies_to": "target",
       "smooth": 10
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -58589,7 +58559,8 @@
       "applies_to": "self",
       "smooth": 10
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -58620,7 +58591,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -58651,7 +58623,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -58683,7 +58656,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -58717,7 +58691,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "while_active": [
@@ -60495,28 +60470,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "a04c009ab88c6a51d0437965d0ac9b9bb09d68d3f9be64748742dd9d3f6d706d": "hostile",
-     "fe432b567cbd9bc2bbb5d0b5508a319b1da9815dec5c3835784ab894be4ed089": "hostile",
-     "7db640e502464021053b7a943dbaa1d82393667aef17c82e0f435eec6259a5f7": "hostile",
-     "9e80cc5297c2c6acb11ae439e13147d3f25bbd68542f429168e4be4a11b55826": "hostile",
-     "cfee40313a30d95aae48ae18ba4afb2eafde564a246a071e260a27fd3d0e6aee": "hostile",
-     "6774e2c6ba8dc4696d33e9b354361728bb618393f455e54ce682d72fa4345399": "hostile",
-     "94c29ccc6db722b35ee5b0a8725fb77bf51c9c367aa2c0d87cf8a7ec596abcb7": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": true,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "until_start_of_next_turn",
@@ -60532,7 +60486,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -60629,7 +60584,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -60639,7 +60594,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -60736,7 +60692,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -60746,7 +60702,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -60841,7 +60798,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -60851,7 +60808,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -60951,7 +60909,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -60961,7 +60919,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -61057,7 +61016,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -61067,7 +61026,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -61168,7 +61128,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    },
@@ -61178,7 +61138,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -61291,7 +61252,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    }
@@ -61542,7 +61503,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -61639,7 +61601,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "end_effect",
@@ -61670,7 +61632,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -61767,7 +61730,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "end_effect",
@@ -61798,7 +61761,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -61893,7 +61857,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "end_effect",
@@ -61924,7 +61888,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -62024,7 +61989,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "end_effect",
@@ -62055,7 +62020,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -62151,7 +62117,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "end_effect",
@@ -62182,7 +62148,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -62283,7 +62250,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "end_effect",
@@ -62314,7 +62281,8 @@
      {
       "type": "rider_choose_area_recipients",
       "automatic_side": "ENEMY",
-      "automatic_perceived_only": true
+      "automatic_perceived_only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -62427,7 +62395,7 @@
         "menu": "spiritual_pressure"
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "end_effect",
@@ -63228,7 +63196,8 @@
         "select": "any",
         "count": "all"
        }
-      ]
+      ],
+      "applies_to": "area"
      }
     ],
     "area": {
@@ -63329,7 +63298,7 @@
         "pending_gain": true
        }
       ],
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      },
      {
       "type": "mark",
@@ -63338,7 +63307,7 @@
        "kind": "until_end_of_turn"
       },
       "harmful": true,
-      "applies_to": "target"
+      "applies_to": "enemies_in_area"
      }
     ]
    }
@@ -65454,25 +65423,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 40,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": true,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "dfc86797fb5a944637296b0d9d8f7d82f8a009bc27c21e940629bfcbbe9927c1": "all",
-     "abf3799f53937772719d24f8d258d649ebad4ff463695006052a59bc92109b55": "all",
-     "d227f2068f8d3d97f474f2b3e4b2430319aa6e58c048b3d1bdf4db29b2d515b6": "all",
-     "74e3a65562785f74e5494cc0dc2840d4a21599181dd80fa03ca7eceaaa0b9555": "all"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -65557,7 +65508,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "on_event",
@@ -65590,7 +65542,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -65650,7 +65603,8 @@
       "bearing_mark": "Witness",
       "choice_name": "Cut Action From Witness"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -65712,7 +65666,8 @@
       "bearing_mark": "Witness",
       "choice_name": "Cut Action From Witness"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -65746,7 +65701,8 @@
       "mark": "Assassinated",
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "on_event",
@@ -65784,7 +65740,8 @@
       "mark": "Assassinated",
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    },
    {
     "type": "on_event",
@@ -65815,7 +65772,8 @@
       "mark": "Assassinated",
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ],
   "while_active": [
@@ -67935,22 +67893,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "ccec05166ca53946e1bb9eee3c2cf17888721532e8e74ce169855d110cd91d8c": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": true,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -67988,7 +67931,6 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "choose_effects",
@@ -68062,7 +68004,8 @@
           ]
          }
         ],
-        "allow_decline": true
+        "allow_decline": true,
+        "applies_to": "allies_in_area"
        }
       ]
      }
@@ -68084,7 +68027,8 @@
       "applies_to": "target",
       "expires_on": "END_OF_SOURCE_NEXT_TURN"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -68110,7 +68054,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -68244,7 +68189,8 @@
       ],
       "applies_to": "target"
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "on_event",
@@ -68319,7 +68265,8 @@
       ],
       "applies_to": "self"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -68393,7 +68340,8 @@
       ],
       "applies_to": "self"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -68482,7 +68430,8 @@
       ],
       "applies_to": "self"
      }
-    ]
+    ],
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -68556,7 +68505,8 @@
       ],
       "applies_to": "self"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "answers": [
@@ -68580,13 +68530,13 @@
     "effects": [
      {
       "type": "fail_act",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "kept": true
      },
      {
       "type": "spend_mark",
       "mark": "Delayed Reaction",
-      "applies_to": "target"
+      "applies_to": "creatures_in_area"
      }
     ]
    }
@@ -69669,11 +69619,12 @@
     "effects": [
      {
       "type": "end_areas",
-      "own": "grand silk"
+      "own": "grand silk",
+      "applies_to": "area"
      },
      {
       "type": "zone",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "name": "Grand Silk",
       "difficult": "hostile",
       "duration": "special",
@@ -70974,7 +70925,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -71113,7 +71063,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -71121,12 +71072,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -71201,7 +71151,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -71340,7 +71289,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -71348,12 +71298,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -71427,7 +71376,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -71566,7 +71514,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -71574,12 +71523,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -71653,7 +71601,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -71792,7 +71739,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -71800,12 +71748,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -71889,7 +71836,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -72028,7 +71974,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -72036,12 +71983,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -72125,7 +72071,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -72264,7 +72209,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -72272,12 +72218,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -72352,7 +72297,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -72491,7 +72435,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -72499,12 +72444,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }
@@ -72579,7 +72523,6 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "if_target_state",
@@ -72718,7 +72661,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "enemies_in_area"
          }
         ]
        },
@@ -72726,12 +72670,11 @@
         "on": [
          "leave"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "spend_mark",
           "mark": "Court Answered",
-          "applies_to": "target"
+          "applies_to": "enemies_in_area"
          }
         ]
        }

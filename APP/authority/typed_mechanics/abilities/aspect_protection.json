@@ -702,26 +702,25 @@
        "enter",
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "remove_condition",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "condition": "frightened"
        },
        {
         "type": "remove_condition",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "condition": "grappled"
        },
        {
         "type": "remove_condition",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "condition": "restrained"
        },
        {
         "type": "end_effect",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "select": "any",
         "count": "all",
         "categories": [
@@ -731,7 +730,7 @@
        },
        {
         "type": "temp_hp",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "formula": "pb"
        }
       ]
@@ -2925,26 +2924,25 @@
        "on": [
         "created"
        ],
-       "who": "ally",
        "effects": [
         {
          "type": "healing",
-         "applies_to": "target",
+         "applies_to": "allies_in_area",
          "flat": 50
         },
         {
          "type": "remove_condition",
-         "applies_to": "target",
+         "applies_to": "allies_in_area",
          "condition": "frightened"
         },
         {
          "type": "remove_condition",
-         "applies_to": "target",
+         "applies_to": "allies_in_area",
          "condition": "stunned"
         },
         {
          "type": "remove_condition",
-         "applies_to": "target",
+         "applies_to": "allies_in_area",
          "condition": "restrained"
         }
        ]
@@ -3031,26 +3029,25 @@
          "on": [
           "created"
          ],
-         "who": "ally",
          "effects": [
           {
            "type": "healing",
-           "applies_to": "target",
+           "applies_to": "allies_in_area",
            "flat": 50
           },
           {
            "type": "remove_condition",
-           "applies_to": "target",
+           "applies_to": "allies_in_area",
            "condition": "frightened"
           },
           {
            "type": "remove_condition",
-           "applies_to": "target",
+           "applies_to": "allies_in_area",
            "condition": "stunned"
           },
           {
            "type": "remove_condition",
-           "applies_to": "target",
+           "applies_to": "allies_in_area",
            "condition": "restrained"
           }
          ]

@@ -1002,6 +1002,13 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
         if row.get("id") and (row["id"] not in learned or feature_choices.repeatable(row["id"])):
             learned.append(row["id"])
     gone = aspect_versions.given_up(learned)
+    for version in aspect_versions.held(set(learned) - set(block.get("learned_talent_record_ids") or [])).values():
+        if choices := version["version"].get("trades_skill"):
+            stats = out["ability_scores_and_statistics"]
+            skills = skill_rows(stats, {})
+            traded = next((skills[name] for name in choices if name in skills and skills[name].rank != 0), None)
+            if traded:
+                stats["skills"] = [row for row in decode(stats["skills"]) if row != traded.source]
     automatic = [key for key in automatic if key not in gone]
     block.update({"aspect_record_ids": aspects, "automatic_aspect_component_record_ids": automatic, "learned_talent_record_ids": learned})
     existing_forged = out.get("forged_techniques")

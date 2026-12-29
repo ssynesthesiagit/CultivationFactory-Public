@@ -35,6 +35,8 @@ def choose_from(ctx: Any, spec: dict[str, Any], *, replacement=None) -> None:
     if once in ctx.damage_cache:
         return
     picked = replacement or picked_options(ctx, spec)
+    if picked and spec.get("clear_first"):  # replace the old set once, not once per new choice
+        run_effects(ctx, [{"type": "remove_condition", "applies_to": "self", "condition": name} for name in spec["clear_first"]])
     if picked and (display := spec.get("display_from")):
         from . import save_context, typed_executor
         entry = typed_executor.active(ctx.engine, ctx.actor, "kept_" + display["pool"])
@@ -298,7 +300,12 @@ def picked_options(ctx: Any, spec: dict[str, Any]) -> list[dict[str, Any]]:
             continue
         if row.get("while") and not _in_state(ctx.engine, ctx.actor, ctx.actor, row["while"]):
             continue
-        if row.get("while_target") and not _in_state(ctx.engine, ctx.actor, subject, row["while_target"]):
+        required = row.get("while_target", "")
+        if required and ctx.damage_cache.get("_pooled_marks") and required.startswith("marked "):
+            n, _, mark = required[7:].partition(" ")
+            if ctx.damage_cache["_pooled_marks"].get(mark, 0) < int(n):
+                continue
+        elif required and not _in_state(ctx.engine, ctx.actor, subject, required):
             continue
         if nothing_to_act_on(ctx, subject, row.get("effects") or []):
             continue

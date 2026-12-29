@@ -25,6 +25,7 @@ from stage2.authority_contract import (
 )
 from stage2 import ability_changes
 from stage2.formulas import FormulaError, evaluate_formula
+from character_creation.starting_proficiency_authority import granted_tool_keys
 from stage2.insight_authority import insight_occurrence_index, insight_resources, need_met
 from aspect_component_authority import attach_aspect_automatic_component_receipt, normalize_aspect_automatic_components
 from creation_training_authority import (
@@ -1025,7 +1026,7 @@ class RulesCausalStage2Service:
     def _legality_relation_blockers(
         self,
         conn,
-        project_id: str,
+        project: dict[str, Any],
         state: dict[str, Any],
         record: dict[str, Any],
         pointer: str,
@@ -1035,13 +1036,18 @@ class RulesCausalStage2Service:
         """Evaluate only typed prerequisite shapes; unknown shapes fail closed."""
         blockers: list[dict[str, Any]] = []
         bindings: list[dict[str, Any]] = []
+        project_id = project["project_id"]
         legality = record.get("legality", {})
         for index, relation in enumerate(legality.get("prerequisites", [])):
             rel_pointer = f"{pointer}/record/legality/prerequisites/{index}"
-            if "any_of" in relation:
+            if "any_of" in relation or "story" in relation:
                 components = {row["component_id"]: row["parent_aspect_id"] for row in state["automatic_aspect_components"]}
                 owned = Counter(state["record_event_ids"].keys()) | Counter(state["cultivation_insights"])
                 owned.update(components.keys())
+                for lock in project["user_locks"]:
+                    if lock["field"] == "character.choices.starting_proficiencies":
+                        training = lock["value"]["validated"]["normalized_mechanics"]["proficiencies"]
+                        owned.update(granted_tool_keys(training["skills"] + training["tools"]))
                 matches = need_met(relation, owned, state["ability_scores"])
                 if not matches:
                     blockers.append(_block("PUBLISHED_PREREQUISITE_UNMET", rel_pointer, "An Insight requirement is not met in the prior causal state.", record_id=record["record_id"], prerequisite=relation))
@@ -2034,7 +2040,7 @@ class RulesCausalStage2Service:
         blockers.extend(self._stage2_authority(record, kind, choice["acquisition_channel"], pointer))
         relation_blockers, relation_bindings = self._legality_relation_blockers(
             conn,
-            row["project_id"],
+            project,
             state,
             record,
             pointer,

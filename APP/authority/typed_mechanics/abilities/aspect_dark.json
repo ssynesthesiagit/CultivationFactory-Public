@@ -157,13 +157,12 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "ability": "con",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "condition",
@@ -538,13 +537,12 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "ability": "cha",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "condition",
@@ -665,13 +663,12 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "ability": "con",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "damage",
@@ -1387,7 +1384,6 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
@@ -1418,7 +1414,8 @@
            "bonus": true
           }
          ],
-         "on_success": []
+         "on_success": [],
+         "applies_to": "enemies_in_area"
         }
        ]
       }
@@ -1544,22 +1541,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c8644d1e415ebc923dd448d7f295ea6343ecd0ef7d5e0051e89e1a2f8595ea4d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1569,13 +1551,15 @@
   "effects": [
    {
     "type": "half_damage",
-    "evidence": "half damage"
+    "evidence": "half damage",
+    "applies_to": "area"
    },
    {
     "type": "disadvantage",
     "on": "attacks against targets more than 10 feet away (half damage on success)",
     "evidence": "Disadvantage on attacks against targets more than 10 feet away (half damage on success)",
-    "roll_target": null
+    "roll_target": null,
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -1600,22 +1584,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e29a75f138e811ac7e621eb8aada634b03d5f34833e51ec28b3cd4d0ebf97921": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1666,13 +1635,12 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
         "ability": "con",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -1736,7 +1704,8 @@
       "distance_ft": 15,
       "where": "darkness"
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ]
  },
@@ -1820,13 +1789,12 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "effects": [
         {
          "type": "save",
          "ability": "wis",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "if_state",
@@ -1931,13 +1899,12 @@
         "enter",
         "traverse"
        ],
-       "who": "any",
        "effects": [
         {
          "type": "save",
          "ability": "int",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "creatures_in_area",
          "on_fail": [
           {
            "type": "forced_movement",
@@ -2444,23 +2411,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 40,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "c6ee9f5598fb90cc98c668ba236d6d39310d89e5d2bb35611b6cde5888b3d713": "hostile",
-     "c680ef07d0a7f2ea33fa7cd1c2c09ad3fb1c5bc8829d8a271d99b04e757d9df6": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 40
   },
   "duration": {
    "kind": "minutes",
@@ -3395,22 +3346,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e70d0c3dbc3b81ed0debb14093c55c558c28fd5ac070f7fee0ea328f304ecaab": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",

@@ -88,8 +88,7 @@ export function effectText(effects, numbers = {}) {
     else if (kind === "advantage" || kind === "disadvantage") out.push(`${kind === "advantage" ? "Advantage" : "Disadvantage"} ${String(row.on || "").replace(/_/g, " ")}`.trim());
     else if (kind && !["zone", "spend_resource", "gain_resource", "movement", "teleport"].includes(kind)) {
       const reading = row.reading || row.description || row.evidence;
-      out.push(typeof reading === "string" && !/typed\.|combat\/|gate[234]|owner 20|Factory/i.test(reading)
-        ? reading : "The Game Master resolves this additional effect.");
+      if (typeof reading === "string" && !/typed\.|combat\/|gate[234]|owner 20|Factory/i.test(reading)) out.push(reading);
     }
   }
   // A condition reading opens with "It" or "Its". After a comma it continues a list someone already

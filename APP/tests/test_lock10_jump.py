@@ -63,3 +63,20 @@ def test_walk_on_finite_platform_can_step_off_but_cannot_walk_across_air():
     assert Position(x=1,y=0,z=2) in routes
     assert Position(x=2,y=0,z=2) in routes
     assert Position(x=3,y=0,z=2) not in routes
+
+
+def test_a_running_long_jump_crosses_a_gap_in_one_move():
+    e = duel([])
+    a = e.state.actors[ME]
+    a.position = Position(x=0, y=0, z=2)
+    a.strength_score = 15
+    for x in (0, 1, 2, 5):
+        e.grid.blocked.add((x, 0))
+        e.grid.terrain_spans.setdefault('BLOCKED', {})[x, 0] = [(0, 10)]
+    e.grid.finite_heights = True
+    landing = Position(x=5, y=0, z=2)
+    before = a.movement_remaining_ft
+    c = next(c for c in e.legal_candidates() if c.destination == landing)
+    assert c.metadata['movement_mode'] == 'jump'
+    e.execute_intent(request(c))
+    assert a.position == landing and a.movement_remaining_ft == before - 25

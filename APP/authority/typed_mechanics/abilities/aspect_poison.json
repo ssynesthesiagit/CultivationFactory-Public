@@ -1585,23 +1585,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "35c1ced5a3054c1a44c52648fdfc92aa0adb01861b145bbb24211589ea39c265": "hostile",
-     "55a7daa5fa73341adeafd97f2e4f487306ff87f01d9aa7c29f5a426c1503f873": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1625,7 +1609,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1714,7 +1697,8 @@
        "amount": 1
       }
      }
-    ]
+    ],
+    "applies_to": "creatures_in_area"
    }
   ]
  },
@@ -2363,22 +2347,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 10,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "2e1bcff6a4ba468e732639c29c6e1cdda11643bd49b6a9dac62c96755f1d5289": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "until_start_of_next_turn",
@@ -2388,7 +2357,8 @@
   "effects": [
    {
     "type": "rider_choose_area_recipients",
-    "label": "Irritating Dust"
+    "label": "Irritating Dust",
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -2430,7 +2400,8 @@
       "duration": "until_start_of_next_turn"
      }
     ],
-    "on_success": []
+    "on_success": [],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2612,23 +2583,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 20,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6309e1fc329282a7f23781d9a842d2a7e7b736b1440a899e9cef4b21c489b9dd": "hostile",
-     "55a7daa5fa73341adeafd97f2e4f487306ff87f01d9aa7c29f5a426c1503f873": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2649,7 +2604,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2734,7 +2688,8 @@
        "amount": 1
       }
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -3229,22 +3184,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 60,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "5d2d4177fb3c253732b386372f401e881ee0de3f68b747feba59115d3ef604a7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3260,11 +3200,9 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "enemies entering or starting their turn inside make a Con save",
         "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
@@ -3347,7 +3285,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ],
   "tags": [
@@ -3512,7 +3451,8 @@
       "part": [
        "effects",
        1
-      ]
+      ],
+      "applies_to": "area"
      }
     ]
    }
@@ -3983,22 +3923,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6741cdfe21c90d60db815207ccfe444eb67fc5873981d5dd16b0ce2963504314": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -4014,11 +3939,9 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
-        "recipient_text": "Enemies entering or starting their turn inside make a Con save",
         "applies_to": "enemies_in_area",
         "ability": "con",
         "dc": "technique_save_dc",
@@ -4129,7 +4052,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },

@@ -4951,6 +4951,7 @@
       },
       "hungry_ghost": {
         "name": "Hungry Ghost",
+        "tags": ["Ghost"],
         "template": "Eater of places",
         "source": "Varanasi · Ravenous Dead Hostels",
         "origin": "Jambudvipa",

@@ -29,7 +29,7 @@ def test_a_reactions_standing_choice_is_listed_as_a_free_choice_not_an_action():
     from combat.tabletop import auto_buttons
 
     row = {"source_definition_id": "action:typed.x.flowing_response.step2", "display_name": "Flowing Response: Empty Step",
-           "economy": "NONE", "target_kind": "SELF", "costs": [],
+           "economy": "NONE", "target_kind": "SELF", "costs": [], "owner_id": "me",
            "parameters": {"setting_only": True, "typed": {"effects": [{"type": "flowing_choice"}], "numbers": {}, "riders": []}}}
     button = next(b for b in auto_buttons({"action_catalog": [row]}, {"cultivation_level": 5}) if b["label"] == row["display_name"])
     assert button["group"] == "no_action" and "choice" in button["tags"]
@@ -52,7 +52,7 @@ def test_a_typed_attack_row_is_grouped_as_an_attack_whatever_its_source():
         ("action:typed.x.TAL_SOME_BONUS", "Some Bonus", "BONUS_ACTION", [{"type": "mark", "mark": "Charged"}], "bonus"),
     ]
     catalog = [{"source_definition_id": source, "display_name": label, "economy": economy,
-                "target_kind": "HOSTILE_ENTITY", "costs": [],
+                "target_kind": "HOSTILE_ENTITY", "costs": [], "owner_id": "me",
                 "parameters": {"typed": {"effects": effects, "numbers": {}, "riders": []}}}
                for source, label, economy, effects, _group in rows]
     buttons = {button["label"]: button for button in auto_buttons({"action_catalog": catalog}, {"cultivation_level": 5})}

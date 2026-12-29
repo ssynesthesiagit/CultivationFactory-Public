@@ -53,7 +53,7 @@
       "type": "response_use",
       "group": "deflect",
       "name": "Deflect",
-      "per": "turn",
+      "per": "attack",
       "second_while": "greater_deflect"
      }
     ]
@@ -433,22 +433,7 @@
   "area": {
    "shape": "cone",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "cba275e83e9691d65753fc8ab9c72dc42a4128ee4285acb8088972643d5ed366": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "instant",
@@ -458,7 +443,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
     "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -542,27 +526,11 @@
     "area": {
      "shape": "cone",
      "size_ft": 30,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "cba275e83e9691d65753fc8ab9c72dc42a4128ee4285acb8088972643d5ed366": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
       "applies_to": "enemies_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
@@ -647,27 +615,11 @@
      "shape": "line",
      "size_ft": 30,
      "width_ft": 5,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "cba275e83e9691d65753fc8ab9c72dc42a4128ee4285acb8088972643d5ed366": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     },
     "effects": [
      {
       "type": "save",
-      "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
       "applies_to": "enemies_in_area",
       "ability": "dex",
       "dc": "technique_save_dc",
@@ -1231,22 +1183,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "fb4c337b7eec9fc3e2bbd69f58a71912a29d990b5ef48832672a0b3631b41aa2": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -1257,7 +1194,8 @@
    {
     "type": "state",
     "name": "court_of_turning_faces",
-    "duration": "one_minute"
+    "duration": "one_minute",
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1292,7 +1230,8 @@
       "direction": "away"
      }
     ],
-    "about": "actor"
+    "about": "actor",
+    "applies_to": "enemies_in_area"
    }
   ],
   "upgrades": [
@@ -2785,22 +2724,7 @@
   },
   "area": {
    "shape": "cylinder",
-   "size_ft": 20,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "392bf5846fca7c9c2fe02cc52d5010ec2c9ed554d9c20554b2b3040feb00a489": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 20
   },
   "duration": {
    "kind": "instant",
@@ -2810,7 +2734,6 @@
   "effects": [
    {
     "type": "save",
-    "recipient_text": "Each hostile creature in the area makes a Dexterity saving throw.",
     "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
@@ -3459,22 +3382,7 @@
    "shape": "line",
    "size_ft": 60,
    "width_ft": 5,
-   "end_at_aim": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "bc92a40cc47dc9dc011be43e73bbc8e0a6dbd5ff1fb7e87425456575d882b46d": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "end_at_aim": true
   },
   "duration": {
    "kind": "instant"
@@ -3527,7 +3435,8 @@
       "improvised": true
      }
     ],
-    "within_ft": 5
+    "within_ft": 5,
+    "applies_to": "area"
    }
   ],
   "options": []
@@ -3587,7 +3496,7 @@
       "type": "save",
       "ability": "str",
       "dc": "technique_save_dc",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "harmful": true,
       "on_fail": [
        {
@@ -3673,7 +3582,7 @@
         "type": "save",
         "ability": "str",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "harmful": true,
         "on_fail": [
          {
@@ -3795,5 +3704,229 @@
     }
    ]
   }
+ },
+ "version.shield.fearless": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "missed",
+    "on": "self",
+    "by": "enemy",
+    "effects": [
+     {
+      "type": "response_use",
+      "group": "deflect",
+      "name": "Deflect",
+      "per": "attack",
+      "second_while": "greater_deflect"
+     }
+    ]
+   }
+  ],
+  "version": {
+   "gives": [
+    {
+     "of": [
+      "tianxia.talent.shield.catch_blade_deflect_counter",
+      "tianxia.talent.shield.smashing_counter_deflect_counter",
+      "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus",
+      "tianxia.talent.shield.sacrificial_shield_deflect",
+      "tianxia.talent.shield.foundation_deflections_rescue_arts#rain_on_the_lotus_deflection"
+     ],
+     "from_cl": 1
+    }
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "SHIELD_BASE_ACTIVE_DEFENSE"
+    ],
+    "change": {
+     "match": {
+      "type": "ac_bonus"
+     },
+     "set": {
+      "flat": 0,
+      "flat_by_cl": [
+       [
+        1,
+        40,
+        0
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.shield.catch_blade_deflect_counter"
+    ],
+    "change": {
+     "match": {
+      "economy": "no_action"
+     },
+     "set": {
+      "trigger_reading": [
+       {
+        "kind": "missed",
+        "where": {
+         "melee": true,
+         "weapon": true
+        }
+       },
+       {
+        "kind": "attack_reduced",
+        "where": {
+         "melee": true,
+         "weapon": true
+        }
+       },
+       {
+        "kind": "ally_missed",
+        "where": {
+         "answered_with": [
+          "SHIELD_BASE_ACTIVE_DEFENSE",
+          "TAL_SHIELD_COVER_ALLY",
+          "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+          "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+         ],
+         "melee": true,
+         "weapon": true
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.shield.smashing_counter_deflect_counter"
+    ],
+    "change": {
+     "match": {
+      "economy": "no_action"
+     },
+     "set": {
+      "trigger_reading": [
+       {
+        "kind": "missed",
+        "where": {
+         "by_within_ft": 5
+        }
+       },
+       {
+        "kind": "attack_reduced",
+        "where": {
+         "by_within_ft": 5
+        }
+       },
+       {
+        "kind": "ally_missed",
+        "where": {
+         "answered_with": [
+          "SHIELD_BASE_ACTIVE_DEFENSE",
+          "TAL_SHIELD_COVER_ALLY",
+          "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+          "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+         ],
+         "by_within_ft": 5
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.shield.redirecting_shield_deflect_counter_expend_focus"
+    ],
+    "change": {
+     "match": {
+      "economy": "no_action"
+     },
+     "set": {
+      "trigger_reading": [
+       {
+        "kind": "missed",
+        "where": {
+         "weapon": true
+        }
+       },
+       {
+        "kind": "attack_reduced",
+        "where": {
+         "weapon": true
+        }
+       },
+       {
+        "kind": "ally_missed",
+        "where": {
+         "answered_with": [
+          "SHIELD_BASE_ACTIVE_DEFENSE",
+          "TAL_SHIELD_COVER_ALLY",
+          "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+          "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+         ],
+         "weapon": true
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.shield.foundation_deflections_rescue_arts#rain_on_the_lotus_deflection"
+    ],
+    "change": {
+     "match": {
+      "economy": "no_action"
+     },
+     "set": {
+      "trigger_reading": [
+       {
+        "kind": "missed",
+        "where": {
+         "melee": false,
+         "weapon": true
+        }
+       },
+       {
+        "kind": "attack_reduced",
+        "where": {
+         "melee": false,
+         "weapon": true
+        }
+       },
+       {
+        "kind": "ally_missed",
+        "where": {
+         "answered_with": [
+          "SHIELD_BASE_ACTIVE_DEFENSE",
+          "TAL_SHIELD_COVER_ALLY",
+          "tianxia.talent.shield.foundation_deflections_rescue_arts#shield_flight_rescue",
+          "tianxia.talent.shield.sovereign_bastion_techniques#ten_thousand_reflections"
+         ],
+         "melee": false,
+         "weapon": true
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
  }
 }

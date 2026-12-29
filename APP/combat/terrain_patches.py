@@ -245,11 +245,8 @@ def terrain_triggers(source: str, name: str, terrain: dict[str, Any]) -> list[di
     """A named terrain's own enter/start rule (combat/rules/terrain.json), for an area an ability
     casts, a patch an effect leaves and ground painted on a map: its listed effects, or its save. Its ``also`` rules
     name their own moments ("on": "end" of a turn there, "forced" onto it).
-
-    An explicit roster keeps the terrain's printed recipients, including its owner.
     """
     return [{"id": f"{source}:terrain{index or ''}", "name": name, "on": rule.get("on") or ["enter", "start"], "who": rule.get("who") or "hostile",
-             **({"roster": str(rule["who"]).strip().lower()} if rule.get("who") else {}),
              "effects": copy.deepcopy(rule.get("effects") or [{
                  "type": "save", "ability": rule.get("ability") or "DEX", "on_fail": rule.get("on_fail") or [],
                  "on_success": rule.get("on_success") or []}])}

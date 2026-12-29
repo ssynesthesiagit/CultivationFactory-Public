@@ -103,7 +103,8 @@ def condition_defenses(engine, target, damage_type, typed, source_actor_id):
         from .attack_modes import crossed_areas
 
         for zone, rule in crossed_areas(engine, shooter, target):  # "Resistance to Fire damage against ranged attacks passing through"
-            if kind in (rule.get('resist') or ()):
+            if kind in (rule.get('resist') or ()) or (kind in rule.get('allies_resist', ())
+                    and engine.state.actors[zone.owner_id].team_id == target.team_id):
                 rows.append({'feature_id': zone.trigger_profile.get('name') or zone.zone_id, 'kind': 'resistance', 'damage_types': [kind]})
     return rows
 

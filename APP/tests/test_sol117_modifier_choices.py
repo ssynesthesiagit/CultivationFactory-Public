@@ -14,11 +14,9 @@ def test_free_ask_on_hit_riders_do_not_gate_the_composed_attack(tmp_path, rider)
     variant = next(a for a in engine.action_catalog.values()
                    if a.parameters.get('typed', {}).get('variant_of') == parent.source_definition_id
                    and a.parameters['typed'].get('modifier', {}).get('id') == rider)
-    source = next(a.source_definition_id for a in engine.action_catalog.values()
-                  if (a.parameters.get('attack_modifier_setting') or {}).get('family') == parent.source_definition_id
-                  and a.parameters['attack_modifier_setting']['modifier'] == rider
-                  and a.parameters['attack_modifier_setting']['field'] == 'on')
     menu = table.state(mid)['menu']
+    source = next(row['source'] for row in menu['composition'].values()
+                  if row['key'] == ['attack_modifier', parent.source_definition_id, rider, 'on'])
     payload = dict(actor_id=LEFT, decision_id=menu['decision_id'], state_version=menu['state_version'],
                    sources=[source], source_definition_id=variant.source_definition_id, request_id='free-hit')
     journal = combat._load_session(mid).store.journal_path.read_bytes()

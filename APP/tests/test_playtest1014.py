@@ -113,8 +113,9 @@ def test_own_breath_does_not_damage_caster_or_offer_own_guard_after_reload(tmp_p
     assert origin not in cells(before, origin, aim, area)
     assert origin in cells(before, origin, aim, {**area, 'include_origin': True})
     commit(cast_sender(combat, table, mid, 'Demon Seed'))
-    send = cast_sender(combat, table, mid, 'Hunger-Refining Breath', at=(8, 4), contains='Add +PB damage')
-    prompts = commit(send, lambda p: ('cell:8,4,0', True) if p.get('choice') and 'square' in p['context']['reaction_source_id'] else (None, False))
+    send = cast_sender(combat, table, mid, 'Hunger-Refining Breath', at=(8, 4))
+    prompts = commit(send, lambda p: ('cell:8,4,0', True) if p.get('choice') and 'square' in p['context']['reaction_source_id'] else (None, p['context']['reaction_source_id'] == 'choice:needle.attack_modifier'))
+    assert any('Add +PB damage' in o['label'] for p in prompts if p.get('choice') for o in p['choice']['options'])
     _, _, e = cold(tmp_path, mid)
     assert not any(p.get('reaction') == 'Stamina Guard' for p in prompts)
     assert e.state.actors[H.LEFT].current_hp == hp
@@ -131,7 +132,7 @@ def test_hostile_breath_guard_prompt_names_actual_source_and_target_after_reload
     def breath(e):
         caster, target = e.state.actors[H.ALLY], e.state.actors[H.LEFT]
         action = next(a for a in e.action_catalog.values() if a.owner_id == H.ALLY
-                      and BREATH in a.source_definition_id and 'Add +PB damage' in a.display_name)
+                      and BREATH in a.source_definition_id and a.display_name == 'Hunger-Refining Breath')
         script(e, [1] * 100)
         intent = SimpleNamespace(destination=Position(x=3, y=3), target_ids=(), option_ids=(), metadata={})
         te.resolve_typed(e, caster, None, action, intent, e._active_intent)

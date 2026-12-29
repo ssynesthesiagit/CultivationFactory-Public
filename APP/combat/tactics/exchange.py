@@ -225,7 +225,7 @@ def technique(turn, c):
     result = Offer("FREE" if info.get("free") else c.kind, source, prices)
     parts, log, dao = result.parts, turn.log, turn.dao
     possible = facts.get("hostile_damage_by_id") or {}
-    targets = [i for i in turn.foes if i in c.target_ids or i in possible]
+    targets = [i for i in turn.foes if i in c.target_ids or i in possible or i in info.get("finds", ())]
     weights = recipients(turn, info, c, targets)
     targets = list(weights)
     result.target = targets[0] if targets else None
@@ -260,7 +260,7 @@ def technique(turn, c):
     if facts.get("unavoidable_allies_in_area") or facts.get("nonenemy_area_count"):
         parts["allies"] = -4000
         return result
-    if source in log.used and facts.get("ai_repeated_setting"):
+    if facts.get("ai_repeated_setting"):
         parts["repeated_setting"] = -4000
         return result
     parts["cost"] = -cost(turn, prices)
@@ -272,7 +272,7 @@ def technique(turn, c):
             parts["guess"] = 9
         return result
 
-    damage = int(facts.get("expected_damage", info.get("damage", 0)) or 0)
+    damage = info["damage"] if info.get("finds") else int(facts.get("expected_damage", info.get("damage", 0)) or 0)
     if (info.get("attack") or possible or not info) and not info.get("non_damage_zone"):
         result.blows = tuple(estimate(turn, source, info, t, possible.get(t, damage), share=weights[t])
                              for t in targets if possible.get(t, damage) > 0)
@@ -337,7 +337,7 @@ def technique(turn, c):
             if turn.level >= 5:
                 # Price the reply a threatened enemy still has on a miss.
                 parts["reply"] = parts.get("reply", 0) + turn.counter[t] * fraction * hit.finish(hit.amount)
-    points = max(0, info.get("control", 0), info.get("area_control", 0) if possible else 0,
+    points = max(0, info.get("control", 0), info.get("area_control", 0) if possible or info.get("finds") else 0,
                  int(facts.get("rider_utility") or 0))
     if info.get("break_focus") and not log.sustaining.intersection(targets):
         points = turn.actions.get(info["plain"], {}).get("control", 0)

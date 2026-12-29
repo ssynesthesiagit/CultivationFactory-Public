@@ -81,10 +81,15 @@ CONDITION = 'condition:typed.response_round'
 # "different_while": in this state none of the group may be used twice.
 
 
+def _attack(engine):
+    return next(event.payload["roll_id"] for event in reversed(engine.events) if event.event_type == "ATTACK_ROLLED")
+
+
 def _sources_used(engine: Any, actor: Any, group: str) -> list:
     turn = current_turn_key(engine)
     return next((c.data['sources'] for c in actor.conditions.values() if c.condition_id == CONDITION and c.data.get('group') == group
-                 and c.data.get('round') == engine.state.round_number and c.data.get('turn', turn) == turn), [])
+                 and c.data.get('round') == engine.state.round_number and c.data.get('turn', turn) == turn
+                 and ('attack' not in c.data or c.data['attack'] == _attack(engine))), [])
 
 
 def _times_used(engine: Any, actor: Any, group: str) -> int:
@@ -131,6 +136,7 @@ def use(ctx: Any, row: dict) -> None:
     per = row.get('per', 'round')
     engine._apply_condition(actor, CONDITION, ctx.source, actor.entity_id, expires_on='UNTIL_REMOVED',
         data={'group': group, 'round': engine.state.round_number, 'sources': sources, **({'turn': current_turn_key(engine)} if per == 'turn' else {}),
+              **({'attack': _attack(engine)} if per == 'attack' else {}),
               'label': f"{row.get('name', 'Response')}: already used this {per}"})
 
 

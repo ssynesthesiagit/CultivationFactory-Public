@@ -995,22 +995,7 @@
    "shape": "line",
    "size_ft": 60,
    "centered_on_self": false,
-   "width_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "016ad159f80b1f613daf91fabe49cb8035c9ce90be5fcf4a18eb19c97897ba1f": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 15
   },
   "duration": {
    "amount": null,
@@ -1028,7 +1013,7 @@
    },
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "STR_OR_DEX",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1138,7 +1123,8 @@
       ]
      }
     ],
-    "exclude_self": true
+    "exclude_self": true,
+    "applies_to": "area"
    },
    {
     "type": "on_event",
@@ -1162,7 +1148,8 @@
       "applies_to": "target",
       "optional": true
      }
-    ]
+    ],
+    "applies_to": "area"
    }
   ],
   "options": []
@@ -2528,27 +2515,12 @@
    {
     "area": {
      "shape": "sphere",
-     "size_ft": 5,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "0be86dc5ff69cd096cb96e0c7dc1bcc48222bfbfb60e66fc71ee27532113bc58": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 5
     },
     "effects": [
      {
       "ability": "STR_OR_DEX",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "dc": "technique_save_dc",
       "on_fail": [
        {
@@ -2566,7 +2538,8 @@
        "clear_square_action": 1
       },
       "type": "zone",
-      "until_cleared": 1
+      "until_cleared": 1,
+      "applies_to": "area"
      }
     ],
     "label": "Spaces within 5 feet"
@@ -2574,27 +2547,12 @@
    {
     "area": {
      "shape": "cone",
-     "size_ft": 15,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "0be86dc5ff69cd096cb96e0c7dc1bcc48222bfbfb60e66fc71ee27532113bc58": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 15
     },
     "effects": [
      {
       "ability": "STR_OR_DEX",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "dc": "technique_save_dc",
       "on_fail": [
        {
@@ -2612,7 +2570,8 @@
        "clear_square_action": 1
       },
       "type": "zone",
-      "until_cleared": 1
+      "until_cleared": 1,
+      "applies_to": "area"
      }
     ],
     "label": "15-foot cone"
@@ -2620,27 +2579,12 @@
    {
     "area": {
      "shape": "line",
-     "size_ft": 20,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "0be86dc5ff69cd096cb96e0c7dc1bcc48222bfbfb60e66fc71ee27532113bc58": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 20
     },
     "effects": [
      {
       "ability": "STR_OR_DEX",
-      "applies_to": "creatures_in_area",
+      "applies_to": "enemies_in_area",
       "dc": "technique_save_dc",
       "on_fail": [
        {
@@ -2658,7 +2602,8 @@
        "clear_square_action": 1
       },
       "type": "zone",
-      "until_cleared": 1
+      "until_cleared": 1,
+      "applies_to": "area"
      }
     ],
     "label": "20-foot line"

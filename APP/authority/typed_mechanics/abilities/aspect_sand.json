@@ -613,22 +613,7 @@
    "size_ft": 60,
    "terrain": [
     "storming sand terrain"
-   ],
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e049c302e266dc1659c0459848940b62ff5d5e060508ab707c1c9262309a0c5b": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   ]
   },
   "duration": {
    "kind": "instant",
@@ -751,10 +736,12 @@
     "damage_types": [
      "force"
     ],
-    "ignore_resistance": true
+    "ignore_resistance": true,
+    "applies_to": "area"
    },
    {
-    "type": "shatter_barriers"
+    "type": "shatter_barriers",
+    "applies_to": "area"
    },
    {
     "type": "end_areas",
@@ -765,7 +752,8 @@
     "check": {
      "name": "Cultivation Check",
      "ordinary_below_cl": true
-    }
+    },
+    "applies_to": "area"
    }
   ],
   "options": [],
@@ -813,22 +801,7 @@
    ],
    "shape": "sphere",
    "size_ft": 15,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f5bb03520c0bbf8ef6bc985192fc5de0b33e39377dc2195e1c3edd250461514b": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -914,8 +887,7 @@
       "on": [
        "enter",
        "start"
-      ],
-      "who": "hostile"
+      ]
      }
     ],
     "type": "zone"
@@ -1723,22 +1695,7 @@
    ],
    "shape": "square",
    "size_ft": 10,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f894387555bd69bb4f578a37e047eb1c3e769937f5f8e1c0cbdc8f1e60961a9e": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -1756,7 +1713,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -1795,8 +1751,7 @@
        }
       ]
      }
-    ],
-    "recipient_text": "- **Quicksand Gate *(Action, 60 ft, 10-ft square, 1 min, 1 CP)*:** Turn Sand Terrain into **Deep Sand**—enemies entering/starting turn make a Str save or become **Buried** (repeat Str save at end of turn)"
+    ]
    }
   ]
  },
@@ -2605,7 +2560,7 @@
     "effects": [
      {
       "type": "save",
-      "applies_to": "target",
+      "applies_to": "enemies_in_area",
       "ability": "con",
       "dc": "technique_save_dc",
       "disadvantage_if_marked": "Glass Prison",
@@ -2732,22 +2687,7 @@
    ],
    "shape": "emanation",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "e64a968aadd8c3b45fd4ab48987be3cde930a1f6d9bb075a527e4dec6446dcf9": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2787,11 +2727,10 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "damage",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "dice": {
          "count": 3,
          "sides": 8
@@ -2833,7 +2772,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "state",
@@ -2847,7 +2787,8 @@
    {
     "type": "gain_sense",
     "sense": "tremorsense",
-    "range_ft": 90
+    "range_ft": 90,
+    "applies_to": "area"
    },
    {
     "type": "condition",
@@ -3038,23 +2979,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 30,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "378dc3024ddaed11d2461a4fa7a9a023604d175deecb308d104da20fbfe31690": "hostile",
-     "efaae33632d50b1f87b34074f23f5421a29f57a42f22ba518ad858a62279e100": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": true,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3064,10 +2989,10 @@
   "effects": [
    {
     "type": "rider_choose_area_recipients",
-    "hostile_only": true
+    "hostile_only": true,
+    "applies_to": "area"
    },
    {
-    "recipient_text": "Hostile creatures of your choice in the area make a Strength saving throw.",
     "type": "save",
     "applies_to": "enemies_in_area",
     "ability": "str",
@@ -3139,7 +3064,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "if_condition",
@@ -3156,7 +3080,8 @@
            "bludgeoning"
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        },
        {
         "type": "if_condition",
@@ -3174,7 +3099,8 @@
            "bludgeoning"
           ]
          }
-        ]
+        ],
+        "applies_to": "enemies_in_area"
        }
       ]
      }
@@ -3305,7 +3231,8 @@
        "ice",
        "flowers"
       ],
-      "spares_secret": true
+      "spares_secret": true,
+      "applies_to": "area"
      },
      {
       "type": "end_areas",
@@ -3313,7 +3240,8 @@
        "cloud"
       ],
       "hostile": true,
-      "spares_secret": true
+      "spares_secret": true,
+      "applies_to": "area"
      },
      {
       "type": "zone",
@@ -3464,22 +3392,7 @@
    ],
    "shape": "sphere",
    "size_ft": 20,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1447bf5c0ec603a91b0b31a2dd223a1ddfe8315681ac55478ad8d3146e61df55": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "kind": "minutes",
@@ -3489,7 +3402,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "enemies_in_area",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -3552,7 +3465,7 @@
      "effects": [
       {
        "type": "damage",
-       "applies_to": "target",
+       "applies_to": "enemies_in_area",
        "formula": "cl",
        "damage_types": [
         "piercing"
@@ -3591,22 +3504,7 @@
    ],
    "shape": "emanation",
    "size_ft": 30,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "188608c92fd21d35d7217a97df236bc87938aacd86ad316a2373e6146e760740": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -3631,7 +3529,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -3868,11 +3765,10 @@
         "on": [
          "start"
         ],
-        "who": "ally",
         "effects": [
          {
           "type": "movement",
-          "applies_to": "target",
+          "applies_to": "allies_in_area",
           "distance_ft": 5,
           "chooser": "target",
           "unwilling": false,

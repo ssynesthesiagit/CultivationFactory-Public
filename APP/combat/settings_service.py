@@ -6,8 +6,10 @@ store, applied when a new fight is made, only at creation.
 import json
 import re
 import threading
+from types import SimpleNamespace
 
 from .canonical import canonical_sha256
+from .critical_attacks import setting, set_choice
 from .gate2_runtime_models import ActionDefinition, ActionIntent
 from .gate3_storage import atomic_write_bytes
 
@@ -37,7 +39,7 @@ def sheet_rows(table, project_id, bundle, affected_sources=None):
     from .critical_attacks import project_rows
     actions = {a["source_definition_id"]: ActionDefinition.model_validate(a) for a in bundle["action_catalog"]}
     saved = [source for source in saved_presets(table, project_id).values()
-             if source in actions and approved_key(actions[source]) is not None]
+             if batch_key(actions, source) is not None]
     return [row for row in project_rows(actions, bundle["actor_id"], saved, affected_sources)]
 
 
@@ -47,10 +49,14 @@ def batch_rows(engine, actor_id, sources):
     return [row for row in modifier_rows(engine, actor_id, sources)]
 
 
-def approved_key(action):
-    from .critical_attacks import settings_batch_key
-    key = settings_batch_key(action)
-    return key if is_setting_action(action) and key is not None else None
+def batch_key(actions, source, kind=BATCH_KIND):
+    if spec := setting(actions, source):
+        key = spec["family"], spec["modifier"], spec["field"]
+        if kind == COMPOSITION_KIND:
+            return ("attack_modifier", *key)
+        return key if spec["field"] != "on" else None
+    if kind == COMPOSITION_KIND and (area := composition_spec(actions.get(source))):
+        return tuple(area["key"])
 
 
 def normalize(actions, actor_id, sources, kind=BATCH_KIND):
@@ -58,16 +64,15 @@ def normalize(actions, actor_id, sources, kind=BATCH_KIND):
         raise ValueError("Choose between one and 64 settings to save.")
     selected = {}
     for source in sources:
-        action = actions.get(source)
-        key = batch_key(action, kind) if action is not None and action.owner_id == actor_id else None
-        if key is None:
+        key = batch_key(actions, source, kind)
+        if key is None or actions[source.partition(".rider.")[0]].owner_id != actor_id:
             raise ValueError("That is not a preset this character owns.")
         selected[key] = source  # last absolute value wins
     return list(selected.values())
 
 
 def changed_rows(actions, sources, kind=BATCH_KIND):
-    return [{"key": list(batch_key(actions[source], kind)), "source": source,
+    return [{"key": list(batch_key(actions, source, kind)), "source": source,
              "button_id": f"act:{source}"} for source in sources]
 
 
@@ -84,7 +89,7 @@ def project_batch(table, project_id, sources):
             sources = normalize(actions, bundle["actor_id"], sources)
             saved = saved_presets(table, project_id)
             for source in sources:
-                saved[json.dumps(approved_key(actions[source]))] = source
+                saved[json.dumps(batch_key(actions, source))] = source
             atomic_write_bytes(path, json.dumps(saved, sort_keys=True).encode())
             return {"rows": changed_rows(actions, sources), "modifier_rows": sheet_rows(table, project_id, bundle, sources)}
 
@@ -180,25 +185,8 @@ def is_setting_action(action: Any) -> bool:
 
 def composition_spec(action):
     """Explicit storage-only chooser contract, also used by the table client."""
-    from .critical_attacks import composition
     if not is_setting_action(action):
         return None
-    rows = [row for row in (composition(action), area_composition(action)) if row is not None]
-    return rows[0] if len(rows) == 1 else None
-
-
-def batch_key(action, kind=BATCH_KIND):
-    if kind == COMPOSITION_KIND:
-        spec = composition_spec(action)
-        return tuple(spec["key"]) if spec else None
-    from .critical_attacks import settings_batch_key as attack_batch_key
-
-    keys = [key for key in (attack_batch_key(action),) if key is not None]
-    return keys[0] if is_setting_action(action) and len(keys) == 1 else None
-
-
-def area_composition(action):
-    """Compiler-sealed area talents and augment toggles store choices only."""
     p = action.parameters or {}
     effects = (p.get("typed") or {}).get("effects") or []
     if len(effects) != 1:
@@ -216,31 +204,21 @@ def area_composition(action):
 
 def recorded_sheet_presets(engine):
     """Apply only newly recorded roster defaults, before AI defaults; reload replaces genesis."""
-    from .typed_executor import Context, run_effects
-    from .gate2_runtime_models import ActionIntent
     for actor_id, sources in (getattr(engine, "_roster_setup", {}) or {}).get("settings_presets_v1", {}).items():
         actor = engine.state.actors.get(actor_id)
         if actor is None:
             continue
         for source in sources:
-            action = engine.action_catalog.get(source)
-            if action is None or action.owner_id != actor_id or not is_setting_action(action):
-                continue
-            from .critical_attacks import settings_batch_key as attack_batch_key
-
-            if len([key for key in (attack_batch_key(action),) if key is not None]) != 1:
-                continue
-            intent = ActionIntent(intent_id="system:sheet-presets", decision_id="settings:v1", candidate_id=source,
-                                  state_version=engine.state.state_version, actor_id=actor_id)
-            typed = action.parameters["typed"]
-            run_effects(Context(engine, actor, action, intent, typed, [], None), typed["effects"])
+            spec = setting(engine.action_catalog, source)
+            if spec and spec["field"] != "on":
+                set_choice(SimpleNamespace(engine=engine, actor=actor, source=source), spec)
 
 
 def validate_batch(engine: Any, intent: Any, binding: dict) -> list[Any]:
     """Gate3/recovery seam: validate sealed, owned settings, never arbitrary free actions.
 
     The binding records the versioned opt-in policy and exact source definitions.
-    Plug-ins explicitly approve their storage-only effects via settings_batch_key.
+    Only fields on an owned attack or a sealed area selector can be set.
     Pending combat choices cannot be changed underneath an accepted preview.
     """
     from .canonical import canonical_sha256
@@ -259,17 +237,9 @@ def validate_batch(engine: Any, intent: Any, binding: dict) -> list[Any]:
             or intent.penalty_id is not None or intent.source_effect_dc is not None or intent.movement_mode is not None
             or intent.decision_id != "settings:v1"):
         raise ValueError("Settings cannot carry combat decisions.")
-    actions, keys = [], set()
-    for source in sources:
-        action = engine.action_catalog.get(source) if isinstance(source, str) else None
-        if action is None or action.owner_id != intent.actor_id or not is_setting_action(action):
-            raise ValueError("That is not a setting this character owns.")
-        key = batch_key(action, binding["kind"])
-        if key is None or key in keys:
-            raise ValueError("That setting does not support a batch, or was selected twice.")
-        keys.add(key)
-        actions.append(action)
-    return actions
+    if normalize(engine.action_catalog, intent.actor_id, sources, binding["kind"]) != sources:
+        raise ValueError("Choose each setting only once.")
+    return sources
 
 
 def execute_batch(engine: Any, intent: Any, binding: dict) -> None:
@@ -279,10 +249,14 @@ def execute_batch(engine: Any, intent: Any, binding: dict) -> None:
     No candidates, combat activation, economy, technique hooks or reaction preview.
     """
     from .typed_executor import Context, run_effects
-    actions = validate_batch(engine, intent, binding)
+    sources = validate_batch(engine, intent, binding)
     actor = engine.state.actors[intent.actor_id]
-    with engine._transaction(actions[0].source_definition_id, intent.intent_id, actor.entity_id):
-        for action in actions:
+    with engine._transaction(sources[0], intent.intent_id, actor.entity_id):
+        for source in sources:
+            if spec := setting(engine.action_catalog, source):
+                set_choice(SimpleNamespace(engine=engine, actor=actor, source=source), spec)
+                continue
+            action = engine.action_catalog[source]
             typed = action.parameters["typed"]
             run_effects(Context(engine, actor, action, intent, typed, [], None), typed["effects"])
 

@@ -111,14 +111,14 @@ def test_a_severe_hindrance_lands_from_a_reaction_on_the_targets_own_turn_too():
 _IGNORE_SHAPES = [("projection", _attack_primary), ("strike", _save_primary), ("burst", _save_primary)]
 
 
-def _resisting_fight(seed, form, primary):
+def _resisting_fight(seed, form, primary, augment="ignore_resistance"):
     """Use full action records for the reviewed hunt32 turn-start subscriber.
 
     fix/hunt32 (8ee9c696, approved FIX32r2.review.md, merged 3e7cbf31)
     legitimately reads catalog ownership; resistance/later-hit checks are intact.
     """
     engine, me, foe = _fight(seed)
-    mechanic = forged.mechanic_for(_technique(form, "ignore_resistance"), {PRIMARY_ID: primary()})
+    mechanic = forged.mechanic_for(_technique(form, augment), {PRIMARY_ID: primary()})
     # fix/hunt32 (8ee9c696; approved FIX32r2.review.md, merged 3e7cbf31)
     # queries owned catalog actions at turn start. Use the native catalog schema,
     # rather than incomplete stubs that crash before the later-hit assertion.
@@ -181,3 +181,26 @@ def test_a_technique_repeats_the_one_save_it_asks_for():
     technique = {**_technique("burst", "major_condition", major_condition="blinded"), "design_policy": "single_resolution_v1"}
     [save] = [row for row in _walk(forged.mechanic_for(technique, {PRIMARY_ID: _save_primary()})["effects"]) if row["type"] == "save"]
     assert [row["repeat_save"]["ability"].upper() for row in save["on_fail"] if row.get("repeat_save")] == [save["ability"].upper()]
+
+
+def test_forged_law_binds_only_enemies_and_preparation_requires_a_turn():
+    from tests.foundation_fight import Fight, FOE, ME, ALLY
+    from combat.typed_executor import condition_rules
+
+    primary = 'SAND_BASE_SCOURING_HAND'
+    art = {'name': 'Silent Court', 'technique_id': 'court', 'action_type': 'action', 'base_form': {'form_id': 'aura'},
+           'primary_aspect_effect': {'talent_name': 'Scouring Hand', 'talent_id': primary}, 'design_policy': 'single_resolution_v1',
+           'augments': [{'augment_id': 'domain_effect'}], 'drawbacks': [{'drawback_id': 'preparation'}]}
+    f = Fight([primary], cl=17, forged=[art], qi=16)
+    assert not any(c.display_name == 'Silent Court' for c in f.e.legal_candidates())
+    f.my_turn_ends()
+    f.me_uses('Silent Court')
+    for who in (ME, ALLY, FOE):
+        assert any(rule.get('no_reactions') for rule in condition_rules(f.e.state.actors[who])) == (who == FOE)
+
+
+def test_conceptual_blow_halves_immunity_for_itself_alone():
+    engine, _, foe, _ = _resisting_fight('CONCEPT', 'projection', _attack_primary, 'conceptual_effect')
+    engine.typed_passive_rows[H1_FOE][0]['kind'] = 'immunity'
+    assert _committed(engine, foe, 10, 'FIRE', 'src.palm', ME) == 0
+    assert _committed(engine, foe, 10, 'FIRE', 'src.forged', ME) == 5

@@ -140,26 +140,26 @@ DAEMONIC_TALENTS = ["TAL_DAEMONIC_CULTIVATION_DAEMONIC_AUGMENT", "TAL_DAEMONIC_C
                     "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law"]
 
 
-def _augmented(bundle):
-    """The abilities Daemonic Augment has a variant on (a broad modifier on every eligible family)."""
-    return {re.sub(r" \([^)]*\)$", "", name.split(" + ")[0]) for name in _costs(bundle) if " + Daemonic Augment" in name}
-
-
 def test_a_second_pool_adds_ways_not_abilities_and_the_caps_count_abilities():
-    """Daemonic Augment reaches every eligible family (``all_targets``: a broad paid modifier must not be truncated to the three
-    strongest).  Which families are augmented must not depend on how many pools the character holds; and the augment lands on every
-    way to pay the ability.  Counting rows would let the ways of one ability use up the eight variants each ability may carry."""
     seen = {}
     for label, primary in (("qi", QI_ONLY), ("stamina", STAMINA_ONLY), ("both", QI_STAMINA)):
         bundle = _bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, primary=primary, cl=15)
-        assert all("capped" not in row for row in bundle["modifiers"]), label
-        seen[label] = _augmented(bundle)
-    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 14  # the needle has three buttons
-    both = _ways(_bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, cl=15), "")
-    assert both["Demon Seed"] == [("qi", 1)] and both["Demon Seed (1 Stamina)"] == [("stamina", 1)]
-    assert both["Demon Seed + Daemonic Augment: Gain PB Temporary HP"] == [("qi", 2)]
-    assert both["Demon Seed (1 Stamina) + Daemonic Augment: Gain PB Temporary HP"] == [("stamina", 2)]
-    assert both["Hunger-Refining Breath (2 Stamina)"] == [("stamina", 2)]
+        menus = {a["display_name"]: m for a in bundle["action_catalog"]
+                 if (m := a["parameters"].get("typed", {}).get("use_modifiers", {}).get(DAEMONIC_TALENTS[0]))}
+        seen[label] = {re.sub(r" \([^)]*\)$", "", name) for name in menus}
+    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 14
+    for name, pool in (("Demon Seed", "qi"), ("Demon Seed (1 Stamina)", "stamina")):
+        assert _ways(bundle, name)[name] == [(pool, 1)]
+        assert _paid(menus[name]["payments"][0]) == [(pool, 1)]
+
+
+def test_optional_augment_spends_only_the_chosen_price():
+    from tests.foundation_fight import Fight, picking
+
+    fight = Fight(DAEMONIC_TALENTS[:1], qi=5, cl=15)
+    with picking("Gain PB Temporary HP"):
+        fight.me_hits()
+    assert fight.pool("qi") == 4 and fight.me.temporary_hp == 4
 
 
 def test_attacks_printed_cp_or_stamina_get_a_row_per_way():

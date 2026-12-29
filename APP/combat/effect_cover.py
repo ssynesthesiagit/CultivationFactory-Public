@@ -905,6 +905,8 @@ def repair(ctx: Any, eff: dict[str, Any]) -> None:
         elif eff.get("blow"):
             held = eff["blow"] == "none" and (not eff.get("higher_realm") or outmatches(ctx, engine.state.actors.get(engine.state.current_actor_id)))
             blow["amount"] = 0 if held else blow["amount"] // 2
+            if held and eff.get("restore"):
+                mend(engine, blow["zone"], stats(blow["zone"])["hp"], blow["section"])
         elif eff.get("hold_at"):
             blow["amount"] = max(0, hit_points_left(blow["zone"], blow["section"]) - int(eff["hold_at"]))
         else:
@@ -1033,12 +1035,14 @@ def interpose(ctx, row):
     protected = min(behind, key=lambda one: engine._distance_actor_to_actor(ctx.actor, one))
     standing = {(one.position.x, one.position.y) for one in engine.state.actors.values() if one.active}
     way = [cell for cell in engine.grid.ray_cells(source.position, protected.position)[1:-1] if cell not in standing and cell not in engine.grid.blocked]
+    if row.get("redirect") and not way:
+        return
     wall = row["wall"]
     last = way[-1] if way else (protected.position.x, protected.position.y)
     cells = zones.wall_cells(engine, source.position, Position(x=last[0], y=last[1]), wall["length_ft"])
     stands, zone = True, None
     if wall.get("object"):
-        spec = {"name": ctx.action.display_name, "wall": wall, "cells": cells, "size_ft": wall["length_ft"], "duration": ctx.typed.get("duration")}
+        spec = {"name": row.get("name", ctx.action.display_name), "wall": wall, "cells": cells, "size_ft": wall["length_ft"], "duration": ctx.typed.get("duration")}
         zone = zones.prospective_zone(ctx, spec, cells[0])
         numbers = stats(zone)
         if attack:
@@ -1063,7 +1067,10 @@ def interpose(ctx, row):
             amount, kind = typed_executor.damage_roll(flight["context"], first) if first else (0, "UNTYPED")
         section = WallSection(zone, cells[0])
         taken = object_rules.work_out([(int(amount), str(kind).upper())], section)
-        stands = taken["total"] < numbers["hp"]
+        if taken["total"] and (cut := row.get("reduction")):
+            reduction = typed_executor._roll(ctx, ctx.dice(cut, formula=cut["formula"]), "REDUCTION")
+            taken["total"] = max(0, taken["total"] - reduction)
+        stands = row.get("redirect") or taken["total"] < numbers["hp"]
         if way:
             engine.state.zones[zone.zone_id] = zone
             engine._append_event("ZONE_CREATED", ctx.source, actor_id=ctx.actor.entity_id, payload={"zone": zone.model_dump(mode="json")})

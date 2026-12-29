@@ -106,7 +106,9 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
         mark, number = action.parameters['typed']['target_requires_mark'], action.parameters['target_mark_count']
         marks = [mark] if isinstance(mark, str) else mark
         if sum(count(engine, actor, target, one) for one in marks) < number:
-            return reject('TARGET_CONDITION', f'The target must bear {number} of your {" or ".join(marks)}s.')
+            from .mark_limits import paired
+            if not any(paired(engine, actor, target, e['pair_marks']) for e in typed['effects'] if e.get('pair_marks')):
+                return reject('TARGET_CONDITION', f'The target must bear {number} of your {" or ".join(marks)}s.')
     if action.parameters.get('target_requires_state'):
         from .event_filters import _in_state
         if not _in_state(engine, actor, target, action.parameters['target_requires_state']):

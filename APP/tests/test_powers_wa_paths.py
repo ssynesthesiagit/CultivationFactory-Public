@@ -207,3 +207,33 @@ def test_a_threshold_in_the_corner_of_the_map():
     press(f, "Place Stone: White Stone", at="0,0")
     f.me.position = f.me.position.model_copy(update={"x": 0, "y": 0})
     assert zones.at_threshold(f.e, f.me)
+
+
+def test_rising_saber_only_evades_the_struck_enemy():
+    from tests.foundation_fight import picking
+    from tests.test_powers_zi import DAO
+    f = fight(Q + 'twin_tide_paired_saber_cultivator.feature.rising_tide_falling_tide', kit=DAO)
+    f.ally.team_id = f.foe.team_id
+    with picking('Walk to 3,5'):
+        press(f, 'Dao (Saber / Broadsword) attack', 15)
+    assert f.me.position.y == 5
+    assert f.foe.reaction_available and not f.ally.reaction_available
+
+
+@pytest.mark.parametrize('feature, button, x, cl', [
+    ('poison_cultivator.feature.toxic_cloud', 'Toxic Cloud: Corrosive Vapour: Poison', 5, 10),
+    ('painting_cultivator.feature.masterpiece_scroll', 'Masterpiece Scroll: Painted Landscape: Mountain Pass', 9, 18),
+])
+def test_zone_on_entry_and_again_on_the_next_turn_same_round(feature, button, x, cl):
+    f = fight(Q + feature, cl=cl)
+    f.foe.position = f.foe.position.model_copy(update={'x': 2})
+    press(f, button, at='9,6')
+    before = f.foe.current_hp
+    start = f.foe.position
+    f.foe.position = start.model_copy(update={'x': x})
+    zones.on_step(f.e, f.foe, start, f.foe.position, forced=True)
+    assert before - f.foe.current_hp == 4
+    f.e.state.current_slot_index += 1
+    f.e.state.current_actor_id = FOE
+    zones.on_turn_start(f.e, f.foe)
+    assert before - f.foe.current_hp == 8

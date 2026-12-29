@@ -324,22 +324,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 15,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1d50fa81bcb59ded508864e05cd02226ad8cc2a13fd81161ac4c75031955dd1e": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "amount": null,
@@ -352,7 +337,6 @@
     "type": "save",
     "exclude_self": true,
     "applies_to": "enemies_in_area",
-    "recipient_text": "Enemies in the area make a Dexterity saving throw.",
     "ability": "dex",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -1365,22 +1349,7 @@
     },
     "area": {
      "shape": "cone",
-     "size_ft": 30,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "c55cd09e7f5c968a0d06f172b7dad7adfedcfc48d905b259587e57feaa7e8fc9": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "size_ft": 30
     },
     "effects": [
      {
@@ -1435,22 +1404,7 @@
     "area": {
      "shape": "emanation",
      "size_ft": 20,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "c55cd09e7f5c968a0d06f172b7dad7adfedcfc48d905b259587e57feaa7e8fc9": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
@@ -1717,22 +1671,7 @@
     "area": {
      "shape": "line",
      "size_ft": 30,
-     "width_ft": 10,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "7236cacf858da383a6f6ba219a5452a41cfc79c6b4f77b5d0d37f4d127f8f0d9": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "width_ft": 10
     },
     "effects": [
      {
@@ -1928,22 +1867,7 @@
      "area": {
       "shape": "emanation",
       "size_ft": 20,
-      "centered_on_self": true,
-      "printed_recipient_seal": {
-       "inclusive": false,
-       "other_creatures": false,
-       "chosen": false,
-       "payload_scopes": {
-        "573683ba0bbccb6ce8676cd0dfa179febbc36080c1923f15151480a2789d8f4f": "hostile"
-       },
-       "cues": {
-        "enemy": true,
-        "allies": false,
-        "choice": false,
-        "in_area": false,
-        "self": false
-       }
-      }
+      "centered_on_self": true
      }
     }
    }

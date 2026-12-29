@@ -22,22 +22,7 @@
   "area": {
    "shape": "sphere",
    "size_ft": 300,
-   "centered_on_self": false,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "6f870cb3d6d7e6de2db85017b5ecaee4dbd65d9ffab3d743999cf74a27cbc8a7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": false
   },
   "duration": {
    "amount": 1,
@@ -66,10 +51,12 @@
      "No Shore",
      "Every Path Returns",
      "The River Takes the Weapon"
-    ]
+    ],
+    "applies_to": "area"
    },
    {
-    "type": "shatter_barriers"
+    "type": "shatter_barriers",
+    "applies_to": "area"
    },
    {
     "type": "end_areas",
@@ -78,7 +65,8 @@
     ],
     "hostile": true,
     "spares_secret": true,
-    "check": null
+    "check": null,
+    "applies_to": "area"
    },
    {
     "type": "save",
@@ -161,7 +149,8 @@
       "formula": "none",
       "on": ""
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    },
    {
     "type": "zone",
@@ -202,11 +191,10 @@
       "on": [
        "start"
       ],
-      "who": "ally",
       "effects": [
        {
         "type": "healing",
-        "applies_to": "target",
+        "applies_to": "allies_in_area",
         "flat": 15
        }
       ],
@@ -243,23 +231,23 @@
         "on": [
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "response_use",
           "group": "drowning_pressure",
           "name": "Drowning Pressure",
-          "limit": 3
+          "limit": 3,
+          "applies_to": "enemies_in_area"
          },
          {
           "type": "speed",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "flat": -10,
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          },
          {
           "type": "reaction_denied",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "expires_on": "START_OF_SOURCE_NEXT_TURN"
          }
         ],
@@ -358,7 +346,7 @@
     "effects": [
      {
       "type": "directed_forced_movement",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "distance_ft": 30
      }
     ]
@@ -392,7 +380,8 @@
     },
     "effects": [
      {
-      "type": "counter_technique"
+      "type": "counter_technique",
+      "applies_to": "self"
      }
     ]
    },
@@ -424,7 +413,7 @@
     "effects": [
      {
       "type": "damage_modifier",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "dice": {
        "count": 4,
        "sides": 10
@@ -456,7 +445,8 @@
          }
         ]
        }
-      ]
+      ],
+      "applies_to": "self"
      }
     ]
    },
@@ -487,7 +477,7 @@
     "effects": [
      {
       "type": "healing",
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "dice": {
        "count": 4,
        "sides": 8
@@ -583,23 +573,7 @@
   "area": {
    "centered_on_self": false,
    "shape": "square",
-   "size_ft": 10,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "7ef1b2520b51cbc4ae847fd503ecf3ae6005c6e2a2b610772d5f0646e43bc2ae": "hostile",
-     "06bff2859a4807ac7aa90334b53292e60211aca5f0c7186824e63734fe5d7232": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": true,
-     "self": false
-    }
-   }
+   "size_ft": 10
   },
   "duration": {
    "amount": 1,
@@ -626,12 +600,11 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "mark",
           "mark": "Soaked",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": {
            "kind": "until_end_of_your_next_turn"
           }
@@ -652,7 +625,7 @@
       "count": 1,
       "minimum": 0,
       "harmful": true,
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "prompt": "Flowing Current: which creature does the Current drag?",
       "cast_only": true,
       "effects": [
@@ -702,23 +675,7 @@
      "shape": "line",
      "size_ft": 20,
      "width_ft": 5,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "2b12cb1ba29b7d5b39e63ae6eeb6e18c3aa750016013ffe5c6cae36795921afc": "hostile",
-       "cf17011644b9f258b430b6f169dbaf270c060343ceb2e302e658a2f45555d1be": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     }
    },
    {
@@ -738,12 +695,11 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "mark",
           "mark": "Soaked",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": {
            "kind": "until_end_of_your_next_turn"
           }
@@ -778,7 +734,6 @@
          "enter",
          "start"
         ],
-        "who": "ally",
         "per_round": true,
         "effects": [
          {
@@ -835,7 +790,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "allies_in_area"
          }
         ]
        }
@@ -868,14 +824,13 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "first_each_round": true,
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "distance_ft": 0,
           "on_fail": [
            {
@@ -891,7 +846,7 @@
          {
           "type": "mark",
           "mark": "Soaked",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": {
            "kind": "until_end_of_your_next_turn"
           }
@@ -926,12 +881,11 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "mark",
           "mark": "Soaked",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": {
            "kind": "until_end_of_your_next_turn"
           }
@@ -952,7 +906,7 @@
       "count": 1,
       "minimum": 0,
       "harmful": true,
-      "applies_to": "target",
+      "applies_to": "creatures_in_area",
       "prompt": "Flowing Current: which creature does the Current drag?",
       "cast_only": true,
       "effects": [
@@ -1001,23 +955,7 @@
      "shape": "line",
      "size_ft": 20,
      "width_ft": 5,
-     "centered_on_self": false,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "2b12cb1ba29b7d5b39e63ae6eeb6e18c3aa750016013ffe5c6cae36795921afc": "hostile",
-       "cf17011644b9f258b430b6f169dbaf270c060343ceb2e302e658a2f45555d1be": "hostile"
-      },
-      "cues": {
-       "enemy": true,
-       "allies": false,
-       "choice": false,
-       "in_area": true,
-       "self": false
-      }
-     }
+     "centered_on_self": false
     }
    },
    {
@@ -1037,12 +975,11 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "effects": [
          {
           "type": "mark",
           "mark": "Soaked",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": {
            "kind": "until_end_of_your_next_turn"
           }
@@ -1076,7 +1013,6 @@
          "enter",
          "start"
         ],
-        "who": "ally",
         "per_round": true,
         "effects": [
          {
@@ -1133,7 +1069,8 @@
              }
             ]
            }
-          ]
+          ],
+          "applies_to": "allies_in_area"
          }
         ]
        }
@@ -1165,14 +1102,13 @@
          "enter",
          "start"
         ],
-        "who": "hostile",
         "first_each_round": true,
         "effects": [
          {
           "type": "save",
           "ability": "str",
           "dc": "technique_save_dc",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "distance_ft": 0,
           "on_fail": [
            {
@@ -1188,7 +1124,7 @@
          {
           "type": "mark",
           "mark": "Soaked",
-          "applies_to": "target",
+          "applies_to": "enemies_in_area",
           "duration": {
            "kind": "until_end_of_your_next_turn"
           }
@@ -1448,14 +1384,13 @@
         "enter",
         "start"
        ],
-       "who": "hostile",
        "first_each_round": true,
        "effects": [
         {
          "type": "save",
          "ability": "str",
          "dc": "technique_save_dc",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "on_fail": [
           {
            "type": "speed",
@@ -1468,7 +1403,7 @@
         {
          "type": "mark",
          "mark": "Soaked",
-         "applies_to": "target",
+         "applies_to": "enemies_in_area",
          "duration": {
           "kind": "until_end_of_your_next_turn"
          }
@@ -1835,27 +1770,12 @@
     "area": {
      "shape": "cone",
      "size_ft": 60,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "e03e1dbe8275d90cdfc6cd03d14239bf29c2af775c312efd4b078b6c2497d46c": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "str",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -1904,27 +1824,12 @@
      "shape": "line",
      "size_ft": 40,
      "width_ft": 20,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "e03e1dbe8275d90cdfc6cd03d14239bf29c2af775c312efd4b078b6c2497d46c": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
       "type": "save",
-      "applies_to": "creatures_in_area",
+      "applies_to": "other_creatures_in_area",
       "ability": "str",
       "dc": "technique_save_dc",
       "on_fail": [
@@ -2078,23 +1983,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 15,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "f5bb07885131774a28a1250314c85444a0ab523ff4128886fb6fd88a278e9f3f": "hostile",
-     "3eb09b6027cf5877071190873494aab2c0cd50462daee4206443f8ef3617cfa8": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 15
   },
   "duration": {
    "kind": "minutes",
@@ -2136,7 +2025,6 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -2189,7 +2077,8 @@
        }
       ]
      }
-    ]
+    ],
+    "applies_to": "enemies_in_area"
    }
   ]
  },
@@ -2211,22 +2100,7 @@
   "area": {
    "shape": "emanation",
    "size_ft": 60,
-   "centered_on_self": true,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "63b2bba53402ed7b010350c1c5351b3ddcb1e0d06320189e32e8adb5629fd2eb": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "centered_on_self": true
   },
   "duration": {
    "kind": "minutes",
@@ -2269,12 +2143,11 @@
       "on": [
        "enter"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Soaked",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         }
@@ -2285,12 +2158,11 @@
       "on": [
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "mark",
         "mark": "Soaked",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "duration": {
          "kind": "until_end_of_your_next_turn"
         }
@@ -2299,7 +2171,7 @@
         "type": "save",
         "ability": "str",
         "dc": "technique_save_dc",
-        "applies_to": "target",
+        "applies_to": "enemies_in_area",
         "on_fail": [
          {
           "type": "damage",
@@ -2335,7 +2207,8 @@
     ],
     "range_for": {
      "WATER_BASE_WATER_LASH": 120
-    }
+    },
+    "applies_to": "area"
    }
   ],
   "upgrades": [
@@ -2363,12 +2236,11 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "mark",
              "mark": "Soaked",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "duration": {
               "kind": "until_end_of_your_next_turn"
              }
@@ -2453,12 +2325,11 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "mark",
              "mark": "Soaked",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "duration": {
               "kind": "until_end_of_your_next_turn"
              }
@@ -2493,7 +2364,6 @@
             "enter",
             "start"
            ],
-           "who": "ally",
            "per_round": true,
            "effects": [
             {
@@ -2550,7 +2420,8 @@
                 }
                ]
               }
-             ]
+             ],
+             "applies_to": "allies_in_area"
             }
            ]
           }
@@ -2583,14 +2454,13 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "first_each_round": true,
            "effects": [
             {
              "type": "save",
              "ability": "str",
              "dc": "technique_save_dc",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "distance_ft": 0,
              "on_fail": [
               {
@@ -2606,7 +2476,7 @@
             {
              "type": "mark",
              "mark": "Soaked",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "duration": {
               "kind": "until_end_of_your_next_turn"
              }
@@ -2641,12 +2511,11 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "mark",
              "mark": "Soaked",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "duration": {
               "kind": "until_end_of_your_next_turn"
              }
@@ -2730,12 +2599,11 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "effects": [
             {
              "type": "mark",
              "mark": "Soaked",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "duration": {
               "kind": "until_end_of_your_next_turn"
              }
@@ -2769,7 +2637,6 @@
             "enter",
             "start"
            ],
-           "who": "ally",
            "per_round": true,
            "effects": [
             {
@@ -2826,7 +2693,8 @@
                 }
                ]
               }
-             ]
+             ],
+             "applies_to": "allies_in_area"
             }
            ]
           }
@@ -2858,14 +2726,13 @@
             "enter",
             "start"
            ],
-           "who": "hostile",
            "first_each_round": true,
            "effects": [
             {
              "type": "save",
              "ability": "str",
              "dc": "technique_save_dc",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "distance_ft": 0,
              "on_fail": [
               {
@@ -2881,7 +2748,7 @@
             {
              "type": "mark",
              "mark": "Soaked",
-             "applies_to": "target",
+             "applies_to": "enemies_in_area",
              "duration": {
               "kind": "until_end_of_your_next_turn"
              }
@@ -3423,22 +3290,7 @@
   "area": {
    "shape": "line",
    "size_ft": 90,
-   "width_ft": 5,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "cfe63ff3b0b3f0ac8d9f6be91347c4d7c9aa88b53822037e36ca718090623148": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 5
   },
   "duration": {
    "kind": "instant",
@@ -3495,7 +3347,7 @@
       "applies_to": "target"
      }
     ],
-    "applies_to": "creatures_in_area"
+    "applies_to": "other_creatures_in_area"
    }
   ]
  },
@@ -3855,7 +3707,8 @@
      },
      {
       "type": "change_ground",
-      "from": "water basin"
+      "from": "water basin",
+      "applies_to": "area"
      }
     ]
    },
@@ -4367,22 +4220,7 @@
   },
   "area": {
    "shape": "sphere",
-   "size_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "d3e299778bb26ca88b06d282e6938eb71b080a754cb636ef5128eb56203274d7": "hostile"
-    },
-    "cues": {
-     "enemy": true,
-     "allies": true,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "size_ft": 60
   },
   "duration": {
    "kind": "minutes",
@@ -4401,7 +4239,6 @@
        "enter",
        "start"
       ],
-      "who": "hostile",
       "effects": [
        {
         "type": "save",
@@ -4478,22 +4315,7 @@
   "area": {
    "shape": "line",
    "size_ft": 60,
-   "width_ft": 60,
-   "printed_recipient_seal": {
-    "inclusive": false,
-    "other_creatures": false,
-    "chosen": false,
-    "payload_scopes": {
-     "1af3d934327e472e216e025e6be8f627fbe5c2b00320c5ef5f9c74d94cb41326": "hostile"
-    },
-    "cues": {
-     "enemy": false,
-     "allies": false,
-     "choice": false,
-     "in_area": false,
-     "self": false
-    }
-   }
+   "width_ft": 60
   },
   "duration": {
    "amount": null,
@@ -4503,7 +4325,7 @@
   "effects": [
    {
     "type": "save",
-    "applies_to": "creatures_in_area",
+    "applies_to": "other_creatures_in_area",
     "ability": "str",
     "dc": "technique_save_dc",
     "on_fail": [
@@ -4777,22 +4599,7 @@
     "area": {
      "shape": "cone",
      "size_ft": 15,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "19182c2e93191e9791a525ddfb9e38406cd1d35f07612d62c1ee75c086e3a64e": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
@@ -4853,7 +4660,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "creatures_in_area"
+      "applies_to": "other_creatures_in_area"
      }
     ]
    },
@@ -4866,33 +4673,20 @@
     "area": {
      "shape": "sphere",
      "size_ft": 10,
-     "centered_on_self": true,
-     "printed_recipient_seal": {
-      "inclusive": false,
-      "other_creatures": false,
-      "chosen": false,
-      "payload_scopes": {
-       "001bab02ba7294f62b939c76598146a3bb68755b428cae1e7da10062e43e1cb9": "hostile"
-      },
-      "cues": {
-       "enemy": false,
-       "allies": false,
-       "choice": false,
-       "in_area": false,
-       "self": false
-      }
-     }
+     "centered_on_self": true
     },
     "effects": [
      {
       "type": "origin_choice",
       "area_source": "WATER_BASE_SHAPE_CURRENT",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "origin_choice",
       "area_source": "tianxia.talent.water.court_of_the_endless_tide_domain",
-      "only": true
+      "only": true,
+      "applies_to": "area"
      },
      {
       "type": "save",
@@ -4952,7 +4746,7 @@
         "applies_to": "target"
        }
       ],
-      "applies_to": "creatures_in_area"
+      "applies_to": "other_creatures_in_area"
      }
     ]
    }
