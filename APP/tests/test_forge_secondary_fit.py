@@ -135,3 +135,21 @@ def test_a_technique_costs_what_its_arts_cost():
     assert cp(eclipse) == 12
     assert cp(eclipse, augments=["increased_damage"]) == 13 and cp(eclipse, augments=["increased_damage"], drawbacks=["once_per_long_rest"]) == 12
     assert cp(eclipse, [focus]) == 13
+
+
+def _sun_visual(*secondary):
+    from combat.factory_compiler import _zone_visual
+    technique = {"name": "Black Sun", "technique_id": "forge.7", "base_form": {"form_id": "zone"},
+                 "primary_aspect_effect": {"talent_id": "tianxia.talent.dark.eclipse_of_the_black_sun_midnight#eclipse_of_the_black_sun"},
+                 "secondary_aspect_effects": [{"talent_id": key} for key in secondary]}
+    return _zone_visual(mechanic_for(technique, MECHANICS), "", {}, None)
+
+
+def test_forged_sun_keeps_the_dark_art():
+    visual = _sun_visual()
+    assert visual["material"] == "darkness" and visual["technique_id"] == "forge.7"
+    assert "secondary" not in visual
+
+
+def test_forged_zone_keeps_the_first_different_art():
+    assert _sun_visual("DARK_BASE_SHADOW_BOLT", PRIMARY, AREA)["secondary"] == "fire"

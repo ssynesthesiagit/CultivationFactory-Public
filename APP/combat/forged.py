@@ -212,9 +212,11 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     hits, ability, half = base["effects"], base["ability"], base["half"]
     text: list[str] = []  # Base Form delivery is typed below; its printed cell is Bible ch. 9 prose, not stored here
 
+    arts = [primary]
     # Secondary Aspect Effects: what they do joins the technique, their damage too.
     for secondary in technique.get("secondary_aspect_effects") or []:
         mechanic = mechanics[secondary["talent_id"]]
+        arts.append(mechanic)
         extra = payload(mechanic)
         if extra.get('rejected') or extra.get('success'):
             return None  # Dropping a selected secondary silently also misrepresents the technique.
@@ -391,7 +393,11 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     # Defenses/Bone-Breaker do) -- this was hardcoded to None, so classify_trigger (combat/reaction_triggers.py)
     # could never recognize any reaction Forged Technique's trigger at all, for any character.
     trigger = primary.get("activation", {}).get("trigger") if economy == "reaction" else None
+    from .factory_compiler import art_material
+    materials = dict.fromkeys(map(art_material, arts))
+    body, *others = materials
     mechanic = {
+        "visual": {"material": body, "technique_id": known_as(technique), **({"secondary": others[0]} if others else {})},
         "schema": "TianxiaFoundry.TypedMechanic.v1", "mechanic_id": str(technique.get("technique_id") or technique.get("name")),
         "kind": "forged_technique", "name": str(technique.get("name") or "Forged Technique"), "aspect_id": primary.get("aspect_id"),
         "activation": {"economy": economy if economy in ("action", "bonus_action", "reaction") else "action", "trigger": trigger},

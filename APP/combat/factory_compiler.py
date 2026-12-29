@@ -4700,6 +4700,14 @@ def mapped_aspect(value: str) -> str | None:
                  if re.search(rf"\b{re.escape(word)}\b", value)), None)
 
 
+def art_material(art: dict[str, Any]) -> str:
+    text = _texts(art, shared_zone=True)
+    ground = (_left_terrain(text) or {}).get("sentence")
+    visual = _zone_visual(art, text, rule_json(TYPED_AUTHORITY)["aspect_names"], None, ground)
+    record = _zone_record_fields([effect for effect in art["effects"] if effect["type"] == "zone"])
+    return record.get("visual", {}).get("material", visual["material"])
+
+
 def _zone_visual(mechanic: dict[str, Any], text: str, aspect_names: dict[str, str], obscured: str | None,
                  ground: str | None = None) -> dict[str, Any]:
     """How the table draws a zone: explicit visual, terrain it creates, then its identity (name, element, Aspect).
@@ -4707,7 +4715,8 @@ def _zone_visual(mechanic: dict[str, Any], text: str, aspect_names: dict[str, st
     Do not infer a material from the whole rules text: interaction clauses such as "Fire damage affects this" or
     "Cold damage destroys it" describe a counter to the zone, not what the zone looks like.
     """
-    name = str(mechanic.get("name") or "").lower()
+    forged = mechanic.get("kind") == "forged_technique"
+    name = "" if forged else str(mechanic.get("name") or "").lower()
     aspect = str(aspect_names.get(str(mechanic.get("aspect_id") or ""), "") or "").lower()
     element = str(mechanic.get("element") or "").lower()
     subpath = str(mechanic.get("subpath") or mechanic.get("subpath_name") or mechanic.get("subpath_id") or "").lower()
@@ -4752,7 +4761,7 @@ def _zone_visual(mechanic: dict[str, Any], text: str, aspect_names: dict[str, st
                  "level": "bright" if printed.get("bright_ft") else "dim",
                  **({"color": light["color"]} if light else {})}
     darkness = bool(_CREATES_DARKNESS.search(text)) and not _DISPELS_DARKNESS.search(text) or material == "darkness" and name.strip() == "darkness"
-    return {"material": "darkness" if darkness else material, "obscured": obscured, "light": light, "darkness": darkness}
+    return {**(mechanic["visual"] if forged else {"material": "darkness" if darkness else material}), "obscured": obscured, "light": light, "darkness": darkness}
 
 
 def _zone_record_fields(stated_zones: list[dict[str, Any]]) -> dict[str, Any]:
