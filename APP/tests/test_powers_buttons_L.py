@@ -134,7 +134,7 @@ def test_reach_grows_only_as_printed():
         assert [c for c in f.e.legal_candidates() if FOE in c.target_ids and c.display_name.startswith("Unarmed Strike")], cl
         use(f.e, next(c.display_name for c in offered(f, "Unarmed Strike") if FOE in c.target_ids), FOE)
         f.me.action_available = True
-        assert not [c for c in offered(f, "Unarmed Strike") if FOE in c.target_ids]  # only the next attack
+        assert [c for c in offered(f, "Unarmed Strike") if FOE in c.target_ids]  # through this turn
 
 
 def test_shield_and_shot_distances():

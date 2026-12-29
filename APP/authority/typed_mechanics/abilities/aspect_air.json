@@ -3777,12 +3777,12 @@
       "type": "zone",
       "applies_to": "creatures_in_area",
       "name": "Storm-Eye",
-      "distance_ft": 10,
+      "distance_ft": 15,
       "duration": "until_start_of_your_next_turn",
       "centered_on_self": true,
       "area": {
        "shape": "emanation",
-       "size_ft": 10,
+       "size_ft": 15,
        "centered_on_self": true
       },
       "inside": [
@@ -3810,12 +3810,12 @@
       "type": "zone",
       "applies_to": "creatures_in_area",
       "name": "Storm-Eye",
-      "distance_ft": 10,
+      "distance_ft": 15,
       "duration": "until_start_of_your_next_turn",
       "centered_on_self": true,
       "area": {
        "shape": "emanation",
-       "size_ft": 10,
+       "size_ft": 15,
        "centered_on_self": true
       },
       "inside": [
@@ -5112,6 +5112,11 @@
       "group": "attack"
      }
     }
+   },
+   {
+    "type": "temp_hp",
+    "formula": "pb+key",
+    "applies_to": "protected"
    },
    {
     "type": "zone",

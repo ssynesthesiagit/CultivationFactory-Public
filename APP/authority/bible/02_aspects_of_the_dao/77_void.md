@@ -49,7 +49,7 @@ Fire a silent splinter of absence at one creature, object, or temporary Barrier 
 
 - **Hollow Touch *(Action, 60 ft, 2 CP/Stamina)*:** Con save or **Hollowed** until the start of your next turn (blocks Temp HP even on save).
 - **Empty Step *(Bonus Action, 20 ft, 1 CP/Stamina)*:** Teleport up to **20 feet** to a visible unoccupied space.
-- **Erode Technique *(Reaction within 60 ft when foe gains Temp HP, DR, AC bonus, Speed bonus, Resistance, Invisibility, or cost reduction, 1 CP/Stamina)*:** Trim 1 triggering benefit (cut Temp HP/DR by `PB`, `-1 AC`, `-10 ft` Speed, suppress one temporary Resistance, or deny cost reduction for 1 round).
+- **Erode Technique *(Reaction, 60 ft, 1 CP/Stamina)*:** When a foe gains Temp HP or uses a buff, cut Temp HP or DR by `PB`, inflict `−1 AC` or `−10 ft` Speed, or suppress a temporary Resistance, Invisibility or cost reduction for 1 round.
 - **Void Ward *(Reaction when you/ally within 30 ft takes damage, 1 CP/Stamina)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 11, `3d8` CL 17; add `+PB` vs Cultivation Attacks, Force, Necrotic, Psychic, or area effects).
 - **Quiet Gap *(Action, 60 ft, 10-ft radius, Conc 1 min, 2 CP/Stamina)*:** Muffle sound, dim Bright Light to Dim Light, impose Disadvantage on sight/hearing Perception, and hamper vocal calls past 10 ft.
 - **Cost-Denying Needle & Barrier Gnaw:** *Cost Lock* also blocks temporary CP/Stamina recovery; *Void Needle* adds **`+PB`** vs Barriers, constructs, Force objects, and Formation Anchors (stacks with *Fray Barrier*).

@@ -163,7 +163,7 @@
     }
    ]
   ],
-  "use_limit": "once_per_week",
+  "use_limit": "once_per_long_rest",
   "range": null,
   "area": null,
   "duration": {
@@ -266,30 +266,16 @@
   "tags": [
    "Nascent Soul"
   ],
-  "upgrades": [
-   {
-    "of": [
-     "TAL_ATHLETICS_THE_STEP_TAKEN_BEFORE_INTENTION"
-    ],
-    "from_cl": 20,
-    "set": {
-     "use_limit": "once_per_long_rest"
-    }
-   }
-  ],
   "answers": [
    {
-    "name": "The Step Taken Before Intention: out of the area",
+    "name": "The Step Taken Before Intention: evade",
     "activation": {
      "economy": "reaction",
-     "trigger": "You make a Dexterity save",
+     "trigger": "You make a saving throw",
      "trigger_reading": {
       "kind": "creature_d20",
       "rolls": [
        "save"
-      ],
-      "save_abilities": [
-       "DEX"
       ],
       "self_only": true,
       "includes_self": true
@@ -344,9 +330,11 @@
       }
      ]
     ],
-    "use_limit": "once_per_long_rest"
+    "use_limit": "once_per_long_rest",
+    "once_group": "step_before_intention"
    }
-  ]
+  ],
+  "once_group": "step_before_intention"
  },
  "tianxia.talent.athletics.afterimage_motion": {
   "activation": {
@@ -993,6 +981,23 @@
     "distance_ft": "speed"
    },
    {
+    "type": "if_target_state",
+    "of": "self",
+    "states": [
+     "mounted"
+    ],
+    "effects": [
+     {
+      "type": "disadvantage",
+      "applies_to": "target",
+      "roll_target": {
+       "kind": "save",
+       "next": true
+      }
+     }
+    ]
+   },
+   {
     "type": "save",
     "applies_to": "target",
     "ability": "dex",
@@ -1033,6 +1038,10 @@
     "applies_to": "self",
     "distance_ft": 60,
     "mode": "jump"
+   },
+   {
+    "type": "martial_focus_regain",
+    "applies_to": "self"
    }
   ],
   "options": []
@@ -1935,6 +1944,11 @@
       "applies_to": "target",
       "beside_user": true,
       "distance_ft": "any"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb"
      }
     ],
     "range_from_user": false

@@ -1108,7 +1108,7 @@
       "type": "teleport",
       "applies_to": "self",
       "distance_ft": 60,
-      "where": "next_to:bloodied"
+      "where": "next_to:bloodied,bleeding,marked blood thread"
      }
     ]
    }
@@ -3176,7 +3176,7 @@
     "type": "teleport",
     "applies_to": "self",
     "distance_ft": 60,
-    "where": "next_to:marked blood thread,marked shared veins"
+    "where": "next_to:marked blood thread,marked shared veins,bloodied,bleeding"
    }
   ],
   "min_cl": 12

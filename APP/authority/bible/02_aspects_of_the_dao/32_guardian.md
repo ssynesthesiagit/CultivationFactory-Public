@@ -72,7 +72,7 @@ Establish a Patrol Zone with a **Patrol Movement** pool equal to your Speed. Whe
 **Prerequisite:** CL 5+
 - **Mageguard:** Challenged foes within melee reach have **Disadvantage** on Concentration saves.
 - **Punishing Challenge (1/turn per foe):** When a Challenged foe attacks someone else with Disadvantage, it automatically takes **`CL` Psychic or Radiant damage** (choice set on learning).
-- **Inescapable Challenge (CL 7+):** A Challenged foe trying to willingly move or teleport farther away from you must pass a Wisdom save or its movement/teleport **fails** (spending the action/CP).
+- **Inescapable Challenge (CL 7+):** Challenged foes save Wisdom at turn start or cannot willingly move or teleport farther from you that turn.
 
 ### Patrol Zone Talents
 **Prerequisite:** CL 5+
@@ -118,7 +118,7 @@ Become an unbreakable living rampart:
 **Prerequisite:** CL 15+
 - **Heaven-Defying Bulwark (Reaction, 30 ft, 1/LR):** When you or allies within 30 feet take damage from an effect, reduce damage to **every chosen creature** by **`6d10 + key mod`** (allies reduced to 0 damage shift 5 ft freely).
 - **Stand Against the Calamity (Action, 30-ft aura, Conc 1 min, 1/LR):** Root yourself (no voluntary movement): allies inside gain **`+2 AC`**, **Advantage on all saves**, reduce all damage by **`PB`**, and structures behind you resist collapse.
-- **I Will Come (*I Will Hear*, Action, 1/LR per ally):** Teleport from anywhere on the same plane within 10 feet of a sworn ally who called you, bringing up to `PB` willing touching allies.
+- **I Will Come (*I Will Hear*, Action, `PB`/LR):** Teleport beside an ally in the fight, or from anywhere on the same plane to a sworn ally who called you, bringing up to `PB` willing allies touching you.
 
 ---
 

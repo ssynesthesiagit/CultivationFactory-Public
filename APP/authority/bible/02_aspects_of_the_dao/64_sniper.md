@@ -51,9 +51,9 @@ Gain proficiency with **1 ranged or thrown weapon** (or a bonus Mortal Sniper ta
 - **Shift Position *(Bonus Action)*:** If you moved **≤ 5 feet** this turn, **regain Martial Focus** (works while Prone).
 - **Intercepting Shot *(Reaction via Ready)*:** Roll a ranged attack against an incoming ranged attack—if higher, **shoot it cleanly out of the sky.**
 - **Trap Technician *(expend Focus)*:** Disable visible traps, locks, tripwires, or runes at range using your ranged attack roll in place of Thieves' Tools.
-- **Rangefinding Breath *(Bonus Action)*:** Gauge exact range/cover on 1 visible target and grant an **Aimed Line** on your next ranged shot.
+- **Rangefinding Breath *(Bonus Action)*:** Gain an **Aimed Line** for your next shot by the end of your next turn.
 - **Still-Scope Posture:** Beginning your turn Prone/in Cover without moving lets you **regain Focus if your Snipe Shot misses**, or shift 5 ft freely if it hits.
-- **Signal Shot *(Action vs AC 10)*:** Fire a flare/whistling arrow granting 1 ally **Advantage** on their next Perception, Investigation, Survival, or attack roll against the signaled target.
+- **Signal Shot *(Action vs AC 10)*:** Mark a foe. Give Advantage on the next attack against it before your turn or one ally's next Perception, Investigation or Survival check.
 
 ---
 
@@ -87,7 +87,7 @@ Glowing sight-lines map every exposed angle across 120 feet:
 - **World-Needle Ricochet *(Prereq: Bouncing Shot)*:** Bounce *Bouncing Shot* off enemy shields, armor, or horns (hitting their AC) cleanly to reach hidden targets behind them.
 - **Killing Aperture *(Prereq: Head Shot)*:** *Head Shot* bonus dice upgrade to **`d10`s** (`+1d10` per forgone attack, plus **`+2d10`** vs Bloodied targets).
 - **Disable the Command Hand *(Prereq: Weapon Shot)*:** Target a wand, fan, seal, bell, banner, or spell focus—on failed save, the foe drops it and loses implement-reliant abilities until retrieved.
-- **Severing the Flight Line *(Prereq: Intercepting Shot, Reaction, expend Focus)*:** Shoot a flying, charging, or teleporting foe—on hit, halt movement after 10 feet and force a Dex save or fall **Prone / drop 30 feet**.
+- **Severing the Flight Line *(Prereq: Intercepting Shot, Reaction, expend Focus)*:** Shoot a foe after 10 ft of movement or a teleport. On hit stop it; Dex save or fall **Prone** and take `3d6` Bludgeoning.
 - **Suppress the Formation Line *(Prereq: Formation Anchor Shot, 1 CP or expend Focus)*:** Roll your attack/Cultivation Check vs a Formation/Ward DC to **suppress an entire Formation sector** until the end of your next turn.
 - **Hundred-Breath Wait:** Spend 1 full round studying a foe without attacking to bank an **Aimed Line**, ignore long range, add **`+PB` damage** (`+2d10` at CL 15), and refund Focus on a miss.
 
@@ -126,8 +126,8 @@ You release one impossible causal line across a mile of sky toward a target whos
   - **Line Through the Eye:** Target is **Blinded** until the end of its next turn, and invisibility or ordinary concealment offers it no protection against you for **1 minute**.
   - **Line Through the Formation:** Suppress one exposed formation anchor, ward node, barrier segment, domain focus, siege engine part, or command device until the end of your next turn.
   - **Line Through the Technique:** End one non-Secret ongoing effect on the target whose rank is no higher than your PB (otherwise win an opposed Cultivation Check).
-  - **Line Through the Command:** One order, command aura, battlefield signal, prepared reaction, or commanded servant sequence from the target fails or is delayed until the end of its next turn.
-  - **Line Through the Escape:** If the target tries to move, teleport, or be carried away before the end of its next turn, use your Reaction to force a Charisma save or cancel that movement.
+  - **Line Through the Command:** No orders or Reactions through the target's next turn.
+  - **Line Through the Escape:** No teleport through its next turn. When it moves, spend a Reaction to stop it (Charisma save negates the stop).
 
 ---
 

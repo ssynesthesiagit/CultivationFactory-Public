@@ -50,7 +50,7 @@
 - **Guarded Stance:** Use *Active Defense* and Shield talents with a wielded **melee weapon** instead of a Shield (counts as Shield Bonus 0 unless another feature boosts it).
 - **Interposing Shield:** Any creature benefiting from your *Active Defense* reduces damage taken from the triggering attack by **`PB`** (before Resistance).
 - **Punch Block:** On *Active Defense*, roll an Unarmed Strike / Shield Bash attack and use that total as your AC against the triggering blow.
-- **Shield Skate *(Bonus Action when Dashing or moving downhill)*:** Surf on your Shield—**+20 ft Speed**, ignore nonmagical Difficult Terrain, and snap the Shield back onto your arm at movement end.
+- **Shield Skate *(Bonus Action)*:** Surf on your Shield for **+20 ft Speed** and ignore Difficult Terrain this turn.
 
 ---
 
@@ -69,7 +69,7 @@
 - **Rain-on-the-Lotus Deflection *(Prereq: Projected Shield Face)*:** When *Active Defense* makes a ranged weapon attack miss, catch the projectile, drop it nearby, **or hurl it straight back** at the attacker.
 - **Heaven-Warding Blockade *(Prereq: Blockade, Projected Shield Face, CL 7+)*:** Extend *Blockade* (Shield Bonus to Dex saves + 0 damage on success) to **all allies behind your projected Shield Face** (1/round).
 - **Shield-Flight Rescue *(Prereq: Returning Shield Disc, Cover Ally, CL 7+, Reaction within 30 ft, expend Focus)*:** Hurl your Shield to grant a distant ally *Active Defense* (returns to your hand or hovers beside them).
-- **Unbroken Rim *(CL 7+, expend Focus)*:** Prevent your Shield from being broken, disarmed, or suppressed (or instantly snap it back to your hand).
+- **Unbroken Rim *(CL 7+, expend Focus)*:** Stop a Shield break or any disarm.
 - **Riding the Falling Star *(Prereq: Shield Skate, Projected Shield Face, CL 7+)*:** Surf across water, snow, and walls with *Shield Skate*, reduce fall damage by **`5 × CL`**, and surge your full Speed after landing from a 20+ ft drop.
 
 ---
@@ -87,7 +87,7 @@ Orbiting discs of gleaming Shield Qi turn every angle on the battlefield in your
 **Prerequisite:** CL 10+
 - **Orbiting Shield Disc *(Prereq: Returning Shield Disc, Bonus Action, 1 min, expend Focus)*:** Float your Shield around you—keep its AC bonus and all Shield talents while keeping **both hands free**, and originate thrown Shield attacks from anywhere within 10 feet of you.
 - **Heaven-Rebuke Bash *(Prereq: Smashing Counter, Projected Shield Face)*:** Successful *Smashing Counter* also chooses: push **`+15 ft`** (`+30 ft` CL 17), deal **`2d8 + STR/CON` Bludgeoning** (`4d8` CL 17), knock **Prone**, or follow **15 feet** freely.
-- **Seal the Breach *(Prereq: Flexible Cover, Projected Shield Face, Bonus Action, Conc 1 min, expend Focus)*:** Solid **15×15-ft Barrier** attached to your space (`AC = Save DC`, `10 × CL` HP) blocking movement, projectiles, lines, and breath weapons.
+- **Seal the Breach *(Prereq: Flexible Cover, Projected Shield Face, Bonus Action, Conc 1 min, expend Focus)*:** Raise a solid **15×15-ft Barrier** within 30 ft (`AC = Save DC`, `10 × CL` HP).
 - **Thousand-Ricochet Scripture *(Prereq: Redirecting Shield, CL 12+, expend Focus)*:** Bounce a redirected attack across **up to 3 enemies** until it hits.
 - **The Mountain Fits Behind One Shield *(Prereq: Moving Rampart, CL 12+)*:** Expand *Flexible Cover* / *Seal the Breach* up to **30 ft wide × 20 ft tall** and reduce forced movement crossing it by **20 feet**.
 - **Celestial-Disc Sweep *(Prereq: Returning Shield Disc, CL 12+, Action, 30-ft cone or 30-ft line, expend Focus)*:** Whip your Shield across a sweeping path: Dex save (`6d8 + mod` Bludgeoning/Force, half on save) + knocked **Prone** or pushed **15 feet**.
@@ -109,7 +109,7 @@ An immovable black-tortoise fortress-disc manifests behind your shoulders (groun
 
 ### Sovereign Bastion Techniques
 **Prerequisite:** CL 15+
-- **Ten Thousand Reflections *(Reaction within 60 ft, Expend Focus)*:** Project *Active Defense* simultaneously around up to **`PB` allies** within 60 feet—blocking the triggering attack and the next attack against each ally.
+- **Ten Thousand Reflections *(Reaction, 60 ft, expend Focus)*:** Give an attacked ally **+3 AC** and `PB` Temp HP; `PB − 1` others gain **+3 AC** when next attacked before your turn.
 - **Return the Heavensent Blow *(Prereq: Blockade, Perfect Redirection, Reaction, Expend Focus, 1/LR)*:** Roll a Cultivation Check vs a line, cone, breath weapon, or projectile storm crossing your Shield Face—on success, **reflect the entire area effect straight back at its caster**.
 - **Shield Without Distance *(Prereq: Shield-Flight Rescue)*:** Extend *Shield-Flight Rescue* to **300 feet** and *Cover Ally* to **120 feet**; your Shield returns from anywhere on the battlefield automatically.
 - **World-Shouldering Face *(Prereq: Seal the Breach, Reaction, Expend Focus, 1/LR)*:** Hold back a collapsing gate, mountain boulder, siege engine, or massive charging colossus behind an unbreakable Shield Face until the end of your next turn.
@@ -122,9 +122,9 @@ An immovable black-tortoise fortress-disc manifests behind your shoulders (groun
 
 ### The World Has Only One Front
 **Prerequisite:** CL 17+, *Sovereign Shield-Soul Bastion*, GM approval | **Reaction** | **Range:** 120 ft | **Cost:** Expend Martial Focus | **1/Week**
-**Trigger:** Any attack, area effect, siege strike, breath weapon, Domain blast, or calamity threatens you or allies within 120 feet.
+**Trigger:** An attack or technique threatens you or an ally within 120 ft.
 You step forward, angle one rim, and declare that the entire sky has only one front:
-- Choose a **180-degree hemisphere** (`60-ft radius` behind you). Every triggering attack, spell, breath, or non-Secret calamity crossing your front is **completely halted** (you and all allies behind you take **0 damage** and suffer no conditions; opposing Secret Inheritances or higher-realm calamities are halved and allow automatic Advantage).
+- Turn the blow aside. **Negate the attack or counter the technique**, even a Secret Inheritance, from any direction.
 - Simultaneously unleash a **60-ft cone** of reflected kinetic vengeance back along the attacker's direction: enemies inside make a Strength saving throw or take **`14d10` Force damage** (half on save), are hurled **40 feet** back, knocked **Prone**, and **Stunned** until the start of your next turn.
 
 ---

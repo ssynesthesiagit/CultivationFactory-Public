@@ -898,7 +898,7 @@
   "use_limit": null,
   "range": {
    "kind": "feet",
-   "feet": 5
+   "feet": 30
   },
   "area": null,
   "duration": {
@@ -2102,7 +2102,8 @@
    "trigger_reading": {
     "kind": "condition_gained",
     "conditions": [
-     "shield_broken"
+     "shield_broken",
+     "disarmed"
     ]
    }
   },
@@ -2127,6 +2128,10 @@
    {
     "type": "prevent_condition",
     "condition": "shield_broken"
+   },
+   {
+    "type": "prevent_condition",
+    "condition": "disarmed"
    }
   ],
   "free": true
@@ -2578,9 +2583,8 @@
    "economy": "bonus_action",
    "modifies": null,
    "requirement": null,
-   "trigger": "When moving down an incline or taking the Dash action",
-   "requires_shield": true,
-   "needs": "dashed"
+   "trigger": null,
+   "requires_shield": true
   },
   "cost": [],
   "range": {
@@ -3087,6 +3091,11 @@
       "duration": "until_start_of_your_next_turn"
      }
     ]
+   },
+   {
+    "type": "temp_hp",
+    "formula": "pb",
+    "applies_to": "ally"
    }
   ],
   "tags": [

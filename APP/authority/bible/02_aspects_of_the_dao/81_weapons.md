@@ -44,7 +44,7 @@
 ## Mortal Realm Talents (CL 1+)
 
 - **Arsenal Student *(Repeatable)*:** Gain proficiency with **2 more weapons** or **1 whole Weapon Family**.
-- **Concealed Carry Method:** Advantage hiding Concealed weapons; 1/combat drawing a hidden weapon triggers *Hidden Method* without using your 1/turn Method limit.
+- **Concealed Carry Method:** Advantage hiding Concealed weapons. Once per combat, hitting with a Hidden or Concealed weapon you drew this turn triggers *Hidden Method* for free.
 - **Hook, Catch, and Turn:** *Hooking Method* applies **2 results** on a failed save when using Hooking+Disarming or Flexible+Returning weapons.
 - **Iron Against Iron:** *Breaking Method* against a held weapon/shield forces a Str save or inflicts **`-2` to attacks** with that weapon until your next turn.
 - **Long Weapon Measure:** Reach weapons provoke **Opportunity Attacks when enemies ENTER your reach** (1/round).
@@ -68,7 +68,7 @@
 - **Adaptive Arsenal:** 1/turn switching to a different weapon family and hitting with its Method **regains Martial Focus**.
 - **Armory of the Road:** Attune up to **`PB` weapons** on a Short Rest—1/SR immediately draw a backup free if disarmed/broken.
 - **Binding Line:** *Hooking* or *Pinning Method* holds the foe tethered—cannot move farther from you without beating your Weapon Method DC (Str check).
-- **Break the Guard *(expend Focus)*:** Apply *Breaking Method* with **any weapon** against Shields/Parries/Guard stances (Str save or **`-2 AC`** until your next turn).
+- **Break the Guard:** Use *Breaking Method* with any weapon against any foe (Str save or **−2 AC** until your next turn).
 - **Formation Weapon Drill:** While holding a Reach/Polearm/Staff weapon, adjacent allies gain Advantage vs forced movement.
 - **Returning Dart Line & Shifting Grip Scripture:** Retrieve corded/Returning Line weapons free (or leave attached 1 round); shift Versatile/Polearm/Flexible grips at turn start (**Close Grip**: no adjacent penalty; **Long Grip**: `+5 ft` reach; **Guard Grip**: `+1 AC`).
 
@@ -77,7 +77,7 @@
 ## Core Formation & Nascent Soul Talents (CL 10–15+)
 
 ### Core Formation (CL 10+)
-- **Court of Ten Thousand Weapons *(Domain, Bonus Action, 20-ft Emanation, Conc 1 min, expend Focus + 5 CP/Stamina)*:** Apply **+1 extra free Minor Weapon Method** per turn, draw/stow +1 extra weapon free each turn, and enemies switching targets or attacking inside suffer **`-1` to hit** unless they match your stance.
+- **Court of Ten Thousand Weapons *(Domain, Bonus Action, 20-ft Emanation, Conc 1 min, expend Focus + 5 CP/Stamina)*:** Gain **1 extra Minor Weapon Method** free each turn. Foes inside take **−1 to hit**.
 - **Master of Strange Implements:** Gain proficiency with **3 Exotic weapons** (zero mishap/Special penalties; if already proficient, add +1 custom Method Tag to each).
 - **Thousand-Change Weapon Step:** Moving 10+ ft before attacking lets you swap weapons mid-stride and apply a Minor Method from **either** the old or new weapon.
 - **Weapon-Breaking Retort *(Reaction when missed in melee, expend Focus)*:** Counter-strike the attacker's weapon, shield, or limb for normal damage + free *Breaking Method*.

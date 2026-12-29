@@ -101,7 +101,7 @@ Gain **Stealth** proficiency (or 1 bonus Mortal Hidden Eye talent if already pro
 - **Advisory Researcher (*Cooperative Perception*):** Allies benefiting from *Cooperative Perception* within 60 feet treat your **Analyzed** targets as Analyzed by them too—and inherit **one Research talent** you know against that target.
 - **Rapid Analysis:** *Analyze* takes 1 minute (or **Bonus Action** with Focus); when you roll **Initiative**, immediately *Analyze* one visible foe for **0 actions / 0 Focus**.
 - **Detect Surface Thoughts *(Research, Prereq: Insight, Action, 30 ft)*:** Read an Analyzed foe's surface combat intent until the start of your next turn—gaining **Advantage** on all checks and saves against it.
-- **Meridian-Seeking Ledger *(Research)*:** Record one learned characteristic of an Analyzed foe into a spiritual ledger/jade slip; until a Long Rest, the first ally you brief gains `+2` to hit, `+2` AC, or Advantage on its first save against that foe.
+- **Meridian-Seeking Ledger *(Research)*:** Until your Long Rest, the first ally you brief within 60 ft gains `+2` to hit, `+2` AC or Advantage on its first save against your Analyzed foes.
 - **Piercing Senses:** While Focused, gain **Darkvision 120 ft** (sees through ordinary supernatural Darkness) and **Blindsight 30 ft**.
 - **Discern Illusions:** Gain **Advantage** on Investigation checks and saves vs Illusions and disguises; automatically notice visual figments within 30 feet while Focused.
 - **Magehunter's Vision (*Magical Cognizance*):** While Focused, passive detection from *Magical Cognizance* extends as far as you can see.
@@ -129,7 +129,7 @@ Establish a field of piercing clarity:
 ### Core Reconnaissance, Counter & Stalker Arts
 **Prerequisite:** CL 10+
 - **Inimical Gaze *(Approach, Prereq: Rapid Analysis, Action, Expend Focus)*:** Make **one** *Analyze* check using any Approach and apply it simultaneously to **every** valid creature within your *Analyze* range.
-- **Modify Characteristics *(Research, Prereq: Part-Breaker, Expend Focus on Critical Hit vs Analyzed foe, 1 hr)*:** Twist one learned characteristic (suppress 1 Damage Resistance, strip 1 non-legendary Sense, reduce 1 Speed by half, or impose `−2` on its strongest save).
+- **Modify Characteristics *(Research, Prereq: Part-Breaker, Expend Focus on Critical Hit vs Analyzed foe, 1 hr)*:** Halve Speed, suppress one Resistance or one sense (Darkvision, Blindsight, Tremorsense or Truesight), or inflict `−2` on its strongest save.
 - **Sever the Escape Route *(Research, Reaction, Expend Focus)*:** When an Analyzed foe begins moving, disable **one Speed** you previously learned via *Analyze* until the end of its turn.
 - **Thousand-Lantern Sweep *(Awareness, Action, 120-ft Emanation, Expend Focus)*:** Make one Search roll comparing against every hidden creature, object, trap, magical sensor, and active magic effect within 120 feet simultaneously.
 - **Vanish Between Heartbeats *(Stalker, Reaction, Expend Focus)*:** When an attack misses you or you pass a Dexterity save, move **half your Speed** freely and immediately **Hide** (legal even in Lightly Obscured areas).

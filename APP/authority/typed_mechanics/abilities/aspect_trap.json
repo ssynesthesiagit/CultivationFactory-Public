@@ -1782,7 +1782,7 @@
     "difficult": false,
     "obscured": false,
     "trap": {
-     "reach_ft": 5
+     "reach_ft": 90
     },
     "triggers": [
      {

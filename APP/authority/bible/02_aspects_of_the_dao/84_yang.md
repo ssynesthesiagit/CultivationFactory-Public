@@ -56,11 +56,11 @@ When a marked subject acts, spend its mark for one response:
 
 - **Dawn Refuses Restraint:** Passing a save boosted by *Complete Resolve* also ends 1 Speed-reduction or Reaction-denial (or grants `PB` Temp HP).
 - **Surplus Step:** *Complete Step* ignores nonmagical Difficult Terrain (moving 20+ ft grants `PB` Temp HP).
-- **Sunlit Opening:** When *Complete Aim* causes a hit or failed save, 1 ally within 30 ft gets **Advantage** on its next attack against that foe.
+- **Sunlit Opening:** When *Complete Aim* brings a hit or failed save, the next attack against that foe has **Advantage**.
 - **Overbright Trail:** *Overexpose* / *Overcommit Step* leaves glowing dust so the foe cannot benefit from nonmagical concealment within 60 ft until your next turn.
 - **Furnace Backlash *(1 CP on Overheat Force)*:** Con save or target loses **Reactions** until its next turn.
 - **Kindle the Wounded Breath *(Bonus Action, 60 ft, 2 CP, 1/SR per ally)*:** Ally with ≥1 HP gains a **Kindled Mark** and heals **`1d8 + key mod`** (`2d8` CL 11, `3d8` CL 17).
-- **Summer Pressure & No Shelter for Stagnation:** Spending a Kindled Mark on yourself emits 10-ft Bright Light + Advantage vs natural cold; marking a foe that didn't move last turn adds **`+PB`** to *Overheat Force* or `-10 ft` Speed on *Overcommit Step*.
+- **Summer Pressure & No Shelter for Stagnation:** Spend your own Kindled Mark for Bright Light and Cold Resistance until your turn. Against an unmoved foe add `PB` to *Overheat Force* or `−10 ft` Speed to *Overcommit Step*.
 
 ---
 

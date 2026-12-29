@@ -53,16 +53,16 @@ Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Le
 - **Weak Pulse Point:** No save; the next healing or Temp HP the target receives before your next turn is **reduced by `PB + key mod`**.
 
 ### Seal Talents *(Consume 1 Point on Target)*
-- **Joint Seal:** Str save or disable one limb/wing/tail until end of target's next turn (leg = half Speed; arm = cannot hold/use weapon/shield; wing = cannot fly).
+- **Joint Seal:** Str save or disable one limb until the end of the target's next turn (leg = half Speed; arm = disarmed and no Reactions; wing = cannot fly).
 - **Breath Seal:** Con save or cannot speak/use Verbal components and rolls Concentration saves with **Disadvantage** until end of target's next turn (no Opportunity Attacks on save).
 - **Falling Gate Seal:** Dex save or falls **Prone and cannot stand** until the start of your next turn (still falls Prone on save).
-- **Grip Seal:** Str save or drops one held item and that hand cannot Grapple/hold items until end of target's next turn (Disadvantage on next attack on save).
+- **Grip Seal:** Str save or the target drops what it holds and loses its Reactions until the end of its next turn (on a save, Disadvantage on its next attack).
 
 ### Counterpoints & Diagnostics
 - **Intercepting Tap *(Reaction when hit in melee, expend Focus)*:** Make a *Precision Contact* attack; on a hit, reduce incoming damage by **`PB + key mod`** and apply 1 Point (`-2` damage on miss).
 - **Retaliatory Nerve *(Reaction when missed in melee, expend Focus)*:** Make a *Precision Contact* attack dealing normal damage + 1 Point.
-- **Patient Hand *(Focus)*:** Taking Dodge, Search, or Study while perceiving an enemy within 30 feet **regains Martial Focus** and grants Advantage on your next Pressure Points check/attack against that enemy.
-- **Pulse Diagnosis & Gentle Release *(Diagnostic, Action Touch)*:** Read diseases, poisons, meridians, and hidden wounds via Medicine (`DC 10/15/20`); **Gentle Release** touches a willing ally to grant an immediate repeat save vs Poisoned/Frightened, end cramps/numbness, or stabilize at 0 HP.
+- **Patient Hand *(Focus)*:** Dodge or Search within 30 ft of a foe to **regain Martial Focus** and gain Advantage on your next attack against it by the end of your next turn.
+- **Pulse Diagnosis & Gentle Release *(Diagnostic, Action Touch)*:** Read disease, poison, meridians or hidden wounds (Medicine DC 10/15/20). Touch an ally to stabilize it, heal `PB` HP and repeat one save against Poisoned or Frightened.
 
 ---
 
@@ -81,7 +81,7 @@ Choose one: **Numb Arm** (Disadvantage on next weapon/unarmed attack), **Numb Le
 - **Soft Paralysis Tap *(Seal, Meridian)*:** Con save or **Restrained** until the start of your next turn (**Speed 0** even on a save).
 - **Empty-Hand Anesthetic *(Point, Diagnostic)*:** Touch a willing ally for **`PB + key mod` Temp HP** and Advantage on its next save vs Frightened or pain.
 - **Stolen Pulse Step *(Point)*:** Move **10 feet** (or half Speed if target already bore your Point) without provoking Opportunity Attacks from the target.
-- **Sealed Grip Scripture *(Seal; Prereq: Grip Seal)*:** Str save or target cannot use one held weapon/focus/shield (and drops it if unsecured) until end of its next turn.
+- **Sealed Grip Scripture *(Seal; Prereq: Grip Seal)*:** Str save or the target is disarmed and has **`−2 AC`** until the end of its next turn.
 - **Interrupting Point *(Counterpoint, Reaction within 30 ft when marked foe casts/activates an ability, expend Focus)*:** Con save or its activation **stutters and delays** until after the current turn—disrupting timing and wasting combo windows (`+2d6` Psychic nerve-jolt on fail).
 - **Needle Meets Blade *(Counterpoint, Reaction when marked foe hits you in melee, expend Focus)*:** Reduce damage by **`1d8 + key mod`** (`2d8` CL 11, `3d8` CL 17); if reduced to 0, apply 1 Point to the attacker.
 
@@ -102,7 +102,7 @@ Glowing acupuncture star-maps and invisible alignment lines fill the air around 
 - **Nine-Needle Cascade *(Point, Meridian)*:** On *Touch the Point*, bounce a Qi-needle to 1 additional enemy within 10 feet of the target (Dex save or suffer *Numbing Point* + `2d8` Force; expend Focus to apply the same **Seal** to both marked foes).
 - **Reversing Pulse *(Counterpoint, Reaction within 30 ft)*:** When a marked foe would heal, gain Temp HP, or end a condition, Con save or **halve the healing/Temp HP** or delay the condition-end until the end of its next turn.
 - **Life Gate Touch *(Diagnostic, Action Touch, 2 CP or expend Focus; Prereq: Gentle Release)*:** Willing ally immediately spends 1 Hit Die (`+key mod` HP), ends Poisoned/Frightened/ordinary Paralyzed, **or** drops 1 Exhaustion level (1/LR).
-- **Meridian Diagram Memory *(Diagnostic)*:** *Pulse Diagnosis* creates a **24-hour mental meridian map** of the target—granting Advantage on your first *Precision Contact* each encounter, Disadvantage on its first save vs your Seal, and instant recognition of its disguises or possession.
+- **Meridian Diagram Memory *(Diagnostic, Action, Touch)*:** Map a creature (Medicine DC 10). Recognize its disguises and possession, gain Advantage on your next *Precision Contact* against it and give it Disadvantage on its next Seal save.
 
 ---
 

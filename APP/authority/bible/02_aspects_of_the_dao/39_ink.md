@@ -86,12 +86,12 @@ Slash with a whip of razor calligraphy. Make a ranged **Cultivation Attack**:
 **Prerequisite:** CL 10+ | **Action** | **Area:** 30-ft aura | **Duration:** Concentration, up to 1 minute | **Cost:** 7 CP
 - **Allies:** Ignore domain difficult terrain, Hide while Lightly Obscured, and shift **10 feet** freely along painted lines once per turn.
 - **Enemies:** Starting turn inside save (Dexterity) or take **`3d8` Slashing/Psychic**, gain an **Ink Mark**, and suffer difficult terrain (half damage on success).
-- **Painted Law of the Scene (+3 CP, CL 15+):** Declare one narrow scene law inside your Domain (*"Spoken lies burn as black characters"*, *"Crossing the painted line triggers an Ink Mark"*, *"No one may dash across the bridge"*); violating the law imposes difficult terrain, an Ink Mark, or **`PB` Psychic/Force damage** (1/turn per creature).
+- **Painted Law of the Scene (+3 CP, CL 15+):** Forbid entering your Domain or using techniques inside. Choose a penalty: Difficult Terrain, an Ink Mark or **`PB` Psychic/Force**. Every breach pays it. Outside a fight, declare one narrow law of your own (*"Spoken lies burn as black characters"*).
 
 ### Scripture Prison, Black-Seal Edict & Living Illustration
 **Prerequisite:** CL 10+
 - **Scripture Prison (Action, 60 ft, Conc 1 min, 6 CP):** Dexterity save: **Fail** = **`6d8` Slashing/Psychic** and **Restrained** in coiling calligraphy (repeats save end of turn or Action Strength check to break); **Success** = half damage and Speed halved.
-- **Black-Seal Edict (Action, 60 ft, Conc 1 min, 6 CP, Marked target):** Charisma save: **Fail** = forbid **one specific action** (speak commands, teleport, turn Invisible, shapeshift, draw a marked weapon, or move > 30 ft from a point); violating it fails and deals **`4d8` Psychic** (repeats save end of turn).
+- **Black-Seal Edict (Action, 60 ft, Conc 1 min, 6 CP):** Marked foe saves (Cha) or takes **`4d8` Psychic** and cannot command, teleport, turn Invisible, shapeshift, draw one weapon or move over 30 ft from here (pick one; repeat save at turn end).
 - **Living Illustration (*Painted Beast*):** Upgrade *Painted Beast* (**AC `14 + PB`**, **HP `6 × CL`**) with a signature form: **Tiger** (`3d8 + key mod`), **Crane** (Fly 50 ft Hover), **Serpent** (Poisoned on hit), **Spider** (Climb 40 ft + Restrain web), or **Tortoise** (`+3 AC` + Cover aura).
 
 ### Scripted Technique, Ink River Passage & Name-Testing Brush
@@ -124,7 +124,7 @@ Step into your own living scroll (darting instantaneously between painted Marks 
 
 ### True Name Calligraphy
 **Prerequisite:** CL 17+, *Immortal Scripture*, discovery of the target's True Name | **Action** | **Range:** 60 ft | **Duration:** 1 minute | **Cost:** 15 CP | **Use Limit:** Once per week
-Write the target's True Name across the sky in vermilion-and-gold strokes (Charisma save with Disadvantage if you hold a personal relic or blood trace):
+Write the True Name in vermilion and gold across the sky. The target saves (Charisma) with Disadvantage:
 - **Fail:** **`16d10` Psychic/Force damage** (ignores Resistance), and for 1 minute you **edit two traits** of the target simultaneously (strip a Damage Immunity, seal one Aspect/spellcasting school, set Speed to 0, silence all Verbal/command arts, or compel 1 single-word command each turn; repeats save end of turn).
 - **Success:** Half damage and **Silenced** + **Restrained** until the end of its next turn.
 

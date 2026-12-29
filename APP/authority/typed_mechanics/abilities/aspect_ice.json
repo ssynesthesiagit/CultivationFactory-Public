@@ -781,27 +781,14 @@
     },
     "effects": [
      {
-      "type": "save",
+      "type": "damage",
       "applies_to": "enemies_in_area",
-      "ability": "dex",
-      "dc": "technique_save_dc",
-      "on_fail": [
-       {
-        "type": "damage",
-        "applies_to": "target",
-        "dice": {
-         "count": 5,
-         "sides": 8
-        },
-        "damage_types": [
-         "cold"
-        ]
-       }
-      ],
-      "on_success": [
-       {
-        "type": "half_damage"
-       }
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "cold"
       ]
      }
     ],
@@ -1976,7 +1963,6 @@
    {
     "type": "extra_targets",
     "count": "any",
-    "in_my_zone": "beside",
     "range_ft": 60,
     "prefer": "all_hostile",
     "effects": [
@@ -2056,11 +2042,12 @@
       "area": "frost lattice"
      }
     ],
-    "who": "hostile"
+    "who": "hostile",
+    "requires_state": "near frost lattice"
    }
   ],
   "target": {
-   "text": "Up to PB enemies"
+   "text": "Enemies on or beside your Frost Lattice"
   }
  },
  "tianxia.talent.ice.tactical_reactions_lattice_manipulation": {

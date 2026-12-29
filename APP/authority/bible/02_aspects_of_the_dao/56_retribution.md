@@ -74,7 +74,7 @@ When you learn Way of Retribution, you gain **Counterstrike** and choose **1 Mor
 **Prerequisite:** CL 10+ | **Bonus Action** | **30-ft Emanation** | **Duration:** 1 minute | **Cost:** Expend Focus *(or 4 Stamina/CP)* | **1/Short Rest**
 Every hostile intent inside your court casts a gleaming line before the enemy even moves:
 - Choose **+1 additional trigger** whenever you prepare *Counterstrike*, and shift **10 feet** freely (no Opportunity Attacks) when preparing it.
-- Your *Counterstrikes* inside the Domain deal **`+2d8` bonus damage** (`+3d8` CL 15) and have **Advantage** against enemies that attacked you or an ally last round.
+- Inside the Domain, *Counterstrikes* deal **`+2d8`** (`+3d8` CL 15), with **Advantage** against foes who hurt your side since your last turn.
 
 ### Core Retribution Arts
 **Prerequisite:** CL 10+
@@ -101,7 +101,7 @@ Every hostile intent inside your court casts a gleaming line before the enemy ev
 **Prerequisite:** CL 17+, *Court of the Awaiting Blade*, *Spell Breaker*, GM approval | **Reaction** | **Range:** 60 ft | **Cost:** 0 CP | **1/Long Rest**
 For one impossible heartbeat, cause and answer swap places. When any enemy you can perceive within 60 feet begins an Action, Bonus Action, Reaction, or movement:
 - Flash up to **60 feet** straight to the target (ignoring Difficult Terrain and Opportunity Attacks) and deliver a guaranteed-Advantage supreme *Counterstrike* with **two Counter talents** dealing **`14d10 + weapon damage`**.
-- The target must succeed on a Constitution saving throw or its **triggering Action, Bonus Action, Reaction, Spell, or Technique fails completely** (its action and resources are lost) and it is **Stunned** until the end of its next turn (on a successful save, the triggering act suffers Disadvantage / allies get Advantage vs it).
+- On a failed Constitution save, the act fails and the foe is **Stunned** until its next turn ends. On a success it has Disadvantage on its next attack or check this turn, and the next attack against it before your turn has Advantage.
 
 ---
 

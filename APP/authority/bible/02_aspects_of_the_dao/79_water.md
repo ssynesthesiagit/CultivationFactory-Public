@@ -27,7 +27,7 @@
 
 ### Water Initiation, Shape Current & Return the Flow
 - **Water Initiation:** Sense Water Sources within **60 feet**, gain **Water Lash**, **Shape Current**, **Return the Flow**, and **1 bonus Mortal Water talent**.
-- **Shape Current (Action, 60 ft, Conc 1 min, 0 CP from Water Source / 1 CP conjured):** Create a **10-ft Basin or 20-ft Current** (applies **Soaked**) in one form: **Flowing Current** (Difficult Terrain for enemies; on creation choose one creature inside to make a Strength save or be pushed or pulled **10 feet** along the Current), **Mist Basin** (Lightly Obscured; creatures inside may Hide normally with cover or concealment), **Cleansing Basin** (first time each round you or an ally enters or starts its turn there, it may end Soaked, extinguish ordinary flames on itself, or gain Advantage on its next save before the start of its next turn vs Poisoned, disease, smoke, heat, or mundane contamination), or **Pressure Basin** (first enemy each round entering or starting its turn inside must pass a Strength save or lose **10 feet of Speed** until the start of its next turn).
+- **Shape Current (Action, 60 ft, Conc 1 min, 0 CP from Water Source / 1 CP conjured):** Foes entering or starting inside become **Soaked**. Choose a **20-ft Flowing Current** (Difficult Terrain for foes; on creation push or pull one creature inside 10 ft, Str save negates) or a **10-ft Basin**: **Mist** (Lightly Obscured; Hide with cover or concealment), **Cleansing** (once per round on entry or turn start, you or an ally may end Soaked, extinguish flames or gain Advantage on the next save vs poison, disease, smoke or heat before its next turn), or **Pressure** (first foe entering or starting inside each round saves Str or loses 10 ft Speed until its next turn).
 - **Return the Flow (Bonus Action, 60 ft, 0 CP):** Slide one of your Basins/Currents **10 feet** (`20 ft` with *Living Current*), **OR** glide 1 willing ally adjacent to your water **10 feet** along the flow without provoking Opportunity Attacks.
 
 ### Water Lash
@@ -61,11 +61,11 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 - **Living Current *(Realm Evolution)*:** Originate *Water Lash* from **any Basin or Current within 60 feet**, move Basins **20 feet** with *Return the Flow*, and gain **`+1` max Created Water Basin**.
 - **Water Shield *(Reaction when you/ally within 30 ft is hit, 1 CP)*:** Reduce triggering damage by **`2d8 + key mod`** (`3d8` CL 11, `4d8` CL 17), grant **Fire Resistance** until your next turn, and push an adjacent melee attacker **10 feet**.
 - **Crushing Current *(Action, 60 ft, 0 CP)*:** Target 1 Soaked foe or enemy in your Basin: Str save (`4d8` Bludgeoning, half on save) + **Restrained** by spiraling water pressure (repeat Str save at end of turn).
-- **Restorative Waters *(Action, 30 ft, 1 CP)*:** Heal 1 ally for **`3d8 + key mod` HP** (`5d8` CL 11, `7d8` CL 17) and wash away 1 condition (Poisoned, Blinded, burning, or acid).
+- **Restorative Waters *(Action, 30 ft, 1 CP)*:** Heal an ally **`3d8 + key mod` HP** (`5d8` CL 11, `7d8` CL 17); end Poisoned, Blinded, Burning or Deafened.
 - **Water Whip *(Bonus Action, 30 ft, 1 CP)*:** Lash a foe for **`2d6 + key mod` Slashing/Bludgeoning** + Str save or knocked **Prone** or pulled **15 feet**.
 - **River Passage *(Action, 10 min, 0 CP)*:** Part shallow water or surf a rapid current—allies travel at **+20 ft Speed** along rivers/coastlines and ignore water Difficult Terrain.
 - **Pressure Lance *(Action, 90-ft line × 5 ft wide, 1 CP)*:** High-pressure hydro-beam: Dex save (`5d8` Piercing/Bludgeoning, `7d8` CL 11, `9d8` CL 17; half on save) + **double damage to Barriers and structures**.
-- **Mirror-Water Reply *(Reaction, 1 CP)*:** Reflect a ranged spell/projectile off a water mirror (opposed Cultivation Check), push/shift a missed foe or protected ally 10 feet, or Soak the attacker for Advantage on the next hit.
+- **Mirror-Water Reply *(Reaction, 1 CP)*:** Turn a ranged attack or lone technique back at its source (opposed Cultivation Check). On a miss, shift either party 10 ft or Soak the attacker for Advantage on the next attack.
 - **Drown the Flame *(0 CP on Basin/Current create or move, or Reaction)*:** Extinguish ordinary flames automatically and contest magical flames or a non-Secret Fire spell/hazard in a **20-ft radius** (`4d8` steam scalding to Fire elementals/casters).
 
 ---

@@ -2519,7 +2519,10 @@
   "modifier": {
    "targets": [
     "Fierce Shout",
-    "Call Attention"
+    "Call Attention",
+    "Rallying Speech",
+    "Harangue",
+    "Rousing Claxon"
    ],
    "scope": "named",
    "when": "use",
@@ -2775,6 +2778,16 @@
     "applies_to": "ally",
     "with": "ally",
     "within_ft": 5
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll": "triggering_attack",
+    "on": "the triggering attack roll",
+    "duration": "instant",
+    "roll_target": {
+     "kind": "attack"
+    }
    }
   ],
   "free": true
@@ -3858,7 +3871,16 @@
     "of": [
      "WARLEADER_BASE_MOMENTUM_MARKS#brace",
      "WARLEADER_BASE_MOMENTUM_MARKS#step",
-     "WARLEADER_BASE_MOMENTUM_MARKS#strike"
+     "WARLEADER_BASE_MOMENTUM_MARKS#strike",
+     "WARLEADER_BASE_MOMENTUM_MARKS#momentum_marks",
+     "tianxia.talent.warleader.core_shouts_morale_miracles#legion_unending",
+     "tianxia.talent.warleader.focusing_tactics_1_sr_per_ally",
+     "tianxia.talent.warleader.layered_orders_tactical_mastery#command_the_gap",
+     "tianxia.talent.warleader.layered_orders_tactical_mastery#deadly_herdsman",
+     "tianxia.talent.warleader.layered_orders_tactical_mastery#ordered_retreat",
+     "tianxia.talent.warleader.reactive_position_1_mark",
+     "tianxia.talent.warleader.sovereign_command_immortal_legions#imperial_mandate_of_the_living_line",
+     "tianxia.talent.warleader.the_ten_thousand_move_before_heaven_counts"
     ],
     "change": {
      "match": {

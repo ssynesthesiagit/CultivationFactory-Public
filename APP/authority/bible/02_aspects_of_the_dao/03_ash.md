@@ -58,7 +58,7 @@ Blanket the area in falling cinders, turning it into **Ash Terrain** for the dur
 **Bonus Action** | **Range:** 30 ft | **Cost:** 1 CP
 Dissolve into cinders and reform in an unoccupied space you can see within range.
 - Provokes no Opportunity Attacks, ignores difficult terrain, and passes through occupied spaces and openings as narrow as 1 inch (cannot pass through solid sealed walls).
-- If you start or end inside Ash Terrain, Smoke, or adjacent to fire, range increases to **45 feet** and you leave **1 Remnant** in your starting space.
+If you start in ash or smoke or beside fire, or land in or beside any of them, range increases to **45 feet** and you leave **1 Remnant** behind.
 
 ### Cinder Burst
 **Action** | **Area:** 15-ft cone | **Cost:** 1 CP
@@ -96,9 +96,9 @@ Your *Ashfall* chokes anyone caught inside. Once per turn when an enemy enters o
 
 ### Ashen Trail *(Brand Augment)*
 **Cost:** +1 CP | **Duration:** 8 hours
-When you apply *Ashen Brand*, turn it into a persistent tracking mark (an unwilling target makes a Dexterity save; on a success, the normal 1-round brand still applies).
+When *Cinder Brand* hits, the target saves (Dexterity). On a failure your brand clings for **8 hours**; on a success it lasts as usual.
 - While the target is on the same plane within **5 miles**, you know its direction, rough distance, whether it is alive and conscious, and if the brand is removed.
-- You can maintain up to **your PB** *Ashen Trails* at once.
+- Follow any number of *Ashen Trails*.
 
 ### Read the Ruins *(Ritual)*
 **10 Minutes** | **Range:** Touch | **Cost:** 1 CP
@@ -174,7 +174,7 @@ Pull power from a Remnant you created, destroying it for one effect:
 When you cast *Ashfall*, consume up to **your PB** Remnants inside or within 15 feet of its area. For each Remnant consumed, choose one:
 - Increase radius by **5 feet**.
 - Add **+1d6** to the Ashfall's damage rolls (max `+3d6`).
-- Give one enemy inside **Disadvantage** on its first save against this *Ashfall*.
+- One enemy inside has **Disadvantage** on its next Ash save.
 - Spawn **1 fresh Remnant** inside when *Ashfall* ends.
 
 ---

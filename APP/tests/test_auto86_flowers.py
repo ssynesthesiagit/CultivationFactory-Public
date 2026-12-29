@@ -122,7 +122,11 @@ def dart(combat, table, mid, answer="SLASHING"):
     result = send(combat, table, mid, chosen)
     if result["status"] == "REACTION_REQUIRED":
         assert result["reaction"]["context"]["reaction_source_id"].endswith("petal_dart_damage_type"), result["reaction"]
-        result = send(combat, table, mid, chosen, [{**result["reaction"]["context"], "selection": "USE", "option_ids": [answer]}])
+        answers = [{**result["reaction"]["context"], "selection": "USE", "option_ids": [answer]}]
+        result = send(combat, table, mid, chosen, answers)
+        if result["status"] == "REACTION_REQUIRED":
+            assert result["reaction"]["choice"]["allow_decline"]
+            result = send(combat, table, mid, chosen, [*answers, {**result["reaction"]["context"], "selection": "DECLINE"}])
     assert result["status"] == "COMMITTED", result
     return result
 
@@ -240,7 +244,10 @@ def test_petal_dart_asks_the_owner_which_damage_type(tmp_path):
     assert foe in moment, moment  # the creature the strike is made against, by its display name
     assert "Slashing or Poison" not in moment  # the printed sentence is now the question, not a GM line
     answer = {**prompt["context"], "selection": "USE", "option_ids": ["POISON"]}
-    assert send(combat, table, mid, chosen, [answer])["status"] == "COMMITTED"
+    bloom = send(combat, table, mid, chosen, [answer])["reaction"]
+    assert bloom["choice"]["allow_decline"]
+    plant = {**bloom["context"], "selection": "USE", "option_ids": ["Plant a Blossom"]}
+    assert send(combat, table, mid, chosen, [answer, plant])["status"] == "COMMITTED"
     engine = reload(tmp_path, mid)
     committed = [e.payload.get("damage_type") for e in engine.events if e.event_type == "DAMAGE_COMMITTED"]
     assert committed == ["POISON"], committed

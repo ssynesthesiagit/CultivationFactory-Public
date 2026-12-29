@@ -699,7 +699,11 @@
          "diseased"
         ],
         "abilities": []
-       }
+       },
+       "condition_immunities": [
+        "sickened",
+        "diseased"
+       ]
       },
       "reading": "Allies of the aura's maker resist Poison and Necrotic damage and have Advantage on saves against Disease while they are inside it.",
       "exclude_owner": true
@@ -2972,6 +2976,9 @@
         "damage_resistances": [
          "POISON",
          "NECROTIC"
+        ],
+        "condition_immunities": [
+         "poisoned"
         ]
        },
        "preselect": {

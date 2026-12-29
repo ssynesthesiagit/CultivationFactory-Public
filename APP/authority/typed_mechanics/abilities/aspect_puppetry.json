@@ -766,6 +766,11 @@
    {
     "type": "help_advantage",
     "harmful": true
+   },
+   {
+    "type": "temp_hp",
+    "formula": "pb",
+    "applies_to": "self"
    }
   ],
   "target": {
@@ -3109,7 +3114,7 @@
      {
       "type": "movement",
       "applies_to": "target",
-      "distance_ft": 15
+      "distance_ft": 20
      }
     ]
    },

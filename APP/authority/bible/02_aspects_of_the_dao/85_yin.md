@@ -51,7 +51,7 @@
 - **Preserving Yin *(Reaction when willing ally within 30 ft drops to 0 HP, 2 CP, 1/SR per ally)*:** Place a Waning Mark—ally drops to **1 HP** instead and reduces all incoming damage by **`PB`** until your next turn.
 - **Moonlit Preservation *(10-min Ritual, Touch, 2 CP)*:** Preserve a corpse, herb, wound, evidence, or Small room untouched by rot/decay for **24 hours** (`7 days` CL 10, `30 days` CL 15).
 - **Veil of Waning Breath *(Action, 60 ft, 15-ft radius, Conc 1 min, 2 CP)*:** Lightly Obscured cold haze—turns **Heavily Obscured** against any foe gaining your Waning Mark inside.
-- **The Quiet After Speech *(1 CP on spending Mark from a speaking/casting/shouting foe)*:** Voice fades to a hush—Disadvantage on vocal Charisma checks and unheard past 30 ft until next turn.
+- **The Quiet After Speech *(1 CP on spending a foe's Mark)*:** Until its next turn it has Disadvantage on Charisma checks and is unheard beyond 30 ft.
 - **Patient Moon Method *(1/round)*:** If a Waning Mark goes unspent, **transfer it** to another target within 30 ft OR **extend it +1 round**.
 
 ---
@@ -64,7 +64,7 @@
 - **Borrowed Consequence:** Reducing damage with *Diminish Force* grants you **Temp HP equal to half the damage reduced** (`+PB` against Fire, Radiant, Thunder, or Yang hits).
 - **Silence Receives the Name *(2 CP on The Quiet After Speech)*:** Wis save or target **cannot use Verbal components, chants, kiai, or spoken commands** until your next turn (unheard past 10 ft even on save).
 - **Seal the Repetition *(3 CP when spending Mark on a foe that used a named spell/talent/technique)*:** Wis save or target **cannot repeat that same spell, talent, or technique** until the end of its next turn.
-- **Yin Sinking Step *(Bonus Action, 2 CP)*:** Pass through marked foes' spaces without Opportunity Attacks; spending a Waning Mark mid-move lets you **glide through 1 solid wall/barrier up to 5 feet thick**.
+- **Yin Sinking Step *(Bonus Action, 2 CP)*:** Pass freely through marked foes this turn. Spend a Waning Mark to glide **10 ft** through a wall.
 - **Stillness Has Teeth *(1 CP when spending Waning Mark)*:** Deal **`PB + key mod` Cold or Necrotic** chill-snap (`+1d8` at CL 11).
 - **Grave-Quiet Archivist:** *Moonlit Preservation* also preserves 1 scent, poison taste, Qi color, or wound-pattern trace (Advantage examining it).
 - **No Dawn in the Wound *(Action, 60 ft on Marked foe, Conc 1 min, 4 CP)*:** Con save or target's healing, Temp HP, CP recovery, and regeneration are **halved** (`-PB` on save) for 1 minute.

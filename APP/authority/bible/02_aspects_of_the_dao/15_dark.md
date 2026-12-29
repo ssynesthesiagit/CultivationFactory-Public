@@ -65,7 +65,7 @@ Hurl a spear of condensed Yin darkness. Make a ranged **Cultivation Attack**:
 - **Shadow Tag *(Darkness or Meld)*:** Tag up to `PB` creatures for 8 hours: sense approximate direction and whether alive, unconscious, or dead (same plane, within `10 × PB` miles).
 
 ### Meld Talents
-- **Blindfold (Conc, 1 min, Wisdom save):** Blind the target and halve all its non-sight senses (repeats save end of turn; Darkvision cannot pierce it).
+- **Blindfold (Conc, 1 min, Wisdom save):** Blind the target and shut off its Blindsight, Tremorsense, Spiritual Sense and Scent (repeats save at turn end).
 - **Clearsight:** Target is immune to negative effects of your Darkness talents and (if it has Darkvision) sees through your *Pure Darkness*.
 - **Dark Slaughter:** While inside your Darkness, attacks with Advantage or against creatures that cannot see the target deal **`+1d6` bonus damage** (`+1d8` CL 5, `+1d10` CL 10, `+1d12` CL 15; doubles on crit).
 - **Feed on Darkness (Conc, 10 min):** Start of turn inside your Darkness grants **`key mod + PB` Temporary HP**.
@@ -74,7 +74,7 @@ Hurl a spear of condensed Yin darkness. Make a ranged **Cultivation Attack**:
 - **Step Through Darkness (Bonus Action):** Teleport from Dim Light/Darkness to visible Dim Light/Darkness up to half Speed (**+1 CP** for full Speed).
 
 ### Darkness Augments & Utility
-- **Clinging Darkness (+0 CP):** Anchor *Darkness* onto a creature or object (Wisdom save if unwilling; repeats end of turn).
+- **Clinging Darkness (+0 CP):** Bind *Darkness* to a creature or object, no save.
 - **Directional Darkness (+1 CP):** Make Darkness one-way (inside sees out, or outside sees in).
 - **Extinguish (+0 CP):** Snuff all nonmagical light/flames in the area; Cultivation Check to dispel one magical flame.
 - **Greater Darkness (+1 CP):** Expand radius to **30 feet** (or double *Wall of Darkness* cubes).

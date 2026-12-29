@@ -77,7 +77,7 @@ Flood an enemy's pattern with overwhelming vital pressure (ranged or melee **Cul
 ### Purification Mastery & Resuscitation
 **Prerequisite:** CL 5+
 - **Break Enchantment (+1 CP on *Purify*):** Cultivation Check vs a curse or ongoing hostile magical effect's DC to **end it** (1-round suppression even on failure).
-- **Greater Purification (+1 CP on *Purify*, 1/LR per target):** Remove **1 Exhaustion level**, an ability score drain, or a max-HP reduction.
+- **Greater Purification (+1 CP on *Purify*, 1/LR per target):** Remove **1 Exhaustion level** and grant **`CL` Temp HP**.
 - **Meridian Unbinding (+1 CP on *Purify*):** End **Petrified, Restrained**, Speed reductions, or movement locks.
 - **Mind-Cooling Pulse (+1 CP on *Purify*):** End **Charmed, Frightened, Stunned, or Unconscious**.
 - **One-Breath Resuscitation (Action, Touch, 3 CP):** Revive a creature that died within the **last round** with `PB` HP (gains 1 Exhaustion).
@@ -110,7 +110,7 @@ Flood an enemy's pattern with overwhelming vital pressure (ranged or melee **Cul
 ### Life Domain: Hall of Returning Breath *(Immortal Sanctuary Apex — Grounded)*
 **Prerequisite:** CL 15+ | **Bonus Action** | **Area:** 60-ft aura | **Duration:** Concentration, up to 1 minute *(or 10 CP no Concentration for Sovereign Sanctuary)* | **Cost:** 5 CP
 Transform the battlefield into an invincible sanctuary of living breath (grounded spring of life—no flight):
-- All allies inside hold free **Pulse Seals**, regain **`2 × PB` HP** at the start of each turn, have **Advantage on death saves and Constitution saves**, and reduce incoming Necrotic/Poison damage by half.
+- Allies present or entering gain free **Pulse Seals**. Inside, they regain **`2 × PB` HP** at turn start, save against death and on Con with Advantage, and resist Necrotic and Poison.
 - While in **Sovereign Sanctuary (10 CP)**: **Immunity** to Necrotic, Poison, Disease, and Exhaustion; *Mend the Pulse* casts as a **Bonus Action**; and once per round when an ally inside would drop to 0 HP, keep them at **`PB` HP** instead.
 
 ### Resurrection, World-Womb Restoration & Soul-Lamp Continuity

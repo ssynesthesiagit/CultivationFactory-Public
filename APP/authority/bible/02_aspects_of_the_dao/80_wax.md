@@ -147,7 +147,7 @@ Your Set Wax, Wax Seals, and Wax shells lose their **Vulnerability to Fire**, ga
 
 ### Wax Effigy *(Effigy Talent)*
 **Prerequisite:** CL 5+ | **Action** *(combat)* or **10 Minutes** *(ritual)* | **Cost:** 2 CP | **Duration:** 1 minute *(combat)* or 24 hours *(ritual)*
-Sculpt a palm-sized likeness of a creature you have an **Impression** of (or a place/object outside combat):
+Sculpt a palm-sized likeness that fits any **Impression** you hold (or a place or object in a rite):
 - **Combat Sympathy (Bonus Action on your turns):** Pierce, squeeze, or heat the effigy while the Impressed target is within 60 feet. Target makes a Constitution save or takes **`2d8` Fire or Psychic damage** (`3d8` at CL 10, `4d8` at CL 15) and suffers **Disadvantage on its next saving throw** against a Wax talent before the end of your turn.
 - **Ritual Vessel:** Functions as a Memory Vessel (Advantage on recall/investigation), Message Vessel (stores a spoken/sensory message), or sympathetic Ritual Focus for Spirit, Fate, Blood, or Formation rites.
 
@@ -188,11 +188,11 @@ Fill the battlefield with floating wax seals, candlelight, and shifting pools of
 Entomb one Huge or smaller creature in a thick wax sarcophagus. The target makes a Dexterity save:
 - **Fail:** Take **`6d8` Fire or Bludgeoning damage**, become **Restrained and Blinded**, and take `3d8` Fire damage at the start of each of its turns. It may use its Action to make a Strength save to shatter out (or the tomb can be broken as Tempered Set Wax). You may **Kindle** the tomb as a Bonus Action to end it early in an `8d8` Fire burst (Dex save half).
 - **Success:** Half initial damage and its space becomes **Soft Wax**.
-- *(Mercy Option: You may choose to leave a creature dropped to 0 HP inside stabilized and preserved.)*
+- *(Mercy: A creature dropped to 0 HP by the first blow is stable.)*
 
 ### Hundred-Seal Conflagration *(Wick Talent)*
 **Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Cost:** 3 CP
-Detonate any number of your **Wax Seals, Candles, or Wax forms** within range simultaneously. Each detonated anchor blasts a **15-foot radius**: enemies caught in one or more blasts make a Dexterity save (each creature rolls once):
+Ignite all your Wax Seals in range, all your Candles and Wax forms, or both. Every enemy within 15 feet of one of them saves once (Dexterity):
 - **Fail:** Take **`8d8` Fire damage** (`10d8` at CL 15), are pushed **15 feet**, and become **Impressed** (if bearing a seal that detonated, they have **Disadvantage** on the save).
 - **Success:** Half damage only.
 
@@ -249,7 +249,7 @@ Coat every surface and threshold in white legal wax. Enemies treat the area as d
 ### Sovereign Tracking, Shelter & Procession Rites
 **Prerequisite:** CL 15+
 - **Candle That Remembers Every Footstep *(Rite, 10 min, 4 CP, 24 hours)*:** Burn a tracking candle cast from an Impression to ask one question each hour: whether the subject passed within 1 mile in the last 24 hours, its most recent direction of travel, whether it crossed a nearby gate/river/formation, or whether anti-divination shields it.
-- **Funeral Candle Shelter *(Reaction, 5 CP, 1/Long Rest per target)*:** When a creature within 60 feet would die, stabilize it at **1 HP** (if the body isn't annihilated) **or** preserve its departing soul-trace intact for 24 hours for resurrection/spirit rites.
+- **Funeral Candle Shelter *(Reaction, 5 CP, 1/Long Rest per target)*:** When a creature within 60 ft would fall to 0 HP, keep it at **1 HP**. In a funeral rite preserve a soul-trace intact for 24 hours.
 - **Candle Procession Across the Night *(10-min Rite, 4 CP)*:** Link two places you visited within 24 hours (up to `PB` miles apart); up to 6 allies walk the candle-lit path between them in 10 minutes, bypassing ordinary terrain and weather.
 
 ---

@@ -1464,34 +1464,6 @@
     ],
     "attacks": "melee",
     "state": "Folded Reach"
-   },
-   {
-    "type": "on_event",
-    "event": "own_hit",
-    "by": "self",
-    "melee": true,
-    "while": "folded_reach",
-    "effects": [
-     {
-      "type": "remove_condition",
-      "applies_to": "self",
-      "condition": "state.folded_reach"
-     }
-    ]
-   },
-   {
-    "type": "on_event",
-    "event": "missed",
-    "by": "self",
-    "melee": true,
-    "while": "folded_reach",
-    "effects": [
-     {
-      "type": "remove_condition",
-      "applies_to": "self",
-      "condition": "state.folded_reach"
-     }
-    ]
    }
   ]
  },
@@ -1887,7 +1859,49 @@
    "concentration": false,
    "kind": "instant"
   },
-  "effects": [],
+  "effects": [
+   {
+    "type": "speed",
+    "flat": 20,
+    "applies_to": "self",
+    "duration": "until_end_of_turn"
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 20,
+    "no_oa": true,
+    "label": "Cut the Road Behind You"
+   },
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "Road Cut",
+    "distance_ft": 60,
+    "duration": "until_start_of_your_next_turn",
+    "centered_on_self": true,
+    "follows_owner": true,
+    "area": {
+     "shape": "emanation",
+     "size_ft": 60,
+     "centered_on_self": true,
+     "follows_owner": true
+    },
+    "inside": [
+     {
+      "id": "road_cut",
+      "who": "hostile",
+      "name": "Road Cut",
+      "reading": "Teleporting needs a Charisma save.",
+      "rule": {
+       "teleport_save": {
+        "ability": "CHA"
+       }
+      }
+     }
+    ]
+   }
+  ],
   "tags": [
    "Nascent Soul"
   ]

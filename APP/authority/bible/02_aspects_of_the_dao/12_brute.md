@@ -56,7 +56,7 @@ Make a **Strength (Athletics)** check contested by the target's Athletics or Acr
 - **Shift Weight *(Focus, Reaction)*:** When a creature misses you in melee or fails a Strength contest against you, expend Martial Focus to immediately **Brutal Shove** it.
 - **Break Defenses:** The next attack against a creature you shove before its next turn has **Advantage**.
 - **Alternative Maneuvers:** Remove Disadvantage on *Shove Aside*; apply *Brutal Shove* damage and a Manhandle talent to *Overrun*.
-- **Dropkick:** Finishing a jump after moving 10+ feet grants **Advantage** on your next shove this turn.
+- **Dropkick:** Jump after moving 10+ ft for Advantage on your next Athletics check this turn.
 - **Get Over Here:** Use *Brutal Shove* through any held tether (chain, whip, rope, lasso, hook) to pull the target toward you instead of pushing away.
 - **Greater Brute:** Gain **Expertise** in Strength (Athletics).
 - **Muscular Surge (Bonus Action, 1 min, not Exhausted):** Add `PB` to Strength for carry capacity and jump distance, and count as **one size larger** for Shove and Grapple.

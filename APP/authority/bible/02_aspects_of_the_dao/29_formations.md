@@ -34,7 +34,7 @@
 
 ### Pulse Array & Collapse Array
 - **Pulse Array (Bonus Action, Range 120 ft, 0 CP):** Trigger the active **Pulse** of one installed Pattern Layer inside an active array you control.
-- **Collapse Array (No Action, 120 ft):** Dismiss an active array harmlessly on your turn.
+- **Collapse Array (No Action, 120 ft):** Dismiss your arrays harmlessly on your turn.
 
 ### Basic Patterns *(Choose 1 Free; Learn More via Additional Pattern)*
 1. **Locking Gate:** *Passive:* Enemy difficult terrain. *Pulse:* One enemy inside saves (Strength) or Speed drops to **0** until your next turn (`−10 ft` on success).
@@ -53,7 +53,7 @@
 - **Expanded Geometry *(Node, up to 2×)*:** `+5 ft` Combat Array radius and `+10 ft` Prepared Array radius per purchase.
 - **Line Array *(Node)*:** Shape arrays as a line (Combat: `30 × 5 ft`; Prepared: `60 × 10 ft`).
 - **Gate Keeper *(Gate)*:** Key chosen creatures to ignore your difficult terrain and hostile boundary effects (Bonus Action to update list).
-- **Flow Line Strike *(Pulse)*:** Originate *Killing Line* Pulses from any Node or Eye, adding **`+PB` damage** against foes on a Flow Line.
+- **Flow Line Strike *(Pulse)*:** Every *Killing Line* hit deals **`+PB` damage**.
 - **Reinforced Nodes *(Node)*:** `+CL` HP on Nodes/Eyes; Reaction + 1 CP leaves a destroyed Node/Eye at **1 HP**.
 - **Hidden Nodes, Triggered Array & Borrowed Geometry *(Prepared)*:** Hide Nodes/Eyes vs Investigation/Perception (*Hidden Nodes*); leave a Prepared Array dormant up to 24 hours with a chosen trigger (*Triggered Array*); anchor onto pillars/trees/statues to cut Prepared CP cost by 1 (*Borrowed Geometry*).
 - **Formation Compass & Disrupt Node *(Breaking)*:** Advantage analyzing arrays + Action to inspect an enemy array within 60 ft (*Formation Compass*); Action within 60 ft to win a Formation Check and disable an enemy Node/Eye for 1 round (*Disrupt Node*).
@@ -79,10 +79,10 @@ Set Combat Arrays at **60-ft range** with up to **3 spiritual Nodes** (no physic
 - **Formation Step *(Gate)*:** You and keyed allies inside may Bonus Action **teleport** to any unoccupied space inside the same array (1/turn each).
 - **Shifting Gates *(Gate, Bonus Action)*:** Keyed allies cross freely while enemies crossing the boundary save (Dexterity) or halt at the edge (`−10 ft` Speed on pass).
 - **Reflecting Gate *(Gate, Reaction, 2 CP)*:** Trigger: Ranged attack or single-target technique crosses into your array. Win Formation Check vs attacker's roll/DC to negate or redirect it to another legal target.
-- **Formation Thread Relay *(Pulse)*:** Let 1 keyed ally originate a Cultivation Attack or technique from any Node/Eye until your next turn.
+- **Formation Thread Relay *(Pulse)*:** Until your next turn one ally inside can launch an attack or technique from anywhere in the array.
 - **Self-Sustaining Circuit *(+2 CP)*:** Automate a 24-hour Prepared Array Pulse.
 - **Vein-Tapping Anchors:** Tap spirit veins when setting a Prepared Array for `-1 CP` (min 1), 24-hour duration, or `+10 ft` radius.
-- **Array Repair *(Action, 60 ft, 1 CP)*:** Heal a Node or Eye for `2d8 + key mod` (`3d8` CL 11, `4d8` CL 17) or clear disruption.
+- **Array Repair *(Action, 60 ft, 1 CP)*:** Clear disruption or heal the Eye for `2d8 + key mod + PB` (`3d8 + key mod + PB` CL 11, `4d8 + key mod + PB` CL 17).
 
 ---
 
@@ -99,7 +99,7 @@ Manifest a complete 9-Node battlefield Domain with **two Pattern Layers** (allie
 **Prerequisite:** CL 10+
 - **Sovereign Pulse (+2 CP):** Trigger **two different Pattern Pulses** in the same Bonus Action.
 - **Array Within Array (*Layered Pattern*, +2 CP):** Nest a 10-ft secondary array inside a Prepared Array.
-- **Formation Maze (Reaction, 2 CP):** When a foe enters or starts turn inside, Wisdom save: **Fail** = cannot move closer to a chosen ally, Eye, or exit until your next turn.
+- **Formation Maze (Reaction, 2 CP):** On entry or starting inside, a foe failing a Wisdom save cannot approach your allies until your next turn.
 - **Spirit-Lock Array (*Sealing Gate*):** Failed *Sealing Gate* Pulse also blocks summoning/banishment/possession and forces possessing spirits to save (Charisma) or be ejected.
 - **Formation Devours Technique (Reaction, 3 CP):** When a hostile technique crosses your array boundary, win a Formation Check to cut its damage by **`5d8`** (`7d8` CL 15), grant keyed allies Advantage on saves, or steal `PB` CP.
 
@@ -129,7 +129,7 @@ Become the living Array Eye of an unfolding earth-and-heaven diagram (grounded a
 - **Nine Palaces Killing Array (*Killing Line*):** Pulse *Killing Line* against **three enemies** at once for **`5d10 + key mod`** each; hitting 2+ snaps a persistent Flow Line between them until the start of your next turn, dealing **`6d8`** to every enemy along the line immediately (Dexterity save for half) and dealing automatic **`CL` Force damage (no save)** whenever a hostile creature crosses the line.
 - **Mountain-Sealing Great Array (*Sealing Gate*, Action, 120 ft, 30-ft circle, Conc 1 min, 9 CP, 1/LR):** Four massive Anchors seal the zone: enemies cannot teleport/plane-shift (Charisma save) or walk out (Strength save), taking **`6d8` Force** on failed escape attempts.
 - **Turn the Battlefield Inside Out (Action, 120 ft, 7 CP, 1/LR):** Force any number of enemies inside your array to save (Wisdom) or **swap positions** with equal keyed allies inside the array.
-- **Array That Swallows the Attack (*Formation Devours Technique*, +3 CP):** Bank prevented damage (up to **`12d8`**) and discharge it on your next Pulse as a Formation Attack.
+- **Array That Swallows the Attack (*Formation Devours Technique*, +3 CP):** Each devoured attack banks **`7d8` Force** for 1 minute (up to **`12d8`**). Discharge it on a Pulse as a Formation Attack.
 
 ### Grand Infrastructure *(Nascent Soul)*
 - **Formation Spirit (*Self-Sustaining Circuit*):** Awaken a semi-aware array steward that pulses autonomously, alerts you within 10 miles, and rolls Formation Checks to resist tampering.

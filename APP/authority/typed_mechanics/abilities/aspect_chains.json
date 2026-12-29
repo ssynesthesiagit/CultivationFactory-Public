@@ -1330,7 +1330,8 @@
           "duration": "instant"
          }
         ]
-       }
+       },
+       "no_dash": true
       }
      }
     ],
@@ -3353,6 +3354,11 @@
        "bonus": null,
        "bonus_formula": null
       }
+     },
+     {
+      "type": "reaction_denied",
+      "applies_to": "target",
+      "expires_on": "START_OF_TARGET_NEXT_TURN"
      }
     ],
     "on_success": [

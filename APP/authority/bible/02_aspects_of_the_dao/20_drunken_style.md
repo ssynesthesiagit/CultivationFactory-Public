@@ -58,7 +58,7 @@ Attack with an unarmed strike, improvised weapon, or melee weapon:
 
 ### Improvised, Sway & Counter Talents
 - **Accidental Weapon & Sleeve, Bowl, and Boot *(Improvised)*:** Proficiency with improvised weapons (`1d6` base die, `1d8` at CL 5) and free pick-up/toss during *Reeling Step*.
-- **Falling-Leaf Drop *(Sway, Reaction)*:** Drop Prone vs a ranged attack (imposing Disadvantage); if it misses, stand for 5 ft movement.
+- **Falling-Leaf Drop *(Sway, Reaction)*:** Fall Prone to give a ranged attack Disadvantage. On a miss rise free.
 - **Bent-Reed Recovery *(Sway, Reaction)*:** When knocked Prone or forcibly moved, reduce forced movement by 10 ft, roll 5 ft staying upright, or drop Prone to **regain Martial Focus**.
 - **Slapstick Escape *(Sway)*:** When a melee attack misses you, shift **5 feet** freely (**10 feet** if attacker was Off-Rhythm).
 - **Accidental Counter *(Counter, Reaction)*:** When a melee attack within reach misses you, make **1 melee attack** back (**Advantage** if Off-Rhythm).
@@ -131,7 +131,7 @@ Sway half a heartbeat outside the world's predictability (impossible footwork an
 ### Heaven Trips Over You & Strike From the Missing Step
 **Prerequisite:** CL 15+
 - **Heaven Trips Over You (Action, 60-ft aura, Expend Focus, 1/LR):** Up to `PB` enemies save (Wisdom): **Fail** = **`11d10` Force/Bludgeoning**, **Off-Rhythm** (2 rounds), and three secondary effects (**Prone**, no Reactions, Speed halved, or Disadvantage on next turn's attacks); **Success** = half damage and Off-Rhythm.
-- **Strike From the Missing Step (Reaction, 60 ft, Expend Focus):** When an Off-Rhythm foe misses an attack or fails a save/check, dash up to your Speed to it freely and deliver a *Broken-Rhythm Strike* adding **`+4d10` damage** and knocking it **Prone**.
+- **Strike From the Missing Step (Reaction, 60 ft, expend Focus):** On an Off-Rhythm foe's miss or failed save, rush up to your Speed freely and make a *Broken-Rhythm Strike* for **`+4d10`** and **Prone**.
 
 ### Laughing at Certain Death, No Pattern, The World Swings Wide & Falling Upward
 **Prerequisite:** CL 15+
@@ -171,7 +171,7 @@ Follow the swing all the way around. Move up to your Speed, then strike a differ
 
 - **Empty-Cup Discipline:** No improvised weapons/props. **Benefit:** Gain **1 bonus Rhythm or Sway talent**.
 - **Prop-Bound Fool:** Requires a held prop (gourd, cup, fan, broom, stool) for all talents except *Swaying Guard*. **Benefit:** Gain **Accidental Weapon** or **Sleeve, Bowl, and Boot** free, and `+1` attack/damage with your bound prop.
-- **Honest Stumble:** Cannot create *False Openings* (shift 5 ft freely instead). **Benefit:** Gain **1 bonus Counter talent**.
+- **Honest Stumble:** Replace *False Openings* with free 5-ft shifts. Gain *Slipping Palm* and *Open Palm, Closed Door*.
 - **No Stillness Scripture:** Must move 5+ ft on your turn to use *Swaying Guard*. **Benefit:** Gain **Loose-Cup Footwork** free (or `+5 ft` extra *Reeling Step*).
 - **Ridiculous Display:** Style automatically reveals your position within 60 ft. **Benefit:** Gain **Laughing Feint** free and `+1` to Way of the Drunken Master Save DCs.
 

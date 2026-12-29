@@ -34,7 +34,7 @@ Target a visible creature, object, or Shadowed Space:
 
 ### Shadow Step
 **Bonus Action** | **Range:** Half your Speed *(full Speed with Long Shadow; 60 ft in Sovereign Form)* | **Cost:** 1 CP
-Teleport from a **Shadowed Space** you occupy to another **Shadowed Space** you can see (no Opportunity Attacks, ignores Difficult Terrain; blocked by sealed barriers or Dimensional Lock).
+Teleport to a visible **Shadowed Space** within range, even from bright light. Sealed barriers and Dimensional Lock block the step.
 
 ### Shadow Fang
 **Action** | **Range:** 60 ft | **Cost:** 0 CP

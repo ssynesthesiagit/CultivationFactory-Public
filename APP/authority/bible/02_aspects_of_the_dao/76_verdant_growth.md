@@ -19,7 +19,7 @@
 
 - **Living Medium:** Living plants, fertile soil, moss, grass, bark, wooden weapons/shields, carried seeds/herbs (*Seed Pouch Method*), or your own body via *Grafted Body*. Supernatural cultivation growth withers harmlessly when its duration ends (permanent orchards require downtime projects).
 - **Living Claims:** Temporary sprout/root/vine points occupying one 5-foot square or Medium object (lasts 1 minute; maintain up to **`PB` Living Claims**). Body Refiners plant Claims on themselves, wooden weapons, or within reach until unlocking *External Grove Breakthrough*.
-- **Growth Marks & Root Feed:** Creatures, objects, or spaces hold up to **`PB` Growth Marks** from you (lasts until end of next turn). Whenever you place a Growth Mark near a Living Claim, that Claim also gains **1 Root Feed** (1/turn, max `PB`)—spendable as free Growth Marks.
+- **Growth Marks & Root Feed:** A creature, object or space holds up to **`PB` Growth Marks** from you until your next turn ends. Placing one near a Living Claim grants you **1 Root Feed** (1/turn, max `PB`), spent like a Growth Mark.
 - **Verdant Responses *(No Action, 1/turn unless stated)*:** Spend Growth Marks within 60 feet:
   - **Root (1 Mark):** Cut target Speed by **10 ft** (`15 ft` if touching plants/soil/wood/Claim) until your next turn.
   - **Bind (2 Marks):** Str save or **Grappled** by roots until end of next turn (`-10 ft` Speed on save).
@@ -34,7 +34,7 @@
 
 ### Sow Living Claim & Feed the Root
 - **Sow Living Claim (Bonus Action, Touch or 30 ft, 0 CP):** Sprout **1 Living Claim** in any legal Living Medium (`1 min`).
-- **Feed the Root (Passive, 1/turn):** Placing a Growth Mark near a Living Claim grants that Claim **1 Root Feed** (spendable like a Growth Mark).
+- **Feed the Root (Passive, 1/turn):** Place a Growth Mark near a Living Claim to gain **1 Root Feed**.
 
 ### Seed-Thorn Strike
 **Action** | **Range:** 60 ft *(or melee reach)* | **Cost:** 0 CP
@@ -65,7 +65,7 @@ Lash with bursting seed-spikes, thorn-vines, or bark-knuckles (**Cultivation Att
 
 ### Rooted Lineage, Overgrowth & Medicinal Grafts
 **Prerequisite:** CL 5+
-- **Rooted Lineage Scripture *(Realm Evolution)*:** Growth Marks last **`+1 round`** while the foe touches plants/wood/soil/Claim, and marked enemies starting their turn touching your Claim lose **5 ft Speed**.
+- **Rooted Lineage Scripture *(Realm Evolution)*:** Your Claims, Canopy, Overgrowth and Grove hold Growth Marks. Marked foes starting on a Claim lose **5 ft Speed**.
 - **Cultivated Overgrowth *(Projected, Action, 60 ft, 20-ft square, Conc 1 min, 2 CP)*:** Difficult Terrain for enemies—enemies entering/starting turn automatically gain **1 Growth Mark** (and take `2d6` Piercing thorns if they dash).
 - **Bramble Refusal *(Thorn, Reaction/No Action, 1 Mark)*:** When a marked foe attacks you or an ally near a Living Claim, deal **`1d8 + PB` Piercing** and Dex save or **Disadvantage** on the attack.
 - **Graft the Wound Shut *(Bloom, Action Touch, 1 CP)*:** Willing ally spends 1 Hit Die (`+key mod` HP, plus **`+PB`** if touching a Living Claim or Medium) and stabilizes immediately.
@@ -91,7 +91,7 @@ Roots burst across stone and blossoms open overhead:
 - **Thorn Crown Reversal *(Reaction within 60 ft, spend up to 3 Marks on attacker)*:** Reduce incoming damage to an ally by **`PB` per Mark** and reflect **`PB` Piercing per Mark** straight back.
 - **Canopy of Ten Thousand Leaves *(Action, 60 ft, 20-ft radius, Conc 1 min, 3 CP)*:** Allies inside gain **Half Cover**; ranged attacks through it suffer Disadvantage and enemies treat it as Lightly Obscured.
 - **Forest Remembers the Path *(1 Mark)*:** When a marked foe moves, flies, or teleports, sprout a Living Claim at its departure or arrival space.
-- **Branching Answer Scripture *(CL 12+, 1/round)*:** Trigger a **second different Verdant Response** for **0 extra Growth Marks**.
+- **Branching Answer Scripture *(CL 12+, 1/round)*:** Spend a Growth Mark to use a different Response free this turn.
 - **Rooted Witness Grove & Verdant Crafting Posture:** Interrogate any 1-minute-old Living Claim about recent passersby, blood, fire, or oaths; add double PB (or gain proficiency) on botanical/herbal/woodcraft downtime checks.
 
 ---
@@ -128,7 +128,7 @@ Drop a single primordial seed—instantly awakening an ancient spirit forest acr
 ## Void Realm Talents (CL 21+)
 
 ### Fruit on the Thorn *(Void Realm, CL 21+)*
-When you spend a Growth Mark on **Thorn**, you may also spend 1 Root Feed from a Living Claim within 60 feet. A fruit ripens on that Claim. The first ally to enter or start its turn within 5 feet eats it, regains `5d10` HP and ends **Poisoned**. Each Claim can hold one fruit until it withers.
+When you use **Thorn**, spend 1 Root Feed to ripen a fruit on a Living Claim within 60 ft for 1 minute. The first ally to enter or start its turn within 5 ft eats it, regains `5d10` HP and ends **Poisoned**.
 
 ---
 

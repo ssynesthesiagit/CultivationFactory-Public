@@ -44,7 +44,7 @@ Crystallize your body, gear, or a touched 5-ft surface into a **Glass Surface**â
 - **Refracted Step** *(Trigger: Marked foe moves or attacks near a Glass Surface):* Shift **10 feet** without Opportunity Attacks from the marked foe.
 - **Shatter the Seam / Shatter Warning** *(Trigger: Marked foe fails a save or misses an attack):* Deal **`PB` Piercing** as a quick warning shard, or detonate its Faultline Mark for **`2d6` Slashing** (`3d6` CL 5, `5d6` CL 10, `7d6` CL 15) and drop *Shattered Glass Terrain* beneath it.
 - **Bitter Edge** *(Trigger: Marked foe moves)*: Deal **`PB` Slashing damage** and cut its Speed by **10 feet** this turn.
-- **Break the Line** *(Trigger: A marked object, weapon, door, shield, Barrier, or Glass Surface takes damage)*: Add **`+PB` Slashing damage**; if this reduces the object to 0 HP, choose one creature within 5 feet of it to take **`PB` Slashing damage**.
+- **Break the Line** *(Glass Shard hits a marked object)*: Deal **`+PB` Slashing**. If it breaks, fling a shard at a creature within 5 ft for **`PB` Slashing**.
 
 ---
 
@@ -59,7 +59,7 @@ Crystallize your body, gear, or a touched 5-ft surface into a **Glass Surface**â
 - **Mirror-Bright Witness (Reaction):** Flare a foe's Faultline Mark when it hits an ally, granting the ally **`+2 AC`** (if it misses, the attacker loses Reactions).
 
 ### Precision & Utility Talents
-- **Lens of the Honest Crack (Bonus Action, 60 ft):** Peer through a Glass Surface at a creature; its first attack, spell, CP spend, or Hide before your next turn automatically gives it a **Faultline Mark**.
+- **Lens of the Honest Crack (Bonus Action, 60 ft):** Watch one creature. Its first act before your next turn gives it a **Faultline Mark**.
 - **Shard Needle:** Double *Glass Shard* range to **60 feet** (Body Refiners may keep 30 ft and add **+ your Body Refining key ability modifier** extra damage 1/turn).
 - **Careful Feet on Broken Light:** Ignore your own *Shattered Glass Terrain* and gain Advantage on your next Acrobatics check or Dexterity save against a visible foe.
 - **Clean Break:** Shattering any Glass Surface/mirror/crystal drops *Shattered Glass Terrain*, marks an adjacent foe, or lets you shift 5 ft freely.
@@ -84,7 +84,7 @@ Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dext
 ### Projected Panes, Mobility & Study
 **Prerequisite:** CL 5+
 - **Pane-Step Projection *(Projected, Raised Pane)*:** Float an unanchored pane within 10 feet (lasts until end of next turn unless anchored).
-- **Glass Road *(Projected, CL 7+, Action, 30 ft, Conc 1 min, 2 CP)*:** Create a 30-ft Ã— 5-ft transparent bridge over gaps/water; shatter sections under crossing foes (Dexterity save or `3d8` Slashing + fall).
+- **Glass Road *(Projected, CL 7+, Action, 30 ft, Conc 1 min, 2 CP)*:** Lay a **30Ã—5-ft** road of glass. Crossing enemies save (Dexterity) or take `3d8` Slashing and fall Prone.
 - **Faultline Transfer & Prism Step:** Bounce another Faultline Mark 5 ft when spending a mark (*Faultline Transfer*); move through allies/panes during *Refracted Step* imposing Disadvantage on the foe's next Opportunity Attack (*Prism Step*).
 - **Wall-Touch Scripture (*Contact Pane*) & Hidden Crack Study (CL 7+):** Expand *Contact Pane* to 2/3/4 squares by Realm; Study through glass adds `+PB` and marks the target.
 

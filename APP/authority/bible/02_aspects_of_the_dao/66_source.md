@@ -85,7 +85,7 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 - **Source-Seal Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot teleport** until the start of your next turn.
 - **Root-Cutting Pulse (2 CP on *Source Pulse* hit):** Con save or target **cannot regain Hit Points** until the start of your next turn.
 - **Stone-Within-Stone (10-min Reading):** X-ray a sealed stone, jade, or coffin-stone to confirm whether it holds a living creature, corpse, curse, spirit, weapon, or prison mark inside.
-- **Closing the Forbidden Door & Seal-Reclosing Hand (Reaction, 2 CP):** Grant an ally within 30 feet Resistance/Advantage when a cursed stone or tomb seal discharges, **or** roll a Source Check as a Reaction to slam a breaking stone seal/door right back shut.
+- **Closing the Forbidden Door & Seal-Reclosing Hand (Reaction, 2 CP):** Halve damage to an ally within 30 ft from terrain, hazards, objects or a fall. In a tomb rite, a Source Check recloses a seal.
 - **Mine-Shelter Reflex (Reaction on Mineral Surface, 2 CP):** Gain **Resistance** to triggering damage from traps, cave-ins, falling rock, or source-stone discharges.
 
 ---
@@ -110,12 +110,12 @@ Inscribe a **Stillness Seal**, **Warning Seal**, **Reading Seal**, or **Fetter S
 - **Northern Stone-Gambler Hand *(Foundation)*:** 1/SR treat any d20 roll of `9 or lower` as a **`10`** on appraisal or safe-cutting Source checks.
 - **Buried-Light Eye Scripture *(Core, Bonus Action, 1 CP, 1 min)*:** Advantage on all *Source Reading* checks within 60 feet.
 - **Dragon-Seeking Compass Method *(Core)*:** 8-hour Advantage on Survival traveling toward a *Dragon-Vein Glimpse* clue.
-- **Old Mine Shelter Scripture *(Core)*:** Extend *Mine-Shelter Reflex* Resistance to 1 adjacent ally touching the same stone.
+- **Old Mine Shelter Scripture *(Core)*:** Share *Mine-Shelter Reflex* with an adjacent ally on stone.
 - **Stone-Bone Source Scripture *(Foundation, Body Refining)*:** Spend 1 Stamina on melee/touch *Source Pulse* for **`+PB` damage** (1/turn).
 - **Source Womb Scripture *(Nascent)*:** When *Stone Womb Preservation* ends, the saved ally gains **`PB + key mod` Temp HP**.
 
 ### Forbidden Source Branches *(GM Approval — Draws Campaign/Land Consequences)*
-- **Living Source Extraction *(Foundation, Reaction)*:** Drain **`PB + key mod` Temp HP** when a creature within 30 feet dies on stone (blights the spot).
+- **Living Source Extraction *(Foundation, Reaction)*:** Gain `PB + key` Temp HP when a creature falls to 0 HP within 30 ft.
 - **Corpse-Vein Compass *(Foundation)*:** Read graveyards and slaughter-fields for +1 *Dragon-Vein Glimpse* question (offends ancestors/orthodox sects).
 - **Sealed Ancient Appetite *(Core, 2 CP)*:** Ask 1 extra yes/no question of a sealed ancient thing—waking its awareness of you.
 - **Living Stone Prison *(Core, Action Touch, 3 CP)*:** Encase an Incapacitated/Restrained creature in living source-stone (Con save; taboo sealing of living flesh).

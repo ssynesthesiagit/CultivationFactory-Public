@@ -2987,6 +2987,65 @@
           ]
          }
         ]
+       },
+       {
+        "label": "Send it back as a 60-ft cone",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": "any",
+          "choose": false,
+          "sight": false,
+          "range_ft": 0,
+          "from": [
+           "self"
+          ],
+          "may_include_first": true,
+          "area": {
+           "shape": "cone",
+           "size_ft": 60
+          },
+          "effects": [
+           {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "str",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 19,
+               "sides": 10
+              },
+              "damage_types": [
+               "force"
+              ]
+             },
+             {
+              "type": "forced_movement",
+              "applies_to": "target",
+              "distance_ft": 40,
+              "direction": "away"
+             },
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "prone"
+             }
+            ],
+            "on_success": [
+             {
+              "type": "half_damage",
+              "applies_to": "target"
+             }
+            ]
+           }
+          ]
+         }
+        ]
        }
       ]
      }

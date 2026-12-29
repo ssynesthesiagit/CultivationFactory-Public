@@ -1972,6 +1972,22 @@
           "duration": "instant"
          }
         ]
+       },
+       {
+        "on": [
+         "enter"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Pulse Seal",
+          "applies_to": "allies_in_area",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "exclude_self": true
+         }
+        ]
        }
       ]
      },
@@ -2065,6 +2081,22 @@
           "distance_ft": 0,
           "on": "",
           "duration": "instant"
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Pulse Seal",
+          "applies_to": "allies_in_area",
+          "duration": {
+           "kind": "until_removed"
+          },
+          "exclude_self": true
          }
         ]
        }
@@ -2638,6 +2670,11 @@
      "type": "exhaustion",
      "amount": -1,
      "applies_to": "target"
+    },
+    {
+     "type": "temp_hp",
+     "applies_to": "target",
+     "formula": "cl"
     }
    ]
   }

@@ -794,6 +794,22 @@
           "applies_to": "allies_in_area"
          }
         ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "enemies_in_area",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
        }
       ],
       "name": "Cleansing Basin",
@@ -842,7 +858,15 @@
            }
           ],
           "on_success": []
-         },
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "effects": [
          {
           "type": "mark",
           "mark": "Soaked",
@@ -1073,6 +1097,22 @@
           "applies_to": "allies_in_area"
          }
         ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "effects": [
+         {
+          "type": "mark",
+          "mark": "Soaked",
+          "applies_to": "enemies_in_area",
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         }
+        ]
        }
       ],
       "name": "Cleansing Basin",
@@ -1120,7 +1160,15 @@
            }
           ],
           "on_success": []
-         },
+         }
+        ]
+       },
+       {
+        "on": [
+         "enter",
+         "start"
+        ],
+        "effects": [
          {
           "type": "mark",
           "mark": "Soaked",
@@ -2430,6 +2478,22 @@
              "applies_to": "allies_in_area"
             }
            ]
+          },
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "enemies_in_area",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
           }
          ],
          "name": "Cleansing Basin",
@@ -2478,7 +2542,15 @@
               }
              ],
              "on_success": []
-            },
+            }
+           ]
+          },
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "effects": [
             {
              "type": "mark",
              "mark": "Soaked",
@@ -2709,6 +2781,22 @@
              "applies_to": "allies_in_area"
             }
            ]
+          },
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "effects": [
+            {
+             "type": "mark",
+             "mark": "Soaked",
+             "applies_to": "enemies_in_area",
+             "duration": {
+              "kind": "until_end_of_your_next_turn"
+             }
+            }
+           ]
           }
          ],
          "name": "Cleansing Basin",
@@ -2756,7 +2844,15 @@
               }
              ],
              "on_success": []
-            },
+            }
+           ]
+          },
+          {
+           "on": [
+            "enter",
+            "start"
+           ],
+           "effects": [
             {
              "type": "mark",
              "mark": "Soaked",
@@ -3443,7 +3539,8 @@
      "conditions": [
       "poisoned",
       "blinded",
-      "burning"
+      "burning",
+      "deafened"
      ],
      "select": "any"
     }

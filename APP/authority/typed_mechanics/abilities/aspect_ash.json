@@ -1171,6 +1171,126 @@
     "applies_to": "self",
     "no_oa": false,
     "duration": "one_minute"
+   },
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "limit": "once_per_turn",
+    "effects": [
+     {
+      "type": "terrain_patch",
+      "applies_to": "target",
+      "name": "Remnant",
+      "terrain": "ash terrain",
+      "at_once": "pb",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     },
+     {
+      "type": "choose_effects",
+      "name": "Ashes of the Fallen",
+      "count": 1,
+      "result": "fell",
+      "options": [
+       {
+        "label": "Ashfall and 4d8 damage",
+        "effects": [
+         {
+          "type": "terrain_patch",
+          "applies_to": "target",
+          "name": "Ashfall",
+          "terrain": "ash terrain",
+          "radius_ft": 15,
+          "duration": {
+           "kind": "until_end_of_your_next_turn"
+          }
+         },
+         {
+          "type": "extra_targets",
+          "who": "hostile",
+          "count": "any",
+          "within_ft_of_first": 15,
+          "exclude_first": true,
+          "sight": false,
+          "choose": false,
+          "effects": [
+           {
+            "type": "save",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "applies_to": "target",
+            "on_fail": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": 4,
+               "sides": 8
+              },
+              "damage_types": [
+               "fire",
+               "necrotic"
+              ]
+             }
+            ],
+            "on_success": [
+             {
+              "type": "half_damage"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Temporary Hit Points",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "self",
+          "formula": "3*pb+key"
+         }
+        ]
+       },
+       {
+        "label": "Move up to 20 feet",
+        "effects": [
+         {
+          "type": "movement",
+          "mode": "move",
+          "applies_to": "self",
+          "distance_ft": 20,
+          "no_opportunity_attacks": true
+         }
+        ]
+       },
+       {
+        "label": "Your next Ash talent costs 3 CP less",
+        "effects": [
+         {
+          "type": "state",
+          "name": "reclaimed_qi",
+          "label": "Your next Ash talent costs 3 CP less",
+          "applies_to": "self",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+           "cost_cut": {
+            "aspect": "tianxia.aspect.ash",
+            "amount": 3,
+            "minimum": 1
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "while": "ash_sovereign_incarnation"
    }
   ],
   "min_cl": 15,
@@ -1299,9 +1419,7 @@
     "applies_to": "ally",
     "formula": "pb",
     "protected_if": {
-     "state": {
-      "in_my_zone": "ash terrain|smoke veil|fire terrain"
-     }
+     "state": "on ground ash,smoke,fire"
     }
    },
    {
@@ -1311,9 +1429,7 @@
      "within 30"
     ],
     "protected_if": {
-     "state": {
-      "in_my_zone": "ash terrain|smoke veil|fire terrain"
-     }
+     "state": "on ground ash,smoke,fire"
     },
     "effects": [
      {
@@ -1364,6 +1480,25 @@
     "label": "Any space you can see",
     "effects": [
      {
+      "type": "if_state",
+      "names": [
+       "ash_sovereign_incarnation"
+      ],
+      "effects": [
+       {
+        "type": "terrain_patch",
+        "applies_to": "self",
+        "name": "Remnant",
+        "terrain": "ash terrain",
+        "at_once": "pb",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ]
+     },
+     {
       "type": "teleport",
       "applies_to": "self",
       "distance_ft": 30,
@@ -1379,8 +1514,7 @@
      "feet": 45
     },
     "activation": {
-     "economy": "bonus_action",
-     "needs": "inside ash terrain|inside smoke veil|near fire terrain"
+     "economy": "bonus_action"
     },
     "effects": [
      {
@@ -1401,10 +1535,11 @@
       "duration": "instant",
       "no_opportunity_attacks": true
      }
-    ]
+    ],
+    "needs": "on ground ash,smoke|beside ground fire"
    },
    {
-    "label": "Into ash, smoke or beside fire",
+    "label": "Beside ash, smoke or fire",
     "range": {
      "kind": "feet",
      "feet": 45
@@ -1427,7 +1562,7 @@
       "distance_ft": 45,
       "duration": "instant",
       "no_opportunity_attacks": true,
-      "where": "ash terrain|smoke veil|within_5:fire terrain,banked ember,burning"
+      "where": "within_5:ash terrain,smoke veil,fire terrain,banked ember,burning"
      }
     ]
    }
@@ -2017,7 +2152,7 @@
        "most": 3
       },
       {
-       "label": "One enemy inside: Disadvantage on its first save against it",
+       "label": "One enemy: Disadvantage on its next Ash save",
        "effects": [
         {
          "type": "extra_targets",
