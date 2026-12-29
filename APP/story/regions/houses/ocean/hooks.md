@@ -181,6 +181,7 @@ Bring the hatch clear without tipping the air out.
 + A familiar bracelet rises past {name} on a thread.
 
 # Bouts
+custom: no_qi
 name: The Turning Raft
 hour: 12
 host: Pan Lo

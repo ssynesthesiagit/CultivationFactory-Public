@@ -191,6 +191,7 @@ Get both panniers over without hitting the wall.
 + A familiar cup rolls from the load.
 
 # Bouts
+custom: ring_out
 name: The Narrow Plank
 hour: 14
 host: Sen Tor

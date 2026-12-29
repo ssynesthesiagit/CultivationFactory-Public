@@ -233,6 +233,7 @@ After the gong each candidate gives the captain the words they heard and account
 + Among the buyers is somebody who knew {name} when they had to depend on another person's good word. The buyer offers to tell the court exactly what that person said on their behalf. It will settle any doubt about their honesty. The person who helped them had asked to be kept out of it, and a clerk is ready to take down the name.
 
 # Bouts
+custom: no_weapons
 name: The Hand above the Water
 hour: 10
 host: Hansa Jangade

@@ -241,6 +241,7 @@ Ask a stranger for a light and tell them how the day was spent while the wicks t
 + The stranger names somebody who knew {name} before the journey here. That person told her about a day when {name} promised to sit with a sick friend and spent it elsewhere. She asks whether they have kept such a promise since. Her fingers are ready to part the wicks. A lie will cost her the light she needs to get home.
 
 # Bouts
+custom: ring_out
 name: Snuffers
 hour: 20
 host: Examiner of Draughts Dai

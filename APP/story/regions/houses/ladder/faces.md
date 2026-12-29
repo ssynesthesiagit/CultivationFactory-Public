@@ -237,6 +237,7 @@ Three of the stranger's mates must name them correctly at first sight. The candi
 + One of the watchers knows {name} by a name they used to answer to. He calls up that somebody from those days has offered him a year's pay for word of where they are. He will keep the fort out of it if {name} gives him the address of a friend the buyer can visit instead. He has to send word tonight. The first torch is coming level with the face.
 
 # Bouts
+custom: no_weapons
 name: The Fall of the Coats
 hour: 15
 host: Cao Yannan

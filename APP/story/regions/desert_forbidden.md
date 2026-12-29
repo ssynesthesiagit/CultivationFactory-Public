@@ -87,7 +87,9 @@ Find: Grey turf
 Edge: The Sleeve Mourners | They sell quiet passage on strips of wool. They know the blows fall even in midair where a bird called. They hide the ditch where their own dead still sing whenever the air turns cold.
 Heart: A deaf bell founder wanted to feel the funeral call for his son. He cast a bell wide enough to stand inside and struck it from below. His ghost keeps trying to call the boy home. Every master who got this far offered to ring it for him. The bell lies flat over a field of crushed hands.
 ### The Owl Coverts | 2
-See: A strip of grey turf lies curled at one end like a sleeping mat. Two yellow eyes watch a seller trying to draw it over his knees. His lips are bleeding.
+Fight: silence
+Sign: The seller cries out. The grey roots drink his voice before it reaches your ear.
+See: A strip of grey turf lies curled at one end like a sleeping mat. Two yellow eyes watch a seller trying to draw it over his knees. His lips are bleeding. Gravel jumps under the owl's wings without a sound.
 Stop: An owl dives whenever he mouths a plea. Its beating wings shake gravel onto the bare ground beside his head.
 Through: Cover his mouth with a scarf and offer the owl a moving glove. Or slide a roll of felt beneath the turf and lift nest and birds together.
 Take: Sell a mat for twenty gold taels or leave it over the seller for the journey back.

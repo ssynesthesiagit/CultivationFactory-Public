@@ -241,6 +241,7 @@ After the final hit turn the target edge on before Tomoe reaches it with her gre
 + The last archer asks {name} to name the person who first trusted them with a paid job. They remember what that first wage bought. She can send today's target home to that person with the story of their trial if they name them before she shoots. It will also tell the recipient where to collect any debt still owing. The green thread is one target away.
 
 # Bouts
+custom: ring_out
 name: The Empty Cases
 hour: 16
 host: Captain Genshichi

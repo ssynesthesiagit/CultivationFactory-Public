@@ -181,6 +181,7 @@ Help him repeat the bends without touching the stone yourself.
 + He knows who first taught {name} to draw that shape.
 
 # Bouts
+custom: first_blood
 name: The Ink Lesson
 hour: 14
 host: Yao Bo

@@ -241,6 +241,7 @@ Ask for her final wish in her own words. Left to herself she wants to hear the g
 + She asks {name} for the very words that once gave them courage to leave a place they feared, including the name they went by then. They remember who said it and why they had to go. The clerk outside with the shoes has orders to record every name. She wants to hear the words before he comes in.
 
 # Bouts
+custom: no_qi
 name: The Place Behind
 hour: 10
 host: Tester Nagahide

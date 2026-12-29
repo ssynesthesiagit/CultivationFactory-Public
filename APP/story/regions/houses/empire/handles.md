@@ -242,6 +242,7 @@ Bring the sword down in the hand that drew it and make the first cut before putt
 + The person who received the first fine gift {name} could afford has brought it to the steps to show the crowd. The blade turns in their hand to make its first cut through the gift. The owner begs them to turn it aside. The only other thing in reach is {name}'s thumb.
 
 # Bouts
+custom: first_blood
 name: The First Fallen Petal
 hour: 12
 host: Mistress Ruan Shuangke

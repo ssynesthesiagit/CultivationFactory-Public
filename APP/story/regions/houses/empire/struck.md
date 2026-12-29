@@ -241,6 +241,7 @@ The Lady asks each candidate who they are. Their witness must recognise the pers
 + The Lady asks {name} to speak of the person at home whose good opinion mattered most to them. Their witness knows one thing they kept from that person. The witness offers to keep it still if {name} will say before the whole family that they never want to go home again. The Lady waits with a bowl in her hands.
 
 # Bouts
+custom: ring_out
 name: The Ascent of the Forty Steps
 hour: 17
 host: Mo Guanjin

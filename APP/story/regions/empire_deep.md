@@ -551,6 +551,8 @@ Five long pipes open into galleries under the mine. A miner knocks twice against
 - The envoy's neighbours have come to seal the pipes and brought a work beast wide enough to fill a gallery.
 Left there: to hear a failing roof through the bones of one's chest before the stone begins to move
 Who: Pearl in the Lung sells clean breath to the Empire under a treaty for fans. Its Ribfolk built this embassy to hear the condition of the mines through clay pipes. A collapse has left both cities short of air. Their envoy wants surface guests to find another supply before his neighbours close the exchange for good.
+Fight: thin_air
+Sign: A miner tries to run. Three strides leave him gasping against the wall.
 Rule: A blow to a hollow pipe lands inside every open rib cage touching its branch. A pipe full of water carries only sound.
 ### The Listening Branch
 See: A Ribfolk sentry crouches against the clay. His open ribs tremble as the miner lifts his hammer. Beside him a jug drips into a short pipe with a clear ringing note quite unlike the others.
@@ -820,7 +822,9 @@ Stop: The buyers have taught the mare to jump at that sound. She will land among
 Through: Ride the shod stallion across first and scatter the buyers. Or share the pace of a passing swallow long enough to clear the ropes on foot and take their poles.
 Take: A buyer drops the old fodder contract. Retrieving it gives him time to recognise Shao.
 ### The Winter Measure
-See: A feed shed stands open to the wind. Hungry mares thrust their heads through every window. Between their shadows a bent groom carries one small measure of oats towards a row of empty bins.
+Fight: dry_qi
+Sign: The groom takes a long drawing breath. The mares get every scrap of qi he would have gained.
+See: A feed shed stands open to the wind. Hungry mares thrust their heads through every window. Between their shadows a bent groom carries one small measure of oats towards a row of empty bins. He sits down to draw qi. With every breath the mares grow sleeker and his hands shake harder.
 Stop: The mares toss their heads to shake down grain. Anyone sharing that motion drops whatever they carry and strikes the low beams face first.
 Through: Hang the cavalry coat as a curtain and pass out handfuls in turn. Or throw the sack outside and lose the only food for the journey back.
 Take: Under the measure lies the buyers' private seal. The groom wants a feed for his own pony first.

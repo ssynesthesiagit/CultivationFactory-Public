@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, writing
+from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -1004,6 +1004,9 @@ class Scene:
             return
         families.met(self, name)
         found = self._known(name, "person")
+        if found and "great" in found["data"].get("beast", {}):
+            world.learns(self.ids, found["id"])
+            return
         if found:
             fields = {"place": spot["id"] if spot else found["place"]}
             if not found["about"]:
@@ -1011,6 +1014,8 @@ class Scene:
             if not found["hidden"]:
                 fields["hidden"] = hidden
             world.change(found["id"], **fields)
+        elif spot and (key := dead.role(self, about) or dead.called(self, name)):
+            found = dead.raise_one(world, dead.court(self), key, spot["id"], name if not dead.called(self, name) else "", about)
         elif spot and powers.hosts(self.land["key"]) and (host := powers.host(self.land["key"], f"{name} {about}", world.thing(world.town(spot["id"]))["name"])):
             found = days.stranger(world, self.land, about or name, 0, 0, spot["id"], host=host, name=name, hidden=hidden)
         else:
@@ -1131,6 +1136,8 @@ class Scene:
                 self.dies(played, why)
             return
         found = world.named(name, "person", near=self.place["id"]) or self._item(name)
+        if found and "great" in found["data"].get("beast", {}) and (not killed or found["place"] != self.place["id"]):
+            return
         if found and found["state"] not in GONE and "uses" not in found["data"]:  # those the game counts by itself
             dead = found["kind"] == "person" and killed
             world.change(found["id"], why or "gone", state="dead" if dead else "gone", data={**found["data"], **({"lies": world.now + DAY} if dead else {})})

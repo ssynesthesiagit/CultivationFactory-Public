@@ -242,6 +242,7 @@ Bring the full cup to the flagstaff, lower the flag and serve the captain. A spi
 + In the captain's mirror {name} recognises the person who once paid their passage away from home. They have come to collect the debt. They want the flag to fly until their own boat slips past the chain in the confusion of the trial. The captain calls for his tea. The next candidate is already reaching for the rope.
 
 # Bouts
+custom: plain
 name: Who Owns the Hold
 hour: 11
 host: Aunt Shigeko of the Red Cloth

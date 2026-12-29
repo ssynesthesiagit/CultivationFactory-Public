@@ -241,6 +241,7 @@ At each of the last three stones a cousin jumps from the rail with two cups. The
 + The last cousin asks {name} to catch him under the arms. They remember the last time somebody fell within their reach and what it cost to try to save them. The cousin sees them hesitate and offers to jump feet first instead. That will spare their arms, but his heels will come down beside the jar.
 
 # Bouts
+custom: plain
 name: The Wedding Throw
 hour: 16
 host: Husband Lou of the West Wing

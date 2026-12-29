@@ -241,6 +241,7 @@ Introduce the finished portrait to the keepers and explain every figure before t
 + The picture shows {name} walking away from somebody they remember begging to stay. The keeper offers to fetch that person's portrait to show who left first. If {name} agrees the whole gallery will see both sides of the quarrel. Otherwise the keeper will send them home unless they accept the painted account as true.
 
 # Bouts
+custom: plain
 name: The Second Battle of the Pear Grove
 hour: 15
 host: Brother Twice Wet

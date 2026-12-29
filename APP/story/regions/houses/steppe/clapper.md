@@ -236,6 +236,7 @@ Say the terms within hearing of both parties. Ask for the green bead to be tied 
 + The knot reader asks {name} to identify the mark on a green bead sent as a gift for the next poor traveller. They last saw it in the hair of somebody they once disappointed. The guarantor suspects who sent it and says they will never wear anything that person has touched. It is the reader's last green bead and the camel is beginning to rise.
 
 # Bouts
+custom: no_qi
 name: The Porters' Choice
 hour: 14
 host: Load Mother Urantsetseg

@@ -237,6 +237,7 @@ Tell the widower how to name the bond he gives up and the one he keeps. He must 
 + The widower asks {name} to tell him about a time they went away from a place where somebody still expected them to work. He wants to know what it cost them to leave. The steward has a clerk ready to take down any debt they admit to. The judge is waiting for the old man's last word.
 
 # Bouts
+custom: ring_out
 name: The Unbroken Hem
 hour: 17
 host: Captain Ketaki Rathade

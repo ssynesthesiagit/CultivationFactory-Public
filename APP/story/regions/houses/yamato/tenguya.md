@@ -241,6 +241,7 @@ Descend by the chute or make a fresh route on the crags. The dry chain is the mo
 + A shell carrier names the person who once fed {name} for nothing when they were far from home. They remember how hungry they were that night. Their benefactor has missed the turn above the chute. The carrier can go back for them if {name} stays to direct the other climbers here until he returns. Fog already covers his knees.
 
 # Bouts
+custom: no_qi
 name: Supper on the Edge
 hour: 17
 host: Granny Hamayo

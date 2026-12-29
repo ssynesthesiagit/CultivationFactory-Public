@@ -193,6 +193,7 @@ Hand over the water and help her receive her husband.
 + Her thanks come in the accent of home.
 
 # Bouts
+custom: first_blood
 name: The Full Cups
 hour: 19
 host: Lan E

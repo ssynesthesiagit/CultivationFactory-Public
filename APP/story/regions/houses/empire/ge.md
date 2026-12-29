@@ -228,6 +228,7 @@ The giver must explain their choice directly to the recipient. A person who hear
 + The person chosen asks {name} to tell them about a time somebody made a gift to them and later came to collect a favour worth far more. They want to know what this day will cost them in years to come. They will only take it if {name} gives them the right to refuse a request one day, whatever it is.
 
 # Bouts
+custom: plain
 name: The Hours of Health
 hour: 14
 host: Ge Chongyuan

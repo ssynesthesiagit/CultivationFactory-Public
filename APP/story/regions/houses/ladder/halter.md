@@ -236,6 +236,7 @@ Take the same mule home on foot and bring in all its gear before the evening bre
 + Somebody who once did a hard day's work in place of {name} has come up to see them finish. The visitor wants that day back tomorrow to go home for a funeral. The sisters are taking names now for the dawn watch over the sick mules. Taking the visitor's shift at the inn means missing that watch and losing a week's pay.
 
 # Bouts
+custom: ring_out
 name: The Dry Boots
 hour: 14
 host: Sister Dou Heavy Hands

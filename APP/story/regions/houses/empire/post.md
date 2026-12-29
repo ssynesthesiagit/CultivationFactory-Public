@@ -241,6 +241,7 @@ Put the stamped letter through the bronze slot behind the Starting Comb before f
 + The runner level with {name} uses the greeting of the household that took them in when they had nowhere to go. Somebody there paid him to find out whether {name} is well. He has news of the family and enough breath to tell it once. He asks them to slow to a walk for the next bend. Two runners are gaining.
 
 # Bouts
+custom: no_qi
 name: Right of Way
 hour: 11
 host: Hou Over the Gate

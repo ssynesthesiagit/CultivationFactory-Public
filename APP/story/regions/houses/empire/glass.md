@@ -241,6 +241,7 @@ Bury the bead in ash until it cools. It repeats the words you spoke into it once
 + The bead repeats the cruel words {name} once said to a friend in front of a laughing crowd. That friend is tending the ashes tonight. They ask {name} to deny the words this time, even if it costs them the bead. They cannot bear to hear the others laugh again.
 
 # Bouts
+custom: ring_out
 name: White Feet
 hour: 16
 host: Huo Yanshi

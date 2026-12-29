@@ -181,12 +181,14 @@
         "Renu"
       ],
       "bouts": {
+        "custom": "two_on_two",
+        "duel": "no_qi",
         "name": "The Long Load",
         "at": "The Pole Roof",
         "hour": 15,
         "host": "Nima",
         "comer": "a carrier off the ferry",
-        "about": "Two carriers shoulder the same pole and walk towards opposite doors. The first end outside wins.",
+        "about": "Two carriers to a pole. The winning pair lift it together and the one who took the oath collects the purse.",
         "between": "The carriers spend an hour with warm leaves over their shoulders"
       },
       "sale": {
@@ -225,7 +227,7 @@
         "beasts"
       ],
       "bouts": {
-        "name": "One Dry Foot",
+        "custom": "ring_out", "name": "One Dry Foot",
         "at": "The Mud Ring",
         "field": 8,
         "hour": 14,

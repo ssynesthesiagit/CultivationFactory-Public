@@ -233,6 +233,7 @@ Candidates must drink, defend the same line before the farmers' ward and name wh
 + The bitter mouthful brings back to {name} the exact words of a promise they made to somebody who never came to collect. The landlady knows where that person is. She offers to bring them to the inn tonight if {name} will swear before both wards to make good the promise. At the end of the hearing she leaves for the winter.
 
 # Bouts
+custom: ring_out
 name: The Ploughman's Foot
 hour: 15
 host: He Rootless

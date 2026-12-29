@@ -181,6 +181,7 @@ Name your own supper and set the jar down.
 + Someone dead remembers {name}.
 
 # Bouts
+custom: plain
 name: The Grey Fall
 hour: 13
 host: Vina

@@ -233,6 +233,7 @@ Free both jesses, raise the wrist and send the eagle down on the fox tail pinned
 + As the bird comes down, somebody in the ring calls {name} by the name they were given when they first tried to earn a place among other people. It is the voice of the one who sent them away. The eagle knows that voice well enough to turn her head. The caller holds out a glove and offers to bring her in for them, once more in their old service.
 
 # Bouts
+custom: ring_out
 name: Two Brushes Flying
 hour: 16
 host: Khorol the Archer

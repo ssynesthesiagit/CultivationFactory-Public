@@ -233,6 +233,7 @@ Since a Red Door rider killed a miner under smoke and blamed the fog, the line p
 + A cook waiting at the last fire greets {name} with a dish made just the way somebody at home used to make it for them. The cook learnt it from that person and has a message for their ears alone. The cooks ride out with the relief pans now. To hear it {name} must leave the miner to serve the armed rider himself.
 
 # Bouts
+custom: ring_out
 name: The Clearing of the Rug
 hour: 16
 host: Captain Tungalag

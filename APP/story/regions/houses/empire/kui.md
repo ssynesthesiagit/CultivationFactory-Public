@@ -240,6 +240,7 @@ Each candidate must name the use and price of the stone before the keeper weighs
 + Someone in the crowd calls out the use {name} once made of something entrusted to them by a friend. The keeper asks whether the friend ever learnt the truth. She will take their answer on oath before the town or let them walk away without the stone. A runner is waiting to carry their exact words to the friend.
 
 # Bouts
+custom: no_qi
 name: The First Dent
 hour: 15
 host: Kui Xingyuan

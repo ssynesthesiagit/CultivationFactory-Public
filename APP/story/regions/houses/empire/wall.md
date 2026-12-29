@@ -241,6 +241,7 @@ Hold the bar until a living member of the relief touches your shoulder. Some of 
 + From the hollow comes a sound {name} remembers waiting for every night before they could sleep. They remember who made it and why it meant they were safe. The woman beside them offers to take their weight so they can turn and look. Her knees are shaking. If she steps back she loses her place.
 
 # Bouts
+custom: ring_out
 name: Two on the Cap
 hour: 14
 host: Pockmarked Nie

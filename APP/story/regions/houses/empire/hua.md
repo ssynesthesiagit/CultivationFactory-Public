@@ -239,6 +239,7 @@ Walk the length of the table without leaning on it. Show the diners every burn t
 + A servant brings {name} a message from somebody who once expected them home for dinner and waited in vain. That person has come all the way to Tinder for one meal together before {name} gives up their name. The servant can fetch them to the family table now if {name} will give them their own place.
 
 # Bouts
+custom: first_blood
 name: The Dance of the Unveiled
 hour: 12
 host: Hua Feiyan

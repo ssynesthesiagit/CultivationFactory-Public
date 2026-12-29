@@ -229,6 +229,7 @@ Each candidate describes the person who looked out before the cloth comes off. T
 + The face looking out bears the very expression {name} last saw on someone they left behind. The person in the bowl asks them to tell the family what that look meant then. A true answer may help the stranger find words to explain why they left their own people. The family of {name} will receive a copy of everything said here.
 
 # Bouts
+custom: first_blood
 name: The Fight Below
 hour: 17
 host: Zhen Xingni

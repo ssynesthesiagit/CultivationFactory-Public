@@ -237,6 +237,7 @@ The owner must promise the ferry to the widow by name before the man on the bow 
 + In the last breath of the bargain the widow promises free passage for life to the person who once paid {name}'s way when they could go no further. She calls on {name} to supply the name before they repeat her words. The old benefactor once asked to be kept out of any public account of that journey. The counters have their pens ready.
 
 # Bouts
+custom: no_weapons
 name: The Right to Finish
 hour: 14
 host: White Chin of the Steps

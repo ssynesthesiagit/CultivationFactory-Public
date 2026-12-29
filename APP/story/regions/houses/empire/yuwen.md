@@ -228,6 +228,7 @@ At the first wound from a blade step between the fighters and turn both points a
 + The servant draws back a hand to strike a blow that {name} remembers from a quarrel they could have stopped long ago. Jinxia is bleeding already. The servant calls out the name of the person who paid for that earlier hesitation and asks for one stroke for their sake. To reach the blade in time {name} must put an unguarded hand in its path.
 
 # Bouts
+custom: first_blood
 name: The Twelve Strokes
 hour: 9
 host: Yuwen Meizhi

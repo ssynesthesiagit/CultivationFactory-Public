@@ -233,6 +233,7 @@ Forty bricks come in quick succession, including one false brick with spent tea 
 + The woman who once taught somebody dear to {name} how to make a living is standing across the chalk. She begs them to throw the false brick to her. The stamp on it will prove who cheated that person of their wages. The fort clerk calls for the brick to come straight to him or he will strike the whole price off the slate. It is in the air.
 
 # Bouts
+custom: ring_out
 name: The Tipping of the Pans
 hour: 17
 host: Wind Hand Enkhjin

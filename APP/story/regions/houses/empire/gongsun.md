@@ -240,6 +240,7 @@ Keep the shoulder in place until a mason sounds the mortar with a hammer. A clea
 + A builder offers to cut the name of somebody who once gave {name} a home into the new work. That person's household will have the right to shelter inside the wall in any storm. The builder has room for one name only. The family who lent the candidates their tools have come down with their bedding to ask for the same place.
 
 # Bouts
+custom: no_qi
 name: The Right of Way
 hour: 11
 host: Gongsun Lumei

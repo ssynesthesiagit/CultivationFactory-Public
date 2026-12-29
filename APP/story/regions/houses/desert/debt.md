@@ -193,6 +193,7 @@ Show Lu how much the road was worth.
 + The family offers {name} a keepsake from home.
 
 # Bouts
+custom: no_qi
 name: The Tipping Beam
 hour: 18
 host: Meren

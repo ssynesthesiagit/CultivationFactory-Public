@@ -239,6 +239,7 @@ Ask each candidate separately whose life they heard and how they know. Accept th
 + An old listener tells {name} that in the last passage they called out for somebody they once failed to reach in time. He offers to draw the memory of that parting out of {name} and share it so they can bear it together. The host is coming for an answer now. Everybody still touching the silk will hear what happened.
 
 # Bouts
+custom: ring_out
 name: The Bow from Both Banks
 hour: 16
 host: Ji Kuan

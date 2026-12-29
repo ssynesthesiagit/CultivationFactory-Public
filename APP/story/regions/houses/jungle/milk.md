@@ -181,6 +181,7 @@ Find the racing pulse that eases and offer the cup.
 + A patient knows {name}'s family.
 
 # Bouts
+custom: no_weapons
 name: The Blue Rim
 hour: 13
 host: Belu

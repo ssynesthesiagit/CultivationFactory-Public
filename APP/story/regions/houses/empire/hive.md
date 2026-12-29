@@ -242,6 +242,7 @@ Carry the comb back in the shape the bees gave it. A broken comb costs the candi
 + A crack runs across the comb. A drop of honey tastes exactly like the last meal {name} shared with their family before they parted. The bees offer to mend the crack for that memory. They will take even the sound of the voices at the table. Above, a candidate with a broken comb is being sent home.
 
 # Bouts
+custom: no_weapons
 name: The Bear Dance
 hour: 15
 host: Duan Busy Feet

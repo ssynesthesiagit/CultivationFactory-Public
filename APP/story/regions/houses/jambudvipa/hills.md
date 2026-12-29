@@ -236,6 +236,7 @@ Win three drums for the return of the grain to the villages. The garrisons will 
 + A soldier stands up to tell the hills what {name} once did when somebody else's food was in their keeping. He offers to count it as service to the guard and vote the grain back in payment. The person who went without a share that day is on the steps. They ask {name} for leave to tell the rest before the drums answer.
 
 # Bouts
+custom: hold_ten
 name: The Taking of the Ridge
 hour: 15
 host: Sister Vachani

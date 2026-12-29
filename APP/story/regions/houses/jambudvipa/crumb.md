@@ -236,6 +236,7 @@ Each candidate has one last chance to state the whole opinion with the part that
 + The last crow knows the voice of a person whose good opinion once mattered to {name}. She can repeat what that person said about them when they parted. She asks for the first bite of the cake in return. Thangam reminds the queue that whoever eats first wins the perch. The crow says she flies to the island tonight and will stay there.
 
 # Bouts
+custom: first_blood
 name: The Winnowing
 hour: 15
 host: Early Husk

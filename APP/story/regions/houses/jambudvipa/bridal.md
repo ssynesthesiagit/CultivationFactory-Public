@@ -233,6 +233,7 @@ The serpent judges require the wedding rain to fall once more. Persuade the groo
 + The bride asks {name} to tell her the name of somebody they once let into their home and later had to ask to leave. She is afraid of having to do the same to her husband's brothers. If {name} tells her how it ended she will hold out her hand again. The brothers will hear who it was. The groom's jaw is shaking.
 
 # Bouts
+custom: ring_out
 name: The Ninth Turn
 hour: 17
 host: Keeper of the Near Bank

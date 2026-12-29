@@ -236,6 +236,7 @@ Keep both wings up until the last man on the rope turns inland. Any candidate wh
 + The inspector beside {name} heard them call out in their sleep at the inn. He repeats the words they said the last time they were too tired to go on. He will lend them his shoulder for the last stretch if they tell him who had to go on in their place. He judges claims for unpaid work and the whole watch can hear him.
 
 # Bouts
+custom: ring_out
 name: The Crossing of the Sill
 hour: 19
 host: Bar of Butter

@@ -236,6 +236,7 @@ The horn bought the carriage of one letter a year. The court's last courier left
 + The envoy names the last place he heard from his sister. It is a place {name} once had good reason to leave. A rider from there offers to take them back under his protection if they will let him announce their return in advance. He is writing to the very person {name} would least like to have waiting for them.
 
 # Bouts
+custom: ring_out
 name: The Open Ride
 hour: 16
 host: Captain Khad of the Mouth

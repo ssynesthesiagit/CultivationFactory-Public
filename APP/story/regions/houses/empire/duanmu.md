@@ -239,6 +239,7 @@ The keeper calls the date at every footfall. At midnight he changes it and the w
 + A voice from the village reminds {name} of a day they once wished would never end. The keeper can give them the rest of that day to finish the climb if they tell him what made it precious. He warns them that the road will keep the memory in payment. The lamps are going out below.
 
 # Bouts
+custom: ring_out
 name: The Right of Way
 hour: 16
 host: Duanmu Qingsha

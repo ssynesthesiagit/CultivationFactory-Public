@@ -236,6 +236,7 @@ Keep the net full until the keel grounds. Swimming beside the boat eases the loa
 + A face that {name} remembers from the last place they slept hungry looks down from a cart at the water's edge. The driver remembers too. They ask {name} to say who got the last of the food that night, loud enough for the others on the cart to hear. If the answer clears the driver of theft they will wade in and steady the boat. The horses are stumbling.
 
 # Bouts
+custom: first_blood
 name: The Dry Back
 hour: 15
 host: Oar Father Uugan

@@ -253,6 +253,8 @@ Changes: Release the strap at The Low Seats and the coats drop across the gap. T
 4 | dark bone | The First Pack | 11 23
 Marks: deadly
 Ways: The Salt Tongue: follow the yellow crocks uphill. | Hundred Fires: take the cooks' path. | The Empty Sleeves: catch the trailing cuff. | The First Litter: the guards admit anyone guiding a blind hunter.
+Fight: short_sight
+Sign: Under the black felt a face disappears a step beyond your reach.
 See: A mile of black felt covers the beds of wolves with snow blindness. In the dark a rasp goes from bed to bed as tongues grate meat from ribs longer than a roof pole.
 Goes on: The nurses take visitors along with bowls held out at arm's length. A hunter who has finished eating will tell a story of the winter in exchange for an arm to lean on.
 Rule: The hungry snap at the sound of beads knocking together. Nurses wrap their braids in felt. A visitor's red beads lie in a dish with two fingers.

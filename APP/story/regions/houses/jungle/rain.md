@@ -181,6 +181,7 @@ Send the hungry storm call east.
 + A friend of {name} begs for one more trip.
 
 # Bouts
+custom: ring_out
 name: The Crosswind
 hour: 14
 host: Leva

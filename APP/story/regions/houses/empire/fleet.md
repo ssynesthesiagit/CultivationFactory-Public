@@ -241,6 +241,7 @@ Dive once with a line round the waist. Bring up a nail on one breath. The easies
 + The mark on a plank is the one {name} used to burn into timber at home. Behind it someone is tapping out the signal for help they learnt there. The last nail holds the plank over a pocket of air. Pull it and the air will escape. Swim up for help and the nail stays behind.
 
 # Bouts
+custom: ring_out
 name: The Parting of the Ships
 hour: 14
 host: Loose Shot Qian

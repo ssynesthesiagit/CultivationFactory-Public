@@ -239,6 +239,7 @@ Every soldier must get a full hot bowl and finish it before the drum for the eve
 + A soldier has set aside his portion for the person who first taught {name} to share a meal. He tells them what that person once gave up so they could eat. He asks to have the bowl carried to the gate before the column leaves. The judge is counting the empty bowls and his is the only one still full.
 
 # Bouts
+custom: hold_ten
 name: The Defence of the Last Cart
 hour: 15
 host: Geng Huilong

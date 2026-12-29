@@ -239,6 +239,7 @@ Every buyer has until the ferry casts off to return cloth for a fault the candid
 + The last buyer asks for the name of somebody who once took a risk for {name}. The buyer will take the last bale now if {name} signs that person's name as guarantor. If the cloth fails at sea that person will have to answer for the lost ship. The ferryman has lifted the first rope off its tusk.
 
 # Bouts
+custom: no_qi
 name: The Parting of the Barges
 hour: 14
 host: Mo Canghai

@@ -76,7 +76,9 @@ Changes: The tooth from King's Chair proves the last offer genuine. The readers 
 ## Wind Line
 1 | west path | The Wedding Guests | 3 10
 Ways: Out: walk the narrow path west to Kushasthala. | Reed Coat: over the roof with the vanes flat. | Bite Gate: behind the watch at relief. | Long Ward: carry a leaf sheath for a patient.
-See: The plain runs from gold to silver and back as the wind takes it. A hundred people in a straight line hold a hundred little roofs over their heads. A grass snake moves between their feet calling out the depth of the cuts.
+Fight: east_wind
+Sign: The wind holds steady to the east. A whole file has to turn shoulder first to go west.
+See: The plain runs from gold to silver and back as the wind takes it. A hundred people in a straight line hold a hundred little roofs over their heads. A grass snake moves between their feet calling out the depth of the cuts. The roofs all lean west against a wind that never turns.
 Goes on: Each walker has a place in the next wedding. The first to bend a blade has to carry the roof of the person behind as well. An old soldier is carrying seven and can see only the track between his toes.
 Rule: At the first whistle through the grass rings everybody turns edge on to the wind. Face it square and the grass comes through the coat at the armpits.
 Under it: The track doubles at a stone hand with a folded finger. A second line of feet has gone straight down into the earth beside it.

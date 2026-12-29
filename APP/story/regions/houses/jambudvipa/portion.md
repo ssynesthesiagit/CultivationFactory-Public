@@ -236,6 +236,7 @@ Speak for the drover. Get the judge to name his share for pain and the broker's 
 + The judge asks {name} to name the person whose hurt they would most willingly have taken upon themselves in days gone by. She offers the drover that same protection at her expense if {name} will take the old hurt now. The stones under their feet are warm. The guard has begun to draw his stool back from the table.
 
 # Bouts
+custom: no_weapons
 name: The Two Houses at Exercise
 hour: 8
 host: Dhriti Thorn Heel

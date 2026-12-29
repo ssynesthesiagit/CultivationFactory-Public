@@ -237,6 +237,7 @@ The stranger gives up the place names and sleeps. Speak the rhyme beside the mat
 + At the end of the road the sleeper sees somebody {name} once meant to go back for. They describe the very clothes that person wore at their last meeting. They ask {name} whether to open the door or go on to the next house. Sister Kshamali warns that opening it will take the sleeper straight into {name}'s memory of that day.
 
 # Bouts
+custom: no_qi
 name: The Last Bundle In
 hour: 17
 host: Captain Dhenu

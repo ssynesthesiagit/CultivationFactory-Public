@@ -242,6 +242,7 @@ Give the ending and take every request it brings until the listeners have a way 
 + A boatman calls {name} by the name they used at home. They remember leaving somebody for the last time without making peace. He offers to carry a message to that person if {name} will tell the whole court what they wish they had said. If they decline, he will take the last boat away empty.
 
 # Bouts
+custom: plain
 name: The Fan Opens
 hour: 16
 host: Mistress Shizune

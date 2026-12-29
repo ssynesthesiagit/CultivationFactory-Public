@@ -1386,7 +1386,9 @@ Stop: The stones are slipping out faster than the bucket can land. When the bask
 Through: Catch the cord with a forked branch and ease the bucket down by hand. Or tip a pack of equal weight into the other curtain and ride the bucket up.
 Take: Empty the bucket over the edge and find a map of the drowned valley beaten into its bottom.
 ### The Travelling Dome
-See: A temple roof spins against the climbing water. Its passengers have lashed themselves to the finial with a wet sari. Below them a bronze bell swings far enough to strike the cliff.
+Fight: thin_air
+Sign: A passenger tries to run along the tiles and drops to his knees for breath.
+See: A temple roof spins against the climbing water. Its passengers have lashed themselves to the finial with a wet sari. Below them a bronze bell swings far enough to strike the cliff. Here the air is so thin that the strongest of them can take only a few steps at a time.
 Stop: One more swing breaks the finial away. The passengers will ride the rising water into air too thin to breathe and fall back as ice.
 Through: Send a heavy boulder down the other curtain on a cord tied to a rescue cradle. Or climb aboard and cut the bell away to let the dome clear the ledge.
 Take: Save the bell and the passengers agree to hear one proposal before they break the ridge.

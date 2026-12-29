@@ -239,6 +239,7 @@ The last three services must help the governor leave his mother well provided fo
 + The bride has heard how {name} once took leave of somebody dear to them. She asks what they wish they had said and offers to say it to her son before he goes. He has been asking all day who helped her find the right words for her vows. She insists on giving credit for this kindness when he asks again.
 
 # Bouts
+custom: no_qi
 name: The Right to Approach
 hour: 13
 host: Pei Tongxian

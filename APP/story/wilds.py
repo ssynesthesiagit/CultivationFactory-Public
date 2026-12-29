@@ -6,7 +6,7 @@ from math import hypot, prod
 from random import Random
 import re
 
-from . import atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, jungle, lanes, mortal, pace, roads, standing, walking
+from . import dead, atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, jungle, lanes, mortal, pace, roads, standing, walking
 from .world import COUNT, DAY, HOUR, clock_label, counted, listed
 
 ROAD, PASSER = 1 / 100, 1 / 25  # on a day of travel, a hidden place and a matter on the road
@@ -292,7 +292,9 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
     days, _ = atlas.passage(atlas.away(scene, town), how, region=land["key"])
     foe = next((one for chance, one in perils(scene, town, how) if hidden.falls(chance)), None)
     if foe and "along" in foe:
-        if land["key"] == "ocean" and hidden.falls(.5):
+        if land["key"] == "desert" and hidden.falls(.4):
+            foe = {"dead": True}
+        elif land["key"] == "ocean" and hidden.falls(.5):
             foe = {"sea": True}
         elif foe["along"]:
             foe = dice.choice(foe["along"])
@@ -351,6 +353,8 @@ def meets(scene, marks: list[dict], town: dict, leaves: str, how: str) -> str:
     pace.begins(scene, {})
     if foe and "search" in foe:
         met = cargo.stop(scene, foe["search"], "on the road")
+    elif foe and "dead" in foe:
+        met = dead.meets(scene, 1, 15)
     elif drift or foe and "sea" in foe:
         met = _matter(scene, "The wild")
     elif foe:
@@ -502,10 +506,12 @@ def _find(scene, marks, wild, aim, passed):
         return _mouth(scene, marks, at)
     if found == "beast":
         known = beasts.known(scene)
-        living = [one for one in _living(scene) if one["title"] not in known and _near(land, at, one)]
+        living = [one for one in _living(scene) if (one["title"] not in known or "great" in one["build"]) and _near(land, at, one)]
         one = dice.choice(living) if living else beasts._comes(world, scene.land, world.now // DAY, wild=wild)
         scene.on_go(marks, one["title"])
         return _beast(scene, marks, one, passed)
+    if found == "danger" and land == "desert" and hidden.falls(.5):
+        return dead.meets(scene, *beasts.LEVELS[wild["bad"] - 1], cover=passed)
     if found == "danger":
         return _people(scene, dice.choice([{}, *(one for one in near if one["force"])]), passed)
     if found == "camp":

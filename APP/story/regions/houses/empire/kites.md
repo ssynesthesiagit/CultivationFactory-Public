@@ -241,6 +241,7 @@ The red rag gives leave to cut. Bring both feet down in the white furrow or insi
 + A voice calls from the crew below. It belongs to the person who begged {name} to stay the last time they left home. They make the same promise now, to take care of everything if {name} will just hold on. The line draws the kite straight towards them. The nose begins to dip.
 
 # Bouts
+custom: plain
 name: The Great Trim
 hour: 14
 host: Sui Lanying

@@ -473,3 +473,52 @@ def test_players_characters_meet_in_blood_in_a_bout_and_in_a_tournament(play, mo
     play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
     play.act(who, "The blade comes down.", f"TIME | 1 minute\nGONE | {name} | killed by {my}", text="I kill them.")
     assert (look(friend)["you"]["state"], world.thing(friend["player"])["state"], look(who)["fight"]) == ("dead", "dead", None)
+
+
+def test_a_saddle_keeper_answers_to_a_court_and_brings_their_own_body(play, monkeypatch):
+    from story import body, powers
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play, land="desert")
+    world.bodies.kept[world.thing(who["player"])["name"]]["level"] = 9
+    play.act(who, "Two dead men rub Gong Kun's feet.", "TIME | 1 minute\nPERSON | Gong Kun | Loose cultivator. Knot keeper with two dead men, in a torn coat | | here")
+    keeper = world.named("Gong Kun", "person")
+    assert body.frame(keeper)["animal"] == "knot_keeper" and "torn coat" in keeper["about"]
+    seen = play.act(who, "A rider challenges you.", "TIME | 1 minute\nFIGHT | you | the saddle keeper | bout")
+    rider = world.named(seen["fight"]["names"][1], "person")
+    assert rider["data"]["sect"] in {court["house"] for court in powers.hosts("desert").values()}
+    assert rider["data"]["wants"] and rider["data"]["being"] and fight.level(rider) == 9
+    assert body.frame(rider) == {"animal": "saddle_keeper", "core": "base"}
+    play.act(who, "The rider yields.", "TIME | 1 minute", kind="fight", text="")
+    assert world.bodies.fights[-1][1] == [rider["name"]]
+
+
+def test_two_carriers_keep_their_partner_when_they_win(play, monkeypatch):
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play, land="jungle", trial="sectless")
+    comes(play, who, "bouts")
+    seen = play.act(who, "They shoulder the pole.", "TIME | 1 minute", kind="bouts", text="")
+    assert "Two a side" in play.asked[-2] and seen["fight"]["beside"]
+    partner = seen["fight"]["beside"]
+    seen = play.act(who, "They lift it together.", "TIME | 1 minute", kind="fight", text="")
+    assert seen["fight"]["beside"] == partner and world.bodies.how["fight_rules"] == ["two_on_two"]
+    bouts = [(left, right) for left, right, place, _ in world.bodies.fights if place == "The Pole Roof"]
+    assert len(bouts) >= 2 and all(len(left) == len(right) == 2 for left, right in bouts), world.bodies.fights
+
+
+def test_the_story_arena_stops_a_keeper_at_first_blood(tmp_path):
+    from combat.gate5_service import CombatService
+    from combat.tabletop_service import TabletopService
+    from tests.h1_support import ROOT
+    from story import arena
+    combat = CombatService(ROOT, tmp_path)
+
+    def side(key, level):
+        project = combat.add_creature({"animal": key, "core": "base"})
+        return [{"id": level, "name": key, "kind": "person", "data": {"project": project, "level": level}}]
+
+    sides = [side("knot_keeper", 6), side("redcoat_guard", 5)]
+    match = arena.begin(combat, sides, {"plan": {"name": "Chalk Yard", "place": "meadow"}, "seed": 31}, {"fight_rules": ["first_blood"]})
+    while not arena.over(combat, match):
+        combat.local_step(match, include_match=False)
+    result = arena.went(combat, TabletopService(combat, tmp_path), sides, match)
+    assert result["won"] in (0, 1) and "first hit point" in result["reason"]

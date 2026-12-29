@@ -995,6 +995,8 @@ Stop: She waits for the island where her grown son trades. The span is pulling a
 Through: Call him by beating his shop sign with a buckle, or cross hand over hand beneath the ribbons and leave a strong belt tied across the widening gap.
 Take: Mother and son share a length of silk that shows distant ridges clearly when held against glare.
 ### The Butchers' View
+Fight: slick_ground
+Sign: A butcher takes tiny steps on the ice, his knife held well away from his belly.
 See: A row of butchers whet their knives beside two polished shields. Beyond the shields a chunk of frozen mountain stays still while the fair drives it slowly through a row of shuttered shops.
 Stop: The butchers want ice for their meat and guard both shields. A pounding from inside the next shop grows faster as the ice approaches.
 Through: Offer to cut ice for them with a smaller pair of glasses, or fight across the slippery blocks and smear one shield with fat before the shutters buckle.

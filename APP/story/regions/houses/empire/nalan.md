@@ -229,6 +229,7 @@ Each guest must wake from a dream of their own choosing and give the footmen the
 + Someone {name} once wronged is sitting beside them in the dream. They will give {name} the words of forgiveness they longed for at the time if they may keep the memory of what happened. The footman on shore is reading that very passage of the account aloud. The rope slips through his hand.
 
 # Bouts
+custom: ring_out
 name: The Dance of the Silver Cranes
 hour: 19
 host: Nalan Ziqian

@@ -242,6 +242,7 @@ Stay until the diver gives one long tug. Something on the bottom has learnt ever
 + The line spells out the name of the person {name} once left to face an accusation alone. They remember what they could have said in that person's defence. Now the hand below begins to tell the boat who was really to blame. Pinching the cord will silence it and cut off the diver's signal to come up.
 
 # Bouts
+custom: ring_out
 name: The Wet Aunts
 hour: 15
 host: Aunt Takiko

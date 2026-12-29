@@ -237,6 +237,7 @@ The candidate paints the entry and exit marks in resin and tells the shipwright 
 + Somebody who once trusted {name} with a secret has come to the bench. The tenant heard it through a wooden wall. He calls out that he will tell the yard as soon as the point comes through unless {name} agrees to take him home instead of sending him to sea. The visitor asks them to stop the trial. The shipwright has half a turn left.
 
 # Bouts
+custom: ring_out
 name: The Dry Soles
 hour: 12
 host: Splitter Yin Shuo

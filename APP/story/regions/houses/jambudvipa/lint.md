@@ -237,6 +237,7 @@ The roller must say what she wants done. Read the whole complaint back to her, d
 + With the last of her voice the roller begins a word that somebody once said to {name} when they had done that person a wrong. The clerk heard only the beginning. He asks {name} to tell the owners what the word meant then, so they can judge what she wants now. The woman at the first wheel knows the other side of that quarrel and offers to tell it herself if {name} declines.
 
 # Bouts
+custom: no_weapons
 name: The Loose End
 hour: 15
 host: Mukta Vanakar

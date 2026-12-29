@@ -233,6 +233,7 @@ Whoever stands in the third box speaks for the plum. To finish, name an heir who
 + A judge asks {name} to think of someone who once trusted them to keep something alive. A relative of that person has a garden here and stands at the back of the court. They will take the inheritance if {name} tells the judges what became of their charge. They have waited a long time to hear it, and the leaves are folding up.
 
 # Bouts
+custom: ring_out
 name: The Fall of the Ripe
 hour: 15
 host: Hansa Supekar

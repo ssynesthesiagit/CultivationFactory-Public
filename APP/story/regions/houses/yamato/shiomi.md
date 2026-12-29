@@ -241,6 +241,7 @@ Read each debt aloud. An equal return settles it. Anything extra counts as a fre
 + A runner holds up the answer to the first gift {name} ever gave in the hope of getting something back. Even wet and far off it is exactly what they hoped for. The sender has told him to take it home unless he puts it into both their hands before high water. To reach him {name} must lean past the point of balance.
 
 # Bouts
+custom: ring_out
 name: The Pleasure of Replying
 hour: 14
 host: Harunari of the Inlet

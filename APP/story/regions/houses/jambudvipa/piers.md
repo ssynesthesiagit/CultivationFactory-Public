@@ -236,6 +236,7 @@ Bring man and shadow up the steps together. Get leave to swing the lights wide a
 + The passenger asks {name} about a burden they once took on for another person and have never managed to put down. He offers to bear the weight of that memory from here on. His shadow begs {name} to refuse. It carried his grief for him once and that was how it learnt to run. The clerk reaches for the cloth.
 
 # Bouts
+custom: plain
 name: The Fight on Four Walls
 hour: 21
 host: Sembai Short Plait

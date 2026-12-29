@@ -241,6 +241,7 @@ Answer the last question and persuade the traveller to rest his brow against the
 + The traveller names someone {name} parted from before they could say all they meant to. The parting comes back to them, down to the last words they did say. He offers to carry the rest of the message on his next journey if {name} speaks it now. The walkers under the beam are close enough to hear.
 
 # Bouts
+custom: ring_out
 name: Right of Way
 hour: 19
 host: Route Mistress Saran

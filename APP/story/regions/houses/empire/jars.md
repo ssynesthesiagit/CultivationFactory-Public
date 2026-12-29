@@ -241,6 +241,7 @@ Stay afloat till dawn with the spoon in sight. Drink alone from a host's ladle a
 + A hand under the shelf taps out the signal {name} once learnt from somebody they loved so the two could call for help in secret. The hand taps it again. There is just room to swim in sideways. To get through the gap {name} would have to leave their spoon behind.
 
 # Bouts
+custom: hold_ten
 name: A Little Exercise Before Dinner
 hour: 16
 host: Father Yun Tuo

@@ -234,6 +234,7 @@ Bring the crew along the neck to the line. The rear bearers are walking backward
 + A little boat comes round the wall, rowed by somebody {name} once trusted with their life. The rower calls for one flash towards the sea to bring the stretcher straight aboard. They can save the hurt man now. The four bearers would have to step off the narrow road together to let the boat in. The rower swears they can get them all in on the next lift of the tide.
 
 # Bouts
+custom: no_qi
 name: The Taking of the Boat
 hour: 10
 host: Sister Lan Flood

@@ -237,6 +237,7 @@ When the last wedge comes out the block bears the full weight of the old arch on
 + The foreman calls out the name of a person {name} once made a promise to. That person has come to claim it before the herd takes them in. The foreman offers to repeat the promise for {name} and have the whole herd stand behind it. He needs the exact words now. If the herd has to keep it for them, {name} will work without pay until the debt is settled.
 
 # Bouts
+custom: ring_out
 name: The Breaking of the Crust
 hour: 16
 host: Bhudhar Setukar

@@ -242,6 +242,7 @@ The dogs lead pairs to the steps. Both people must take the lead, though one may
 + The dog leaving a sock at {name}'s feet has brought one darned by the person who used to mend their clothes when they could afford no others. They remember that person's hands at work by a low fire. A familiar call comes from the cold end of the field. The dog is already trotting back towards the sound. A stranger nearby offers {name} the other end of a lead home.
 
 # Bouts
+custom: no_weapons
 name: The Last Man in a Coat
 hour: 12
 host: Grandfather Hanzaburo

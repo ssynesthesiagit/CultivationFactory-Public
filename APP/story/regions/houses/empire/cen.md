@@ -240,6 +240,7 @@ After a breath under the ledge each candidate rides the stone down to the sand. 
 + At the king's feet {name} hears the words they once most wanted to hear from somebody they lost. The lake has kept the rest of that person's farewell as well. To hear it they must press an ear to the sand until the voice falls silent. There is barely breath enough left for the bow and the long rise through the dark.
 
 # Bouts
+custom: ring_out
 name: The Crossing of the Blue Floe
 hour: 14
 host: Cen Yanshu

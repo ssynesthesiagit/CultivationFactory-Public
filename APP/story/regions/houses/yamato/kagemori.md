@@ -241,6 +241,7 @@ Carry one full bucket to the tub. The weight pulls the body into its own familia
 + The weight of the bucket brings back the long walk home after a day when {name} could barely stand. The person who helped them home is in the alley, calling the same encouragement. They have gone blind since then and ask {name} to guide them across before the carts start up. Hozue is listening for a name.
 
 # Bouts
+custom: ring_out
 name: The Short Delivery
 hour: 6
 host: Kagemori Shina

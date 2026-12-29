@@ -181,6 +181,7 @@ Give the last beat after the rest that lets him eat.
 + The ferryman divides his bread with {name}.
 
 # Bouts
+custom: no_weapons
 name: The Broken Step
 hour: 14
 host: Vir

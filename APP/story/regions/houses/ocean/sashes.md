@@ -182,6 +182,7 @@ Find the wage list. Leave every sailor what they earned.
 + A familiar name on the list owes {name} money.
 
 # Bouts
+custom: no_weapons
 name: The Narrow Field
 hour: 15
 host: Ren Sai

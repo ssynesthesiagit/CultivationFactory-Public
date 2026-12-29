@@ -240,6 +240,7 @@ The candidate must hold the lamp high and wade ahead of the litter through the l
 + The crossing brings back the day somebody took a great risk to get {name} safely home. The captain offers to repay that kindness in their stead. He will carry one passenger anywhere on the river free of charge if {name} gives him the name now. A sick bearer beside them has just asked for that last place aboard.
 
 # Bouts
+custom: ring_out
 name: The Meeting of the Prows
 hour: 12
 host: Sun Dingshan

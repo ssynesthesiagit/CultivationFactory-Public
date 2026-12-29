@@ -236,6 +236,7 @@ Stand the watchman in the niche and give him the lantern. His widow draws a stri
 + The strip is a scrap of an old petition signed by somebody who once asked {name} for help. The widow stops before the name. She knows what it cost that person to ask. She offers to leave the name unread and spare them the shame of having the whole walk know it. The keeper insists on every word.
 
 # Bouts
+custom: first_blood
 name: The Grease Walk
 hour: 15
 host: Meng Shuanglu

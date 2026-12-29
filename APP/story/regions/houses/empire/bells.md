@@ -241,6 +241,7 @@ Until the morning bell any sound made with the mouth costs a candidate their pla
 + A cold hand writes a question in {name}'s palm. It is the question a person they loved asked the last time they parted. The dead novice beside them offers to carry an answer to that person tonight. He needs to borrow {name}'s voice to do it. A single spoken word will give it to him for good.
 
 # Bouts
+custom: first_blood
 name: The Sounding
 hour: 15
 host: Prior Stone Ear

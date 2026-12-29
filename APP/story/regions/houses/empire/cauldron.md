@@ -241,6 +241,7 @@ Stir until sunrise. The rice pot grows deeper with every guest still hungry, and
 + The last diner pushes away a cold bowl. He is the man who once left {name}'s table in anger and never came back. He will eat if {name} tells the whole kitchen what started the quarrel. The server has orders to take him down to the departing boats at sunrise, hungry or full.
 
 # Bouts
+custom: ring_out
 name: The Chopping Match
 hour: 14
 host: Marshal Gou Ren

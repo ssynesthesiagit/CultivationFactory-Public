@@ -181,6 +181,7 @@ Win the cook's surrender before the cargo moves.
 + He offers {name} a remembered dish in return for silence.
 
 # Bouts
+custom: no_weapons
 name: The Open Palm
 hour: 14
 host: Sana

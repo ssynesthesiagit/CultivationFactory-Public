@@ -191,6 +191,8 @@ Changes: After the dry table is tried at The Sound, Su takes the copper off. She
 3 | slick stone | The Bare Arms | 10 18
 Marks: deadly
 Ways: Iron Snow: climb by the coat sleeves. | Six Windows: duck under the black pots. | White Elbow: the lower flight goes under the run.
+Fight: slick_ground
+Sign: A boot slips on the black stone and the wet hand shuts on empty air.
 See: A black band crosses the foot of a stair a hundred steps wide. Two stone dogs stand on it with the fronts of their heads worn away. A wet hand beckons between them.
 Goes on: The hands scrape the scales off the steps into baskets. A man from the baths pays by the pound. He has had the same load up here three times, looking for one particular scale.
 Rule: Before the run a few fish go ahead low over the band. At the first knock anyone still on the steps has time to lie down. The fathers come past shoulder to shoulder.

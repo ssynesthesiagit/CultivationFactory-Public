@@ -294,6 +294,7 @@ Make the last offer using what remains in the farmer's pockets. Say why the figu
 + The god wants {name} to name the first person who recognised them after a long absence and tell how that person knew them. If they can show the same sign with what is left in the pockets the farmer may go free. The god wants the right to wear that look at this boundary every year. The farmer is holding his breath.
 
 # Bouts
+custom: ring_out
 name: The Fight for the Empty Coat
 hour: 16
 host: Kirti Vanakar

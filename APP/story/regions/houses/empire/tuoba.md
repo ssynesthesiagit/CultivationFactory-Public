@@ -240,6 +240,7 @@ A hound that counts a runner a hunter turns its back to them and faces the open 
 + The oldest hound in the pack comes up to {name} carrying something they left in another person's keeping long ago. That person's scent is fresh on it. The dog turns towards the far ridge and waits for them to follow. The kennel hands are closing the gate. They call that anybody still outside when it shuts has chosen the grass over service.
 
 # Bouts
+custom: no_qi
 name: The Empty Saddle
 hour: 13
 host: Tuoba Eri

@@ -88,6 +88,8 @@ def frame(one: dict) -> dict | None:
         return own["beast"]
     if not own.get("level") or one["kind"] != "person":
         return None
+    if own.get("is") in creatures.beast.DESERT:
+        return {"animal": own["is"], "core": "base"}
     first = re.split(r",| of | who | with ", one["about"].lower())[0]
     kin = own.get("is") or next((key for name, key in _peoples().items() if re.search(rf"\b{name}\b", first)), "")
     if kin not in _peoples().values():

@@ -236,6 +236,7 @@ Paint one word and read the addition to everyone who sleeps in the shop. As the 
 + The aunt asks {name} to name the person whose hand they first tried to copy. She has recognised a stroke she last saw in a case that put an innocent man out of his home. If they give her the name she will take his case up again. If they refuse she will keep the sign intact and call them to give evidence in his place.
 
 # Bouts
+custom: no_weapons
 name: The Last Stroke Standing
 hour: 16
 host: Aunt Tarangavalli

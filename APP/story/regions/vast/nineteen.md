@@ -56,7 +56,9 @@ Changes: When the first clean ground is found at Bare Trees the old people take 
 1 | clay shade | The Second Funerals | 1 4
 Marks: quiet
 Ways: First Yard: keep to the white stones. | Lime Steps: take a tray down the bank. | Black Gate: leave everything hot behind.
-See: A hundred cooks chop and mix in a yard without fire. Red fish hang by their tails in the sun.
+Fight: no_fire
+Sign: A cook holds a live coal over the threshold. It goes black in the tongs.
+See: A hundred cooks chop and mix in a yard without fire. Red fish hang by their tails in the sun. Where the sun falls short, the fish are served raw. Even a coal from the funeral fires goes cold here.
 Goes on: Six guests name six favourite dishes for one dead man. The cook makes all six.
 Rule: Nothing leaves the kitchen till somebody who ate with the dead has tasted it. Some dishes have waited three generations. New cooks make them up again each day from pictures on the wall.
 Under it: The first watchers drew Jori's mother squeezing a lime over fish. Her free hand reaches up.

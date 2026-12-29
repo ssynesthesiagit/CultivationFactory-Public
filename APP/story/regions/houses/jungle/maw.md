@@ -181,6 +181,7 @@ Feel the heat settle and stop at Sumi's touch.
 + Someone offers {name} a meal for a year.
 
 # Bouts
+custom: first_blood
 name: The Last Rib
 hour: 14
 host: Dol

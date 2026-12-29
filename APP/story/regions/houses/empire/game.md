@@ -227,6 +227,7 @@ Set the candidate down in the colour they chose. They must name their final squa
 + A player blocking the last safe square is the person {name} once watched leave home after a quarrel. They offer to step aside if {name} will say before both colours what started the quarrel. Otherwise they will keep the square and let the captains decide which of them spends a year away.
 
 # Bouts
+custom: no_qi
 name: The Disputed Crossing
 hour: 16
 host: Marshal Pu Reed

@@ -241,6 +241,7 @@ Keep still until the officer has counted twice and gives leave to rise at dawn. 
 + The officer names somebody {name} once promised to come back for. He knows how long that person has waited. If {name} admits the promise before the clay, he will send a double to fetch them tonight, and keep {name} here until they arrive. He is drawing breath to ask whether the promise still holds.
 
 # Bouts
+custom: plain
 name: The Wheel Ruts
 hour: 13
 host: Armourer Ji Dun

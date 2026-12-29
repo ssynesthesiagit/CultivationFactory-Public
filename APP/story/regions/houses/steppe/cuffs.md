@@ -236,6 +236,7 @@ Have Zaan take the black bead and teach him to say, "Good morning, keeper of my 
 + One of the waiting escorts greets {name} in the very words somebody once used to welcome them home. Zaan sees their face change. He asks whether the man he is going to meet ever welcomed them that way and whether they want him spared. He will take horses instead if {name} stands beside him in the morning to explain it to his mother's people.
 
 # Bouts
+custom: plain
 name: The Civil Meeting
 hour: 11
 host: Khishig Damdin

@@ -60,7 +60,9 @@ Stop: The water takes out every dye. The woman keeps any cloth that shows an arm
 Through: Give her the marked clothes and take her receipt to the far bank. Or persuade the wet man to show the ford in exchange for his bundle and face the soldiers downstream among the reeds.
 Take: One flask strips ink from stolen slates. The water also takes the protective lacquer off the flask by morning.
 ### The Line of Wounded | 13
-See: Two companies lie on straw facing each other. Every soldier has the same wound below the left ribs. Two surgeons are arguing over a roll of clean bandage while blood runs through the straw into the paths.
+Fight: open_wounds
+Sign: A surgeon lifts his glowing hands. The edges of the cut are still a thumb apart.
+See: Two companies lie on straw facing each other. Every soldier has the same wound below the left ribs. Two surgeons are arguing over a roll of clean bandage while blood runs through the straw into the paths. Where the surgeons have already been, the straw is just as red.
 Stop: Both captains demand first treatment and each holds a knife to a corner of the enemy's banner. The wounded wear strips of those banners round their brows.
 Through: Offer the surgeons loose tow to press against the wounds and start at both ends together. Or crawl between the beds cutting leather chin straps to free the strips before either captain sees.
 Take: A surgeon teaches how to close a chest wound with bare fingers. Somebody must keep pressure on it till dawn.

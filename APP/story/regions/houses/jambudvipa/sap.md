@@ -236,6 +236,7 @@ Repeat the morning promise to the tree before the same witnesses. Then ask for a
 + The last judge offers the tree every cup it asked for if {name} will say before the whole tavern who once went hungry so that they could eat. He means to ask that person to feed the tapper too, since the ruling will cost him his supper. Behind the judge the boy begins to slide the stool under him.
 
 # Bouts
+custom: plain
 name: The Courtesy of a Seat
 hour: 16
 host: Vina Dholake

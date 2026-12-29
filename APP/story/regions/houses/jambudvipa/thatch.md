@@ -233,6 +233,7 @@ Open the last fold over the stern and carry the drip clear of the gunwale. The b
 + Among the people on the landing {name} sees somebody who once waited in vain for them to come home. That person calls out where they waited and asks {name} to look up and say whether they remember. The counter stirs at the sound. If there is no answer the caller will take the boat now pushing off for the other bank.
 
 # Bouts
+custom: first_blood
 name: The Dry Back
 hour: 16
 host: Varsha Kelkar

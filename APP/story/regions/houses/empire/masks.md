@@ -241,6 +241,7 @@ Tell the day hand what each patient took and what each still needs. Families lis
 + A slip under the last quilt names somebody who once paid for {name}'s care when they had no money. They have paid again, this time for the next bed for themselves. The day hand asks {name} to read out the name. A family outside has waited all night for that bed and will hear who bought their place.
 
 # Bouts
+custom: no_weapons
 name: Leave to Get Up
 hour: 14
 host: Sister Ren of the Short Arm

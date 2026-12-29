@@ -236,6 +236,7 @@ Each candidate pleads alone with their fingers. Chulutai will hear the Flint in 
 + Chulutai recognises a gesture {name} learnt from a person they once trusted. She signs that this person gave evidence against the same driver years ago. If {name} doubts their honesty she will reopen that case and summon them to answer for their words. The driver sees the question and shows with his fingers how many horses the first hearing cost him. The shafts are a stride away.
 
 # Bouts
+custom: hold_ten
 name: The Inside Walker
 hour: 15
 host: Stone Bearer Amgalan

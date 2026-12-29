@@ -203,7 +203,9 @@ Stop: The collector has two armed cousins taking purses from anyone heard agreei
 Through: Turn the cousins towards the shaft and repeat the collector's terms behind them. Or pay the original fine and take the receipt upstairs for an appeal.
 Take: The couple share their recovered coins with whoever gives evidence against the cousins.
 ### The Dry Throat
-See: A frightened shepherd sits facing the wall with a white cord wound round his hand. Across the shaft a landlord watches every mouth that opens as the shepherd begins.
+Fight: dry_qi
+Sign: A woman swallows a pill and waits. The qi she spent stays spent.
+See: A frightened shepherd sits facing the wall with a white cord wound round his hand. Across the shaft a landlord watches every mouth that opens as the shepherd begins. A line of people sit breathing in time along the rail. Since the spring went dry none of them has managed to draw any qi.
 Stop: The shepherd saw the spring diverted. He will swallow the cord rather than give away which family sheltered him afterwards.
 Through: Put a row of volunteers along the rail to take a sentence each. Or take him below under your coat and give up your own chance to testify.
 Take: His drawing shows the diversion ditch if you leave out the house beside it.
@@ -733,7 +735,9 @@ Left there: to tell by rubbing flour between your fingers how many nights ago it
 Who: The millers hid their night mill under the grain yard to keep working after a well owner banned grinding during his sleep. Their mistress could put a whole shift to sleep in flour dust. A torn sack cost them seven years. She wants the workers paid for the night they went under.
 Rule: Fresh flour hanging in the air puts anyone who breathes it to sleep. Flour a night old makes people sneeze instead.
 ### The Sifting Stair
-See: A mouse runs through white dust on a step and sneezes. Another lies asleep under the sieve above it. Kesi holds a wet rag across her mouth and nose.
+Fight: short_sight
+Sign: A hand comes through the dust. The face behind it is too far away to see.
+See: A mouse runs through white dust on a step and sneezes. Another lies asleep under the sieve above it. Kesi holds a wet rag across her mouth and nose. Each swing of the sieve hides everything beyond arm's length in white dust.
 Stop: The sieve swings whenever the floor shakes. A sleeper falling on these stairs will slide straight into the turning wheel.
 Through: Tie damp cloth over your face and steady the sieve with a broom. Or spread a blanket beneath it and catch the fresh flour before stepping down.
 Take: A bag of old flour is free for catching the mice alive.

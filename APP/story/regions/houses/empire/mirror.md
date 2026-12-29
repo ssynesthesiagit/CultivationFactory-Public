@@ -241,6 +241,7 @@ Before the last inch of paper clears, another bather must repeat what they heard
 + In the lake {name} sees a friend beside them in old age. Years ago that friend betrayed a secret and the two have never spoken since. The last line on the paper names the friend. The general offers to have them punished if {name} reads it. Leave it there and the whole street will hear it tomorrow.
 
 # Bouts
+custom: no_weapons
 name: The Slippery Half Hour
 hour: 13
 host: Baths Mistress Hu Pang

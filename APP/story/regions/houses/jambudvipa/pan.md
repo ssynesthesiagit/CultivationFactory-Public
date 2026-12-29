@@ -233,6 +233,7 @@ Keep moving from bowl to bowl until the right tail shows, then drop the badge ed
 + A voice under the last bowl speaks of the first person who taught {name} to stand their ground. The speaker knows what that lesson cost and offers to tell it all before the fort as proof that {name} deserves a place. She wants the badge now. Her tail has yet to come into the sun and the drum is about to sound.
 
 # Bouts
+custom: no_weapons
 name: The White Track
 hour: 17
 host: Captain Rust Fork

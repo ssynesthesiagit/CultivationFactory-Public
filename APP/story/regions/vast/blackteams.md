@@ -97,7 +97,9 @@ Changes: If the seep opens at White Cut the pan rests on a dry shelf beside it. 
 2 | salt gravel | The White Coats | 5 12
 Marks: manual
 Ways: Coat Rope: show the keeper your fingers on the way out. | Flute Yard: use the row of empty holes. | White Cut: skirt the heaps. | Split Hoof: put a light out across the bay to earn the long pick.
-See: The tools lie in order from a needle to an iron bar as long as a tent pole. A woman with a needle works steadily at a speck in the cliff. On the opposite face a light the size of a door goes out.
+Fight: heavy_metal
+Sign: A miner weighs his sword at the lip of the bay. One step in, the scale reads double.
+See: The tools lie in order from a needle to an iron bar as long as a tent pole. A woman with a needle works steadily at a speck in the cliff. On the opposite face a light the size of a door goes out. On the way in the miners take off their iron caps and carry them in both hands.
 Goes on: Miners teach the day's new hands to find the bright end of a seam of salt and chip it dull. A blind man runs his nails over the work and sends most of them back.
 Rule: Each seam carries the light all the way through. Wet the cut and it shines again until the water dries. Stuff it with soot to keep it dark.
 Under it: Three colours cross at the spot where the woman works. Her last cut came just as Oyud tied a knot and two wagons came down. She has spent a month making sure her next stroke touches yellow alone.

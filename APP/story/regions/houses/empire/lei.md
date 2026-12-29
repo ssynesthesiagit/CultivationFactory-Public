@@ -241,6 +241,7 @@ The last few drops swell the grain. Even when the sky is clear the storm can com
 + The smell of hot iron brings back a time when {name} held on too long and somebody else paid dearly for it. The farmer can see the first dry patch spreading in his field. He begs them to let go now. From beyond the ridge comes a sound that could be cart wheels or the beginning of another roll.
 
 # Bouts
+custom: ring_out
 name: The Standing Harvest
 hour: 14
 host: Lei Huiluo

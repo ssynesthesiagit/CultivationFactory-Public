@@ -241,6 +241,7 @@ Ask for the final stroke and the names of those who earned it. A deed claimed go
 + There is room below the picture for the person who taught {name} to bear pain. It brings back the first wound they had to endure under that person's eye. Tazumi asks whether to show the hand that dressed it or the hand that gave it. The washerwomen know the face. One has promised to bring any accusation straight to the judge.
 
 # Bouts
+custom: no_weapons
 name: The Second Impression
 hour: 11
 host: Sumikawa Okoto

@@ -236,6 +236,7 @@ Fit the cold plate with short nails, put the foot down and wait with an empty ha
 + The mare offers her next foot at the sound of a call {name} used long ago for an animal they cared for. Somebody behind them has made it. Tulgat wants to know who taught it to them both. If they know one another he will ask the mare to choose again in silence. Behind {name} a familiar voice begs them to let the old girl rest.
 
 # Bouts
+custom: ring_out
 name: The Open Side
 hour: 17
 host: Iron Aunt Khurmaa

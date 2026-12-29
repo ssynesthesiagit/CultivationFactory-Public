@@ -237,6 +237,7 @@ Before the bowls are cleared get a cook to ask for the man again by name and lay
 + The cook remembers her first night among strangers. She told them the story of her life for a place by the fire. She wants {name} to tell the lock maker about their own first night away from home. She will put down the spoon at the end of the story. The whole bench is listening. He touches their sleeve and says he would sooner hear it from them alone.
 
 # Bouts
+custom: no_qi
 name: Keep Your Supper
 hour: 16
 host: Nuur Sainaa

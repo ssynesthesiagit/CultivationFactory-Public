@@ -236,6 +236,7 @@ Drive out before the frost goes in the sun. The wind under the trees keeps it wh
 + The last gap opens onto a party of buyers. One of them calls out what {name} was once willing to do for the price of a meal. He offers to buy this tooth at twice its price if they will stop long enough for him to tell his friends how it turned out. The owner of the tooth promises half the extra money to {name}. The shade ends at the buyers' feet.
 
 # Bouts
+custom: no_weapons
 name: The Shed Antler
 hour: 13
 host: Frost Driver Ulaan

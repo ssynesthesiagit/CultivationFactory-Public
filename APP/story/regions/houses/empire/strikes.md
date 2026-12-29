@@ -242,6 +242,7 @@ Stand through the last strikes and wait for the thunder after the light. Guide e
 + The scar on {name}'s arm branches towards the farm where somebody once hid them from their pursuers. Dame Ge recognises the roof. If she traces the scar she can warn the family about the next strike. The tracing will hang in the public court where the men still looking for that family can read it too. She holds out her linen.
 
 # Bouts
+custom: no_weapons
 name: The Wet Slap
 hour: 13
 host: Boxer Feng Tanshi

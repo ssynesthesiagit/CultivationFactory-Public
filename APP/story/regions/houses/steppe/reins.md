@@ -236,6 +236,7 @@ Sing the missing verse to both riders, naming the crossing as it will be when th
 + Someone whose voice {name} used to listen for at the end of a long day answers from the far road. They have heard every word of the meeting verse and ask {name} to come through before it ends. The guide next to them offers to take up the note for a single breath. After that the journey back will take five days.
 
 # Bouts
+custom: no_weapons
 name: The Shortening of the String
 hour: 17
 host: Undral Near and Far

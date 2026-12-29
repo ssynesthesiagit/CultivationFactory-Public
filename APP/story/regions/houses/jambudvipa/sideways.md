@@ -236,6 +236,7 @@ The crew must lower the beams together onto four beds of wet sand. Each candidat
 + A passenger points out a mark on the beam to {name}. It belongs to a household that once took them in. The crew bought the wood as salvage after a flood. If {name} claims it for that household before the beam touches sand, the clan owes them a new roof. The shrine must stay up while the judge comes down to look.
 
 # Bouts
+custom: ring_out
 name: The Dry Strip
 hour: 14
 host: Aunt White Bar

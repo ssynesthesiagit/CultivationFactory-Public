@@ -241,6 +241,7 @@ Give up a bodily habit at the fifth door and something people recognise you by a
 + {name} remembers the first person who could pick them out in a crowd and the particular thing that always gave them away. The elders will take that for the sixth door. A letter from that person says they are coming tonight to find {name} among the hundreds going down the hill.
 
 # Bouts
+custom: ring_out
 name: One Less Each Time
 hour: 14
 host: Abbess End Grain

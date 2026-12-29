@@ -181,6 +181,7 @@ Skim the amber from that patch and return with both boats.
 + The amber smells of the home {name} lost.
 
 # Bouts
+custom: ring_out
 name: The Rising Floats
 hour: 13
 host: Kuo An

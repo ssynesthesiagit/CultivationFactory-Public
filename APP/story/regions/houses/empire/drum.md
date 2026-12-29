@@ -241,6 +241,7 @@ Dance on the great drum for a third of the night. Beat the step with both sticks
 + In the silent beat {name} hears the laugh of a friend who died before they could settle a quarrel. The friend starts to say what happened that day. The next stroke will drown out the answer. Aunt Belly Thunder offers to take a stick and beat softly if {name} will find somebody to march in her place before dawn.
 
 # Bouts
+custom: ring_out
 name: The Supper Service
 hour: 18
 host: Great Laughing Wenlu

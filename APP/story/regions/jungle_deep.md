@@ -630,7 +630,9 @@ Stop: The roof is heading for a grove of low trees. The first branches will swee
 Through: Throw the funeral cloth across the hole and let him climb. Or reflect the captain's face in a polished pan and lead the company into open fields.
 Take: The farmer gives dry millet to anyone who helps set his roof back on its posts.
 ### The Limping File
-See: The second captain walks backwards in front of a limping soldier. An ash walker tries to match her pace to his. She has worn a bloody patch through one sandal.
+Fight: open_wounds
+Sign: The walker's foot leaves a red print through a fresh dressing. Healing does nothing while the march goes on.
+See: The second captain walks backwards in front of a limping soldier. An ash walker tries to match her pace to his. She has worn a bloody patch through one sandal. At every halt she works a healing charm over the heel. The cut stays open.
 Stop: Her brother will march until his knee gives way. The men behind have already walked over three who fell before him.
 Through: Blindfold the captain long enough to lift him out. Or carve the sister's face on the back of his shield and turn it towards him as he walks.
 Take: She shows how to recognise a dead kinsman by his step if given time to mourn.
@@ -1021,7 +1023,9 @@ Left there: to bring a falling sky vessel to rest on a bed of moving leaves
 Who: The harbour carried grain between mountain valleys until Tevra cut it free. The buried crews have spent forty years unloading their cargo into the earth above. Now the last holds are empty and the ships are too light to stay down. The farmers whose fields grew rich on the grain want the harbour buried for good.
 Rule: A deck rises with every weight taken off it. Living leaves laid flat against its underside catch the wind and slow the rise.
 ### The Upright Anchor
-See: A chain stretches from a stone mooring into the clouds. Above it flat leaves slap against a rising deck. Wherever the leaves stick the nearest link goes slack for a breath.
+Fight: upfall
+Sign: The chain goes slack. Everyone at the mooring falls upwards for ten feet and comes down together.
+See: A chain stretches from a stone mooring into the clouds. Above it flat leaves slap against a rising deck. Wherever the leaves stick the nearest link goes slack for a breath. The mooring lifts its whole crew off their feet at intervals. The stone below is littered with teeth.
 Stop: A deckhand hangs by his belt in the bottom link. When the leaves peel off the chain will pull him through the ring.
 Through: Press a mat of fresh leaves against the keel and unbuckle him. Or hang stone weights from the chain until he can crawl along it to the mooring.
 Take: He lends a belt that will hold two people if they leave their loads behind.
@@ -1165,6 +1169,8 @@ Left there: to draw just enough heat from a fever to ripen a single fruit
 Who: The orchard grew over a cold spring that sends heat out along the roots. Pessu learnt to cool a fever by laying a patient beside one. She let the grower graft a hundred trees onto the spring to hurry his crop. Now the roots keep drawing heat even after the fever breaks.
 Rule: Heat travels along wet wood towards the nearest fruit. Snap off the fruit and the next one along takes its place.
 ### The Shivering Row
+Fight: slick_ground
+Sign: The nurse grips a branch with both hands. Her feet keep sliding on the wet roots.
 See: A nurse cuts a lime off a branch over a sleeper. Steam rises from the next fruit and the sleeper's teeth keep chattering. His blanket is soaked through with melted frost.
 Stop: He cannot feel his feet. Standing him up on the slippery roots will send him head first into the cold spring.
 Through: Roll him onto a dry leaf mat and carry him between two poles. Or dry the wood under his blanket with warm ash until his toes move.

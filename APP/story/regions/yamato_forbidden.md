@@ -114,6 +114,7 @@ Take: She gives a living replacement for any missing part in exchange for a day 
 
 ## The Plain of Orders
 Saihate | open | keep left behind the last funeral party until the yellow hills open on to a plain
+Dead: fresh_corpse
 See: By day long files of dead people carry yellow earth in their sleeves from one end of the plain to the other. By night they work by the light of funeral fires. Hundreds stand idle beside the road with a hand cupped behind one ear.
 Said: General Fusazane took a war fan and told his escort to close ranks. The dead packed his men into a space the size of a mat. Abbess Yukine took rice for a thousand and ordered fresh bowls for every meal. The bowls are still coming. Lord Akihisa rode in with a lame horse and ordered a halt. Riders see him at the same spot each spring. Mourners go to ask the dead to show where they fell so their bones can come home.
 Law: Each order spoken by a living mouth binds every idle dead person within earshot to carry it out literally, using whatever lies to hand. They stop when the task is complete or the same living mouth withdraws it within hearing. They hear through a medium like anyone else.
