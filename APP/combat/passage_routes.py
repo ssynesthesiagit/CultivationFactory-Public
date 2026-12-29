@@ -12,7 +12,7 @@ from types import MappingProxyType
 
 from .creature_passage import geometry, grants
 from .gate2_runtime_models import Position
-from .read_queries import memo, pure
+from .read_queries import memo, pure, shared_query
 
 
 class Reachability(dict):
@@ -131,6 +131,7 @@ def extend_cost(engine, actor, resources, states, steps, mode, *, limits=None):
     """
     from itertools import repeat
     from . import flight
+    from .motion import repriced
     for (previous, destination), limit in zip(steps, repeat(None) if limits is None else limits):
         following = {}
         for state, spent in states.items():
@@ -144,8 +145,11 @@ def extend_cost(engine, actor, resources, states, steps, mode, *, limits=None):
                 if not flight.step_allowed(engine, actor, previous, destination, mode=mode,
                                            observed=True, passage=passage):
                     continue
-                difficult = engine._hostile_difficult_cells(actor) | passage(geometry)[2]
-                cost = spent + flight.step_cost(engine, actor, previous, destination, mode, difficult)
+                # A run-up and all its jump landings price steps from the same unmoved actor.
+                with repriced(engine, actor):
+                    travel = shared_query(engine, ('passage_steps', resources, assignment_key),
+                        lambda: flight.Steps(engine, actor, engine._hostile_difficult_cells(actor) | passage(geometry)[2]))
+                    cost = spent + travel.cost(previous, destination, mode)
                 if limit is not None and cost > limit:
                     continue
                 following[next_state] = min(cost, following.get(next_state, cost))

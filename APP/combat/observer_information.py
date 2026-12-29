@@ -235,12 +235,12 @@ def catalog_action(engine: Any, source_definition_id: Any) -> Any:
     readable name for the same ids. None means the table cannot attribute this effect to any technique.
     """
     source = str(source_definition_id or "")
-    action = engine.action_catalog.get(source)
-    if action is not None:
-        return action
-    key = max((key for key in engine.action_catalog
-               if source.startswith(key + ":") or source.startswith(key + "#")), key=len, default="")
-    return engine.action_catalog.get(key) if key else None
+    while source not in engine.action_catalog:
+        end = max(source.rfind(":"), source.rfind("#"))
+        if end < 0:
+            return None
+        source = source[:end]
+    return engine.action_catalog[source]
 
 
 def printed_power(action: Any) -> tuple[dict[str, Any], str] | None:

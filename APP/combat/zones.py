@@ -612,7 +612,7 @@ def _asked_place(ctx: Any, spec: dict[str, Any]) -> Position | None:
     name = str(spec["name"])
     chosen = pick(engine, actor, MOVE_QUESTION + "place", name, order, subject=actor, preferred=order[:1], optional=True,
                   labels={key: f"Put it at {cell.x},{cell.y}" for key, cell in cells.items()},
-                  trigger=f"{name}: {spec.get('asks') or 'lay it down'} within {feet} feet", prompt_context={"action_name": name})
+                  prompt=f"{actor.display_name} — {name}: {spec.get('asks') or 'choose a space'} within {feet} feet.")
     return cells[chosen[0]] if chosen else None
 
 
@@ -808,7 +808,7 @@ def _other_areas(ctx: Any, spec: dict[str, Any], first: ZoneState) -> list[ZoneS
         order = sorted(cells, key=lambda key: (min((engine.grid.distance_ft(cells[key], foe) for foe in foes), default=0), key))
         chosen = order if piece.get("at_middle") else pick(engine, ctx.actor, f"{MOVE_QUESTION}second_area:{number}", name, order, subject=ctx.actor, preferred=order[:1], optional=True,
                       labels={key: f"Put it at {cell.x},{cell.y}" for key, cell in cells.items()},
-                      trigger=f"{name}: put number {number} within {piece['within_ft']} feet of the first", prompt_context={"action_name": name})
+                      prompt=f"{ctx.actor.display_name} — {name}: put number {number} within {piece['within_ft']} feet of the first.")
         if not chosen:
             break
         other = prospective_zone(ctx, plain, cells[chosen[0]], zone_id=f"zone:typed:{ctx.actor.entity_id}:{engine.state.event_sequence + number}")

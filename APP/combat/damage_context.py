@@ -26,9 +26,9 @@ def packet_metadata(engine, source_id, attack, label=None):
     """
     from .history_text import history_name
     action = engine.action_catalog.get(source_id)
-    display = label or getattr(action, "display_name", None) or source_id
+    display = label or getattr(action, "display_name", None)
     return {"hit_roll_id": attack.roll_id if attack is not None else None,
-            "damage_label": history_name(display, {})}
+            "damage_label": history_name(display, {}) if display else None}
 
 
 

@@ -189,8 +189,7 @@ def test_lightning_god_shock_adds_one_d8_a_turn(order):
     body = []
     for name in order:
         start = press(f, name)
-        body.append(sum(1 for p in since(f, start, "DAMAGE_COMMITTED")
-                        if str(p.get("damage_label")).startswith("Lightning-God")))
+        body.append(sum(e.event_type == "DAMAGE_COMMITTED" and "lightning-god" in e.source_definition_id.replace("_", "-") for e in f.e.events[start:]))
     assert body == [2, 0]  # the body's own bonus and the d8, then nothing more that turn
 
 

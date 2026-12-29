@@ -112,6 +112,8 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
         return f"{actor} {verb} the save{f' (DC {dc})' if type(dc) is int else ''}"
     # SAVE_AUTO_FAILED documents the cause; the following SAVE_ROLLED owns the result.
     if event_type in _DAMAGE:
+        if payload.get("damage_type") == "SELF":
+            return summary
         amount = payload.get("hp_damage", payload.get("amount"))
         if type(amount) is not int:
             return ""
@@ -149,6 +151,8 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
     if event_type == "MOVEMENT_COMMITTED":
         distance = payload.get("distance_ft")
         far = f" {distance} ft" if type(distance) is int and distance > 0 else ""
+        if payload.get("forced") and distance == 0:
+            return summary
         if isinstance(payload.get("dragged_by"), str):
             return f"{actor} was dragged{far} by {actor_names.get(payload['dragged_by']) or 'another creature'}"
         if payload.get("forced"):
@@ -170,10 +174,7 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
     if event_type == "ENTITY_DEFEATED":
         return summary  # history_feed resolves the recorded death markers for this defeat.
     if event_type == "LIFE_STATE_CHANGED":
-        if payload.get("life_state") == "DYING":
-            return f"{actor} dropped and is dying"
-        if payload.get("life_state") == "STABLE":
-            return f"{actor} is stable at 0 HP"
+        return summary
     if event_type == "OBJECT_UPDATED":
         obj, damage = payload.get("object") or {}, payload.get("damage")
         if isinstance(damage, dict) and type(damage.get("taken")) is int and damage["taken"] > 0:

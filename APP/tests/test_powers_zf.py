@@ -272,7 +272,7 @@ def test_a_version_makes_a_reaction_free_once_and_adds_to_what_is_stored(version
     f.foe_hits(24, "SLASHING", who=ME)
     stored = next(c.data["holds"] for c in f.me.conditions.values() if c.condition_id.endswith("kinetic_reservoir"))
     f.me_uses("Impact: Melee", target=FOE)
-    assert [e.payload["hp_damage"] for e in f.e.events if e.payload.get("damage_label") == "Kinetic Reservoir"] == [stored + more]
+    assert [e.payload["hp_damage"] for e in f.e.events if e.event_type == "DAMAGE_COMMITTED" and e.source_definition_id.endswith("#kinetic_reservoir")] == [stored + more]
 
 
 def test_a_version_spares_allies_in_an_area():

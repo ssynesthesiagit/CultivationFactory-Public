@@ -202,10 +202,10 @@ class Worth:
         parts = {name: value - self.here_parts[name] for name, value in there.items()}
         parts["step"] = -STEP - candidate.movement_cost_ft / 20
         if not facts.get("teleport"):
-            parts["risk"] = -sum(self.own_harm(self.actor.maximum_hp // 8) for aid in facts.get("reaction_exposure") or ()
+            parts["risk"] = -sum(self.own_harm(self.actor.maximum_hp / 8) for aid in facts.get("reaction_exposure") or ()
                                  if aid in self.life)
         if facts.get("hazard_exposure") or facts.get("zone_hazard_exposure"):
-            parts["risk"] = parts.get("risk", 0) - self.own_harm(self.actor.maximum_hp // 5)
+            parts["risk"] = parts.get("risk", 0) - self.own_harm(self.actor.maximum_hp / 5)
         here, there = ((facts.get("flight_tactics") or {}).get(place) or {} for place in ("current", "destination"))
         if here.get("attack_target_ids") and there.get("attack_target_ids"):  # it strikes from both: better where fewer strike back
             before, after = set(here.get("melee_threat_ids", ())), set(there.get("melee_threat_ids", ()))
@@ -265,6 +265,14 @@ class Worth:
             parts["allies"] = -1.2 * max(self.own_harm(hurt, friend) for friend in self.friends.values())
         elif wronged:
             parts["allies"] = -1.2 * sum(self.own_harm(max(damage, 5), friend) for friend in wronged)
+        # A compulsory blast around the first target also reaches friends and the attacker.
+        for radius, amount in info.get("blasts", ()):
+            centre = targets.get(candidate.target_ids[0]) if candidate.target_ids else None
+            if centre:
+                for friend in self.friends.values():
+                    if _feet(centre.position, friend.position) <= radius:
+                        key = "own_harm" if friend is self.actor else "allies"
+                        parts[key] = parts.get(key, 0) - 1.2 * self.own_harm(amount, friend)
         if facts.get("nonenemy_area_count"):
             parts["allies"] = parts.get("allies", 0) - 150 * int(facts["nonenemy_area_count"])
         if info.get("guard") or candidate.source_definition_id == "system:combat.dash":

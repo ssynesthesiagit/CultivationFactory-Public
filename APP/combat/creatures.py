@@ -256,12 +256,12 @@ class _Body:
                   **({"flat": weapon["fixed_damage"]} if "fixed_damage" in weapon else {"dice": {key: weapon["damage"][key] for key in ("count", "sides")}, "flat": weapon["damage"]["modifier"]})}
         return {"type": "attack", "attack_kind": "unarmed" if made["reach_ft"] else "ranged", "count": 1, "name": name, "reach_ft": made["reach_ft"] or made["range_ft"], "on_hit": [damage, *then], "on_miss": []}
 
-    def again(self, one: Any) -> dict[str, Any]:
-        """A later attack of the same Action ("Tail", or {"Tail": state its target must be in}), or another act of its own."""
-        name, asked = next(iter(one.items())) if isinstance(one, dict) else (one, None)
+    def again(self, name: str) -> dict[str, Any]:
+        """A later attack of the same Action keeps its own targeting rule."""
         if name not in self.strikes:
             return self.done[name]
-        return _another(self.done[name], self.strikes[name]["reach_ft"] or self.strikes[name]["range_ft"], asked)
+        target = self.table.get(name, {}).get("target") or {}
+        return _another(self.done[name], self.strikes[name]["reach_ft"] or self.strikes[name]["range_ft"], target.get("requires_state"))
 
     def add(self, name: str, text: str, economy: str, row: dict[str, Any], limit: str = "", rule: str = "", cost: list[Any] = [], more: dict[str, Any] = {}) -> None:
         key, made = self.key(name), self.strikes.get(name)
@@ -284,6 +284,8 @@ class _Body:
             parts.setdefault("range", {"kind": "feet", "feet": made["reach_ft"] or made["range_ft"], **({"long_feet": made["long_range_ft"]} if made["long_range_ft"] else {})})
         if row.get("strikes"):
             first, *more = row["strikes"]
+            if target := self.table.get(first, {}).get("target"):
+                parts.setdefault("target", target)
             parts["range"] = {"kind": "feet", "feet": self.strikes[first]["reach_ft"] or self.strikes[first]["range_ft"]}
             effects = [self.done[first], *(self.again(one) for one in more), *effects]
         activation = {"economy": parts.pop("economy", economy), "trigger": None, "requirement": None, **{word: parts.pop(name) for name, word in (("needs", "needs"), ("when", "trigger_reading"), ("button", "button")) if name in parts}}

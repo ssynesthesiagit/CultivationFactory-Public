@@ -677,7 +677,6 @@ def _assess(view, actor, foes, own_attacks, own_limits, enemy_attacks, basic, *,
     """Exact prospective native attacks plus perceived melee threat geometry."""
     from .action_geometry import choices
     from .attack_reach import melee
-    from .motion import movement_row
     from .target_knowledge import can_see, knowledge
     from .targeting import in_range, reason
     from .shot_geometry import scope
@@ -696,7 +695,7 @@ def _assess(view, actor, foes, own_attacks, own_limits, enemy_attacks, basic, *,
             # Only who can be struck counts here: an attack that can add nobody new is not worked out,
             # nor one whose new targets all stand beyond its reach from here.
             missing = visible_ids - (attack_ids if melee(action) else ranged_ids)
-            if not missing or (limit is not None and movement_row(action) is None
+            if not missing or (limit is not None
                                and all(basic['distances_ft'][foe_id] > limit for foe_id in missing)
                                and choices(view, actor, action) == [None]):
                 continue
@@ -786,7 +785,9 @@ def _annotate_view(view, engine, candidates, actor_id, foes, capability, ids, *,
         safety = _movement_safety(view, actor, moves, budget=budget)
     assessed = budget is None or budget.open()
     if assessed:
-        own_attacks = attacks_of(view, actor, own=True)
+        from .motion import movement_row
+        # A charge can leave this square to strike. It cannot tell us this square is safe to attack from.
+        own_attacks = tuple(a for a in attacks_of(view, actor, own=True) if not movement_row(a))
         enemy_attacks = {foe.entity_id: attacks_of(view, foe, own=False) for foe in foes}
         own_limits = tuple(maximum(view, actor, action) for action in own_attacks)
         enemy_limits = {foe.entity_id: tuple(maximum(view, foe, action)

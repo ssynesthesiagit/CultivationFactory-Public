@@ -104,13 +104,18 @@ def vetoed(engine, actor, candidate, action, *, action_blocked=None):
     _candidate_rules()
     if action_blocked is None:
         return any(rule(engine, actor, candidate, action) is False for rule in _CANDIDATE_RULES)
-    if action_blocked:
-        return True
+    return action_blocked or target_vetoed(engine, actor, candidate, action) or square_vetoed(engine, actor, candidate, action)
+
+
+def target_vetoed(engine, actor, candidate, action):
     key = ('target_vetoed', id(actor), id(action), candidate.source_definition_id,
            candidate.kind, candidate.target_ids, candidate.area is not None)
-    blocked = invariant_query(engine, key, lambda: any(
+    return invariant_query(engine, key, lambda: any(
         rule(engine, actor, candidate, action) is False for rule in _TARGET_RULES), refs=(actor, action))
-    return blocked or any(rule(engine, actor, candidate, action) is False for rule in _SQUARE_RULES)
+
+
+def square_vetoed(engine, actor, candidate, action):
+    return any(rule(engine, actor, candidate, action) is False for rule in _SQUARE_RULES)
 
 
 _CANDIDATE_RULES = _ACTION_RULES = _TARGET_RULES = _SQUARE_RULES = None

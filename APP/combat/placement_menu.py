@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from .gate2_runtime_models import ActionIntent, Position
 from .canonical import canonical_sha256
-from .action_legality import vetoed as candidate_vetoed
+from .action_legality import action_vetoed, target_vetoed, square_vetoed, vetoed as candidate_vetoed
 from .effect_rows import walk_effects
 import json
 
@@ -167,16 +167,19 @@ def reaching(action, rows):
 
 
 def representative(engine, actor, action, candidate, *, intent=None):
-    """Return a legal placeholder, or None; absent query preserves enumeration."""
+    """Stop a menu search at a legal placeholder or a refusal common to all squares."""
     if not _QUERY.get() or intent is not None:
         return None
-    if candidate_vetoed(engine, actor, candidate, action):
+    # Every square has the same target ids and area flag. Keep one real row for the
+    # normal filter to reject and explain when none of them can pass.
+    if action_vetoed(engine, actor, action) or target_vetoed(engine, actor, candidate, action):
+        return candidate
+    if square_vetoed(engine, actor, candidate, action):
         return None
-    root = engine._candidate(candidate.kind, actor, action.source_definition_id,
+    return engine._candidate(candidate.kind, actor, action.source_definition_id,
         action.display_name + ' — choose a square', option_ids=candidate.option_ids,
         metadata={'placement_picker': True,
                   'placement_witness': candidate.destination.model_dump(mode='json')})
-    return root
 
 
 def exact(engine, root, position):
@@ -230,7 +233,6 @@ def cells(engine, root, *, squares=None):
     is joined with its declared invariant caches; an ordinary picker owns a
     fresh scope. Every action/origin still has its separate geometry frame.
     """
-    from .action_legality import action_vetoed, vetoed as candidate_vetoed
     from .read_queries import candidate_pass
     actor = engine.state.actors[root.actor_id]
     action = engine.action_catalog[root.source_definition_id]

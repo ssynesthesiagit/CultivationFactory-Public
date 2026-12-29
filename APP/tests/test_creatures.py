@@ -127,6 +127,18 @@ def test_a_swallowed_creature_breaks_free_and_the_toad_bites_again(monkeypatch):
     h1.use(engine, "Bite")
 
 
+@pytest.mark.parametrize("animal, attack, allowed", [("giant_crocodile", "Tail", False), ("great_serpent", "Coil", True)])
+def test_a_natural_attack_respects_the_creature_it_holds(monkeypatch, animal, attack, allowed):
+    monkeypatch.setattr(h1, "sheet", lambda animal, **_: creatures.sheet({"animal": animal, "core": "base"}))
+    engine = h1.duel(animal)
+    foe = engine.state.actors[h1.FOE]
+    foe.position = foe.position.model_copy(update={"x": 6})
+    offered = lambda: any(c.display_name == attack and h1.FOE in c.target_ids for c in engine.legal_candidates())
+    assert offered()
+    engine._apply_condition(foe, "condition:typed.grappled", "test", h1.ME, expires_on=None)
+    assert offered() is allowed
+
+
 def test_a_flyer_killed_outright_in_the_air_falls_dead_and_the_fight_goes_on(monkeypatch):
     monkeypatch.setattr(h1, "sheet", lambda animal, **_: creatures.sheet({"animal": animal, "core": "base"}))
     engine = h1.duel("giant_eagle")

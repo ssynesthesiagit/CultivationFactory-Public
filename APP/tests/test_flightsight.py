@@ -146,7 +146,7 @@ def test_table_descent_uses_short_projection_in_menu_commit_and_reload(tmp_path)
 
 def test_spatial_safety_selector_compares_with_short_projected_default():
     from combat.movement_routes import safe_selector
-    from combat.spatial_routes import horizontal_steps, projected_path
+    from combat.spatial_routes import horizontal_parents, projected_path
     engine = duel([])
     start, left, right, goal = (3, 6, 6), (2, 5, 5), (3, 6, 5), (3, 6, 4)
     previous = {left: frozenset({start}), right: frozenset({start}), goal: frozenset({left, right})}
@@ -155,7 +155,7 @@ def test_spatial_safety_selector_compares_with_short_projected_default():
     engine.grid.qi_hazard.update({(3, 6, 5), (3, 6, 4)})
     # Projection stays in the hazardous column twice; the detour enters once.
     chosen = safe_selector(engine, engine.state.actors[ME])(start, previous, costs, parents)
-    default = tuple(reversed(projected_path(start, goal, previous, horizontal_steps(start, previous, costs))))
+    default = tuple(reversed(projected_path(start, goal, horizontal_parents(start, previous, costs))))
     assert default == (start, right, goal)
     assert chosen[goal] == (start, left, goal)
 

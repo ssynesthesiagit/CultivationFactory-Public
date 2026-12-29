@@ -9,7 +9,7 @@ activation cost, separate from collateral harm caused by the chosen placement.
 from dataclasses import replace
 from .relation_models import opposed
 from .effect_harm import rows, classify_effect
-from .read_queries import pure, projected_pass, invariant_query
+from .read_queries import pure, projected_pass, invariant_query, shared_query
 from .action_geometry import point as origin
 from .space import point
 from . import zones
@@ -126,8 +126,8 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
     ctx = Context(engine, actor, action, None, typed, targets, targets[0] if len(targets) == 1 else None)
     # Once the shape has picked its recipients, direct effects depend on those
     # creatures, not the aim square. Zone exposure below still uses that square.
-    key = ('area_damage', id(action), id(actor), point(actor.position), point(origin(engine, actor)),
-           tuple((id(target), point(target.position)) for target in targets))
+    source = (id(action), id(actor), point(actor.position), point(origin(engine, actor)))
+    key = ('area_damage', source, tuple((id(target), point(target.position)) for target in targets))
     def direct():
         effects = typed.get('effects')
         choice = next((row for row in rows(effects) if row.get('type') == 'rider_choose_area_recipients'), None)
@@ -142,15 +142,26 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
         for resource, cost in action.costs:
             funded.resources[resource] = funded.resources.get(resource, 0) - int(cost)
         spec, _ = zones.shaped_spec(engine, funded, spec)
-    if spec and (spec.get("triggers") or spec.get("move_through")):
+    # A second field can carry its own centre, recipients and turn-start effects.
+    fields = [row["zone_spec"] for row in typed.get("effects", ()) if row.get("type") == "zone" and row.get("zone_spec")]
+    if spec:
+        fields.append(spec)
+    for spec in fields:
+        if not (spec.get("triggers") or spec.get("move_through")):
+            continue
         # Area recipients are not the explicit target of a self-targeted action.
         center_ctx = replace(ctx, targets=[actor]) if action.target_kind == 'SELF' else ctx
         zone = zones.prospective_zone(ctx, spec, zones.zone_center(center_ctx, spec, destination), preview=True)
         for subject in roster:
             if not subject.active or not zone_contains(engine, subject, zone):
                 continue
-            delayed = replace(ctx, typed={**typed, "area": None}, targets=[subject], target=subject)
-            groups = [_risk(delayed, effects) for effects in zones.prospective_effects(engine, zone, subject)]
+            # The aim decides which triggers apply. The same effects on the same creature have the same risk.
+            groups = []
+            for effects in zones.prospective_effects(engine, zone, subject):
+                key = ('zone_risk', source, id(subject), point(subject.position), repr(effects))
+                def delayed():
+                    return _risk(replace(ctx, typed={**typed, "area": None}, targets=[subject], target=subject), effects)
+                groups.append(shared_query(engine, key, delayed, refs=(action, actor, subject)))
             # One possible exposure, not a sum of enter/start/future turns.
             for key in {key for group in groups for key in group}:
                 risk[key] = risk.get(key, 0) + max(group.get(key, 0) for group in groups)

@@ -120,3 +120,10 @@ def test_force_permits_five_feet_against_the_heading_and_stars_remembers_the_fir
                 target_ids=(), destination=step.destination))
         assert _lost(fight, lambda: walk(1, 0)) == 0
         assert _lost(fight, lambda: walk(*turn)) > 0
+
+
+def test_the_formation_step_can_land_in_the_dao_body_without_a_territory():
+    fight = Fight(_talents("formations", 8), cl=22)
+    before = fight.me.position
+    fight.me_uses("Array Step")
+    assert 0 < fight.e.grid.distance_ft(before, fight.me.position) <= 30

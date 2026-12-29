@@ -267,8 +267,7 @@ def menu(ctx: Any, spec: dict[str, Any]) -> None:
                             needle.CHOICE + str(spec["id"]), ids, labels={row["id"]: _menu_label(row) for row in options},
                             minimum=count, maximum=count, allow_decline=bool(spec.get("optional")), default_count=count,
                             preferred=ids[:count],
-                            prompt=f"{ctx.action.display_name}: {spec.get('label') or 'choose effects'} for {subject.display_name}. "
-                                   f"Choose {count} effect{'s' if count != 1 else ''}. No extra cost.",
+                            prompt=f"Choose {count} effect{'s' if count != 1 else ''} for {subject.display_name}. No extra cost.",
                             target_id=subject.entity_id, name=str(spec.get("label") or ctx.action.display_name),
                             feature_id=ctx.source, prompt_context=action_context(ctx.engine, ctx.actor, ctx.source, subject))
         for row in options:

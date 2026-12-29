@@ -264,17 +264,17 @@
  "giant_crocodile": {
   "Bite": { "then": [ { "type": "if_size_at_most", "max_size": "Large", "effects": [ { "type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true }, { "type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_removed", "parent_condition": "grappled" } ] } ]
   },
-  "Tail": { "then": [ { "type": "if_size_at_most", "max_size": "Large", "effects": [ { "type": "condition", "condition": "prone", "applies_to": "target" } ] } ]
+  "Tail": {"target": {"kind": "enemy", "requires_state": "not held"},  "then": [ { "type": "if_size_at_most", "max_size": "Large", "effects": [ { "type": "condition", "condition": "prone", "applies_to": "target" } ] } ]
   },
-  "Multiattack": { "strikes": [ "Bite", { "Tail": "not held" } ]
+  "Multiattack": { "strikes": [ "Bite", "Tail" ]
   }
  },
  "tyrannosaurus_rex": {
   "Bite": { "then": [ { "type": "if_size_at_most", "max_size": "Large", "effects": [ { "type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true }, { "type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_removed", "parent_condition": "grappled" } ] } ]
   },
-  "Tail": { "then": [ { "type": "if_size_at_most", "max_size": "Huge", "effects": [ { "type": "condition", "condition": "prone", "applies_to": "target" } ] } ]
+  "Tail": {"target": {"kind": "enemy", "requires_state": "not held"},  "then": [ { "type": "if_size_at_most", "max_size": "Huge", "effects": [ { "type": "condition", "condition": "prone", "applies_to": "target" } ] } ]
   },
-  "Multiattack": { "strikes": [ "Bite", { "Tail": "not held" } ]
+  "Multiattack": { "strikes": [ "Bite", "Tail" ]
   }
  },
  "constrictor_snake": {
