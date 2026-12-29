@@ -723,7 +723,9 @@ def landing_allowed(engine: Any, actor: Any, cell: Any, feet: int, *, where: Any
     if where and ("|" in where or where.startswith("within_5:") or where in ("visited", "remains", "origin", "water", "behind_barrier") or where.startswith(("beside:", "next_to:", "marked:"))):
         return True  # the anchor cells above are the whole rule
     if where:
-        return any(zones._inside(engine, actor, zone, position=cell) for zone in _areas_named(engine, actor, where))
+        areas = shared_query(engine, ("landing_areas", id(actor), actor.position, where),
+                             lambda: _areas_named(engine, actor, where), refs=(actor,))
+        return any(zones._inside(engine, actor, zone, position=cell) for zone in areas)
     return True
 
 
@@ -753,7 +755,7 @@ def player_candidate(engine: Any, actor: Any, candidate: Any, action: Any) -> bo
     if action and ((action.parameters.get("typed") or {}).get("area") or {}).get("landing"):
         return landing_allowed(engine, actor, candidate.destination, action.range_ft, action=action)
     for row in sightless((getattr(action, "parameters", None) or {}).get("typed") or {}):  # "if no legal space exists, it is not consumed"
-        return bool(landings(engine, actor, row["distance_ft"], action=action))
+        return bool(landings(engine, actor, row["distance_ft"], where=row.get("where"), action=action))
     if (not player_controls(engine, actor) or not (candidate.metadata or {}).get("teleport")
             or not self_teleport_action(action)):
         return None
@@ -920,7 +922,7 @@ def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter:
     chosen = ask(engine, ctx.intent, checkpoint, actor, choice_id, options,
                  labels=labels,
                  preferred=options[:1], allow_decline=True, name=label, default="decline",
-                 target_id=actor.entity_id, prompt_context={"affected_id": actor.entity_id, "action_name": label},
+                 target_id=actor.entity_id, prompt_context={"affected_id": actor.entity_id},
                  prompt=(f"{label}: {actor.display_name} chooses a highlighted, unoccupied square up to {reach} feet "
                          f"away that meets this ability's destination rules, and teleports there, or stays where it is. "
                          f"A teleport costs no movement; "

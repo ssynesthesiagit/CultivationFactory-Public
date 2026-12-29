@@ -68,3 +68,15 @@ def test_a_fighter_exiled_from_the_field_is_not_asked_for_a_reaction_to_its_own_
     give(engine, ME, qi=3)
     force_save(engine, ME, "DEX")
     assert held(engine.state.actors[ME], "condition:typed.spatial_absence") and not rewrites(engine) and amount(engine, ME, "qi") == 3
+
+
+@pytest.mark.parametrize("resistance", [1, 20])
+def test_a_reflected_save_marks_the_foe_without_hurting_the_ally_or_using_the_new_mark(resistance):
+    from combat.typed_reactions import bears_mark
+
+    engine = duel(SPIRIT + "mirror_speaker.feature.inverted_glance", ally_mids=[], primary="Resonance")
+    give(engine, ME, resonance=3)
+    script(engine, [12, resistance, 19])
+    assert force_save(engine, ALLY, "WIS", typed=True).payload["success"]
+    assert bears_mark(engine.state.actors[FOE], ME, "Reflection Trace")
+    assert not any(event.event_type == "DAMAGE_COMMITTED" for event in engine.events)

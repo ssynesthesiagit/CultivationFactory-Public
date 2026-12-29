@@ -262,7 +262,7 @@ _ZONE_END_REASON = {
 
 def _zone_name(zone: dict[str, Any], fallback: str) -> str:
     """An area's printed name, from the creation record the event carries."""
-    return str((zone.get("trigger_profile") or {}).get("name") or zone.get("display_name") or fallback or "unnamed")
+    return str((zone.get("trigger_profile") or {}).get("name") or zone.get("display_name") or fallback or "unnamed").removeprefix("The ")
 
 
 def _zone_where(zone: dict[str, Any]) -> str:
@@ -359,6 +359,7 @@ def format_history_feed(
     packet_reductions: dict[Any, list[str]] = {}
     speakers: dict[str, dict[str, Any]] = {}  # each action's headline, for its rows' short summary (feed_brief)
     dead_entities: dict[Any, set[Any]] = {}
+    automatic_failures = set()
     from .concentration import deadline_history
     for event in events:
         payload = event.get("payload") or {}
@@ -438,12 +439,18 @@ def format_history_feed(
                 source += f" — additional attack {index}"
             summary = f"{actor} — {source} vs {targets or 'target'}{defense_text}: {_roll_text(roll)} — {outcome_text}."
         elif event_type == "SAVE_ROLLED" and roll:
+            # The linked die precedes reactions. The save records their final total.
+            roll = {**roll, **payload}
             dc = payload.get("dc")
             success = payload.get("success")
             outcome_text = "Success" if success is True else "Failure" if success is False else "Outcome not recorded"
             dc_text = f" (DC {dc})" if isinstance(dc, int) else ""
-            rescue = rescues.pop(source_id, None)
-            if rescue and isinstance(roll.get("total"), int):
+            against = payload.get("original_save_source_id") or source_id
+            rescue = rescues.pop(against, None)
+            if (actor_id, against) in automatic_failures:
+                automatic_failures.remove((actor_id, against))
+                roll_text = "condition overrides the die"
+            elif rescue and isinstance(roll.get("total"), int):
                 pre_total = roll["total"] - sum(bonus for bonus, _ in rescue)
                 added = ", ".join(f"+{bonus} {name}" for bonus, name in rescue)
                 roll_text = f"total {pre_total}, {added} = {roll['total']}"
@@ -469,6 +476,10 @@ def format_history_feed(
                 rolled_damage.setdefault(key, []).append(
                     {"name": label or (_name(rider_id, definition_names) if rider_id else None),
                      "cause": rider_id or label, "amount": payload.get("adjusted_total", roll.get("total"))})
+        elif event_type == "DAMAGE_COMMITTED" and payload.get("damage_type") == "SELF":
+            cause = None
+            effect = _name(source_id.removesuffix(".hp_cost"), definition_names)
+            summary = f"{actor} lost {payload['hp_damage']} HP from {effect} ({payload['remaining_hp']} HP left)."
         elif event_type == "DAMAGE_COMMITTED":
             key = (actor_id, tuple(target_ids), source_id)
             queued = rolled_damage.pop(key, [])
@@ -505,11 +516,13 @@ def format_history_feed(
             else:
                 summary = str(payload.get("log") or f"{actor} can move again this turn.")
         elif event_type == "MOVEMENT_COMMITTED":
-            after = _position(post_state, actor_id) or payload.get("destination")
+            after = payload.get("destination") or _position(post_state, actor_id)
             distance = payload.get("distance_ft")
             distance_text = f" ({distance} ft)" if type(distance) is int else ""
             dragged_by = payload.get("dragged_by")
-            if isinstance(dragged_by, str):
+            if payload.get("forced") and distance == 0 and len(payload.get("path", ())) == 1:
+                summary = f"{actor} could not be moved by force."
+            elif isinstance(dragged_by, str):
                 summary = f"{actor} was dragged by {_name(dragged_by, actor_names)} to {_pos_text(after)}{distance_text}."
             elif payload.get("forced"):
                 summary = f"{actor} was moved by force to {_pos_text(after)}{distance_text}."
@@ -571,8 +584,8 @@ def format_history_feed(
                 condition_line = summary = f"{targets or actor} {verb} {data['item_name']}."
             elif mark:
                 if printed_name(mark):
-                    condition_name = f"{mark} mark"
-                    summary = f"{actor} placed the {mark} mark on {targets or _actor_name(payload.get('target_id'), actor_names)}"
+                    condition_name = mark if mark.casefold().endswith("mark") else f"{mark} mark"
+                    summary = f"{actor} placed the {condition_name} on {targets or _actor_name(payload.get('target_id'), actor_names)}"
                 else:
                     condition_line = summary = f"{targets or actor} is affected by {source}"
                 if payload.get("expires_on", record.get("expires_on")) not in (None, "UNTIL_REMOVED"):
@@ -601,8 +614,8 @@ def format_history_feed(
                 # (gate4_engine.py's next-attack damage) is named by it, and its label follows as what it does.
                 condition_name = str(data.get("name") or data["label"])
                 effect = f" {str(data['label']).rstrip('.')}." if condition_name != data["label"] else ""
-                summary = (f"{actor} applied the {condition_name} condition to "
-                           f"{targets or _actor_name(payload.get('target_id'), actor_names)} ({source}); {duration}.{effect}")
+                summary = (f"{actor} applied {condition_name} to "
+                           f"{targets or _actor_name(payload.get('target_id'), actor_names)} ({source}){duration_clause(duration)}.{effect}")
             else:
                 condition = condition_label(payload.get("condition_id"))
                 if data.get("companion_of"):
@@ -615,7 +628,15 @@ def format_history_feed(
                 else:
                     condition_line = f"{targets or actor} is affected by {source}"
                     summary = condition_line + duration_clause(duration) + "."
-        elif event_type == "FOOTPRINT_CHANGED":
+        elif event_type == "CONDITION_UPDATED":
+            data = payload["data"]
+            if data.get("hidden"):
+                continue
+            summary = f"{targets or actor}: {data['label']}." if data.get("label") else f"{source} updated {data.get('name') or condition_label(payload['condition_id'])} on {targets or actor}."
+        elif event_type == "ATTACK_CRITICAL_RESOLVED":
+            outcome = "a critical hit" if payload["critical"] else "a normal hit"
+            summary = f"{actor}'s attack against {targets} was {outcome}."
+        elif event_type in {"FOOTPRINT_CHANGED", "RESOURCE_MAXIMUM_CHANGED"}:
             summary = str(payload["log"])
         elif event_type == "CONDITION_REMOVED":
             record = (payload.get("gate3_condition_before") or payload.get("gate3_condition_after")
@@ -633,7 +654,7 @@ def format_history_feed(
                 condition_line = f"{_name(record.get('source_definition_id'), definition_names) if record else source} no longer affects {targets or actor}"
                 summary = condition_line + "."
             elif mark:
-                condition_name = f"{mark} mark"
+                condition_name = mark if mark.casefold().endswith("mark") else f"{mark} mark"
                 summary = f"The {mark} was removed from {targets or actor}."
             elif str(condition_id or "").endswith(_CARRY):
                 condition_line = summary = _carry_line(condition_id, False, targets or actor, source, data)
@@ -643,14 +664,12 @@ def format_history_feed(
                     continue
                 if str(condition_id).endswith(".hidden"):
                     condition_line = summary
-            elif payload.get("reason") == "REPLACED":
-                condition_name = str(data.get("name") or data.get("label") or condition_label(condition_id))
-                summary = f"{condition_name} on {targets or actor} was replaced by {source}."
             else:
-                # Named as it was applied (see CONDITION_APPLIED above): its recorded name, else the
-                # label the sheet's condition pill reads, else its id's printed name.
-                condition_name = str(data.get("name") or data.get("label") or condition_label(payload.get("condition_id")))
-                summary = f"{condition_name} was removed from {targets or actor}."
+                condition_name = str(named)
+                if payload.get("reason") == "REPLACED":
+                    summary = f"{condition_name} on {targets or actor} was replaced by {source}."
+                else:
+                    summary = f"{condition_name} was removed from {targets or actor}."
         elif event_type == "TEMP_HP_GRANTED":
             offered = payload.get("offered", payload.get("amount", payload.get("temporary_hp")))
             before, after = payload.get("before"), payload.get("after")
@@ -708,8 +727,8 @@ def format_history_feed(
         elif event_type == "ENTITY_DEFEATED":
             summary = (f"{targets or actor} died." if dead_entities.get(actor_id) else
                        f"{targets or actor} was defeated without being killed.")
-        elif event_type == "SUMMON_DISMISSED" and payload.get("log"):
-            summary = str(payload["log"])
+        elif event_type == "SUMMON_DISMISSED":
+            summary = payload.get("log") or f"{actor} left the fight as the summon ended."
         elif event_type == "MATCH_CREATED":
             summary = "Battle started."
         elif event_type == "MATCH_ENDED":
@@ -801,6 +820,15 @@ def format_history_feed(
             summary = f"{targets or 'A creature'} {timing} {actor}'s {zone_name}; the area's effects resolve below."
         elif event_type == "PASSIVE_TRIGGERED" and payload.get("log"):
             summary = str(payload["log"])  # a plug-in's own plain line (combat/zones.py note)
+        elif event_type == "PASSIVE_TRIGGERED" and payload.get("on_event"):
+            summary = f"{actor} triggered {source}."
+        elif event_type == "PER_TURN_USES_RESET":
+            summary = f"{actor} regained their once-per-turn uses."
+        elif event_type == "TYPED_DASH_GRANTED":
+            summary = f"{actor} gained a Dash."
+        elif event_type == "LIFE_STATE_CHANGED":
+            summary = actor + {"DYING": " dropped and is dying.", "STABLE": " is stable at 0 HP.",
+                               "CONSCIOUS": " is conscious at 0 HP.", None: " is back above 0 HP."}[payload["life_state"]]
         elif event_type == "PASSIVE_TRIGGERED":
             summary = passive_text(payload, actor, source,
                                    [_actor_name(target, actor_names) for target in target_ids], definition_names)
@@ -814,13 +842,14 @@ def format_history_feed(
             summary = str(payload.get('log') or f"{targets or actor}'s Hit Point maximum changed.")
         elif event_type == "STOOD_UP":
             summary = str(payload.get('log') or f'{actor} stands up.')
-        elif event_type in {'ACTOR_SIDE_CHANGED', 'RELATION_CHANGED', 'SUMMON_DISMISSED', 'OBSERVATION_ANSWERED'} and payload.get('log'):
+        elif event_type in {'ACTOR_SIDE_CHANGED', 'RELATION_CHANGED', 'OBSERVATION_ANSWERED'} and payload.get('log'):
             summary = str(payload['log'])
         elif event_type == "HEALING_APPLIED":
             summary = payload.get('blocked_log') or f"{actor}'s {source} healed {targets or actor} for {payload.get('offered', 'an unrecorded amount')}; HP {payload.get('before', '?')} → {payload.get('after', '?')}."
         elif event_type == "HIT_POINTS_SET":
             summary = f"{actor}'s {source} set {targets or actor}'s Hit Points to {payload.get('after', '?')}. {payload.get('reason', '')}"
         elif event_type == "SAVE_AUTO_FAILED":
+            automatic_failures.add((actor_id, source_id))
             summary = f"{actor} automatically failed the {payload.get('ability') or ''} save against {source} (condition)."
         elif event_type == "MOVEMENT_GRANTED" and payload.get('log'):
             summary = str(payload['log'])

@@ -43,10 +43,14 @@ def legal(engine, actor, action, position, *, placement=None, preview=False):
         return False
     from .target_knowledge import actors_for, knowledge
     actors = actors_for(engine, actor) if preview else engine.state.actors.values()
-    occupied = {cell for other in actors
-                if other.active and (creature is None or other.entity_id != creature.entity_id)
-                and (not preview or (known := knowledge(engine, actor, engine.state.actors[other.entity_id])) is not None
-                     and known.mode == 'DIRECT') for cell in engine._actor_volume(other)}
+    from .read_queries import shared_query
+    # All anchors for this placement see the same bodies. Remembered positions never block a preview.
+    key = ('placement_occupied', id(actor), actor.position, preview, creature.entity_id if creature else None)
+    occupied = shared_query(engine, key, lambda: {
+        cell for other in actors if other.active and (creature is None or other.entity_id != creature.entity_id)
+        and (not preview or (known := knowledge(engine, actor, engine.state.actors[other.entity_id])) is not None
+             and known.mode == 'DIRECT') for cell in engine._actor_volume(other)
+    }, refs=(actor,))
     if not engine.grid.volume_legal(position, footprint=footprint, occupied_cells=occupied):
         return False
     if creature and creature.summon.get('anchor'):

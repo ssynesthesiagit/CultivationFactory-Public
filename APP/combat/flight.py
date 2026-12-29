@@ -764,8 +764,8 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
     if need_paths:
         # Cost strictly increases along every edge. Keep all cost-optimal parents,
         # then minimize horizontal travel independently of flight's 3D price.
-        from .spatial_routes import horizontal_steps, projected_path
-        horizontal = horizontal_steps(start, predecessors, costs)
+        from .spatial_routes import horizontal_parents, projected_path
+        horizontal = horizontal_parents(start, predecessors, costs)
         from types import MappingProxyType
         selected = path_selector(start, MappingProxyType({cell: frozenset(rows) for cell, rows in predecessors.items()}),
                                  MappingProxyType(costs), MappingProxyType(parents)) if path_selector else {}
@@ -784,7 +784,7 @@ def reachable(engine, actor, *, grant_ft=None, path_selector=None, mode=None, cr
             if chosen[0] != start or chosen[-1] != cell or any(a not in predecessors.get(b, ()) for a, b in zip(chosen, chosen[1:])):
                 raise ValueError('Route selection must use an equal-cost native path')
         else:
-            chosen = reversed(projected_path(start, cell, predecessors, horizontal))
+            chosen = reversed(projected_path(start, cell, horizontal))
         path = tuple(position(p) for p in chosen)
         if path[-1] not in result or costs[cell] < result[path[-1]][1]:
             result[path[-1]] = (path, costs[cell], mode)

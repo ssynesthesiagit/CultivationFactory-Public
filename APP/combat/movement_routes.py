@@ -196,7 +196,7 @@ def safe_selector(engine, actor):
             edge_cache[key] = (len(attacks), hazard_cache[b])
         return edge_cache[key]
     def select(start, previous, costs, legacy_parents=None):
-        from .spatial_routes import horizontal_steps, projected_path
+        from .spatial_routes import horizontal_parents, projected_path
         out = SelectedPaths()
         native = len(start) == 2 or legacy_parents is not None
         # With no possible exposure every native path wins its tie. Receipt
@@ -213,7 +213,7 @@ def safe_selector(engine, actor):
         for cell in reversed(order):
             if cell in needed:
                 needed.update(previous[cell])
-        horizontal = horizontal_steps(start, previous, costs) if exposed and legacy_parents is not None else None
+        horizontal = horizontal_parents(start, previous, costs) if exposed and legacy_parents is not None else None
         states = {start: {initial_free: ((0, 0), (start,))}}
         for cell in order:
             if cell not in needed:
@@ -232,7 +232,7 @@ def safe_selector(engine, actor):
             out.ranks[cell] = chosen[0]
             if native:
                 if legacy_parents is not None:
-                    legacy = tuple(reversed(projected_path(start, cell, previous, horizontal)))
+                    legacy = tuple(reversed(projected_path(start, cell, horizontal)))
                 else:
                     legacy = tuple(SquareGrid._straight_path(start, cell, previous))
                 free, rank = initial_free, (0, 0)

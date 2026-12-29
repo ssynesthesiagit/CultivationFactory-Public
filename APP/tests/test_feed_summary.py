@@ -170,7 +170,7 @@ def test_talents_and_reactions_say_what_happened_and_who_caused_it():
     assert "Hollis Brandt used Test Tax against Tessa Marr." in detail.values()
     assert "Tessa Marr triggered an Arc from Test Foe against Wren Dacey." in detail.values()
     assert any(line.startswith("Test Core Passive offered Tessa Marr 0 temporary HP") for line in detail.values())
-    assert any("applied the Test Weakness condition to Test Foe" in line
+    assert any("applied Test Weakness to Test Foe" in line
                and line.endswith("Its next attack roll deals 8 less damage.") for line in detail.values())
     # Every row is behind exactly one entry, in order.
     assert [seq for entry in entries for seq in entry["sequences"]] == [row["event_sequence"] for row in rows]
@@ -228,3 +228,41 @@ def test_an_action_split_across_two_fetches_ends_as_one_entry():
     assert strike["text"] == ("Test Strike → Aster Vale.\nHit with Advantage.\n"
                               "Cai Lin used Test Parry against Aster Vale; Damage reduced by 3.\n"
                               "Test Strike: Bram Holt dealt 6 slashing damage to Aster Vale (14 HP left).")
+
+
+def test_recorded_turn_effects_have_details():
+    events = [{"sequence": i, "actor_id": "a", "source_definition_id": STRIKE,
+               "event_type": kind, "payload": data} for i, (kind, data) in enumerate([
+        ("PASSIVE_TRIGGERED", {"on_event": "attacked"}), ("TYPED_DASH_GRANTED", {}),
+        ("PER_TURN_USES_RESET", {}), ("LIFE_STATE_CHANGED", {"life_state": "DYING"})], 1)]
+    rows = _feed(events, [])
+    assert all(row["detailed_breakdown_recorded"] for row in rows)
+    assert rows[-1]["summary"] == rows[-1]["brief"]["text"] == f"{NAMES['a']} dropped and is dying."
+
+
+def test_blocked_pull_does_not_report_movement():
+    square = {"x": 8, "y": 2}
+    row, = _feed([{"sequence": 1, "actor_id": "a", "event_type": "MOVEMENT_COMMITTED",
+                   "payload": {"forced": True, "path": [square], "destination": square, "distance_ft": 0}}], [])
+    assert row["brief"]["text"] == row["summary"] == f"{NAMES['a']} could not be moved by force."
+
+
+def test_rescued_save_shows_the_total_after_the_bonus():
+    events = [
+        {"sequence": 1, "event_type": "REACTION_RESOLVED", "actor_id": "a", "source_definition_id": PARRY,
+         "payload": {"checkpoint": "SAVE_RESULT_BEFORE_DECLARED", "source_save": BURST, "bonus": 4}},
+        {"sequence": 2, "event_type": "SAVE_ROLLED", "actor_id": "a", "source_definition_id": BURST,
+         "payload": {"roll_id": "r", "dc": 10, "success": True, "total": 12}},
+    ]
+    row = _feed(events, [{"roll_id": "r", "total": 8}])[-1]
+    assert "total 8, +4 Test Parry = 12 — Success" in row["summary"]
+
+
+def test_only_a_condition_forces_the_save_to_fail_regardless_of_the_die():
+    events = [{"sequence": i, "event_type": kind, "actor_id": "a", "source_definition_id": BURST,
+               "payload": {"ability": "DEX"} if i == 1 else {"roll_id": str(i), "dc": 14, "success": False}}
+              for i, kind in enumerate(["SAVE_AUTO_FAILED", "SAVE_ROLLED", "SAVE_ROLLED"], 1)]
+    rolls = [{"roll_id": str(i), "total": -1, "modifier": mod, "dice": [die]} for i, mod, die in [(2, 3, 9), (3, -2, 1)]]
+    _, forced, ordinary = _feed(events, rolls)
+    assert "condition overrides the die" in forced["summary"] and "-1" not in forced["summary"]
+    assert "total -1" in ordinary["summary"]

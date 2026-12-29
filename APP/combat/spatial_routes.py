@@ -5,15 +5,22 @@ geometry, movement pricing, destination admission or ability safety priority.
 """
 
 
-def horizontal_steps(start, predecessors, costs):
-    """Minimum horizontal edge count over a strictly increasing-cost DAG."""
-    steps = {start: 0}
-    for cell in sorted(predecessors, key=lambda c: (costs[c], c)):
-        steps[cell] = min(steps[p] + int(p[:2] != cell[:2]) for p in predecessors[cell])
-    return steps
+def horizontal_parents(start, predecessors, costs):
+    """Keep the parents with the shortest horizontal projection once for all destinations."""
+    steps, parents = {start: 0}, {}
+    for cell in sorted(predecessors, key=costs.__getitem__):
+        best, ties = None, []
+        for p in predecessors[cell]:
+            n = steps[p] + (p[:2] != cell[:2])
+            if best is None or n < best:
+                best, ties = n, [p]
+            elif n == best:
+                ties.append(p)
+        steps[cell], parents[cell] = best, ties
+    return parents
 
 
-def projected_path(start, goal, predecessors, horizontal):
+def projected_path(start, goal, horizontal):
     """Reverse cost-optimal path with the shortest horizontal projection.
 
     Among equally short projections, prefer parents nearest the start-goal
@@ -23,14 +30,14 @@ def projected_path(start, goal, predecessors, horizontal):
     """
     dx, dy = goal[0] - start[0], goal[1] - start[1]
     chain, heading = [goal], None
+    def rank(parent):
+        direction = (cell[0] - parent[0], cell[1] - parent[1])
+        cross = abs(dx * (parent[1] - start[1]) - dy * (parent[0] - start[0]))
+        turn = bool(heading and direction != (0, 0) and direction != heading)
+        return cross, turn, parent[1], parent[0], parent[2]
     while chain[-1] != start:
         cell = chain[-1]
-        def rank(parent):
-            direction = (cell[0] - parent[0], cell[1] - parent[1])
-            cross = abs(dx * (parent[1] - start[1]) - dy * (parent[0] - start[0]))
-            turn = bool(heading and direction != (0, 0) and direction != heading)
-            return cross, turn, parent[1], parent[0], parent[2]
-        parents = [p for p in predecessors[cell] if horizontal[p] + (p[:2] != cell[:2]) == horizontal[cell]]
+        parents = horizontal[cell]
         parent = parents[0] if len(parents) == 1 else min(parents, key=rank)
         direction = (cell[0] - parent[0], cell[1] - parent[1])
         if direction != (0, 0):

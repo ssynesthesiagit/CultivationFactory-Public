@@ -250,25 +250,6 @@ def enumeration_cache(engine):
     return cache
 
 
-def invariant_memo(engine, key, compute):
-    """Memoize one explicitly invariant query within candidate_pass only.
-
-    The answer is scoped to the observation view it was asked in (see
-    observation_view), unless the caller proves it cannot depend on that view
-    (``observation=False``: the catalog index and typed rules
-    read unchanged saved state, never a projected roster).
-    Never caches errors. Mutable results are private to the pure pass; consumers
-    must copy containers before exposing them or use immutable query results.
-    """
-    cache = enumeration_cache(engine)
-    if cache is None:
-        return compute()
-    key = (_OBSERVATION.get(), key)
-    if key not in cache:
-        cache[key] = compute()
-    return cache[key]
-
-
 def shared_query(engine, key, compute, *, refs=()):
     """Share one pure answer across a candidate pass, else within the pure frame.
 
@@ -279,16 +260,14 @@ def shared_query(engine, key, compute, *, refs=()):
     with neither it simply computes. Consumers must include every projected
     input in ``key`` and pass any projected objects in ``refs``.
     """
-    if enumeration_cache(engine) is not None:
-        return invariant_query(engine, key, compute, refs=refs)
-    return memo(engine, key, compute)
+    cache = enumeration_cache(engine)
+    return memo(engine, key, compute) if cache is None else _invariant(cache, key, compute, refs)
 
 
 def invariant_query(engine, key, compute, *, refs=()):
     """Share one pure answer across every action/origin frame in a candidate pass.
 
-    ``invariant_memo`` is enough when a query depends only on saved state and the
-    catalog. Perception also depends on which creature objects are projected
+    Perception depends on which creature objects are projected
     where, so callers pass those objects in ``refs`` and include their projected
     positions and identity in ``key``. Holding the objects keeps a short-lived
     projection's identity from being recycled inside the pass. Outside a
@@ -298,14 +277,19 @@ def invariant_query(engine, key, compute, *, refs=()):
     computed for the full roster is never handed to a knowledge-only view.
     """
     cache = enumeration_cache(engine)
-    if cache is None:
-        return compute()
-    for obj in refs:
-        cache.setdefault(('invariant_ref', id(obj)), obj)
+    return compute() if cache is None else _invariant(cache, key, compute, refs)
+
+
+def _invariant(cache, key, compute, refs):
     key = (_OBSERVATION.get(), key)
     if key not in cache:
+        for obj in refs:
+            cache.setdefault(('invariant_ref', id(obj)), obj)
         cache[key] = compute()
     return cache[key]
+
+
+invariant_memo = invariant_query
 
 
 def pure(function):

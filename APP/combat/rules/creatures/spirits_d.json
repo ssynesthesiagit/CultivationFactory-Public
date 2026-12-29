@@ -38,8 +38,8 @@
   "An Island at Rest": {"story": true}
  },
  "leviathan": {
-  "Multiattack": {"target": {"kind": "enemy", "requires_state": "held|owner not grappling"}, "strikes": ["Jaws", "Fluke"]},
-  "Jaws": {"then": [{"type": "if_target_state", "of": "self", "states": ["not grappling"], "effects": [{"type": "if_size_at_most", "max_size": "Huge", "effects": [{"type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true}, {"type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_removed", "parent_condition": "grappled"}]}]}]},
+  "Multiattack": {"strikes": ["Jaws", "Fluke"]},
+  "Jaws": {"target": {"kind": "enemy", "requires_state": "held|owner not grappling"}, "then": [{"type": "if_target_state", "of": "self", "states": ["not grappling"], "effects": [{"type": "if_size_at_most", "max_size": "Huge", "effects": [{"type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true}, {"type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_removed", "parent_condition": "grappled"}]}]}]},
   "Fluke": {"then": [{"type": "if_target_state", "states": [["in_water", "not held"]], "effects": [{"type": "directed_forced_movement", "applies_to": "target", "distance_ft": 30, "optional_distance_ft": true}]}]},
   "The Sea Runs In": {"needs": "not grappling", "area": {"shape": "cone", "size_ft": 90, "centered_on_self": true}, "target": null, "effects": [{ "applies_to": "enemies_in_area","type": "if_target_state", "states": ["in_water"], "effects": [{"type": "save", "ability": "str", "dc": "technique_save_dc", "applies_to": "enemies_in_area", "on_fail": ["$hurt", {"type": "forced_movement", "applies_to": "target", "direction": "toward", "distance_ft": 40}], "on_success": [{"type": "half_damage"}]}]}]},
   "Roll off the Harpoon": {"when": {"kind": "damaged", "where": {"of": ["ranged"], "self": "in_water"}}, "cost": [[{"resource": "hit_dice", "amount": 1}]], "effects": [{"type": "damage_modifier", "applies_to": "self", "dice": "$hit_die", "times": 2}]},
@@ -101,8 +101,8 @@
  },
  "sea_dragon": {
   "Master of the Sounding": {"blocks": [{"block": "passive_traits", "passive_traits": [{"kind": "drags_freely", "in": "in_water"}]}]},
-  "Multiattack": {"target": {"kind": "enemy", "requires_state": "held|owner not grappling"}, "strikes": ["Coil", "Bite"]},
-  "Coil": {"then": [{"type": "if_target_state", "of": "self", "states": ["not grappling"], "effects": [{"type": "if_size_at_most", "max_size": "Huge", "effects": [{"type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true}, {"type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_removed", "parent_condition": "grappled"}]}]}]},
+  "Multiattack": {"strikes": ["Coil", "Bite"]},
+  "Coil": {"target": {"kind": "enemy", "requires_state": "held|owner not grappling"}, "then": [{"type": "if_target_state", "of": "self", "states": ["not grappling"], "effects": [{"type": "if_size_at_most", "max_size": "Huge", "effects": [{"type": "condition", "condition": "grappled", "applies_to": "target", "until_escape": true}, {"type": "condition", "condition": "restrained", "applies_to": "target", "duration": "until_removed", "parent_condition": "grappled"}]}]}]},
   "Breath": {"uses": "breath", "area": {"shape": "cone", "size_ft": 90, "centered_on_self": true}, "target": null, "blocks": [{"block": "object_damage", "on": "technique", "needs": ["unattended"]}], "effects": [{ "applies_to": "other_creatures_in_area","type": "if_target_state", "states": ["not held"], "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "state", "name": "crushed", "label": "No Reactions", "applies_to": "target", "duration": "until_start_of_your_next_turn", "rule": {"no_reactions": true}}], "on_success": [{"type": "half_damage"}]}]}]},
   "True Breath": {"uses": "breath", "cost": [[{"resource": "cp", "amount": 12}]], "range": {"kind": "feet", "feet": 600}, "area": {"shape": "sphere", "size_ft": 180}, "target": null, "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc", "applies_to": "other_creatures_in_area", "on_fail": ["$hurt", {"type": "forced_movement", "applies_to": "target", "direction": "toward_center", "distance_ft": 180}], "on_success": [{"type": "half_damage"}]}]},
   "Bell of Air": {"story": true},
@@ -130,7 +130,7 @@
   "Breath": {"uses": "breath", "area": {"shape": "line", "size_ft": 300, "width_ft": 60, "centered_on_self": true}, "target": null, "effects": [{ "applies_to": "area","type": "if_target_state", "states": ["grounded"], "effects": [{"type": "save", "ability": "dex", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt"], "on_success": [{"type": "half_damage"}]}]}]}
  },
  "sea_dragon.adult": {
-  "Multiattack": {"target": {"kind": "enemy", "requires_state": "held|owner not grappling"}, "strikes": ["Coil", "Bite", "Bite"]},
+  "Multiattack": {"strikes": ["Coil", "Bite", "Bite"]},
   "Breath": {"uses": "breath", "area": {"shape": "cone", "size_ft": 180, "centered_on_self": true}, "target": null, "blocks": [{"block": "object_damage", "on": "technique", "needs": ["unattended"]}], "effects": [{ "applies_to": "other_creatures_in_area","type": "if_target_state", "states": ["not held"], "effects": [{"type": "save", "ability": "con", "dc": "technique_save_dc", "applies_to": "creatures_in_area", "on_fail": ["$hurt", {"type": "state", "name": "crushed", "label": "No Reactions", "applies_to": "target", "duration": "until_start_of_your_next_turn", "rule": {"no_reactions": true, "speed_zero": true}}], "on_success": [{"type": "half_damage"}]}]}]}
  }
 }

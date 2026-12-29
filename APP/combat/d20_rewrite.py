@@ -60,7 +60,8 @@ each printed option). Nothing here knows an ability by name. An entry says:
   triggering_type  use the matched save condition as "$triggering_type" in what follows
   then             what follows: {"success" | "success_by_5" (that much over the DC) | "natural_20" | "failure" | "always" | "resisted": effect rows;
                    "success_against": [[causes], effect rows]: on a success, only if the roll was against one of these}; their target is
-                   whoever rolled, and applies_to "attacker" is who forced the roll
+                   whoever rolled, and applies_to "attacker" is who forced the roll. When a foe resists a friend’s rewrite,
+                   the effects target that foe and only the outcome effects survive resistance.
 
 An upgrade (combat/factory_compiler.py upgraded) changes such an ability with "plus", which adds to the bonus, and with
 "rewrite": any field above, set anew; its "before" leads the always effects, its "then" adds effect rows, and its "plus" {state: [amounts]} adds to the bonus
@@ -720,7 +721,14 @@ def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
     roller = engine.state.actors[payload["result"]["actor_id"]]
     actor, row = engine.state.actors[payload["user_id"]], engine._rewriting_d20
     then = row.get("then") or {}
-    effects = [*then.get("success" if payload["success"] else "failure", []), *then.get("always", [])]
+    outcome = then.get("success" if payload["success"] else "failure", [])
+    always = then.get("always", [])
+    opposed = row.get("resisted") and actor.team_id == roller.team_id
+    if opposed:
+        # Resolve the foe's failed save before the protected roll can grant a new mark.
+        effects = [*(always if row["op"] != "bonus" else ()), *outcome]
+    else:
+        effects = [*outcome, *always]
     if then.get("team") and actor.team_id == roller.team_id:
         effects += then["team"]
     context = engine.d20_context() or {}
@@ -739,7 +747,7 @@ def after_rewrite(engine: Any, event_type: str, kwargs: dict[str, Any]) -> None:
         if options := (row.get("menu") or {}).get("options"):
             extra = [option for option in options if source and _in_state(engine, actor, source, option["other"])]
             effects = [{**effect, "options": [*effect["options"], *extra]} if effect["type"] == "choose_effects" else effect for effect in effects]
-        _run_generic_effects(engine, actor, source or roller, row, effects, protects=roller, recipient=roller if roller is not actor or row.get("menu") else None,
+        _run_generic_effects(engine, actor, source or roller, row, effects, protects=roller, recipient=roller if not opposed and (roller is not actor or row.get("menu")) else None,
                              attack_spec=context.get("spec"))
 
 

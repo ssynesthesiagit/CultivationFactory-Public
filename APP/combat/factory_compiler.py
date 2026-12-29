@@ -1709,8 +1709,12 @@ def _every_row(value: Any):
     """Every row anywhere in a part of a record, its menus' choices included."""
     if isinstance(value, dict):
         yield value
-    for inner in value.values() if isinstance(value, dict) else value if isinstance(value, list) else ():
-        yield from _every_row(inner)
+        value = value.values()
+    elif not isinstance(value, list):
+        return
+    for inner in value:
+        if isinstance(inner, (dict, list)):
+            yield from _every_row(inner)
 
 
 def with_repeats(ids: list[str], mechanics: dict[str, Any]) -> dict[str, Any]:
@@ -3457,12 +3461,14 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
         if row["block"] != "natural_weapon":
             continue
         if "reach_ft" in row:  # a creature's own, as its stat block prints it
+            target = creature[row["feature_id"]]["target"]
             actions.append(ActionDefinition(
                 source_definition_id=f"action:typed.{short}.natural.{row['feature_id'].split('.')[-1]}", display_name=row["name"], owner_id=actor_id,
                 economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="HOSTILE_ENTITY", range_ft=row["reach_ft"],
                 parameters={"typed": {"effects": [{"type": "attack", "attack_kind": "unarmed", "count": 1, "on_hit": [{"type": "damage", "weapon_damage": True}, *row["on_hit"], *passive_on_hit("unarmed")]}],
                                       "numbers": subpath_numbers[row["feature_id"]], "weapon": row["weapon"], "duration": {"kind": "instant"}, "range_ft": None,
                                       "source": row["feature_id"], "attack_action": True},
+                            **({"target_requires_state": target["requires_state"]} if target.get("requires_state") else {}),
                             "expected_damage": row["average"] + on_hit_average(passive_on_hit("unarmed"))}))
             continue
         grown = next((f"{count}d{sides}" for low, high, count, sides in row.get("dice_by_cl") or [] if low <= numbers["cl"] <= high), None)
@@ -4660,7 +4666,7 @@ _MATERIAL_BY_NAME = (("falling star", "crater"), ("meteor", "crater"), ("crater"
                      ("spear", "metal"), ("dawn", "radiance"), ("noon", "radiance"), ("sun", "radiance"), ("golden", "radiance"),
                      ("burial", "grave"), ("flood", "water"), ("river", "water"), ("monsoon", "water"), ("overgrowth", "vines"),
                      ("briar", "thorns"), ("lantern", "radiance"), ("sea", "water"), ("mountain", "stone"), ("demon", "blood"),
-                     ("beast", "mud"), ("monkey", "vines"), ("ribbon", "web"), ("seed", "vines"), ("elephant", "cracked"), ("darkness", "darkness"), ("shadow", "darkness"), ("light", "radiance"), ("radian", "radiance"), ("toxic", "poison"),
+                     ("beast", "mud"), ("monkey", "vines"), ("ribbon", "web"), ("singularity", "stars"), ("seed", "vines"), ("elephant", "cracked"), ("darkness", "darkness"), ("shadow", "darkness"), ("light", "radiance"), ("radian", "radiance"), ("toxic", "poison"),
                      ("poison", "poison"), ("miasma", "miasma"), ("illusion", "illusion"), ("figment", "illusion"), ("mirror", "illusion"),
                      ("smoke", "smoke"), ("fog", "fog"), ("mist", "fog"), ("cloud", "fog"), ("ash", "ash"), ("ember", "fire"),
                      ("flame", "fire"), ("fire", "fire"), ("lava", "lava"), ("magma", "lava"), ("molten", "lava"), ("frost", "frost"),
@@ -6419,21 +6425,18 @@ def _fold_zone_record_fields(effects: list[dict[str, Any]], added: list[dict[str
     activation, the same zone the printed ability makes. With no stated zone the row is kept and
     becomes the area's only zone effect.
 
-    Returns ``(tree, rows)``: ``tree`` is a copy of ``effects`` carrying the folded fields, and ``rows``
-    is what is still to add. The ability's own effects are never written, so owning a modifier cannot
-    change the plain ability (review ZONEFIELD1F1R fix 1). Other keys on the folded row (triggers,
+    Return the effects and what is still to add. Copy the tree only for a fold. Other keys (triggers,
     inside, terrain, difficult...) go onto that zone where it does not already state them; how thickly it
     obscures is replaced (Dense Veil thickens the light Smoke Veil).
     """
+    folded = [row for row in added if row.get("type") == "zone" and any(key in row for key in _ZONE_RECORD_KEYS)]
+    if not folded:
+        return effects, added
     tree = copy.deepcopy(effects)
-    existing = next((row for row in _walk(tree) if isinstance(row, dict) and row.get("type") == "zone"), None)
+    existing = next((row for row in _walk(tree) if row.get("type") == "zone"), None)
     if existing is None:
-        return tree, added
-    kept: list[dict[str, Any]] = []
-    for row in added:
-        if not (isinstance(row, dict) and row.get("type") == "zone" and any(key in row for key in _ZONE_RECORD_KEYS)):
-            kept.append(row)
-            continue
+        return effects, added
+    for row in folded:
         for key, value in row.items():
             if key in _ZONE_FOLD_SKIP:
                 continue
@@ -6443,7 +6446,7 @@ def _fold_zone_record_fields(effects: list[dict[str, Any]], added: list[dict[str
                 existing[key] = copy.deepcopy(value)
             else:
                 existing.setdefault(key, copy.deepcopy(value))
-    return tree, kept
+    return tree, [row for row in added if row not in folded]
 
 
 def _insert_after_mark(rows: list[Any], added: list[dict[str, Any]], wanted: set[str]) -> tuple[list[Any], bool]:
@@ -7268,7 +7271,6 @@ def apply_modifiers(built: dict[str, dict[str, Any]], owned: list[str], mechanic
                 modifier["damage_type"] = [kind for kind in modifier["damage_type_among"] if kind in dealt]
                 if not modifier["damage_type"]:
                     continue
-            # The folded tree is this modifier's own copy: the base ability's effects are never written.
             folded, added_for_target = _fold_zone_record_fields(base["typed"]["effects"], added)
             effects = _attach(folded, added_for_target, modifier.get("when") or "use", zone_saves=not broad, at_mark=at_mark) if added_for_target else folded
             # An ability whose effect is its area (Darkness) has no typed effects, yet an augment still changes it: its
@@ -7625,7 +7627,7 @@ def _augment_combinations(base: dict[str, Any], primary: str) -> None:
         legal += [[*picks, number] for number in range(picks[-1] + 1, len(singles))
                   if not full(parts, singles[number]["_compose"])]
         if len(picks) > 1 and all(any(_serves(part, other) for other in parts) for part in parts):
-            effects = copy.deepcopy(base["typed"]["effects"])
+            effects = base["typed"]["effects"]  # _attach and _changed each take their own copy
             costs = list(base["costs"])
             typed = dict(base["typed"])
             duration = dict(typed.get("duration") or base["mechanic"].get("duration") or {})
@@ -7807,9 +7809,7 @@ def aspect_profile(action, info):
     _resource_id, _maximum, name = primary_resource(owner_sheet)
     if name.lower() != 'qi':
         return None
-    parameters = copy.deepcopy(action.parameters)
-    parameters['typed']['qi_powered'] = True
-    return action.model_copy(update={'parameters': parameters})
+    return action.model_copy(update={'parameters': {**action.parameters, 'typed': {**typed, 'qi_powered': True}}})
 
 
 @lru_cache(maxsize=1)

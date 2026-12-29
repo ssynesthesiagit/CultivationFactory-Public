@@ -309,6 +309,12 @@ def _spending_and_style(action, typed, effects, actor):
             details.setdefault("pulses", []).append([anchor, feet, count])
     for effect in effects:
         kind = effect.get("type")
+        if (kind == "extra_targets" and effect.get("who") == "any" and effect.get("choose") is False
+                and effect.get("count") == "any" and effect.get("within_ft_of_first")):
+            from .factory_compiler import _expected_damage
+            damage = _expected_damage(effect["effects"], typed["numbers"])
+            if damage:
+                details.setdefault("blasts", []).append((effect["within_ft_of_first"], damage))
         if kind == "attack" and effect.get("attack_kind") in {"cultivation_ranged", "ranged", "ranged_weapon", "weapon_ranged"}:
             details["ranged"] = True
         if kind == "attack" and effect.get("attack_kind") in {"cultivation_melee", "melee", "unarmed", "weapon_melee", "melee weapon"}:

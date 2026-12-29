@@ -64,7 +64,7 @@ from typing import Any
 from factory_authoring.typed_mechanics import dice_for_cl
 from .relation_models import opposed
 from .gate2_runtime_models import Position, ZoneState
-from .read_queries import invariant_memo
+from .read_queries import invariant_memo, shared_query
 from .object_geometry import target_cells
 from .footprints import ActorFootprintDefinition
 from .space import point
@@ -524,8 +524,11 @@ def candidate_allowed(engine: Any, actor: Any, candidate: Any, action: Any) -> b
     if (getattr(action, "parameters", None) or {}).get("object_area"):
         aim = getattr(candidate, "destination", None)
         typed = action.parameters.get("typed") or {}
-        row = _technique_row(engine, actor, typed)
-        return bool(aim is not None and row is not None and _struck(engine, actor.position, aim, typed.get("area") or {}, row))
+        if aim is None or not engine.state.objects:
+            return False
+        row = shared_query(engine, ("object_area", id(actor), actor.position, id(action)),
+                           lambda: _technique_row(engine, actor, typed), refs=(actor, action))
+        return bool(row is not None and _struck(engine, actor.position, aim, typed.get("area") or {}, row))
     if candidate.source_definition_id.endswith("#object") and not candidate.metadata.get("object_target"):
         return False
     effects = [eff for eff in ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("effects") or []

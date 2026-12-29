@@ -40,11 +40,12 @@ def paying_pool(engine, holder, row, record=""):
     bound = pools([action]) if action else set()
     if bound:
         return next(iter(bound)) if len(bound) == 1 else ""
-    related = pools(a for a in catalog.values() if record and owner is not None
-                    and a.owner_id == getattr(owner, "entity_id", owner_id)
-                    and ((a.parameters or {}).get("typed") or {}).get("source") == record)
-    if related:
-        return next(iter(related)) if len(related) == 1 else ""
+    if record and owner is not None and catalog:
+        from .catalog_queries import owned_actions
+        related = pools(a for a in owned_actions(engine, getattr(owner, "entity_id", owner_id))
+                        if ((a.parameters or {}).get("typed") or {}).get("source") == record)
+        if related:
+            return next(iter(related)) if len(related) == 1 else ""
     retained = set(getattr(owner, "resources", {})) & POOL_IDS
     return next(iter(retained)) if len(retained) == 1 else ""
 

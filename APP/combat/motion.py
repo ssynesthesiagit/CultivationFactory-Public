@@ -566,8 +566,11 @@ def allowance(engine, actor, row):
 def routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
     """Share one immutable route search across weapon/target geometry queries."""
     used = frozenset(used)
-    return dict(memo(engine, ("move_attack_routes", id(actor), id(row), feet, used, flight_end_z),
-                     lambda: (actor, row, search_routes(engine, actor, row, feet, used, flight_end_z=flight_end_z)))[2])
+    from .granted_movement import Route
+    # A strike from the current square needs no movement search.
+    yield actor.position, (Route((actor.position,), "walk"), 0, used)
+    yield from memo(engine, ("move_attack_routes", id(actor), id(row), feet, used, flight_end_z),
+                     lambda: (actor, row, search_routes(engine, actor, row, feet, used, flight_end_z=flight_end_z)))[2].items()
 
 
 def search_routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
@@ -587,7 +590,7 @@ def search_routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
                 and relation(engine, actor, other) == ENEMY
                 and (known := knowledge(engine, actor, other)) is not None and known.mode == "DIRECT"]
     remaining = max(0, int(row.get("hostile_spaces", 0)) - len(used))
-    out = {actor.position: (granted_movement.Route((actor.position,), "walk"), 0, used)}
+    out = {}
     for count in range(min(remaining, len(hostiles)) + 1):
         for subset in combinations(hostiles, count):
             through = used | frozenset(subset)
@@ -598,7 +601,7 @@ def search_routes(engine, actor, row, feet, used=(), *, flight_end_z=None):
                 mode = "impulse" if row.get("leap_ft") else None
                 found = granted_movement.routes(engine, projected, feet, mode=mode, flight_end_z=flight_end_z)
             for cell, (path, cost, mode) in found.items():
-                if cell not in out or cost < out[cell][1]:
+                if cell != actor.position and (cell not in out or cost < out[cell][1]):
                     out[cell] = (granted_movement.Route(tuple(path), mode), cost, through)
     return out
 
@@ -657,7 +660,7 @@ def striking_routes(engine, actor, target, action, row, weapon=None, destination
         if low < 0:
             return
         end_z = low if end_z is None else min(end_z, low)
-    for cell, route in routes(engine, actor, row, feet, flight_end_z=end_z).items():
+    for cell, route in routes(engine, actor, row, feet, flight_end_z=end_z):
         if (end_z is not None and cell.z > end_z) or (row.get("straight_ft") and not _straight_run(route[0], square, row["straight_ft"])):
             continue
         at = actor.model_copy(update={"position": cell})
@@ -937,7 +940,7 @@ def finish(ctx):
     row, feet, used, target_id = pending
     target = ctx.engine.state.actors.get(target_id)
     if feet >= ctx.engine.grid.square_size_ft:
-        options = routes(ctx.engine, ctx.actor, row, feet, used)
+        options = dict(routes(ctx.engine, ctx.actor, row, feet, used))
         route = choose_route(ctx, row, options, feet, "finish", target)
         if route is not None:
             _, crossed = traverse(ctx, row, route, feet, target)
