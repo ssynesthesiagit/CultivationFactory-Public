@@ -17,7 +17,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, beasts, bets, body, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war
+from story import afar, arts, atlas, bands, beasts, bets, body, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -1273,6 +1273,7 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     charts(world, who, "empire")
     every, shown = atlas.read("empire", "hidden"), lambda seen: {one["title"]: one for one in seen["roads"] if one["title"] in atlas.read("empire", "hidden")}
     assert not shown(play.game.view(who["party"], who["player"])) and not any(title in text for title in every for text in map(str, atlas.pages("empire")))  # no map and no book has them
+    monkeypatch.setattr(wilds, "perils", lambda *_: [])  # nothing else stops them on this road
     monkeypatch.setattr(hidden, "falls", lambda chance: chance != folds.OFTEN)
     monkeypatch.setattr(pace, "left", LEFT)
     scene_is(play, who, 1)
@@ -3422,3 +3423,72 @@ def test_a_life_in_hakata(play, monkeypatch):
         assert head == "Muneoka Genpachi" and world.thing(world.named(head, "person")["place"])["name"] == "The Rush Baths"
         later = world.thing(powers.inside(world, land, "Hakata", world.now))
         assert later["data"]["effect"] == "none" and later["data"]["one"] in city["powers"] and later["data"]["other"] in city["powers"]
+
+
+def test_the_road_is_safer_when_the_beast_and_the_robber_are_dead(play, monkeypatch):
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    town = crossing._towns(scene)["Xiazhou"]
+    with world.saving():
+        one = beasts._comes(world, scene.land, 0, wild=next(iter(wilds.every("empire").values())))
+    crew = next(one for one in bands.every("empire").values() if one["force"]) | {"at": town["at"]}
+    monkeypatch.setattr(bands, "every", lambda _: {crew["title"]: crew})
+    with world.saving():
+        world.set("beasts", {one["title"]: one | {"at": atlas.spot(scene)}})
+        risks = wilds.perils(scene, town, "")
+        assert [chance for chance, _ in risks[1:]] == [1 / 8, 1 / 6]
+        assert wilds._chance(wilds.perils(scene, town, atlas.CARAVAN)) < wilds._chance(risks) < wilds._chance(wilds.perils(scene, town, atlas.ACROSS))
+        assert one["name"] not in str(crossing.cities(scene))
+        world.change(one["beast"], state="dead")
+        assert wilds.perils(scene, town, "") == [risks[0], risks[2]]
+        monkeypatch.setattr(hidden, "falls", lambda chance: chance == 1 / 6)
+        crossing.travels(scene, [], "Xiazhou" + atlas.WALKS)
+        threat = scene.party["data"]["threat"]
+        assert not threat.get("now") and 1 <= len(threat["with"]) <= 3 and world.thing(threat["who"])["data"]["band"] == crew["title"]
+        assert atlas.spot(scene) == scene.place["data"]["at"] and town["title"] in crossing._towns(scene)
+        world.change(world.named(crew["boss"].partition(" | ")[0], "person")["id"], state="dead")
+        assert len(wilds.perils(scene, town, "")) == 1
+
+
+def test_somebody_with_nothing_can_live_in_the_wild_and_find_the_way_back(play, monkeypatch):
+    who, world = disciple(play, trial="sectless", coin=0)
+    scene = gm.Scene(world, who["party"], who["player"])
+    woods = wilds.every("empire")
+    near = lambda things: next(one for one in woods.values() if any(wilds._near("empire", one["at"], each) for each in things.values()))
+    wild = near(bands.every("empire"))
+    words = f"I go into {wild['title']} for three days to hunt"
+    chosen = f"{wild['title']} for 3 days to hunt"
+    assert standing.meant(scene, words, lambda *_: chosen, wilds.meant(scene, words)) == ("roam", chosen)
+    assert wilds.meant(scene, "I go out exploring") and not wilds.meant(scene, "I explore the temple")
+    seen = play.act(who, "Reeds.", "TIME | 1 minute", kind="roam", text=chosen)
+    assert next(one for one in seen["wilds"] if one["here"])["title"] == wild["title"]
+    scene = gm.Scene(world, who["party"], who["player"])
+    choose, die = mortal.chance.choices, mortal.chance.randint
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance in (1 / 3, 1 / 4))
+    monkeypatch.setattr(mortal.chance, "choices", lambda pool, *a, **kw: [find] if "mouth" in pool else choose(pool, *a, **kw))
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: fell if (a, b) == (1, 20) else die(a, b))
+    with world.saving():
+        for find, fell in (("camp", 20), ("matter", 20), ("mouth", 20), ("danger", 20), ("danger", 1), ("beast", 20), ("beast", 1), ("plant", 20)):
+            if find == "plant":
+                chosen = f"{near(atlas.plants('empire'))['title']} for 3 days to gather"
+            roll, story = wilds.roam(scene, [], chosen)
+            assert roll["passed"] == (fell == 20) and story and atlas.where(scene) and crossing._towns(scene)
+            threat = scene.party["data"].get("threat")
+            assert bool(threat) == (fell == 1)
+            if find == "beast":
+                one = beasts.known(scene)[scene.place["name"]]
+                assert (threat["now"] and threat["who"] == one["beast"]) if threat else one["read"][str(who["player"])] == 1
+            if find == "camp":
+                assert scene.place["data"]["band"] and len(world.things("place=? AND kind='person'", scene.place["id"])) == 2
+            if find == "mouth":
+                assert scene.place["name"] in atlas.found(scene)
+        assert scene.place["name"] in atlas.plants("empire") and scene.actor["data"]["coin"] > 0  # what they took out there is sold
+
+
+def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
+    for land in mortal.LANDS:
+        woods, crews, towns = wilds.every(land), bands.every(land), atlas.towns(land)
+        assert crews and {one["town"] for one in (*woods.values(), *crews.values())} <= towns.keys()
+        assert all(len(one["spots"]) == 8 and one["country"] in beasts.WAYS for one in woods.values())
+        assert all(len(one["jobs"]) == 5 and one["path"] in dao.PATHS for one in crews.values())
+        assert len(wilds._stopped(land)) == 24 and {"The road", "The wild"} <= fresh.kinds(land).keys()

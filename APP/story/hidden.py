@@ -7,13 +7,11 @@ gone into like a far place (roads.py), until somebody comes through it. The plac
 """
 from __future__ import annotations
 
-from . import atlas, folds, mortal, roads, standing
-from .world import DAY, HOUR, clock_label, listed
+from . import folds, mortal, roads, standing
 
-ROAD, CORNER = 1 / 300, 1 / 80  # how often there is one on a day of travelling, and how often a new matter is one
+CORNER = 1 / 40
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}. Whoever wants to go in has to go {by}, and {name} has not done so: they stand outside, before the first step of it, and see through the opening what there is to see. {about} Before it sits {who}. They found it two days ago, have not dared to go in alone, and tell what they have seen go in and come out since then. \
 Leave nothing out of what can be seen here, and make it neither milder nor worse. 120 to 180 words, in three paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
-CROSSES = """({who} {goes} from {leaves} towards {to}, {by}. {how} After {days} it is {when}, and it is still far. Tell the way so far in two sentences, with one thing from it close up: {sight}. Then this: {mouth})"""
 SAT = "{looks} Found {title} before anybody else, and has sat before it since then"
 
 
@@ -21,13 +19,13 @@ def falls(chance: float) -> bool:
     return mortal.chance.random() < chance
 
 
-def _new(scene) -> dict:
+def new(scene) -> dict:
     """One of this land that nobody has ever found, and who sits before it."""
     one = falls(folds.OFTEN) and folds.new(scene) or scene.world.fresh.take(scene.land["key"], "hidden")
     return {**one, "who": mortal.chance.choice(scene.strangers()).rpartition(", ")[0]}  # what they want is to go in
 
 
-def _mouth(scene, one: dict) -> str:
+def mouth(scene, one: dict) -> str:
     return (folds.MOUTH if "entry" in one else MOUTH).format(**one, name=scene.actor["name"])
 
 
@@ -44,22 +42,6 @@ def lies(scene, one: dict, at: list, near: bool = False) -> None:
 def corner(scene) -> tuple[str, dict, dict] | None:
     """Once in a great while the next matter is one of them: the text for the game master, the place, and what the world has to keep of it (pace._matter)."""
     if standing.of(scene) and falls(CORNER):
-        one = _new(scene)
-        return _mouth(scene, one), {"name": one["title"], "about": ""}, {"hidden": one}
+        one = new(scene)
+        return mouth(scene, one), {"name": one["title"], "about": ""}, {"hidden": one}
     return None
-
-
-def crosses(scene, marks: list[dict], town: dict, leaves: str, foot: bool) -> str:
-    """Somebody on the way to a town may never get there: one of them lies in between. Returns what the game master is told, if so."""
-    told, world = atlas.told(scene, town), scene.world
-    if not falls(1 - (1 - ROAD) ** told["walk" if foot or told["poor"] else "days"]):
-        return ""
-    one, part, who = _new(scene), mortal.chance.uniform(.2, .8), listed(scene.living)
-    at = [round(here + part * (there - here), 1) for here, there in zip(atlas.spot(scene), atlas.stands(town["at"], world.now))]
-    far, by, how = atlas.sets_out(scene, marks, {"at": at, "by": town["by"]}, foot)
-    scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice((9, 14, 18)) * HOUR)
-    lies(scene, one, at)
-    world.happened(f"{who} left for {town['title']}.", place=scene.place["id"], region=scene.land["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
-    scene.on_go(marks, one["title"])
-    return CROSSES.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves, to=town["title"], by=by, how=how, days=atlas.label(far), when=clock_label(world.now),
-                          sight=mortal.chance.choice(roads.sights(scene.land, town["title"], leaves)).rstrip("."), mouth=_mouth(scene, one))

@@ -127,7 +127,7 @@ LAST = """That is over as well. The others have gone ahead, and it is quiet. Who
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 OFFER = "The bell has been struck. The first line, whatever it is called, is that they begin the trial, {is_}, and it says so."
 
-AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fathom": 3, "track": 3, "gather": 3, "eat": 1, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace"), 0), **dict.fromkeys(("accuse", "side", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
+AFTER = {"open": 3, "sleep": 3, "gate": 3, "cross": 3, "travel": 3, "fathom": 3, "track": 3, "roam": 3, "gather": 3, "eat": 1, "fight": 1, **dict.fromkeys(("errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace"), 0), **dict.fromkeys(("accuse", "side", "chore", "pupil", "petition"), 1), "hearing": 2, "quit": 3}  # moves that are left after a passage of this kind; the others leave the matter as it is
 
 
 def climbs(scene, words: str, ask) -> tuple[str, str] | None:
@@ -366,17 +366,18 @@ def _matter(scene, told: str, at: int) -> tuple[str, dict, dict]:
         who = dice.choices(there, known)[0] if there and dice.random() < min(4, len(there)) / 5 else None
     new = "" if who else dice.choice(scene.strangers()).rpartition(", ")[0]  # what they want is written
     called = who["name"] if who else new.partition(",")[0]
-    here = "The road" if scene.out else "The sect" if world.thing(world.town(scene.place["id"]))["name"] == scene.land["sect"] else "A town"
+    here = "The wild" if atlas.where(scene).get("wild") else "The road" if scene.out else "The sect" if world.thing(world.town(scene.place["id"]))["name"] == scene.land["sect"] else "A town"
     place = city.get("name", "")
+    parts = (here,) if scene.out else ("Anywhere", PAST, here)
     if not promise and not first and hidden.falls(UNASKED):  # the same matter, with somebody else in the character's place
         other = next(row for row in scene.strangers() if row.partition(",")[0] != called).rpartition(", ")[0]
         whom = other.partition(",")[0]
-        more = hidden.falls(ECHOES) and _echo(scene, called, whom) or drawn(world, scene.land["house"], whom, called, "Anywhere", here, town=place)
+        more = hidden.falls(ECHOES) and _echo(scene, called, whom) or drawn(world, scene.land["house"], whom, called, *([here] if scene.out else ["Anywhere", here]), town=place)
         people = [scene.person(who, True) if who else f"- {new}", f"- {other}"]
         return SEEN.format(name=name, matter=more["text"], who=called, other=whom, behind=more["behind"], record="\n".join(people)), who and world.thing(who["place"]) or spot, {**more, "unasked": True, **({"who": who["id"]} if who else {})}
     others = [each for each in there if who and each["id"] != who["id"]]
     deal = not promise and not first and others and dice.random() < 1 / 3
-    more = first[1] if first else {} if promise or deal else drawn(world, scene.land["house"], name, called, "Anywhere", PAST, here, town=place)
+    more = first[1] if first else {} if promise or deal else drawn(world, scene.land["house"], name, called, *parts, town=place)
     wants = lambda how: WANTS.format(matter=more["text"], who=called, how=how, whose=(OWN if more["own"] else NEW).format(name=name))
     did = mind.toward(scene, who)
     how, level = mind.HOW[did], fight.level(who) if who else dice.choices(*danger.FORCED)[0]

@@ -712,11 +712,11 @@ class Scene:
         local += [f"{spot}. Right now {going}." for spot, going in zip(draw.sample(spots, many), draw.sample(self.land["goings"] + mortal.tables()["Goings"], many))]
         return local[::-1] if city and draw.randrange(2) else local
 
-    def strangers(self) -> list[str]:
+    def strangers(self, many: int = 3) -> list[str]:
         taken = [row["name"] for row in self.world.rows("SELECT name FROM thing WHERE kind IN ('person','player')")]
         out, draw = [], random.Random(self.lines[-1]["id"] if self.lines else self.party["id"])  # the same three until something is said
         town = self.world.thing(self.world.town(self.place["id"]))["name"]
-        for _ in range(3):
+        for _ in range(many):
             name, words = mortal.stranger(draw, self.land, taken, draw.choice((17, 19, 24, 31, 38, 46, 55, 63, 74)), town)
             taken.append(name)
             out.append(f"{name}, {words}")

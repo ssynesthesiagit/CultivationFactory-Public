@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import atlas, great, hidden, mortal, pace, powers, roads, standing, walls
+from . import atlas, great, mortal, pace, powers, roads, standing, walls, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -51,7 +51,7 @@ def page(scene) -> str:
         return f"NOBODY SETS OUT FROM HERE. {scene.stays}"
     name, sheet = scene.actor["name"], scene.land["map"]
     near = CITIES.format(names=atlas.nearest(scene, towns, MANY), map=(CHARTED if scene.land["key"] in atlas.maps(scene) else BARE).format(name=name, none=sheet["none"])) if (towns := _towns(scene)) else ""
-    return "\n\n".join(filter(None, (near, _lands(scene))))
+    return "\n\n".join(filter(None, (near, wilds.page(scene, towns, MANY) if towns else "", _lands(scene))))
 
 
 def _lands(scene) -> str:
@@ -80,8 +80,8 @@ def cities(scene) -> list[dict]:
     home = atlas.seats(scene.land["key"])[sheet["town"]] | {"by": atlas.where(scene).get("by", "")}
     visited = {home["title"], atlas.here(scene).get("title"), *one.get("been", [])}
     camp = lambda town: {"moves": atlas.SEASON - scene.world.now // DAY % atlas.SEASON, "stops": [atlas.stands(town["at"], season * atlas.SEASON * DAY) for season in range(atlas.YEAR)]}
-    return [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now, "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
-            for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))]
+    return wilds.cards(scene, [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.stands(town["at"], scene.world.now)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now, "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
+            for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))])
 
 
 def _pays(scene, marks: list[dict], fare: int, works: str) -> str:
@@ -95,13 +95,15 @@ def _pays(scene, marks: list[dict], fare: int, works: str) -> str:
 
 def travels(scene, marks: list[dict], title: str) -> str:
     """Take everybody in the party to another city of this land, or home. Returns what the game master is told."""
-    title, foot = atlas.how(title)
+    title, way = atlas.how(title)
     world, one, land, town, leaves = scene.world, scene.actor, scene.land, _towns(scene)[title], atlas.where(scene)
     who, back = listed(scene.living), town["at"] == land["map"]["home"]
     town = town | {"by": (leaves if back else land["map"] if leaves else town)["by"]}
-    if met := hidden.crosses(scene, marks, town, leaves.get("title") or land["map"]["town"], foot):
+    fare = atlas.passage(atlas.away(scene, town), way)[1]
+    goes = atlas.WALKS if any(each["data"]["coin"] < fare for each in scene.living) else way
+    if met := wilds.meets(scene, marks, town, leaves.get("title") or land["map"]["town"], goes):
         return met
-    far, by, how = atlas.sets_out(scene, marks, town, foot)
+    far, by, how = atlas.sets_out(scene, marks, town, way)
     scene.passes((world.now // DAY + far) * DAY + mortal.chance.choice(walls.hours(scene, town)) * HOUR)
     sight = mortal.chance.choice(roads.sights(land, title, leaves.get("title") or land["map"]["town"])).rstrip(".")
     place, wall = world.named(standing.of(scene)["at"], "place") if back else roads.there(world, land["key"], town), walls.gate(town)

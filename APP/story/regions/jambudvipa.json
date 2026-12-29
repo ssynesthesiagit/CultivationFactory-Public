@@ -8,6 +8,7 @@
   "tribes": ["sects and orders", "families"],
   "looks": "ancient India, saris, dhotis and turbans, carved stone temples",
   "map": {
+    "peril": 0.025,
     "size": [1248, 2096], "scale": 3.4,
     "home": [48.3, 72.2],
     "world": [24.2, 92.9],

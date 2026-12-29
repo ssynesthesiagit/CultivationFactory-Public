@@ -8,6 +8,7 @@
   "tribes": ["sects and orders", "families"],
   "looks": "old Japan, kimono and hakama, wooden houses with paper screens",
   "map": {
+    "peril": 0.016666666666666666,
     "size": [1200, 1480], "scale": 4,
     "home": [52.3, 70.8],
     "world": [87.4, 42.5],

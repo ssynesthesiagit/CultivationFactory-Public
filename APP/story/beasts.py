@@ -31,6 +31,7 @@ PAYS, MORE, MOST = 10, 2, 5  # GT for being rid of it: for each of its levels, f
 WORTH = 100  # attainment points for it, for each of its levels
 FRIEND = 3  # as much as that it has to think of somebody to stay without doing harm
 WATCH, NOTICED, HIDES = 4, 5, 20  # hours for reading a trail, by how much one has to fail for it to come and look, and up to which level a stronger one is harder to read. What is greater hides nothing
+LEVELS = ((1, 3), (1, 6), (4, 12), (9, 20), (18, 20))  # what a hunter comes upon in the wild, by how bad the country is
 READS = ("Survival", "Nature", "Animal Handling", "Perception")
 WAYS = {"water": "along the water, on paths that cattle have made", "sea": "along the shore, between the tides", "wood": "by the timber road, and then under the trees", "height": "up the goat paths", "snow": "over the snow, from pole to pole",
         "open": "over open country, where there is no road", "stone": "by the old quarry road", "sand": "from well to well"}
@@ -146,6 +147,12 @@ def _living(land: str, country: str, among: dict) -> list[str]:
     return [key for key, kind in kinds().items() if key in among and country in kind["needs"].split() and (kind["lands"] == "all" or land in kind["lands"].split())]
 
 
+def _own(animal: str) -> dict:
+    """What its core has made of it, thrown once and then kept."""
+    core = beast.build(animal, seed=mortal.chance.randrange(10 ** 6))["imprint"]
+    return {"row": core["row"], "column": core["column"]}
+
+
 def _thrown(land: str, country: str) -> tuple[dict, int]:
     """What has come: what ``beast.build`` needs to make it, and how strong it is. The stronger, the rarer."""
     dice = mortal.chance
@@ -160,8 +167,7 @@ def _thrown(land: str, country: str) -> tuple[dict, int]:
     if plain:
         build["core"] = "base"
     else:
-        own = beast.build(key, seed=dice.randrange(10 ** 6))["imprint"]
-        build |= {"row": own["row"], "column": own["column"]}
+        build |= _own(key)
         if dice.random() < PRACTISES:
             build |= {"cl": atlas.deep(20), "dao": dice.choice(beast.choices_for(key))}
             level = max(level, build["cl"])
@@ -244,23 +250,35 @@ def _days(span: tuple[int, int], old: bool) -> int:
     return mortal.chance.randint(*span) * (AGES if old else 1)
 
 
-def _comes(world, land: dict, day: int, old: bool = False) -> None:
+def _comes(world, land: dict, day: int, old: bool = False, wild: dict | None = None) -> dict | None:
     """One finds itself a ground outside some town, as often the home town as any other, and people begin to talk."""
     dice, key, sheet_ = mortal.chance, land["key"], land["map"]
     cities = atlas.read(key, "cities")
-    if dice.random() < 1 / 2:
-        town, at, page = sheet_["town"], sheet_["home"], " ".join(one["about"] for one in world.things("kind='place' AND id=?", world.named(land["start"], "place")["place"]))
+    if wild:
+        town, at, country = wild["town"], wild["at"], wild["country"]
+        low, high = LEVELS[wild["bad"] - 1]
+        build, level = _thrown(key, country)
+        if not low <= level <= high:
+            animal = dice.choice([name for name in _living(key, country, beast.ANIMALS) if _size(name) <= high])
+            level = dice.randint(max(_size(animal), low), high)
+            build = {"animal": animal, "cl": level, "dao": dice.choice(beast.choices_for(animal))} | _own(animal)
     else:
-        town = dice.choice(list(cities))
-        at, page = cities[town]["at"], f"{cities[town]['by']} {cities[town]['about']}"
-    near = [each for each, words in FINDS.items() if re.search(rf"\b({words})\b", page.lower())]
-    country = dice.choice(near if near and dice.random() < .6 else LANDS[key])
-    build, level = _woken(key, country) if old else _thrown(key, country)
+        if dice.random() < 1 / 2:
+            town, at, page = sheet_["town"], sheet_["home"], " ".join(one["about"] for one in world.things("kind='place' AND id=?", world.named(land["start"], "place")["place"]))
+        else:
+            town = dice.choice(list(cities))
+            at, page = cities[town]["at"], f"{cities[town]['by']} {cities[town]['about']}"
+        near = [each for each, words in FINDS.items() if re.search(rf"\b({words})\b", page.lower())]
+        country = dice.choice(near if near and dice.random() < .6 else LANDS[key])
+        build, level = _woken(key, country) if old else _thrown(key, country)
     kind, dragon = kinds()[build["animal"]], build["animal"] in beast.DRAGONS
     free = [line.split(" | ") for line in (_lists("Dragon Grounds")[build["animal"]] if dragon else _lists("Grounds")[country]) if line.partition(" | ")[0] not in world.setting("beasts", {})]
-    if not free:
+    if free:
+        title, about = dice.choice(free)
+    elif wild:
+        title, about = f"The Den at {wild['title']} {day}", wild["about"]
+    else:
         return
-    title, about = dice.choice(free)
     name = _called(world, build, title)
     look = kind["kind"] + (", grown to its full length" if "adult" in build else "" if build["animal"] in beast.SPIRITS or build["animal"].startswith("swarm") else f", {dice.choice(_lines('Odd'))}")
     (does, shows, breaks), eats = _doings(build), "h" if "divine" in build else kind["eats"]
@@ -269,9 +287,11 @@ def _comes(world, land: dict, day: int, old: bool = False) -> None:
     place = roads.kept(world, key, title, about, f"{name} | {look[0].upper()}{look[1:]} | {does}{wants} What breaks it: {breaks}", {"level": level, "beast": build, "eats": eats})
     world.change(place["data"]["keeper"], place=None, about=_said(LIVES, look=f"{look[0].upper()}{look[1:]}", ground=title, town=town))  # nobody sees it who has not gone in after it
     world.set("beasts", world.setting("beasts", {}) | {title: {
-        "title": title, "land": key, "place": title, "about": about, "level": level, "by": WAYS[country], "at": atlas.beside(key, atlas.stands(at, world.now), dice, OUTSIDE, country == "sea"), "hours": 12, "danger": 3, "who": "",
+        "title": title, "land": key, "place": title, "about": about, "level": level, "by": WAYS[country], "at": at if wild else atlas.beside(key, atlas.stands(at, world.now), dice, OUTSIDE, country == "sea"), "hours": 12, "danger": 3, "who": "",
         "beast": place["data"]["keeper"], "build": build, "name": name, "kind": kind["kind"], "look": look, "eats": eats, "does": does, "shows": shows, "breaks": breaks, "speaks": wants, "town": town, "at_town": _place(world, town, key) if town in cities else world.named(land["start"], "place")["place"],
         "until": day + _days(STAYS, old), "stirs": day, "deeds": 0, "told": _talk(build), "read": {}}})
+    if wild:
+        return every(world, key)[title]
 
 
 # What it does while nobody looks
@@ -410,6 +430,21 @@ def _trail(one: dict, who: dict) -> dict:
     return {"skill": max(READS, key=lambda each: mortal.able(who, each)[2]), "dc": 10 + (min(HIDES, one["level"]) + 1) // 2, "hours": WATCH, "next": PARTS[_read(one, who)]}
 
 
+def notices(scene, one: dict) -> str:
+    """It comes itself. There is no time to talk it over."""
+    wants = _said(WANTS[one["eats"]], name=scene.actor["name"], beast=one["name"], kind=one["kind"], ground=one["title"])
+    scene.world.change(one["beast"], place=scene.place["id"])
+    scene.party["data"]["threat"] = {"who": one["beast"], "with": [], "now": True, "wants": wants}
+    return wants
+
+
+def reads(scene, marks, one: dict, many: int) -> str:
+    says = _says(one, many)
+    _marked(scene.world, one["title"], read=one["read"] | {str(each): max(many + 1, one["read"].get(str(each), 0)) for each in scene.ids})
+    marks.append({"type": "done", "text": f"{one['name']}, {PARTS[many]}: {says}"})
+    return says
+
+
 def track(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     """They go to the edge of its ground, if they are not there, and read what it has left behind."""
     title, foot = atlas.how(chosen.rpartition(": ")[2])
@@ -426,15 +461,11 @@ def track(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     roll = mortal.staked(mortal.check(who, asked["skill"], asked["dc"]), f"to read from its trail {asked['next']}")
     names, came = {"name": who["name"], "beast": one["name"], "ground": title, "kind": one["kind"]}, 1
     if roll["passed"]:
-        came, says = 0, _says(one, many)
-        names |= {"part": asked["next"], "says": says}
-        _marked(world, title, read=one["read"] | {str(each): max(many + 1, one["read"].get(str(each), 0)) for each in scene.ids})
-        marks.append({"type": "done", "text": f"{one['name']}, {asked['next']}: {says}"})
+        came = 0
+        names |= {"part": asked["next"], "says": reads(scene, marks, one, many)}
     elif asked["dc"] - roll["total"] >= NOTICED:
         came = 2
-        world.change(one["beast"], place=scene.place["id"])
-        names["wants"] = _said(WANTS[one["eats"]], **names)
-        scene.party["data"]["threat"] = {"who": one["beast"], "with": [], "now": True, "wants": names["wants"]}
+        names["wants"] = notices(scene, one)
     return roll, _said(TRACKED, **names, how=how, about=one["about"], hours=asked["hours"], when=clock_label(world.now), came=_said(CAME[came], **names))
 
 
