@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cities, cores, courses, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, veins, war
+from . import afar, beasts, book, cities, cores, courses, families, heaven, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, tangles, treasures, vast, veins, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -99,6 +99,8 @@ def go_on(world: World, land: dict, embed) -> None:
     since = range(max(lived, today - PAST) + 1, today + 1)
     town = lru_cache(maxsize=None)(lambda place: world.town(world.named(place, "place")["id"]))
     with world.saving():
+        tangles.go_on(world, land, today)
+        vast.goes_on(world, land["key"])
         veins.seasons(world)
         heaven.go_on(world, today)
         for day in since:

@@ -144,7 +144,10 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I take the nine silver", "Sell it to Fat Qian"),
     ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I ask Qian what he sees in it that I don't", "NOTHING"),
     ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru if a rowing song counts as a verse, and sing him the one my mother had", "Win Old Ru's leave to read"),
-    ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru what kind of verse he likes", "NOTHING")))
+    ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru what kind of verse he likes", "NOTHING"),
+    ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I ask a net mender what they do down there", "NOTHING"),
+    ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I stir the vats for them until dark and hold out my hand", "Work a shift"),
+    ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I go further in, wherever most people are going", "Fish Floor")))
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
 LEFT | why"""
@@ -1114,7 +1117,7 @@ def left(one: dict) -> int:
 
 def _quiet(scene) -> bool:
     """Whether somebody can sit here for hours without looking up: at home, or in a town."""
-    return home(scene) or bool(scene.city) or bool(springs.here(scene)) or bool((site := veins.here(scene)) and veins.admitted(scene, scene.actor, site))
+    return home(scene) or bool(scene.city) or bool(springs.here(scene)) or bool(scene.place["data"].get("quiet")) or bool((site := veins.here(scene)) and veins.admitted(scene, scene.actor, site))
 
 
 def suits(paths, air):
@@ -1137,7 +1140,7 @@ def breath(scene, one, chamber=False, grove=False, path="", hours=0, marks=None)
         if not veins.admitted(scene, one, site):
             return level * (hours or 1), 0, False
     else:
-        quiet = bool(chamber or home(scene) and caves.held(world, scene.actor))
+        quiet = bool(chamber or scene.place["data"].get("quiet") or home(scene) and caves.held(world, scene.actor))
         return level * (hours or 1) * (2 if quiet or grove else 1), 0, quiet
     title = site["title"]
     paths = [path] if path else one["body"]["paths"]

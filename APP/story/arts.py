@@ -82,7 +82,10 @@ def titled(name: str) -> str:
 @lru_cache(maxsize=None)
 def art(key: str, paths: tuple = (), insights: tuple = ()) -> dict:
     """One art: its name, its price and the pool ``of`` which alone it can be paid, what the player reads and what the game master is told. A Body Refiner's qi stays in the body, and the art works as their body has it."""
-    one, text, inward = rule_json(RECORD)["mechanics"][key], record_display(key)["text"], inward_line(key, paths, insights) or ""
+    mechanics = rule_json(RECORD)["mechanics"]
+    if key not in mechanics:  # learned a second time, as a version of an Aspect lets one do
+        return art(key.split("#")[0], paths, insights) | {"key": key}
+    one, text, inward = mechanics[key], record_display(key)["text"], inward_line(key, paths, insights) or ""
     paid = [part for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", "qi", "stamina", "resonance")]
     return {"key": key, "name": titled(one["name"]), "cost": sum(part["amount"] or 2 for part in paid), "of": next((part["resource"].title() for part in paid if part["resource"] != "cp"), ""), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
             "harms": any(part["type"] in ("attack", "save", "damage") for part in one.get("effects") or [])}

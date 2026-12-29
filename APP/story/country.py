@@ -7,7 +7,7 @@ from random import Random
 import re
 
 from . import ages, atlas, bands, beasts, dao, mortal, powers, treasures, wilds
-from .world import counted
+from .world import DAY, counted
 
 GROUND = dict(zip("~=.fhm^sgjx", ("open water", "water's edge", "plain", "forest", "hills", "mountains", "snow", "sand", "grass", "thick forest", "beyond the border")))
 TIES = ("water rights", "marriage ties", "a common shrine", "a blood feud", "a joint debt", "upkeep of the road")
@@ -160,10 +160,12 @@ def _title(seed, land, key):
 
 
 @lru_cache(20000)
-def _base(seed, land, key):
+def _base(seed, land, key, kind=""):
     i, j, k = key
     soil, road = terrain(land, i, j), (i, j) in routes(land)[0]
     row = _pattern(seed, land, key)[0]
+    if kind:
+        row = next((other for other in kinds(land) if other["kind"] == kind), row)
     dice = Random(f"{seed} {land} {key} people and work")
     realm = mortal.region(land)
     head = mortal.called(realm, dice, dice.choice("fm"))["name"]
@@ -173,7 +175,7 @@ def _base(seed, land, key):
     level = min(dice.randrange(1, 13), dice.randrange(1, 13)) if dice.random() < .18 else 0
     chief = dict(name=head, age=dice.randint(22, 82), level=level, path=dice.choices(list(walks), walks.values())[0] if level else "")
     under = dice.sample(row["under"], 1 + int(len(row["under"]) > 1 and dice.random() < .25))
-    return dict(site=list(key), land=land, at=at, kind=row["kind"], ground=soil, road=road, souls=souls, head=chief if souls else {},
+    return dict(site=list(key), land=land, at=at, kind=kind or row["kind"], ground=soil, road=road, souls=souls, head=chief if souls else {},
                 under=under, bad=row["bad"], **{field: dice.choice(row[field]).rstrip(".") for field in ("lives", "looks", "lacks", "rule", "strange", "trouble")})
 
 
@@ -200,12 +202,23 @@ def _today(world, land):
         threats = [one for one in bands.every(land).values() if one["force"] and (one["title"] not in crews or crews[one["title"]]["boss"])]
         threats += [one for one in beasts.every(world, land).values() if "friend" not in one and not beasts.dead(world, one)]
         kept = {tuple(p["data"]["site"]): p for p in world.things("kind='place' AND region=? AND json_type(data,'$.site')='array'", land)}
+        from . import tangles
+        seats = {tuple(key): (tangles.book(land)[title]["kinds"][seat], d["town"]) for title, d in tangles.districts(world, land).items() for seat, key in d["seats"].items()}
         districts = {}
         for row in (*threats, *wilds.every(land).values()):
             i, j = cell(land, row["at"])
             districts.setdefault((i//3, j//3), []).append(row)
-        world.country = dict(rules={}, stamp=(land, world.db.total_changes), towns=towns, districts=districts, kept=kept, lords=powers._turned(world, land)["lords"], cards={})
+        changed = world.setting(f"country {land}", {})
+        world.country = dict(rules={}, changed=changed, stamp=(land, world.db.total_changes), towns=towns, districts=districts, seats=seats, kept=kept, lords=powers._turned(world, land)["lords"], cards={})
     return world.country
+
+
+def base(world, land, key):
+    today = _today(world, land)
+    if place := today["kept"].get(key):
+        return place["data"]["country"]
+    kind, _ = today["seats"].get(key, ("", ""))
+    return _base(world.seed, land, key, kind) | {"title": _title(world.seed, land, key)} | today["changed"].get(str(key), {})
 
 
 def _one(world, land, key):
@@ -214,7 +227,7 @@ def _one(world, land, key):
         return today["cards"][key]
     seed = world.seed
     place = today["kept"].get(key)
-    one = place["data"]["country"].copy() if place else _base(seed, land, key) | {"title": _title(seed, land, key)}
+    one = base(world, land, key).copy()
     at = one["at"]
     w, h = size(land)
     ((far, town), (next_far, other)) = sorted((hypot((at[0]-spot[0])*w, (at[1]-spot[1])*h), name) for name, spot in today["towns"])[:2]
@@ -225,6 +238,8 @@ def _one(world, land, key):
             today["rules"][seat] = powers.ruler(world, land, seat)
         return today["rules"][seat]
 
+    if key in today["seats"]:
+        town = today["seats"][key][1]
     ruler = rules(town)
     house = one.get("ruler", ruler["house"])
     border = rules(other)["house"] if next_far - far < 30 else ""
@@ -233,7 +248,7 @@ def _one(world, land, key):
              if km(land, at, row["at"]) <= (80 if "force" in row else 60)]
     wild = [row for row in close if "bad" in row]
     bad = max(1, int(far / 130) + 2 - one["road"], *(row["bad"] for row in wild))
-    danger = min(5, bad + one["bad"] + len(close) - len(wild))
+    danger = min(5, bad + one["bad"] + one.get("beasts", 0) + len(close) - len(wild))
     if house != ruler["house"]:
         ruler = next((row for row in atlas.towns(land).values() if row["house"] == house), ruler)
     dues = ruler["how"] or mortal.region(ruler["page"])["law"]
@@ -241,8 +256,10 @@ def _one(world, land, key):
     one.update(town=town, ruler=house, border=border if border != house else "", dues=dues, danger=danger,
                nearby=[row.get("name", row["title"]) for row in close], ties=ties)
     one["ages"] = ages.layers(seed, one)
-    if place and not one.get("souls") and (one.get("burnt") or one.get("empty")):
-        one.update(looks=place["about"].rstrip("."), rule="No dues come in", trouble="The families have gone", lives="")
+    if "ended" in one and world.now // DAY - one["ended"] < atlas.SEASON * atlas.YEAR:
+        one["aftermath"] = one["outcome"]
+    if one.get("burnt") or one.get("empty"):
+        one.update(looks="Burnt to the ground" if one.get("burnt") else "Nobody lives here", rule="No dues come in", trouble="The families have gone", lives="")
     for field in ("looks", "lives", "lacks", "rule", "strange", "trouble"):
         if "{" in one[field]:
             one[field] = one[field].format(house=house, town=town, foe=atlas.towns(land)[ruler["foe"][0]]["house"], age=one["ages"][0]["name"] if one["ages"] else "the old kingdom")
@@ -267,50 +284,66 @@ def near(world, land, at, km):
 
 def sights(world, land, at):
     """From a day's walk away we need only the view, not the history and neighbours of each site."""
+    today = _today(world, land)
     for key in _within(world, land, at, atlas.FOOT):
-        if key in _today(world, land)["kept"]:
+        if key in today["kept"] or key in today["seats"] or str(key) in today["changed"]:
             yield _one(world, land, key)
         else:
             yield _base(world.seed, land, key)
 
 
 def changes(world, land, i, j, k, what):
-    """An empty dict for a visit. Otherwise pass burnt, empty, ruler or other changed facts. Return the place."""
+    """Only a visit needs a place. Until then keep just what has changed at these coordinates."""
     key = i, j, k
-    place = _today(world, land)["kept"].get(key)
+    today = _today(world, land)
+    place = today["kept"].get(key)
     if isinstance(what, str):
         what = {what: True}
     if place and not what:
         return place
-    one = _one(world, land, key)
-    row = (place["data"]["country"] if place else _base(world.seed, land, key) | {"title": one["title"]}) | what
-    if row.get("burnt") or row.get("empty"):
-        row.update(souls=0, head={})
-    about = f"{row['kind']}. {one['looks']}." if row["souls"] else f"Nobody lives here. {'Burnt to the ground.' if row.get('burnt') else one['looks'] + '.'}"
+    if what.get("burnt") or what.get("empty"):
+        what = what | dict(souls=0, head={})
+    changed = today["changed"]
+    if not place and what:
+        changed.setdefault(str(key), {}).update(what)
+        world.set(f"country {land}", changed)
+        today["cards"].pop(key, None)
+        today["stamp"] = (land, world.db.total_changes)
+        return
+    row = base(world, land, key) | what
+    if not place and changed.pop(str(key), None):
+        world.set(f"country {land}", changed)
+    looks = row["looks"]
+    about = f"{row['kind']}. {looks}." if row["souls"] else f"Nobody lives here. {'Burnt to the ground.' if row.get('burnt') else looks + '.'}"
     if not place:
         spot = world.add("place", row["title"], about, region=land)
-        data = dict(site=list(key), at=row["at"], by="on foot", residents=[])
-        if row["souls"]:
-            chief = row["head"]
-            dice = Random(f"{world.seed} {land} {key} people")
-            for n in range(1 + int(row["souls"] >= 30) + int(row["souls"] >= 200)):
-                name = chief["name"] if not n else mortal.called(mortal.region(land), dice, dice.choice("fm"))["name"]
-                job = f"Has the say here, aged {chief['age']}" if not n else f"Works here, aged {dice.randint(18, 75)}"
-                own = {"level": 0} if n else {"level": chief["level"], "keeps": spot}
-                if own["level"]:
-                    own.update(path=chief["path"], dao=dice.choice(list(dao.aspects())))
-                data["residents"].append(world.add("person", name, f"{job}. Lives by {one['lives']}.", region=land, place=spot, data=own))
-            data["keeper"] = data["residents"][0]
-            goods = treasures.draw(dice, 0, "consumable", luck=0)
-            data["goods"] = treasures.lay(world, goods, data["keeper"], land)
+        data = dict(site=list(key), at=row["at"], by="on foot")
     else:
         data, spot = place["data"], place["id"]
-        if not row["souls"]:
-            for person in data["residents"]:
-                if world.thing(person)["place"] == spot:
-                    world.change(person, place=None)
+    if not place and row["souls"]:
+        one = _one(world, land, key)
+        data["residents"] = []
+        chief = row["head"]
+        dice = Random(f"{world.seed} {land} {key} people")
+        for n in range(1 + int(row["souls"] >= 30) + int(row["souls"] >= 200)):
+            name = chief["name"] if not n else mortal.called(mortal.region(land), dice, dice.choice("fm"))["name"]
+            job = f"Has the say here, aged {chief['age']}" if not n else f"Works here, aged {dice.randint(18, 75)}"
+            own = {"level": 0} if n else {"level": chief["level"], "keeps": spot}
+            if own["level"]:
+                own.update(path=chief["path"], dao=dice.choice(list(dao.aspects())))
+            data["residents"].append(world.add("person", name, f"{job}. Lives by {one['lives']}.", region=land, place=spot, data=own))
+        data["keeper"] = data["residents"][0]
+        goods = treasures.draw(dice, 0, "consumable", luck=0)
+        data["goods"] = treasures.lay(world, goods, data["keeper"], land)
+    if not row["souls"]:
+        for person in data.get("residents", []):
+            if world.thing(person)["place"] == spot:
+                world.change(person, place=None)
     world.change(spot, about=about, data=data | {"country": row})
-    return world.thing(spot)
+    today["kept"][key] = world.thing(spot)
+    today["cards"].pop(key, None)
+    today["stamp"] = (land, world.db.total_changes)
+    return today["kept"][key]
 
 
 def here(scene):
@@ -333,4 +366,10 @@ def card(one, speaker=None):
         rule += f" The {one['border'].removeprefix('The ')} also claim it."
     links = ", ".join(f"{tie['tie']} with {tie['title']}" for tie in one["ties"])
     nearby = " Nearby: " + ", ".join(one["nearby"]) + "." if one["nearby"] else ""
+    if one.get("shut"):
+        nearby += " The road is shut."
+    for ware, times in one.get("price", {}).items():
+        nearby += f" {ware.capitalize()} costs {times} times the old price."
+    if "aftermath" in one:
+        nearby += " " + one["aftermath"]
     return CARD.format(**(one | dict(sight=sight, meeting=meeting, living=living, rule=rule, local=one["rule"], links=links, nearby=nearby)))

@@ -13,7 +13,7 @@ import traceback
 from combat.busy import busy
 from PIL import Image
 
-from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, lanes, libraries, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, treasures, trial, veins, voice, walking, walls, war, wilds
+from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, lanes, libraries, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, purse, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, treasures, trial, vast, veins, voice, walking, walls, war, wilds
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -43,7 +43,7 @@ SETTLED = {
     "search": ["ITEM", "COIN", "FEELS", "GONE"],
     "fight": ["TIME", "FIGHT", "COIN", "HEAL", "REST", "GONE", "FEELS", "EVENT", "USES"],
     "vow": ["TIME", "REST", "COIN", "GO", "ITEM"],
-    "lesson": ["TIME", "REST", "COIN", "GO", "HEAL", "FIGHT"],
+    "lesson": ["TIME", "REST", "GO", "HEAL", "FIGHT"],
     **dict.fromkeys(("practise", "train", "taught", "learn"), ["TIME", "REST", "HEAL"]),
     "ponder": ["TIME", "REST"],
     "library": ["GO", "TIME", "REST", "HEAL", "COIN", "ITEM", "GONE", "PROMISE", "DONE", "FEELS"],
@@ -61,7 +61,7 @@ SETTLED = {
     "study": ["TIME", "REST", "GO", "COIN"],
     "rise": ["TIME", "REST", "GO", "COIN", "HEAL"],
     "settle": ["TIME", "REST", "HEAL"],
-    **dict.fromkeys(("walk", "cross", "travel", "steer", "camp", "fathom", "track", "roam", "gather"), ["TIME", "REST", "GO", "COIN"]),
+    **dict.fromkeys(("walk", "cross", "travel", "steer", "camp", "fathom", "track", "roam", "gather", "vast"), ["TIME", "REST", "GO", "COIN"]),
     "eat": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
 ROOM = {"market": "200 to 260 words", "lesson": "170 to 240 words", **dict.fromkeys(("cross", "travel", "roam"), "260 to 340 words"), "gate": "180 to 240 words", **dict.fromkeys(("hall", "sign", "cave", "door", "trace", "accuse", "side"), "150 to 210 words")}  # a passage of this kind has more to tell than the others
@@ -414,7 +414,7 @@ class Table:
                 said, meant = text, kind == "you" and (("lesson", calling.hears(scene, text, self._judge, learns)) if learns else fight.looks(scene, text, self._judge))
                 if meant:
                     kind, text = meant
-                deep = standing.deep(scene)
+                deep, within = standing.deep(scene), vast.here(scene)
                 if deep and kind in ("look", "rest") and not fight.helpless(scene):
                     kind, text = "you", "I look around." if kind == "look" else "I sit down and rest."
                 if not deep and kind == "you" and gm.LOOKS.fullmatch(text.strip(" .!?")):
@@ -442,18 +442,20 @@ class Table:
                             scene.keep()
                         threat = None
                 free = kind == "you" and not ordeal(scene.actor) and not scene.actor["data"].get("dying")
+                if free and not threat and within:
+                    meant = self._next(scene, plan, [], lambda scene, said: standing._means(said, self._judge, vast.meant(scene, said)))
                 if free and not threat and forbidden.inside(scene):
                     meant = pace.meditates(scene, text, self._judge) or forbidden.meant(scene, text, self._judge)
                 if free and not threat and market:
                     meant = standing.meant(scene, text, self._judge, {})
                 if threat and free and not deep and (guides := wilds.guides(scene)):
                     meant = standing.meant(scene, text, self._judge, guides)
-                found = tales.reached(scene, text, self._judge) if free and not (market or deep or threat) else ""
-                if free and not (market or deep or threat or found or great.busy(scene)) and (teacher := tales.afternoon(scene, text, self._judge)):
+                found = tales.reached(scene, text, self._judge) if free and not (market or deep or within or threat) else ""
+                if free and not (market or deep or within or threat or found or great.busy(scene)) and (teacher := tales.afternoon(scene, text, self._judge)):
                     meant = "course", teacher
-                if free and not (meant or market or deep or threat or found):
+                if free and not (meant or market or deep or within or threat or found):
                     meant = walking.meant(scene, text, self._judge)
-                meant = meant or not (market or deep or threat or found) and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and self._next(scene, plan, [], self._named))
+                meant = meant or not (market or deep or within or threat or found) and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and self._next(scene, plan, [], self._named))
                 if meant and kind == "you":
                     kind, text = meant
                 if kind == "homeward":
@@ -516,7 +518,7 @@ class Table:
                 self._prepare(scene)
                 free = free and not meant
                 masking = free and heights.manner(scene.actor, text, self._judge)
-                sight = heaven.passage(scene) if free and not (missed or deep or threat or market or scene.leads or great.busy(scene)) else ""
+                sight = heaven.passage(scene) if free and not (missed or deep or within or threat or market or scene.leads or great.busy(scene)) else ""
                 if sight:
                     talk, comes, beat = {}, sight, {}
                 elif missed or market and free and not threat:
@@ -701,6 +703,7 @@ class Table:
                 if taken != "PASS":
                     settled = [*settled, "ITEM", "COIN"]
             self._marks(party_id, scene.save(called, settled))
+            vast.record(scene, called)
             for roll in heights.read(scene, called):
                 self._line(party_id, "roll", one["id"], roll["text"], roll)
             self._marks(party_id, springs.settle(scene, result))
@@ -1219,7 +1222,7 @@ class Table:
 
     def _named(self, scene: gm.Scene, said: str) -> tuple | None:
         """The one thing that the player's words do, out of all that can be done where they are."""
-        return folds.fits(scene, said, self._judge) or (("bid", most) if (most := great.bids(scene, said, self._judge)) else standing.meant(scene, said, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, said) | wilds.meant(scene, said) | wilds.guides(scene) | hidden.leads(scene, said) | veins.meant(scene, said) | halls.meant(scene, said) | caves.meant(scene, said) | doors.meant(scene) | mysteries.meant(scene, said) | powers.meant(scene, said) | heaven.meant(scene, said) | forming.meant(scene, said) | manuals.meant(scene) | libraries.meant(scene) | journal.meant(scene) | sect.meant(scene) | folds.meant(scene, said) | herbs.meant(scene, said)))
+        return folds.fits(scene, said, self._judge) or (("bid", most) if (most := great.bids(scene, said, self._judge)) else standing.meant(scene, said, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, said) | wilds.meant(scene, said) | wilds.guides(scene) | hidden.leads(scene, said) | veins.meant(scene, said) | vast.meant(scene, said) | halls.meant(scene, said) | caves.meant(scene, said) | doors.meant(scene) | mysteries.meant(scene, said) | powers.meant(scene, said) | heaven.meant(scene, said) | forming.meant(scene, said) | manuals.meant(scene) | libraries.meant(scene) | journal.meant(scene) | sect.meant(scene) | folds.meant(scene, said) | herbs.meant(scene, said)))
 
     def _next(self, scene: gm.Scene, plan: list, done: list[str], named) -> tuple | None:
         """The next thing that the player's words do. ``plan`` is what they have said and is still to come, in its order: words, and the night or the hours of meditation that were found among them."""
@@ -1236,7 +1239,7 @@ class Table:
         """Whoever says where they go and what they do there has said two or three things, and all of them happen, one after the other."""
         if not {"threat", "market"} & scene.party["data"].keys() and not great.busy(scene):
             return self._next(scene, plan, done, self._named if done[-1] in RESTS else lambda scene, said: standing._means(said, self._judge, {
-                name: row for name, row in (veins.meant(scene, said) | libraries.meant(scene) | inns.meant(scene, said) | standing.trades(scene, said)).items() if row[0] not in done}))
+                name: row for name, row in (veins.meant(scene, said) | libraries.meant(scene) | inns.meant(scene, said) | vast.meant(scene, said) | standing.trades(scene, said)).items() if row[0] not in done}))
 
     def _sitting(self, scene: gm.Scene, hours: str, words: str) -> tuple:
         return f"{standing.called(scene, hours, self._judge)} | {hours}", groves.judge(scene, words, self._judge, sits=True)
@@ -1261,6 +1264,13 @@ class Table:
 
     def _cargo(self, party_id: int, scene: gm.Scene, choice: str) -> str:
         return self._rolled(party_id, scene, cargo.act, choice)
+
+    def _vast(self, party_id: int, scene: gm.Scene, choice: str) -> str:
+        roll, told = self._told_and_marked(party_id, scene, vast.act, choice)
+        if roll:
+            self._line(party_id, "roll", scene.actor["id"], roll["text"], roll)
+            told += f"\n({roll['text']})"
+        return told
 
     def _roam(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._rolled(party_id, scene, wilds.roam, title)
@@ -1411,6 +1421,7 @@ class Table:
         """Whoever is named in a passage has been heard of."""
         families.met(scene, prose)
         meets.hears(scene, prose)
+        vast.hears(scene, prose)
         low = prose.lower()
         for row in self.world.rows("SELECT id,name FROM thing WHERE kind IN ('person','place','faction','item') AND region=? AND length(name)>3 AND NOT (kind='place' AND json_extract(data,'$.band') IS NOT NULL)", scene.party["region"]):
             if row["name"].lower() in low:
@@ -1518,7 +1529,7 @@ class Table:
             "place": {"id": place["id"], "name": place["name"], "about": place["about"], "in": inside and inside["name"]},
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
-            "forbidden": forbidden.view(scene), "springs": springs.view(scene), "groves": groves.view(scene), "veins": list(veins.view(scene)), "seats": list(veins.choices(scene)),
+            "vast": vast.view(scene), "forbidden": forbidden.view(scene), "springs": springs.view(scene), "groves": groves.view(scene), "veins": list(veins.view(scene)), "seats": list(veins.choices(scene)),
             "way": {**dao.every()[leads := dao.leads(one)], "even": [name for name in dao.first(one) if name != leads]} if "aspect" in one["data"] else None, "nature": dao.view(one), "sits": standing.sits(scene),
             "search": [{"id": foe["id"], "name": foe["name"]} for foe in treasures.fallen(scene) if treasures.spoils(scene, foe)] if not fight.helpless(scene) else [],
             "money": purse.view(scene), "doors": inns.view(scene),

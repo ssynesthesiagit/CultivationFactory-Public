@@ -745,7 +745,8 @@ def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs
     seen = play.act(who, "ASK", "She shows you a snare.", offers, "TIME | 2 hours\nGO | Reed Lane", text="What can the Way of Traps do?")  # asking uses up no question
     assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "it still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0][0]}" in play.asked[-2]
     assert (stands(seen), seen["you"]["trial"], seen["clock"], seen["place"]["name"], seen["lines"][-1]["data"]["choices"]) == (1, "weighing", began, land["start"], ["I once caught a hare.", "I ask what it costs."])
-    assert stands(play.act(who, "An hour a day.", "TIME | 1 minute", text="I ask what it costs.")) == 1  # what the game has offered as a question is one
+    purse, seen = seen["you"]["coin"], play.act(who, "An hour a day. She pays you two copper for the snare.", "TIME | 1 minute", "got for the snare | +2 CC", text="I ask what it costs.")
+    assert (stands(seen), seen["you"]["coin"]) == (1, purse + 2)  # what the game has offered as a question is one, and what they earn on the way is theirs
     for number in (2, 3, 4):
         seen = play.act(who, f"Question {number}.", "TIME | 1 minute", text=f"Answer {number - 1}.")
         assert stands(seen) == number and "That was an answer." in play.asked[-2] and calling.QUESTIONS[number - 1][1].partition("{name}")[2][:30] in play.asked[-2]
@@ -2303,6 +2304,8 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
 
 def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
+    again = [copy for row in aspect_versions.every().values() for copies in row["version"].get("repeats", {}).values() for copy in copies]
+    assert again and all(arts.art(copy)["text"] for copy in again)  # an art that a version lets one learn a second time is the same art
     who, world = disciple(play, "Way of Ash", coin=100000)
     air, (fire, *_) = ([key for key, art in manuals.teachable().items() if (art["of"], art["level"]) == (way, 1)] for way in ("Way of Air", "Way of Fire"))
     view = lambda: play.game.view(who["party"], who["player"])
@@ -4403,6 +4406,117 @@ def test_the_southern_ocean_opens_in_an_older_world(play, monkeypatch, tmp_path)
     assert seen["you"]["trial"] == "disciple"
 
 
+def seed_country(world, seed):
+    """Draw the districts and their sites from the same seed when a test chooses its map."""
+    from story import tangles
+    world.seed, world.country = seed, {}
+    world.set("country seed", seed)
+    world.set("districts empire", tangles._lay(world, "empire", world.now // 1440))
+
+
+def river_works(monkeypatch):
+    from pathlib import Path
+    from story import ages, vast
+    place = vast.read(Path(__file__).with_name("vast") / "sluice.md")
+    empire = ages.every("empire")
+    monkeypatch.setitem(empire, "sluice", empire["sky"] | {"key": "sluice", "last": place["title"]})
+    monkeypatch.setattr(vast, "every", lambda land: {place["title"]: place} if land == place["land"] else {})
+    monkeypatch.setattr(gm, "ENOUGH", 200)
+    return place
+
+
+def test_the_vast_river_remembers_what_was_taken_and_who_worked_there(play, monkeypatch):
+    from story import vast
+    works = river_works(monkeypatch)
+    who, world = disciple(play, coin=500)
+    title = works["title"]
+    assert not play.game.view(who["party"], who["player"])["vast"]["places"]
+    heard = play.act(who, f"A ferryman tells of Ash Quay in {title}.", "TIME | 1 minute")
+    assert len(heard["vast"]["places"][0]["entries"]) == 1
+
+    def step(key):
+        return play.act(who, "A barge passes.", "TIME | 1 minute", kind="vast", text=key)
+
+    came = step(title)
+    assert came["place"]["name"] == "Ash Quay" and len(came["vast"]["rooms"]) == 1
+    assert works["rooms"]["Ash Quay"]["Under it"] not in str(came)
+    assert came["vast"]["ways"][-1]["status"] == "held"
+    step(vast.WORK)
+    assert step(vast.WORK)["vast"]["ways"][-1]["status"] == "open"
+    seen = step("Weigh House")
+    assert seen["vast"]["ways"][1]["status"] == "shut"
+    assert step("Copper Bath")["place"] == seen["place"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: 20 if (a, b) == (1, 20) else a)
+    assert len(step(vast.TAKE)["you"]["items"]) == len(seen["you"]["items"]) + 1
+    assert step("Ash Quay")["place"]["id"] == came["place"]["id"]
+    assert "Ash Quay" in vast._state(world, works)["changes"]
+    judge = play.game._judge
+    monkeypatch.setattr(play.game, "_judge", lambda system, question, shape: "Rope Yard" if system == standing.TAKES and "climb down the rope" in question else judge(system, question, shape))
+    yard = play.act(who, "The net sways.", "TIME | 1 minute", text="I climb down the rope.")
+    assert yard["place"]["name"] == "Rope Yard" and yard["sits"]["hour"] == 2
+    assert step(vast.WAIT)["vast"]["ways"][-1]["status"] == "open"
+    assert step("Out by the ladder")["place"]["name"] == title
+    before = vast._state(world, works)
+    with world.saving():
+        world.set("clock", world.now + atlas.SEASON * gm.DAY)
+    again = step(title)
+    after = vast._state(world, works)
+    assert after["news"] and len(after["lost"]) > len(before["lost"])
+    assert again["place"]["id"] == came["place"]["id"] and after["news"][-1] in play.asked[-2]
+
+
+def test_vast_quarters_are_shared_but_not_the_map_or_a_guards_word(play, monkeypatch):
+    from story import ages, vast
+    works = river_works(monkeypatch)
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    title = works["title"]
+    def enter(coin=500):
+        who, world = disciple(play, coin=coin)
+        with world.saving():
+            hero = world.thing(who["player"])
+            ages.lesson(hero, "empire", ages.every("empire")["sluice"])
+            world.change(hero["id"], data=hero["data"])
+        assert len(play.game.view(who["party"], who["player"])["vast"]["places"][0]["entries"]) == 3
+        return who, world, act(who, title + " / 0")
+    def act(who, key, kind="vast"):
+        return play.act(who, "A boat rocks.", "TIME | 1 minute", kind=kind, text=key)
+    a, world, quay = enter()
+    b, _, other = enter()
+    assert quay["place"] == other["place"]
+    seen = act(a, "Pay for Weigh House")
+    assert seen["place"]["name"] == "Weigh House" and len(seen["vast"]["rooms"]) == 2
+    assert len(play.game.view(b["party"], b["player"])["vast"]["rooms"]) == 1
+    friend = play.born("She looks up.", "TIME | 1 minute", party=a["party"])
+    assert [room["name"] for room in play.game.view(a["party"], friend["player"])["vast"]["rooms"]] == ["Weigh House"]
+    assert act(b, "Fight for Weigh House")["fight"]
+    won = act(b, "", "fight")
+    assert won["vast"]["ways"][-1]["status"] == "open"
+    assert act(b, "Weigh House")["place"] == seen["place"]
+    assert act(a, "Clay Mill")["place"]["name"] == "Clay Mill"
+    assert play.game.view(b["party"], b["player"])["place"] == seen["place"]
+    _, world, barred = enter(coin=1)
+    assert barred["place"]["name"] == vast._district("empire", title)["town"] and not barred["vast"].get("rooms") and barred["clock"] != quay["clock"]
+
+
+def test_the_flume_can_kill_a_weak_traveller(play, monkeypatch):
+    from story import vast
+    works = river_works(monkeypatch)
+    who, world = disciple(play, stones={"empire": {"sluice": {"read": True}}}, coin=500)
+    def step(key):
+        return play.act(who, "Salt cuts to the bone.", "TIME | 1 minute", kind="vast", text=key)
+    step(works["title"])
+    step("Pay for Weigh House")
+    step("Clay Mill")
+    step(vast.WORK)
+    ways = {way["to"]: way["how"] for way in step(vast.WORK)["vast"]["ways"]}
+    assert works["rooms"]["Black Flume"]["See"] in ways["Black Flume"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: a if b == 20 else b)
+    seen = step("Black Flume")
+    assert seen["place"]["name"] == "Black Flume" and seen["you"]["state"] == "dead"
+
+
+
+
 
 def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play):
     who, world = disciple(play, merit=100, coin=50000)
@@ -4608,7 +4722,8 @@ def test_a_written_sale_changes_hands_at_the_criers_price(play, monkeypatch):
 def test_four_days_north_then_a_job_and_a_bed(play, monkeypatch):
     from story import country
     who, world = disciple(play, coin=100)
-    world.seed, world.country = 5, {}
+    with world.saving():
+        seed_country(world, 5)
     start = world.now
     near = play.act(who, "The gate is shut.", "TIME | 5 minutes", text="I go to the north gate and wait until it opens.")
     assert world.now == start + 5 and near["place"] == play.game.view(who["party"], who["player"])["place"]  # a gate is no march of a day
@@ -4653,12 +4768,14 @@ def test_country_is_made_again_from_the_same_world_and_both_sides_share_a_tie(pl
 
 
 def test_the_third_sign_and_the_way_down(play, monkeypatch):
-    from story import ages, country, walking
+    from story import ages, country, walking, vast
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"], who["player"])
     signs = {}
     for one in country.near(world, "empire", atlas.spot(scene), 250):
         layer = one["ages"][0]
+        if ages.every("empire")[layer["key"]]["last"] not in vast.every("empire"):
+            continue
         same = signs.setdefault((layer["key"], layer["sign"]), [])
         same.append(one)
         if len(same) == 3:
@@ -4671,6 +4788,7 @@ def test_the_third_sign_and_the_way_down(play, monkeypatch):
         scene.keep()
     start = world.now
     seen = play.act(who, "A stair.", "TIME | 2 hours", kind="local", text="search 0")
+    assert [place["title"] for place in seen["vast"]["places"]] == [ages.every("empire")[layer["key"]]["last"]]
     assert world.now == start + 60 and layer["name"] in {row["name"] for row in seen["country"]["stones"]}
     road = next(road for road in seen["roads"] if not road["days"] and road["level"] == "?")
     seen = play.act(who, "Down the steps.", "TIME | 1 hour", kind="errand", text=road["title"])
@@ -4681,3 +4799,123 @@ def test_the_third_sign_and_the_way_down(play, monkeypatch):
     seen = play.act(who, "Out of the dark.", "The way closes.", "TIME | 1 hour")
     assert world.thing(prize)["holder"] == who["player"] and "shut" in world.setting("found")[road["title"]]
     assert "search 0" not in seen["country"]["actions"] and all(one["title"] != road["title"] for one in seen["roads"])
+    scene, start = gm.Scene(world, who["party"], who["player"]), world.now
+    far, last = max((country.km("empire", atlas.spot(scene), one["at"]), one["site"]) for one in same)
+    title = next(name for name, key in walking.known(scene).items() if key == last)
+    assert far > atlas.FOOT
+    seen = play.act(who, "YES", "The same roofs.", "TIME | 1 minute", text=f"I walk back to {title}.")  # whoever has been there finds it again
+    assert seen["place"]["name"] == title and round((world.now - start) / 1440) == -(-far // atlas.FOOT)
+
+
+def test_the_lock_keepers_second_list_leads_to_the_store(play):
+    from story import country, tangles, walking
+    from story.world import DAY
+    who, world = disciple(play)
+    title = "Bread That Coughs"
+    with world.saving():
+        seed_country(world, 13)
+        d = tangles.districts(world, "empire")[title]
+        scene = gm.Scene(world, who["party"], who["player"])
+        lock = country._one(world, "empire", tuple(d["seats"]["lock"]))
+        walking.visit(scene, [], lock)
+        scene.keep()
+    tale = tangles.book("empire")[title]
+    slots = tangles._slots(world, "empire", d, tale)
+    page = scene.page(None)
+    assert tale["signs"]["lock"][0][0] in page and tale["truth"][d["truth"]].format(**slots) in page
+    assert all(text.format(**slots) not in page for i, text in enumerate(tale["truth"]) if i != d["truth"])
+    ji = world.named("Ji Lan", "person", near=scene.place["id"])
+    assert ji["place"] == scene.place["id"] and ji["data"]["age"] == 48
+    assert not play.game.view(who["party"], who["player"])["country"]["findings"]
+    view = play.act(who, "Ji dives for her slate and shows you the weight Wen sold.", "TIME | 20 minutes\nTANGLE | 1 | 1", text="I ask Ji about the second weight.")
+    assert "end" not in tangles.districts(world, "empire")[title]
+    line, = view["country"]["findings"]
+    assert line["ways"] == [d["seats"]["granary"], d["seats"]["shrine"]]
+    notes = world.thing(who["player"])["data"]["stones"]["empire"][lock["ages"][0]["key"]]
+    assert line in notes["findings"] and lock["site"] in notes[str(lock["ages"][0]["sign"])]
+    way = next(s for s in view["country"]["around"] if s["name"] == slots["granary"])
+    view = play.act(who, "Daylight comes through the floor.", "TIME | 1 minute", kind="walk", text=way["key"])
+    assert view["place"]["name"] == slots["granary"]
+    view = play.act(who, "The sale tallies prop up a false bottom.", "TIME | 1 hour\nTANGLE | 1 | 0", text="I search beneath the boards.")
+    assert len(view["country"]["findings"]) == 2 and ji["hidden"] not in json.dumps(view)
+    play.act(who, "Both officers sign. You take the son's place. The last of the dust is out and the boats go through.", "TIME | 2 hours\nTANGLE | 0 | 1", text="I take the pledge.")
+    all_ = tangles.districts(world, "empire")
+    assert all_[title]["end"] == 0 and all_[d["next"]]["since"] == world.now // DAY
+    assert powers.ties(world, "empire")[powers._pair(d["home"], d["foe"])] == "friend"
+    with world.saving():
+        world.set("clock", world.now + atlas.SEASON * atlas.YEAR * DAY)
+        tangles.go_on(world, scene.land, world.now // DAY)
+    assert all(country._one(world, "empire", tuple(site))["aftermath"] == tale["ends"][0][2] for site in d["seats"].values())
+
+
+def test_the_other_world_loses_its_grain_without_a_witness(tmp_path):
+    from story import country, tangles
+    from story.world import DAY, World
+    title, land = "Bread That Coughs", mortal.region("empire")
+    draws = []
+    for seed in (13, 14):
+        world = World(tmp_path / str(seed))
+        world.seed = seed
+        with world.saving():
+            world.set("clock", 0)
+            tangles.go_on(world, land, 0)
+            draws.append(tangles.districts(world, "empire")[title])
+        if seed == 13:
+            world.db.close()
+    first, second = draws
+    assert first["truth"] != second["truth"] and first["seats"] != second["seats"]
+    with world.saving():
+        world.set("clock", 15 * DAY)
+        tangles.go_on(world, land, 15)
+        assert country._one(world, "empire", tuple(second["seats"]["market"]))["price"]["bread"] == 3
+        world.set("clock", 800 * DAY)
+        tangles.go_on(world, land, 800)
+    stories = tangles.districts(world, "empire")
+    first, next_, last = (stories[name] for name in ("A Copper for Each Black Ring", "A Cup for the Night Watch", "Full Marks for Opening the Gaol"))
+    assert first["ended"] == next_["since"] and next_["ended"] == last["since"] and last["end"] == 3
+    d = stories[title]
+    assert d["end"] == 3 and d["ended"] == 75 and d["people"]["Gao Rong"] is None
+    site = country._one(world, "empire", tuple(d["seats"]["market"]))
+    assert site["burnt"] and not site["souls"] and site["ruler"] == atlas.towns("empire")[d["foe"]]["house"]
+    assert site["aftermath"] == tangles.book("empire")[title]["ends"][3][2]
+    assert not world.one("SELECT 1 FROM thing WHERE json_type(data,'$.site')='array'")
+    with world.saving():
+        place = country.changes(world, "empire", *site["site"], {})
+    assert place["data"]["country"]["burnt"] and place["data"]["site"] == site["site"]
+    world.db.close()
+
+
+def test_two_parties_hear_different_accounts_but_share_one_fate_for_the_district(play):
+    from story import country, tangles, walking
+    from story.world import DAY
+    left, right, world = play.born(), play.born(), play.game.world
+    title = "Bread That Coughs"
+    with world.saving():
+        seed_country(world, 13)
+        d = tangles.districts(world, "empire")[title]
+        a, b = (gm.Scene(world, who["party"], who["player"]) for who in (left, right))
+        for seat in ("lock", "farm"):
+            walking.visit(a, [], country._one(world, "empire", tuple(d["seats"][seat])))
+        a.save([["TANGLE", "1", "0"]], [])
+        a.keep()
+        assert tangles.journal(a.actor) and not tangles.journal(b.actor)
+        gao = world.named("Gao Rong", "person", near=a.place["id"])
+        assert fight.level(gao) == 15 and gao["data"]["path"] == "Body Refining"
+        world.set("clock", 15 * DAY + 120)
+        tangles.go_on(world, a.land, 15)
+        town = world.named(d["town"], "place")["id"]
+        assert any(row["place"] == town and row["reach"] == "town" for row in a.news(60))
+        assert not any(row["place"] == town for row in b.news(60))
+        world.set("clock", 18 * DAY + 120)
+        assert any(row["reach"] == "rumour" for row in b.news(60))
+        for seat in ("granary", "lock"):
+            walking.visit(b, [], country._one(world, "empire", tuple(d["seats"][seat])))
+        world.set("clock", 40 * DAY)
+        tangles.go_on(world, b.land, 40)
+        assert world.thing(gao["id"])["state"] == "dead"
+        b.save([["TANGLE", "0", "2"]], [])
+        assert "end" not in tangles.districts(world, "empire")[title]
+        b.save([["TANGLE", "0", "3"]], [])
+        a.save([["TANGLE", "0", "1"]], [])
+        ended = tangles.districts(world, "empire")[title]
+        assert ended["end"] == 2 and ended["by"] == right["player"]

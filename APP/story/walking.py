@@ -2,7 +2,7 @@
 from math import atan2, ceil, hypot, pi
 import re
 
-from . import ages, atlas, country, courses, great, hidden, lanes, mortal, pace, standing, treasures, wilds
+from . import ages, atlas, country, courses, great, hidden, lanes, mortal, pace, standing, tangles, treasures, wilds
 from .world import COUNT, DAY, clock_label, listed
 
 POINTS = dict(zip("north northeast east southeast south southwest west northwest".split(),
@@ -51,8 +51,8 @@ def visit(scene, marks, site, stop=True):
         pace.begins(scene, {})
     else:
         scene.world.learns(scene.ids, place["id"])
+        ages.observe(scene, marks, site)
     trail(scene, site["at"])
-    ages.observe(scene, marks, site)
     if not stop:
         return place["name"]
     return ARRIVE.format(title=place["name"]) if site["ages"] else f"They have come to {place['name']}. {place['about']}"
@@ -67,7 +67,7 @@ def nights(scene, marks, town, many):
     for day in range(1, many):
         at = [a + (b-a)*day/many for a,b in zip(start,end)]
         trail(scene, at)
-        site = next((s for s in country.near(scene.world, land, at, 30) if tuple(s["site"]) not in seen), None)
+        site = next((s for s in country.near(scene.world, land, at, 30) if tuple(s["site"]) not in seen and not s.get("shut")), None)
         if site:
             name = visit(scene, marks, site, False)
             seen.add(tuple(site["site"]))
@@ -75,15 +75,33 @@ def nights(scene, marks, town, many):
     return " Nights on the way: " + ", ".join(stops) + "." if stops else ""
 
 
-def around(scene):
+def around(scene, sights=False):
     land, at = scene.land["key"], atlas.spot(scene)
     if not free(scene):
         return []
-    return [one for one in country.near(scene.world, land, at, atlas.FOOT) if country.km(land, at, one["at"]) > .01]
+    places = country.sights(scene.world, land, at) if sights else country.near(scene.world, land, at, atlas.FOOT)
+    nearby = {tuple(one["site"]): one for one in places}
+    site = scene.place["data"].get("site")
+    for entry in tangles.journal(scene.actor):
+        if entry["land"] == land and entry["site"] == site:
+            for key in entry["ways"]:
+                nearby[tuple(key)] = country._one(scene.world, land, tuple(key))
+    return [one for one in nearby.values() if country.km(land, at, one["at"]) > .01]
+
+
+def known(scene):
+    """The places off the road that they have been to or slept at, by name."""
+    rows = scene.world.things("kind='place' AND region=? AND id!=? AND json_extract(data,'$.site') IS NOT NULL AND id IN (SELECT thing FROM knows WHERE who=?)", scene.land["key"], scene.place["id"], scene.actor["id"])
+    return {row["name"]: row["data"]["site"] for row in rows}
 
 
 def choice(one):
     return " ".join(map(str, one["site"]))
+
+
+def price(item, site):
+    words = item["name"].lower().split()
+    return treasures.price(item) * next((times for ware, times in site.get("price", {}).items() if ware in words), 1)
 
 
 def offers(scene, site):
@@ -96,7 +114,7 @@ def offers(scene, site):
             out["help"] = f"Help them get {site['lacks']} for {mortal.coins(pay(site))}"
         item = scene.world.thing(data["goods"])
         if item["holder"] == data["keeper"] and not item["state"]:
-            out["buy"] = f"Buy {item['name']} for {mortal.coins(treasures.price(item))}"
+            out["buy"] = f"Buy {item['name']} for {mortal.coins(price(item, site))}"
     return out
 
 
@@ -121,18 +139,18 @@ def page(scene):
 def view(scene, heard):
     land, at = scene.land["key"], atlas.spot(scene)
     known = {row["id"] for row in heard}
+    pointed = [key for entry in tangles.journal(scene.actor) if entry["land"] == land for key in entry["ways"]]
     rows = country.ground(land)
     seen = [dict(name=p["name"], kind=data["kind"], empty=not data["souls"], at=data["at"]) for p in heard
             if p["region"] == land and (data := p["data"].get("country")) and "site" in p["data"]]
     places = []
-    for one in country.sights(scene.world, land, at) if free(scene) else ():
+    for one in around(scene, sights=True):
         distance = country.km(land, at, one["at"])
-        if distance > .01:
-            places.append(dict(key=choice(one), name=one["title"] if one.get("id") in known else one["looks"],
-                               direction=direction(land, at, one["at"]), hours=ceil(8*distance/atlas.FOOT)))
+        places.append(dict(key=choice(one), name=one["title"] if one.get("id") in known or one["site"] in pointed else one["looks"],
+                           direction=direction(land, at, one["at"]), hours=ceil(8*distance/atlas.FOOT)))
     site = country.here(scene)
     signs = [layer["see"] + (" " + ages.every(land)[layer["key"]]["signs"][layer["sign"]][1] if ages.known(scene.actor, land, layer["key"]) else "") for layer in site.get("ages", [])]
-    return dict(around=places, sites=seen, signs=signs, actions=offers(scene, site), sleep=bool(site.get("souls")), stones=ages.journal(scene.actor),
+    return dict(around=places, sites=seen, signs=signs, actions=offers(scene, site), sleep=bool(site.get("souls")), stones=ages.journal(scene.actor), findings=tangles.journal(scene.actor),
                 grid=[len(rows[0]), len(rows)], trail=scene.actor["data"].get("trail", {}).get(land, {}))
 
 
@@ -167,6 +185,9 @@ def _toward(scene, low):
     for one in around(scene):
         if one["title"].lower() in low or one["looks"].lower() in low:
             return choice(one), OFF.format(one["title"])
+    for title, key in known(scene).items():
+        if title.lower() in low:
+            return " ".join(map(str, key)), OFF.format(title)
 
 
 def _step(land, at, point, visited):
@@ -189,10 +210,12 @@ def walk(scene, marks, text):
     if not free(scene):
         return ""
     world, land, at, start = scene.world, scene.land["key"], atlas.spot(scene), scene.place["name"]
-    site = next((s for s in around(scene) if choice(s) == text), None)
-    nearby = bool(site)
-    if site:
-        point, days, seek = direction(land, at, site["at"]), 1, 0
+    goal = next((s for s in around(scene) if choice(s) == text), None) or next((country._one(world, land, tuple(key)) for key in known(scene).values() if " ".join(map(str, key)) == text), None)
+    site, seek = None, 0
+    if goal:
+        if goal.get("shut") and goal["road"]:
+            return "(The road is shut. They must go round on foot across the open ground.)"
+        point, days = direction(land, at, goal["at"]), max(1, ceil(country.km(land, at, goal["at"]) / atlas.FOOT))
     else:
         point, days, seek = text.split()
         if point.isdigit():
@@ -202,12 +225,21 @@ def walk(scene, marks, text):
     trail(scene, at)
     for day in range(days):
         visited.add(country.cell(land, at))
-        target = site["at"] if site else _step(land, at, point, visited)
+        if goal:
+            part = 1 / (days - day)
+            target = [a + (b-a)*part for a,b in zip(at, goal["at"])]
+            site = goal if day + 1 == days else None
+        else:
+            target = _step(land, at, point, visited)
         soil = country.terrain(land, *country.cell(land, target))
+        if goal and soil in "x~" and not site:  # they go round it
+            at = target
+            scene.passes(world.now + DAY)
+            continue
         if soil == "x" or soil == "~" and (land != "ocean" or not lanes.boat(scene)):
             met = "The way ends at the water." if soil == "~" else "They have reached the border."
             break
-        if not site and (seek or day+1 == days):
+        if not goal and (seek or day+1 == days):
             site = next((one for one in country.near(world, land, target, 18) if (one["souls"] or not seek) and
                          country.km(land, one["at"], at) > 2 and (one["ground"] != "~" or lanes.boat(scene))), None)
         target = site["at"] if site else target
@@ -215,7 +247,7 @@ def walk(scene, marks, text):
         distance = country.km(land, at, target)
         at = target
         trail(scene, at)
-        if nearby:
+        if goal and days == 1:
             scene.on_time(marks, f"{ceil(8*distance/atlas.FOOT)} hours")
         else:
             scene.passes(world.now + DAY)
@@ -239,7 +271,7 @@ def walk(scene, marks, text):
         arrival = "They make camp here."
     if met == "danger":
         met = wilds._beast(scene, marks, foe, False) if "beast" in foe else wilds._people(scene, foe, False)
-    return WALK.format(who=listed(scene.living), start=start, how=f"{point} for {atlas.label(len(ground))}" if not nearby else f"{point} for {ceil(8*distance/atlas.FOOT)} hours",
+    return WALK.format(who=listed(scene.living), start=start, how=f"{point} for {atlas.label(len(ground))}" if not goal or days > 1 else f"{point} for {ceil(8*distance/atlas.FOOT)} hours",
                        ground=", then ".join(dict.fromkeys(ground)), when=clock_label(world.now), met=arrival + " " + met)
 
 
@@ -254,10 +286,10 @@ def local(scene, marks, action):
         return None, ""
     if action == "buy":
         item = scene.world.thing(scene.world.thing(site["id"])["data"]["goods"])
-        price = treasures.price(item)
-        if price > scene.actor["data"]["coin"]:
+        cost = price(item, site)
+        if cost > scene.actor["data"]["coin"]:
             return None, "(They have too little money for it.)"
-        scene.on_coin(marks, scene.actor["name"], f"-{price} CC", item["name"])
+        scene.on_coin(marks, scene.actor["name"], f"-{cost} CC", item["name"])
         scene.hand(marks, item, scene.actor)
         scene.on_time(marks, "20 minutes")
         return None, f"({scene.actor['name']} bought {item['name']}. {item['about']})"
