@@ -320,3 +320,43 @@ Does: Drive a blade into a joint on the falling tide. Until the water covers tha
 Asks: Blunt the buried edge on a toll weight first. A raider kept his sharp and the stones took hold of the iron plates sewn inside his coat.
 Keeps: A grey arms mistress offers a matched pair of blades to anyone who can pry out the lowest sword. Her boarding party is pinned against the landing as the tide rises.
 odd
+
+## The Potato Spiral
+Kumaki | water | 3 | up the black steps beside the crater ditch
+See: Little black fish climb a spiral of water. A farmer holds out a basket with a pan of sliced potatoes tied beneath it.
+Does: Run fresh water down a gutter from the pool lip. Mountain fry swim up to its head. Where one dries tail stiff it puts down a hot root in the rock.
+Asks: Keep a jar of water at the top. A farmer carried one dry in his sash and his hip still smokes in rain.
+Keeps: Oki dries split potatoes over the old roots. He wants a gutter turned before a new hill grows through his still.
+odd
+
+## The Cup Race
+Hakata | wood | 2 | past the fence to the flat cedar grove
+See: A boat full of broken cups circles a knot in a tree. A noodle seller stands ready with a wood shaving.
+Does: Splash brine on the trunk and a boat follows the grain uphill. Bridge the knot with a straight shaving to send it on to the next fork.
+Asks: Pay a cup at the last plank. A factor paid with a handle and his little finger curled into a ring.
+Keeps: Fumi sorts porcelain by the sound it makes going round. A voice in this load keeps asking her to let it off.
+odd
+
+## The Red Heel Press
+Hot Sand | open | 3 | over the rented beds to the square of cedar beams
+See: A barefoot wrestler falls flat on red clay without a sound. At the far end a potato shoots through a wicker sieve.
+Does: Dry clay takes every blow struck on it. Wet one spot to get all its blows back at once from below. Spent clay goes pale.
+Asks: Brush a test drop from the side. A tenant stepped in with wet feet and spent a year on crutches.
+Keeps: Gen mashes a day's potatoes in one stroke. His wife has found a dark patch big enough to throw their house.
+odd
+
+## The Pilot's Last Bite
+Funazu | sea | 3 | out along the jawbone tables below the flag tower
+See: A grain of rice sits on a plate under a wire dome. A whale's tail lifts in the smoke and points inland.
+Does: Smoke the guest lamp with oil from the jaw's own whale. Its shade swims the smoke to the place of its last breath and traces the lost approach there until the plate is clean.
+Asks: Ring the sleeve bells before lighting. A mate who came unannounced still has a whistle in his lungs a mile off shore.
+Keeps: Nao checks false passage flags against the old channel. Tonight the whale is going through a hill with houses on it.
+leads
+
+## The Strait That Plays Itself
+Lost Strait | stone | 2 | along the music wall to the row of red practice pits
+See: Rain taps through a roof of sieves. One by one little clay squares knock against the bellies of upturned lutes.
+Does: Beat a rhythm barefoot into separate dry squares. Wet them in any order to play the stored blows once at full strength.
+Asks: Put fresh clay under each heel. A player stamped on a spent square and the next rain beat time inside his ankle.
+Keeps: Old Seki sells a night's sleep to tired players. One square under the wall answers a beat before the water lands.
+odd

@@ -1515,3 +1515,63 @@ A rider has one foot out of the stirrup. Each time the boot drops a finger's bre
 - A court is hauling the boot sideways to save its summer grounds and the horse has begun to turn.
 - The horse has a saddle sore under the Wall and will stand still for anyone who can ease the pressure.
 Left there: to take a rider's weight without startling the horse
+
+## The Hind Gate of the Comb
+33 | between two tines a trapped hind parts when helped to her feet
+Bortulai | A woman in a coat of soft grey hide with seven finger holes in each mitten. | She learnt to grow living antler from the stones of the Combs of the North. She fenced a fleeing camp in for the men who paid her. Now she sucks marrow from the runners buried along the fence and eats sour curd. Bolt and a tine will grow up through each heel. She loves watching the spring passage with Khesugen's old spyglass. Shed horn still warm buys a gate and a lesson in steering a herd by its last cow. She'll follow the first white bull through.
+The fence runs over six hills. A bull has hit it hard enough to split a boulder under his feet. One tine bends to scratch his ear. Socks dry on the blunt tips. She saws those flat every morning.
+- The easy slope leads to waiting hunters. Open the steep way and the heavy cows may fall.
+- A man offers his boots to stand on while you cut him loose. Something is stirring in the soles.
+- She needs a seventh finger to shut the gate. She'll give it back at the thaw.
+- She's out salting the ice. Two herds are coming head on and the gate swings only once.
+Left there: a mitten cut from her first fence keeper's coat that lets one hand pass through living horn
+
+## The Cheese Press on Runners
+12 | along twin grooves while hunting a lost saddlebag
+Khesugen | A youth with white lashes sitting on an immense round cheese. | He crushed the breath out of oath breakers under a board for a chief. He feeds on that breath trapped in curds. Swear by anything here and he'll set the board on your chest until you make good. He dearly loves gossip about weddings. Tell him who married his old chief's widow and he'll part with Bortulai's fastest sledge and teach how to save a shout for a windless day. He'll go back for the wedding if she's still choosing.
+The press comes down on a horse skull. A whole hill answers with the last neigh. He keeps the runners smooth with old yellow fat. The grooves in the cheese fit him exactly.
+- A bride wants the board set on her suitor. He offers to sit under it with her.
+- Somebody has promised good weather. The board is coming down and a cloud hangs within rope reach.
+- A cheese is rolling away calling for its mother. The youth offers half for its return.
+- He's away milking. A thief lies under the board with one hand free and offers to swear he's changed.
+Left there: a rind that shouts a warning once in the voice of a man who broke his word
+
+## The Mare Who Lets Down Red
+24 | under a belly to cut away a trailing hobble
+Arbugai | A neat old rider with a milk pail strapped to his bad knee. | He fed the blood of his wounded riders to one mare to get her over the ice. Her milk has kept him alive ever since. Bleed near her and he can draw the rest through the pail from a bowshot off. He loves the little snort she gives at a joke. Make her laugh and he'll lend a day's speed and teach how to stop a vein with a whistle. He'll ride out to find a pasture where she can bear to sleep.
+A red jet strikes a frozen lake and drills through to swimming fish. His bed rolls out between four hoof marks. He patches the pail with coins worn thin by a hundred winters of rubbing his knee.
+- She kneels for a wounded stranger. Give him the milk or trust him to her back.
+- A rider's ghost claims the first cup. The old man hasn't eaten for days.
+- Wolves are following a red trail away from camp. Turn them or see who laid it.
+- He's away cutting hay. The mare wants the hobble back on before she falls asleep.
+Left there: a pail patch that sticks fast over a cut until the next gallop
+
+## The Felt Cap on the Marmot Hill
+8 | on hands and knees to bring a windblown hat back to its peg
+Toldun | A little bald man asleep on a cushion of his own hair. | He sold locks cut from sleeping guests to their enemies. Now he spins the strength from those braids and lives on roast roots. Let him comb you and he can pull you flat by one hair in any wind. He's forgotten how frightening that is. He loves a long talk about hats. A pattern for a brim that stays put buys a warm lining and a lesson in tying a knot with numb fingers. He'll leave to fit a hat on a chief who bows.
+Under the cap a single grey hair pins a struggling eagle's shadow to the turf. The bird cannot rise an inch. He keeps his combs in hollow roots and measures winter by the length of his cushion.
+- He offers to comb the ice out of a friend's hair. His hands shake unless he sings.
+- The eagle has torn the brim. He wants a feather in payment and the bird will give a claw.
+- A bald visitor recognises his braid. It holds the roof up.
+- He's down a burrow for dinner. The wind has lifted the hill by its hair and the peg is working loose.
+Left there: his first felt lining, which lets a sleeper feel a hand reaching for their hair
+
+## The Sledge Dog's Long Supper
+28 | over a drift that falls in under a sack of meat
+Nerchei | A tall woman with a dog spoon sticking out of each boot. | She swallowed the hunger of a camp one hard winter. She kept it after the thaw and ate the people who came for it. Now she portions it out among her dogs and lives on what they bring. Finish a dish here and she'll put enough want in you to eat your hands. She loves a dog too old to chew. A soft meal for him buys a guide and a lesson in smelling food under ice. She'll go wherever he asks to be buried.
+One thin dog bites a channel through a frozen carcass and the rock beneath it without stopping for breath. She boils boots for the old one. A row of mismatched left boots waits for company.
+- A dog has swallowed a whole saddle. The owner wants the pouch before the buckle goes through.
+- She asks you to leave the last bite. The old dog can just reach it.
+- A hunter wants his hunger back. She'll let him pick the dog that loses it.
+- She's away on the trap line. The team has found a buried tent and is waiting for the word to dig.
+Left there: the old dog's gum spoon, worn so thin it can feed broth through clenched teeth
+
+## The Blue Side of the Hailstone
+17 | into a dent where a hailstone knocked a rider out of the saddle
+Sogtana | A girl in a man's riding coat tapping a blue lump with a silver nail. | She took storm sickness out of horses and put it in racing rivals. She grows strong on the panic in their sweat and eats frozen cream. Flinch at a tap and she can set your heart galloping until it tears. She likes counting the time between lightning and thunder with company. A race fairly lost earns a calm mount and a lesson in falling ahead of a kick. She'll leave when somebody beats her time across the salt lakes.
+At one tap a string of stone horses carved along the bank kicks the bank apart. A spoon stands in each year's layer of ice. She likes to check how far the cream has sunk.
+- She proposes a race on foot. Her heart has already started beating in your boots.
+- A groom wants his fear put back before he rides a killer. His horse won't come near him.
+- The hailstone is melting. Carry it uphill or let the next storm pick up what runs out.
+- She's out timing lightning. A silver nail has fallen into the cream and every spoon is tapping.
+Left there: a strip of her racing coat that takes the first fright for a horse and gives it to the rider

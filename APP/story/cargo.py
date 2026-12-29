@@ -381,7 +381,7 @@ def robbed(scene, marks, result):
     return f" {one['name']} has taken the goods from the {prey['what']}. {share} {prey['load']}{law}"
 
 
-def sell(scene, marks, item, openly):
+def sell(scene, marks, item, openly, contact=""):
     world, one, data, town = scene.world, scene.actor, item["data"], _town(scene)
     ruler = powers.ruler(world, scene.land["key"], town) if town else {}
     crew = bands.here(scene)
@@ -389,10 +389,10 @@ def sell(scene, marks, item, openly):
     if not (town or crew or market):
         return None, "(There is nobody here who buys stolen goods.)"
     crooked = "demon" in ruler.get("kind", "").lower() or bool(town and ruler["house"] == ruler["under"])
-    buyer = market["title"] if market else crew["title"] if crew else f"the {ruler['under']}"
+    buyer = contact or (market["title"] if market else crew["title"] if crew else f"the {ruler['under']}")
     roll = None
     taken = run_of(item)["town"] if "run" in data else data["stolen"]
-    if town and town == taken:
+    if not contact and town and town == taken:
         roll = mortal.staked(scene.check("Deception", danger.EASE["hard"]), "to sell the goods without being recognised")
     if (openly and not (market or crew or crooked)) or (roll and not roll["passed"]):
         standing._heat(scene, 2)
@@ -404,7 +404,7 @@ def sell(scene, marks, item, openly):
     broke = _finish(scene, marks, item, False) if "run" in data else ""
     office = powers.holds(world, scene.land["key"], town) if town else None
     rules = town and any(house.lower() in data["owner"].lower() for house in (ruler["house"], *([office[1]] if office else [])))
-    price = data["worth"] // 3 if rules else data["worth"] * 2 // 3 if crooked else data["worth"] // 2
+    price = data["worth"] * 4 // 5 if contact else data["worth"] // 3 if rules else data["worth"] * 2 // 3 if crooked else data["worth"] // 2
     price = sagas.prices(scene)(f"cargo {item['name']} {item['about']}", price)
     shares = data.get("shares") or {str(one["id"]): 1}
     total = max(bands.SHARES["boss"], sum(shares.values())) if data.get("shares") else 1

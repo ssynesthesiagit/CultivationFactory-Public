@@ -723,3 +723,63 @@ On the slate a line of kneeling pupils stretches round the desert. Each time the
 - A silent pupil climbs out of the slate and tries to put his name back.
 - The old man's sleeve wipes out a whole row and the sky turns white above the wells.
 Left there: to erase one stroke of wet ink with a strand of hair
+
+## The Stool Facing the Wall
+38 | down a hole punched by a dropped water jar through a crust of salt
+Yarbeki | A narrow woman sitting with her nose against the wall of a round room. | She sat in the odd seat the builders of the Still Sea left facing the wall. She learnt to keep a whole caravan still and eat the motion it would have made. Dulsar brings dates to keep her jaws busy. Knock on the slab and she'll stop your blood between beats. She loves hearing well songs sung wrong so she can correct them. A verse about a new well earns a day's water and a lesson in walking without a jar sloshing. She'll rise if the egg below taps back.
+A shattered jar hangs above a floor of warm stone. Even the water stands in sharp pieces. She has worn a nose hole through a handspan of wall. Date pits fill the old one lower down.
+- A drop is just touching a dying man's lip. He needs the next one too.
+- A tap comes from below. She wants an ear laid to the floor before she risks a reply.
+- A guide offers a new verse. It gives the way to a well his sister has hidden from raiders.
+- She's out stretching her legs. The caravan is moving again all at once and the only exit is straight up.
+Left there: a date pit from the wall that holds the last drop in a torn skin until someone knocks
+
+## The Date Ladder in the Dry Well
+14 | down a ladder to fetch a scarf snagged on a rung
+Dulsar | A laughing man climbing down a date palm growing head first into a well. | He hung thieves by the ankles for a water seller. Now he feeds on the rush of blood to the head and sends the best dates to Yarbeki. Look up with your mouth open and he'll tip you over and shake out your teeth. He loves riddles about wells. A whole evening can go on one. Stump him for a bunch of dates and a lesson in climbing loose sand from below. He'll move when the roots reach a cloud.
+A camel hangs upside down by one tail hair. A date falls up past its nose hard enough to punch through the bucket. He ties his soup lid down with old scarves. His spoons all have wrist loops.
+- A thief has swallowed a water token. The seller wants him shaken before the next draw.
+- The camel is chewing the root that holds the ladder. Feed it your scarf or cut it loose.
+- A cloud has caught on a thorn. He wants help hauling it down while the fields wait for rain.
+- He's off delivering dates. The bucket comes up full of teeth and somebody below wants it lowered again.
+Left there: a spoon on a wrist loop that will carry water uphill even when the hand goes limp
+
+## The Wax Wife's Work Tent
+31 | through a split in a tent while chasing a runaway plug of ear wax
+Kemrit | A woman with a small hot knife carving a second woman out of yellow wax. | She pulled the plugs from a sleeping caravan to get back the voice of her dead wife out of the screaming bones. She eats the answers people gave in their sleep. Speak your home name and she'll pour you into the figure down to your last toe. She loves her wife's dreadful puns. Bring one in the right accent for a pair of safe plugs. She can teach two people to talk by squeezing wrists. She'll leave when the figure laughs first.
+A scream strips the paint off a shield outside. Inside a shaving of wax stops it dead at the seam. Two cups stand by the bed. One has a wick and takes all night to drink.
+- The figure mouths a warning. Take out a plug to hear it or offer a wrist.
+- A survivor wants his answer cut out of the face. It's the part that smiles.
+- The tent is tearing. The only wax soft enough to seal it is holding a wedding ring.
+- She's gone to gather voices. The figure has melted free of its chair and asks for a light.
+Left there: a pair of plugs in a ring box that lets the wearer hear one chosen laugh through any noise
+
+## A Saucer for the Noon Shadow
+9 | under a low rock to share shade with a panting sand cat
+Orzali | A bony fellow holding a saucer under the tip of a cat's tail. | He sold the shade off his porters at noon. He drinks what drips off it and eats the mice his cat leaves whole. Stand between him and the sun and he'll peel your shadow off from the feet up. He's mad about cats and quite happy to spend the hot hours discussing whiskers. A cure for bald tails buys a patch of shade and a lesson in pouring it from hand to hand. He'll follow the cat when it finds a cooler lap.
+A thumb of black liquid runs out of the saucer and freezes a lizard solid in the noon sun. The rock is furred underneath with lost whiskers. He glues them up by length with date gum.
+- The cat is sitting on a porter's shade. The man wants it back before the next rise.
+- A trader offers a silver bowl for the saucer. The cat can see another cat in it.
+- The last mouse has thawed out and run off with a black drop on its back. Catch it before it reaches the water skin.
+- He's out hunting mice. The cat is trying out your lap and the rock is getting hot.
+Left there: a whisker set in gum that goes stiff in the direction of the nearest shade big enough for one
+
+## The Wool Bale with a Pulse
+22 | between layers of wool to get a bleating lamb out
+Sefrun | A red faced wool buyer with a bone spindle through his belt. | He bought the coats off freezing men for the warmth their bodies made fighting the cold. He spins it into yarn and sucks the ends when hungry. Shiver and he'll wind you down to a cold bundle of sticks. He loves the feel of a new weave against his cheek. For a span of cloth he can't name he'll warm a whole tent and teach how to spin in gloves. He'll leave for the shearing of a sheep born with two coats.
+The bale heaves. Frost runs a hundred paces across the sand at each rise. A kettle boils in the middle of it. He has knitted handles on every cup since the year his fingers stuck.
+- A drover wants a blanket cut from the middle. A mittened hand is waving under the top layer.
+- The lamb has two coats. The buyer wants the outer one and the ewe is coming at a run.
+- He offers a hot thread for the night. The far end leads into a stranger's bed.
+- He's down at the pens. The spindle has caught a loose sleeve and the bale is winding itself tighter.
+Left there: a mitten with one hot finger that can thaw a frozen lock at the cost of a very cold elbow
+
+## The Tent Peg Under the Lake
+19 | across hard white ground where a mirage has hidden a guy rope
+Beshka | A woman in blue spectacles hammering a peg into the sky above her head. | She pinned a false lake over a salt flat to lead an army astray. She feeds on the thirst men remember after a drink. Drain a cup and she can have you crawling after water with your belly full to bursting. She likes drawing coastlines in spilled tea. Give her a true account of a tide and she'll take down a mile of glare and teach how to tell false water by its edge. She'll go to sea if it tastes worse than her well.
+A whole lake tips as the peg goes in. The glare sets fire to a line of abandoned shields. She has made spare lenses from their melted glass studs. Her tea tray has little headlands worn into the rim.
+- Soldiers still circle the far shore. She offers to let them see the well if you stand guard.
+- A real duck has landed overhead. A hunter wants it brought down without puncturing the lake.
+- She asks you to compare two cups. The glasses make them look equally full.
+- She's off tasting brine. A rope has snapped and the burning edge of the lake is heading for a camp.
+Left there: one blue lens that shows where thirsty men last turned aside and makes real water look like dust

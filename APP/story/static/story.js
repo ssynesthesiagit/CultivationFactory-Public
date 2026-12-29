@@ -1572,7 +1572,7 @@ function journal() {
     const of = kind => view.known.filter(one => one.kind === kind && !carried.has(one.id) && match(one));
     const note = one => one.state || where(one);
     list.replaceChildren(...[
-      group("Things that stuck in my mind", view.memories.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name + " · "), one.about))),
+      group("Things that stuck in my mind", view.memories.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
       ...view.journal ? cultivation(match) : [],
       group("What you found", view.country.findings.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
       group("Old stones", view.country.stones.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name + ", " + one.land), el("p", {}, one.about)))),

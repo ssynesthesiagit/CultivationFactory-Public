@@ -1884,3 +1884,63 @@ Beyond the spout an old woman sits on a rush mat. Below her the whole Empire sta
 - The messenger's horse can move inside the falling water. He offers a palace appointment for a stream wide enough to ride through.
 - Lai feels the next beat coming. She begs for help pulling the messenger clear of the horse's descending hoof.
 Left there: to take a pulse through a sleeve by watching a loose thread
+
+## The Mulberries in Parade Order
+37 | through a gap a stray ox has eaten in a hedge
+Duan Chouhe | A broad old man with a little red flag tucked behind one ear. | He took his starving army into his lungs to get it past a siege. He ate the rear guard on the way. The rest live on his breath and he lives on pig blood. Run and he blows out enough horse to ride you down. He loves an argument about roads. For a whole evening over a good map he'll give safe passage through a battle and teach how to breathe for a drowning friend. Mi Zaoqing sends maps. He'll march when one shows a way home for the dead.
+At a cough ten thousand boot heels come down in the mud between the trees. Each print goes through a brick. His shirts have little doors sewn over the chest. A pot of glue stands ready for repairs to the maps.
+- A scout slips out and begs for a horse. His orders say to burn the village ahead.
+- The general offers to carry a sick friend inside. The men have smelt the fever and vote against it.
+- A drum starts up in camp. His mouth is full of soup. Give the order yourself or let him swallow.
+- He's away at drill. A deserter has pinned his flag to a rabbit and the whole wood is closing in.
+Left there: his cracked field glass, through which a man can see who will break ranks first
+
+## Where the Pears Wear Paper
+14 | up a ditch to put a fallen nest back
+Mi Zaoqing | A round woman with ink up both arms and a pear in her sleeve. | She wrote death warrants by the sheet. Now she grows fat on the years left over when the wrong man died. She wraps each pear in a warrant. Bite one and she can cross off as much of your life as she pleases. She loves drawing little boats for Duan Chouhe. Bring the true age of a condemned man and she'll mend a failing eye and show how to read ink under fresh ink. She'll go if the court starts using her old stamp again.
+A split pear lies on the step. In the wet patch a bamboo shoot grows tall and dies before the juice dries. She saves the wrappers for winter drawers. The oldest pair has seven knees.
+- A live man wants his pear picked before the birds get it. His brother asks for half.
+- She needs a witness to open a wrapper. The witness must put a thumb where the seal was.
+- A bird has eaten a magistrate's last month. Catch it alive or let it fly to the court.
+- She's out counting graves. A frost is coming. There is cloth enough for one row.
+Left there: a sleeve of warrant paper that takes a perfect copy of a seal at the cost of a birthday
+
+## The Kitchen up the Boat Step
+26 | under a round lintel exposed when a sand bank slips
+Lou Qianbi | A cook with bare heels and a row of fishhooks through her cap. | She boiled the ghosts out of a wreck for a dealer and kept the finest voices to season her rice. Her stove sits in a round shore house of the people who put away the sea. Answer a voice from the pot and she can skim yours off too. She dotes on bad singing. A tune she can't carry buys a night's shelter and a lesson in finding fresh water by humming against stone. She'll leave to hear a choir of the men she sold.
+A ladder leads from the old boat step to a red stove. One whistle from the kettle cracks the dune to the bottom. She hangs cups by pitch. The chipped ones hold salt scraped from the lintel.
+- A voice offers directions out if given the ladle. The cook says it steered the wreck.
+- She wants a bass for a duet. A guest's missing voice would do.
+- The sea comes an inch up the step with each note. A singer in the pot is nearly through his song.
+- She's away digging clams out of stone. The lid is dancing and someone inside knows your nickname.
+Left there: her first tasting spoon, which lets a mute friend speak while the holder goes dumb
+
+## A Furrow Through the Kiln
+19 | after a lame buffalo that has slipped its yoke
+Yan Gengzhu | A stooped farmer in a fine blue coat with the back cut out. | He worked debtors to death firing roof tiles. He draws the last pull of their backs through his plough and eats millet off the land he broke with it. Take the handles and he can hitch your spine in place of the beam. He still loves the first straight furrow. A day spent arguing the price of straw buys a tile that keeps hail off and a lesson in lifting with another man's bones. He'll leave if his old gang gets paid.
+The plough has gone clean through a brick kiln. The last few yards run through solid iron slag. A hundred worn collars hang by size. He uses the softest to sit on.
+- A back calls out for rest halfway across. Lift the share and the roof above it will fall.
+- A creditor offers the gang its wages in tiles. Somebody has to carry them.
+- The buffalo has lain down in the straight line. The farmer will turn once for a better reason than pity.
+- He's gone for seed. The plough is coming home alone through the bed where a tramp lies sick.
+Left there: a piece of his blue coat that takes a day's strain off the back and puts it on again at dawn
+
+## The Two Chairs Facing the Grease Pan
+31 | through reeds to return a pair of chopsticks floating side by side
+Wu Shaotong and Fei Xianlu | A thin husband and a fat wife scraping brown crumbs off each other's chins. | They used to sell pardons. Each night they fry up each other's sins and eat them. The worse the deed the stronger the eater grows. They've started hurting passersby to keep each other well. Tell a lie at table and they'll fry your tongue in your mouth. They love guessing how strangers met. A true account buys a pardon from a vengeful ghost and a lesson in tasting guilt on a cup. They'll go together if either can get through a day without feeding the other.
+A drop of grease spits into the pond. Every fish comes up cooked on one side. Their chairs have worn two pits in the flags. He levels hers with the lids of old seal boxes.
+- He has spent the day in bed. She asks you to pick a fight with him before she grows too weak to stand.
+- A wronged man comes for his money. They offer him a seat and a hot fork.
+- She slips her helping to the dog. He asks why it has begun to speak with her father's voice.
+- They're out walking. Their supper is catching fire and the smoke knows what you did last winter.
+Left there: the little pan they took on their honeymoon, which fries the lie out of a written confession and burns up the names
+
+## The Foot Warmer in the Lotus Stubble
+9 | down a rat hole when the dry crust of a pond gives way
+Qiao Renshu | A sleepy man with a long white braid wound round a clay pot. | He took the chill from fever wards and sold it to ice houses until he found he could live on the heat he stole as well. He eats lotus flour between patients. Put cold feet on his pot and he'll take all the warmth up to the heart. He's fond of riddles and will sit up till dawn. A better ending to his favourite one earns a fever cure and a lesson in moving heat between toes. He'll move when the pond fills again.
+An iron rake touches the pot. Its teeth glow white while frost climbs the handle. He keeps a sock for every size of foot. The little ones go over the spout when he wants a nap.
+- A patient begs for another turn. His breath already makes snow.
+- The pot has cracked. Bind it with the braid or carry it out past the sleepers.
+- A dealer wants the winter stored here. The first jar has a hospital mark.
+- He's gone for roots. A thaw has started above the hole and the only dry seat is the pot.
+Left there: a braid end that keeps one bandage cool as long as the wearer can bear a hot ear

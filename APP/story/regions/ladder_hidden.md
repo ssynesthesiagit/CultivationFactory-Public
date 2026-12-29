@@ -1524,3 +1524,63 @@ At every in-breath the mountain eats whatever lies on this table. In the grain o
 - A delegation of kings brings a thousand willing cooks and demands that the palaces be lifted first.
 - The table has tipped towards the mouth and Shou needs both hands to keep the silver ladder from sliding in.
 Left there: to slide a dish beneath a load without spilling a grain
+
+## The Pantry Behind the Ceiling Leak
+29 | up a falling trickle to put a basin under it
+Aunt Plumbline | A square woman walking sideways with a soup bowl tucked under her chin. | She found the white curd of the Houses on Six Floors and painted a prison with it. Men fell for weeks. She learnt to live on the pull in their bellies. She still has a taste for leek soup. Drop a crumb and she'll turn the whole mountain under you to catch it. Uncle Cotter sends her leeks. Bring their green ends alive and she'll spare a pot of curd and teach how to land on a wall. She'll move for a window that looks straight down into Guaya.
+A boulder falls past the door six times. Each time it comes from a different side. The soup stays level. She has worn a footpath round the rim of the room fetching salt from the driest corner.
+- A falling man has nearly reached his bowl. Catch him or let him take the soup to the others.
+- The curd has run under the door. The goats outside are starting up the cliff feet first.
+- She wants a window knocked through. A tenant on the far side wants his floor left alone.
+- She's away picking leeks. A basin is filling on the ceiling and the weight is drawing the whole shelf up.
+Left there: her chipped soup bowl, which shows which way a body will fall when the door opens
+
+## The Nail That Pays Rent
+15 | under a stair to drive back a nail that caught a coat
+Uncle Cotter | A thin man holding the flat of his head against a beam. | Once he took rent in finger bones from climbers too poor to pay. Now he lives on the grip left in them and grows leeks in the dust for Aunt Plumbline. Tug a nail loose and he'll hang your weight on one knuckle till it gives. He likes hearing what rooms go for these days. A lease with a thumb mark buys a foothold anywhere and a lesson in testing a rung with a sleeve. He'll go if anyone offers him a room at ground level for life.
+One nail holds up a whole empty lodging house. Two stone fingers walk out of the wood and push it home. His pillow has a square hole in it. The nail is longer every winter.
+- A climber recognises his finger and wants it back. The house has guests tonight.
+- Someone has paid for a rung that hasn't grown yet. The old man asks to borrow a hand.
+- A rent collector offers a ground floor room. The lease says which floor at dusk.
+- He's out spreading dust. The beam is sinking and there's a head shaped dent at exactly the right height.
+Left there: his oldest bent nail, which gives one good handhold in smooth stone and will only come out with a tooth
+
+## The Blind Hole with a Nose In It
+36 | behind a wet handkerchief sucked through a crack at evening
+Sister Shale | A woman with two white plugs in her nose plucking a hen on her lap. | She turned a blind lodging into a mouth by drawing breath through the sleeping tenants. She eats their dreams with her eggs. Snore once and she can draw your lungs inside out. She'll sit all evening talking about the smell of pears. A pear that smells of her old yard buys a dreamless night and a lesson in breathing against the mountain. If she ever smells the sea down here she'll follow it all the way out.
+At the in-breath a feather goes through an iron door point first. The hen keeps laying. The bed legs sit in jars of honey to hold them down. A century of feathers plugs the cracks round the jars.
+- A tenant is dreaming of fire and the eggs are cooking. Wake him or take the hot clutch away.
+- She offers to draw a nightmare out of a friend. She wants to keep the good part too.
+- A plug has come loose. The hen has it under one foot and knows the price of grain.
+- She's out sniffing the dawn wind. A whole dormitory is sliding towards the bed and one sleeper has begun to snore.
+Left there: a feather she pulled from the far side of the door that points to the nearest pocket of good air
+
+## The Glove Drying on the Icefall
+10 | into the thumb of a great glove while sheltering from falling ice
+Half a Mitt | A red little fellow sitting in a nest of wool with one enormous hand. | He took the warm hands off dead guides to grow that one. He feeds it butter and his own frostbitten skin. Shake hands and he'll squeeze out every warm memory you have. He misses playing finger games for beans. Beat him with your hand behind your back and he'll share his fire and teach how to feel a rope fray under ice. He'll come down when he can button his good shirt without help.
+A handprint goes right through the icefall. Five streams run out over the cuff. His good shirt has a brass dish for a button. Smaller ones serve for plates.
+- A guide's widow asks for one last handshake. She has tied a rope round her waist.
+- He wants to play for the use of your thumb. A bean under his nail is calling out his moves.
+- The cuff is freezing shut. A good tug would free it and loose the water above.
+- He's away for butter. The hand has come home by itself and wants help taking off a ring.
+Left there: a wool finger stall that remembers the last knot its dead owner tied and slowly ties it again
+
+## The Candle End in the Goat Track
+25 | off a ledge onto a shelf of wax when a foothold breaks
+Tallow Ren | A cheerful woman shaving curls from a lump of yellow fat. | She made lamps from the fat of men lost on the climb. She can live a month on an inch of their light. Blow one out and she'll draw a wick up through your neck to replace it. Her great pleasure is a shadow play on the cliff opposite. Make a goat climb down backwards in shadow and she'll light your road and show how to cut a shadow free of its heel. She'll cross the gorge to meet the hand that sometimes waves back.
+One candle throws the shadow of a goat across the gorge. Where the horns touch, a bridge breaks in two. Her snuffer hangs on a fishing pole. Melted steps have old boot soles set in them for grip.
+- A man wants his own lamp put out before his family sees him on the wall. He offers his bootlaces for wicks.
+- The hand across the gorge is waving a warning. She wants a bigger flame to read it by.
+- A goat is licking the steps away. Its shadow is halfway down the bridge.
+- She's out looking for bodies. The dawn wind is coming and there is one snuffer for forty lights.
+Left there: a finger of yellow wax that throws a solid shadow until the light reaches the nail
+
+## The Pocket Orchard in the Sling
+18 | along a fallen fruit cord while returning an apple to its basket
+Double Apron | A very old porter wearing one apron in front and one behind. | He carried sick miners up for air and sold their last good breaths to men going higher. Now he feeds those breaths to six apple trees hanging under the road. He eats windfalls. Ask him for a lift and he'll take a breath for every step. He's proud of his grafts. A cutting that fruits in shade buys two full lungs and a lesson in packing air in a skin. He'll go up to plant a tree on his first employer's roof if it ever bears gold.
+Six trees laden with fruit hang from one apron string. At dawn the mountain blows a loaded cart over them without stirring a leaf. He has sewn little pockets for the roots where they rub his hips.
+- A miner's wife hears him whistling in an apple. Pick it now or wait for the tune to finish.
+- A golden patch is spreading over a fruit. The porter wants you to bite through and check for brass.
+- A buyer is choking. He has air enough for a week in his pack and won't break the seal.
+- He's away pruning the far side. The string is sawing into the road and someone above is sawing back.
+Left there: a dried apple ring that gives one breath at any height in a dead miner's voice

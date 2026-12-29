@@ -320,3 +320,43 @@ Does: Each blow on either half falls with equal force on the corresponding spot 
 Asks: Cool both faces with water from a horse trough before work. A smith who cooled just his own side found the other branded across his belly.
 Keeps: The apprentice offers a new set of shoes to help break an iron clasp inside a horsehair bridle. The captain wants the bridle whole for his mare's hearing tomorrow.
 odd
+
+## The Tallow Race
+Sixty Wheels | open | 2 | back along the ruts to the ring of churn stones
+See: White pats leap in a pan. A greasy man holds a cart wheel upright in front of the spout.
+Does: Melt a pea of the old wind butter in the pan. A steady gale blows out of the spout for a hundred breaths wherever you turn it.
+Asks: Clear the smoke hole first. A driver left it plugged and the wind came out through his ears.
+Keeps: Oyun spins wheels to find a bad bearing by ear. She pays for help stopping one that has got away with her coat.
+odd
+
+## The Seven Finger Comb
+Thousand Poles | open | 2 | past the hanks of hair to the warm stone sockets
+See: A fence of pink horn grows across the grass as two women rasp bits of antler together. A stallion trots along the other side.
+Does: Scrape horn on horn to draw the growing tip after you. Two equal scrapes fork the fence. It sets hard when the scraping stops.
+Asks: Leave the tips clear of your boots. A thief wore horn heels and had to be sawn out up to his hips.
+Keeps: Saran grows a pen round disputed horses. Someone behind the hill has just begun a louder scrape.
+odd
+
+## The Tea Catcher's Bow
+Tea Gate | open | 3 | along the chalk to the willow butts
+See: A horn bow big enough for six hangs over the chalk. A little bale of tea comes skimming backwards over the grass.
+Does: Draw the bow a second time to fetch its barbed shaft straight back with whatever it caught. Pluck the string first to hear where it lies.
+Asks: Wrap the drawing hand in hide. The sinew took a stripe of skin from a man who used felt.
+Keeps: Old Batu fetches missed bricks before the rain. His shaft is ringing inside a tax wagon already halfway up the hill.
+odd
+
+## The Dog at the Soup Hole
+Black Kettles' Fires | wood | 4 | through the turf fold to the kennel facing north
+See: A wolf sleeps with its jaws propped apart by a ladle. Steam comes out between its teeth. A cook dips in a long spoon.
+Does: Slip a hand past the teeth to feel the den at the other end. Rub soot on the floor there and the same mark comes up on the grass above the hidden den.
+Asks: Give the other wolf a joint first. A cook gave it a bare stick and draws his pay with his left hand now.
+Keeps: Erke tastes soup at the far camp this way. Someone there has started cooking with her missing ladle.
+leads
+
+## The Eagle's Black Pony
+Sky Eagle | stone | 2 | down to the shale yard under the hood racks
+See: A pony grazes by a lamp. Its shadow pulls a stuffed fox up the hill at a fine gallop.
+Does: Buckle the ground collar round the shadow's neck. Each lamp lit throws another team pulling the same load away from its own light until put out.
+Asks: Feed the pony for every team. A handler fed it once for six and his legs gave out halfway home.
+Keeps: Temur trains young eagles on the fox. He needs someone to turn the lamps before the fox goes over a real den.
+odd

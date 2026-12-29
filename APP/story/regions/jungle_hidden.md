@@ -723,3 +723,63 @@ A paved road runs under the river. Along it live crocodiles pass letters from ja
 - The letter names the men who planned the killing. One of them has a boat hook down through the paving.
 - A crocodile refuses the letter until its mate comes back. The mate is carrying a peace offer upriver against the current.
 Left there: to seal a letter against river water with a fold of bark
+
+## The Spoon Stuck Under the Valley
+35 | down a cook's old footholds to fetch a rolling lime
+Talumai | A wide woman sitting astride a spoon handle as thick as a tree. | She learnt to turn her Furnace Wheel on the warm floor of a kitchen from the Years of the Common Pot. She ate the hunger of flood refugees until they forgot to eat at all. Now she lives on their ghosts' second helpings. Lick the spoon and she'll burn through every meal you've put by in your flesh. She loves a lime fight with Ravuni. A basket buys a feast and a lesson in stopping the Furnace mid bite. She'll leave when the floor cools enough to walk barefoot.
+A drop of oil hits the red flecked stone. The flash cooks fruit on trees high above the hole. Her sandals are stacks of old chopping boards. She sleeps with both feet in the pickle tub.
+- A ghost wants a third helping to take home. The cook knows how many mouths that will wake.
+- A lime has lodged under the spoon. Pry it up and a flood of hot oil will run into the lower kitchen.
+- She challenges you to hit her with a lime. A missed shot will land among sleeping beasts.
+- She's away gathering fruit. A hand under the floor keeps passing up a clean plate and the rice is nearly gone.
+Left there: a chip of spoon that browns one side of a meal while the other side stays cold enough to hold
+
+## The Tiger's Washing Stone
+17 | through wet reeds to untie a striped shirt caught on a branch
+Ravuni | A man with round yellow eyes beating a shirt against a stone. His tail is soapy. | He danced the grief out of mourners with his Water Wheel and sold it to hunters to bait tiger spirits. One took him for a fellow mourner and never went home. They live on fish and the grief in wet clothes. Wring out a shirt and he'll fill your chest with the river. Talumai makes him laugh. A joke she hasn't heard buys a ferry ride and a lesson in ending a mourning dance. He'll leave to take the tiger's bones back when it dies.
+Two wet shirts twist together. A great bend of river twists with them and throws up a boat. There are claw holes in the soap shelf. The smaller cakes are threaded on a cord for paws.
+- The tiger wants its stripes washed out for a visit to town. A hunter is watching the reeds.
+- A widow asks for just enough grief back to finish a song. Her shirt is at the bottom of the pile.
+- A boatman offers to ferry you clear if you help him turn the bend back first.
+- They're away fishing. An empty shirt is dancing itself into deep water with a guest cord round one cuff.
+Left there: a cake of paw soap that washes a scent downstream for a mile and leaves the user smelling of fish
+
+## The Post the Elephants Walk Round
+28 | between the feet of a herd that parts for a lame cow
+Kopala | A lean porter with a wooden post growing out of his shoulder. | He held a bridge with his Root Wheel and charged the fleeing bank a foot of ground for each life saved. He still eats the strength in those lost steps. Lean on him and he'll root your feet so deep the flood can take the rest. He loves the old cow who scratches against him. Rub the place she can't reach for a strip of bridge rope and a lesson in letting go with one heel. He'll walk when she needs carrying.
+The herd pushes against the post for sport. The hill slides a yard and the post stays put. His lunch hangs on a long loop of rope. The cow has learnt to pull it up when the water rises.
+- A man wants his last step back to cross a gap. The post is standing on it.
+- The cow lies down. The herd makes room for a litter and the porter asks who will take the bridge.
+- A flood is bringing a house sideways. Brace it against the post or cut a path through the herd.
+- He's out walking the cow in the shallows. The empty post hole has caught a boat by the nose and is pulling it under.
+Left there: a loop of his lunch rope that holds one end steady in a flood until the holder lifts a heel
+
+## The Bird That Calls the Wrong Bank
+12 | along a branch to put a fallen egg back in a fork
+Meluki | A Vanara woman with a red throat pouch and a nest in the crook of her tail. | She turned her Throat Wheel with a fleet's rowing song and sang half the boats onto rocks for a share of the cargo. She feeds on the breath the drowned draw when her bird calls. Sing along and she'll keep you breathing in till a rib goes. She loves tales told in signs and can watch all night. A story the bird can follow earns a warning call and a lesson in passing orders with the jaw shut. She'll go where it flies on its first quiet morning.
+A chick gives a little cough. Every paddle on the river below snaps back against its owner's teeth. She has lined the nest with bits of sail. There are ear pads sewn into the sleeping end of her tail.
+- A crew below is rowing for rocks. The chick knows the call to turn and wants the egg cracked first.
+- She asks you to mime a shipwreck. A ghost in the nest keeps correcting your hands.
+- A boat is coming to buy the bird. The mother has just landed on your shoulder.
+- She's gone for fruit. The chick is copying a drowning man's cries and one cry keeps coming after its beak shuts.
+Left there: a split eggshell that carries a whispered order to the far bank once and breaks against the hearer's cheek
+
+## The Patient in the Crocodile's Smile
+24 | across a sandbar to pull a thorn from a very still green foot
+Dhanori | A grey haired healer sitting between the open jaws of a crocodile. | Her Heart Wheel let her feel a fever through a carrying pole. She passed fevers into healthy neighbours and took payment at both doors. Now she eats the heat of a sick river beast and sleeps against its tongue. Offer a wrist and she'll give you its whole illness to see what survives. She loves arguments about fees. A fair division of one copper buys a cure and a lesson in following a pulse through wood. She'll leave if the beast ever closes its mouth in sleep.
+A pulse runs through the sand. Trees on both banks shake ripe fruit loose with every beat. She props the jaw with stacks of old fee boards. The numbers have worn off on her back.
+- A neighbour comes for his money. She says he can have it if he takes his fever too.
+- The beast wants the thorn left in. It points with one eye to the hollow where her head goes.
+- A boatload of sick men asks her price. Each has brought a healthy friend.
+- She's out gathering bark. The beast is falling asleep and a board under its back tooth is splitting.
+Left there: a short piece of carrying pole that tells which end of a litter hurts more by beating against the palm
+
+## The Cat Tracks on the Underside of Leaves
+20 | up a leaning trunk to rescue a scout who won't look down
+Pattalu | A cross eyed hunter stitching two broad leaves into a roof. | He trained his Eye Wheel to find a stalking cat and sold sightings to villages miles apart. He fed on the fright until the same cat grew teeth in every village. Now he lives on smoked fish beside its ghost. Point at a print and he'll put the paw that made it on your throat. He loves finding mistakes in drawings. One good puzzle buys a safe trail and a lesson in looking twice without feeding a fear. He'll go to see the first track with six toes.
+A paw dents the underside of a leaf. Above it four deep furrows open all the way up a cliff. He sleeps under two roofs with the prints facing each other. Fish bones pin the edges shut.
+- The scout has drawn six toes. He wants the drawing eaten before the hunter sees it.
+- The ghost is licking a paw caught between the roofs. Lift a leaf and the village below will see it.
+- A second scout swears the trail goes the other way. The two offer a reward for taking sides.
+- He's out checking prints. A wet paw is feeling along the stitches and the only loose pin is under its pad.
+Left there: a leaf sewn shut round a print that draws a hunting cat one turning off the trail each time it opens

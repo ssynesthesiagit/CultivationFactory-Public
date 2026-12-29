@@ -320,3 +320,43 @@ Does: The post takes any length of rope without resistance. At the first pull ou
 Asks: Feed in a short tail of loose hemp last. A rigger forgot and the iron hook on his rope came back through his jaw.
 Keeps: A wreck buyer needs a line across a gap before the stern sinks. He offers whatever the first person across can carry out.
 odd
+
+## The Long Way to Breakfast
+Net Haven | sand | 2 | past the rescue sheds to the red plough
+See: A cook runs beside a breakfast fire that is moving out to sea. On the blade of a great plough a whale has a rough patch on its back.
+Does: Lean the blade into wet sand. The beach and all it bears run that way at walking pace until the blade stands upright. A hook through the eye will turn it.
+Asks: Grease the eye first. A cook fought a dry hook all the way out and left the skin of both hands on it.
+Keeps: Pela takes hot breakfast out to crews too tired to row. A sleeping rescue party is going out with her and the tide is turning.
+odd
+
+## The Second Mast
+Toll Island | sea | 3 | dive below the line of painted toll floats
+See: A sail bellies out under water. On the surface a man holds up a rag and counts how long it pulls.
+Does: Haul on the lower sheet to trim the wind above. It blows with the current as far ahead as the spread of the sail and stops where the cloth folds.
+Asks: Ease the sheet before tying off. A guard tied a wet loop round his waist and the rope marks meet over his spine.
+Keeps: Mako measures the speed a captain paid for with a scrap of shirt. A vessel with no mast at all has just outrun him.
+odd
+
+## The Sacks Speak
+Kindly Bay | stone | 2 | up to the green shell booths over the prize beach
+See: A buyer holds a spoon over a red flame. Four black lines form on it. There are only two lamps on the counter.
+Does: Light the pilot lamp. Each burning wick fed from the same fish carries every sound the others hear. Cup the flame to hear the talk at the hidden lamps.
+Asks: Feed the wick a drop from your own share. A buyer skimmed the pan and still hears the auction whenever he shuts his eyes.
+Keeps: Sula listens for what the crews can afford to buy back. She will split the saving with anyone who knows the fourth voice.
+shows
+
+## The Sisters' Buttonhole
+Split Cape | sea | 4 | round the split to the shallow coral stair
+See: A brown hand in a jar of brine has a scar like a buttonhole. Through the matching loop in the reef a woman threads a towline.
+Does: Ease the scar open and the old join in the coral parts to the same depth. Draw the blade out and both close fast round whatever is left between.
+Asks: Keep a wedge in the seam until the last hand is clear. A mate left a thumb there that still feels each passing keel.
+Keeps: Iri tests new captains by making them thread the gap against the tide. Someone has tied a bell to the line on the far side.
+odd
+
+## The Whale's Pocket
+Hook Roads | sand | 3 | along the stranded beach to the red blade with two handles
+See: A patch of sand creeps up a wreck's side. Brass buttons come over the rail in a little wave and tumble into a sieve.
+Does: Tip the blade back towards shore. The wet beach runs home carrying the bottom layer of loose wreckage with it. Set the blade upright to read each layer before the next comes in.
+Asks: Put a pad under the handles. A diver took the kick in his jaw and his teeth still grate when sand moves.
+Keeps: Lio sifts the captains' pockets for letters before the iron sale. Today the same sealed order has turned up on six different bodies.
+shows

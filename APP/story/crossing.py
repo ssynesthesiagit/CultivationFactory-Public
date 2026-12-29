@@ -7,7 +7,7 @@ What the way is like stands in ``regions/*.json`` under "crossings", and what pe
 """
 from __future__ import annotations
 
-from . import dead, atlas, cargo, forbidden, great, groves, jungle, lanes, meets, mortal, pace, powers, roads, sagas, springs, standing, tongues, veins, walking, walls, wilds
+from . import dead, atlas, cargo, forbidden, great, groves, jungle, lanes, meets, mortal, pace, powers, roads, sagas, springs, standing, tongues, veins, walking, walls, webs, wilds
 from .world import DAY, HOUR, clock_label, listed
 
 ELSEWHERE = "THE OTHER LANDS: {ways}. Whoever wants to go says so, and then the game takes them there."
@@ -120,7 +120,7 @@ def travels(scene, marks: list[dict], title: str) -> str:
     world, one, land, leaves = scene.world, scene.actor, scene.land, atlas.where(scene)
     if scene.leads or not (town := (_towns(scene) | wilds.camps(scene) | _visits(scene)).get(title)):
         return ""
-    if powers.shut(world, land["key"], title):
+    if powers.shut(world, land["key"], title) and not webs.kept(one).get("pass"):
         return f"(The way into {title} is shut. They have not set out.)"
     if jungle.barred(scene, title):
         return jungle.BACK
@@ -166,13 +166,18 @@ def arrive(scene, marks, town, leaves, far, by, how):
         pace.begins(scene, {})
         met = dead.meets(scene, 5, 20) if land["key"] == "desert" and mortal.chance.random() < .5 else ""
         return f"({who} reached {title} after {atlas.label(far)}. {place['about']} It is {clock_label(world.now)}. {met})"
-    if late := walls.shut(wall, world.now):
+    shut = walls.shut(wall, world.now)
+    if late := shut and not webs.kept(scene.actor).get("pass"):
         eyes = walls.late(scene, marks, wall)
         pace.begins(scene, {})
     else:
+        if shut:
+            how += " Their contact gets them through the barred gate."
         eyes = walls.enters(scene, town)
         walls.pays(scene, marks, wall)
         scene.on_go(marks, place["name"])
+        if shut or powers.shut(world, land["key"], title):
+            webs.kept(scene.actor).pop("pass", None)
         world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
     return TRAVELS.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves, by=by, days=atlas.label(far), how=how, when=clock_label(world.now),
                           sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else cargo.entry(scene) or pace.wakes(scene, marks))
@@ -183,7 +188,8 @@ def go(scene, marks: list[dict], title: str) -> str:
     world, one, way, leaves = scene.world, scene.actor, every(scene)[title], scene.land
     bank = ""
     destination = mortal.region(way["to"])["map"]["town"]
-    if powers.shut(world, way["to"], destination):
+    closed = powers.shut(world, way["to"], destination)
+    if closed and not webs.kept(one).get("pass"):
         return f"(The way into {destination} is shut. They have not set out.)"
     if way["to"] == "jungle":
         if any(jungle.guest(each) and not each["data"].get("cord") for each in scene.living):
@@ -215,6 +221,8 @@ def go(scene, marks: list[dict], title: str) -> str:
     world.happened(f"{who} left for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
     scene.party["data"]["ashore"] = scene.lines[-1]["id"]
     scene.on_go(marks, start["name"])
+    if closed:
+        webs.kept(one).pop("pass", None)
     tongues.elapsed(scene)
     world.happened(f"{who} arrived from {leaves['name']}.", place=start["id"], region=land["key"], reach="town", about=scene.ids)
     if "desert" in (leaves["key"], land["key"]):

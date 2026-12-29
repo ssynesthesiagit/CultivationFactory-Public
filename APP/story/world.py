@@ -207,6 +207,9 @@ class World:
 
     def set(self, key: str, value) -> None:
         self.db.execute("INSERT OR REPLACE INTO setting VALUES(?,?)", (key, json.dumps(value)))
+        if key == "clock":
+            from . import webs
+            webs.deliver(self, value)
         if key == "sagas":
             self.sagas = value
 
@@ -251,6 +254,8 @@ class World:
             from . import bands
             bands.lost(self, thing_id)
         if fields.get("state") == "dead":
+            from . import webs
+            webs.lost(self, self.thing(thing_id))
             for row in self.rows("SELECT person FROM bond WHERE toward=? AND score>=?", thing_id, DEEP):
                 self._shaken(row["person"], f"What broke them was the death of {self.thing(thing_id)['name']}.")
         if "name" in fields or "about" in fields:
