@@ -108,7 +108,7 @@ def described(sheet: dict[str, Any]) -> str:
 def portrait_prompt(look: str, framing: str = "portrait") -> str:
     """The way Anima's makers ask for it: its quality words, the framing, then sentences. Only ``look`` speaks of the character."""
     place = "The background is plain and dark" if framing == "portrait" else "The background is a mountain sect in ancient China"
-    return f"masterpiece, best quality, score_7, safe, solo, {FRAMINGS[framing][0]}. {look.strip().rstrip('.')}. {place}, with soft rim light on the character."
+    return f"masterpiece, best quality, score_7, safe, anime illustration, solo, {FRAMINGS[framing][0]}. {look.strip().rstrip('.')}. {place}, with soft rim light on the character."
 
 
 def _graph(prompt: str, seed: int, width: int, height: int, steps: int, prefix: str) -> dict[str, Any]:
