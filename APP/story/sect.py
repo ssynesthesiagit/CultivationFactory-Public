@@ -239,7 +239,7 @@ def hearing(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     else:
         if (master := _master(world, one)) and world.bond(master["id"], one["id"]) > 0:
             speaks = f" {master['name']}, whose pupil {name} is, has come and says a word for them."
-        roll = mortal.staked(mortal.check(one, HARD[how][0], HARD[how][1] + 2 * weight, "advantage" if speaks else ""), f"what {judge} makes of it")
+        roll = mortal.staked(scene.check(HARD[how][0], HARD[how][1] + 2 * weight, "advantage" if speaks else ""), f"what {judge} makes of it")
         step = (max(0, stands_at - 2), min(5, stands_at + 1)) if how == "argue" else (0, min(5, stands_at + 2))
         step, held = step[not roll["passed"]], f", and {judge} {'believes them' if roll['passed'] else 'does not believe a word of it'}"
     has.update(faults=[], called=0, judged=has["judged"] + (step > 0))
@@ -290,7 +290,7 @@ def chore(scene, marks: list[dict], title: str) -> tuple[dict, str]:
     has["turns"] = [week, [*(has["turns"][1] if has["turns"][0] == week else []), title]]
     scene.on_go(marks, turn["place"])
     scene.on_time(marks, f"{turn['hours']} hours")
-    roll = mortal.staked(mortal.check(one, turn["skill"], 12), f"to do it well: {title}")
+    roll = mortal.staked(scene.check(turn["skill"], 12), f"to do it well: {title}")
     serves(one)
     if roll["passed"]:
         scene.on_merit(marks, one["name"], f"+{_pays(turn)} merit", f"for {title}")
@@ -389,7 +389,7 @@ def pupil(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
     dc, skill, edge = _asking(one, master, world.bond(master["id"], one["id"]))
     scene.on_go(marks, master["place"])
     scene.on_time(marks, "1 hour")
-    roll = mortal.staked(mortal.check(one, skill, dc - EASIER.get(verdict, 0), edge), f"to be taken as a pupil by {master['name']}")
+    roll = mortal.staked(scene.check(skill, dc - EASIER.get(verdict, 0), edge), f"to be taken as a pupil by {master['name']}")
     if roll["passed"]:
         of(one)["master"] = {"id": master["id"], "ask": 0, "past": 0, "until": world.now // DAY + WAITS}
         world.feels(master["id"], one["id"], 1, "took them as a pupil")

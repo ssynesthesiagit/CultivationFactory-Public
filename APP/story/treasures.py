@@ -84,7 +84,7 @@ def _record(spec: str) -> dict:
     asked = json.loads(spec)
     if asked["kind"] == "map":
         return WORLD if asked["land"] == "world" else mortal.region(asked["land"])["map"]["sheet"]
-    if "dose" in asked or asked["kind"] in ("lot", "flags"):  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
+    if "dose" in asked or asked["kind"] in ("lot", "flags", "tongue"):  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
         return asked
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
@@ -126,13 +126,15 @@ def noun(item: dict) -> str:
 
 def spoken(item: dict, words: str) -> bool:
     """Do these words name it, as one or as several? "A knee" is some other knee."""
+    if "tongue" in item["data"]["treasure"]:
+        return item["name"].removeprefix(item["data"]["treasure"]["tongue"]).strip() in words.lower()
     return bool(re.search(rf"(?<!\ba )(?<!\ban )\b{re.escape(noun(item).removesuffix('s'))}s?\b", words.lower()))
 
 
 def _about(spec: dict) -> str:
     """What it is and does, in a sentence or two, for the game master."""
     has = _record(json.dumps(spec))
-    if "dose" in spec or spec["kind"] in ("strange", "map", "lot", "flags"):
+    if "dose" in spec or spec["kind"] in ("strange", "map", "lot", "flags", "tongue"):
         return has["text"]
     rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
     if "chassis" not in has:
@@ -178,7 +180,7 @@ def rolled(draft: dict, catalog: dict) -> list[dict]:
 def sort(item: dict) -> str:
     """What it is to somebody who buys: something from "beasts" or "plants", one of the "books" or one of the "relics"."""
     spec = item["data"]["treasure"]
-    return {"lot": "plants" if "plant" in spec else "beasts", "manual": "books", "consumable": "", "map": ""}.get(spec["kind"], "relics")
+    return {"lot": "plants" if "plant" in spec else "beasts", "manual": "books", "tongue": "books", "consumable": "", "map": ""}.get(spec["kind"], "relics")
 
 
 def carried(level: int) -> int:
@@ -239,6 +241,9 @@ def perhaps(world, chance: float, grade: int, holder: int, region: str) -> int |
     """Somebody new, or a new place, may have one."""
     if mortal.chance.random() >= chance:
         return None
+    if re.search(r"\b(library|archive|bookshop|school|caravan|scriptorium)\b", world.thing(holder)["name"], re.I):
+        from . import tongues
+        return lay(world, tongues.item(mortal.chance.choice(mortal.region(region)["speech"]), jade=bool(grade)), holder, region)
     return lay(world, draw(mortal.chance, int(not grade) if mortal.chance.random() < STRAY else grade, taken=there(world)), holder, region)
 
 

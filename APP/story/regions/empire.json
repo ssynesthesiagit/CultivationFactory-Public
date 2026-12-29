@@ -20,7 +20,7 @@
     "by": "by barge and by post cart",
     "works": "they pulled the barge from the towpath, a rope over the shoulder, and slept on the sacks"
   },
-  "speech": ["Canal dialect", "Court speech"],
+  "script": "Classical", "speech": ["Canal dialect", "Court speech"],
   "sect": "White Lotus Cloud Granary",
   "order": "sect",
   "size": "vast",

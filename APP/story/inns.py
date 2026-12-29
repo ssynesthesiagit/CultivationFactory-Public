@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, families, mortal, purse, roads, treasures
+from . import atlas, families, mortal, purse, roads, tongues, treasures
 from .world import DAY
 
 PRICES = (0, .8, 1, 1.25)
@@ -152,7 +152,8 @@ def wares(scene, shop, goods, dice, grade):
     trade, rate = shop["trade"], rates(scene, shop)
     if trade == "smith":
         goods.append(treasures.draw(dice, grade, "armour", luck=0))
-    return [item | {"worth": round(item["worth"] * rate)} for item in goods
+    books = [tongues.item(name) for name in dice.sample(sorted(tongues.pages()), 4)] if trade == "books" else []
+    return books + [item | {"worth": round(item["worth"] * rate)} for item in goods
             if trade == "pawn" or item.get("use", item["data"]["treasure"]["kind"]) in TRADE[trade]]
 
 

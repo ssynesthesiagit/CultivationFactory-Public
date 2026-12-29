@@ -1167,6 +1167,11 @@ function you() {
   ...view.arts ? arts(idle) : [],
   el("p", {}, el("strong", {}, one.purse), " in the purse"),
   idle && group("Who would teach you", view.manuals.teachers.map(each => el("li", { className: "entry" }, el("strong", {}, each.said), el("p", {}, each.about), el("p", { className: "muted" }, `It takes ${each.dc ? `some days, and Cultivation against ${each.dc}` : long(each.days)}.${each.twice ? " You roll twice and keep the better one." : ""}`), button("Learn it", () => send("taught", each.said))))),
+  group("Languages", (view.tongues.rows || []).map(row => el("li", { className: "entry" },
+    el("strong", {}, row.name), el("span", {}, row.step),
+    row.words.length > 0 && el("details", {}, el("summary", {}, row.name + " · " + row.words.length + " words"),
+      el("p", {}, row.words.map(word => word.replace(" | ", " — ")).join("\n")))))),
+  ...idle ? (view.tongues.jade || []).map(name => button("Use the " + name + " tablet overnight", () => send("tongue", "use|" + name + "|1"))) : [],
   group("Books", one.items.filter(item => view.manuals.books[item.id]).map(item => book(item, idle))),
   group("Treasures", one.items.filter(item => item.treasure && !view.manuals.books[item.id]).map(item => treasure(item, idle))),
   group("Carrying", one.items.filter(item => !item.treasure).map(item => row(item, item.cargo)), "Nothing."),
@@ -1177,6 +1182,23 @@ function you() {
   el("section", { className: "group" }, el("h3", {}, `Insight: ${one.insight.name}`), el("p", {}, one.insight.text)),
   el("section", { className: "group" }, el("h3", {}, "Who you are"), one.who && el("p", {}, one.who), el("p", {}, `From ${one.home}. ${one.reason} ${one.kin || ""}`)),
   view.soul.past ? el("section", { className: "group" }, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end)) : null];
+}
+
+function languages(free) {
+  const { school, friends, hire, hired } = view.tongues;
+  if (!school) return [];
+  const act = (what, name, days = 1) => send("tongue", [what, name, days].join("|"));
+  const days = (what, name, price) => {
+    const count = el("input", { type: "number", value: 1, min: 1, required: true, ariaLabel: "Days" });
+    return el("form", { className: "act-row tuition", onsubmit: e => { e.preventDefault(); act(what, name, count.value); } },
+      el("label", {}, "Days", count), el("button", {}, (what === "hire" ? "Hire" : "Lessons") + " · " + price + " CC a day"));
+  };
+  return [group("Teacher of languages", school.map(row => el("li", { className: "entry" }, el("strong", {}, row.name),
+    free && days("lesson", row.name, 60), free && el("div", { className: "act-row" },
+      row.book && button("Word book · 3 GT", () => act("book", row.name)), row.jade && button("Jade tablet · 80 GT", () => act("jade", row.name)))))),
+    (hire || hired) && el("section", { className: "group" }, el("h3", {}, "Interpreter"),
+      hired ? el("p", {}, hired) : free && days("hire", "Interpreter", 40)),
+    free && group("An evening with a friend", friends.map(ask => el("li", { className: "entry" }, button(ask, () => send("tongue", ask)))))];
 }
 
 function streets(free) {
@@ -1208,7 +1230,7 @@ function streets(free) {
 
 function here() {
   const all = view.known.filter(one => one.here), idle = upright(), free = idle && !view.standing?.errand;
-  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...streets(free), ...library(free),
+  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...streets(free), ...library(free), ...languages(free),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     free && view.stones?.at ? button(`Go to ${the(view.stones.at)}`, () => send("yard", "")) : null,
     group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),

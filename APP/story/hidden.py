@@ -8,7 +8,7 @@ and the others are in ``regions/*_hidden.md``.
 """
 from __future__ import annotations
 
-from . import atlas, folds, groves, mortal, roads, standing, veins, wilds
+from . import atlas, folds, groves, mortal, roads, standing, tongues, veins, wilds
 
 CORNER, DEEP = 1 / 40, 1 / 4
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}. Whoever wants to go in has to go {by}, and {name} has not done so: they stand outside, before the first step of it, and see through the opening what there is to see. {about} Before it sits {who}. They found it two days ago, have not dared to go in alone, and tell what they have seen go in and come out since then. \
@@ -119,8 +119,10 @@ def leads(scene, words):
     step = scene.actor["data"].get("signs_of_qi", {}).get(site["title"], 0)
     if step:
         return {"Follow the sign": ("trail", "", "act on what they saw: " + site["signs"][step - 1])}
-    return {"Follow a beast or plant to the source of its qi": ("trail", "track follow plant beast trace", ""),
-            "Ask about signs of qi": ("trail", "ask rumour signs", "")} | ({"Buy a lead": ("trail", "buy pay", "1 GT")} if scene.actor["data"]["coin"] >= 100 else {})
+    trail_only = {"Follow a beast or plant to the source of its qi": ("trail", "track follow plant beast trace", "")}
+    if not tongues.follows(scene):
+        return trail_only
+    return trail_only | {"Ask about signs of qi": ("trail", "ask rumour signs", "")} | ({"Buy a lead": ("trail", "buy pay", "1 GT")} if scene.actor["data"]["coin"] >= 100 else {})
 
 
 def sign(scene, marks, how):

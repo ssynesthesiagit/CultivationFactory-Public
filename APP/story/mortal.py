@@ -36,7 +36,7 @@ LOOSE = (  # what the backgrounds leave open, and what it can turn out to be
     (r"hunting trade", ("Trapper's Tools", "Leatherworker's Tools")), (r"river trade", ("Fisher's Tools", "Navigator's Tools")), (r"^vehicle", ("Land Vehicles", "Water Vehicles")),
     (r"courtly tool|gaming set", ("Tile games", "Weiqi", "Dice")), (r"instrument", ("Bamboo flute", "Two-string fiddle", "Hand drum", "Zither", "Temple bells")),
     (r"cant|argot", ("Lock-gang cant",)), (r"tribal", ("Steppe speech",)), (r"yamato", ("Yamato speech",)), (r"jambudvipan", ("Jambu speech",)), (r"sacred|ancestral|scholarly", ("Old Sutra script", "Grave script")),
-    (r"trade language", ("Harbour pidgin",)), (r"court language", ("Court speech",)), (r"language", ("Canal dialect", "Yamato speech", "Steppe speech", "Jambu speech", "Hand-sign of the deaf")),
+    (r"trade language|trade pidgin", ("Harbour pidgin",)), (r"court language", ("Court speech",)), (r"language", ("Canal dialect", "Yamato speech", "Steppe speech", "Jambu speech", "Hand-sign of the deaf")),
     (r"ritual|divin|funer|practice|occult", ("Reading the lots", "Funeral rites", "Shrine keeping", "Dream reading", "Spirit offerings", "Breath practice")))
 chance = random.SystemRandom()
 
@@ -234,7 +234,7 @@ def _settled(named: str) -> str:
 def _trades(listed: str) -> list[str]:
     """The background's tools and languages with its choices made: "A, B, or C" is one of them, "A, B or C" is A and one of the others."""
     out = []
-    for group in listed.split(";"):
+    for group in listed.replace(" + ", ", ").split(";"):
         parts = [part.strip() for part in re.split(r",\s*(?:or\s+)?", group)]
         for choices in [parts] if ", or " in group else [part.split(" or ") for part in parts]:
             out.append(_settled(chance.choice(choices)))

@@ -327,7 +327,7 @@ def act(scene, marks, choice, ask):
     elif how == "pay":
         standing.pay(scene, marks, -price * 10, title, "GT")
     elif how not in ("share", "yield"):
-        roll = mortal.staked(mortal.check(actor, "Insight" if how == "wager" else how, caves.HARD + level), f"a seat at {title}")
+        roll = mortal.staked(scene.check("Insight" if how == "wager" else how, caves.HARD + level), f"a seat at {title}")
         if how == "wager":
             standing.pay(scene, marks, price if roll["passed"] else -price, "the wager", "GT")
         if how == "Stealth" and choice == "Slip in unseen" and not roll["passed"]:

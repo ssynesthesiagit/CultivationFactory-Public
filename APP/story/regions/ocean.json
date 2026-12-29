@@ -1,7 +1,7 @@
 {
   "key":"ocean","name":"Southern Ocean","native":"Dakshina","hanzi":"南溟",
   "line":"The most dangerous waters in the world. Whoever is pulled out of a wreck here owes a life for it.",
-  "tribe":"fleet","tribes":["pirate fleets","island houses"],"speech":["Harbour pidgin","Hand-sign of the deaf"],"learned":"Jambu speech",
+  "tribe":"fleet","tribes":["pirate fleets","island houses"],"script": "Old Sutra script", "speech":["Harbour pidgin","Hand-sign of the deaf"],"learned":"Jambu speech",
   "looks":"Tianxia under broad battened sails, green fishing nets, sunburnt faces, loose linen, bare feet, black rock, white surf and a dark ridge across the sunrise",
   "map":{"size":[1400,1000],"scale":5,"world":[50,97],"peril":0.045,"painted":[],"home":[39,23],"town":"Net Haven","lost":{},
     "sheet":{"name":"Painted Map of the Southern Ocean","value_gt":40,"text":"Islands on sailcloth, each painted as a sailor first sees it over the bow. Three towns have two pictures apiece. The eastern edge is a wash of dark ink. No hand has marked a safe course through it."},

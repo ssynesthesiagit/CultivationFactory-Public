@@ -20,7 +20,7 @@
     "by": "along the coast by boat, and over the passes with a packhorse",
     "works": "they carried other people's loads over the passes and bailed the boats in between"
   },
-  "speech": ["Yamato speech"],
+  "script": "Classical", "speech": ["Yamato speech"],
   "learned": "Canal dialect",
   "sect": "House of Ash",
   "order": "clan",

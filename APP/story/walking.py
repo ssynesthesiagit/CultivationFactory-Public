@@ -302,7 +302,7 @@ def local(scene, marks, action):
     if action == "help":
         hero, fee = scene.actor, pay(site)
         skill = max(("Survival", "Investigation", "Persuasion"), key=lambda name: mortal.able(hero, name)[2])
-        roll = mortal.staked(mortal.check(hero, skill, 10 + site["danger"]), f"to help the people of {site['title']}")
+        roll = mortal.staked(scene.check(skill, 10 + site["danger"]), f"to help the people of {site['title']}")
         scene.on_time(marks, "4 hours")
         if roll["passed"]:
             scene.on_coin(marks, hero["name"], f"+{fee} CC", "for the work")

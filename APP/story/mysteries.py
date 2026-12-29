@@ -157,7 +157,7 @@ def looks(scene, marks: list[dict], title: str) -> tuple[dict | None, str]:
         return heaven.looks(scene, marks, title)
     many, hours = found(one, this), mortal.chance.randint(2, 5)
     where, clue = this["data"]["clues"][many]
-    roll = mortal.staked(mortal.check(one, "Investigation", FIRST + NEXT * many), "to ask without being noticed")
+    roll = mortal.staked(scene.check("Investigation", FIRST + NEXT * many, words="ask around"), "to ask without being noticed")
     scene.on_time(marks, f"{hours} hours")
     scene.on_go(marks, where, "", world.thing(this["place"])["name"])
     keeps(scene, this, many + 1)

@@ -149,7 +149,7 @@ def _ask(scene, marks, runs):
     returning = any(world.bond(person["id"], one["id"]) >= 2 for run in runs for person in world.things("kind='person' AND name=? AND region=?", run["who"][0], run["land"]))
     if not (bands.of(one) or friend or returning or town in one["data"].get("friends_below", [])):
         skill = max(("Deception", "Persuasion", "Investigation"), key=lambda skill: mortal.able(one, skill)[2])
-        roll = mortal.staked(mortal.check(one, skill, danger.EASE["fair"]), "to find a smuggler without word reaching the watch")
+        roll = mortal.staked(scene.check(skill, danger.EASE["fair"], words="ask around"), "to find a smuggler without word reaching the watch")
         if not roll["passed"]:
             standing._heat(scene, 1)
             return roll, f"({one['name']} spent an hour asking the wrong people. The watch in {town} has heard who is looking for the {under}. Show how word got out. Nobody offers work.)"
@@ -376,7 +376,7 @@ def sell(scene, marks, item, openly):
     roll = None
     taken = run_of(item)["town"] if "run" in data else data["stolen"]
     if town and town == taken:
-        roll = mortal.staked(mortal.check(one, "Deception", danger.EASE["hard"]), "to sell the goods without being recognised")
+        roll = mortal.staked(scene.check("Deception", danger.EASE["hard"]), "to sell the goods without being recognised")
     if (openly and not (market or crew or crooked)) or (roll and not roll["passed"]):
         standing._heat(scene, 2)
         if "run" in data:
