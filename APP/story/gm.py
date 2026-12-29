@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
+from . import arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, insight, journal, manuals, meets, mind, mortal, mysteries, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -570,9 +570,11 @@ class Scene:
                "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows. "
                "What follows On their mind: is this person's own business of these days. They talk about it, and about the work they have and what they pay for it, to whoever asks or could help, and hold back only what would get them into trouble. Somebody who looks for work, news or a quarrel finds the people in the RECORDS and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
         out.append("NEARBY\n" + "\n".join(f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in there)})" if (there := world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in self.nearby()))
-        if not self.far:
+        ruined = self.city.get("title") in world.setting("ruins", [])
+        if not self.far and not ruined:
             out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
-        out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
+        if not ruined:
+            out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
         if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
             out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(f"{one['name']} ({world.thing(one['place'])['name']})" for one in others)
                        + ". People may talk about them. They never appear, speak or act in this story.")
@@ -585,7 +587,7 @@ class Scene:
         if reborn:
             out.append(souls.page(self))
         out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
-        out += filter(None, (families.page(self), meets.page(self), cargo.page(self)))
+        out += filter(None, (families.page(self), meets.page(self), cargo.page(self), heaven.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
@@ -691,7 +693,8 @@ class Scene:
     def pages(self, refs: list[str], most: int) -> dict[str, str]:
         """These pages of the world book, with what is true about them in this world."""
         pages, truths = book.pages(), self.world.setting("truths")
-        return {ref: f"- {pages[ref]}" + (f"{'' if 'Secret:' in pages[ref] else ' Secret:'} {truths[ref]}" if ref in truths else "")
+        ruins = {book.ref(self.land["key"], name) for name in self.world.setting("ruins", [])}
+        return {ref: f"- {ref.split(':', 2)[2]}. {heaven.RUIN}" if ref in ruins else f"- {pages[ref]}" + (f"{'' if 'Secret:' in pages[ref] else ' Secret:'} {truths[ref]}" if ref in truths and ref != heaven.PAGE else "")
                 for ref in [ref for ref in dict.fromkeys(refs) if ref in pages][:most]}
 
     @property
@@ -884,6 +887,8 @@ class Scene:
             return
         away = where and not re.search(r"\bhere\b", where.lower())
         spot = world.named(where, "place", land=self.land["key"]) if away else self.place
+        if spot and world.thing(world.town(spot["id"]))["state"] == "ruin":
+            return
         families.met(self, name)
         found = self._known(name, "person")
         if found:
@@ -995,6 +1000,8 @@ class Scene:
             if dead or found["holder"] in self.ids:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
             if dead:
+                if found["data"].get("visitor"):
+                    heaven.killed(world)
                 world.bodies.end(found)
                 if "beast" in found["data"]:
                     beasts.falls(self, marks, found)

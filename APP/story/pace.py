@@ -165,7 +165,7 @@ def talk(scene, words: str, ask) -> dict:
 def beat(scene, words: str, ask) -> dict:
     """What this passage is to its scene: what the game master is asked for, the moves that are left after it, and whether the matter ends with it and the story goes ``onward``."""
     left, name = scene.party["data"].get("scene", 0), scene.actor["name"]
-    if "prey" in scene.party["data"]:
+    if "prey" in scene.party["data"] or scene.city.get("title") in scene.world.setting("ruins", []):
         return {"order": ANSWERED.format(name=name), "left": 0}
     if left and (scene.offered().get("ways", {}).get(words) == "AWAY" or WALKS.search(words) and ask(LEAVES, f"What goes on: {scene.last.rpartition(chr(10))[2]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"):
         left = 0
@@ -435,6 +435,8 @@ def go(scene, leap: dict) -> list[dict]:
 
 def wakes(scene, marks: list[dict]) -> str:
     """What the morning brings to whoever has slept."""
+    if scene.city.get("title") in scene.world.setting("ruins", []):
+        return "They wake among the ruins. The streets are still empty."
     if {"spring", "grove"} & scene.place["data"].keys():
         return "They are still here. Show what has changed overnight."
     if scene.actor["data"].get("school") == scene.world.now // DAY:

@@ -12,7 +12,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from . import arts, danger, dao, forming, insight, mortal, scars, treasures
+from . import arts, danger, dao, forming, heaven, insight, mortal, scars, treasures
 from .trial import STAY
 
 RACE = 3  # so many answers that hold, or that do not, and it is over
@@ -239,6 +239,7 @@ def after(scene, stumbles: int) -> list[dict]:
     scar = {"name": trying["scar"]["name"], "kind": "scar", "touches": trying["scar"]["touches"], "feels": trying["scar"]["text"], "flares": "-", "from": "Heaven", "weight": 1, "most": 1}
     scarred = [{"type": "odds", "text": f"And a scar that no treatment takes away: {scar['name']}. {scar['feels']}"}]
     if not over:
+        heaven.noticed(scene)
         data["open"], data["boons"] = trying["lost"], [*data.get("boons", []), trying["boon"]]
         if hard := trying["lost"] == RACE - 1:
             data["marks"] = [*data.get("marks", []), scar]

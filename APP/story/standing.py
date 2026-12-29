@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
+from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, springs, treasures, trial
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -299,6 +299,8 @@ def camp(scene, crew: dict) -> list[dict]:
 
 def board(scene) -> list[dict]:
     """The errands on offer where the character is. The ways to wake stay until they have been tried, or whoever knows one is gone."""
+    if scene.city.get("title") in scene.world.setting("ruins", []):
+        return []
     if crew := bands.here(scene):
         return camp(scene, crew)
     data, world, paid, town = scene.actor["data"], scene.world, "pay" in of(scene), away(scene)
@@ -711,6 +713,7 @@ def _home(scene, road: dict, done: bool, on: dict) -> list[dict]:
         scene.hand(marks, scene.world.thing(on["find"]), one)
         one["data"]["lesson"] = road["teaches"]  # the next practice takes a day (arts.practise)
         if "breath" not in road:
+            heaven.noticed(scene)
             roads.marked(scene, road, shut=one["name"])
             scene.world.note(roads.there(scene.world, scene.land["key"], road)["id"], roads.SHUT.format(name=one["name"]))
     if "breath" not in road:

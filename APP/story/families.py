@@ -31,7 +31,8 @@ def every(land: str) -> dict[str, dict]:
 
 
 def town(scene) -> str:
-    return scene.city.get("title") or ("" if scene.out else scene.land["map"]["town"])
+    name = scene.city.get("title") or ("" if scene.out else scene.land["map"]["town"])
+    return "" if name in scene.world.setting("ruins", []) else name
 
 
 def here(scene) -> list[dict]:

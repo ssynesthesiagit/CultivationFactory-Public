@@ -131,9 +131,10 @@ def goes_on(world, land: dict, at: int) -> None:
     for one in open_(world, key, "strife"):
         if one["data"]["next"] <= at and one["id"] not in fought:
             _battle(world, land, one, at)
+    ruins = world.setting("ruins", [])
     lost = {one["name"]: one["state"] for one in world.things("kind='person' AND region=? AND state!='' AND json_extract(data,'$.rules')", key)}
     for town, one in towns(key).items() if lost else ():
-        if not one["page"] and (old := ruler(world, key, town)["head"]) in lost:
+        if town not in ruins and not one["page"] and (old := ruler(world, key, town)["head"]) in lost:
             world.happened(f"{town}: {old} is {lost[old]}.{_follows(world, land, town, at, f'because {old} is {lost[old]}')}", place=_place(world, key, town), region=key, reach="region", at=at)
     now = open_(world, key)
     for one in now:
@@ -144,7 +145,7 @@ def goes_on(world, land: dict, at: int) -> None:
     if there and mortal.chance.random() < 1 - len(now) / MOST:
         start = _of(world, land, mortal.chance.choice(there))
         busy = Counter(plot["data"]["town"] for plot in now)
-        free = [town for town in towns(key) if cities.key(town) in cities.files(key) and busy[town] < EACH and not any(plot["data"]["town"] == plot["data"]["home"] == town for plot in now)]
+        free = [town for town in towns(key) if town not in ruins and cities.key(town) in cities.files(key) and busy[town] < EACH and not any(plot["data"]["town"] == plot["data"]["home"] == town for plot in now)]
         if start in free and mortal.chance.random() < 1 / 2:
             inside(world, land, start, at)
         elif free and mortal.chance.random() < 1 / 8:
@@ -173,7 +174,8 @@ def begins(world, land: dict, start: str, at: int) -> int:
     """Somebody sets to work in some town, and the closer it is to this one, the sooner."""
     key, chance = land["key"], mortal.chance
     every, tie = towns(key), ties(world, key)
-    near = lambda town: sorted(every, key=lambda other: atlas.way(key, every[other]["at"], every[town]["at"]))
+    ruins = world.setting("ruins", [])
+    near = lambda town: sorted((name for name in every if name not in ruins), key=lambda other: atlas.way(key, every[other]["at"], every[town]["at"]))
     busy = Counter(one["data"]["town"] for one in open_(world, key))
     among = [town for town in near(start) if busy[town] < EACH]
     town = chance.choices(among, [(1 + rank) ** -1.5 for rank in range(len(among))])[0]
@@ -456,7 +458,7 @@ def _terms(world, region: str, town: str, why: bool) -> list[str]:
 
 def page(scene) -> str:
     """What the game master has to know of all this where the character is."""
-    if not (town := _here(scene)):
+    if not (town := _here(scene)) or town in scene.world.setting("ruins", []):
         return ""
     world, key, name = scene.world, scene.land["key"], scene.actor["name"]
     one, lord, job = ruler(world, key, town), _turned(world, key)["lords"].get(town), holds(world, key, town)

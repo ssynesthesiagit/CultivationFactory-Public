@@ -13,7 +13,7 @@ import traceback
 from combat.busy import busy
 from PIL import Image
 
-from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, treasures, trial, voice, walls, war, wilds
+from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, scars, sect, slip, souls, springs, standing, stones, tales, treasures, trial, voice, walls, war, wilds
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, tale
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
@@ -434,7 +434,7 @@ class Table:
                 found = tales.reached(scene, text, self._judge) if free and not (market or deep or threat) else ""
                 if free and not (market or deep or threat or found or great.busy(scene)) and (teacher := tales.afternoon(scene, text, self._judge)):
                     meant = "course", teacher
-                meant = meant or not (market or deep or threat or found) and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and (pace.sleeps(scene, text, self._judge) or pace.meditates(scene, text, self._judge)) or free and folds.fits(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | wilds.meant(scene, text) | wilds.guides(scene) | halls.meant(scene, text) | caves.meant(scene, text) | doors.meant(scene) | mysteries.meant(scene, text) | powers.meant(scene, text) | forming.meant(scene, text) | manuals.meant(scene) | journal.meant(scene) | sect.meant(scene) | folds.meant(scene, text) | herbs.meant(scene, text))))
+                meant = meant or not (market or deep or threat or found) and (kind == "you" and souls.reached(scene, text, self._judge) or free and pace.climbs(scene, text, self._judge) or free and (pace.sleeps(scene, text, self._judge) or pace.meditates(scene, text, self._judge)) or free and folds.fits(scene, text, self._judge) or free and (("bid", most) if (most := great.bids(scene, text, self._judge)) else standing.meant(scene, text, self._judge, great.meant(scene) | stones.meant(scene) | crossing.meant(scene, text) | wilds.meant(scene, text) | wilds.guides(scene) | halls.meant(scene, text) | caves.meant(scene, text) | doors.meant(scene) | mysteries.meant(scene, text) | powers.meant(scene, text) | heaven.meant(scene, text) | forming.meant(scene, text) | manuals.meant(scene) | journal.meant(scene) | sect.meant(scene) | folds.meant(scene, text) | herbs.meant(scene, text))))
                 if meant and kind == "you":
                     kind, text = meant
                 if kind == "homeward":
@@ -481,7 +481,10 @@ class Table:
                 self._prepare(scene)
                 free = free and not meant
                 masking = free and heights.manner(scene.actor, text, self._judge)
-                if missed or market and free and not threat:
+                sight = heaven.passage(scene) if free and not (missed or deep or threat or market or scene.leads or great.busy(scene)) else ""
+                if sight:
+                    talk, comes, beat = {}, sight, {}
+                elif missed or market and free and not threat:
                     talk, comes, beat = {}, "", {"order": pace.ANSWERED.format(name=scene.actor["name"])}
                 elif deep and free:
                     if forbidden.finished(scene) or hidden.looking(scene.leads["data"]["errand"], text, self._judge):
@@ -510,6 +513,8 @@ class Table:
                 deed = dao.answers(scene, text, self._judge) if kind == "you" and not talk and ("onward" in beat or self._counts(scene)) else {}
                 asked, passage, called, rolls, leap = self._ask(party_id, scene, model, text, kind, "\n".join(told for told in (*(told for _, told in untold if kind == "you"), acts, art, thing, found, *page, laid, pace.absent(scene, text)) if told), beat, struck, deed, missed)
                 with world.saving():
+                    if kind == "you":
+                        heaven.remember(scene, sight, said)
                     if kind in ("you", "ask", "linger"):
                         self._line(party_id, "you" if kind == "linger" else kind, player_id, text)
                     for roll in rolls:
@@ -1157,7 +1162,7 @@ class Table:
         return self._told_and_marked(party_id, scene, mysteries.accuses, name)
 
     def _side(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, powers.sides, title)
+        return self._told_and_marked(party_id, scene, heaven.sides, title) or self._told_and_marked(party_id, scene, powers.sides, title)
 
     def _sign(self, party_id: int, scene: gm.Scene, how: str) -> str:
         return self._told_and_marked(party_id, scene, halls.decides, how)
@@ -1325,13 +1330,14 @@ class Table:
         self.pen.submit(self._write, region)
 
     def _write(self, region: str) -> None:
-        if model := models.writer(self.folder):
-            try:
+        try:
+            if model := models.writer(self.folder):
+                heaven.write(self.world, lambda system, words: models.ask(model, system, [words], limit=3200, heat=0.9))
                 crews = [title for title, row in self.world.setting("crews", {}).items() if row["land"] == region and row["boss"] and len(row["done"]) == 5]
                 for kind in self.world.fresh.lacks(region, crews):
                     self.world.fresh.write(region, kind, lambda system, words: models.ask(model, system, [words], limit=3200, heat=0.9))
-            except OSError:
-                pass  # after the next turn it tries again
+        except OSError:
+            pass  # after the next turn it tries again
 
     def _ahead(self, party_id: int, player_id: int, model: dict) -> None:
         """While the player reads, have the model read the page the next turn begins with."""
@@ -1393,7 +1399,7 @@ class Table:
             "offer": self._offered(one["data"], scene.land["paths"]) if one["data"]["trial"] == "offered" else None,
             "forbidden": forbidden.view(scene), "springs": springs.view(scene), "groves": groves.view(scene),
             "way": {**dao.every()[leads := dao.leads(one)], "even": [name for name in dao.first(one) if name != leads]} if "aspect" in one["data"] else None, "nature": dao.view(one), "sits": standing.sits(scene),
-            "standing": standing.view(scene), "crew": bands.view(scene), "camps": wilds.cards_of_camps(scene), "sect": sect.view(scene), "scars": scars.view(scene), "born": peoples.view(scene.actor), "core": cores.view(scene.actor), "forming": forming.view(scene), "own": own.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": [*roads.view(scene), *beasts.view(scene), *herbs.view(scene)], "halls": halls.view(scene), "caves": caves.view(scene), "door": doors.view(scene), "riddles": mysteries.view(scene), "schemes": powers.view(scene), "cities": crossing.cities(scene), "wilds": wilds.view(scene), "wall": walls.view(scene), "stays": scene.stays or "First comes what you have begun." * bool(great.busy(scene)), "crossings": crossing.view(scene), "arts": arts.view(one), "heights": heights.gifts(one), "manuals": manuals.view(scene), "journal": journal.view(scene), "fight": fight.view(scene), "soul": souls.view(scene),
+            "standing": standing.view(scene), "crew": bands.view(scene), "camps": wilds.cards_of_camps(scene), "sect": sect.view(scene), "scars": scars.view(scene), "born": peoples.view(scene.actor), "core": cores.view(scene.actor), "forming": forming.view(scene), "own": own.view(scene), "great": great.view(scene), "stones": stones.view(scene), "roads": [*roads.view(scene), *beasts.view(scene), *herbs.view(scene)], "halls": halls.view(scene), "caves": caves.view(scene), "door": doors.view(scene), "riddles": mysteries.view(scene), "schemes": powers.view(scene) + heaven.view(scene), "cities": crossing.cities(scene), "wilds": wilds.view(scene), "wall": walls.view(scene), "stays": scene.stays or "First comes what you have begun." * bool(great.busy(scene)), "crossings": crossing.view(scene), "arts": arts.view(one), "heights": heights.gifts(one), "manuals": manuals.view(scene), "journal": journal.view(scene), "fight": fight.view(scene), "soul": souls.view(scene),
             "you": {"id": one["id"], "name": one["name"], "state": one["state"], "face": str(one["id"]) in painted, **data, "trial": scene.rank, "purse": mortal.coins(one["data"]["coin"]),
                     "tells": trial.tells(scene.land, one["data"]["climb"]) if scene.rank == "climbing" else "", "question": calling.asked(one["data"]) if one["data"]["trial"] == "weighing" else None, "beaten": fight.helpless(scene),
                     "level": one["body"]["level"], "hp": mortal.hp(one), "max_hp": one["body"]["hp"], "trained": mortal.trained(one),

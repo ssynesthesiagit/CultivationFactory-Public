@@ -18,7 +18,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
+from story import afar, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, folds, forbidden, forming, fresh, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -220,6 +220,7 @@ def play(tmp_path, monkeypatch):
 
     monkeypatch.setattr(mortal, "chance", random.Random(1))  # the same luck in every run
     monkeypatch.setattr(models, "ask", ask)
+    monkeypatch.setattr(table.Table, "write", lambda *_: None)  # background writing has a script of its own
     monkeypatch.setattr(models, "ahead", lambda *_: None)
     monkeypatch.setattr(table.Table, "_embed", no_embedding)
     monkeypatch.setattr(ground, "laid", lambda place, *_: {"ground": {"place": "meadow", "lights": "few", "name": place["name"]}})
@@ -1171,7 +1172,7 @@ def charts(world, who, land):
 def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
-    monkeypatch.setattr(danger, "presses", lambda *_: None)  # and nobody in these towns would use force
+    monkeypatch.setattr(mind, "toward", lambda *_: 1)  # nobody in these towns starts a matter by force
     monkeypatch.setattr(days, "GRUDGE", -99)  # nor does anybody come to be killed in the weeks on the road
     for land in mortal.LANDS:
         roads_, cities, sheet = atlas.read(land, "roads"), atlas.read(land, "cities"), mortal.region(land)["map"]
@@ -3716,6 +3717,8 @@ def test_small_places_give_what_they_give_and_take_their_price(play, monkeypatch
 
 
 def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
+    assert len(heaven.parts()) == 10 and all(len(set(rows)) >= 30 for rows in heaven.parts().values())
+    assert len(book.mysteries()[heaven.PAGE][0]) == 3 and all(len(book.signs("empire")[answer]) == 3 for answer in book.mysteries()[heaven.PAGE][0])
     titles = []
     for land in mortal.LANDS:
         woods, crews, towns = wilds.every(land), bands.every(land), atlas.towns(land)
@@ -4106,3 +4109,117 @@ def test_a_mortal_lets_one_cart_pass_and_takes_a_toll_on_the_next(play, monkeypa
     play.act(who, "Persuasion | fair | name | nobody | plain | to get a toll", "They leave half.", "TIME | 1 minute", "PART", text="I ask for a toll.")
     item, = cargo.loads(scene())
     assert item["data"]["worth"] == 50 * prey["worth"]
+
+
+def written_above(world, requests=None):
+    def answer(system, words):
+        if requests is not None:
+            requests.append(words)
+        seats = world.setting("court")["seats"]
+        if one := next((one for one in seats if "life" not in one), None):
+            return f"Life | PrivateLife {one['town']} {seats[one['other']]['name']}\nLook | PrivateLook\nVisit | PrivateVisit\nStreet | OnTheStreet"
+        return "\n".join(["Truth | PrivateTruth", *(f"Stage | PrivateStep{i} | 1 | Odd news number {i} | Sign{i} | Trace{i} | Act{i} | 2" for i in range(5)),
+                          "End | 1 | PrivateFirst | First law", "End | 2 | PrivateSecond | Second law", f"End | {','.join(map(str, range(3, len(seats) + 1)))} | PrivateLast | -"])
+    heaven.write(world, answer)
+    return world.setting("court")
+
+
+def test_the_writer_and_the_seasons_leave_nothing_on_the_page(play, monkeypatch):
+    who, world = disciple(play)
+    requests = []
+    assert not world.setting("court")
+    heaven.write(world, lambda *_: "unfinished")
+    rolled = world.setting("court")
+    court = play.game.pen.submit(written_above, world, requests).result()
+    assert 5 <= len(court["seats"]) == len(requests) - 1 <= 9 and court["seed"] == rolled["seed"]
+    assert all(25 <= seat["level"] <= 40 and seat["way"] in dao.every() and seat["life"] in requests[-1] for seat in court["seats"])
+    assert all(world.setting("truths").get(ref, "") in requests[-1] for ref in heaven.PAGES)
+    monkeypatch.setattr(heaven, "ODD", 0)
+    monkeypatch.setattr(heaven, "DOWN", [0] * 5)
+    monkeypatch.setattr(heaven, "LOOK", 0)
+    with world.saving():
+        world.set("clock", world.now + 3 * days.SEASON * table.DAY)
+        heaven.go_on(world, world.now // table.DAY)
+        heaven.go_on(world, world.now // table.DAY)
+    assert world.setting("court")["season"] == court["season"] + 3 * days.SEASON
+    scene = gm.Scene(world, who["party"])
+    text = str(play.game.view(who["party"], who["player"])) + scene.page(None) + scene.brought("Since Heaven stopped answering", None)
+    assert "Private" not in text and world.setting("truths")[heaven.PAGE] not in text and "Trace0" not in text
+    assert not world.one("SELECT 1 FROM words WHERE text LIKE '%PrivateTruth%'")
+    heaven.write(world, lambda *_: pytest.fail())
+    with world.saving():
+        world.set(f"look {who['player']}", {"ask": "PrivateLook", "side": 1})
+    play.act(who, "Somebody asks.", "TIME | 1 minute")
+    assert "PrivateLook" in play.asked[-2]
+    play.act(who, "It is settled.", "TIME | 1 minute", text="Yes, I promise.")
+    assert world.setting(f"look {who['player']}")["answer"] == "Yes, I promise."
+
+
+def test_an_odd_piece_of_news_can_be_followed_for_a_lifetime(play, monkeypatch):
+    who, world = disciple(play)
+    court = written_above(world)
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    for i in range(5):
+        with world.saving():
+            heaven._odd(world, court, world.now // table.DAY)
+            row = world.setting("odd")[-1]
+            place = powers._place(world, row["land"], row["town"])
+            for key in ("player", "party"):
+                world.change(who[key], place=place, region=row["land"])
+        scene = gm.Scene(world, who["party"])
+        assert heaven.meant(scene, "I look into this.")
+        assert f"Trace{i}" not in str(play.game.view(who["party"], who["player"])) + scene.page(None)
+        now = play.act(who, "One more piece.", "TIME | 1 minute", kind="trace", text=row["title"])
+        card = now["schemes"][0]
+        assert not card["more"] and len(card["found"]) == i + 1 and card["found"][-1]["text"] == f"Trace{i}"
+        assert ("PrivateTruth" in str(now) and "PrivateTruth" in play.asked[-2]) == (i == 4)
+        assert not heaven.looks(gm.Scene(world, who["party"]), [], row["title"])[1]
+    now = play.act(who, "It is done.", "TIME | 1 minute", kind="side", text=card["sides"][0])
+    assert world.setting("court")["weight"] == [0, heaven.WEIGHT, 0] and "sides" not in now["schemes"][0]
+
+
+def test_a_visit_leaves_a_ruin_and_news_over_the_border(play, monkeypatch, tmp_path):
+    who, world = disciple(play)
+    court = written_above(world)
+    one = court["seats"][0]
+    one.update(land="empire", deed="ruin")
+    day = world.now // table.DAY
+    with world.saving():
+        heaven._warn(world, court, one, day)
+        visit = court["down"]
+        town = visit["town"]
+        road = atlas.cities("empire")[town]
+        place = roads.there(world, "empire", road)
+        for key in ("player", "party"):
+            world.change(who[key], place=place["id"])
+        world.set("court", court)
+        world.set("next above", visit["day"])
+    assert visit["day"] > day and one["sign"] in gm.Scene(world, who["party"]).page(None)
+    with world.saving():
+        world.set("clock", visit["day"] * table.DAY)
+        heaven.go_on(world, visit["day"])
+    scene = gm.Scene(world, who["party"])
+    assert [fight.level(guest) for guest in scene.people()] == [one["level"]]
+    play.act(who, "It falls.", "TIME | 1 minute")
+    assert "OnTheStreet" in play.asked[-2] and "PrivateVisit" not in play.asked[-2]
+    world.bodies.kept[scene.actor["name"]]["level"] = one["level"]
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    scene = gm.Scene(world, who["party"])
+    with world.saving():
+        fight.comes(scene, "you", one["name"], "blood")
+        sides = scene.party["data"]["fight"]["sides"]
+    play.game._books(scene, sides).result()
+    assert world.bodies.kept[one["name"]]["level"] == one["level"]
+    with world.saving():
+        scene.on_gone([], one["name"], "killed")
+        assert world.setting("court")["seats"][0]["dead"]
+        assert world.setting("court")["weight"][one["side"]] == -heaven.LOSS
+        world.set("clock", world.now + (heaven.STAY + 1) * table.DAY)
+        heaven.go_on(world, world.now // table.DAY)
+    again = table.Table(tmp_path, world.bodies)
+    begun()
+    scene = gm.Scene(again.world, who["party"])
+    assert not scene.actor["state"] and not scene.people() and not standing.board(scene)
+    assert roads.there(again.world, "empire", road)["state"] == "ruin" and not scene.people()
+    other = scene.actor | {"region": "yamato", "place": again.world.named(mortal.region("yamato")["start"], "place")["id"]}
+    assert any(town in row["text"] for row in again.world.news(other, 60))
