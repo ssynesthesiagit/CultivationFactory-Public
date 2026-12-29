@@ -412,7 +412,12 @@ def sits(one: dict, hours: int) -> bool:
 def rest(one: dict, long: bool) -> None:
     """A night, with the meditation that goes with it, brings everything back but one step of exhaustion, and what the marks take that hurt by night. An hour brings what the hit dice give, and half of a body's strength, twice a day, or a little qi, once."""
     data, has = one["data"], one["body"]
+    data.pop("returned", None)
     if long:
+        data.pop("elixir", None)
+        data.pop("restored", None)
+        if data.pop("feast", False):
+            data["worn"] = max(0, data.get("worn", 0) - 2)
         sore = max((mark["weight"] for mark in data.get("marks", []) if mark["flares"] == "night"), default=0)
         data.update(hurt=min(has["hp"] - 1, sore * has["pb"]), dice=0, breaths=0, worn=max(0, data.get("worn", 0) - 1), sat=0, filled=drained(one) and data.get("filled", False), spent={})  # whoever has meditated that day already does it in the morning, out of the next one
         for gift in data.get("boons", []):

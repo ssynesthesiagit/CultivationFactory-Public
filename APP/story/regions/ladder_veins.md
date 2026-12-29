@@ -119,7 +119,7 @@ Trouble: Yun needs lamps for a search party and has spent her last cash. Give he
 1 | body | held
 Baikeng | 8 | along the west face to the first broad ledge
 Host: Ping | clan | 5 | She leads the goats down on ropes and keeps a billy at the head of the path.
-Seat: bout | Stand your ground against the billy for three charges to stay till dusk. He knocks trespassers into the dung pit.
+Seat: bout | Stand your ground against the billy for three charges to stay for a day. He knocks trespassers into the dung pit.
 About: The rock tilts towards the drop. Plant your feet and breathe low. Your ankles bend with the slope until the soles lie flat.
 Trouble: Han wants his best nanny down before she gives birth. Carry her in a sling and he will lend you his heavy boots for the bout.
 
@@ -135,7 +135,7 @@ Trouble: Min hears her husband's hammer after the crew has called off the search
 2 | qi | held
 Linbian | 7 | up the wooded bank to the dairy cut into the cliff
 Host: Gui | hermit | 8 | She ripens cheese on wooden racks and sleeps with her bed across the door.
-Seat: service | Turn every cheese once for an evening inside. She sends thieves away with their hair stuck together with curds.
+Seat: service | Turn every cheese once for a day inside. She sends thieves away with their hair stuck together with curds.
 About: Blue veins run through the cheese in the same pattern as the cracks overhead. Draw a slow breath and feel the air divide into fine streams along your arms.
 Trouble: Shan needs a whole cheese for his daughter's wedding. Bring a skin of fresh milk each day for a week and he will pay for your lodging.
 
@@ -159,7 +159,7 @@ Trouble: Kun wants the close walls to ease the ache in his shoulders after a wee
 2 | soul | held
 Fengkou | 8 | up the pass to the house with ropes across its roof
 Host: Tao | sect | 9 | He trains pupils to recognise the wind by ear. They can hear a boot touch any roof rope.
-Seat: service | Replace a frayed rope for a night on the roof. Pupils cut down the rope under an intruder's feet.
+Seat: service | Replace a frayed rope for a day on the roof. Pupils cut down the rope under an intruder's feet.
 About: The ropes sing as the mountain draws air in. Lie between them and slow your breathing until you can follow one note all the way into the pass.
 Trouble: Ning wants to hear the note her deaf father learnt to play here. Stretch a rope across a bowl of water so he can show her the ripples.
 
@@ -175,7 +175,7 @@ Trouble: Fu wants clean fur to make brushes for the Audit. Save the combings for
 4 | soul | held
 Baikeng | 32 | down the longest smooth passage under the grey heaps
 Host: Qiu | hermit | 18 | He lost his sight below the heaps. He knows every visitor by the sound of blood in the neck.
-Seat: bout | Touch his forehead before he touches yours for an hour inside. He walks trespassers out by the ear through three miles of darkness.
+Seat: bout | Touch his forehead before he touches yours for a day inside. He walks trespassers out by the ear through three miles of darkness.
 About: The floor rises under your feet as the mountain breathes in. Lie flat and match it. For an hour you can feel every person moving in the galleries above, down to the curl of a finger.
 Trouble: Yan wants to find a party that went down without lamps. Count the people still moving below the heaps for her and she will give you their route drawn on silk.
 

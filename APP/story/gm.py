@@ -12,7 +12,7 @@ import json
 import random
 import re
 
-from . import arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, insight, journal, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, veins, walking, walls
+from . import arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, scars, sect, signs, souls, spirits, springs, standing, stones, tales, treasures, veins, walking, walls
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -348,6 +348,7 @@ class Scene:
         self.place = world.thing(self.party["place"])
         self.lines = self._lines()
         self.away = (world.now - self.party["data"].get("last", world.now)) // DAY  # the days that others have lived through since this character's last passage
+        self.back = world.now // purse.SEASON if self.away else 0  # the season they are played again in
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.moved: dict[int, dict] | None = None  # treasures that the records of a passage have in other hands, for treasures.passed()
         self.sought: int | None = None  # what the errand of this passage leads to, once it has come up, for treasures.passed()
@@ -358,6 +359,7 @@ class Scene:
         self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
         self.find: dict | None = None  # what they have come upon in this turn, for tales.keeps()
         self.stopped = ""  # what the game master is told of the search that has stopped them at a gate in this turn
+        self.homes: dict[tuple, set[int]] = {}  # the first town of a land and its house, once they have been looked up by name
 
     @property
     def land(self) -> dict:
@@ -588,7 +590,9 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), libraries.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
+        out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), libraries.page(self), inns.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), crossing.page(self)))
+        if note := self.actor["data"].get("last_bill"):
+            out.append(f"{note}. Mention it only in passing, already settled.")
         out += filter(None, (families.page(self), meets.page(self), cargo.page(self), heaven.page(self)))
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
@@ -719,7 +723,10 @@ class Scene:
     @property
     def out(self) -> bool:
         """Is this outside the land's towns and its sect, on the road or beyond it?"""
-        return not self.city and self.world.town(self.place["id"]) not in {self.world.town(self.world.named(name, "place")["id"]) for name in (self.land["start"], self.land["sect"])}
+        ends = self.land["start"], self.land["sect"]
+        if ends not in self.homes:
+            self.homes[ends] = {self.world.town(self.world.named(name, "place")["id"]) for name in ends}
+        return not self.city and self.world.town(self.place["id"]) not in self.homes[ends]
 
     def news(self, limit: int = 2) -> list[dict]:
         town, school = cities.roots(self, cities.here(self))
@@ -805,6 +812,8 @@ class Scene:
 
     def keep(self) -> None:
         """Write the characters and the party back as they stand now."""
+        for one in self.living:
+            purse.season(self, one)
         for one in self.players:
             if bands.of(one) and bands.heads(self.world, bands.of(one))["boss"] == one["id"]:
                 one["data"]["crew"]["rank"] = "boss"  # their boss may have died in this very passage
@@ -843,7 +852,7 @@ class Scene:
     def on_go(self, marks, name, about="", inside="", *_) -> None:
         world = self.world
         name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
-        found = self._known(name, "place")
+        found = inns.room(self, name) or self._known(name, "place")
         for destination in (name, inside):
             if "Hidden" in lanes.every(self.land["key"]).get(destination, {}) and not lanes.guide(self, destination) and lanes.here(self) != destination:
                 return
@@ -1100,6 +1109,8 @@ class Scene:
         one = self._who(who)
         amount = round(sum(float(number.replace(" ", "")) * mortal.COINS[unit.upper()] for number, unit in re.findall(r"([+-]?\s*[\d.]+)\s*(CC|ST|GT)", much, re.I)))
         if one and amount:
+            if amount > 0:  # a reward on coming home cannot have lain idle on the road
+                purse.season(self, one)
             if one["data"]["coin"] + amount < 0:
                 marks.append({"type": "coin", "text": f"{one['name']} cannot pay {mortal.coins(-amount)} {why}", "told": True})
             else:
@@ -1131,8 +1142,8 @@ class Scene:
 
     def on_rest(self, marks, length="short", *_) -> None:
         long, now = "long" in length.lower(), self.world.now
-        night = (4 * HOUR - now) % DAY  # up before the bell if a night's sleep fits, otherwise eight hours
-        slept = HOUR if not long else night if 6 * HOUR <= night <= 12 * HOUR else 8 * HOUR
+        night = (4 * HOUR - now) % DAY  # up before the bell if a night's sleep fits or they mean to stay till then, otherwise eight hours
+        slept = HOUR if not long else night if 6 * HOUR <= night and (night <= 12 * HOUR or "morning" in length) else 8 * HOUR
         if long and self.actor["data"].get("school", 0) > now // DAY:
             slept = night = minutes("until the next morning", now)
         sits = long and any(map(mortal.drained, self.living))

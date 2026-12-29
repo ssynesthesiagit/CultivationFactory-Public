@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, bands, book, cargo, cities, danger, dao, days, fight, forbidden, forming, great, hidden, mind, mortal, mysteries, peoples, sect, signs, standing, tales, walls
+from . import atlas, bands, book, cargo, cities, danger, dao, days, fight, forbidden, forming, great, hidden, inns, mind, mortal, mysteries, peoples, purse, roads, sect, signs, standing, tales, walls
 from .world import COUNT, DAY, HOUR, named
 
 WALKS = re.compile(r"\b(leave|go|goes|walk|head|return|run|ride|look for|set out|find)\b", re.I)
@@ -32,13 +32,15 @@ LEAVES = """You read what is going on around somebody in a story and what they d
     ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I go and find whoever signed", "NO"),
     ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I shrug and go to the market for a knife", "YES")))
 ASKS = re.compile(r"\?|\bask", re.I)
-NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit|meditate|cultivate)\b.*\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
+NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit|meditate|cultivate|rooms?)\b.*?\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
+MORNING = re.compile(r"\b(?:(?P<stays>for|until|till) (?:the |next )*(?:morning|night|dawn)|in the morning|next (?:morning|day)|at (?:dawn|first light)|tomorrow)\b", re.I)
 SLEEPS = """You read what somebody in a story does next and answer one question: do they spend the night with it, asleep or waiting for the morning, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
     ("I sleep until the bell", "YES"), ("I ask her where I can sleep tonight", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
     ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
-    ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO")))
+    ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO"),
+    ("I take the best room in the inn for the night", "YES"), ("In the morning I look for the carter", "YES"), ("I tell her that I will come back in the morning", "NO")))
 SEEKS = """You read what somebody in a story does next and answer one question: do they go now to the other one, who is somewhere else in the same town, YES or NO?
 
 """ + "\n\n".join(f"The other one: {other}\nWhat they do: {does}\nAnswer: {answer}" for other, does, answer in (
@@ -138,8 +140,11 @@ def climbs(scene, words: str, ask) -> tuple[str, str] | None:
 
 def sleeps(scene, words: str, ask) -> tuple[str, str] | None:
     """Whether the player's own words end the day, as the button does. On a duty the night is part of the work."""
-    if not scene.leads and NIGHT.search(words) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
-        return "sleep", ""
+    if not scene.leads and (NIGHT.search(words) or MORNING.search(words) and not 4 * HOUR <= scene.world.now % DAY < 10 * HOUR) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+        bed = "Quiet chamber" if re.search(r"quiet|chamber|undisturbed", words, re.I) else "Private room" if re.search(r"room|inn", words, re.I) else "Common floor" if "floor" in words.lower() else ""
+        inn = next((name for name, row in inns.near(scene).items() if row["kind"] == "inns" and roads.called(name, words)), "")
+        dawn = list(MORNING.finditer(words))
+        return "sleep", f"{bed} | {inn} | {'then' * any(not one['stays'] for one in dawn) or 'until' * bool(dawn)}"
 
 
 def seeks(friend: dict, words: str, ask) -> bool:
@@ -154,6 +159,20 @@ def meditates(scene, words: str, ask) -> tuple[str, str] | None:
         about, mulls = {*re.findall(r"\w{4,}", words.lower())}, scene.actor["data"].get("mulls", [])
         turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
         return "cultivate", f"{standing.SITS if re.search(r"\b(all|whole|spend the) day\b", words.lower()) else max(1, int(COUNT.get(said[1], said[1]))) if said else 2} | {turns['key']}"
+
+
+def rests(scene, words: str, ask, done) -> list:
+    """The night or the hours of meditation in what the player says, whichever comes first, between what they say before it and what after it. A night comes once in a turn, and so does meditation."""
+    found = []
+    if "sleep" not in done and (deed := sleeps(scene, words, ask)):
+        spot = NIGHT.search(words) or MORNING.search(words)
+        found.append((spot.start(), next((dawn.end() for dawn in MORNING.finditer(words, spot.start()) if not dawn["stays"]), spot.end()), deed))
+    if "cultivate" not in done and (deed := meditates(scene, words, ask)):
+        found.append((*SITS.search(words).span(), deed))
+    if not found:
+        return [words]
+    start, end, deed = min(found, key=lambda one: one[0])
+    return [part for part in (words[:start], deed, words[end:]) if part == deed or " " in part.strip()]
 
 
 def talk(scene, words: str, ask) -> dict:
@@ -271,6 +290,13 @@ def begins(scene, more: dict) -> list[dict]:
     cargo.gone_by(scene)
     scene.party["data"].update(behind=more.get("behind", ""), known=0, unasked="unasked" in more)
     scene.party["data"].pop("threat", None)
+    scene.party["data"].pop("hand", None)
+    if "hand" in more:
+        scene.party["data"]["hand"] = more["hand"]
+        scene.actor["data"]["asked_for"] = world.now // purse.SEASON
+        scene.actor["data"].pop("recognised", None)
+    if more.get("returned"):
+        scene.actor["data"]["later"].remove(more["returned"])
     if "threat" in more:
         scene.party["data"]["threat"] = danger.comes(scene, more["threat"])
     if "who" in more:  # they are there with it
@@ -372,6 +398,8 @@ def _matter(scene, told: str, at: int) -> tuple[str, dict, dict]:
         return HAND.format(matter=text, name=name, record=scene.person(foe, True)), spot, {"threat": {**hunter, "who": foe["id"]}}
     if not promise and (form := forming.stirs(one, world.bodies)):
         return forming.told(one, form), spot, {"form": form}
+    if not promise and not scene.out and (hand := purse.drawn(scene, at)):
+        return hand["text"], spot, hand
     who = promise and days.between(world, promise)
     city = cities.here(scene)
     roots, met = cities.roots(scene, city), {row["thing"] for row in world.rows("SELECT thing FROM knows WHERE who=?", one["id"])}
@@ -442,15 +470,18 @@ def go(scene, leap: dict) -> list[dict]:
     return marks
 
 
-def wakes(scene, marks: list[dict]) -> str:
-    """What the morning brings to whoever has slept."""
+def wakes(scene, marks: list[dict], dawn: str = "") -> str:
+    """What the morning brings to whoever has slept. Whoever has said what they do in the morning has begun the day already."""
     if scene.city.get("title") in scene.world.setting("ruins", []):
         return "They wake among the ruins. The streets are still empty."
     if {"spring", "grove", "vein"} & scene.place["data"].keys():
         return "They are still here. Show what has changed overnight."
     if scene.actor["data"].get("school") == scene.world.now // DAY:
         return f"It is the first morning at school. Show the other new pupils getting ready, and let one of them tell {scene.actor['name']} where they are all going for the first lesson, which has not begun yet."
-    text, place, more = _crew(scene) or audience(scene) or _matter(scene, "", scene.world.now)
+    called = _crew(scene) or audience(scene)
+    if not called and dawn == "then":
+        return "Then they do what they have said they would do in the morning."
+    text, place, more = called or _matter(scene, "", scene.world.now)
     if "seen" in more:
         scene.on_go(marks, place["name"])
     marks += begins(scene, more)

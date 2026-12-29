@@ -54,6 +54,8 @@ CREATE TABLE IF NOT EXISTS summary(id INTEGER PRIMARY KEY, party INTEGER, upto I
 CREATE VIEW IF NOT EXISTS recap AS SELECT *, lag(upto, 1, 0) OVER (PARTITION BY party ORDER BY id) AS since FROM summary;
 CREATE TABLE IF NOT EXISTS vector(ref TEXT PRIMARY KEY, v BLOB);
 CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(text, ref UNINDEXED, tokenize='porter unicode61');
+CREATE INDEX IF NOT EXISTS words_ref ON words_content(c1);
+CREATE INDEX IF NOT EXISTS thing_name ON thing(name);
 CREATE INDEX IF NOT EXISTS thing_place ON thing(place);
 CREATE INDEX IF NOT EXISTS thing_holder ON thing(holder);
 CREATE INDEX IF NOT EXISTS note_thing ON note(thing);
@@ -321,27 +323,26 @@ class World:
         self.db.executemany("INSERT OR IGNORE INTO knows VALUES(?,?)", [(one, thing_id) for one in who])
 
     def news(self, who: dict, limit: int = 2, towns: tuple = ()) -> list[dict]:
-        """Events that others caused and that have travelled this far, not yet heard by this character: the newest, and others as it falls out, but the same ones as long as the clock stands still."""
+        """Events that others caused and that have travelled this far, not yet heard by this character: what came down from heaven before all else, then the newest, and others as it falls out, but the same ones as long as the clock stands still."""
         towns, found = towns or (self.town(who["place"]),), []
-        for row in self.rows(
-                "SELECT * FROM event e WHERE (reach='world' OR reach!='here' AND region=?) AND at>? AND NOT EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?) "
-                "AND NOT EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?) ORDER BY id DESC LIMIT 60",
-                who["region"], self.now - 60 * DAY, who["id"], who["id"]):
-            near = self.town(row["place"]) in towns
-            delay = HOUR if near else NEWS_DELAY[row["reach"]]
-            if (near or row["reach"] != "town") and row["at"] + delay <= self.now:
+        for row in self.rows(  # what stays in a town is known in that town alone
+                f"WITH RECURSIVE inside(id) AS (SELECT id FROM thing WHERE id IN ({','.join('?' * len(towns))}) UNION SELECT thing.id FROM thing JOIN inside ON thing.place=inside.id WHERE kind='place') "
+                "SELECT *, place IN inside AS near FROM event e WHERE (reach='world' OR region=? AND (reach='region' OR reach='town' AND place IN inside)) AND at>? "
+                "AND NOT EXISTS(SELECT 1 FROM part WHERE event=e.id AND thing=?) AND NOT EXISTS(SELECT 1 FROM heard WHERE event=e.id AND who=?) ORDER BY id=? DESC, id DESC LIMIT 60",
+                *towns, who["region"], self.now - 60 * DAY, who["id"], who["id"], self.setting(f"since {who['region']}", [0])[-1]):
+            if row["at"] + (HOUR if row["near"] else NEWS_DELAY[row["reach"]]) <= self.now:
                 found.append(row)
         return found[:1] + random.Random(f"{who['id']} {self.now}").sample(found[1:], max(0, min(limit, len(found)) - 1))
 
     # Finding old records again
 
     def _drop(self, ref: str) -> None:
-        self.db.execute("DELETE FROM words WHERE ref=?", (ref,))
+        self.db.execute("DELETE FROM words WHERE rowid IN (SELECT id FROM words_content WHERE c1=?)", (ref,))  # the search itself has no way to a record by its name
         self.db.execute("DELETE FROM vector WHERE ref=?", (ref,))
 
     def _index(self, ref: str, text: str) -> None:
         """A thing (t), somebody's business (w), a note (n), an event (e), a recap (s) or a page of the book (p). What reads as it did keeps its meaning."""
-        if not self.one("SELECT 1 FROM words WHERE ref=? AND text=?", ref, text):
+        if not self.one("SELECT 1 FROM words_content WHERE c1=? AND c0=?", ref, text):
             self._drop(ref)
             self.db.execute("INSERT INTO words(text,ref) VALUES(?,?)", (text, ref))
 

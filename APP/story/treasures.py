@@ -84,7 +84,7 @@ def _record(spec: str) -> dict:
     asked = json.loads(spec)
     if asked["kind"] == "map":
         return WORLD if asked["land"] == "world" else mortal.region(asked["land"])["map"]["sheet"]
-    if asked["kind"] in ("lot", "flags"):  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
+    if "dose" in asked or asked["kind"] in ("lot", "flags"):  # what somebody has taken from a beast or a plant (beasts.py, herbs.py)
         return asked
     return strange()[asked["item_name"]] if asked["kind"] == "strange" else owner_items.make_item(asked)["record"]
 
@@ -107,6 +107,8 @@ def text(item: dict) -> str:
         return has["text"]
     if "chassis" not in has:
         return arts.plain(f"{has['grade']} grade. {has['text']}")
+    if "enhancements" in has:
+        return arts.plain(" ".join([f"{has['grade']} grade. Armour class {has['chassis']['armor_class']}, +{has['refinement_bonus']}.", has["material"]["property_text"], *(row["text"] for row in has["enhancements"])]))
     parts = [has["material"]["property_text"], *(f"{one['name']}. {one['text']}" for one in has["enchantments"])]
     return arts.plain("\n".join([f"{has['grade']} grade. +{has['refinement_bonus']} to hit and to damage, {has['chassis']['damage']}. {has['chassis']['properties']}.", *parts]))
 
@@ -130,11 +132,13 @@ def spoken(item: dict, words: str) -> bool:
 def _about(spec: dict) -> str:
     """What it is and does, in a sentence or two, for the game master."""
     has = _record(json.dumps(spec))
-    if spec["kind"] in ("strange", "map", "lot", "flags"):
+    if "dose" in spec or spec["kind"] in ("strange", "map", "lot", "flags"):
         return has["text"]
     rare = RARE.format(**has) if GRADES.index(has["grade"]) > 1 else ""
     if "chassis" not in has:
         return arts.short(arts.plain(has["text"]), has["name"]) + rare
+    if "enhancements" in has:
+        return f"Armour of {has['material']['name']}. " + " ".join(row["text"] for row in has["enhancements"]) + rare
     return f"A weapon, made of {has['material']['name']}. " + " ".join(arts.short(arts.plain(one["text"]), one["name"]) for one in has["enchantments"]) + rare
 
 
@@ -170,7 +174,13 @@ def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float 
     if kind == "manual":
         return made(manuals.draw(dice, grade))
     grade = GRADES[max(grade, kind == "weapon")]
-    if kind == "weapon":
+    if kind == "armour":
+        chassis = dice.choice(owner_items.catalog()["armour"]["chassis"])["item_id"]
+        choices = owner_items.armour_choices(chassis, grade, None, [])
+        stuff = dice.choice(choices["materials"])["material_id"]
+        fits = owner_items.armour_choices(chassis, grade, stuff, [])["enhancements"]
+        spec = {"kind": kind, "chassis_id": chassis, "grade": grade, "material_id": stuff, "enhancement_ids": [dice.choice(fits)["enhancement_id"]] if fits else []}
+    elif kind == "weapon":
         weapon = dice.choice(owner_items.catalog()["weapon"]["chassis"])["item_id"]
         stuff = dice.choice([row for row in owner_items.weapon_choices(weapon, grade, None, [])["materials"] if row["grade"] in ("Mortal", grade)])["material_id"]
         spec = {"kind": kind, "chassis_id": weapon, "grade": grade, "material_id": stuff,
@@ -185,6 +195,8 @@ def draw(dice: random.Random, grade: int, kind: str = "", taken=(), luck: float 
 
 def price(item: dict) -> int:
     """In copper cash, for as much of it as there is."""
+    if "dose" in item["data"]["treasure"]:
+        return round(100 * record(item)["value_gt"]) * item["data"]["uses"]
     if item["data"]["treasure"]["kind"] == "manual":
         return manuals.price(item)
     has = record(item)
@@ -199,7 +211,7 @@ def keepsake(world) -> dict:
 
 def lay(world, one: dict, holder: int | None, region: str) -> int:
     """Put this one into the world, in somebody's hands or in a place."""
-    return world.add("item", one["name"], one["about"], holder=holder, region=region, data=one["data"])
+    return world.add("item", one["name"], one["about"], holder=holder, region=region, data=one["data"], hidden=one.get("hidden", ""))
 
 
 def perhaps(world, chance: float, grade: int, holder: int, region: str) -> int | None:
@@ -241,7 +253,9 @@ def found(scene, words: str, ask) -> str:
     if one and not {"being", "searched"} & one["data"].keys():
         with world.saving():
             world.change(one["id"], data={**one["data"], "searched": True})
-            perhaps(world, OWNED[mind.level(one) > 0], carried(mind.level(one)), holder, one["region"])
+            if key := perhaps(world, OWNED[mind.level(one) > 0], carried(mind.level(one)), holder, one["region"]):
+                from . import purse
+                purse.wear(scene, one, world.thing(key))
     if where == "NO" or not (here := hidden(holder)):
         return ""
     return f"({scene.actor['name']} searches{f' {where}' * bool(one)} and finds it, and there is nothing to roll for. Show where it was and what it looks like up close, and call it by its name. {told(here[:1])})"
@@ -285,7 +299,7 @@ def fought(scene, one: dict, pieces: dict[str, int]) -> list[dict]:
     """What a fight has left of the pills and charms that somebody took into it."""
     marks, has = [], [item for item in among(scene.items(one["id"])) if "uses" in item["data"]]
     for kind, left in pieces.items():
-        same = [item for item in has if record(item)["consumable_id"].endswith("." + kind)]
+        same = [item for item in has if record(item).get("consumable_id", "").endswith("." + kind)]
         gone = sum(item["data"]["uses"] for item in same) - left
         for item in same:
             if took := min(gone, item["data"]["uses"]):
@@ -298,10 +312,35 @@ def spend(scene, use: dict) -> list[dict]:
     """One use of it is gone, and what it did for the body of a player's character counts."""
     one, item = next((one for one in scene.living if one["id"] == use["on"]), None), scene.world.thing(use["item"])
     marks = [_leave(scene.world, item, item["data"]["uses"] - 1)]
+    if one and (dose := item["data"]["treasure"].get("dose")):
+        from . import scars, standing
+        data, amount = one["data"], record(item)["amount"]
+        if dose == "Gather attainment":
+            if roll := standing.digest(one, marks, amount):
+                marks.append({"type": "odds", "text": roll["text"]})
+        elif dose == "Break through":
+            data["draught"] = amount
+            marks.append({"type": "got", "text": f"+{amount} on the next breakthrough"})
+        elif dose == "Clear the dregs":
+            data["pills"] = max(0, data.get("pills", 0) - 1)
+            if mark := next((mark for mark in data.get("marks", []) if mark["from"] == "pill"), None):
+                marks += scars.eases(one, mark)
+    if one and item["name"] == "Nine-Revolution Restoration Pill":
+        if one["data"].get("restored"):
+            return marks
+        one["data"]["restored"] = True
     if one and use["heals"]:
         mortal.heal(one, use["heals"])
         marks.append({"type": "heal", "text": f"{one['name']} recovers {use['heals']}: {mortal.hp(one)} of {one['body']['hp']} HP"})
+    if one and item["name"] == "Imperial Feast of Returning Spring":
+        one["data"]["feast"] = True
+    if one and item["name"] == "Clear-Mind Study Incense":
+        one["data"]["incense"] = scene.world.now + 60
     if one and (returns := RETURNS.search(text(item))) and (spent := one["data"].get("spent")):
+        key = "elixir" if returns[1] else "returned"
+        if one["data"].get(key):
+            return marks
+        one["data"][key] = True
         pool = max(spent, key=spent.get)
         back = min(spent[pool], one["body"]["pb"] * (2 if returns[1] else 1))
         spent[pool] -= back

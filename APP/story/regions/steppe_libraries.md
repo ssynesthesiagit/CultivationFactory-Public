@@ -225,7 +225,7 @@ Secret: Oyun kept the doors together all winter to mind her daughter. Carry the 
 house | shards
 Known for: Glass, Shield
 Keeper: Gan | he, 19 | glass beads in his eyebrows | wants somebody to read a letter from the wall | sounds out long words
-Stranger: Pull up a stool beside the hide boat. All three collections are free. | - | Persuasion
+Stranger: Pull up a stool beside the hide boat. The first collection is free. | - | Persuasion
 Rule: Make room for the next reader.
 - Sailcloth snaps above the kettles. Copied trade tables give the price of broken glass by colour.
 - Between the ribs lie pictures of fort badges that tell a runaway which patrol can demand papers.
@@ -355,7 +355,7 @@ Secret: Crumb Nose kept the clerk's discarded wrappers to light the stove. One s
 clan | The Skim Spoon Tents
 Known for: Fire, Hunger
 Keeper: Thin Broth | she, 53 | red cheeks | wants goat meat before the hearing | can call across forty fires
-Stranger: Milk two goats for the singers. Learn the first three stones. | - | Persuasion
+Stranger: Milk two goats for the singers. Learn the stones by the door. | - | Persuasion
 Rule: Pass a hot stone with the right hand.
 - Three stones tick as they cool. Cuts on each give the meal that keeps a singer's voice clear through one evening of law.
 - Pot Belly closes his fist over the fourth. Make him open it for the grip that lets one cook lift a full copper kettle.

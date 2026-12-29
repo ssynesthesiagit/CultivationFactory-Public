@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from . import caves, days, doors, halls, mind, mortal, standing, treasures, war
+from . import caves, days, doors, halls, mind, mortal, sales, standing, treasures, war
 from .world import DAY, HOUR, clock_label, counted
 
 STEPS = ("war", "hall", "cave", "door", "seat")  # what a character may be in the middle of, each under its name in their record
@@ -70,9 +70,10 @@ def coming(scene) -> dict | None:
         if what == "war" and (world.setting("held") or {}).get((this := war.breaks(world, scene.land, at))["place"]) != at // DAY:
             return {"what": what, "left": left, "name": this["event"], "at": this["place"], "about": this["about"], "talk": this["before" if left else "about"], "prize": None}
         if what in kind and (world.setting("held") or {}).get(kind[what]["at"]) != at // DAY:
-            offered = days.offered(world, what, kind[what]["at"], at)
-            talk = kind[what]["about"] + f" {counted(size(kind[what])).capitalize()} go in, and one is left." * (what == "bouts")
-            return {**{key: kind[what][key] for key in ("name", "at", "about")}, "talk": talk, "what": what, "left": left, "prize": offered[-1], "offered": offered}
+            event = sales.event(world, scene.land["key"], kind[what], at) if what == "sale" else kind[what]
+            offered = days.offered(world, what, event["at"], at, scene.land["key"], scene.actor["body"]["level"])
+            talk = event["about"] + f" {counted(size(kind[what])).capitalize()} go in, and one is left." * (what == "bouts")
+            return {**{key: event[key] for key in ("name", "at", "about")}, "talk": talk, "what": what, "left": left, "prize": offered[-1], "offered": offered}
     return None
 
 
@@ -129,13 +130,13 @@ FIRST = "One bout at a time: somebody here has one before them already."  # thos
 
 # Who comes, and who leaves
 
-def _gather(scene, event: dict, levels: list[int], marks: list[dict]) -> dict:
+def _gather(scene, event: dict, levels: list[int], marks: list[dict], buyers=None) -> dict:
     """Everybody comes together."""
     world = scene.world
     world.set("clock", max(world.now, world.now // DAY * DAY + event["hour"] * HOUR))
     days.over(world, event["at"], world.now // DAY)  # it may go on past midnight, and nobody else holds it then
     scene.on_go(marks, event["at"])
-    homes = {each["id"]: each["place"] for each in standing.company(scene, levels)}
+    homes = {key: world.thing(key)["place"] for key in buyers} if buyers else {each["id"]: each["place"] for each in standing.company(scene, levels)}
     guests = list(homes)
     if host := world.named(event["host"], "person"):
         homes[host["id"]] = host["place"]
@@ -156,7 +157,8 @@ def _part(scene, now: dict) -> None:
 # The bouts
 
 def _event(scene, what: str) -> dict:
-    return standing.of(scene)[what]
+    event = standing.of(scene)[what]
+    return sales.event(scene.world, scene.land["key"], event, scene.world.now) if what == "sale" else event
 
 
 def size(event: dict) -> int:
@@ -317,17 +319,23 @@ def visit(scene, marks: list[dict]) -> str:
     """The character comes to the sale. What each thing is worth to somebody else is settled before the first bid."""
     world, one, event = scene.world, scene.actor, _event(scene, "sale")
     offered = coming(scene)["offered"]
-    scene.party["data"]["sale"] = sale = {**_gather(scene, event, standing.levels(scene, 3), marks), "lot": 0}
-    sale["lots"] = [{**each, "asked": max(1, round(standing.cost(scene, each["worth"]) * OPENS)), "rival": mortal.chance.choice(sale["guests"]), "limit": round(standing.cost(scene, each["worth"]) * mortal.chance.uniform(*WANTED))} for each in offered]
-    rivals = "; ".join(f"{world.thing(guest)['name']}, {world.thing(guest)['about']}" for guest in sale["guests"])
+    buyers = dict(sales.bidders(scene, event)) if "hall" in event else {}
+    sale = scene.party["data"]["sale"] = _gather(scene, event, [] if buyers else standing.levels(scene, 3), marks, buyers)
+    sale["lot"] = 0
+    if buyers:
+        rivals = sales.auction(event, sale, offered, buyers)
+    else:
+        sale["lots"] = [{**each, "asked": max(1, round(standing.cost(scene, each["worth"]) * OPENS)), "rival": mortal.chance.choice(sale["guests"]), "limit": round(standing.cost(scene, each["worth"]) * mortal.chance.uniform(*WANTED))} for each in offered]
+        rivals = "; ".join(f"{world.thing(guest)['name']}, {world.thing(guest)['about']}" for guest in sale["guests"])
     return SALE.format(name=one["name"], event=event["name"], at=event["at"], clock=clock_label(world.now), about=event["about"], rivals=rivals, lot=treasures.told(sale["lots"][:1]))
 
 
 def _buyers(scene) -> list[dict]:
     """The players here whom the sale is held for. It takes only what people of their standing pay with."""
     mine, buy = scene.actor, []
+    venue = scene.world.thing(scene.party["data"]["sale"]["at"])["name"]
     for scene.actor in scene.living:
-        buy += [scene.actor] * ((standing.of(scene) or {}).get("sale", {}).get("name") == scene.party["data"]["sale"]["event"])
+        buy += [scene.actor] * ((standing.of(scene) or {}).get("sale", {}).get("at") == venue)
     scene.actor = mine
     return buy
 
@@ -364,6 +372,10 @@ def bid(scene, marks: list[dict], says: str) -> str:
         came = f"was opened at {asked} {unit}, and {best['name']} has it for {paid}, and has it in their hands now. {'. '.join(others) or 'Nobody else wanted it'}."
         if limit >= asked:
             envies(scene, rival, lot["name"])
+        if "type" in lot:
+            came += f" {sales.won(scene, lot)} Secret: {lot['hidden']}"
+            if limit >= asked:
+                came += f" {rival['name']} lost. {lot['loses']}"
         scene.actor = one
     elif limit >= asked:
         world.learns(scene.ids, days.takes(world, rival, lot, "sale", _event(scene, "sale"), world.now))
@@ -489,7 +501,7 @@ def leaves(scene, stay: bool = False) -> list[dict]:
 
 def view(scene) -> dict | None:
     """What the page shows of it."""
-    data, shown = scene.actor["data"], lambda each: {"name": treasures.label(each), "text": treasures.text(each)}
+    data, shown = scene.actor["data"], lambda each: {"name": treasures.label(each), "text": each["about"] if "type" in each else treasures.text(each)}
     if own := next((each["data"]["war"] for each in (scene.actor, *scene.players) if "war" in each["data"]), None):
         return war.view(own)
     if ring := scene.party["data"].get("ring"):

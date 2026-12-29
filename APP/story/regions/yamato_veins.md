@@ -111,7 +111,7 @@ Trouble: Yuki wants to cross the beach to her stranded crew. Anchor a rope to th
 1 | body | held
 Tsuruno | 4 | over the first ridge to the wrestling school
 Host: Kame | sect | 4 | She teaches throws and sits astride the only gate to watch the practice.
-Seat: bout | Tip a pupil over the rail for an afternoon inside. Trespassers take a turn as the pupil.
+Seat: bout | Tip a pupil over the rail for a day inside. Trespassers take a turn as the pupil.
 About: The rail is smooth from years of bare arms. Rest your elbows there and breathe deeply. Your grip tightens until you can feel the grain through your sleeves.
 Trouble: Sho wants one win before he goes back to fishing. Teach him to turn his hips and he will show you which pupil favours a sore ankle.
 
@@ -143,7 +143,7 @@ Trouble: Kinu wants to know which mask her husband wore when he fled a battle. B
 3 | body | held
 Kurogane | 13 | along the red stream to the first forge
 Host: Mine | clan | 11 | She stations a smith with a long pair of tongs at each end of the brook.
-Seat: bout | Bend a bar further than her nephew can and stay till dark. The smiths clamp a poacher's sleeves to the bridge.
+Seat: bout | Bend a bar further than her nephew can and stay for a day. The smiths clamp a poacher's sleeves to the bridge.
 About: Round iron lumps leap in the stream bed at every hammer blow. Lie among them and breathe in time with the smiths. The lumps beat your flesh until a fist feels soft.
 Trouble: Akio needs a straight bar for a new gate before his father sees the bent ones. Work the bellows for him and he will delay the next bout.
 
@@ -159,7 +159,7 @@ Trouble: Ume wants a sandal for a foot that healed crooked. Weave round her wood
 2 | qi | held
 Umibata | 11 | across the narrows to the rock white with droppings
 Host: Asa | beast | 9 | A great hen cormorant watches the landing from a nest lined with stolen hats.
-Seat: service | Leave a live fish for each chick and sit until they sleep. She drives a thief under water and stands on his back.
+Seat: service | Leave a live fish for each chick and sit for a day. She drives a thief under water and stands on his back.
 About: A warm hollow fits one person beside the nest. With every breath a taste of salt rises from your throat and clears your head.
 Trouble: Ren wants the court hat he borrowed for his first audience. Trade the bird your broadest hat and he will introduce you to his patron.
 
@@ -167,7 +167,7 @@ Trouble: Ren wants the court hat he borrowed for his first audience. Trade the b
 3 | body | held
 Shirasu | 15 | along the southern shore to the practice butts
 Host: Jiro | sect | 12 | He teaches mounted archers and has a clear shot at both approaches.
-Seat: service | Dig the spent arrows out of the bank at dusk for a night there. He pins intruders' coats to the earth.
+Seat: service | Dig the spent arrows out of the bank at dusk for a day there. He pins intruders' coats to the earth.
 About: Bowstrings buried in the clay still stretch from end to end of the bank. Lean back and breathe out. They draw your shoulder blades together until your chest stands out like a bow.
 Trouble: Hana wants to prove a rival filed her arrowheads blunt. Find one with her red binding still on and she will take your digging shift.
 
@@ -175,7 +175,7 @@ Trouble: Hana wants to prove a rival filed her arrowheads blunt. Find one with h
 4 | body | held
 Kumaki | 26 | over the lip of the crater to the single pine
 Host: Goro | beast | 17 | A white bull with iron caps on his horns patrols the rim. Three broken spears stick out of his hide.
-Seat: bout | Push him back one pace for a night under the pine. He tosses anyone who slips past him into the crater.
+Seat: bout | Push him back one pace for a day under the pine. He tosses anyone who slips past him into the crater.
 About: Each cone drops hard enough to bury itself in rock. Brace against the trunk and breathe. Your legs thicken under you until the seams of your trousers split.
 Trouble: Sayo put the caps on when he was a calf. Hold his head while she prises them off his sore horns and she will show you how to call him to heel.
 

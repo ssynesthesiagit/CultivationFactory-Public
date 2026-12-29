@@ -5,7 +5,7 @@ Break the rule and you leave. The floors run from bottom to top. The talk is tru
 house | ladder
 Known for: Sound, Air
 Keeper: Slate-Cutter Yao | she, 50 | a chisel behind each ear | wants news of two former pupils | speaks barely above a breath
-Stranger: Match a broken corner to its slate for a morning downstairs. | - | Persuasion
+Stranger: Match a broken corner to its slate to read downstairs. | - | Persuasion
 Rule: Hang each slate under its own drip.
 - Water ticks on rows of sleeping exercises. A hollow in the wall fits a reader's ear for the lesson on hearing buried men.
 - Divers come up through a hole with slates from the drowned hall. One shows how to lend a companion breath.

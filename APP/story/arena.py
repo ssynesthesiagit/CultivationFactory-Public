@@ -41,7 +41,7 @@ def over(combat: CombatService, match: str) -> bool:
 
 
 def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dict, by_hand: bool = False) -> str:
-    """Both sides on the board, and whoever stands by, a player's character as hurt and as spent as they are. ``how``: whoever is "caught" is surprised, "turns" says who changes sides on the way (fight.torn), and "light" how the story calls the light (fight.LIGHTS), if it is not that of the hour.
+    """Both sides on the board, and whoever stands by, a player's character as hurt and as spent as they are. ``how``: whoever is "caught" is surprised, whoever is "hurt" has no more hit points than that, "turns" says who changes sides on the way (fight.torn), and "light" how the story calls the light (fight.LIGHTS), if it is not that of the hour.
     The fight keeps the map, which is on no list of maps."""
     ours, foes, *aside = sides
     everybody = {one["id"]: one for one in sum(sides, [])}
@@ -52,7 +52,8 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dic
     try:
         match = combat.create_factory_match(
             project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], arena_id=MAP_PREFIX + land, light=light, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
-            starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()} | {HIT_DICE: one["body"]["level"] - one["data"].get("dice", 0)}} for one in played}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
+            starts={actor(one): {"current_hp": mortal.hp(one), "cp": {f"resource:core.{pool.lower()}": now for pool, now in arts.left(one).items()} | {HIT_DICE: one["body"]["level"] - one["data"].get("dice", 0)}} for one in played}
+            | {actor(everybody[int(who)]): {"current_hp": stands} for who, stands in how.get("hurt", {}).items()}, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
             turns={actor(everybody[int(who)]): {"team": TEAMS[to], "when": actor(everybody[whom])} for who, (to, whom) in how.get("turns", {}).items()}, computer_skill={actor(one): skill(one) for one in everybody.values()},
             computer_players={actor(one): TACTICS if one["data"].get("crowd") else HEART for one in everybody.values()})["match_id"]
     finally:

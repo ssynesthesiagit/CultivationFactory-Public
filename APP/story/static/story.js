@@ -822,6 +822,36 @@ const WANTS = { beasts: "what comes out of a beast", plants: "plants that hold q
 /** How far they are to the next level of a path. */
 const climbs = ({ name, level, attained, needed, fed }, several) => !fed ? [el("p", { className: "muted" }, `${name}, level ${level}. Your Method does not feed this path.`)] : !needed ? [el("p", {}, `There is no step above this one${several ? ` in ${name}` : ""}.`)]
   : [el("p", {}, el("strong", {}, `${attained} of ${needed}`), ` attainment to level ${level + 1}${several ? ` in ${name}` : ""}`), el("progress", { max: needed, value: attained, ariaLabel: `Attainment${several ? ` in ${name}` : ""}` })];
+function counter(shelf) {
+  const wish = el("input", { required: true, placeholder: "A light blade for the Way of Water", autocomplete: "off" });
+  return [el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("wish", wish.value); } },
+    el("label", {}, "Ask the dealer to find", wish), el("p", { className: "muted" }, "A quarter above the price, a fifth down now. It takes one to three seasons."),
+    el("button", {}, "Place an order")),
+    group("On the shelf this week", shelf.toSorted((a, b) => (a.use || "Z").localeCompare(b.use || "Z")).map(one => el("li", { className: "entry" },
+      el("details", {}, el("summary", {}, one.use && one.use + " · ", el("strong", {}, one.name)), ...lines(one.text)),
+      el("div", { className: "act-row" }, bought("Buy", one.cost, () => send("buy", one.name)), button("Lay aside for ⅕", () => send("aside", one.name))))))];
+}
+
+function accounts(idle) {
+  const days = many => many === 1 ? "one day" : `${many} days`;
+  const { season, orders, beds, hand, smith, dealers, trade } = view.money, { pay_merit } = view.you;
+  return [el("p", { className: "muted" }, season),
+    trade ? el("p", {}, `In trade here · ${trade}`) : null,
+    idle && view.sect && button(pay_merit ? "Pay dues in coin instead" : "Use merit for dues first", () => send("dues", pay_merit ? "coin" : "merit")),
+    idle && hand && el("section", { className: "group" }, el("h3", {}, hand), el("div", { className: "act-row" },
+      ["Pay", "Bargain", "Refuse", "Trick", "Run", "Fight"].map(how => button(how, () => send("claim", how))))),
+    group("Laid aside", orders.map(row => {
+      const amount = el("input", { type: "number", min: 1, max: row.due, inputMode: "numeric", required: true });
+      return el("li", { className: "entry" }, el("strong", {}, row.name), el("p", {}, `${row.town} · ${row.owed} left · ${row.days ? "Ready in " + days(row.days) + " · " : ""}Held for ${days(row.left)}`),
+        row.here && idle && (row.due ? el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("instalment", row.id + " " + amount.value); } },
+          el("label", {}, `Amount in ${row.unit}`, amount), el("div", { className: "act-row" }, el("button", {}, "Pay part"), button("Pay what I can", () => send("instalment", String(row.id)))))
+          : !row.days && button("Collect", () => send("instalment", String(row.id)))));
+    })),
+    idle && group("At the smith", smith.map(row => el("li", { className: "entry" }, row.name, button("Mend for " + row.price, () => send("smith", String(row.id)))))),
+    idle && group("With the dealer", dealers.map(row => el("li", { className: "entry" }, `${row.name} · ${row.price}`, button("Lay aside for ⅕", () => send("aside", String(row.id)))))),
+    idle && Object.keys(beds).length > 0 && el("div", { className: "act-row" }, Object.entries(beds).map(([name, price]) => button(`${name} · ${price}`, () => send("sleep", name))))];
+}
+
 function library(idle) {
   const { places, title, keeper, terms, entry, floors, give } = view.library;
   const act = (action, text, name = "") => idle && button(text, () => send("library", action + " | " + name));
@@ -861,6 +891,7 @@ function standing() {
     view.others.some(one => !one.state) && el("p", {}, `You are all in it together. ${errand.room ? "Any of you can lead the way" : "Whatever any of you does takes it further"}, and every roll counts. ${errand.alone ? `What comes of it is ${errand.lead ? `${errand.lead}'s` : "yours"} alone.` : `You all learn from it, and what is paid goes to ${errand.lead || "you"}.`}`)) : null,
   ripe && rises ? el("section", { className: "group" }, el("h3", {}, `You can try for ${ripe.gate ? `the ${ripe.gate}` : `level ${ripe.level}`}${paths.length > 1 ? ` in ${ripe.path}` : ""}`), reach ? reach.all : el("p", {}, "This is the wall where most people stop. If it gives way, Heaven sends a storm that knows what you have done. Three answers that hold bring you through it. After three that do not, the realm stands open in you and will not settle until you have healed. Sleep first, and make ready what you can: with nothing it is harder, with two things easier."),
     ripe.gate ? el("ul", { className: "plain" }, ripe.readies.map(one => el("li", { className: "entry" }, el("p", {}, one.text), one.act ? Object.assign(button(one.act, () => send("ready", one.how)), { disabled: !one.can }) : null))) : null,
+    ...shelf.filter(item => item.use === "Break through").map(item => el("p", {}, `${item.name}, ${item.cost.text}. ${item.text}`)),
     el("p", {}, `It takes ten hours and one roll: a d20 ${bonus < 0 ? "−" : "+"} ${Math.abs(bonus)}${dice.length ? `, and ${dice.join(" + ")} from what you have understood,` : ""} against `, el("strong", {}, dc), `.${20 + bonus + dice.reduce((sum, die) => sum + Number(die.slice(2)), 0) < dc ? " Even the best throw does not reach that today. Cultivate, and turn over what you have lived through." : ""}`),
     view.sits?.site ? el("p", {}, "The roll includes +" + view.sits.site + " from this place.") : null,
     el("p", {}, ripe.gate ? "Failing costs half of your attainment, and it always leaves something in the body." : "Failing costs half of your attainment. Whoever misses by 5 or more carries something away from it in the body."),
@@ -882,9 +913,9 @@ function standing() {
     el("p", { className: "muted" }, `${one.mine ? "Yours" : `${one.holder} holds it, ${one.rung}`}. A night in it gives ${one.gives} attainment.${one.shut && !one.mine ? ` ${one.shut}` : ""}`),
     free && !one.shut && button(`Ask for it: ${one.by}`, () => send("cave", one.title))))]) : null,
   free && wants ? el("section", { className: "group" }, el("h3", {}, `What the ${view.region.tribe} buys`), el("p", {}, `This week it is out of ${wants.plant}, which grows near ${wants.town}, and gives ${wants.worth} to whoever brings one.`),
-    el("p", {}, `${wants.sorts.length ? `It always gives the full worth for ${wants.sorts.map(one => WANTS[one]).join(" and for ")}, and half` : "It gives half"} of what a thing is worth for anything else. What you could sell stands under "You".`), el("div", { className: "act-row" }, button("Show it on the map", () => { road = wants.title; tab = "map"; side(); lift(); }, "quiet"))) : null,
+    el("p", {}, "Each sale of the same kind brings less. When the counter runs out of coin it offers goods in trade. Look under You."), el("div", { className: "act-row" }, button("Show it on the map", () => { road = wants.title; tab = "map"; side(); lift(); }, "quiet"))) : null,
   ...library(still),
-  free && shelf.length ? group("On the shelf this week", shelf.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), ...lines(one.text), bought("Buy it", one.cost, () => send("buy", one.name))))) : null];
+  still && shelf.length ? counter(shelf) : null];
 }
 
 /** The house that has taken the character in: what it owes them and they owe it, who teaches them, and what they have to answer for. */
@@ -1113,7 +1144,7 @@ function you() {
   view.way ? el("section", { className: "group" }, el("h3", {}, view.way.name), el("p", { className: "muted" }, view.way.principle),
     view.way.name === one.aspect ? null : el("p", {}, `You woke to the ${one.aspect}. This is the Way that leads you now. It decides how well your scripture suits you, and what Heaven finds in you.`),
     idle ? view.way.even.map(name => el("p", {}, `You have learned as much of the ${name}. `, button("Let that one lead", () => send("lead", name)))) : null) : null,
-  self(idle),
+  self(idle), ...accounts(idle),
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
     ...view.arts ? view.arts.pools.map(pool => el("p", {}, el("strong", {}, `${pool.left} of ${pool.most}`), ` ${pool.name}`)) : []),
@@ -1140,9 +1171,36 @@ function you() {
   view.soul.past ? el("section", { className: "group" }, el("h3", {}, `The life before: ${view.soul.past.name}`), el("p", {}, view.soul.past.dao), el("p", { className: "muted" }, view.soul.past.end)) : null];
 }
 
+function streets(free) {
+  const act = (what, value = "") => send("doorway", what + " | " + value);
+  const current = view.doors.find(row => row.here);
+  const streets = ["inns", "shops", "homes"].map(kind => group({inns: "Inns", shops: "Shops", homes: "Homes"}[kind],
+    view.doors.filter(row => row.kind === kind).map(row => el("li", { className: "entry" },
+      el("strong", {}, row.name), row.kind === "homes"
+        ? el("p", {}, row.mine ? (row.days ? `Rented · ${row.days} days left` : "Your own roof") : `${row.rooms} ${row.rooms === 1 ? "room" : "rooms"} · ${row.buy} or ${row.rent} a season`)
+        : el("p", {}, [row.person, row.trade, row.price].filter(Boolean).join(" · ")),
+      row.here ? el("p", { className: "muted" }, "You are here") : free && button(row.mine ? "Go home" : "Visit", () => act("visit", row.name))))));
+  if (!current || !free) return streets;
+  const offer = el("input", { required: true, autocomplete: "off" });
+  const room = current.kind === "homes", inn = current.kind === "inns";
+  return [el("section", { className: "group" },
+    room ? el("div", { className: "entry" },
+      current.seller && !current.mine && el("p", {}, "For sale by " + current.seller),
+      (!current.mine || current.days > 0) && el("div", { className: "act-row" },
+        button("Buy · " + current.buy, () => act("buy")), button((current.mine ? "Renew" : "Rent a season") + " · " + current.rent, () => act("rent"))),
+      current.mine && button("Sleep at home", () => send("sleep", "")),
+      (current.works || []).map(work => el("div", { className: "entry" },
+        el("p", {}, work.about), work.done ? el("strong", {}, work.name + " · built") : button(`Add ${work.name} · ${work.price}`, () => act("improve", work.name)))))
+    : el("form", { className: "entry", onsubmit: event => { event.preventDefault(); act("offer", offer.value); } },
+      el("label", {}, inn ? "What you did for the host" : "What you offer the keeper", offer),
+      el("button", {}, inn ? "Ask for a month’s keep" : "Bargain")),
+    inn && el("div", { className: "act-row" }, Object.entries(view.money.beds).map(([name, price]) => button(`${name} · ${price}`, () => send("sleep", name)))),
+    current.kind === "shops" && view.standing && counter(view.standing.shelf)), ...streets];
+}
+
 function here() {
   const all = view.known.filter(one => one.here), idle = upright(), free = idle && !view.standing?.errand;
-  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...library(free),
+  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...streets(free), ...library(free),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     free && view.stones?.at ? button(`Go to ${the(view.stones.at)}`, () => send("yard", "")) : null,
     group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
@@ -1245,7 +1303,7 @@ function map() {
   const meet = (one, here) => {
     const when = !one.left ? "tonight" : one.left === 1 ? "tomorrow night" : `in ${one.left} nights`;
     return el("div", { className: "entry" }, el("strong", {}, one.title), el("p", {}, `Every ${one.nights} nights, ${one.where}. Next ${when}.`),
-      one.goods ? [one.goods.map(item => el("p", {}, item.name, ". ", item.money ? Object.assign(button(`Buy, ${item.cost}`, () => send("buy", item.name)), { disabled: busy || !item.can })
+      one.goods ? [one.goods.map(item => el("p", {}, item.name, ". ", item.money ? [Object.assign(button(`Buy, ${item.cost}`, () => send("buy", item.name)), { disabled: busy || !item.can }), !busy && button("Lay aside for ⅕", () => send("aside", item.name))]
         : button(`Offer ${item.cost}`, () => suggest(`For ${item.name} I offer `)))),
         Object.entries(one.buys).map(([name, price]) => el("p", {}, name, ". ", !busy && button(`Sell, ${price}`, () => send("sell", name)))),
         !busy && el("div", { className: "act-row" }, button("Go home", () => send("homeward", "")), button("Take precautions", () => suggest("On the way home I ")))]

@@ -216,7 +216,7 @@ def won(scene, marks, title: str, winner: dict) -> str:
 
 def shares(scene) -> list[dict]:
     """The same weeks pass for a boss whose player is away."""
-    from . import standing
+    from . import purse
     world, marks = scene.world, []
     crews = world.setting("crews", {})
     for title, row in crews.items():
@@ -225,7 +225,9 @@ def shares(scene) -> list[dict]:
         boss = world.thing(row["boss"])
         if boss["kind"] != "player":
             continue
-        gold = weeks * sum(standing.PAY[job["danger"]] for job in every(row["land"])[title]["jobs"].values()) / 10  # each of their jobs once a week
+        crew = every(row["land"])[title]
+        pay = purse.wages(crew["levels"][-1], purse.PAY)
+        gold = weeks * sum(pay[job["danger"]] for job in crew["jobs"].values()) / 10  # each of their jobs once a week
         if boss["id"] in scene.ids:
             scene.on_coin(marks, boss["name"], f"+{gold:g} GT", f"as boss of {title}")
         else:

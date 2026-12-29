@@ -117,7 +117,7 @@ def terms(scene, site, row):
         return f"{when}, {site['when']}. {site['count']} seats. {site['contest']}"
     if row.get("visitor"):
         return f"{scene.world.thing(row['visitor'])['name']} is here and wants it."
-    return f"{scene.world.thing(row['owner'])['name']} keeps it."
+    return f"{scene.world.thing(row['owner'])['name']} keeps it." if row.get("owner") else "They know the way, and have not been there."
 
 
 def helps(scene, site):
@@ -201,7 +201,7 @@ def choices(scene):
         return {"Talk them round": "Persuasion", "Frighten them off": "Intimidation", "Share it": "share", "Fight for it": "bout",
                 "Let them keep it": "yield"} | ({f"Pay them {site['strength'] * 10} GT": "pay"} if coin >= site["strength"] * 10 else {})
     if site["kind"] == "hidden" and not row.get("held"):
-        if row["owner"] != who:
+        if row.get("owner") != who:
             return {}
         out = {"Hide it with brushwood": "Survival"}
         if "tianxia.aspect.formations" in actor["body"]["learned"]:
@@ -236,10 +236,10 @@ def deals(scene, words):
             continue
         row = state(scene.world, title)
         for other in [*scene.people(), *scene.living]:
-            if other is scene.actor or other["id"] in row.get("told", []) and row["owner"] != scene.actor["id"]:
+            if other is scene.actor or other["id"] in row.get("told", []) and row.get("owner") != scene.actor["id"]:
                 continue
             how = ["Tell"]
-            if row["owner"] == scene.actor["id"] and not (row.get("held") or row.get("visitor")):
+            if row.get("owner") == scene.actor["id"] and not (row.get("held") or row.get("visitor")):
                 how += ["Invite", "Give"]
                 if other["kind"] == "person" and other["id"] not in row.get("told", []):
                     how += ["Offer to sell to"]
