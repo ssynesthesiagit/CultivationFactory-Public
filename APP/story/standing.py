@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, forming, heights, herbs, hidden, insight, manuals, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
+from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forming, heights, herbs, hidden, insight, manuals, meets, mind, mortal, realm, roads, scars, sect, signs, treasures, trial
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -54,6 +54,10 @@ DEEP = {"won": "the last thing before the way out is what somebody has left ther
         "lost": "they are outside again, and the mouth is still there behind them and looks just as it did before"}
 FAR = "WHERE {all} ARE, far from any help: {title}. {about} Whatever lives there has come as far as {rung}{beneath}. {keeps} What is wrong there, known to you alone: {wrong} "
 OWN = {  # errands for one person only, for which nobody pays: what is told of them, and what the player reads above them and of giving them up
+    "family": {"took": "has agreed to a private errand for {what}", "along": "goes along to help",
+               "won": "{name} has done what {what} asked. Show them giving exactly what they promised: {how}",
+               "lost": "{name} could not help {what}. What pressed them still does",
+               "head": "For {what}", "else": "they must do without your help"},
     "crew": {"took": "asks to join {what}", "along": "goes along to see how they do",
              "won": "{name} is taken in. Show how {what} make one of their own welcome, and what they expect in return",
              "lost": "{what} turn {name} away. They may try again in ten days",
@@ -70,7 +74,7 @@ OWN = {  # errands for one person only, for which nobody pays: what is told of t
                "won": "{name} stands before {what} at {at}, who looks at what has come of it for longer than it needs and is content. {what} says so in very few words, or does something instead of saying it",
                "lost": "{name} stands before {what} at {at} and has to say how it went. {what} will do without it, and thinks the less of them",
                "head": "For {what}", "else": "{what} does without it and thinks the less of you"}}
-SETTLES = {"crew": bands.joined, "proof": forming.proven, "rank": sect.raised, "master": sect.pleased}
+SETTLES = {"family": families.done, "crew": bands.joined, "proof": forming.proven, "rank": sect.raised, "master": sect.pleased}
 BENEATH = ", and {name} is far beneath that: nothing there holds back, and {mate} knows it too"
 KEEPS = ("The place is kept by {keeper}.", "{keeper}, who kept the place, is dead, and it has not been kept since.")
 PARTS = (
@@ -123,6 +127,11 @@ TAKES = """You read what a player says their character does and answer one quest
     ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I drag my dead leg to the window and push at the shutter again", "NOTHING"),
     ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I ask the ferrywoman whom the mud has killed", "NOTHING"),
     ("Go to the Stone Yard", "I ask the porter who has made money at the Stone Yard", "NOTHING"),
+    ("The Hans of Lantern Lane (Han Yi wants the key back)", "I tell him I'll fetch his key", "The Hans of Lantern Lane"),
+    ("The Salt Meeting (go there tonight)", "I ask who trades at the Salt Meeting", "NOTHING"),
+    ("The Salt Meeting (in 4 nights: wait for it and go there)", "I haul sacks at the harbour until the night of the market", "The Salt Meeting"),
+    ("The Salt Meeting (in 4 nights: wait for it and go there)", "I sleep in a barn tonight and look for work in the morning", "NOTHING"),
+    ("Go home (leave the night market)", "I go out the back and change coats before I go home", "Go home"),
     ("Go with the Hill Dogs (they take you to their boss)", "Will you take me along? I want to join you", "Go with the Hill Dogs"),
     ("Go with the Hill Dogs (they take you to their boss)", "I ask what their boss is like", "NOTHING"),
     ("Join the Hill Dogs (their test)", "I ask to be taken in", "Join the Hill Dogs"),
@@ -304,7 +313,7 @@ def board(scene) -> list[dict]:
 
 def offers(scene) -> str:
     """What is given out and sold where the character is, for the game master, whose people speak of these and of no others."""
-    if not of(scene) or scene.leads or not (every := board(scene)):
+    if "market" in scene.party["data"] or not of(scene) or scene.leads or not (every := board(scene)):
         return ""
     kind = gives(scene, away(scene))
     rows = [f"- {one['title']} ({one['place']}{', ' * ('pay' in kind and 'own' not in one) + _worth(kind, one)}): {one['about']}" for one in every]
@@ -334,7 +343,11 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         return None
     if "threat" in scene.party["data"]:
         return _means(words, ask, more)
+    if "market" in scene.party["data"]:
+        return _means(words, ask, meets.meant(scene))
     if kind:
+        every |= meets.meant(scene)
+        every |= {title: ("errand", f"{title} {job['who']} {job['about']} accept help yes agree", job["about"]) for title, job in families.asks(scene).items()}
         giver = gives(scene, away(scene))
         for one in board(scene):
             if one.get("own") == "crew":
@@ -383,7 +396,7 @@ def again(scene, marks: list[dict], title: str) -> str:
 def take(scene, marks: list[dict], title: str) -> str:
     """Send the character off with somebody. Returns what the game master is told, and nothing if somebody else was faster."""
     title, foot = atlas.how(title)
-    open_ = {one["title"]: one for one in board(scene)} | roads.ways(scene) | beasts.ways(scene) | forming.proofs(scene) | sect.tests(scene) | sect.asks(scene)
+    open_ = {one["title"]: one for one in board(scene)} | roads.ways(scene) | beasts.ways(scene) | forming.proofs(scene) | sect.tests(scene) | sect.asks(scene) | families.asks(scene)
     if title not in open_:
         return ""
     world, one, hired = scene.world, scene.actor, away(scene)
@@ -558,7 +571,7 @@ def _worth(kind: dict, errand: dict) -> str:
 def _heat(scene, more: int = 0) -> int:
     """How much those who hunt people without papers have heard of them in this land, and more of it. It stays where it was earned. Once people feel at once what
     somebody is (heights.seen), nobody asks for papers."""
-    if heights.seen(scene.actor["body"]["level"]):
+    if heights.seen(scene.actor["data"].get("seems", scene.actor["body"]["level"])):
         return 0
     heat, land = scene.actor["data"].setdefault("heat", {}), scene.land["key"]
     heat[land] = heat.get(land, 0) + more
@@ -751,6 +764,9 @@ def shelved(scene, name: str) -> dict | None:
 
 def buy(scene, marks: list[dict], name: str) -> str:
     """One of the things on the shelf."""
+    if "market" in scene.party["data"]:
+        item = next((item for item in meets.stock(scene) if item["name"] == name and item["price"]), None)
+        return meets.take(scene, marks, item) if item else ""
     world, one, kind = scene.world, scene.actor, of(scene)
     this = next(each for each in shelf(scene) if each["name"] == name)
     pay(scene, marks, -this["cost"], name)
@@ -776,6 +792,8 @@ def _asked(scene, item: dict) -> int:
 
 def sell(scene, marks: list[dict], name: str) -> str:
     """One of the character's treasures. Whoever keeps the counter has it then."""
+    if "market" in scene.party["data"]:
+        return meets.sell(scene, marks, name)
     world, one, kind = scene.world, scene.actor, of(scene)
     item = next(each for each in treasures.among(scene.items(one["id"])) if each["name"] == name)
     paid, clerk = _brings(scene, item), world.named(kind["clerk"], "person")
@@ -1092,7 +1110,7 @@ def view(scene) -> dict | None:
     if not (kind := of(scene)):
         return None
     one, data, level = scene.actor, scene.actor["data"], scene.actor["body"]["level"]
-    lead, here, unit, able, fed = scene.leads, home(scene), kind.get("unit"), ripe(one), dao.feeds(one)
+    lead, here, unit, able, fed = scene.leads, "market" not in scene.party["data"] and home(scene), kind.get("unit"), ripe(one), dao.feeds(one)
     on = lead and lead["data"]["errand"]
     room = None
     if on and on["part"] and (rooms := on["is"].get("rooms")):
@@ -1107,7 +1125,7 @@ def view(scene) -> dict | None:
             "paths": [{"name": path, "level": row["level"], "attained": data.get("attained", {}).get(path, 0), "needed": need(one, path), "fed": path in fed} for path, row in one["body"]["paths"].items()],
             "shares": SHARES[(how := dao.method(one))["shares"]].format(**how) if len(fed) > 1 else "", "works": fed[0] if len(fed) > 1 and how["shares"] == "OWNER_DISTRIBUTED" else "",
             "camp": giver.get("band"), "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": on and {"title": on["title"], "room": room, "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "alone": "own" in on["is"], "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
-            "board": [] if on else [shown(errand) for errand in board(scene)], "books": kind.get("books"), "chamber": kind.get("chamber"),
+            "board": [] if on or "market" in scene.party["data"] else [shown(errand) for errand in board(scene)], "books": kind.get("books"), "chamber": kind.get("chamber"),
             "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
             "shelf": [{"name": each["name"], "text": treasures.text(each), "cost": {"text": says(scene, each["cost"]), "can": mine >= each["cost"]}} for each in shelf(scene)] if here and unit else [],
             "wants": {"sorts": kind.get("wants", []), "plant": (want := herbs.wanted(scene))["plant"], "town": want["town"], "title": want["title"], "worth": says(scene, _brings(scene, herbs.lot(want)))} if here and unit else None,

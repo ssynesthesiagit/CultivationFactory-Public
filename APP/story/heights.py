@@ -11,6 +11,9 @@ import re
 
 from . import arts, dao, mortal
 
+MASK = re.compile(r"\b(mortal|weaker|lesser|lower|ordinary|harmless|commoner|disguis\w*|pass for|hide|conceal\w*|suppress\w*|veil|mask|reveal\w*|show|unleash)\b", re.I)
+MANNER = """Does this cultivator change how strong they appear? MORTAL if they pass for a mortal or hide all their cultivation. WEAKER if they pass for a lesser cultivator. SHOW if they let their real strength be seen. NO if they only speak of it or do something else, including hiding their face or belongings."""
+PEER = "PEER | name of whoever looked closely to see how strong the character really is (once for that person), or shown if the character openly revealed their strength"
 NUMBERS = ("Damage", "Radius", "Immunity")  # what is there for the fight board
 
 @lru_cache(maxsize=1)
@@ -55,9 +58,50 @@ def sheet(one: dict) -> list[str]:
 def met(one: dict) -> str:
     """The end of the order to write. It stands there and not on the sheet, or what was said to them last week weighs more."""
     level = one["body"]["level"]
+    if "seems" in one["data"]:
+        mask = "a mortal" if not one["data"]["seems"] else "a weaker cultivator"
+        saw = [name for name, knows in one["data"]["peered"].items() if knows]
+        return f" Treat {one['name']} as {mask} until they show themselves. Only a close look from a higher realm can tell; leave that to the dice." + (f" {', '.join(saw)} saw through it." if saw else "")
     return f" Whoever meets {one['name']} in this passage feels at once that they are in the {mortal.REALMS[mortal.realm(level)]}, whatever was said or done before, and it shows in how they stand and speak. {seen(level)}" if seen(level) else ""
 
 
 def seen(level: int) -> str:
     """What people make of somebody at this level."""
     return realms().get(mortal.REALMS[mortal.realm(level)], {}).get("Seen", "")
+
+
+def manner(one: dict, words: str, ask) -> bool:
+    """Passing for less takes no roll in itself."""
+    data, level = one["data"], one["body"]["level"]
+    if not level or not MASK.search(words):
+        return False
+    how = ask(MANNER, f"What they do: {words}\nAnswer:", 'root ::= "MORTAL" | "WEAKER" | "SHOW" | "NO"')
+    if how == "SHOW":
+        data.pop("seems", None)
+        data.pop("peered", None)
+    if how not in ("MORTAL", "WEAKER"):
+        return False
+    data["seems"] = 0 if how == "MORTAL" else max(1, level - 1)
+    data.setdefault("peered", {})
+    return True
+
+
+def read(scene, records: list[list[str]]) -> list[dict]:
+    """Only the one who looked knows, and a second look gives no second roll."""
+    from . import mind, roads
+    one, rolls = scene.actor, []
+    data = one["data"]
+    for key, name, *_ in records:
+        if key != "PEER" or "seems" not in data:
+            continue
+        if name.lower() == "shown":
+            del data["seems"], data["peered"]
+            break
+        foe = scene.world.named(name, "person", near=scene.place["id"])
+        if not foe or foe["place"] not in (scene.began["id"], scene.place["id"]) or foe["name"] in data["peered"] or mortal.realm(mind.level(foe)) <= mortal.realm(one["body"]["level"]):
+            continue
+        skill = max(("Deception", "Stealth"), key=lambda skill: mortal.able(one, skill)[2])
+        roll = mortal.staked(mortal.check(one, skill, roads.hard(mind.level(foe), one)), f"to keep {foe['name']} from seeing how strong you are")
+        data["peered"][foe["name"]] = not roll["passed"]
+        rolls.append(roll)
+    return rolls

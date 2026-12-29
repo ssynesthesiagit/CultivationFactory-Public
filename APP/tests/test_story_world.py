@@ -17,7 +17,7 @@ import pytest
 from combat import aspect_versions, immortal
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import afar, arts, atlas, bands, beasts, bets, body, book, caves, cities, cores, crossing, danger, dao, days, doors, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
+from story import afar, arts, atlas, bands, beasts, bets, body, book, caves, cities, cores, crossing, danger, dao, days, doors, families, fight, folds, forming, fresh, gm, great, ground, halls, heights, herbs, hidden, houses, insight, journal, manuals, meets, mind, models, mortal, mysteries, own, pace, peoples, pictures, powers, realm, roads, roots, routes, scars, sect, signs, slip, souls, standing, stones, table, tales, treasures, trial, voice, walls, war, wilds
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -191,7 +191,7 @@ def play(tmp_path, monkeypatch):
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
         if system == gm.PLAYER and coming not in gm.OFFERS:
             return ""
-        for judge, said, otherwise in ((pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+        for judge, said, otherwise in ((heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (tales.REACHES, "YES", "NO"), (tales.ATTENDS, "NO", "YES"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
@@ -3544,6 +3544,10 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
         assert crews and {one["town"] for one in (*woods.values(), *crews.values())} <= towns.keys()
         assert all(len(one["spots"]) == 8 and one["country"] in beasts.WAYS for one in woods.values())
         assert all(len(one["jobs"]) == 5 and one["path"] in dao.PATHS for one in crews.values())
+        markets, small = meets.every(land), families.every(land)
+        assert {one["town"] for one in (*markets.values(), *small.values())} <= towns.keys()
+        assert all(len(one["goods"]) == 6 and one["nights"] in (5, 7, 10, 15, 30) for one in markets.values())
+        assert all(one["path"] in dao.PATHS and one["levels"] == sorted(one["levels"]) for one in small.values())
         plants, deep, stopped = atlas.plants(land), atlas.read(land, "deep"), wilds._stopped(land)
         assert len(plants) == 70 and {one["town"] for one in plants.values()} <= towns.keys()
         assert len(deep) == 40 and not deep.keys() & {one["title"] for one in fresh.kinds(land)["hidden"].books}
@@ -3657,3 +3661,70 @@ def test_a_peaceful_crew_shows_the_way_but_hearsay_does_not(play, monkeypatch):
         scene.keep()
         world.change(bands.heads(world, title)["boss"], state="dead")
         assert world.thing(who["player"])["data"]["crew"]["rank"] == "boss"
+
+
+def test_hearing_of_a_night_market_buying_selling_and_going_home(play, monkeypatch):
+    who, world = disciple(play, coin=500)
+    one = next(iter(meets.every("empire").values()))
+    town, title = one["town"], one["title"]
+    card = lambda seen: next(city["meets"] for city in seen["cities"] if city["title"] == town)
+    with world.saving():
+        roads.there(world, "empire", atlas.cities("empire")[town])
+    seen = play.act(who, "You arrive.", f"TIME | 5 minutes\nGO | {town}")
+    assert not card(seen)
+    seen = play.act(who, f"An old man tells you of {title}.", "TIME | 5 minutes", text="Where can I sell without questions?")
+    assert card(seen)[0]["left"] == 4 and "goods" not in card(seen)[0]
+    day = world.now // 1440
+    seen = play.act(who, "Four days go by, and the cloth is laid.", "TIME | 1 hour", text=f"I haul sacks until {title}.")
+    goods = card(seen)[0]["goods"]
+    assert world.now // 1440 == day + 4
+    assert len(goods) == 4 and seen["hour"] == 21 and all(item["secret"] not in str(seen) for item in one["goods"])
+    bought = next(item for item in goods if item["money"])
+    name, worth = bought["name"], meets.price(bought["cost"])
+    seen = play.act(who, "You pay.", "TIME | 5 minutes", kind="buy", text=name)
+    thing = world.named(name, "item")
+    assert thing["holder"] == who["player"] and thing["hidden"] and thing["hidden"] not in str(seen)
+    assert seen["you"]["coin"] == 500 - worth and len(card(seen)[0]["goods"]) == 3
+    seen = play.act(who, "A man takes it.", "TIME | 5 minutes\nMARKET | shown", kind="sell", text=name)
+    assert world.thing(thing["id"])["holder"] != who["player"] and seen["you"]["coin"] == 500
+    barter = next(item["name"] for item in goods if not item["money"])
+    seen = play.act(who, "You strike a bargain.", f"TIME | 1 minute\nITEM | {barter} | in trade | you", text=f"I agree to their terms for {barter}.")
+    assert world.named(barter, "item")["hidden"] and seen["you"]["coin"] == 500 and len(card(seen)[0]["goods"]) == 2
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance == .5)
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    seen = play.act(who, "YES", "Somebody waits.", "TIME | 1 hour", kind="homeward", text="I take the roofs instead of the lane.")
+    threat = world.thing(who["party"])["data"]["threat"]
+    assert threat["guarded"] and threat["wants"] == one["after"] and "goods" not in card(seen)[0]
+    seen = play.act(who, "Stealth | fair | name | nobody | plain | to slip by", "You get away.", "TIME | 5 minutes", text="I slip by.")
+    assert next(line for line in reversed(seen["lines"]) if line["kind"] == "roll")["data"]["edge"] == "advantage"
+
+
+def test_a_small_house_asks_in_private_and_their_fortunes_change(play):
+    who, world = disciple(play)
+    one = next(iter(families.every("empire").values()))
+    town, title = one["town"], one["title"]
+    head, other = [one[key].partition(" | ")[0] for key in ("head", "other")]
+    scene = lambda: gm.Scene(world, who["party"])
+    with world.saving():
+        roads.there(world, "empire", atlas.cities("empire")[town])
+    play.act(who, "You arrive.", f"TIME | 5 minutes\nGO | {town}")
+    seen = play.act(who, "MORTAL", f"{head} shows you the workshop.", f"TIME | 5 minutes\nPERSON | {head} | a gilder | a secret | here", text="I pass for a mortal and visit the gilders.")
+    assert seen["you"]["seems"] == 0 and not families.asks(scene())
+    for name, level in zip((head, other), reversed(one["levels"])):
+        person = world.named(name, "person")
+        assert person["hidden"] and person["data"]["path"] == one["path"] and mind.level(person) == level
+    with world.saving():
+        senior = scene().stranger("a passing teacher", 6, 39, scene().place["id"])
+    seen = play.act(who, f"{head} accepts your help.", f"TIME | 1 hour\nPEER | {head}\nPEER | {senior['name']}\nFEELS | {head} | +2 | mended the roof", text="I mend the roof.")
+    assert set(seen["you"]["peered"]) == {senior["name"]}
+    assert title in families.asks(scene()) and title not in str(seen["standing"]["board"])
+    seen = play.act(who, "You go together.", "TIME | 5 minutes", text=f"I accept the errand for {title}.")
+    assert seen["standing"]["errand"]["mate"] == head and one["presses"] not in str(seen)
+    play.act(who, "You follow the buyer.", "TIME | 1 hour")
+    play.act(who, "The cupboard opens.", "TIME | 1 hour")
+    seen = play.act(who, "You bring them back.", "You receive your gold.", "TIME | 1 hour\nITEM | Charged gold | a finger | you")
+    assert not seen["standing"]["errand"] and title in world.setting("helped") and not families.asks(scene())
+    assert world.named("Charged gold", "item")["holder"] == who["player"]
+    with world.saving():
+        families.goes_on(world, scene().land, 0, atlas.YEAR * days.SEASON)
+    assert not world.one("SELECT 1 FROM event WHERE at>=? AND text LIKE ?", atlas.YEAR * days.SEASON * 1440, f"%{title}%")

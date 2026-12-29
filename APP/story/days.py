@@ -15,7 +15,7 @@ from pathlib import Path
 import random
 import re
 
-from . import afar, beasts, book, cities, cores, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
+from . import afar, beasts, book, cities, cores, families, houses, mind, mortal, mysteries, peoples, powers, roads, spirits, treasures, war
 from .world import DAY, HOUR, World, named, own, plain
 
 SEASON = 15  # days
@@ -121,6 +121,7 @@ def go_on(world: World, land: dict, embed) -> None:
                 _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
+        families.goes_on(world, land, lived, today)
         world.set(lives, today)
 
 

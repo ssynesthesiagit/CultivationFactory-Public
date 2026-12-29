@@ -63,7 +63,7 @@ def aged(about: str) -> int:
 
 def level(one: dict) -> int:
     """How far somebody has come in cultivation, going by their rank and their years. A mortal is at 0."""
-    if own := one["data"].get("level"):
+    if (own := one["data"].get("level")) is not None:
         return own
     if "spirit" in one["data"]:
         return 3
@@ -215,7 +215,10 @@ def around(scene, words: str) -> list[dict]:
 
 def before(one: dict, player: dict) -> str:
     """Who stands before them, when there is nothing to ask."""
-    return "stronger" if one["data"]["age"] < 15 or player["body"]["level"] >= max(1, level(one)) else "weaker"
+    strength = player["body"]["level"]
+    if not player["data"].get("peered", {}).get(one["name"]):
+        strength = player["data"].get("seems", strength)
+    return "stronger" if one["data"]["age"] < 15 or strength >= max(1, level(one)) else "weaker"
 
 
 def will(scene, one: dict, words: str) -> str:
