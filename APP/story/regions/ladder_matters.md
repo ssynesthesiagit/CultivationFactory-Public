@@ -265,3 +265,199 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 ## Visitors to the cliff are queuing up to have their ears boxed. Each gets a slap on one side at the foot of the steps and another on the far side of the first gallery. In between, a boy asks how many bells they hear. When it comes to {name}, {who} steps out of the queue. They show a smear of blood on a fingertip and hold up five fingers behind the boy's back. Four bells hang above him. A wrong answer means a two-day detour.
 - A landlord pays the boy to send anyone who says five up a passage that ends in its kitchen. It has cut the bell rope to catch people who take advice.
 - The boy's father robs travellers sent the long way round for saying four. He tied a rag round the fifth bell under the steps.
+
+# The road
+
+## On the descent to Shiqiao a retired mule has planted all four feet on a plank above the gorge. {who} offers {name} a ride down for crawling underneath to knock on the rock. They say the mule waits for an answer and the next salt train will push it over.
+- A stone cousin of the mule's first driver lives below and will lead the beast home for a carrot.
+- The rock is hollow and empty. The mule feels the plank splitting and a knock will finish it.
+
+## At the first inn below Guaya a woman of 70 has fallen off the mounting block into a trough. {who} wants {name} to spend the evening hearing the woman's claim to free drink for life as a survivor of a fall. They offer supper because the other judges are leaving and the claimant will start drinking on credit.
+- The woman fell from rung eighty into the trough and climbed the block afterwards to measure the fall.
+- The innkeeper paid her to fall off the block so that the judges would set a minimum height.
+
+## On the salt road outside Baikeng rain is coming and six carts carry the upright dead to new quarters. {who} offers {name} a silver ring for a cloak to cover the last watchman. They have packed his best coat in salt and his face will wash away before they reach shelter.
+- The watchman is carved entirely from salt because his widow sold the body to a physician and fears her sons.
+- The corpse is sound under a mask of salt that conceals the marks of a rope from his family.
+
+## At the post shelter above Heitan two blackened crews have come in together and taken off their shoes. {who} offers {name} six coppers to scatter cold ash on the floor before they get up. They need to recognise a thief by his walk before the crews take different roads.
+- The thief drags a foot after hiding the stolen silver inside a bandage on his heel.
+- Nobody stole anything. A kiln owner wants the limping organiser of a stoppage picked out for his guards.
+
+## Between the two wells on the Shuangjing coach road a narrow woman is spitting into a basin after swearing to a sale. {who} asks {name} to taste the rest of the cup for a basket of turnips. If the water is sweet the oath will fail and the buyer is already loading the woman's field tools.
+- The buyer changed the cups and put bitter root on the rim to get the tools without paying.
+- The water came straight from the bitter well and has turned sweet since the woman sold the field above its spring.
+
+## At a halt on the Linbian road a load of chair legs knocks back each time the carter knocks before sitting down. {who} offers {name} half the freight money to unpack them all before dusk. They promised the inn six chairs tonight and the carter refuses to sit on anybody who can answer.
+- A half-spirit carpenter has packed her fingers separately in the straw and needs help fitting them back on.
+- The carter's brother under the cart makes the noise with a mallet and wants another night at the inn.
+
+## On the approach to Tiesuo a bridal party has stopped singing halfway through the storm song and the chain underfoot is twisting. {who} asks {name} to take the low part until the last litter crosses. They offer a wedding dinner and point to the gap opening between the boards.
+- The low notes steady the chain and the groom lost his voice shouting directions to the wrong half of town.
+- Low notes loosen the anchor here and the bride has paid the singers to stop to turn back.
+
+## At the Hedu toll island the clerk has dropped his brush and a trout is swimming away with it. {who} offers {name} a free crossing for wading out past the white stakes to fetch it. They say the clerk will hold the whole queue in cold water until a new brush arrives.
+- The trout collects brushes for a river school and will exchange this one for a lesson in writing numbers.
+- The clerk tied the brush to a live bait fish to draw a volunteer into the current for the river's share.
+
+## On the shore road to Haiwei an outgoing tide has left a herring boat across the cart track. {who} offers {name} a barrel of fish to dig a trench under the keel before the tide turns. They have heard tapping underneath and the first lift of the boat will let the sea in.
+- A shell gatherer has survived in a pocket of air and is tapping with the last of her good knives.
+- A great flat crab under the hull is cracking mussels and will seize the first spade that comes through.
+
+## At the wind fence outside Fengkou a letter addressed to a hen has caught on a thorn. {who} wants {name} to spend an hour finding the bird among the tied hens for two fresh eggs. They have to deliver every letter before the fence keeper burns the day's scraps at dusk.
+- A soldier writes home to the hen because his mother opens his wife's letters and leaves the poultry alone.
+- A cook has sent a list of stolen birds to the patrol and folded the name of the first hen outwards.
+
+## On the last mile to Muzhai a soldier is carving a face into the end of a replacement palisade log. {who} offers {name} a marten skin to sit for the nose in the sleet. They say the gate shuts at dusk and logs without a whole face have to spend the night outside with their escorts.
+- The face takes after its sitter and will call out whenever it sees a relative come towards the fort.
+- The soldier has orders to carve a wanted smuggler and needs a different nose to spare his sister.
+
+## In the queue for the Lingjiao mule market two dealers have got their hands stuck in one sleeve while bargaining. {who} asks {name} to cut the silk and settle which fingers were raised, for a share of the sale. They are losing feeling in their hands and each raised finger means another mule.
+- A dealer wears a false thumb to raise the price and will pay to get it back unseen.
+- Both hands are bare and a third hand has grown from the silk to claim a commission for the sleeve.
+
+## On the upper post road a man in a grey quilt has started embracing every passer and declaring love. {who} offers {name} a day's pay to escort the fellow back down to the flat meadow at Shiqiao. They say this is his third day breathing raw mountain air and tomorrow the man will walk straight into a mouth.
+- The man has mountain sickness and his pupils have hidden his boots to keep him from walking in his sleep.
+- The man is sober and saying farewell before entering a cave his family wants to let to somebody richer.
+
+## At a roadside weighing shed below Guaya the Office has taken a hundredth of a load of live geese. {who} asks {name} to carry the single tax goose uphill for the price of a hot dinner. They need it off the scales before its flock breaks down the wicker wall to get it back.
+- The goose leads the flock and the drover will follow it uphill to avoid paying at the next shed.
+- The flock wants to kill this strange goose because a fox spirit has put on its feathers.
+
+## On the shelf road above the Lower Rungs a pick hangs by a thread from a porter's bundle. {who} offers {name} two coppers to catch it from below before the thread breaks. They say the net owners charge half price to return fallen tools and the pick is worth four silver.
+- The porter tied the pick loosely to give a poor net owner the means to buy winter coal.
+- The thread is a strand of the porter's sleeve caught by accident and the pick belongs to a waiting executioner.
+
+## At the stone shelter below the Shouting Pass the wind is calling the name of a woman already inside. {who} offers {name} the last dry blanket to go outside and answer for the woman before the storm. They say the patrol will search all night if the pass keeps calling.
+- Two women of that name left together and the one outside is sheltering under the patrol's own flagstone.
+- Only one woman left and the pass is practising her voice to talk the soldiers into opening the fort.
+
+## On a bend of the Cairn Road a bald courier is taking stones off a heap and putting them to his ear. {who} asks {name} for an hour's help finding the stone that says the price of salt. They offer a cut of the profit before fog makes the whole heap speak within earshot of rival buyers.
+- The courier spoke the price himself while drunk and will smash the stone to keep his bargain private.
+- The courier has never traded salt and wants the stone because it carries the last words of his mother.
+
+## At a cliff inn on the mule road a guest has blown out a grey disciple's belt lamp. {who} asks {name} to lend a light from their own flame in return for a bed. They say the culprit owes a year's service carrying the lamp and the disciple is setting off down a shaft at once.
+- The guest did it deliberately to follow a famous digger for a year and learn where crystal grows.
+- A draught put the lamp out and the disciple has accused a rich guest to get a servant.
+
+## At the ferry landing below Hedu a boatload of Guaya porters stand on the rail with hooks ready. {who} offers {name} two fares to stretch a rope above the deck for them to clip on. They say the men will go ashore again unless they can sleep hanging up on the overnight run.
+- The porters have never slept flat and one has already rolled into the river during a nap.
+- The men sleep flat at home and want their feet clear because they have paid the captain to flood the hold.
+
+## By the western toll hut a Steppe horse dealer has pitched a felt tent across the road to avoid sleeping under rock. {who} asks {name} to give up a place by the open fire for a pouch of tea. They need somewhere to move the dealer before the night salt carts come round the bend.
+- The dealer fears a stone landlord who followed him home once and demanded rent for a night under a ledge.
+- The dealer owns the salt carts and has blocked the road to keep a faster rival behind them until morning.
+
+## At a spring on the southern road a woman with red eyelids is pouring jars of expensive mountain breath into a pig bladder. {who} offers {name} a silver piece to hold the neck shut until the buyer arrives. They say the jars are cracking and the last bladder carried a man off his feet.
+- The jars contain a strong morning draught and the buyer needs it to clear smoke from a collapsed gallery.
+- The jars contain ordinary breath from a sick porter and the seller wants another pair of fingerprints on the bladder.
+
+## On the gallery road outside Guaya every hook faces the wall and the guild will carry nothing for the inn. {who} offers {name} supper for hauling a sack of barley up two hundred steps. They say the guests will pull the kitchen apart for fuel if the pot stays cold.
+- The cook turned the hooks in his sleep and the porters will forgive him for the first bowls of soup.
+- The guild turned the hooks after finding a porter's glove in the stew and the cook has fled.
+
+## At the road shrine above the eastern plain an old digger is trying to put a lump of silver back into a crack. {who} offers {name} a day's wages to prise the sides apart with a borrowed spade. They say the digger took the last piece and the gallery is closing on the road behind him.
+- The silver fits the crack exactly and the stone will open once the digger says aloud what remains.
+- The digger bought the silver this morning and wants to plant a rich seam before selling the claim to a widow.
+
+## On the ridge where the upper ladder first comes into view a line of pilgrims is walking backwards towards a drop. {who} wants {name} to lend a coat to screen the star until the pilgrims round the bend. They offer a pair of good gloves because the last guide lost two fingers holding the cloth in the wind.
+- The pilgrims promised to keep facing the star while it was visible and their leader will accept even a torn coat.
+- A climbing master has tied the pilgrims to his belt for a lesson in balance and will charge anyone who spoils it.
+
+# The wild
+
+## Deep in the northern firs a bear has backed into a hollow trunk and put both paws over its ears. {who} offers {name} a winter pelt to climb above it and cut down a singing branch. They say the bear will tear the tree open soon and their winter store of nuts lies inside.
+- A bat demon sings through a split in the wood to drive the bear out of a rented den.
+- The branch sings in the morning draught because the hunter drilled it to lure bears and caught a tame one.
+
+## In a dry salt ravine a line of foxes is licking the same patch of white ground. {who} asks {name} for a whole skin of fresh water to wash the patch away before more foxes come. They offer a fine white brush and point to the thin roof over their sleeping hollow.
+- The hunter spilled blood dressing a buck and the foxes will follow the wash down into the camp.
+- A salt spirit has put out its tongue to taste the foxes and fresh water will make it draw back.
+
+## On a ledge three days above the last hanging house a woman in a hammock has been asleep through two morning blasts. {who} wants {name} to swing out on a rope and unpick the quilt for a share of the down. They say sleep mushrooms have sprouted in the stuffing and another night will kill the sleeper.
+- Brown mould under the hammock feeds on breath and cutting the quilt will let enough air through to wake the woman.
+- The sleeper is a feather dealer guarding a nest and will wake the instant anyone pulls a stitch.
+
+## In a maze of coal hollows a small black spring has begun to boil under a camp of runaway diggers. {who} offers {name} a pick for opening a ditch through the hot mud to another hollow. They say the bank will burst before the slowest digger can crawl uphill on splinted legs.
+- The spring runs over burning coal and the ditch will carry scalding water into an occupied badger earth.
+- A buried digger is blowing bubbles through a reed and the loose mud will fill the breathing hole.
+
+## Far out on the cold bay a seal is towing a raft of empty breath jars towards the outer reefs. {who} offers {name} half the jars to swim out and pull the stopper from the red one. They say the blast will drive the raft ashore before the reef cuts its lashings.
+- The jar holds wind from Fengkou and its neck points straight at the seal's head.
+- All the jars hold air from the beach and a small captive seal is crying inside the red one.
+
+## Below the last peak a sheet of snow hangs between two crags like washing. {who} asks {name} to throw stones from the opposite slope until the sheet falls. They offer their spare snowshoes because their partner has to cross underneath with a broken arm and the midday sun is already shining through.
+- A snow leopard has crept out on the sheet and will fall into the ravine with it.
+- The sheet is the white roof of a suspended camp and the partner wants its tenants evicted before returning.
+
+## In a blind gallery a half-spirit is feeding spoonfuls of broth into a seam in the floor. {who} offers {name} a dry bed to sit up feeding the stone until morning. They have to fetch more bones because a hungry grandmother in the rock has started chewing the legs off the bed.
+- The grandmother will settle for a single song from the days when the family still lived above ground.
+- The grandmother moved out last spring and the half-spirit is fattening a young stone boar for slaughter.
+
+## Among the loose acres of the eastern plain a flight of geese has settled on a strip of turf that rises with each gust. {who} offers {name} a fat goose to lie down on the far edge for ballast. They need time to dig out a buried pack before the mountain blows the turf away.
+- The pack holds seed for a whole village and the geese have already eaten through the outer cloth.
+- The pack is full of live decoy birds that a poacher buried up to their necks to call the flock down.
+
+## In the deep gorge south of Tiesuo a curtain of rust falls every time the mountain draws breath. {who} asks {name} to hold a hide overhead for an hour while they scrape iron scales off the cliff. They offer the first sack because the sharp flakes have cut through both their hats.
+- The scales come from a chain buried in the cliff and each one bears the stamp of a different smith.
+- A great iron fish is rubbing itself against the rock and will turn over when the scraping reaches its gills.
+
+## In a camp under the northern snow roof a trapper has sewn a pair of eyes on the back of every coat. {who} offers {name} a coat for spending the night facing the trees with their back to the fire. They say something takes the last person awake as soon as the fire dies.
+- A cat as long as a fir trunk stalks sleepers by sight and the false eyes have kept it circling for days.
+- The missing trappers walked out together to desert a cruel master and will come back for anyone posted alone.
+
+## Above a river cave far upstream of Hedu a woman of 60 has a net full of white stakes instead of fish. {who} offers {name} a trout supper to dive under the bank and free the bottom cord. They say the next morning flood will pull the net and their winter shelter into the cave together.
+- The stakes mark graves from a drowned settlement and a family below is tying the net down to keep the graves covered.
+- The stakes are the teeth of a wooden rake set by rival fishers to strip nets from the bank.
+
+## In a stand of mast pines a great nest is coming apart one trunk at a time. {who} asks {name} to lend a climbing rope to lower a basket of eggs before the next trunk slips. They promise a chick once the eggs hatch because a bird that can lift a pine will carry freight over any pass.
+- The eggs belong to the great bird and will hatch only after falling the full height of a pine.
+- The eggs are painted clay weights left by a resin gatherer who hid silver inside the lightest one.
+
+## On a shelf of blue ice under the upper ladder six shadows climb across the snow while the rungs stand empty. {who} offers {name} a silver hook to stand in the path of the smallest shadow until sunset. They say it came off their feet yesterday and will pass over the brink tonight.
+- The loose shadow still feels cold through its owner's soles and will fasten itself to the first pair of warm boots.
+- All six shadows belong to climbers high above the clouds and the hook seller wants a witness to their ascent.
+
+## In a side shaft full of white caps a cook is throwing good mushrooms into a crack as fast as they grow. {who} wants {name} to spend a watch picking the brown ones for a pot of stew. They say the brown caps put people to sleep and the cook has begun to yawn over the fire.
+- White caps feed on smoke and will fill the shaft by morning unless somebody takes the pot outside.
+- The cook grows white caps for an underground market and is hiding the crop from an approaching sect inspection.
+
+## On a bare spur facing the Steppe a herd of wild goats has pressed close against a single square of felt. {who} asks {name} for a knife to cut peepholes in it before the wind changes. They offer a milking goat because the herd bolts whenever anything taller than a horn looks over the top.
+- The felt hides two shepherds trying to find their branded goats among the wild ones before the herd moves west.
+- A wolf demon holds the felt up from behind and needs a view of the herd to choose a lame animal.
+
+## Far down a curved passage a man with a slate on his knees is copying the scratches left by lost diggers. {who} offers {name} a full lamp to crawl back through a tight bend and rub out one arrow. They say their companions are following it straight towards a fall in the dark.
+- The arrow was cut by a bat demon for clients who could fly and points across an open shaft.
+- The arrow leads safely to a rich seam and the copyist wants the other diggers kept away until the claim is filed.
+
+## On a waste of broken salt shelves a little tent has gone stiff and white with spray. {who} asks {name} to trade a blanket for a roll of clear salt thin enough to read through. They have a feverish partner inside and will have to burn the tent poles for warmth tonight without a cover.
+- The partner has eaten salt for three days to keep from spoiling after death and now cannot swallow water.
+- The tent is empty apart from a mirror that copies the cough of the last person to stand before it.
+
+## In a reed bed above the walking gravel banks a man is beating a pan to keep a shoal of fish in one place. {who} offers {name} half the catch to take over until their hands stop shaking. They say the fish scatter at the first missed beat and their camp has been without food for days.
+- The fish gather to eat stunned minnows and a slower beat will bring the biggest ones within reach of a basket.
+- The fish are trying to escape a river landlord who comes to collect rent whenever the dinner gong stops.
+
+## Under the southern sand ridges a mule skull sticks out of a bank with green shoots coming through its teeth. {who} offers {name} a spare saddle to dig a trench round it before the evening draught. They say the shoots mark water and the next slide of sand will hide the spring for another year.
+- A spring feeds the shoots and a thirsty herd is already digging towards it from the other side.
+- The shoots grow from a mouthful of enchanted grain and will root in the first damp thing they touch.
+
+## Beyond the last cut stumps above Heitan a grove of birches is shedding bark in strips wide enough for bedding. {who} asks {name} to spend the afternoon rolling it up for half the sale price. They say the strips curl tight at dusk and last night one snapped a sleeping dog's leg.
+- Heat from a creeping coal fire dries the bark each evening and the next patch to burn lies under the camp.
+- The living strips close round warm bodies to carry them into the branches where the trees drink their sweat.
+
+## In the heart of a cliff full of sideways halls a climber hangs by one ankle from a rope stretched between opposite walls. {who} offers {name} a crystal knife to throw a pack into the air beside the climber. They need to see which way it falls before cutting the rope and the ankle is turning black.
+- The pull changes with the weight of the falling object and only a pack full of stone will match the climber.
+- The rope holds the walls apart and cutting it will bring them together regardless of where the pack lands.
+
+## On a remote shingle spit below Haiwei a woman is laying herring in rows with every head towards the Ladder. {who} asks {name} for enough lamp oil to mark the last row with fire. They offer a basket of fish because a boat offshore must find the channel before the tide exposes the rocks.
+- The boat carries a blind pilot who steers by the smell of burning fish and knows every turn of the channel.
+- The boat belongs to salt thieves and the line of heads points straight at a submerged bar where wreckers wait.
+
+## In a patch of bare ground high above the snow line a white-haired man has hung a long sleeve from a pole. {who} offers {name} a fur hood to climb into the warm hollow beneath it and knock three times. They say the sleeve stopped moving yesterday and their camp will freeze if the mouth stays shut.
+- A stone tenant has plugged the vent with a quilt because campers keep dropping their cooking scraps through it.
+- The mouth is open and drawing air so slowly that the whole warm patch will go down with the next breath.
+
+## At the bottom of a dry waterfall inside the range a circle of lodgers is passing a single glove from hand to hand. {who} asks {name} to put it on and reach into a crack for the camp's cooking pot. They offer the first bowl because the crack has bitten every hand it knows and supper is burning inside.
+- A lonely landlord licks each new hand for salt and will let the pot go for a pinch of seasoning.
+- The crack has sharp edges and the lodgers have worn the palm out of the glove trying to steal a neighbour's pot.

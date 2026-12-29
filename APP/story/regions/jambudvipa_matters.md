@@ -473,3 +473,197 @@ drawn, and comes out when the matter turns.
 ## At night on a marsh road two days from town, a reed singer with green joints and roots for hair taps the axle of a stranded cart. Ask a question aloud and the singer answers with pulses through joined stems. The cutters have opened a channel and the far bank has fallen silent. {who} asks {name} to lay a fresh stalk across the cut and ask where the last heavy foot fell. They offer dry blankets. The water is rising over the only firm track out.
 - The last step belonged to a guide testing the ford. The singer will pass back his steady tread along the line of safe stones.
 - The last step belonged to a buffalo that broke through the crust. The singer will mark the hole and direct the cart round the long bank.
+
+## On the dyke road from Kosal a royal elephant has sat down on the border between two little kingdoms. Both kings have appointed this afternoon for war and neither army can get past. {who} offers {name} a guard's wages to climb between the tusks and read the elephant the terms of battle before the kings lose patience and send for hooks.
+- The elephant wrote the terms and will move as soon as both kings hear the clause about paying the beasts beforehand.
+- The elephant cannot read and has eaten the original terms. The paper in the case is a wedding invitation that will bring both armies home.
+
+## At a pilgrim inn on the Vetra the landlord has laid the beds end to end across the courtyard. A naga guest needs the whole row to sleep in serpent shape tonight. {who} asks {name} to give up the middle bed for a place by the stove and breakfast, or the landlord will put the guest out in the cold.
+- The guest is due to shed tonight and offers the cast skin to whoever keeps dogs away till morning.
+- The guest is a human actor in a long painted costume. Six companions inside the tail plan to slip into the kitchen after dark.
+
+## At the last post before the flower fields a runner has arrived with a sealed clay jar full of sneezes. Each time the lid jumps the post ponies bolt. {who} wants {name} to carry it a mile on foot to the Saffron Mothers for a silver, before the postmaster breaks it open and sends the ponies out sick.
+- A healer collected the sneezes from pollen sufferers and needs to empty them into running water before the patients can breathe freely.
+- A rival courier packed ground pepper under a frogskin lid. The courier will pay twice the fee to get the jar back unopened.
+
+## On the red road to Sindurapura a bride's litter has right of way over a cart of melting ice for the fever ward. The bearers have stopped for lunch in the narrowest cutting. {who} offers {name} a bolt of cotton to take one end of the litter uphill now, before the last ice runs out through the straw.
+- The bride paid the bearers to stop because she wants to finish sewing her wedding coat. She will ride and sew if somebody threads the needle.
+- The litter holds a tax collector travelling under a veil. The bearers have recognised him and want the ice cart searched for their confiscated goods.
+
+## Beside the ferry to Kanavur a pot seller has painted a doorstep round the patch of bank where the passengers queue. The king's men have to stop at a household's line. {who} asks {name} to stand inside and claim kinship aloud for a free crossing, or the soldiers will drag the seller out as a lone vagrant.
+- The seller was cast out for sheltering a lampless cultivator and will offer a genuine place in the family in front of the crowd.
+- The seller commands the soldiers and is testing recruits for the king's service. Anyone who claims kinship will be called to explain it in court.
+
+## Halfway up the post road to Rajagriha a mule loaded with copper mirrors keeps turning to face the valley. Flashes from the panniers have brought the hill patrol at a run. {who} offers {name} the smallest mirror to cover the others with a travelling cloak before the patrol arrests the whole train for signalling to raiders.
+- The driver trained the mule to face a whistle and the raiders below are whistling for a count of the guards.
+- A mirror has caught the sunrise and the mule wants warmth on its nose. The patrol captain will buy that mirror for night marches.
+
+## At a toll arch on the millet road a bank clerk is measuring the width of every passing ox. The bank promised a sack of grain to the owner of the broadest beast. {who} asks {name} to lend a shoulder under a prize ox's belly cloth for half the grain before the clerk closes the contest.
+- The ox is two thin cousins under a hide and the rear cousin has cramp. The clerk knows both by their sandals.
+- The ox is the bank's largest depositor in beast shape and needs lifting off a sore hoof to stand square for the measure.
+
+## In the pilgrims' shed below a hill temple a cook is frying flat breads on a shield. Each fresh bread bears the crest of a king whose men are searching the shed for stolen arms. {who} asks {name} to eat the last three scorching breads for a copper apiece before the search reaches the kitchen and the cook loses both hands.
+- The cook stole the shield from a sleeping sentry who will drop the charge if it turns up clean before inspection.
+- The king presented the cook with the shield for feeding the army. The captain has stolen the gift list and wants to sell it back.
+
+## On a canal barge out of Kanchipura the fullers have hung wet saris across the deck to dry. A passenger has vanished between two lengths of blue cotton and the cloth now kicks. {who} offers {name} dry clothes to crawl between the sheets and pull the passenger out before the fullers start beating the wash.
+- A canal naga changed shape to get out of a tight sleeve and needs the whole line lowered into the water.
+- The passenger jumped overboard to dodge the fare. A pair of dancing trousers stolen from a temple show is kicking inside the sheets.
+
+## At the turn for the western forts a cart of fresh hides has drawn a cloud of vultures over the smoke post. The guards below cannot see the colour of the signal. {who} asks {name} to drag a hide downwind for a share of the leather before the guards send every cart back to Brass Belly on foot.
+- The smoke is black and the birds are keeping low because a great wing passes overhead. The lookout will abandon the post as soon as somebody answers.
+- The pan is cold and the lookout is selling the fuel. The vultures belong to the buyer and will follow a raised fist.
+
+## At a roadside bath near Saptakunda a well witness has come up through the drain to hear a dying pilgrim's last promise. The pilgrim has lost the use of speech. {who} offers {name} a silver to put a hand in the hot water and lend the pilgrim a voice, or the estate goes to the bath house at sunset.
+- The pilgrim wants to provide for an old servant. The witness can return a borrowed voice as soon as the servant accepts.
+- The pilgrim owns the bath house and wants to pass a vow of lifelong silence to a new speaker. The witness must explain if asked.
+
+## On the high road by the cane ditches a line of ants is carrying away the letters on a merchant's sugar receipt. The weigh house pays only for the quantity still legible. {who} asks {name} to catch the moving words on a greased palm for a jar of syrup before the merchant loses a season's earnings.
+- The clerk wrote in syrup to cheat the merchant and will pay in full rather than let the weigh master taste the ink.
+- The ants supplied the sugar and are taking back the unpaid half. Their queen will trade the letters for a sack of cane ends.
+
+## At a bridge below the grain wharf a miller's funeral party has stopped because the dead man sits up whenever the bearers face downstream. The burning ground closes at dusk. {who} offers {name} a week's flour to walk backwards at the head of the bier holding a mirror so the miller can see home all the way across.
+- The miller is alive and paralysed except when the wind from the mill fills his lungs. His breath will cloud the mirror.
+- The miller died facing his mill and his spirit wants to watch his sons open the grain store to the poor as promised.
+
+## On the cart road to the bell foundries a bronze seller has stuffed wool into every ear except those of a tethered goat. The goat has begun to dance towards the cliff. {who} asks {name} to give up a strip of clothing to bind its ears for a bronze cup before it takes the sample bells over the edge.
+- The bells call everything that has ever worn them. A herd of dead goats is climbing the cliff to meet the living one.
+- The bells are silent. The goat knows its keeper waits on a ledge below with a knife to cut the samples loose.
+
+## Under the awning of a night ferry a passenger's shadow keeps sliding across the planks to join the queue going back. The ferryman charges separately for anything that leaves the boat. {who} offers {name} a return ticket to sit on the shadow till the crossing ends, or the passenger must work off a second fare at the oars.
+- The shadow saw a hole below the waterline and will point straight at it if given a lamp.
+- The shadow belongs to the ferryman and slips under a different passenger at every landing. It will return to its owner for a rest at dawn.
+
+## On a road between two temple towns a woman of eighty is measuring out a wrestling ring with a string of prayer beads. Her order feeds all comers whenever she loses a bout. {who} asks {name} to risk a fall for the hungry crowd before the kitchen sends tonight's rice on to the next town.
+- The wrestler has a sore hip and wants an excuse to lie down. A formal challenge in front of two pilgrims will suffice.
+- The wrestler is a hill elemental who weighs as much as a hill. The cook knows she topples when a pebble gets under her heel.
+
+## At the foot of the quarry track an empty stone sledge is running uphill after the loaded ones. The oxen ahead have nowhere to turn. {who} offers {name} the use of a team for a day to jump aboard and drive the wooden brake into the grit before the sledge breaks the oxen's legs.
+- A quarry spirit is pulling the sledge home by a buried chain and will stop for the return of its missing corner stone.
+- The loaded sledges have begun sliding backwards and the empty one stands still. The brake will hold them all if the pin is iron.
+
+## At an inn on the post road out of Vaishali the keeper has nailed every guest's sandals to the floor by the toes. A magistrate wants the owner of a footprint in the strongroom. {who} offers {name} a fresh pair to walk barefoot through wet clay and clear the queue before the morning coach leaves without its passengers.
+- The print has six toes and the keeper saw the magistrate take off a six-toed boot. The clay will give the guests grounds to demand a search.
+- The strongroom floor is dry and spotless. The keeper sells footprints to a tracker who can follow their owners anywhere for three days.
+
+## On the river road below the water gardens a barge of lotus flowers has grounded beside a burning field. Smoke drives the bees out of the blossoms towards the ox teams. {who} asks {name} to wade through the swarm with a bowl of honey for a day's passage before the drivers set fire to the barge as well.
+- The bees follow the scent of their queen in the bowl. A gardener will buy them back if led to the far bank.
+- The bees are little scraps of burnt prayer leaves seeking the names written on them. Water dissolves them and the honey only makes them stick.
+
+## At a caravan halt on the western road a demon merchant is auctioning the right to use a respected family name until the next gate. The highest bidder has just collapsed. {who} asks {name} to bid two silver for the name and share it as cousins, or both travellers will have to sleep outside the wall tonight.
+- The family has seats at the gate court and anyone using its name must spend the night hearing petitions in exchange for lodging.
+- The family was expelled at noon and its name now earns a beating. The fallen bidder heard the news and is pretending to be ill.
+
+## On the towpath below the fourteen locks a barge has come level with a rope of wet hair hanging from the upper gate. The lock keeper refuses to shut the gate on anybody's head. {who} offers {name} a basket of rice to climb the slippery rungs and find the owner before the falling water strands the barge overnight.
+- The keeper's wife is drying a wig made for a river play. She will pull it up when the actors pay their hire.
+- A canal spirit is fishing for a lost bronze key with its hair. It can lift the barge itself if somebody spots the key.
+
+## At the last shade on the road to the iron plateau a sword tutor has drawn two chalk footprints and put a silver on each. A pupil must learn to disarm a stranger before the tutor leaves at noon. {who} asks {name} to stand on the marks with a borrowed sword and keep both coins if still holding it at the bell.
+- The pupil has trained against right hands only and will offer another silver for a lesson against the left.
+- The pupil is the sword itself and must learn to slip out of a strange grip. The tutor has greased the hilt to help it pass.
+
+## On a coast boat between the pearl islands the customs clerk is reading back the list of everything aboard. A pearl the size of a plum has just rolled out of a seam between the planks. {who} offers {name} half its price to claim it aloud and pay the fine for a late entry before the clerk seizes the boat.
+- The pearl belongs to a shell growing under the hull. Its mate will pay a larger pearl for its return through the seam.
+- The clerk planted a ball of polished lime to collect the fine. A drop of sour pickle will make the surface fizz.
+
+## At a fork in the pilgrims' road a troop of actors has laid out two painted backdrops showing the same distant temple. Pilgrims keep walking into the cloth and tearing it. {who} offers {name} a place at supper to stand in front and give directions until dusk, or the troupe will have to cut tonight's play short by a whole pilgrimage.
+- A painter used a temple's own doorstep powder in the paint. Pilgrims who take off their sandals can step through and arrive before supper.
+- A rival troupe moved the road markers into the field to ruin the show. The right turn lies behind the musicians' cart.
+
+# The wild
+
+## Three days into the dry forest a circle of langurs is passing a clay temple lamp from hand to hand above a sleeping cultivator. The oil is down to the last spoonful. {who} offers {name} a sack of figs to climb out along a brittle limb and refill the lamp before it goes out and the sleeper loses a place at the temple.
+- The langurs are pupils of the same temple and have orders to keep the lamp alight without waking their examiner.
+- The sleeper stole the lamp from a langur nun. She wants to burn the thief's name off the wick before taking it home.
+
+## Deep in the salt country a cook has found fresh water under a slab the size of a dining mat. Every time the slab lifts, something below pushes up a second mat of salt. {who} asks {name} to put an arm between them and fill two skins for a share of the water before the camp has to abandon its sick ox.
+- A well spirit is laying a table for guests and will hold the slabs apart for an invitation to dine above ground.
+- A salt clam closes on anything warm. Its pool is fresh because the clam puts all the salt into its shell.
+
+## On an island four days under sail from the last fishing village a seal has come ashore wearing a pearl diver's belt. It crawls back towards the surf whenever anyone stands up. {who} offers {name} the pearls in the pouch to crawl down over sharp shells and unfasten the belt before the weight takes the seal under.
+- The diver is a half-spirit who needs both hands free to change back. The buckle holds the front flippers together.
+- The seal stripped a drowned diver and is carrying the belt to its mate. The mate will come ashore to claim the pearls.
+
+## In a high valley above the clouds twelve little piles of snow stand round a cook fire. A monk of sixty kneels beside them ladling out thin millet gruel. {who} asks {name} to contribute a handful of salt for a night's shelter before the monk feeds the last of the camp's grain to the snow.
+- The piles are mountain guests who turn to water at a taste of salt and leave silver bowls behind for the host.
+- The monk buried twelve hungry companions under loose snow to keep them warm. Salt will wake them hungry enough to eat the remaining pack goat.
+
+## Far out on the river plain a strip of green millet is moving through the tall dry grass against the wind. A woman runs behind it with an empty grain basket. {who} offers {name} half the seed to cut across a muddy buffalo wallow and head the crop off before it reaches the river and floats away.
+- Field mice are carrying whole stalks to a new burrow. A sack laid over the entrance will catch the harvest.
+- The crop walks on its roots to escape a blight. The woman has black spots on both hands and every stalk she touches withers.
+
+## Beyond the western smoke posts a hunter has opened a dead beast from jaw to tail and found a clean clay jar where the core should lie. The seal bears the mark of a pill house. {who} offers {name} the hide to break the seal at arm's length before the cutters divide the carcass and charge the hunter with theft.
+- A rival cutter took the core yesterday and put a live biting rat in the jar to spoil the hands of whoever followed.
+- The beast swallowed a pill buyer's whole sample case. The jar contains six little cores and the beast's own lies under its second jaw.
+
+## In a ravine deep under the red plateau a woman with stone elbows is knocking chips off the cliff into a stream. Each chip lands as a live fish. {who} wants {name} to dam the stream with a travelling blanket for a share of the catch before the fish reach a hot spring and boil in their skins.
+- The woman is freeing fish trapped when the stream turned to stone. She will ransom every living one with a piece of red jade.
+- The woman is baiting the spring for a beast that eats cooked fish. She will push anyone blocking the bait into the current.
+
+## In the middle of a dry lake a cotton tent stands taut without a single pole. From inside comes the sound of somebody trying to draw breath. {who} offers {name} a fine camel to slit the costly roof before the seams burst and the whole hunting camp goes up with the tent.
+- A wind elemental has breathed in all the air inside the tent and needs a hole big enough to leave through before sneezing.
+- The hunters have tied the tent over a hot vent to dry hides. Their prisoner is sawing through the last rope with a copper coin.
+
+## On a nameless sandbar many bends below the last ferry a naga in human shape lies sunning beside a neat heap of scales. Floodwater is creeping up the sand. {who} offers {name} a gold bangle to turn over each scale and read the family names aloud before the current scatters the only record of a drowned household.
+- The sleeper is the household's sole survivor and wants witnesses to the names before laying claim to the family boats.
+- The whole household lives under the bar. The names summon them to court and the sleeper has orders to stop the reading.
+
+## In a bamboo hollow two days beyond the last woodcutters a tiger walks round a thorn fence with a bronze cooking pot stuck on its head. The fence gives a little at every turn. {who} offers {name} a winter's supply of dried meat to hook the handle from a branch before the tiger walks into the sleeping camp.
+- The tiger followed the smell of meat into the pot and will run from the fire as soon as it can see.
+- Two poachers under a striped hide use the pot as a helmet against arrows. They want the camp's supply of dried meat.
+
+## Below a waterfall in the empty hills a Saffron Mother has both shaking hands buried in gravel. Water pouring over the falls turns aside a finger's breadth above the stones. {who} asks {name} to stand under the full weight of the fall and guide it down a sleeve for a fever cure before the healer's heart gives out.
+- A stream spirit fears catching the fever and will take it away only through cloth that can be burned afterwards.
+- The healer's own pupil has turned the water aside with qi to force a promise of promotion. A wet sleeve will give away the hiding place.
+
+## In a thorn plain far from the millet hedges a great antelope stands with one horn threaded through a brass anklet. Six young antelope have caught their horns in the same ring. {who} asks {name} to hold the oldest beast by the ears while they saw through the brass for an equal share, before jackals close on the herd.
+- The anklet stretches to catch every horn lowered in defence. Its owner is waiting downwind with a cart for the carcasses.
+- The ring is an ordinary offering to the herd's guardian. The young are copying their elder and will back out when offered salt.
+
+## At the bottom of a forest gorge a resin gatherer's camp hangs from the branches by its tent ropes. A single banyan root has pulled the whole camp up in the night. {who} offers {name} a pot of clear gum to climb the swaying ropes and fetch the axe before the root takes the sleepers into a nest of hornets.
+- The banyan is lifting the sleepers above a flash flood. The axe is wedged in the root and drawing it out will drop them.
+- A runaway elephant is hauling on the free end of a root caught in its harness. Cutting the ropes will save the tents as well.
+
+## Out among the stone ridges where the western trade stakes end a little fort of clay has appeared beside a full-sized one. Every brick the masons lay above appears below in miniature. {who} asks {name} to risk a crushed finger by pulling out the tiny gate for a silver before the masons wall a missing scout inside.
+- The scout shrank on stepping into the model and is waving through an arrow slit. The little gate leads back to full size.
+- The scout built the model to test how the fort would fall. Pulling out the gate will bring the real arch down on the masons.
+
+## On a remote lake covered in red lotus a raft of empty sleeping mats is drifting towards a belt of reeds on fire. Each mat bears a wet outline of somebody curled up asleep. {who} offers {name} a new canoe to swim out through the smoke and tow the mats clear before the sleepers burn.
+- The sleepers are dreaming underwater with their backs against the mats. Turning any mat over will wake its owner gasping for air.
+- The outlines are made with oil and the mats are meant to carry fire across the lake. The arsonist is waiting among the reeds with a bow.
+
+## In a fold of the northern hills a shepherd has hung a row of little bells from the edge of a cloud. One after another they begin to ring as the cloud lifts. {who} offers {name} a warm fleece to run uphill with a hooked staff and catch the trailing cord before the flock follows the bells over the precipice.
+- The shepherd tied the bells to a tame cloud that usually settles over good pasture. A wild cloud has picked up the cord.
+- The bells hang on sheep already walking on the cloud. Hooking the cord will bring them within reach of a leopard on the ridge.
+
+## Three days across the scrub a band of hungry pilgrims has found a stone mortar sunk in a patch of wild rice. A handful of grain dropped in comes flying back as hot cakes hard enough to stun a man. {who} asks {name} to catch them in a good cloak for half the batch before the pilgrims try their bare hands.
+- A cook spirit thinks the pilgrims are standing on the next hill and will shorten the throw if somebody moves the serving flag.
+- A buried giant is spitting out grit mixed with rice. The cakes are solid stone under a thin coat of flour.
+
+## Under a shelf of white rock far from the salt works a family is taking down a felt house while an old woman sits firmly on the last peg. Water has begun to ooze out round her heels. {who} offers {name} two blankets to dig a drain through sharp salt before the woman rises and the family loses its winter stores.
+- The peg plugs a spring that follows the family from camp to camp. The woman wants the first bucket for a sick neighbour.
+- The woman has driven the peg through a water skin belonging to a sleeping great beast. The first splash on its hide will wake it.
+
+## In the heart of the dry teak woods a man has painted an entire doorway on the side of a wild elephant. From behind the painted panels comes a furious knocking. {who} offers {name} an ivory carving to walk beside the moving beast and rub away the bolt before the elephant reaches a bathing pool and washes the whole house away.
+- The painter trapped a rival inside a picture of a house. The prisoner can walk out through any opening wider than a thumb.
+- The elephant learnt to knock by tapping a hollow tusk. The painted bolt hides a sore place that needs washing in the pool.
+
+## In a deserted bend of the great river a crocodile has laid out a carpet of pebbles and seated two otters on it as witnesses. A fisher stands waist deep before the court. {who} offers {name} the morning catch to wade in and speak for the accused before the crocodile sentences the fisher to replace a missing clutch of eggs.
+- The fisher rescued the eggs from a flooded bank and hid them in warm sand. The otters saw where and want fish for their testimony.
+- The fisher ate the eggs in full view of both witnesses. The crocodile will accept a season guarding the next nest in settlement.
+
+## High above the last plateau farms a field of stone grinding wheels turns slowly in the wind. A woman's long plait has caught between two rims and each turn draws her nearer. {who} offers {name} a bag of fine red flour to put a boot between the rims before the next gust tears the woman's scalp off.
+- The woman has vowed to keep her hair until her brother returns from a hunt. She will sacrifice the plait for news of him.
+- The plait is a rope fixed to a wooden decoy. The mill thieves hiding behind the wheels want a traveller pinned by one foot.
+
+## On a bare reef a day's paddle beyond the last palm island a little bronze god sits in a nest of fishing line. Every wave brings another hook flying towards it. {who} asks {name} to wrap the god in a spare shirt and carry it ashore for a pearl before the hooks tear open the crew's last skin boat.
+- The god answers prayers for lost tackle by drawing it all to one place. A fisher on the next reef is praying hard.
+- The bronze figure is hollow and a lodestone lies inside. A wreck picker has been using it to fish iron nails out of the sea.
+
+## Deep in a valley of tall grass the shadow of a great western beast has flattened a party of root pickers against the ground. Only their fingers can move. {who} asks {name} to crawl face upwards under a tilted cart and cut the ox traces for half the roots before the wheels settle on the pickers' necks.
+- The oxen are alive and straining uphill. A rope tied to the axle must take their weight before the last trace parts.
+- The oxen died in the first rush and hang over a drop. Their weight is dragging the cart sideways across the pickers.
+
+## At a lonely spring in the red hills a barefoot woman of ninety is laying a line of flour round the whole pool. A dozen thirsty hunters wait outside with their cups ready. {who} wants {name} to step across the unfinished doorstep and claim a drink for everyone in return for a place at the fire before the woman shuts out all callers.
+- The woman owns the spring and wants help carrying water to a bedridden sister. The hunters refused to carry a single cup.
+- The woman is enclosing a pool poisoned by fresh ash. Her own spring lies higher up and she will lead polite callers there.

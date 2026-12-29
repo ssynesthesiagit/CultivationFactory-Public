@@ -27,9 +27,9 @@ EATS = "({name} has eaten {plant}, and none of it is left. {text} {did} It is {w
 
 
 def every(scene) -> dict[str, dict]:
-    """Those that grow now and that this character has heard of, each by its ground."""
+    """Those that grow now and that this character has heard of or stands before, each by its ground."""
     gone, now, most = scene.world.setting("plants", {}), scene.world.now // DAY, scene.actor["body"]["level"] + BEYOND
-    return {title: one for title, one in atlas.plants(scene.land["key"]).items() if one["level"] <= most and gone.get(title, 0) <= now}
+    return {title: one for title, one in atlas.plants(scene.land["key"]).items() if (one["level"] <= most or title == scene.place["name"]) and gone.get(title, 0) <= now}
 
 
 def ways(scene) -> dict[str, dict]:

@@ -8,6 +8,7 @@
   "tribes": ["hosts and courts", "clans and lines"],
   "looks": "old Mongolia, horse nomads in felt and fur coats, round white felt tents",
   "map": {
+    "peril": 0.02,
     "size": [1320, 1060], "scale": 2,
     "home": [39.4, 68.9, 44.5, 53.5],
     "grounds": "In the wide hollow under the southern hills the sixty carts close up wheel to wheel, and whoever owns a stove has guests until the thaw. | The teams pull north through black mud, and at every stop the wheelwrights have the axles off before the first tent is up. | On the high grass in the middle of the land the carts stand in three rings a bowshot apart, and people from every camp ride in to marry, to race and to sue each other. | On the eastern road home the town buys hay, salt and felt from whoever crosses its ruts, and the elders argue about which cart will not see another spring.",

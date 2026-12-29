@@ -8,6 +8,7 @@
   "tribes": ["sects and orders", "families"],
   "looks": "ancient China, hanfu robes, grey tiled roofs and red wooden pillars",
   "map": {
+    "peril": 0.008333333333333333,
     "size": [1520, 1340], "scale": 2,
     "home": [63.8, 67.5],
     "world": [62.7, 63.4],

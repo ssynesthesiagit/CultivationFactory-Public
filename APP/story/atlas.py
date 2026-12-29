@@ -11,7 +11,7 @@ its winter grounds and its summer grounds, and goes round between them once a ye
 from __future__ import annotations
 
 from functools import lru_cache
-from math import cos, dist, pi, sin
+from math import ceil, cos, dist, pi, sin
 from random import Random
 import re
 
@@ -27,7 +27,13 @@ SEASON, YEAR, COLDEST = 15, 24, 21  # days in a season, seasons in a year, and t
 WIDE = .18  # so far beside the straight line a camp goes out in spring, and on the other side of it home in autumn, as a share of that line
 NEAR = 4  # days of riding: that far around everybody knows the names
 OUTSIDE = "Before the Gate of "  # and then the name of the city: a place of its own, outside the wall
-WALKS = ", on foot"  # stands behind the name of a place that somebody walks to
+WALKS, CARAVAN, ACROSS = ", on foot", ", with a caravan", ", straight through the wild"
+# What stands behind the title, how one says it, days, fare, danger and the chance of a hidden place.
+WAYS = {
+    ACROSS: ("Straight through the wild", r"off (the )?road|across country|cross.country|through the wilds?|cut straight", lambda far: days(far / ROAD, FOOT), 0, 4, 7),
+    CARAVAN: ("With a caravan", r"caravan", lambda far: ceil(days(far) * 5 / 4), 1.5, .25, 1),
+    WALKS: ("On foot", r"walk\w*|hik\w*|trek\w*|trudg\w*|(on|by) foot", lambda far: days(far, FOOT), 0, 1, 1),
+    "": ("Riding", r"ride|riding", lambda far: days(far), 1, 1, 1)}
 CAMP = "{town} is a camp, with everything that is in it. Every fifteen days it strikes its tents at dawn, and within a few days it stands on fresh ground with everybody beside the same neighbour as before; {last}. It has come to its {quarter} grounds now. {text}"
 RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {rung}. {how}"
 
@@ -171,8 +177,11 @@ def where(scene) -> dict:
     """The city, the far place, the place on no map, the ground of a beast (beasts.py) or of a plant that they are at. Around the home town, and on the road there, they are as good as at home."""
     if there := here(scene) or before(scene) or here(scene, "roads"):
         return there
-    there = (found(scene) | scene.world.setting("beasts", {}) | plants(scene.land["key"])).get(scene.world.thing(scene.world.town(scene.place["id"]))["name"])
-    return there | {"by": scene.land["map"]["by"]} if there else {}
+    place = scene.world.thing(scene.world.town(scene.place["id"]))
+    there = (found(scene) | scene.world.setting("beasts", {}) | plants(scene.land["key"])).get(place["name"])
+    if there:
+        return there | {"by": scene.land["map"]["by"]}
+    return place["data"] | {"title": place["name"]} if "at" in place["data"] else {}
 
 
 def spot(scene) -> list:
@@ -194,13 +203,17 @@ def away(scene, one: dict) -> float:
 
 
 def walks(words: str) -> str:
-    """What stands behind the name of a place if somebody says that they walk there."""
-    return WALKS if re.search(r"\b(walk|hike|trek|trudge|(on|by) foot\b)", words.lower()) else ""
+    return next((how for how, (_, said, *_) in WAYS.items() if re.search(rf"\b({said})\b", words.lower())), "")
 
 
-def how(title: str) -> tuple[str, bool]:
-    """The place that somebody sets out for, and whether they walk."""
-    return title.removesuffix(WALKS), title.endswith(WALKS)
+def how(title: str) -> tuple[str, str]:
+    way = next(word for word in WAYS if title.endswith(word))
+    return title.removesuffix(way), way
+
+
+def passage(far: float, how: str, ways: int = 1) -> tuple[int, int]:
+    _, _, takes, price, *_ = WAYS[how]
+    return takes(far), int(FARE * ways * days(far) * price)
 
 
 def told(scene, one: dict, ways: int = 1) -> dict:
@@ -210,15 +223,22 @@ def told(scene, one: dict, ways: int = 1) -> dict:
     return {"days": days(far), "walk": days(far, FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
 
 
-def sets_out(scene, marks: list[dict], one: dict, foot: bool, ways: int = 1) -> tuple[int, str, str]:
-    """They ride to one of the places, if they want to and everybody can pay for it, and otherwise they walk. Returns the days on the way, how they go, and what the game master is told of it."""
+def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1) -> tuple[int, str, str]:
+    """Days, way and what the game master is told. Whoever cannot pay walks and earns their keep."""
     far, land = away(scene, one), scene.land["map"]
-    fare = FARE * ways * days(far)
-    if foot or (poor := [each for each in scene.living if each["data"]["coin"] < fare]):
-        return days(far, FOOT), "on foot", f"{'' if foot else f'{listed(poor)} had no money for horses and boats. '}They walked all of it and lived by what they earned on the way: {land['works']}."
+    many, fare = passage(far, how, ways)
+    poor = [each for each in scene.living if each["data"]["coin"] < fare]
+    if how == ACROSS:
+        return many, "straight through the wild", "They went on foot and kept off the road."
+    if not fare or poor:
+        return days(far, FOOT), "on foot", f"{f'{listed(poor)} had no money for horses and boats. ' if poor else ''}They walked all of it and lived by what they earned on the way: {land['works']}."
     for each in scene.living:
         scene.on_coin(marks, each["name"], f"-{fare} CC", "for the passage")
-    return days(far), one["by"], "They paid for fresh horses, carts and boats wherever there were any."
+    if how == CARAVAN:
+        wait = mortal.chance.randint(1, 4)
+        scene.passes(scene.world.now + wait * DAY)
+        return many, "with a caravan", f"They waited {label(wait)} for it to leave. It has guards of its own."
+    return many, one["by"], "They paid for fresh horses, carts and boats wherever there were any."
 
 
 def nearest(scene, every: dict[str, dict], many: int) -> str:

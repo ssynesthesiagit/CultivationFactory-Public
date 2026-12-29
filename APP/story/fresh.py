@@ -48,6 +48,7 @@ MATTERS = {
     "A town": ("it happens in a town of this land. It may be any of them, so the town has no name", WHO),
     "The sect": ("it happens inside the {sect}, where {{name}} is one of the lowest and has to work, bow and compete", WHO),
     "The road": ("it happens on a road of this land, days away from any town", WHO),
+    "The wild": ("it happens out in the wild country of this land, far from any road or town", WHO),
     "Ashore": ("it is the first hour of {{name}} in this land. They come from another land, and do not know how anything is done here", WHO),
     "In a stone": ("{{name}} has bought a rough stone and had it sawn open in front of people, and this is what has come out of it, alive or as good as alive", WHO),
     "Another way": ("{{who}} knows of a way to wake a body to power that needs no sect, and {{name}} is looking for one", WHO + WAY)}

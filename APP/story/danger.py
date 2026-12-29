@@ -227,7 +227,8 @@ def hunts(scene) -> dict | None:
 def comes(scene, threat: dict) -> dict:
     """They stand there now, and stay in the world. Returns what the party keeps of it."""
     world, place = scene.world, scene.place["id"]
-    new = [world.add("person", *line.split(", ", 1), place=place, region=scene.party["region"], data={"level": level} if level else {}) for line, level in threat.get("new", ())]
+    own = {"band": threat["band"]} if "band" in threat else {}
+    new = [world.add("person", *line.split(", ", 1), place=place, region=scene.party["region"], data=own | ({"level": level} if level else {})) for line, level in threat.get("new", ())]
     if "who" in threat:
         world.change(threat["who"], place=place)
     who, *others = ([threat["who"]] if "who" in threat else []) + new
