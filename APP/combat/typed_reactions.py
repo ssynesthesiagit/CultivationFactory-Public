@@ -2066,9 +2066,9 @@ def _paid_as_able(engine: Any, actor: Any, row: dict[str, Any]) -> dict[str, Any
         row = {**row, "costs": [{**cost, "amount": max(0, cost["amount"] - held_in(engine, actor, credit[cost["resource_id"]]))}
                                 if cost["resource_id"] in credit else cost for cost in row["costs"]]}
     if row.get("or_costs"):
-        once = row.get("or_cost_once") or {}
-        for idx, price in enumerate((row["costs"], *row["or_costs"])):
-            flag = f"typed_once_turn:{once[idx - 1]}" if idx and (idx - 1) in once else None
+        once = row.get("or_cost_once") or [None] * len(row["or_costs"])
+        for price, group in zip((row["costs"], *row["or_costs"]), (None, *once)):
+            flag = f"typed_once_turn:{group}" if group else None
             if flag and actor.turn_flags.get(flag):
                 continue
             if _generic_affordable(engine, actor, {**row, "costs": price}):

@@ -1,5 +1,6 @@
 """Shared engine words for Path bonuses and treasures (list n)."""
 from combat import attack_reach, effect_endings, event_filters, speech, typed_executor, typed_reactions
+from combat.canonical import canonical_bytes
 from tests.foundation_fight import Fight, ME, FOE
 
 
@@ -41,7 +42,8 @@ def test_or_pays_replaces_focus_once_per_turn():
     disc_ways = [a for a in f.e.action_catalog.values() if 'orbiting_shield_disc' in str((a.parameters.get('typed') or {}).get('source'))]
     assert any(any(r == 'resource:core.qi' for r, _ in a.costs) and a.parameters.get('blocked_by_turn_flag') == 'typed_once_turn:synergy.qi.shield' for a in disc_ways)
     sfr = next(r for r in f.e.typed_reaction_rows.get(ME, []) if 'shield_flight_rescue' in r['feature_id'])
-    assert sfr.get('or_costs') and sfr.get('or_cost_once')
+    assert sfr['or_cost_once'] == ['synergy.qi.shield']
+    canonical_bytes(sfr)  # what the fight store refuses would keep every fight with this fighter from starting
 
 
 def test_innate_spirit_bypass_split_type_and_through_silence():
