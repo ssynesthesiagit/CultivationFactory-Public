@@ -9,6 +9,7 @@ from app.api import create_app
 from combat import table_advance
 from combat.factory_compiler import compile_character, equipment_list
 from creation import advice, core, mind, sheet
+from creation.climb import INSIGHTS
 from creation.dice import Dice
 from creation.forging import LISTS
 from creation.immortal import Workshop
@@ -250,15 +251,15 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     table.undo_level(made)
     table.undo_level(made)
 
-    # A level offers only what the journal has open: an art of an Aspect that is not theirs is learned without the Aspect.
-    menus, known = rules.menus, table_advance.known(leveling.stand(made)["sheet"])["aspects"]
+    # In the Story a level offers only what the journal has open: an art of an Aspect that is not theirs is learned without the Aspect.
+    menus, tale, known = rules.menus, Leveling(state.creation, story=True), table_advance.known(leveling.stand(made)["sheet"])["aspects"]
     aspect, art = next((row["id"], key) for row in menus.aspects if row["id"] not in known for key in menus.talents_of[row["id"]] if menus.talents[key]["open"] and menus.talents[key]["minimum"] == 1)
-    offered = lambda: {aspect, art} & {option["id"] for step in leveling.look(made, 5, {})["steps"] for option in step["options"]}
+    offered = lambda: {aspect, art} & {option["id"] for step in tale.look(made, 5, {})["steps"] for option in step["options"]}
     assert not offered()
     leveling.ways.write(made, aspect, "heard")
     leveling.ways.write(made, art, "seen", "Shen")
     assert offered() == {art}
-    leveling.rise(made, 5, leveling.look(made, 5, {"training:5": [art]}, fill=True)["choices"])
+    tale.rise(made, 5, tale.look(made, 5, {"training:5": [art]}, fill=True)["choices"])
     learned = leveling.stand(made)["sheet"]["aspects_and_talents"]
     assert art in learned["learned_talent_record_ids"] and aspect not in learned["aspect_record_ids"]
     table.undo_level(made)
@@ -314,18 +315,34 @@ def test_an_art_that_holds_several_names_them_all(catalog_environment):
     assert said["tianxia.talent.dark.eternal_darkness_shadow_walker"].startswith("Eternal Darkness")
 
 
-def test_taught_chakra_way_is_available_only_after_creation(catalog_environment):
+def test_the_table_offers_what_is_hard_to_come_by_and_the_story_only_what_was_found(catalog_environment):
+    """Otherwise a restricted Aspect is missing from the character maker, or the Story gives it away."""
     creation = create_app(catalog_environment["settings"]).state.creation
-    rules, leveling = creation.rules(), Leveling(creation)
+    rules, table, tale = creation.rules(), Leveling(creation), Leveling(creation, story=True)
+    ways = {"tianxia.aspect." + name for name in ("vitality", "predator", "phasing", "chakra_imbuement", "drain")}
+    chakra = {"id": "x", "level": 3, "power": "heroic", "choices": {"path": ["tianxia.path.chakra"]}}
+    offered = core.look(rules, core.fill(rules, chakra, seed=42))["lists"]["aspects"]
+    assert all("cl" in offered[way] or offered[way]["why_not"] == "Already known." for way in ways)
+    drain, predator = "tianxia.aspect.drain", "tianxia.aspect.predator"
+    asked = {**chakra, "choices": {**chakra["choices"], "aspect": [drain], "training:3": [predator]}}
+    filled = core.fill(rules, asked, seed=42)
+    assert filled["choices"]["aspect"] == [drain] and predator in filled["choices"]["training:3"]
+    made = creation.make(filled)
     way = "tianxia.aspect.vitality"
-    assert way not in {row["id"] for row in rules.menus.aspects}
-    made = creation.make(core.fill(rules, {"id": "x", "level": 1, "power": "heroic", "choices": {"path": ["tianxia.path.chakra"]}}, seed=42))
-    def options():
-        return {option["id"] for step in leveling.look(made, 2, {})["steps"] if step["slot"] == "training:2" for option in step["options"]}
-    assert way not in options()
-    leveling.ways.write(made, way, "taught")
-    assert way in options()
-    assert leveling.look(made, 2, {"training:2": [way]})["choices"]["training:2"] == [way]
+
+    def options(leveling):
+        return {option["id"] for step in leveling.look(made, 4, {})["steps"] for option in step["options"]}
+
+    found, inn = options(tale), options(table)
+    assert way in inn and way not in found and len([key for key in inn if key in rules.menus.insights]) > INSIGHTS
+    tale.ways.write(made, way, "taught")
+    assert way in options(tale)
+    secret = next(key for key, row in rules.menus.talents.items() if not row["open"] and row["minimum"] == 5 and row["aspect"] == "tianxia.aspect.equipment")
+    smith = {"id": "x", "level": 5, "power": "heroic", "choices": {"path": ["tianxia.path.body_refining"], "aspect": ["tianxia.aspect.equipment"]}}
+    assert Walk(rules, rules.menus, smith).look()["lists"]["talents"][secret]["cl"] == 5
+    rolled = Walk(rules, rules.menus, smith, Dice(1))
+    rolled.have["talents"].discard(secret)
+    assert "secret inheritance" in rolled.why_talent(secret)  # the dice hand out no treasure of a sect
 
 
 def test_the_story_rolls_an_elders_arts_and_gear_once_and_the_gear_can_be_taken(catalog_environment, tmp_path, monkeypatch):

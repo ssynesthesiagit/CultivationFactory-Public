@@ -236,7 +236,7 @@ class Dice:
         """One extra art, mostly of the known Aspects: beside the first there are at most three more, unless the arts run
         out. One talent stays open for the level itself."""
         known, needed = len(walk.have["aspects"]), self.needed(walk)
-        aspects = [row for row in walk.menus.all_aspects if walk.why_aspect(row["id"]) is None]
+        aspects = [row for row in walk.menus.aspects if walk.why_aspect(row["id"]) is None]
         talents = [walk.menus.talents[key]["option"] for key in walk.near() if walk.why_talent(key) is None]
         if aspects and (len(talents) < 2 or needed & {row["id"] for row in aspects} or known < 2 + (cl >= 3) + (cl >= 9) and self.random.random() < 0.4):
             return self.one(aspects, lambda row: self._aspect(walk, "", row))["id"]

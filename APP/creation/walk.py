@@ -576,17 +576,21 @@ class Walk:
         """The talents of the Aspects the character knows."""
         return [key for known in ([aspect_id] if aspect_id else sorted(self.have["aspects"])) for key in self.menus.talents_of.get(known, [])]
 
+    def seldom(self, record_id: str) -> bool:
+        """Whether something hard to come by stays closed. The dice take it only where the player has; a player may take anything."""
+        return bool(self.dice) and not any(record_id in picks for picks in self.wanted.values())
+
     def why_aspect(self, aspect_id: str, known_is_fine: bool = False) -> str | None:
         have = {**self.have, "aspects": set()} if known_is_fine else self.have
-        status = table_advance.aspect_status(aspect_id, {**have, "taught": (aspect_id,)} if known_is_fine and not self.draft.get("from") else have)
+        status = table_advance.aspect_status(aspect_id, have if self.seldom(aspect_id) and not known_is_fine else {**have, "taught": (aspect_id,)})
         return None if status["legal"] else sentence(status["reasons"])
 
     def why_inheritance(self, record_id: str) -> str | None:
         """A rise of the Mythic Realms may bring a Secret Inheritance."""
-        return self.why_talent(record_id, won=True) if self.have["cl"] > 20 else "Won in play, or taken with a rise from level 22 on."
+        return self.why_talent(record_id, won=True) if self.have["cl"] > 20 else "Taken as a talent, or with a rise from level 22 on."
 
     def why_talent(self, record_id: str, won: bool = False) -> str | None:
-        row = self.menus.talents[record_id]
+        row, won = self.menus.talents[record_id], won or not self.seldom(record_id)
         if record_id in self.have["talents"]:
             return "Already known."
         if not row["open"] and not won:
@@ -698,12 +702,12 @@ class Walk:
     def after(self, record_id: str) -> list[str]:
         """The talents still to learn first, when nothing else stands in the way."""
         row = self.menus.talents[record_id]
-        if not row["open"] or row["aspect"] not in self.have["aspects"]:
+        if row["aspect"] not in self.have["aspects"]:
             return []
         wanted = [rule["target_id"] for rule in row["record"].get("typed_constraints") or []
                   if rule.get("kind") == "talent" and rule.get("target_id") in self.menus.talents and rule["target_id"] not in self.have["talents"]]
         ready = {**self.have, "cl": TOP, "talents": self.have["talents"] | set(wanted)}
-        return wanted if wanted and table_advance.talent_status(row["record"], ready)["legal"] and not path_access.blocked(record_id, self.have["paths"], learned=self.have["aspects"]) else []
+        return wanted if wanted and table_advance.talent_status(row["record"], ready, won=True)["legal"] and not path_access.blocked(record_id, self.have["paths"], learned=self.have["aspects"]) else []
 
     def look(self) -> dict[str, Any]:
         self.missing += [row["slot"] for row in self.chapters["arts"] if "designs" in row and not row.get("optional") and len(row["designs"]) < row["needs"]]

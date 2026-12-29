@@ -320,7 +320,7 @@ class Bodies:
 
     def _climb(self, project: str, level: int, choices: dict[str, list[str]], dice: Dice | None = None) -> Climb:
         """The way up to this level, with every choice on it."""
-        return Leveling(self.state.creation).walk(project, level, _choices(level, choices), NONE_MADE, dice)
+        return Leveling(self.state.creation, story=True).walk(project, level, _choices(level, choices), NONE_MADE, dice)
 
     def _next(self, one: dict, path: str) -> tuple[int, dict[str, list[str]]]:
         """The next level of one path alone: the level that they stand at afterwards, which is that of their highest path, and what holds the others where they are."""
@@ -387,7 +387,7 @@ class Bodies:
 
     def _raise(self, one: dict, level: int, choices: dict[str, list[str]], high: list[dict] | None = None) -> None:
         project = one["data"]["project"]
-        Leveling(self.state.creation).rise(project, level, _choices(level, choices), NONE_MADE | ({"immortal": high} if high else {}))
+        Leveling(self.state.creation, story=True).rise(project, level, _choices(level, choices), NONE_MADE | ({"immortal": high} if high else {}))
         one["body"] = self.of(one)
 
     # Fighting
