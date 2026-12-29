@@ -30,6 +30,7 @@ SPREADS = ((15, 14, 13, 12, 10, 8), (15, 15, 13, 10, 10, 8), (14, 14, 14, 12, 10
            (13, 13, 13, 12, 12, 12), (15, 15, 15, 8, 8, 8))  # 27 points each
 COST = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
 COINS = {"CC": 1, "ST": 10, "GT": 100}
+BACK = {"short rest": 60, "long rest": 24 * 60, "week": 7 * 24 * 60}  # what brings a power back that has a limit, and the minutes that it takes
 PURSE = {"Destitute": (1, 6, 1), "Poor": (2, 6, 1), "Modest": (1, 4, 10), "Comfortable": (2, 6, 10), "Wealthy": (4, 6, 10), "Rich": (1, 4, 100)}
 CRAFTS = ("Alchemist's Supplies", "Calligrapher's Supplies", "Carpenter's Tools", "Cartographer's Tools", "Cook's Utensils", "Jeweler's Tools",
           "Leatherworker's Tools", "Mason's Tools", "Painter's Supplies", "Smith's Tools", "Tinker's Tools", "Weaver's Tools", "Woodcarver's Tools")
@@ -412,10 +413,16 @@ def sits(one: dict, hours: int) -> bool:
     return True
 
 
+def uses(one: dict, now: int) -> dict[str, list]:
+    """The powers with a limit that somebody has used and that have not come back yet. A player's come back with their rests, everybody else's with the time that a rest takes, and a week is a week for all."""
+    return {pool: use for pool, use in one["data"].get("used_up", {}).items() if one["kind"] == "player" and use[1] != "week" or now - use[-1] < BACK[use[1]]}
+
+
 def rest(one: dict, long: bool) -> None:
     """A night, with the meditation that goes with it, brings everything back but one step of exhaustion, and what the marks take that hurt by night. An hour brings what the hit dice give, and half the strength of the body and its Wheels, twice a day, or a little qi, once."""
     data, has = one["data"], one["body"]
     data.pop("returned", None)
+    data["used_up"] = {pool: use for pool, use in data.get("used_up", {}).items() if use[1] == "week" or use[1] == "long rest" and not long}
     if long:
         data.pop("elixir", None)
         data.pop("restored", None)

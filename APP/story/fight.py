@@ -446,6 +446,8 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
         each["data"]["pages"] = [*each["data"].get("pages", []), {**left[each["id"]]["page"], "bout": bout}][-PAGES:]
         things += treasures.among(scene.items(each["id"]))
         gone = treasures.fought(scene, each, left[each["id"]]["pieces"])
+        before = mortal.uses(each, world.now)
+        each["data"]["used_up"] = {pool: before[pool] if pool in before and before[pool][0] <= use[0] else [*use, world.now] for pool, use in left[each["id"]]["uses"].items()}
         if each in players:
             each["data"].update(hurt=each["body"]["hp"] - left[each["id"]]["hp"], spent={pool: most - left[each["id"]]["left"][pool] for pool, most in each["body"]["pools"].items()})
             if left[each["id"]]["dice"] is not None:
