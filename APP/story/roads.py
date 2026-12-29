@@ -94,7 +94,7 @@ def settle(world, key: str) -> None:
     """The standing places, people and factions of a land or of one of its houses, as their file has them today. Whatever happened to them stays."""
     land = mortal.region(key)
     masters, head = sect.texts(key)["masters"], land["head"]
-    own = {one["name"]: {"dao": one["way"], "level": one["level"]} for one in masters} | {head["name"]: {"dao": masters[0]["way"], "level": head["level"], "rules": True}}
+    own = {one["name"]: {"dao": one["way"], "level": one["level"], "sect": key, "rank": "elder"} for one in masters} | {head["name"]: {"dao": masters[0]["way"], "level": head["level"], "sect": key, "rules": True}}
     own |= {one["name"]: {key: one[key] for key in ("dao", "path", "level", "circle")} for one in land["people"] if "circle" in one}
     _settle(world, land["key"], [("place", row, row.get("in")) for row in land["places"]], own)
     settle_city(world, land["key"], land["map"]["town"])
@@ -127,7 +127,7 @@ def _settle(world, region: str, rows: list, own: dict) -> None:
                     days.stock(world, world.thing(made))
                 continue
             data, mine = found["data"], own.get(row["name"], {})
-            now = data | {key: row[key] for key in ("wants", "is") if key in row and key not in data} | (mine if mine.get("dao") != data.get("dao") else {})  # who teaches a Way walks it
+            now = data | {key: mine[key] for key in ("sect", "rank") if key in mine} | {key: row[key] for key in ("wants", "is") if key in row and key not in data} | (mine if mine.get("dao") != data.get("dao") else {})  # who teaches a Way walks it
             if now != data or own and found["about"] != row["about"]:
                 world.change(found["id"], about=row["about"] if own else found["about"], hidden=found["hidden"].replace(row.get("wants", ""), "").strip(), data=now)
 

@@ -472,7 +472,7 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
             if scene.fell == "dead":
                 scene.dies(each, scene.cause)
         scene.actor, scene.fell = one, scene.fell if one in down and not spares else ""
-        others = [each for each in beaten if each not in players]
+        others = [each for each in beaten if each not in players and left[each["id"]]["hp"] <= 0]
         for each in others:
             if not bout:
                 purse.beaten(scene, each)
@@ -481,9 +481,10 @@ def after(scene, marks: list[dict], now: dict, fought: dict, ask) -> str:
             world.feels(each["id"], winner["id"], WON[bout], f"was beaten by them in {what}")
         if bout and others:
             ends.append(OVER.format(beaten=listed(others), are="is" if len(others) == 1 else "are"))
-        elif spares:
-            scene.party["data"]["mercy"] = [each["id"] for each in beaten]  # whoever of the party says it next
-            ends.append(MERCY.format(beaten=listed(beaten), are="is" if len(beaten) == 1 else "are", name=(one if one in ours else ours[0])["name"], when=", and until then they lie there" if at_war else ": stop before that"))
+        elif spares and (others or down):
+            fallen = [each for each in beaten if each in others or each in down]
+            scene.party["data"]["mercy"] = [each["id"] for each in fallen]  # whoever of the party says it next
+            ends.append(MERCY.format(beaten=listed(fallen), are="is" if len(fallen) == 1 else "are", name=(one if one in ours else ours[0])["name"], when=", and until then they lie there" if at_war else ": stop before that"))
         elif not bout:
             ends += [_fate(scene, each, winner) for each in others]
         if hurt := [each for each in winners if each not in (one, winner) and left[each["id"]]["hp"] <= 0]:

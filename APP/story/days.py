@@ -75,8 +75,8 @@ def born(world: World, everybody: list[dict], embed) -> None:
             world.change(one["id"], data=one["data"])
         for one in new:
             world.change(one["id"], data=one["data"])
-            if "comes" not in one["data"] and "grade" not in one["data"]:  # a crowd that is there for a day would carry off all there is
-                treasures.perhaps(world, treasures.OWNED[mind.level(one) > 0], treasures.carried(mind.level(one)), one["id"], one["region"])
+            if not mind.level(one) and not {"comes", "grade"} & one["data"].keys():
+                treasures.pocket(world, one, one["id"])
 
 
 def stock(world: World, one: dict) -> None:
@@ -217,7 +217,7 @@ def struck(world: World, land: dict, now: dict, fights: list[dict]) -> None:
 
 def _grows(world: World, land: dict, at: int) -> None:
     """Now and then somebody has come a level further by their own work, and it gets harder every time. Nobody waits for a player, and nobody keeps up with one."""
-    there = [one for one in people(world, land) if "being" in one["data"] and not {"spirit", "keeps"} & one["data"].keys() and 0 < mind.level(one) < 4]
+    there = [one for one in people(world, land) if one["at"] <= at and "being" in one["data"] and not {"spirit", "keeps"} & one["data"].keys() and 0 < mind.level(one) < 4]
     if there and mortal.chance.random() < GROWS:
         one = mortal.chance.choices(there, [1 / mind.level(each) for each in there])[0]
         level = mind.level(one) + 1

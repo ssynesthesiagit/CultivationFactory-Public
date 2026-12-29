@@ -13,14 +13,14 @@ from pathlib import Path
 import random
 import re
 
-from factory_authoring import owner_items
+from factory_authoring import owner_items, treasure_catalog
 from . import arts, book, manuals, mind, mortal
 
 GRADES = ("Mortal", "Spiritual", "Saint", "Sovereign", "Imperial")
 LUCK, FURTHER = 1 / 25, 1 / 5  # that something is a grade better than its like, wherever it is, and then still a grade better
 KINDS = {"consumable": 4, "wondrous": 4, "weapon": 2, "strange": 2, "manual": 2}
 WORLD = {"name": "Painted Map of Tianxia", "value_gt": 300, "text": "All the lands on one silk sheet, with the seas between them and the days that a ship needs. Along the edges the painter has written what is said to live there, and has crossed half of it out."}
-OWNED = {True: 1 / 3, False: 1 / 4}  # whether somebody new has one: with qi, and without
+OWNED = {False: 1 / 4}  # a mortal's keepsake
 RARE = " It is of the {grade} grade: people here know such things from stories, and there are some who would kill for one."
 STRAY = 1 / 5  # now and then a mortal has something of the sects, and a cultivator some old curio
 LIES = 1 / 6  # a place nobody has been to before has one that nobody knows of
@@ -154,6 +154,27 @@ def made(spec: dict, uses: int = 0, **more) -> dict:
     return {"name": name, "about": about, "worth": price({"data": data}), "data": data}
 
 
+def rolled(draft: dict, catalog: dict) -> list[dict]:
+    """Move the rolled treasures out of the permanent starting kit. Only bears puts them on a sheet."""
+    choices, out = draft["choices"], []
+    if draft["level"] < 2:
+        return out
+    plan = treasure_catalog.treasure_plan(draft["level"], choices["background"][0], choices["path"][0])
+    for slot, kind, extra in (("weapon", "weapon", "enchantment"), ("armor", "armour", "enhancement")):
+        key = f"treasure_{slot}"
+        if chassis := choices.pop(key, []):
+            spec = {"kind": kind, "grade": plan[f"{slot}_grade"], "chassis_id": chassis[0], "material_id": choices.pop(key + "_material")[0],
+                    extra + "_ids": choices.pop(f"{key}_{extra}s", [])}
+            if kind == "weapon":
+                spec["name"] = _english(_record(json.dumps(spec)))
+            out.append(made(spec, outfit=True))
+    for slot, kind in (("wondrous", "wondrous"), ("consumables", "consumable")):
+        for choice in choices.pop(slot, []):
+            row = catalog[choice]
+            out.append(made({"kind": kind, "item_name": row["name"]}, row.get("batch_quantity", 0), outfit=True))
+    return out
+
+
 def sort(item: dict) -> str:
     """What it is to somebody who buys: something from "beasts" or "plants", one of the "books" or one of the "relics"."""
     spec = item["data"]["treasure"]
@@ -221,6 +242,12 @@ def perhaps(world, chance: float, grade: int, holder: int, region: str) -> int |
     return lay(world, draw(mortal.chance, int(not grade) if mortal.chance.random() < STRAY else grade, taken=there(world)), holder, region)
 
 
+def pocket(world, one, holder):
+    """A passer-by sometimes carries a keepsake of mortal make."""
+    if mortal.chance.random() < OWNED[False]:
+        return lay(world, draw(mortal.chance, 0, "wondrous", there(world), luck=0), holder, one["region"])
+
+
 def label(item: dict) -> str:
     return item["name"] + (f" ({item['data']['uses']} left)" if "uses" in item["data"] else "")
 
@@ -240,22 +267,43 @@ def unknown(scene, items: list[dict]) -> list[dict]:
     return [item for item in items if item["id"] not in known]
 
 
+def fallen(scene) -> list[dict]:
+    """Only those still lying here. What the dead carried lies beside them."""
+    return scene.world.things("kind='person' AND place=? AND state IN ('','dead') AND json_extract(data,'$.lies')>?", scene.place["id"], scene.world.now)
+
+
+def spoils(scene, one: dict) -> list[dict]:
+    holder = scene.place["id"] if one["state"] else one["id"]
+    return [item for item in among(scene.items(holder)) if item["data"].get("taken", {}).get("who") == one["id"]]
+
+
+def search(scene, marks, who):
+    one = next((one for one in fallen(scene) if str(one["id"]) == who), None)
+    if not one or not (items := spoils(scene, one)):
+        return ""
+    for item in items:
+        scene.hand(marks, item, scene.actor)
+    return f"({scene.actor['name']} searches {one['name']} and takes {', '.join(map(label, items))}. Show what they find and who sees it.)"
+
+
 def found(scene, words: str, ask) -> str:
     """What the character's search brings to light: where something is hidden, or on somebody who lies there beaten or dead. Of a passer-by nobody has asked until now what they had on them."""
     world, place, hidden = scene.world, scene.place["id"], lambda holder: unknown(scene, among(scene.items(holder)))
-    lie = {one["name"]: one for one in world.things("kind='person' AND place=? AND state IN ('','dead') AND json_extract(data,'$.lies')>?", place, world.now)}
+    lie = {one["name"]: one for one in fallen(scene)}
     if not lie and not hidden(place):
         return ""
     where = ask(SEARCHES, f"Lying there: {'; '.join(f'{name} ({one['about'].rstrip('.')})' for name, one in lie.items()) or 'nobody'}\nWhat they do: {words}\nAnswer:",
                 "root ::= " + " | ".join(json.dumps(name, ensure_ascii=False) for name in ("NO", "THE PLACE", *lie)))
     one = lie.get(where)
     holder = one["id"] if one and not one["state"] else place  # what the dead had lies beside them
-    if one and not {"being", "searched"} & one["data"].keys():
+    if one and not mind.level(one) and not {"being", "searched"} & one["data"].keys():
         with world.saving():
             world.change(one["id"], data={**one["data"], "searched": True})
-            if key := perhaps(world, OWNED[mind.level(one) > 0], carried(mind.level(one)), holder, one["region"]):
+            if key := pocket(world, one, holder):
                 from . import purse
                 purse.wear(scene, one, world.thing(key))
+    if one and (items := spoils(scene, one)):
+        return f"({scene.actor['name']} searches {where} and finds it all. They can take any of it without a roll. Name what they take. {told(items)})"
     if where == "NO" or not (here := hidden(holder)):
         return ""
     return f"({scene.actor['name']} searches{f' {where}' * bool(one)} and finds it, and there is nothing to roll for. Show where it was and what it looks like up close, and call it by its name. {told(here[:1])})"

@@ -20,13 +20,14 @@ from creation.dice import Dice
 from creation.forging import Forge
 from creation.immortal import Workshop
 from creation.leveling import Leveling
-from creation.walk import level_features
+from creation.make import make
+from creation.walk import Walk, level_features
 from creation.ways import Ways
 from factory_authoring import path_access
 from factory_authoring.owner_items import OwnerItemStore
 from non_aspect_authority import foundation_features, foundation_mechanics
 from path_keys import key_options, sheet_key
-from . import arena, arts, dao, forming, mortal, own, peoples, scars
+from . import arena, arts, dao, forming, mind, mortal, own, peoples, scars, treasures
 
 
 ROLLED = re.compile(r"^[\w ]+ Attack Roll: .*? Hit: [^.]* damage[.,]? ?")  # how a beast's attack is printed: its numbers are for the board
@@ -46,6 +47,20 @@ def _foundation(key: str, level: int = forming.GATE) -> dict:
     return {"id": key, "name": record["display_name"], "grade": record["grade"], "about": arts.plain(foundation_mechanics.foundation_summary(record)), "saying": next(iter(re.findall(r"^> \*(.+)\*$", text, re.M)), ""),
             "stage": stage, "does": [{"name": each["name"].removeprefix(f"{each['stage']}: "), "text": (says := arts.plain(each["fields"]["Effect"])), "about": arts.short(says, each["name"]) + SEEN * (each["stage"] == "Perfected")} for each in foundation_features.features_for_stage(key, stage)],
             "strain": {"name": strain, "feels": feels}, "mends": [f"{name}. {how}" for name, how in re.findall(r"^- \*\*Repair: (.+?):\*\* (.+)", text, re.M) if not SLOW.search(how)]}
+
+
+def power(one: dict, world=None) -> str:
+    """What their calling has demanded of them, wherever the player stands."""
+    data = one["data"]
+    rank = " ".join(str(data.get(key, "")) for key in ("rank", "office", "seat", "title", "house"))
+    role = f"{one['name']} {rank} {one['about']}".lower()
+    if re.search(r"\b(failed|dropout|dropped out|cast out|expelled|washed out|never (got|rose|made it) (any )?f[au]rther)\b", role):
+        return "supporting"
+    crew = world.setting("crews", {}).get(data["band"], {}) if world and "band" in data else {}
+    if data.get("rules") or "seeks" in data or one["id"] in (crew.get("boss"), crew.get("second")) or re.search(
+            r"\b(head|sect master|[pm]atriarch|elder(?! (brother|sister|son|daughter|cousin))|captain|court (wizard|mage)|(?:paid|hired|bounty) hunter|champion|commander|commands|general|boss|chief)\b", role):
+        return "rival/boss"
+    return "heroic"
 
 
 def _id(path: str) -> str:
@@ -106,7 +121,7 @@ NONE_MADE = {"forged": []}  # what a level brings holds none: in the Story they 
 
 
 def _choices(level: int, chosen: dict[str, list[str]]) -> dict[str, list[str]]:
-    """What is chosen on the way to a level. In the Story nobody has more arts than their levels give, and nobody enters a second path
+    """What is chosen on the way to a level. A player gets only the arts their levels give, and nobody enters a second path
     or takes up a version of an Aspect without being asked."""
     return {"second_path": [], "versions": [], **{f"training:{number}": [] for number in range(1, level + 1)}, **chosen}
 
@@ -141,7 +156,7 @@ class Bodies:
                 "versions": [row for key, version in versions.items() for row in self.state.creation.rules().menus.versions[version["aspect_id"]] if row["id"] == key],
                 "arts": [*_path(sheet), *held["automatic_aspect_component_record_ids"], *learned],
                 "own": [own.read(smith, design, walks) for smith, made in [self.smith(one)] for design in made] if have["forged"] else [],
-                "raised": [own.raised(shop, design, walks) for shop in [Workshop(sheet)] for design in high if shop.source(design)] if (high := immortal.designs(sheet)) else [],
+                "raised": [own.raised(shop, design, walks) for shop in [Workshop(sheet)] for design in high if shop.art(design)] if (high := immortal.designs(sheet)) else [],
                 "insights": [(row["name"], row["text"]) for row in table_advance.normalized(self.table.buttons.get(one["data"]["project"]).get("advancement"))["insights"]],
                 "open": (new := self._open(have)), "asks": {key: asks for key in new if (asks := _asks(feature_choices.acquisition_menu(sheet, key)))}, "met": self.ways.of(one["data"]["project"]), "foundation": _foundation(sheet["foundation"]["foundation_id"], have["cl"]) if table_foundation.possessed(sheet) else None}
 
@@ -195,7 +210,7 @@ class Bodies:
             "scores": [f"{key}:{score - raised.get(key, 0)}" for key, score in data["abilities"].items()], "kit": [kit], **peoples.chosen(data), **{f"kit:{choice}": [str(pick)] for choice, pick in picks.items()}})
 
     def _make(self, name: str, concept: str, level: int, choices: dict[str, list[str]]) -> str:
-        """A finished character of the game's own. In the Story nobody starts with more arts than their levels give, or with treasures."""
+        """A waking player has only what they chose, and what they brought from home."""
         none = [*(f"training:{number}" for number in range(1, level + 1)), "treasure_weapon", "treasure_armor", "wondrous", "consumables", "bought"]
         return self.state.creation.make({"name": name, "idea": concept, "level": level, "power": "heroic", "choices": {**dict.fromkeys(none, []), **choices}})
 
@@ -380,7 +395,16 @@ class Bodies:
         own, pick = person["data"], mortal.chance.choice
         if build := frame(person):
             return {"project": "beast" in own and own.get("project") or self.state.combat.add_creature(build | {"name": person["name"]})}
-        one = {**person, "data": {**own, "aspect": own["dao"]}} if "project" in own else self._newcomer(person, min(level, 4))
+        one = {**person, "data": {**own, "aspect": own["dao"]}}
+        if "project" not in own:
+            draft = own.get("draft") or self._newcomer(person, level)
+            rules = self.state.creation.rules()
+            with self.state.db.transaction(atomic=True):
+                one["data"]["project"] = make(self.state, rules, draft)
+            one["data"]["path"] = next(path for path in dao.PATHS if _id(path) == draft["choices"]["path"][0])
+            if draft["level"] == level:
+                self.state.character_library_archives.archive(one["data"]["project"])
+                return {"project": one["data"]["project"], "path": one["data"]["path"], "version": next(iter(draft["choices"].get("versions", ())), "")}
         one["body"] = self.of(one)
         if one["body"]["level"] < level:
             forms = next((self._foundations(one, row["options"]) for row in self._climb(one["data"]["project"], level, {}).rows if row["slot"] == "foundation"), None)
@@ -388,16 +412,35 @@ class Bodies:
         self.state.character_library_archives.archive(one["data"]["project"])  # nobody plays them, so they are not on the list
         return {**{key: one["data"][key] for key in ("project", "path")}, "version": next((row["id"] for row in one["body"]["versions"]), "")}
 
-    def _newcomer(self, person: dict, level: int) -> dict:
-        """Their Dao and their past are given, and the dice choose the rest."""
-        own, pick = person["data"], mortal.chance.choice
-        name, past = own["dao"], own["background"] if own["background"] != "Spirit" else None
-        path = own.get("path") or dao.walks(person)
-        while path not in (paths := self.offer(born := past or pick(mortal.backgrounds())["name"], [name])["ways"][name]):
-            name, past = name if past else pick(list(dao.aspects())), None  # too few arts for their Aspect: another past, then another Aspect
-        project = self._make(person["name"], name, level, {"versions": [*filter(None, [dao.follows({**person, "data": {**own, "dao": name}})])], "path": [_id(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.every()[name]["record"]],
-                                                           "background": ["tianxia.background." + mortal.slug(born)], "background_talent": [pick(paths[path]["homes"])]})
-        return {**person, "data": {**own, "path": path, "aspect": name, "project": project}}
+    def outfit(self, world, person: dict) -> None:
+        """Roll the same life once, when first seen or sent to fight. Only the board needs a finished project."""
+        data, level = person["data"], mind.level(person)
+        if not level or "project" in data or "draft" in data or "background" not in data or frame(person):
+            return
+        draft = self._newcomer(person, level, world)
+        with world.saving():
+            for item in treasures.rolled(draft, self.state.creation.rules().menus.treasures):
+                treasures.lay(world, item, person["id"], person["region"])
+            data["draft"] = draft
+            world.change(person["id"], data=data)
+
+    def _newcomer(self, person: dict, level: int, world=None) -> dict:
+        """Their Dao and their past are given. The same dice choose their training and what suits their hand."""
+        own, pick, rules = person["data"], mortal.chance.choice, self.state.creation.rules()
+        name, path = own["dao"], own.get("path") or dao.walks(person)
+        born = own["background"] if own["background"] != "Spirit" else pick(mortal.backgrounds())["name"]
+        background = "tianxia.background." + mortal.slug(born)
+        homes = [row["background_talent_choice_id"] for row in rules.menus.routes(background) if rules.menus.talents[row["canonical_talent_id"]]["minimum"] == 1]
+        choices = {"versions": [version] if (version := dao.follows(person)) else [], "path": [_id(path)], "method": [pick(dao.suited(name, path))["id"]], "aspect": [dao.every()[name]["record"]],
+                   "background": [background], "background_talent": [pick(homes)]}
+        if level >= forming.GATE:
+            forms = [key for key, row in foundation_mechanics.verified_foundation_records().items() if row["grade"] not in (*forming.GREAT, "Forbidden") and table_foundation.status(row, choices["path"])["legal"]]
+            choices["foundation"] = [pick(forms)]
+        band = power(person, world)
+        if band != "rival/boss" and re.search(r"\b(soldier|watchman|trooper)\b", person["about"], re.I):
+            choices.update(dict.fromkeys(("treasure_weapon", "treasure_armor", "wondrous", "consumables"), []))
+        draft = {"name": person["name"], "idea": name, "level": level, "power": band, "choices": choices}
+        return draft | {"choices": Walk(rules, rules.menus, draft, Dice()).choices}
 
     def actor(self, one: dict) -> str:
         return arena.actor(one)

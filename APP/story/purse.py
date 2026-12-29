@@ -65,7 +65,7 @@ def beaten(scene, foe):
 
 
 def wear(scene, foe, item):
-    lost = {"owner": foe["name"], "land": scene.land["key"], "until": scene.world.now + SEASON}
+    lost = {"who": foe.get("id"), "owner": foe["name"], "land": scene.land["key"], "until": scene.world.now + SEASON}
     scene.world.change(item["id"], data=item["data"] | {"worn": True, "taken": lost})
 
 
