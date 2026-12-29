@@ -30,14 +30,14 @@ function harness() {
   const nodes = new Map(), listeners = {}, sent = [], rendered = [], reads = [], dialog = dialogStub();
   const classes = new Set();
   function node() {
-    return {hidden: true, firstChild: {}, lastChild: {addEventListener(event, fn) { this[event] = fn; }},
+    return {dataset: {}, hidden: true, firstChild: {}, lastChild: {addEventListener(event, fn) { this[event] = fn; }},
       replaceChildren() {}, addEventListener(event, fn) { this[event] = fn; }};
   }
   const app = {matchId: 'm', fog: 'own', lastSequence: 0,
     state: {last_sequence: 0, pending_action: null, menu: {actor_id: 'hero', decision_id: 'd', state_version: 1},
       presentation: {current_actor_id: 'hero', actors: [{entity_id: 'hero', controller: 'MANUAL', active: true}]}}, seatStatus: {},
     menu: {actor_id: 'hero', decision_id: 'd', state_version: 1}, busy: false};
-  const context = {app, sent, rendered, reads, console, decisionChanged,
+  const context = {phone: {on: false}, objectById: () => null, app, sent, rendered, reads, console, decisionChanged,
     crypto: {randomUUID: () => 'draft-request'}, chooseLocalOption: () => false,
     $: id => { if (id === '#ttReaction') return dialog; if (!nodes.has(id)) nodes.set(id, node()); return nodes.get(id); },
     decisionText: () => '', paragraph: () => '', rulesText: () => '', howMany: () => '', playsHere: () => true, spaceGrid: () => '',

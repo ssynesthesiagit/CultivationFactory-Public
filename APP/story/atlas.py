@@ -34,6 +34,11 @@ WAYS = {
     CARAVAN: ("With a caravan", r"caravan", lambda far: ceil(days(far) * 5 / 4), 1.5, .25, 1),
     WALKS: ("On foot", r"walk\w*|hik\w*|trek\w*|trudg\w*|(on|by) foot", lambda far: days(far, FOOT), 0, 1, 1),
     "": ("Riding", r"ride|riding", lambda far: days(far), 1, 1, 1)}
+CAMEL, TRAIN = 64, 42
+DUNES = {
+    CARAVAN: ("With a caravan", r"caravan|train", lambda far: days(far, TRAIN), 1.5, .25, 1),
+    WALKS: WAYS[WALKS],
+    "": ("By camel", r"camel|ride|riding", lambda far: days(far, CAMEL), 1, 1, 1)}
 BOAT, CONVOY, OPEN = ", in our own boat", ", in convoy", ", over open water"
 SEA = {
     OPEN: ("Over open water", r"open (water|sea)|off (the )?sea road|straight across", lambda far: days(far / ROAD, 48), 0, 4, 7),
@@ -176,6 +181,8 @@ def label(many: int) -> str:
 
 def long(far: float, region: str = "") -> str:
     """The days by the ordinary ways in this land."""
+    if region == "desert" and far:
+        return f"{label(days(far, CAMEL))} by camel, {label(days(far, TRAIN))} with a caravan, {label(days(far, FOOT))} on foot"
     if region == "ocean" and far:
         return f"{label(days(far))} by ship, {label(days(far, 48))} in a small boat"
     return "right here" if not far else f"{label(days(far))} for whoever pays for horses and boats, {days(far, FOOT)} on foot"
@@ -257,7 +264,7 @@ def away(scene, one: dict) -> float:
 
 
 def ways(region: str) -> dict:
-    return SEA if region == "ocean" else WAYS
+    return SEA if region == "ocean" else DUNES if region == "desert" else WAYS
 
 
 def walks(words: str, region: str = "") -> str:
@@ -269,22 +276,23 @@ def how(title: str) -> tuple[str, str]:
     return title.removesuffix(way), way
 
 
-def passage(far: float, how: str, ways: int = 1) -> tuple[int, int]:
-    _, _, takes, price, *_ = (SEA if how in SEA else WAYS)[how]
-    return takes(far), int(FARE * ways * days(far) * price)
+def passage(far: float, how: str, times: int = 1, region: str = "") -> tuple[int, int]:
+    _, _, takes, price, *_ = ways(region)[how]
+    many = takes(far)
+    return many, int(FARE * times * (many if region == "desert" else days(far)) * price)
 
 
 def told(scene, one: dict, ways: int = 1) -> dict:
     """For the map: how long it takes to one of the places, and what it costs to ride there, or there and back."""
     far = away(scene, one)
-    fare = FARE * ways * days(far)
-    return {"days": days(far), "walk": days(far, 48 if scene.land["key"] == "ocean" else FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
+    many, fare = passage(far, "", ways, scene.land["key"])
+    return {"days": many, "walk": days(far, 48 if scene.land["key"] == "ocean" else FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
 
 
-def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1) -> tuple[int, str, str]:
+def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1, planned: int = 0) -> tuple[int, str, str]:
     """Days, way and what the game master is told. Whoever cannot pay walks and earns their keep."""
     far, land = away(scene, one), scene.land["map"]
-    many, fare = passage(far, how, ways)
+    many, fare = passage(far, how, ways, scene.land["key"])
     poor = [each for each in scene.living if each["data"]["coin"] < fare]
     if scene.land["key"] == "ocean":
         if how in (OPEN, BOAT):
@@ -293,6 +301,15 @@ def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1) -> tu
             if each not in poor:
                 scene.on_coin(marks, each["name"], f"-{fare} CC", "for the passage")
         return many, SEA[how][0].lower(), f"{listed(poor)} worked for the fare: {land['works']}." if poor else "The fare is paid."
+    if scene.land["key"] == "desert":
+        if poor:
+            how, many, fare = WALKS, days(far, FOOT), 0
+        for each in scene.living:
+            scene.on_coin(marks, each["name"], f"-{fare} CC", "for the passage")
+        wait = mortal.chance.randint(1, 4) if how == CARAVAN else 0
+        if wait:
+            scene.passes(scene.world.now + wait * DAY)
+        return many, DUNES[how][0].lower(), (f"They waited {label(wait)} for the guards. " if wait else "") + lanes.water(scene, marks, many * ways, planned, how)
     if how == ACROSS:
         return many, "straight through the wild", "They went on foot and kept off the road."
     if not fare or poor:
@@ -309,8 +326,8 @@ def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1) -> tu
 def nearest(scene, every: dict[str, dict], many: int) -> str:
     """The names of so many of them, with the days of whoever rides and of whoever walks, for the game master."""
     rows = sorted((away(scene, one), title) for title, one in every.items() if one is not here(scene))
-    if scene.land["key"] == "ocean":
-        return ", ".join(f"{title} ({long(far, 'ocean')})" for far, title in rows[:many])
+    if scene.land["key"] in ("ocean", "desert"):
+        return ", ".join(f"{title} ({long(far, scene.land['key'])})" for far, title in rows[:many])
     return ", ".join(f"{title} ({f'{days(far)} or {days(far, FOOT)}' if far else 'right here'})" for far, title in rows[:many])
 
 

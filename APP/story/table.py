@@ -427,7 +427,7 @@ class Table:
                 threat = danger.presses(scene, dropped)
                 missed = None
                 if threat and kind not in danger.STAYS:  # they get away first, and then do what they wanted
-                    if kind == "travel" and lanes.every(scene.land["key"]) and atlas.how(text)[1] in (atlas.BOAT, atlas.WALKS):
+                    if kind == "travel" and lanes.every(scene.land["key"]) and lanes.follows(scene.land["key"], atlas.how(text)[1]):
                         threat = threat | {"road": atlas.how(text)[0]}
                     turns = danger.AWAY.format(foe=world.thing(threat["who"])["name"])
                     roll, blows = danger.leaves(scene, threat, turns, self._judge)
@@ -814,7 +814,7 @@ class Table:
             if kind == "look":
                 return gm.LOOK.format(name=one["name"])
             if kind == "open":
-                return opening.format(**first) + (lanes.LOSS if scene.land["key"] == "ocean" else "")
+                return (opening + ("" if reborn and scene.land["key"] == "desert" else lanes.LOSS.get(scene.land["key"], ""))).format(**first)
             if kind == "fight":
                 return scene.tells
             if "fight" in scene.party["data"] and kind != "join" and (blows or not great.waits(scene)):

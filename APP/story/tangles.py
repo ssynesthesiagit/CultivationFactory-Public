@@ -200,7 +200,7 @@ def _end(world, land, all_, d, tale, slots, end, day, hero=None):
     for person in filter(None, d["people"].values()):
         one = world.thing(person)
         world.change(person, data={k: v for k, v in one["data"].items() if k != "wants"})
-        world.note(person, name.format(**slots))
+        world.note(person, name.format(**slots).rstrip("."))
     if hero:
         d["by"] = hero["id"]
         pair = powers._pair(d["home"], d["foe"])
@@ -282,7 +282,7 @@ def page(scene):
         signs = [f"{n}. {see} Meaning: {mean[d['truth']]} Leads to {slots[a]} and {slots[b]}." for n, (see, mean, (a,b)) in enumerate(tale["signs"][seat], 1)]
         past = [one["about"] for one in journal(scene.actor) if one["land"] == land and d["seats"][seat] in one["ways"]]
         now = tale["clock"][d["step"]-1][1] if d["step"] else tale["seen"]
-        return HERE.format(truth=tale["truth"][d["truth"]], now=now, signs="\n".join(signs), past=" ".join(past)).format(**slots).strip()
+        return f"At the {tale['kinds'][seat]} in {slots[seat]}:\n" + HERE.format(truth=tale["truth"][d["truth"]], now=now, signs="\n".join(signs), past=" ".join(past)).format(**slots).strip()
     if not (where := atlas.where(scene)) or where.get("title") in atlas.towns(land):
         return ""
     at = atlas.stands(where.get("at") or scene.land["map"]["home"], world.now)

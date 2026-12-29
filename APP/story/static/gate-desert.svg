@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="camel" stroke-width="5">
+      <path d="M0 75Q5 48 17 43L28 17Q35 5 44 21L55 35Q66 40 73 16L77 3 94 0 104 9 99 15 88 15Q88 58 66 63L64 95H72M61 62L54 94H59M51 63Q37 72 21 61L19 78 7 95H16M26 66L32 95H40M18 43Q6 52 14 66"/>
+      <path d="M19 35L51 34 52 56 24 58ZM26 42L34 51 44 41M81 9L86 11" stroke-width="3"/>
+    </g>
+  </defs>
+  <g stroke-width="5">
+    <circle cx="410" cy="164" r="61"/>
+    <path d="M49 358Q157 327 228 298T393 250Q499 227 590 294M325 266Q472 278 523 352M146 387Q266 323 394 343T601 380M63 433Q194 382 316 391T539 426"/>
+    <path d="M89 328Q77 230 139 158Q159 141 151 167Q107 228 119 322M151 310Q142 221 202 156Q219 145 213 169Q171 228 181 301M211 289Q206 225 252 181Q270 169 261 193Q233 239 239 277"/>
+  </g>
+  <use href="#camel" transform="translate(283 257) rotate(-9) scale(.62)"/>
+  <use href="#camel" transform="translate(361 225) rotate(-6) scale(.7)"/>
+  <use href="#camel" transform="translate(449 190) rotate(6) scale(.85)"/>
+  <path d="M347 253L365 263M433 225L445 234M296 424Q380 418 455 443M185 451Q247 430 284 429M333 121L291 109M358 98L335 68M400 83L395 48M445 89L461 56M481 118L515 93M493 159L540 155" stroke-width="3"/>
+</svg>

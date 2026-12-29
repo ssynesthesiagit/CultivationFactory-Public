@@ -67,6 +67,7 @@
   },
   "stones": {"at": "The Stone Yard", "keeper": "Cutter Meng", "listener": "Listener Tong"},
   "crossings": {
+    "desert": {"title": "Join the caravan to the Desert of Screaming Bones", "by": "with the silk train through the last western valley to Eren", "work": "they changed the wrappings on the bales and filled skins before dawn", "about": "The imperial escort turns back at Eren. A keeper counts out one dead porter for every two bales. At Tamar Well a bearer waits to see who has come all the way through.", "sights": ["a captain strips his badges off at the pass", "a well rope is drawn through a cake of wax", "a porter takes a bale on a bare shoulder blade", "a tailor locks away an embroidered coat", "the last stream runs out between two stones", "a guide sells the last line of a song"]},
     "ocean": {"title": "Sail to the Southern Ocean", "by": "on the rice ship south past Copper Fort", "work": "they shovelled rice out of the bilge and dried it on deck", "about": "The canal gives way to a brown sea. At Copper Fort a patrol nails a copper square under the rudder. That night the captain takes it off. A green net flies between two masts ahead.", "sights": ["a sailor pays the patrol with a sack of rice", "a red sash trails across the wake", "a bag of letters flies out on a kite"]},
     "yamato": {"title": "Sail to Yamato", "by": "by barge to the coast and then over the Grey Water in a rice ship",
     "work": "they baled, hauled wet rope and carried slops, and slept where the others stepped over them",

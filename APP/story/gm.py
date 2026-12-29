@@ -537,7 +537,10 @@ class Scene:
         """How the game master sees somebody. ``meaning`` is that of what is going on, which decides what comes back to them."""
         world = self.world
         text = f"- {one['name']}: {one['about']}"
-        if level := mind.level(one):
+        level = mind.level(one)
+        if "file" in one["data"]:
+            return text + f" Fights at {mortal.rung(level)}. Speak to the keeper."
+        if level:
             text += f" A cultivator at {mortal.rung(level)}" + (f", {one['data']['dao']}, on the path of {one['data']['path']}." if "path" in one["data"] else ".")
             text += f" They follow a version of it, {dao.versions()[own]['name']}: {arts.gist(arts.art(own)['text'])}" if "dao" in one["data"] and (own := dao.follows(one)) in dao.versions() else ""
         text += f" One of {one['data']['circle']}." if "circle" in one["data"] else ""
@@ -738,7 +741,7 @@ class Scene:
         if vast.here(self):
             return "First find a way out."
         if "passage" in self.party["data"]:
-            return "First steer through the danger ahead."
+            return "First deal with the danger ahead." if self.land["key"] == "desert" else "First steer through the danger ahead."
         if "market" in self.party["data"]:
             return "First leave the night market."
         friend = next((one for one in self.living if one is not self.actor and ({"sale", "ring"} & self.party["data"].keys() or {"errand", *great.STEPS} & one["data"].keys())), None)
@@ -962,6 +965,8 @@ class Scene:
             if not found["hidden"]:
                 fields["hidden"] = hidden
             world.change(found["id"], **fields)
+        elif spot and powers.hosts(self.land["key"]) and (host := powers.host(self.land["key"], f"{name} {about}", world.thing(world.town(spot["id"]))["name"])):
+            found = days.stranger(world, self.land, about or name, 0, 0, spot["id"], host=host, name=name, hidden=hidden)
         else:
             found = {"id": world.add("person", name, about, hidden=hidden, place=spot and spot["id"], region=self.party["region"])}
         world.learns(self.ids, found["id"])
@@ -1201,6 +1206,9 @@ class Scene:
             mortal.rest(one, long)
             astray = dao.night(one) if long else []
             marks += astray + (scars.leave(one, "unrest") if astray else []) + (scars.owes(self.world, one) if long else [])
+        place = self.place["data"]
+        if long and self.land["key"] == "desert" and (place.get("camp") or "site" in place and not place["country"]["souls"]):
+            marks.append({"type": "odds", "text": lanes.water(self, marks, 1, 0, atlas.WALKS).rstrip(".")})
         marks.append({"type": "heal", "text": "Rested " + ("an hour" if not long else ("through the night" if slept == night else "eight hours") + ", and meditated for two hours" * sits)})
 
     def on_event(self, marks, text, reach="", *_) -> None:

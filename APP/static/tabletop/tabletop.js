@@ -1607,7 +1607,7 @@ function selectedMoves() {
 }
 
 // `tokens`: false where the tokens on the map are already right (a redraw of them cuts the fog again).
-function renderHighlights({tokens = true} = {}) {
+function renderHighlights({tokens = true, asking = false} = {}) {
   const highlights = {};
   const menu = app.menu;
   if (app.targeting) {
@@ -1653,6 +1653,14 @@ function renderHighlights({tokens = true} = {}) {
     if (hovered) highlights.path = hovered.path;
   }
   board.setHighlights(highlights);
+  if (asking && !phone.on) {
+    const cells = [...highlights.moves, ...(highlights.areas || []), ...highlights.targets];
+    const {left, right, top, bottom} = board.viewport.getBoundingClientRect();
+    const start = board.cellAt(left, top + $("#ttHint").offsetHeight + 12, {continuous: true});
+    const end = board.cellAt(right, bottom - 60, {continuous: true});
+    if (cells.length && !cells.some(({x,y}) => x+.5 >= start.x && x+.5 < end.x && y+.5 >= start.y && y+.5 < end.y))
+      board.glide(() => board.centerOn(cells[0].x, cells[0].y));
+  }
   board.setMovementExplanation(app.targeting ? null : heightMovement(app.state?.menu?.movement_explanation,
     selectedMoves(), moveHeight()));
   if (tokens) renderTokens();
@@ -1665,12 +1673,34 @@ function hint(text, onCancel = () => cancelAbilityChoice(), label = "Cancel (Esc
   node.className = text?.endsWith("…") ? "tt-hint is-waiting" : "tt-hint";
   if (!text) { node.hidden = true; node.replaceChildren(); return; }
   node.hidden = false;
+  const aim = app.targeting;
+  if ((aim || app.mapPick) && !phone.on) {
+    const ids = aim ? [...aim.byTarget.keys()] : app.mapPick.prompt.choice.options.filter(o => o.cell).map(o => o.target_id);
+    const square = aim ? aim.areas.length || aim.destinations.length : ids.some(id => !id);
+    const what = square ? "a square" : ids.every(objectById) ? "an object" : ids.some(objectById) ? "a creature or object" : "a creature";
+    node.className = "tt-hint is-asking";
+    node.dataset.reminder = `The game is waiting for you: choose a highlighted ${square ? "square" : "target"}${onCancel ? ", or Cancel" : ""}.`;
+    node.dataset.question = `Your choice: pick ${what} on the map`;
+    if (aim) text = [actorById(aim.actorId)?.display_name, text === aim.hintText ? aim.group.label : text, aim.group.cost_label || aim.group.economy].filter(Boolean).join(" · ");
+  }
   node.innerHTML = `<span></span>${onCancel ? `<button type="button">${escapeHtml(label).replace(" (Esc)", "<kbd> (Esc)</kbd>")}</button>` : ""}`
     + (skip ? `<button type="button">${escapeHtml(skip.label)}</button>` : "");
   node.firstChild.textContent = text;
   if (onCancel) (skip ? node.children[1] : node.lastChild).addEventListener("click", () => onCancel());
   if (skip) node.lastChild.addEventListener("click", () => skip.onClick());
 }
+
+function remindChoice() {
+  const node = $("#ttHint");
+  if (!node.className.includes("is-asking")) return false;
+  node.dataset.question = node.dataset.reminder;
+  for (const animation of node.getAnimations()) if (animation.animationName === "tt-ask-pulse") { animation.currentTime = 0; animation.play(); }
+  return false;
+}
+document.addEventListener("click", event => {
+  if (!$("#ttHint").className.includes("is-asking") || !event.target.closest(".tt-side, #ttMoving") || event.target.closest(".tt-story")) return;
+  event.preventDefault(); event.stopPropagation(); remindChoice();
+}, true);
 
 // Close the table's open choice and tell every window. Every way a choice ends -- answered, cancelled,
 // replaced, or thrown away with the fight -- comes through here, so no window is ever left telling the
@@ -1925,7 +1955,7 @@ function mapPickChoice(prompt) {
     };
     app.mapPick.update = update;
     update();
-    renderHighlights();
+    renderHighlights({asking: true});
   });
 }
 
@@ -1934,7 +1964,7 @@ function answerMapPick(cell, targetId = null) {
   if (!pick || pick.cancelling) return false;
   const option = (targetId && pick.prompt.choice.options.find(row => row.target_id === targetId))
     || pick.options.get(`${cell.x},${cell.y}`);
-  if (!option) return false;
+  if (!option) return remindChoice();
   const heights = targetId && option.target_id ? [option] : pick.altitudes?.get(`${cell.x},${cell.y}`) || [option];
   const select = answer => {
     if (answer?.cancel_initial) return cancelMapPick();
@@ -2068,8 +2098,8 @@ async function useGroup(group, {preferTargets = [], previewed = false, composed 
     app.pendingChoice = {kind: areas.length || destinations.length ? "placement" : "target", label: group.label, actor_id: actorId,
                          prompt: `${what} for ${group.label}`};
     if (open) open.resolve(false);
-    hint(`${group.label}: choose ${what}`);
-    renderHighlights();
+    hint(app.targeting.hintText);
+    renderHighlights({asking: true});
     broadcastActors();  // the pop-out sheet shows what the table is waiting for
   });
 }
@@ -2277,6 +2307,7 @@ function onTokenClick(id, event) {
       if (object) return pickObjectInSquare(object, id);
       pickTarget(id);
     } else if (choice) takeTargetChoice(choice, id);
+    else if (!phone.on) remindChoice();
     else toast("That token is not a legal target for this action.", true);
     return;
   }
@@ -2318,6 +2349,7 @@ async function onCellClick(cell) {
     // an object and a destination square resolve alike on occupied and empty squares.
     const choice = targetChoiceAt(cell);
     if (choice) takeTargetChoice(choice);
+    else remindChoice();
     return;
   }
   const menu = app.menu;

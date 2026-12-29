@@ -191,7 +191,7 @@ function transportHarness() {
   const nodes = new Map();
   context.$ = selector => {
     if (!nodes.has(selector)) nodes.set(selector, {
-      hidden: true, firstChild: {}, lastChild: {addEventListener() {}},
+      dataset: {}, hidden: true, firstChild: {}, lastChild: {addEventListener() {}},
       classList:{contains:()=>false},
       replaceChildren() { this.firstChild = {}; },
     });
@@ -199,6 +199,7 @@ function transportHarness() {
   };
   context.document = {body: {classList: {add() {}, remove() {}}}};
   context.tokenGeometry = () => ({});
+  Object.assign(context.board, {viewport: {getBoundingClientRect: () => ({})}, cellAt: () => ({x:0, y:0}), glide() {}});
   context.board.setHighlights = value => { context.highlights = value; };
   context.board.setMovementExplanation = () => {};
   context.withReactions = fn => fn({});

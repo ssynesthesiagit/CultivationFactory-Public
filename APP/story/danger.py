@@ -266,7 +266,7 @@ def avenged(scene, dead: dict) -> None:
     world, one, dice = scene.world, scene.actor, mortal.chance
     for row in world.rows("SELECT person FROM bond WHERE toward=? AND score>=3 AND person!=?", dead["id"], one["id"]):
         world.feels(row["person"], one["id"], -5, f"killed {dead['name']}")
-    if dice.random() < AVENGES:
+    if "file" not in dead["data"] and dice.random() < AVENGES:
         level = fight.level(dead)
         kin = scene.stranger(f"{'cultivator, ' * bool(level)}{dice.choice(('teacher of', 'elder kin of', 'sworn friend of'))} {dead['name']}", level + dice.randint(1, 4) * bool(level), dice.randint(28, 60), world.named(scene.land["start"], "place")["id"])
         world.feels(kin["id"], one["id"], fight.SWORN, f"killed {dead['name']}")

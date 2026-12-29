@@ -9,7 +9,7 @@ POINTS = dict(zip("north northeast east southeast south southwest west northwest
                   ((0,-1), (1,-1), (1,0), (1,1), (0,1), (-1,1), (-1,0), (-1,-1))))
 WALK = "({who} set out from {start} {how}. They passed through {ground}. It is {when}. {met})"
 ARRIVE = "They have come to {title}. Show what they see there, including the marks in the stone. Stop before they act."
-WORK = "({name} spends the afternoon helping the people of {title} get what they lack: {lacks}. {trouble}. {result} Tell how it went.)"
+WORK = "({name} spends four hours helping the people of {title} get what they lack: {lacks}. {trouble}. {result} Tell how it went.)"
 
 OFF = " {} lies off the road, hours away on foot."
 SETS_OUT = """You read what goes on around somebody in a story and what they do next, and answer one question: do they leave now for a march of hours or days across open country, YES or NO? NO if it is only something close by, like a gate, a bridge or a house at the edge of the town, and NO if they only ask or talk about the way.
@@ -234,7 +234,9 @@ def walk(scene, marks, text):
         soil = country.terrain(land, *country.cell(land, target))
         if goal and soil in "x~" and not site:  # they go round it
             at = target
-            scene.passes(world.now + DAY)
+            ground.append("a long way round")
+            if land != "desert":
+                scene.passes(world.now + DAY)
             continue
         if soil == "x" or soil == "~" and (land != "ocean" or not lanes.boat(scene)):
             met = "The way ends at the water." if soil == "~" else "They have reached the border."
@@ -247,7 +249,9 @@ def walk(scene, marks, text):
         distance = country.km(land, at, target)
         at = target
         trail(scene, at)
-        if goal and days == 1:
+        if land == "desert":
+            pass  # there the hours, the water and the heat are counted together, below
+        elif goal and days == 1:
             scene.on_time(marks, f"{ceil(8*distance/atlas.FOOT)} hours")
         else:
             scene.passes(world.now + DAY)
@@ -261,18 +265,20 @@ def walk(scene, marks, text):
             break
     if not ground:
         return f"({met} They have not left.)"
+    hours = ceil(8 * distance / atlas.FOOT) if goal and days == 1 else 8 * len(ground)
+    water = lanes.sand(scene, marks, hours, days) if land == "desert" else ""
     if site:
         arrival = visit(scene, marks, site)
     else:
         title = f"Camp on the {ground[-1]} on day {world.now // DAY + 1}"
-        wilds._place(scene, title, f"Open country, {len(ground)} days out from {start}.", at, "on foot")
+        wilds._place(scene, title, f"Open country, {len(ground)} days out from {start}.", at, "on foot", camp=True)
         scene.on_go(marks, title)
         pace.begins(scene, {})
         arrival = "They make camp here."
     if met == "danger":
         met = wilds._beast(scene, marks, foe, False) if "beast" in foe else wilds._people(scene, foe, False)
-    return WALK.format(who=listed(scene.living), start=start, how=f"{point} for {atlas.label(len(ground))}" if not goal or days > 1 else f"{point} for {ceil(8*distance/atlas.FOOT)} hours",
-                       ground=", then ".join(dict.fromkeys(ground)), when=clock_label(world.now), met=arrival + " " + met)
+    return WALK.format(who=listed(scene.living), start=start, how=f"{point} for {atlas.label(len(ground))}" if (not goal or days > 1) and not water else f"{point} for {hours} hours on foot",
+                       ground=", then ".join(dict.fromkeys(ground)), when=clock_label(world.now), met=" ".join(filter(None, (water, arrival, met))))
 
 
 def local(scene, marks, action):

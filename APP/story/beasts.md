@@ -15,7 +15,7 @@ It wants the back of the neck, and has to get behind somebody for it. It goes ro
 - lion | a lion | open sand stone | jambudvipa steppe
 - leopard | a leopard | wood stone height | empire jambudvipa ladder
 - panther | a black panther | wood | jambudvipa empire
-- snow_leopard | a snow leopard | snow height | steppe ladder empire
+- snow_leopard | a snow leopard | snow height | steppe ladder empire desert
 - clouded_leopard | a clouded leopard | wood | empire jambudvipa ladder
 - saber-toothed_tiger | a tiger with teeth as long as sickles | snow open height | steppe ladder
 - lynx | a lynx | wood snow | steppe empire ladder
@@ -27,9 +27,9 @@ It lives by what runs. Whoever stands still with a wall or a fire behind them is
 - wolf | a wolf | wood open snow height | empire yamato steppe ladder
 - dire_wolf | a wolf as tall as a horse | snow open wood height | steppe ladder yamato
 - wolfhound | a hound that has gone wild | open wood | all
-- giant_hyena | a hyena as heavy as an ox | open sand stone | jambudvipa steppe
+- giant_hyena | a hyena as heavy as an ox | open sand stone | jambudvipa steppe desert
 - hyena | a hyena | open sand | jambudvipa
-- jackal | a jackal | open sand | jambudvipa steppe
+- jackal | a jackal | open sand | jambudvipa steppe desert
 - fox | a fox | wood open | all
 - arctic_fox | a white fox | snow | steppe ladder yamato
 - raccoon_dog | a raccoon dog | wood water | yamato empire
@@ -62,7 +62,7 @@ Once it has started it cannot turn. Whoever steps aside, and late enough, has it
 - rhinoceros | a rhinoceros | open water | jambudvipa
 - ox | a bull that has thrown its yoke | open | all
 - water_buffalo | a water buffalo | water open | empire jambudvipa
-- yak | a wild yak | height snow | steppe ladder
+- yak | a wild yak | height snow | steppe ladder desert
 - hippopotamus | a river horse with teeth like tent pegs | water | jambudvipa
 - triceratops | a lizard with three horns and a neck shield like a gate | open stone | jambudvipa
 - ankylosaurus | a lizard in plates, with a club for a tail | stone sand | jambudvipa
@@ -85,7 +85,7 @@ It fights for the ones behind it. As long as nobody stands between it and them i
 - riding_horse | a horse that nobody has ever ridden | open | steppe empire jambudvipa
 - warhorse | a war horse without a rider | open | empire steppe jambudvipa yamato
 - draft_horse | a cart horse that is still pulling half of its cart | open wood | empire yamato ladder
-- camel | a camel | sand open | steppe jambudvipa
+- camel | a camel | sand open | steppe jambudvipa desert
 - deer | a deer | wood | all
 - sika_deer | a spotted deer | wood open | yamato empire
 - musk_deer | a musk deer | height wood | ladder empire steppe
@@ -104,7 +104,7 @@ It fights to frighten. Whoever looks at the ground and sits down is shouted at, 
 ## snake m
 It lies where the ground is warm and does not move for anybody. It bites once and waits.
 It is slow on a cold morning and for days after it has eaten, and it strikes no further than a third of its own length.
-- cobra | a cobra | open stone sand | jambudvipa empire
+- cobra | a cobra | open stone sand | jambudvipa empire desert
 - constrictor_snake | a python | wood water | jambudvipa empire
 - giant_constrictor_snake | a python as thick as a barrel | wood water | jambudvipa empire
 - giant_venomous_snake | a viper as long as a boat | wood stone open | all
@@ -116,7 +116,7 @@ It lies there like a log for as long as it takes, and then for twenty steps it i
 It goes for what moves and does not see what stands still. All its strength is in shutting its mouth: a belt keeps it shut.
 - crocodile | a crocodile | water | jambudvipa empire
 - giant_crocodile | a crocodile as long as a ferry | water sea | jambudvipa ocean
-- giant_lizard | a lizard as long as a cart | stone sand wood | jambudvipa ladder
+- giant_lizard | a lizard as long as a cart | stone sand wood | jambudvipa ladder desert
 - allosaurus | a lizard that runs on its hind legs | open stone wood | jambudvipa
 - tyrannosaurus_rex | a lizard on two legs, with a head as big as a cart | wood stone | jambudvipa
 - lizard | a lizard | stone sand | all
@@ -135,7 +135,7 @@ Below it is soft, and once it lies on its back it needs somebody else to get up.
 - archelon | a turtle with a back like a raft | sea | jambudvipa empire yamato ocean
 - giant_crab | a crab as big as a table | sea water | empire yamato jambudvipa ladder ocean
 - softshell_turtle | a turtle | water | empire yamato jambudvipa
-- tortoise | a tortoise | open stone sand | jambudvipa empire steppe
+- tortoise | a tortoise | open stone sand | jambudvipa empire steppe desert
 - crab | a crab | sea water | empire yamato jambudvipa ladder ocean
 - pangolin | a pangolin | wood | empire jambudvipa
 
@@ -160,7 +160,7 @@ It comes out of the sun, takes what it can lift, and drops from high up what it 
 It has to come down for what it wants. Between branches or under a net it does not get up again.
 - giant_eagle | an eagle that carries off sheep | height open | steppe ladder empire
 - giant_owl | an owl as tall as a woman | wood | empire yamato ladder steppe
-- giant_vulture | a vulture with a neck like a rope | stone sand height | jambudvipa steppe
+- giant_vulture | a vulture with a neck like a rope | stone sand height | jambudvipa steppe desert
 - giant_bat | a bat with the wings of a kite | stone wood | all
 - pteranodon | a thing with wings of leather and no feathers | sea stone height | jambudvipa ocean
 - eagle | an eagle | height open | all
@@ -182,11 +182,11 @@ It has made its ground ready long ago, with threads, holes or poison, and waits 
 It knows the world by what trembles. Smoke makes it slow, and a thrown stone draws it to the wrong side.
 - giant_spider | a spider as big as a cow | wood stone | empire yamato jambudvipa ladder
 - giant_wolf_spider | a grey spider that builds no web | open stone sand | all
-- giant_scorpion | a scorpion as big as a cart | sand stone | jambudvipa steppe
+- giant_scorpion | a scorpion as big as a cart | sand stone | jambudvipa steppe desert
 - giant_centipede | a centipede as long as a leg | wood stone | all
 - giant_wasp | a wasp as big as a dog | wood open | empire yamato jambudvipa ladder
 - spider | a spider | wood stone | all
-- scorpion | a scorpion | sand stone | jambudvipa steppe
+- scorpion | a scorpion | sand stone | jambudvipa steppe desert
 - centipede | a centipede | wood stone | all
 - praying_mantis | a mantis | open wood | empire yamato jambudvipa
 
@@ -229,7 +229,7 @@ There is nothing in it that one could hit. Smoke parts it, fire turns it, and a 
 - phoenix | a five-coloured bird, too hot to look at for long | height wood | empire jambudvipa
 - vermilion_bird | a red bird with a train of fire | open water | empire jambudvipa
 - great_peng | a great bird, under whose wing a village would find room | sea height | empire yamato steppe ocean
-- golden_crow | a crow with three legs that gives light | height open sand | empire yamato jambudvipa
+- golden_crow | a crow with three legs that gives light | height open sand | empire yamato jambudvipa desert
 - thunder_roc | an eagle with a storm between its feathers | height open | steppe ladder jambudvipa
 - stone_monkey | a small stone monkey that weighs as much as a house | stone height | empire jambudvipa
 - great_spirit_ape | an ape as tall as a pagoda, with a calm face | wood height | jambudvipa ladder
@@ -239,7 +239,7 @@ There is nothing in it that one could hit. Smoke parts it, fire turns it, and a 
 - heavenly_stag | a stag with flowers on its antlers, in every season | wood height | empire yamato steppe ladder
 - great_spirit_ox | an ox, behind which the ground opens like a furrow | open | empire jambudvipa steppe
 - dreamweaver_spider | a silver spider in a web with rooms in it | wood stone | yamato jambudvipa ladder
-- great_scorpion | a scorpion with a wall on its back | sand stone | jambudvipa steppe
+- great_scorpion | a scorpion with a wall on its back | sand stone | jambudvipa steppe desert
 - hundred_legged_centipede | a centipede as long as a bridge | stone wood | empire yamato ladder
 - spirit_silkworm | a silkworm as big as a sheep, spinning | wood | empire
 - kun | a fish that sailors have taken for an island | sea | empire yamato ocean

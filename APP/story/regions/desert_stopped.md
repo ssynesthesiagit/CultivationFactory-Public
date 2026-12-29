@@ -1,0 +1,49 @@
+- A woman of 53 with a salt hook and a yellow cord round one swollen ankle | {who} demands the pack straps from {name} to bind a dead porter whose keeper fell down a salt shaft this morning.
+- A boy of 17 in a coat pieced together from blue aprons | {who} means to take seven jars from {name} to replace the ones smashed practising the water carriers' walk on stilts.
+- An old glass cutter with a padded mallet and cuts across both palms | {who} wants to smash every black bowl belonging to {name} before a buyer can compare them with the cracked set just sold.
+- A broad woman carrying a camel saddle with two little silver mirrors sewn on | {who} demands that {name} kneel for a fitting because the groom has bet a tent that this saddle fits any back.
+- A lean man of 38 wearing a veil made from a judge's sleeve | {who} takes a white cord from every traveller and means to sell the one from {name} back to the next poor claimant.
+- A young woman with a forked branch and wax pressed deep into both ears | {who} wants {name} tied to the branch until sunrise because a voice in the sand used the same name three times.
+- A lame drover spinning a brass bell on the end of a long rawhide thong | {who} means to fasten the bell to the baggage of {name} and draw a hunting cat away from a calving camel.
+- A woman of 70 leaning on a spear with green silk wound round the point | {who} demands a day's digging from {name} to clear the family graves of sand before the buyers of buried soldiers arrive.
+- A red faced baker carrying a hot iron stamp in a pair of tongs | {who} wants to brand the flour sacks of {name} as mill property and collect the reward for recovering stolen grain.
+- A rider of 28 with a copper fringe hanging loose from a torn scarf | {who} intends to turn {name} back towards a hearing because the last witness rode away in a coat of that colour.
+- A man in a wet wool cape holding a cloud comb like a rake | {who} demands the morning dew from the bedding of {name} because the abbey has doubled the water due from each climber.
+- A tall woman with a short bow and onion roots sticking out of both pockets | {who} wants the sandals of {name} to lay a false trail away from the onion stores before the raiders return.
+- A grey haired clerk with a bone tally and a knife for cutting fresh marks | {who} wants a thumbprint from {name} against a count of 40 skulls because the last six went missing during the night.
+- A girl of 17 in a felt hat with a stone tucked into the crown | {who} demands that {name} strike the hat with a staff to prove to the pit owners that a listener can work underground safely.
+- A sunburnt man dragging a length of shade cloth studded with little bronze hooks | {who} means to charge {name} for every step taken in the shadow of a tent that blew away in yesterday's storm.
+- A woman in a white hood with yellow lining and a short iron chain | {who} wants the names of the sick from {name} so a dying pilgrim can be offered a guard's place before the family arrives.
+- A wiry salt cutter with a sling and a pouch full of white cubes | {who} demands fresh water from {name} to wash brine out of a racing camel's eyes before the judges see it stumble.
+- An elderly woman in a quilted coat with a coal shovel across both knees | {who} wants the wooden chest of {name} for fuel because the night shelter has already burnt its doors and shutters.
+- A man with a shaved brow and a kite knife strapped to one wrist | {who} means to cut a strip from the best silk of {name} to mend a mail kite carrying a pardon across the gorge.
+- A young potter with a clay shield still bearing the marks of wet fingers | {who} demands that {name} empty a water skin into a cracked flood jar to settle a wager about the repair.
+- A stooped man carrying a double loop of white cord on a heavy pole | {who} wants {name} to surrender a place on the next cart so a dead stranger can reach home before the funeral meal.
+- A woman of 44 with a red gravel stain across the knees of grey trousers | {who} means to keep {name} standing on a loose slab until a reader finishes listening for steps under the road.
+- A stout man wearing three pairs of woollen mittens and carrying a spiked club | {who} wants the oil of {name} to free a frozen water skin from a saddle before the thirsty owner wakes.
+- A woman of 60 with six brass cups hanging from a broad leather belt | {who} demands the first drink from {name} at every well ahead because a dying owner sold the first bucket six times.
+
+- A woman of 36 holding a thin blade against a string of dried pears | {who} demands that {name} swallow a pear first because lightning struck the tree while the fruit was still on it.
+- A man of 65 with a bronze scoop and black sand up to both elbows | {who} wants every magnet from the baggage of {name} because the smiths pay by weight for iron gathered from the dunes.
+- A woman wearing a split riding skirt and carrying a calf's halter as a noose | {who} insists that {name} name the buyer of a white calf before a former husband spends the tent money on racing birds.
+- A thin man of 21 with a painted sun on each cheek and a drawn sabre | {who} wants a bout with {name} on hot glass to earn the right to face Heaven's lightning beside a teacher.
+- A blind woman of 82 with a hooked stick and a basket of teeth | {who} demands to feel the jaw of {name} because a dead son came back from the furnace with somebody else's teeth.
+- A young man with a knotted climbing rope and a lamp full of rancid fat | {who} wants {name} to go down a shaft first because the last two men up paid the spring owner with stolen coin.
+- A woman in a reed cape standing behind a row of sharpened mat pegs | {who} means to take the longest pole from {name} to stake a claim where the buried lake will surface next.
+- A squat man with a scarred scalp and two stone hammers tucked under one arm | {who} demands half the price of a blind stone from {name} for listening to it through a pack without leave.
+- A woman of 19 carrying a wash paddle with lime eating into the handle | {who} wants clean linen from {name} to replace the burial clothes that fell apart in the vat before the mourners return.
+- A bony man in a soldier's open coat with a farmer's sickle at the waist | {who} demands a written offer of surrender from {name} to show the next patrol that somebody still lives on this farm.
+- A woman with a long plait wound round a fist and a bare knife | {who} wants to cut the hair of {name} for a well rope because brine has eaten through the last length of hemp.
+- A little man of 57 wearing a pearl earring and carrying a pair of scales | {who} insists on weighing the shadow of {name} against silver by drawing its outline on costly silk and cutting it out.
+- A young woman with a sling made from the tongue of a camel bell | {who} wants the tongue of every bell that {name} carries because hunters have been driving cats towards the sleeping pens.
+- A man of 46 holding a long spoon over a brazier of melted wax | {who} demands the earplugs of {name} as evidence against a seller whose wax ran out of twenty ears at noon.
+- A woman with a bow across the road and a flour sieve over one shoulder | {who} wants {name} to sift a sack of red gravel for the wedding ring lost while burying the bride's dowry.
+- An old man wearing a breastplate made of broken pieces of black glass | {who} intends to put {name} between two mirrors and count the reflections to find the ghost that took a place at supper.
+- A woman of 50 with a pickaxe and a leather bag full of paving chips | {who} demands a day's road money from {name} because the water court stopped paying when the dead took over the work.
+- A narrow man in an oversized wool coat carrying a sharpened tent pole | {who} wants the tent of {name} opened for inspection because a runaway spouse took the only tent either partner may lawfully claim.
+- A woman of 32 with a crooked staff and dry mud up to the waist | {who} means to drive the beasts of {name} across fresh silt to break the crust before the village sows onions.
+- A man carrying a curved rib with leather grips fitted near the thick end | {who} claims the right to cut a finger's breadth from every bone that {name} carries to mend a roof over a market.
+- An old woman with a skin of sour milk and a long bronze needle | {who} demands a drop of blood from {name} to stain a lease because the keeper accepts only a living witness.
+- A man of 24 with a stone in each hand and tears on both cheeks | {who} wants {name} to stop singing the turns to a private spring before a listening rival learns the way in.
+- A woman in a patched silk gown with a knife tucked inside a folded fan | {who} wants the best seat of {name} at the night auction to see which hand the stone dealer uses to bid against customers.
+- A white bearded man with a short cane and a bag of little clay ears | {who} means to fill both ears of {name} with wet clay to make a mould for plugs that fit travellers from abroad.

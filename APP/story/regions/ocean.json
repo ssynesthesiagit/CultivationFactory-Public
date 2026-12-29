@@ -7,6 +7,7 @@
     "sheet":{"name":"Painted Map of the Southern Ocean","value_gt":40,"text":"Islands on sailcloth, each painted as a sailor first sees it over the bow. Three towns have two pictures apiece. The eastern edge is a wash of dark ink. No hand has marked a safe course through it."},
     "none":"Pilot Fen sells painted maps on the Star Deck. The chandlers at the Sail Market sometimes find one sewn into an old coat. For a sea road you need a living voice.",
     "by":"by ship through the gap in the paired rocks","works":"they took a watch at the steering oar and mended the net that lifted them"},
+  "remains": ["The salt-stiff clothes you were wearing"],
   "walks":{"Body Refining":30,"Qi Cultivation":60,"Spirit Awakening":10},"beasts":12,"paths":{},
   "sect":"Return Nets","order":"fleet","size":"small","known":"They take in whoever they fish out. Save a life and you owe them nothing more. Most stay.",
   "creed":"We put out when the other boats run for shelter. Learn the road by heart. Your bowl mate may be the one waiting in the water when you get there.",

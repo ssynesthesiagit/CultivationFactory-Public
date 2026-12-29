@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import arts, bands, beasts, bets, cargo, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, purse, standing, treasures, veins, war
+from . import arts, bands, beasts, bets, cargo, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, powers, purse, standing, treasures, veins, war
 from .world import COUNT, DAY, listed
 
 BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
@@ -263,10 +263,11 @@ def side(scene, parts: list[str], able=(), attacked: bool = False) -> list[dict]
 def called_up(scene, count: int, what: str, able: bool) -> list[dict]:
     """So many new people of one kind, each with a name and a face. Several at once fight like one of many (``crowd``). Mortals are nobody's match on the board, and stay a crowd."""
     what, out = one_of(what) + ", cultivator" * able, []
+    host = powers.host(scene.land["key"], what, powers._here(scene), count > 1)
     for _ in range(count):
         age = mortal.chance.randrange(16, 30)
-        if level := mind.level({"name": "", "about": f"{what}, aged {age}", "data": {}}):
-            out.append(scene.stranger(what, level, age, **{"crowd": True} if count > 1 else {}))
+        if (level := mind.level({"name": "", "about": f"{what}, aged {age}", "data": {}})) or host:
+            out.append(scene.stranger(what, level, age, host=host, **{"crowd": True} if count > 1 else {}))
     return out
 
 

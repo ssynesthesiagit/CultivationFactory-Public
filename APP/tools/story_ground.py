@@ -44,6 +44,14 @@ def paint(land):
         ground[(rough > 22) & (y < 14) & (r > 110)] = "m"
         ground[(r - g < 13) & (rough < 32)] = "~"
         ground[(x > 62) & (y > 74) | (x < 34) & (y > 65)] = "x"
+    if land == "desert":
+        # Smooth ochre dunes, darker gravel, and the sharply shaded ridges around the basin.
+        ground[:] = "."
+        ground[(r > 200) & (rough < 11)] = "s"
+        ground[rough > 17] = "h"
+        ground[rough > 27] = "m"
+        ground[(r - g < 19) & (y > 63)] = "g"
+        ground[(x < 20 - 1.8*y) & (rough < 17)] = "x"
     if land == "ocean":
         ground[:] = "~"
         ground[r - g > -2] = "="
@@ -62,6 +70,10 @@ def paint(land):
         red, green, blue = pixels.astype(np.int16).transpose(4, 0, 1, 2, 3)
         channels = ((green >= red) & (blue + 16 >= green) & (blue > 58) & (blue < 125)).mean((1, 3))
         ground[(channels > .12) & np.isin(ground, list(".hgs"))] = "="
+        if land == "desert":
+            # The small lakes and the river below the western range are narrower than the net.
+            pools = ((red - blue < 38) & (red - green < 13) & (blue > 105)).mean((1, 3))
+            ground[(pools > .12) & (y > 20) & ((ground == "g") | (rough < 25) | (pools > .28))] = "="
         if land == "jambudvipa":
             ground[(y < 13) & (x > 12) & (x < 81) & (ground == "f")] = "m"
         if land == "yamato":
