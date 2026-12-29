@@ -68,7 +68,7 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 [data-view="threshold"] #page, [data-view="birth"] #page { display: grid; gap: var(--space-7); align-content: start; width: 100%; max-width: 1240px; padding: var(--space-7) var(--space-6); }
 [data-view="threshold"] h1, .birth h1 { font-size: var(--text-2xl); }
 .doors, .lives { display: grid; gap: var(--space-5); }
-.door-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); }
+.door-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(172px, 1fr)); gap: var(--space-5); }
 .door { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: var(--space-4); }
 .gate { position: relative; height: 280px; }
 .gate::before, .gate::after { content: ""; position: absolute; background: var(--cf-shell); animation: catch-light 1.2s cubic-bezier(.16, 1, .3, 1) backwards; }
@@ -78,7 +78,8 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 .gate.yamato::before { mask-image: url("gate-yamato.svg"); }
 .gate.jambudvipa::before { mask-image: url("gate-jambudvipa.svg"); }
 .gate.steppe::before { mask-image: url("gate-steppe.svg"); }
-.gate:is(.ladder, .yamato, .jambudvipa, .steppe)::after { display: none; }
+.gate.ocean::before { mask-image: url("gate-ocean.svg"); }
+.gate:not(.empire)::after { display: none; }
 @keyframes catch-light { from { opacity: 0; } }
 .door-text { display: grid; gap: var(--space-2); align-content: start; justify-items: start; }
 .starts { display: grid; gap: var(--space-2); align-content: start; }
@@ -393,3 +394,4 @@ button.row:hover strong { color: var(--cf-link-hover); }
 }
 @media (pointer: coarse) { button, input:not([type=checkbox]), select, textarea, .tick { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } }
+.journal-lists .verse { white-space: pre-line; }

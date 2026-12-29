@@ -75,7 +75,7 @@ def fits(scene, words: str, ask) -> tuple[str, str] | None:
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """Those that the player's own words may be about, to go there or to sit down before it (standing.meant)."""
     here = scene.place["name"]
-    return {title + atlas.walks(words) * (title != here): ("fathom", f"{title} find open enter" * (title != here), "to sit down before it and find out how one gets in" + f", {atlas.long(atlas.away(scene, road))}" * (title != here))
+    return {title + atlas.walks(words, scene.land["key"]) * (title != here): ("fathom", f"{title} find open enter" * (title != here), "to sit down before it and find out how one gets in" + f", {atlas.long(atlas.away(scene, road), scene.land["key"])}" * (title != here))
             for title, road in roads.alone(scene).items() if roads.shut(road, scene.actor) and (title == here or roads.called(title, words))}
 
 

@@ -37,7 +37,7 @@ WAYS = {"water": "along the water, on paths that cattle have made", "sea": "alon
         "open": "over open country, where there is no road", "stone": "by the old quarry road", "sand": "from well to well"}
 FINDS = {"sea": r"sea|harbour|port|ships?|tide|coast|bay", "snow": r"snow|ice|frozen|glacier", "sand": r"sand|desert|dunes?", "water": r"river|lake|canal|marsh|ferry|reeds?", "height": r"mountains?|pass|peaks?|cliffs?|gorge",
          "wood": r"woods?|forest|bamboo|jungle|timber|pines?|cedars?", "stone": r"quarry|ruins?|caves?|mines?|rocks?", "open": r"plains?|fields?|grass|barley|rice|millet|herds?"}  # what a town's page says of the country around it
-LANDS = {"empire": ("wood", "water", "open", "height", "stone"), "yamato": ("wood", "water", "height", "open", "snow"), "jambudvipa": ("wood", "water", "open", "stone", "sand"), "steppe": ("open", "stone", "snow", "height", "water"), "ladder": ("height", "snow", "wood", "stone", "water")}
+LANDS = {"empire": ("wood", "water", "open", "height", "stone"), "yamato": ("wood", "water", "height", "open", "snow"), "jambudvipa": ("wood", "water", "open", "stone", "sand"), "steppe": ("open", "stone", "snow", "height", "water"), "ladder": ("height", "snow", "wood", "stone", "water"), "ocean": ("sea", "sea", "sea", "stone", "sand")}
 LOTS = ((0, 12, "Common", 2.5), (1, 15, "Uncommon", 10), (5, 18, "Rare", 50), (10, 22, "Very Rare", 250), (15, 28, "Legendary", 1000))  # from which level on a Core is of which grade: what it takes to get it out whole, and what it brings. The first is what an ordinary animal leaves
 CLEAN = 5  # by so much more, and it is worth a quarter more
 
@@ -53,7 +53,7 @@ NEITHER = "{who} of {town} went to {ground} after {beast} and came home with tor
 RID = "{who} went to {ground} after {beast}, and {town} is rid of it."
 PEACE = "{who} went to {ground} after {beast} and came back with empty hands. It has touched nothing at {town} since then."
 
-KNOWN = "BEASTS that {name} has heard of, each on its own ground, with the days on horses and on foot: {all}. Nobody meets one of them on the way. Whoever wants to go there says so, and then the game takes them there."
+KNOWN = "BEASTS that {name} has heard of, each on its own ground, with the time it takes: {all}. Nobody meets one of them on the way. Whoever wants to go there says so, and then the game takes them there."
 EDGE = """{name} STANDS AT THE EDGE OF {ground}, the ground of {beast}. {read} It is not to be seen from here, only what it leaves behind. Nobody gets in within a passage: whoever wants to go in after it says so, and then the game takes them in; and whoever reads its trail says that, and then the game reads it."""
 KEEPS = """This is the ground of {beast}, {about}. {does}{speaks} What breaks it: {breaks} Whatever of this {name} has not found out is known to you alone: show what it does before anybody can explain it, and never use the words of the rules. {mercy}"""
 DEAD = "{beast}, whose ground this was, is dead."
@@ -341,9 +341,10 @@ def goes_on(world, land: dict, day: int, able) -> None:
     busy, there = roads.taken(world), {world.town(who["place"]) for who in world.things("kind='player' AND state=''")}
     for title, one in every(world, land["key"]).items():
         place = world.things("kind='place' AND region=? AND name=?", land["key"], title)[0]
-        if title in busy or place["id"] in there:
+        at = world.thing(one["beast"])["place"]
+        if title in busy or place["id"] in there or at and world.town(at) in there:  # it still faces somebody
             continue
-        if world.thing(one["beast"])["place"]:  # it had come to look at somebody who has left since
+        if at:  # it had come to look at somebody who has left since
             world.change(one["beast"], place=None)
         if dead(world, one) or "friend" in one and day >= one["until"]:
             _goes(world, one)
@@ -473,7 +474,7 @@ def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may be after: its ground, or its trail (standing.meant)."""
     out, here = {}, scene.place["name"]
     for title, one in ways(scene).items():
-        far, walks = f", {atlas.long(atlas.away(scene, one))}" * (title != here), atlas.walks(words) * (title != here)
+        far, walks = f", {atlas.long(atlas.away(scene, one), scene.land["key"])}" * (title != here), atlas.walks(words, scene.land["key"]) * (title != here)
         if _read(one, scene.actor) < len(PARTS):
             out[f"Read the trail of {one['name']}: {title}{walks}"] = ("track", f"{title} {one['name']} trail tracks track spoor signs footprints", f"at the edge of its ground, to find out {_trail(one, scene.actor)['next']}{far}")
         out[title + walks] = ("errand", f"{title} {one['name']} {one['kind']} hunt beast ground" * (title != here), f"to go in after {one['name']}, {one['kind']}{far}")
@@ -614,7 +615,7 @@ def page(scene) -> str:
     name, here = scene.actor["name"], every_.pop(scene.place["name"], None)
     has = lambda one: " ".join(_says(one, part) for part in range(_read(one, scene.actor)))
     near = sorted(every_.values(), key=lambda one: atlas.away(scene, one))[:4]
-    tells = [f"{one['title']} ({atlas.days(far := atlas.away(scene, one))} or {atlas.days(far, atlas.FOOT)}), where {one['name']} is, {one['kind']}, for which the people of {one['town']} pay {mortal.coins(_pay(one) * mortal.COINS['GT'])}" for one in near]
+    tells = [f"{one['title']} ({atlas.long(atlas.away(scene, one), scene.land["key"])}), where {one['name']} is, {one['kind']}, for which the people of {one['town']} pay {mortal.coins(_pay(one) * mortal.COINS['GT'])}" for one in near]
     return "\n".join([*([_said(KNOWN, name=name, all="; ".join(tells))] if tells else []),
                       *([_said(EDGE, name=name, ground=here["title"], beast=here["name"], read=f"{name} has read this from its trail: {has(here)}" if has(here) else f"What it is {name} does not know, beyond that people call it {here['kind']}.")] if here else [])])
 

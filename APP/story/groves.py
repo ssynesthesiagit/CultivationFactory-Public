@@ -32,7 +32,7 @@ Deed: I ask the old man whether he has ever drunk here.
 Answer: NO"""
 ANSWER = 'root ::= "NO" | "GIVEN" | "TAKEN | " cell " | " cell\ncell ::= [^|\\n]+'
 SHOW = "Show this truth in the way of this place: {truth}"
-LEAD = "They learn just where {title} lies, {by}, {far} away on foot. Show how, in the way of this place. They have not gone there."
+LEAD = "They learn just where {title} lies, {by}, {far} away. Show how, in the way of this place. They have not gone there."
 
 
 @lru_cache(maxsize=None)
@@ -40,7 +40,7 @@ def every(land: str) -> dict[str, dict]:
     file, out = mortal.REGIONS / f"{land}_groves.md", {}
     for title, (line, see, does, asks, keeps, gift), _ in houses.blocks(file.read_text(encoding="utf-8") if file.exists() else ""):
         town, country, bad, by = line.split(" | ")
-        at = atlas.beside(land, atlas.towns(land)[town]["at"], Random(title), (5, 40))
+        at = atlas.beside(land, atlas.towns(land)[town]["at"], Random(title), (1, 4) if land == "ocean" else (5, 40))
         out[title] = {"title": title, "town": town, "country": country, "at": at, "bad": int(bad), "by": by, "see": see[5:], "does": does[6:], "asks": asks[6:], "keeps": keeps[7:], "gift": gift}
     return out
 
@@ -69,7 +69,7 @@ def _seen(one):
 
 
 def card(scene, town):
-    return [f"{one['title']}, {_distance(scene, one)} km {one['by']}. {_seen(one)}" for one in _near(scene, town)]
+    return [f"{one['title']}, {_distance(scene, one)} km from town: {one['by']}. {_seen(one)}" for one in _near(scene, town)]
 
 
 def _used(scene, one):
@@ -141,7 +141,7 @@ def use(scene, marks, answer):
         marks += scars.eases(who, injury)
         text = marks[-1]["text"]
     elif gift == "leads":
-        place = hidden.new(scene)
+        place = hidden.new(scene, one["at"])
         at = atlas.beside(scene.land["key"], one["at"], mortal.chance, (atlas.FOOT, 2 * atlas.FOOT))
         world.learns([who["id"]], hidden.lies(scene, place, at))
         marks.append({"type": "got", "text": f"The way to {place['title']}"})

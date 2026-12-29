@@ -2,8 +2,7 @@
 
 Order: chassis -> Primary Material -> finished grade (Refinement
 Bonus, enchantment capacity) -> enchantments -> final entry.  The finished grade
-is set by the server from the CL treasure budget, the Background wealth
-multiplier and the Realm cap (a CL15+ character carries at least a Saint weapon).  Chassis, material and
+is what the CL treasure budget buys within the Realm cap.  Chassis, material and
 enchantments are closed menus the local model picks from.
 """
 
@@ -20,10 +19,6 @@ from app.core import FoundryError
 
 APP_ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "authority/Tianxia_Treasure_Weapon_Authority_R1.json"
-# Share of the character's treasure budget the signature weapon may take.
-WEAPON_BUDGET_SHARE = 0.6
-# From Nascent Soul (CL15) the weapon is at least Saint.
-SAINT_FLOOR_CL = 15
 
 
 def _invalid(message: str, **details: Any) -> FoundryError:
@@ -51,31 +46,25 @@ def _step(table: Sequence[Sequence[Any]], cl: int) -> Any:
     return value
 
 
-def weapon_grade(target_cl: int, background_id: str) -> dict[str, Any] | None:
-    """The finished grade for this character's signature weapon, or None below Foundation.
+def weapon_grade(target_cl: int, background_id: str) -> dict[str, Any]:
+    """The finished grade of this character's weapon: the best that the book's treasure budget of their level buys.
 
-    The budget uses the Background wealth tier only; the kit's seeded fortune
-    roll is keyed to the intent hash, which the walk cannot know yet.
+    It follows the level alone. The wealth of the Background decides what they own beside weapon and armour.
     """
     from factory_authoring.starting_kits import background_kit, wealth_tier_multipliers
 
     data = authority()
-    cap = _step(data["realm_cap_by_cl"], int(target_cl))
-    if cap is None:
-        return None
+    cap, baseline = _step(data["realm_cap_by_cl"], int(target_cl)), _step(data["budget_gt_by_cl"], int(target_cl))
     tier = background_kit(background_id)["wealth_tier"]
     wealth = {"wealth_tier": tier, "multiplier": wealth_tier_multipliers()[tier]}
-    budget = _step(data["budget_gt_by_cl"], int(target_cl)) * wealth["multiplier"]
+    grade = affordable_grade(data, cap, baseline)
+    return {"grade": grade, "realm_cap": cap, "baseline_gt": baseline, "budget_gt": round(baseline * wealth["multiplier"], 2), "wealth": wealth, **data["grades"][grade]}
+
+
+def affordable_grade(data: Mapping[str, Any], cap: str, silver: float) -> str | None:
+    """The finest grade up to the Realm's cap that this much pays for."""
     order = data["grade_order"]
-    allowed = order[: order.index(cap) + 1]
-    affordable = [grade for grade in allowed if data["grades"][grade]["appraisal_gt"] <= budget * WEAPON_BUDGET_SHARE]
-    floor = "Saint" if int(target_cl) >= SAINT_FLOOR_CL else None
-    grade = affordable[-1] if affordable else floor
-    if floor is not None and order.index(grade) < order.index(floor):
-        grade = floor
-    if grade is None:
-        return None
-    return {"grade": grade, "realm_cap": cap, "budget_gt": round(budget, 2), "wealth": wealth, **data["grades"][grade]}
+    return next((grade for grade in reversed(order[: order.index(cap) + 1]) if data["grades"][grade]["appraisal_gt"] <= silver), None)
 
 
 def chassis_options() -> list[dict[str, Any]]:
@@ -224,8 +213,6 @@ def resolve_treasure_weapon(
 ) -> dict[str, Any]:
     """Validate the choices and compile the final weapon entry (Chapter 2A Step 5)."""
     grade_info = weapon_grade(target_cl, background_id)
-    if grade_info is None:
-        raise _invalid("This character has no treasure weapon at its CL.", target_cl=target_cl)
     grade = grade_info["grade"]
     chassis = _by_id("chassis", "item_id").get(chassis_id)
     material = _by_id("materials", "material_id").get(material_id)

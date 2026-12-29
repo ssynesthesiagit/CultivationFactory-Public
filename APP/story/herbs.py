@@ -19,7 +19,7 @@ WORTH = 20  # GT for each of its levels
 SITS = 50  # attainment for each of its levels: a pill, and no dregs
 GIFTS = {"sits": "Whoever eats it is {much} attainment further.", "mends": "Whoever eats it has the worst of what has stayed in their body a grade lighter.", "closes": "Whoever eats it has all their wounds closed."}
 
-KNOWN = "PLANTS that hold qi, of which {name} has heard, each with the days on horses and on foot: {all}. Nobody comes across one on the way or is given one. Whoever wants to take one says so, and then the game takes them there."
+KNOWN = "PLANTS that hold qi, of which {name} has heard, each with the time it takes to get there: {all}. Nobody comes across one on the way or is given one. Whoever wants to take one says so, and then the game takes them there."
 GOES = "({name} has gone out for {plant}. {how}It grows here: {about} What it does, and what it takes: {takes} With that, {hours} hours have gone by, and it is {when}. {came})"
 GOT = "It has worked, and {name} has {plant} in their hands. Tell how they did it, step by step, with what stood against it, and what it looks like up close. They have not eaten any of it."
 LOST = "It has gone wrong at one of these steps. Tell which, and what became of it and of {name}, who is no worse for it by tomorrow. Nothing is left here to take until it has grown again."
@@ -101,8 +101,8 @@ def _near(scene, plants: dict) -> list[dict]:
 
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words may be after (standing.meant)."""
-    walks = lambda title: atlas.walks(words) * (title != scene.place["name"])
-    return {one["title"] + walks(one["title"]): ("gather", one["plant"], f"to take {one['plant']}, {atlas.long(atlas.away(scene, one))}")
+    walks = lambda title: atlas.walks(words, scene.land["key"]) * (title != scene.place["name"])
+    return {one["title"] + walks(one["title"]): ("gather", one["plant"], f"to take {one['plant']}, {atlas.long(atlas.away(scene, one), scene.land["key"])}")
             for at, one in enumerate(_near(scene, ways(scene))) if at < 4 or roads.called(one["plant"], words)} | {
         name: ("eat", f"{name} eat swallow chew", item["data"]["treasure"]["text"]) for name, item in mine(scene).items()}
 
@@ -110,7 +110,7 @@ def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
 def page(scene) -> str:
     """For the game master."""
     near = _near(scene, ways(scene))[:4]
-    return KNOWN.format(name=scene.actor["name"], all="; ".join(f"{one['plant']}, near {one['town']} ({atlas.long(atlas.away(scene, one))})" for one in near)) if near else ""
+    return KNOWN.format(name=scene.actor["name"], all="; ".join(f"{one['plant']}, near {one['town']} ({atlas.long(atlas.away(scene, one), scene.land["key"])})" for one in near)) if near else ""
 
 
 def view(scene) -> list[dict]:

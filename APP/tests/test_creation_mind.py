@@ -121,6 +121,13 @@ def test_silver_buys_what_it_can_pay_for(catalog_environment):
     assert [row["name"] for row in kit["items"] if row["source"] == "purchase"] == ["Jian (Straight Sword)"]
 
 
+def test_whoever_is_too_weak_for_the_weapons_of_their_aspect_still_rolls_a_treasure_weapon(catalog_environment):
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    choices = {"path": ["tianxia.path.spirit_awakening"], "aspect": ["tianxia.aspect.axes"]}
+    rolled = core.fill(rules, {"id": "x", "level": 10, "power": "heroic", "choices": choices}, seed=1)["choices"]
+    assert "STR:8" in rolled["scores"] and rolled["treasure_weapon"]
+
+
 def test_a_rolled_fighter_leaves_at_home_what_it_cannot_carry(catalog_environment):
     state = create_app(catalog_environment["settings"]).state
     rules, table = state.creation.rules(), state.agent_seats.table
@@ -149,7 +156,7 @@ def test_the_dice_choose_listed_chapters_anew_and_leave_what_the_player_keeps(ca
     assert all(core.fill(rules, kept, ["dao"], seed=seed)["choices"]["aspect_talent"] == first["choices"]["aspect_talent"] for seed in range(6))
     assert gear["name"] == first["name"] and gear["choices"]["aspect"] == first["choices"]["aspect"]
     news = ["tianxia.treasure.consumable.146.news_sheet_dated_tomorrow"]  # dearer than a tenth of what an orphan owns
-    poor = {"id": "x", "level": 8, "power": "heroic", "choices": {"background": ["tianxia.background.abandoned_orphan"], "consumables": news}, "kept": ["background", "consumables"]}
+    poor = {"id": "x", "level": 8, "power": "heroic", "choices": {"path": ["tianxia.path.spirit_awakening"], "background": ["tianxia.background.abandoned_orphan"], "consumables": news}, "kept": ["path", "background", "consumables"]}
     orphan = core.fill(rules, poor, seed=4)
     assert orphan["choices"]["consumables"] == news and orphan["choices"]["wondrous"] and not Walk(rules, rules.menus, orphan).dropped
     # Points that are left keep the scores open, and the dice spend them on top of what the player chose.

@@ -370,7 +370,7 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         every |= {f"Sell {item['name']}": ("sell", item["name"], f"brings {says(scene, _brings(scene, item))}") for item in treasures.among(scene.items(scene.actor["id"])) if SELLS.search(words)}
     every |= more | cargo.meant(scene)
     if kind and not scene.stays:
-        every |= {road["title"] + atlas.walks(words): ("errand", road["title"], atlas.long(atlas.away(scene, road))) for road in roads.ways(scene).values() if roads.called(road["title"], words)}
+        every |= {road["title"] + atlas.walks(words, scene.land["key"]): ("errand", road["title"], atlas.long(atlas.away(scene, road), scene.land["key"])) for road in roads.ways(scene).values() if roads.called(road["title"], words)}
     if kind and not scene.stays:
         every |= beasts.meant(scene, words)
     if kind and not scene.stays and (here := scene.place["name"]) in roads.ways(scene):

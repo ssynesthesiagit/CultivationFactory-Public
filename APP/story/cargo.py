@@ -225,7 +225,7 @@ def watched(scene):
 def patrol(item, how, many):
     if not item:
         return []
-    chance = run_of(item)["danger"] / (200 if how == atlas.ACROSS else 40)
+    chance = run_of(item)["danger"] / (200 if how in (atlas.ACROSS, atlas.OPEN) else 40)
     return [(1 - (1 - chance) ** many, {"search": item})]
 
 

@@ -18,7 +18,7 @@ from . import houses, peoples
 APP = Path(__file__).resolve().parents[1]
 BOOK = APP / "authority" / "bible" / "01_cultivators_handbook"
 REGIONS = Path(__file__).parent / "regions"
-LANDS = ("empire", "ladder", "yamato", "jambudvipa", "steppe")  # where somebody can be born; everybody counts the years by the first of them
+LANDS = ("empire", "ladder", "yamato", "jambudvipa", "steppe", "ocean")  # where somebody can be born; everybody counts the years by the first of them
 ABILITIES = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution", "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma"}
 SKILLS = {
     "Athletics": "STR", "Acrobatics": "DEX", "Sleight of Hand": "DEX", "Stealth": "DEX", "Arcana": "INT", "History": "INT",
@@ -158,8 +158,8 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
         "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
-        "insight": {"name": insight["name"], "text": insight["text"]}, "equipment": _gear(past["name"], trades),
-        "coin": roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth}
+        "insight": {"name": insight["name"], "text": insight["text"]}, "equipment": ["The salt-stiff clothes you were wearing"] if land["key"] == "ocean" else _gear(past["name"], trades),
+        "coin": 0 if land["key"] == "ocean" else roll(printed[1])[0] * COINS[printed[2]] if printed else roll(f"{count}d{sides}")[0] * worth}
 
 
 def called(land: dict, dice: random.Random, lean: str, taken=(), styles=("double",)) -> dict:

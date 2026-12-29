@@ -6,7 +6,9 @@ over they have what they want, or a roll has got the character away from them, o
 """
 from __future__ import annotations
 
-from . import beasts, cargo, days, fight, forbidden, mind, mortal, roads, standing, treasures, walls
+import re
+
+from . import beasts, cargo, days, fight, forbidden, lanes, mind, mortal, roads, standing, treasures, walls
 from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
@@ -97,7 +99,7 @@ def hard(scene, skill: str, ease: str, foe: dict | None, far: int) -> int:
     return max(5, base - roads.EVEN + roads.hard(fight.level(foe), one) if skill in BODILY else base + fight.level(foe) - one["body"]["level"])
 
 
-def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
+def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tuple[dict, str]:
     """The roll, with everything that comes of it, and if somebody strikes now, what the game master is told of that. With a ``threat`` it is about getting away from it.
     Nothing is written into the world before the passage is there; ``booked`` does that."""
     one, name, tried = scene.actor, scene.actor["name"], scene.actor["data"]["trial"] == "climbing"
@@ -106,6 +108,15 @@ def rolled(scene, kind: list, threat: dict | None = None) -> tuple[dict, str]:
     stake = stake.rstrip(".") or "how it goes"
     if threat and threat.get("guarded") or forbidden.taught(scene):
         edge = "advantage"
+    if foe and (routes := lanes.every(scene.land["key"])):
+        road = (threat or {}).get("road")
+        words = f"{does} {stake}".lower()
+        if not road and re.search(r"\b(chase|flee|escape|pursue|hunt|outrun|catch|lose|get away)\b", words):
+            road = next((name for name in routes if name.lower() in words), "")
+        if road in routes:
+            ours, theirs = bool(lanes.guide(scene, road)), bool(lanes.knows(foe, scene.land["key"], road))
+            if ours != theirs:
+                edge = "advantage" if ours else "disadvantage"
     roll = mortal.staked(mortal.check(one, skill, hard(scene, skill, ease, foe, far), edge), stake)
     if roll["passed"]:
         if breaks:

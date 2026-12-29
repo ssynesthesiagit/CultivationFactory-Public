@@ -19,11 +19,17 @@ def _full_weapon(background_id: str, target_cl: int) -> dict:
     return {"chassis_id": JIAN, "material_id": material, "enchantment_ids": chosen}
 
 
-def test_cl18_weapon_is_at_least_saint_and_scales_with_wealth():
-    assert weapon_grade(4, ORPHAN) is None
-    assert weapon_grade(15, ORPHAN)["grade"] == "Saint"
-    assert weapon_grade(18, ORPHAN)["grade"] == "Sovereign"
-    assert weapon_grade(18, HEIR)["grade"] == "Imperial"
+def test_weapon_and_armour_are_of_the_level_and_wealth_decides_the_rest():
+    """The book's table of treasure budgets, column by column."""
+    from factory_authoring.treasure_armor import armor_grade
+    from factory_authoring.treasure_catalog import treasure_plan
+
+    for level, weapon, armour in ((2, "Spiritual", None), (3, "Spiritual", "Spiritual"), (5, "Saint", "Spiritual"), (8, "Saint", "Saint"), (10, "Saint", "Saint"),
+                                  (13, "Sovereign", "Saint"), (15, "Sovereign", "Saint"), (18, "Imperial", "Sovereign"), (20, "Imperial", "Sovereign")):
+        for background in (ORPHAN, HEIR):
+            assert weapon_grade(level, background)["grade"] == weapon
+            assert (armor_grade(level, background) or {"grade": None})["grade"] == armour
+        assert 0 <= treasure_plan(level, ORPHAN, BODY)["purse_gt"] < treasure_plan(level, HEIR, BODY)["purse_gt"]
 
 
 def test_enchantments_fill_but_never_exceed_capacity():
@@ -32,20 +38,18 @@ def test_enchantments_fill_but_never_exceed_capacity():
     assert resolved["grade"] == "Imperial"
     assert resolved["total_enchantment_value"] <= resolved["enchantment_capacity"]
     with pytest.raises(FoundryError):
-        resolve_treasure_weapon(target_cl=18, background_id=ORPHAN, **weapon)
+        resolve_treasure_weapon(target_cl=15, background_id=HEIR, **weapon)
 
 
 BODY = "tianxia.path.body_refining"
 SPIRIT = "tianxia.path.spirit_awakening"
 
 
-def test_armor_follows_the_path_kit_and_stays_below_a_signature_weapon():
-    from factory_authoring.treasure_armor import armor_grade, chassis_options
+def test_armor_follows_the_path_kit():
+    from factory_authoring.treasure_armor import chassis_options
 
     assert chassis_options(SPIRIT) == []
     assert {row["armor_category"] for row in chassis_options(BODY)} == {"light", "medium", "shield"}
-    assert weapon_grade(18, HEIR)["grade"] == "Imperial"
-    assert armor_grade(18, HEIR)["grade"] == "Sovereign"
 
 
 def test_purchases_respect_budget_signature_grade_and_attunement():
