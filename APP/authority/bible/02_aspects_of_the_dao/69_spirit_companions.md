@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Spirit-Bonding & Patronage Power Aspect (Covenant Spirits, Hosting Vessels, Binding Seals, Spirit Natures & Avatar Hosting) |
 | **Qi Expression** | Primary: Companion Spirit Qi · Supporting: Bond Qi, Beast/Ancestral Qi, Soul Qi, Oath Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Conditional:** Qi Cultivation, Body Refining *(via hosted, weapon-bound, bloodline, or manifest spirits)* |
+| **Paths** | **Primary:** Spirit Awakening · **Conditional:** Qi Cultivation, Body Refining *(via hosted, weapon-bound, bloodline, or manifest spirits)* · **Open:** Chakra |
 | **Core Loop** | Diagnose entities with **Read the Spirit Nature**, establish a **Covenant**, **Hosting**, or **Binding** via **Forge the Bond**, channel their Aspect expressions with **Manifest the Spirit Nature**, and manage **Bond Strain** through Offerings and Oaths |
 
 ### Dao Profile

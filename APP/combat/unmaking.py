@@ -13,6 +13,7 @@ type ("RUIN"), which nothing resists and Temporary HP does not absorb.
 
 from __future__ import annotations
 
+from path_keys import CP_POOLS
 from typing import Any
 
 STRAIN = "resource:named.black_vein_strain"
@@ -140,7 +141,7 @@ def _roll(engine: Any, actor: Any, count: int, sides: int, bonus: int, reason: s
 
 def spend_cp(ctx: Any, amount: int, why: str) -> bool:
     """Pay ``amount`` CP from Qi, else Stamina (the pools a Factory character's CP comes from); False when it cannot."""
-    for pool in ("resource:core.qi", "resource:core.stamina", "resource:core.resonance"):
+    for pool in CP_POOLS:
         if int(ctx.actor.resources.get(pool, 0)) >= amount:
             ctx.engine._spend_resource(ctx.actor, pool, amount, why)
             return True
@@ -148,7 +149,7 @@ def spend_cp(ctx: Any, amount: int, why: str) -> bool:
 
 
 def _can_pay_cp(actor: Any, amount: int) -> bool:
-    return any(int(actor.resources.get(pool, 0)) >= amount for pool in ("resource:core.qi", "resource:core.stamina", "resource:core.resonance"))
+    return any(int(actor.resources.get(pool, 0)) >= amount for pool in CP_POOLS)
 
 
 def my_unmaking_source(engine: Any, actor: Any, source_id: str | None) -> bool:

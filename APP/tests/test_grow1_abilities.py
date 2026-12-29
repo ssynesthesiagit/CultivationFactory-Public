@@ -7,6 +7,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -322,6 +323,7 @@ def test_service_rejects_second_level_increase_at_cap(tmp_path):
             return sheet({**OLD, "CON": 21}, cl=self._cl)
 
     service = TabletopService.__new__(TabletopService)
+    service.ways = SimpleNamespace(taught=lambda _project: [])
     buttons = ButtonStore(tmp_path)
     combat = Combat()
     service.combat, service.buttons = combat, buttons
@@ -367,6 +369,7 @@ def test_advancement_reports_first_increase_at_cap_as_legal():
             return ta.apply(base_sheet, saved_doc) if apply_table else base_sheet
 
     service = TabletopService.__new__(TabletopService)
+    service.ways = SimpleNamespace(taught=lambda _project: [])
     service.combat, service.buttons = Combat(), Buttons()
     service._talents_cache = []
     service._aspects_cache = {}

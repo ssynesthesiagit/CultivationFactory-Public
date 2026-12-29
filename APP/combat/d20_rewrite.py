@@ -72,6 +72,7 @@ Everything happens between the roll and its result, so whoever asked for the rol
 """
 from __future__ import annotations
 
+from path_keys import CORE_IDS
 from typing import Any
 
 from .event_filters import widest
@@ -81,10 +82,9 @@ from .paid_relocation import activation
 
 BLOCK = "d20_rewrite"
 _STORED = "condition:typed.stored_"
-_DICE = {"reroll", "advantage", "disadvantage", "better", "set", "plain"}  # a die is changed once: no reroll of a reroll
+_DICE = {"reroll", "advantage", "disadvantage", "better", "set", "plain", "higher"}  # a die is changed once: no reroll of a reroll
 _ORDER = {"bonus": 0, "succeed": 2}  # what is certain first, a rare "succeed instead" last
-_POOLS = {"qi": "resource:core.qi", "stamina": "resource:core.stamina", "resonance": "resource:core.resonance",
-          "focus": "resource:core.martial_focus"}
+_POOLS = {**CORE_IDS, "focus": "resource:core.martial_focus"}
 
 
 def compile_rows(spec: dict[str, Any], row: dict[str, Any], numbers: dict[str, Any], record: dict[str, Any]) -> list[dict[str, Any]]:
@@ -504,6 +504,9 @@ def _changed(engine: Any, actor: Any, row: dict[str, Any], bonus: int, context: 
         return roll.model_copy(update={"natural_result": die, "total": die + roll.modifier})
     if op == "set":
         return roll
+    if op == "higher":
+        die = max(roll.dice)
+        return roll.model_copy(update={"mode": "ADVANTAGE", "discarded": (min(roll.dice),), "natural_result": die, "total": die + roll.modifier})
     if op == "plain":
         if _hampered(roll, friend):
             roll = roll.model_copy(update={"mode": "NORMAL", "natural_result": roll.dice[0], "total": roll.dice[0] + roll.modifier})
@@ -606,7 +609,7 @@ def _use(engine: Any, actor: Any, row: dict[str, Any], roller: Any, context: dic
             engine._remove_condition(actor, _kept(actor, row, roller.team_id == actor.team_id)[0], source)
         engine._rewriting_d20 = row  # Keep the accepted offer through the event, even when its die is already spent.
         engine._append_event("D20_REWRITTEN", source, actor_id=roll.actor_id, payload={
-            "operation": row["op"] if row["op"] in ("bonus", "penalty", "succeed", "set", "plain", "none") else "reroll", "original": roll.model_dump(mode="json"),
+            "operation": row["op"] if row["op"] in ("bonus", "penalty", "succeed", "set", "plain", "none", "higher") else "reroll", "original": roll.model_dump(mode="json"),
             "result": result.model_dump(mode="json"), "user_id": actor.entity_id, "rule": row["key"],
             "success": succeeded(engine, context, result)})
         if row["op"] in ("bonus", "penalty"):

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Sacred Brilliance & Purification Power Aspect (Dawnmarks, Exorcism, Revealing Light, Radiant Wards & Solar Judgment) |
 | **Qi Expression** | Primary: Radiant Qi · Supporting: Light Qi, Fire Qi, Purification Qi, Yang Qi |
-| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Diamond Light Body)* |
+| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Diamond Light Body)*, Chakra *(with a teacher)* |
 | **Core Loop** | Brand foes with **Dawnmarks** via **Radiance Strike**, expose illusions and banish corruption with **Purifying Radiance**, shield allies behind **Dawn Wards**, and ignite **Heavenly Radiance** |
 
 ### Dao Profile
@@ -26,7 +26,7 @@
 ## Base Abilities
 
 ### Radiance Training & Glow
-- **Radiance Training:** Choose **Intelligence, Wisdom, or Charisma** (or **your Body Refining key ability** via *Diamond Light Body*) as your Radiance key ability.
+- **Radiance Training:** Choose **Intelligence, Wisdom, or Charisma** (or **your Body Refining key ability** via *Diamond Light Body*, or your Chakra key ability through Chakra) as your Radiance key ability.
 - **Glow (Bonus Action, 0 CP):** Cause yourself, a weapon, or a touched object to shed Bright Light (`20 ft`) and Dim Light (`+20 ft`) for 10 minutes; end or dim it freely.
 
 ### Radiance Strike

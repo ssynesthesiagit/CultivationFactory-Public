@@ -150,7 +150,7 @@ class Bodies:
         rose, scores = table_advance.path_levels(sheet), table_advance.current_scores(sheet)
         paths = {path: {"level": rose[key], "key": sheet_key(sheet, key), "pool": dao.PATHS[path]} for path, key in sorted(((path, _id(path)) for path in dao.PATHS), key=lambda each: each[0] != one["data"]["path"]) if key in have["paths"]}  # the one they woke to comes first
         proper = [arts.art(key)["aspect"] for key in set(learned) - set(sheet.get("memorized_from_manuals", ()))]  # what they know out of a book alone has not made them better at its Way
-        return {"level": have["cl"], "pb": have["pb"], "hp": stats["hit_points"]["maximum"], "die": 12 if "Body Refining" in paths else 8,
+        return {"level": have["cl"], "pb": have["pb"], "hp": stats["hit_points"]["maximum"], "die": max(dao.PATH_TABLE[key]["hit_die"] for key in have["paths"]),
                 "paths": paths, "pools": {row["pool"]: pools[row["pool"]] for row in paths.values()}, "key": max((row["key"] for row in paths.values()), key=scores.get), "scores": scores,
                 "skills": {row["skill"]: row["bonus"] for row in stats["skills"]}, "method": sheet["method"]["display_name"], "learned": {aspect: proper.count(aspect) for aspect in sorted(have["aspects"])}, "walks": (walks := (tuple(have["paths"]), tuple(held["cultivation_insight_record_ids"]))),
                 "versions": [row for key, version in versions.items() for row in self.state.creation.rules().menus.versions[version["aspect_id"]] if row["id"] == key],
@@ -173,7 +173,7 @@ class Bodies:
         return [row["canonical_talent_id"] for row in self.table._catalog_talents()
                 if row.get("owning_canonical_aspect_id") in have["aspects"] and row["canonical_talent_id"] not in have["talents"]
                 and not row.get("automatic_grant") and not row.get("background_only") and table_advance.talent_status(row, have)["legal"]
-                and not path_access.blocked(row["canonical_talent_id"], have["paths"], owned_ids=have["talents"])]
+                and not path_access.blocked(row["canonical_talent_id"], have["paths"], owned_ids=have["talents"], learned=have["aspects"])]
 
     def _lasts(self, have: dict) -> bool:
         """Whether somebody who wakes with this finds two arts to begin with and one more at every level of the first two realms. Some Aspects have very few."""
@@ -198,7 +198,7 @@ class Bodies:
                   "arts": {path: self._open(new([one["canonical_aspect_id"]], path=path)) for path in dao.PATHS}} for one in homes
                  if table_advance.talent_status(rows[one["canonical_talent_id"]], new([one["canonical_aspect_id"]]))["legal"]]  # one of them needs a higher level
         grown = lambda way, path: [home["id"] for home in homes if self._lasts(new([dao.every()[way]["record"], home["aspect"]], home["art"], path=path))]
-        return {"homes": homes, "ways": {way: {path: {"arts": self._open(new([dao.every()[way]["record"]], path=path)), "homes": left} for path in dao.PATHS if (left := grown(way, path))} for way in ways}}
+        return {"homes": homes, "ways": {way: {path: {"arts": self._open(new([dao.every()[way]["record"]], path=path)), "homes": left} for path in dao.PATHS if path_access.can_learn(dao.every()[way]["record"], [_id(path)], taught=True) and (left := grown(way, path))} for way in ways}}
 
     def build(self, one: dict, home: str, method: str, learned: list[str], kit: str, picks: dict) -> str:
         """Make the character of somebody who awakens, out of everything the player chose. The dice take what the Story has no question for."""
@@ -298,7 +298,9 @@ class Bodies:
         """One more Way, with what it brings by itself and a first art. What it leaves open is as chance has it."""
         project = one["data"]["project"]
         asks = feature_choices.acquisition_menu(self._sheet(project), aspect)
-        self.table.add_advancement(project, "aspect", aspect, source="manual", feature_choices={row["feature_id"]: mortal.chance.choice(row["options"])["id"] for row in asks})
+        # Winning the Way in the Story supplies the GM approval for a Restricted or Forbidden scripture (Handbook 7).
+        granted = bool(dao.ACCESS[aspect].get("access_category")) and path_access.can_learn(aspect, map(_id, one["body"]["paths"]), one["body"]["arts"])
+        self.table.add_advancement(project, "aspect", aspect, source="manual", gm=granted, feature_choices={row["feature_id"]: mortal.chance.choice(row["options"])["id"] for row in asks})
         self.learn(one, art)
 
     def refuses(self, one: dict, method: str) -> str:

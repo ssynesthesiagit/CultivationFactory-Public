@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Sonic & Mind-Resonance Power Aspect (Measures, Battle Hymns, Harmonic Buffs, Dissonance & Soul-Sound) |
 | **Qi Expression** | Primary: Music Qi · Supporting: Sound Qi, Spirit-Resonance Qi, Wind-Breath Qi, Heartstring Qi |
-| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Battle Cadence Body)* |
+| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Conditional:** Body Refining *(via Battle Cadence Body)* · **Open:** Chakra |
 | **Core Loop** | Establish a **Measure**, weave **Opening Phrases** and **Chords** to empower allies, shatter enemy rhythm with **Dissonance**, and conduct the **Symphony of Heaven and Earth** |
 
 ### Dao Profile

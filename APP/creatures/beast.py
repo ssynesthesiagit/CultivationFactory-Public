@@ -4,6 +4,7 @@ import argparse
 import copy
 import json
 from pathlib import Path
+from path_keys import PATHS, BY_SHORT_NAME
 import random
 import re
 
@@ -156,7 +157,7 @@ def _grow(body, key, new):
 
 # A wild NPC deepens one familiar act. Only dice, cost and reach change with Realm.
 REALMS = ('Mortal', 'Foundation', 'Core Formation', 'Nascent Soul', 'Immortal')
-POOLS = {'Body': 'Stamina', 'Qi': 'Qi', 'Spirit': 'Resonance'}
+POOLS = {name: PATHS[key]['points'] for name, key in BY_SHORT_NAME.items()}
 POWER = {  # printed CP and dice: Mortal through Immortal
     'strike':  ((2, '3d10'), (4, '6d10'), (7, '11d8'), (12, '15d10'), (15, '16d10')),
     'control': ((1, '2d8'),  (3, '5d8'),  (6, '8d8'),  (10, '11d10'), (12, '13d10')),
@@ -278,7 +279,7 @@ def _path_features(path, cl, key, attack, special_core):
             notes.append('Nascent Continuity: once per scene, if starting a turn at 0 Qi regain PB Qi. Existing Exhaustion remains.')
         if cl >= 20:
             notes.append('Immortal Circulation: regain 5 Qi at turn start. Two Domain Armaments can share the field. Ageless; no mundane sustenance, air or sleep.')
-    else:
+    elif path == 'Spirit':
         feet = 60 if cl >= 17 else 30 if cl >= 11 else 10
         notes = [f'Spiritual Sense: perceive living souls and spirits within {feet} ft unless behind Total Cover or spiritually concealed.',
                  'Soulward Response: Reaction, once per round, spend 1 Resonance to add PB to a failed INT, WIS or CHA save. Does not stack with save proficiency.']
@@ -286,6 +287,8 @@ def _path_features(path, cl, key, attack, special_core):
             notes.append('Soul Armor: resist Psychic damage; if Soulward Response turns failure into success, take no Psychic damage from that effect.')
         if cl >= 20:
             notes.append('Immortal Spirit: ageless; lower Source CL cannot Charm, Frighten, possess, erase memories or imprison the soul. A free soul can persist Unbodied for 30 days after bodily death.')
+    else:
+        notes = []
     return notes
 
 
@@ -371,7 +374,8 @@ def _cultivate(body, dao, cl, special_core):
     key = mod(trained)
     attack = pb + key
     # The tougher whole track wins; never add animal and cultivator HP or dice.
-    die, later = (12, 7) if path == 'Body' else (8, 5)
+    die = PATHS[BY_SHORT_NAME[path]]['hit_die']
+    later = die // 2 + 1
     con = mod(body['scores']['CON'])
     hp = die + con + (cl - 1) * max(1, later + con)
     if hp >= body['hp']:

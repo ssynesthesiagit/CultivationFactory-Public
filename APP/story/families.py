@@ -26,7 +26,7 @@ def every(land: str) -> dict[str, dict]:
         town, levels, path, trade = line.split(" | ")
         one = {key.lower(): value for key, value in (row.split(": ", 1) for row in rows)}
         out[title] = one | {"title": title, "town": town, "trade": trade, "levels": list(map(int, levels.split())),
-                            "path": {"qi": "Qi Cultivation", "body": "Body Refining", "spirit": "Spirit Awakening"}[path]}
+                            "path": {"qi": "Qi Cultivation", "body": "Body Refining", "spirit": "Spirit Awakening", "chakra": "Chakra"}[path]}
     return out
 
 

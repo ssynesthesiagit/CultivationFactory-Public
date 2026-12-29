@@ -195,6 +195,8 @@ def steps(engine, actor, role, purposes):
     if actor is None:
         return 0
     plain, extra = 0, 0
+    if "grapple" in purposes:
+        extra += max(((c.data.get("rule") or {}).get("grapple_size", 0) for c in actor.conditions.values()), default=0)
 
     for answer in (size_steps(engine, actor, role, frozenset(purposes)),
                    functional_size(engine, actor, role, frozenset(purposes))):

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power / Spirit-Social / Presence Aspect (Captivation, Poise, Awe & Psychic Judgment) |
 | **Qi Expression** | Primary: Beauty Qi · Supporting: Harmony Qi, Blossom Qi, Light Qi, Desire Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(graceful posture, perfected frame, or aura scripture)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation, Chakra · **Conditional:** Body Refining *(graceful posture, perfected frame, or aura scripture)* |
 | **Core Loop** | Brand foes with **Beauty Marks**, fracture their focus with **Captivated** and **Psychic Splendor**, redirect or shame cruelty, and command the battlefield as an unforgettable presence |
 
 ### Dao Profile

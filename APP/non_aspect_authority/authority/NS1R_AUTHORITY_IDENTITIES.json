@@ -2,7 +2,7 @@
   "audit_rows_runtime_consumed": false,
   "counts": {
     "backgrounds": 43,
-    "paths": 3,
+    "paths": 4,
     "subpaths_and_traditions": 156
   },
   "files": {
@@ -11,8 +11,8 @@
       "size": 56486
     },
     "Tianxia_Path_Index_Master_P2A.json": {
-      "sha256": "0dc3524f1ded25c4594ac0c9b0a904ea8d2ad6bdc9e16e7c9c35c9d342002532",
-      "size": 30965
+      "sha256": "ec2f36f1b69a51d0210504db34916fd23c6cd2c36588b43188877eab5a43d690",
+      "size": 61618
     },
     "Tianxia_Subpath_Tradition_Index_Master_P2B.json": {
       "sha256": "ca87c4126c585e43506f5cf41ecb5f1fcd1ac6f8fd04ca9448f58783a7a41671",
@@ -29,6 +29,10 @@
     "spirit_awakening.path_index.p2a.json": {
       "sha256": "f4cdb92df5cc12c74524b7ebaf635495c9a16ec0104a6c3ede96d9ec071d46ae",
       "size": 20568
+    },
+    "chakra.path_index.p2a.json": {
+      "sha256": "060aaf429466c6d36f65e45a2dad909816904baae74aacaea799004dca5696f1",
+      "size": 44045
     }
   },
   "operative_pairwise_authority_rows": 0,

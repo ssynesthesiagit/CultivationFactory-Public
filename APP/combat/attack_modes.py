@@ -13,6 +13,12 @@ TOKENS = frozenset({'ADVANTAGE', 'DISADVANTAGE', 'ADVANTAGE:flanking', 'ADVANTAG
                     'ADVANTAGE:hindered'})  # the target is Prone, Grappled or Restrained
 
 
+def next_attack_marks(actor, target):
+    return [(key, shot) for key, held in target.conditions.items()
+            if (shot := held.data.get("next_attack")) and (shot["shooter"] == actor.entity_id
+                or shot.get("shared") and held.source_actor_id == actor.entity_id)]
+
+
 def typed_contribution(reply):
     """A legacy mode string, or an explicitly attributed typed contribution.
 
@@ -208,6 +214,11 @@ def geometry_modes(engine, actor, target, ranged, *, provenance=None):
     if ranged is True:
         result.extend((mode, '', reason) for mode, reason in crossing_modes(engine, actor, target))
     result.extend(owned_modes(engine, actor, target, ranged))
+    for held in actor.conditions.values():
+        if mode := (held.data.get("rule") or {}).get("against_bearer"):
+            from .item_charges import stores
+            if stores(engine, engine.state.actors[held.source_actor_id], target):
+                result.append((mode, "", None))
     from .creature_attachment import attack_mode
 
     result.extend((mode, '', None) for mode in (attack_mode(engine, actor, target),) if mode)
@@ -243,7 +254,7 @@ def condition_rows(actor, tokens, *, incoming, engine=None, masked=()):
         if condition.instance_id in masked or row.get('own_turn_only') and engine is not None and engine.state.current_actor_id != actor.entity_id:
             continue
         field = None
-        if incoming and condition.condition_id == 'condition:typed.invisible' and 'DISADVANTAGE:invisible' in tokens:
+        if incoming and condition.condition_id in ('condition:typed.invisible', 'condition:typed.hidden') and 'DISADVANTAGE:invisible' in tokens:
             field = 'attacked_with'
         elif not incoming and condition.condition_id == 'condition:typed.blinded' and 'DISADVANTAGE:blinded' in tokens:
             field = 'attacks_have'
@@ -353,6 +364,12 @@ def spend_shared_next_attack(engine, actor, target):
                                      target_ids=(holder.entity_id,), payload={"modifier_id": mid, "reason": "CONSUMED"})
 
 
+def _near_giver(engine, held, target):
+    reach = held.data.get("rule", {}).get("next_near_source")
+    giver = engine.state.actors.get(held.source_actor_id)
+    return reach and giver and target.team_id != giver.team_id and engine._distance_actor_to_actor(giver, target) <= reach
+
+
 def consume_targeted_next_attack(engine, actor, target):
     """Remove next-roll modes against this recipient; return removed IDs as a tuple.
 
@@ -364,6 +381,9 @@ def consume_targeted_next_attack(engine, actor, target):
     non-NEXT_ATTACK modifiers and absent benefits are untouched. No state is
     added; each removal uses the existing replayable MODIFIER_REMOVED event.
     """
+    for held in list(actor.conditions.values()):
+        if _near_giver(engine, held, target):
+            engine._remove_condition_instance(actor, held.instance_id, held.source_definition_id)
     removed = []
     for mid, modifier in list(actor.modifiers.items()):
         if (modifier.target_field != "attack_mode_vs"
@@ -383,10 +403,15 @@ def owned_modes(engine, attacker, target, ranged):
     ``target`` (event_filters)."""
     from .event_filters import _in_state, _related
     from .roll_reasons import effect_name, source
-    from .typed_executor import condition_rule_instances
+    from .typed_executor import bears_mark, condition_rule_instances
 
     rows = []
     for held, rule in condition_rule_instances(attacker):  # {"state": "not crowded 5", "mode": "ADVANTAGE"}: its attacks on a creature in that state
+        if _near_giver(engine, held, target) or (rule.get("advantage_against_mark") and
+                bears_mark(target, held.source_actor_id, rule["advantage_against_mark"])):
+            rows.append(("ADVANTAGE", "", source(engine, "ADVANTAGE", effect=held.data["label"], owner=attacker)))
+        if rule.get("disadvantage_against_others") and target.entity_id != held.source_actor_id:
+            rows.append(("DISADVANTAGE", "", source(engine, "DISADVANTAGE", effect=held.data["label"], owner=attacker)))
         if rule.get('attacks_against') and _in_state(engine, attacker, target, rule['attacks_against']['state']):
             mode = rule['attacks_against']['mode']
             rows.append((mode, '', source(engine, mode, effect=(held.data or {}).get('label') or '', owner=attacker)))
@@ -479,6 +504,12 @@ def owned_removals(engine, attacker, target, ranged, attack=None):
     tokens = [token for row in _live(engine, attacker, target, ranged, (attack or (None,))[0]) for token in row.get('remove') or ()]
     effect = (attack or ('', {}))[1] or {}
     tokens.extend(effect.get('remove_modes') or ())
+    if target is not None:
+        for held, rule in condition_rule_instances(target):
+            if reach := rule.get("reveal_to_team_ft"):
+                viewer = engine.state.actors[held.source_actor_id]
+                if attacker.team_id == viewer.team_id and engine._distance_actor_to_actor(attacker, viewer) <= reach:
+                    tokens.append("DISADVANTAGE:invisible")
     if effect.get('ignores_disadvantage'):  # this one attack says so itself
         tokens.append('DISADVANTAGE')
     if target is not None and any(row.get('no_advantage') or row.get('no_advantage_against_source') and held.source_actor_id == target.entity_id

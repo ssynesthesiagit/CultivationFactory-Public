@@ -43,7 +43,7 @@ for p in ROWS:
     files = json.loads(done.read_text())
     for f in files:
         joins.append(f["file"])
-    row = {k: p[k] for k in ("id", "label", "about", "kind", "solid", "sight", "canopy", "biomes", "tags", "tone", "aka", "broken") if k in p}
+    row = {k: p[k] for k in ("id", "label", "about", "kind", "material", "solid", "sight", "canopy", "biomes", "tags", "tone", "aka", "broken") if k in p}
     row.update(files=files, w=files[0]["w"], h=files[0]["h"], height_ft=files[0]["ft"])
     catalog["walls" if p["kind"] == "wall" else "props"].append(row)
 with ThreadPoolExecutor(4) as pool:

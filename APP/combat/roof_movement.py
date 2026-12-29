@@ -116,6 +116,8 @@ def _profile(engine, actor):
     if grant is not None:
         rows.append(grant)
     rows.extend(climb_capabilities(engine, actor))
+    if speed := actor.turn_flags.get("climbing_step"):
+        rows.append({"climb_speed_ft": speed})
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError('Climbing providers must return a capability dictionary')

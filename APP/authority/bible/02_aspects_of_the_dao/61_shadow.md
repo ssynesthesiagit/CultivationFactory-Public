@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Silhouette & Ambush Power Aspect (Cast Shadows, Shadow Anchors, Shadow Marks, Shadow Step Teleports & Living Shadow Doubles) |
 | **Qi Expression** | Primary: Shadow Qi · Supporting: Dark Qi, Light-Contrast Qi, Spirit-Double Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Shadow-Bound Body)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Shadow-Bound Body)*, Chakra *(with a teacher)* |
 | **Core Loop** | Mark enemies and plant **Shadow Anchors** with **Second Silhouette** and **Shadow Fang**, blink between silhouettes via **Shadow Step**, send **Shadow Lurks** to flank, and unleash **Shadow-Sovereign Incarnation** |
 
 ### Dao Profile

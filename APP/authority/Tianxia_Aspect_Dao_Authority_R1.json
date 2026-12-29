@@ -5491,6 +5491,280 @@
     "preserves",
     "withers"
    ]
+  },
+  "tianxia.aspect.vitality": {
+   "name": "Vitality",
+   "status": "owner",
+   "source_names": {
+    "marker_catalogue": "Vitality",
+    "trigram_catalogue": "Vitality"
+   },
+   "reality_principle": "One living body can carry part of the work of another.",
+   "dao_trail": "Keeping pace with a wounded companion, treating fever on the march and knowing when to put down the litter and rest.",
+   "shadow": "Spending tomorrow's strength on every bruise until someone has to carry you home.",
+   "natural_trigrams": [
+    {
+     "trigram": "kun",
+     "line": null
+    },
+    {
+     "trigram": "kan",
+     "line": null
+    },
+    {
+     "trigram": "li",
+     "line": null
+    }
+   ],
+   "testing_trigrams": [
+    {
+     "trigram": "gen",
+     "line": null
+    },
+    {
+     "trigram": "xun",
+     "line": null
+    },
+    {
+     "trigram": "dui",
+     "line": null
+    }
+   ],
+   "shadow_trigrams": [
+    {
+     "trigram": "kun",
+     "line": 6
+    },
+    {
+     "trigram": "kan",
+     "line": 6
+    },
+    {
+     "trigram": "li",
+     "line": 6
+    }
+   ],
+   "dao_verbs": [
+    "heals",
+    "preserves",
+    "restores"
+   ]
+  },
+  "tianxia.aspect.predator": {
+   "name": "Predator",
+   "status": "owner",
+   "source_names": {
+    "marker_catalogue": "Predator",
+    "trigram_catalogue": "Predator"
+   },
+   "reality_principle": "A fleeing body tells a hunter where to put the next foot.",
+   "dao_trail": "Following a tiger across flooded ground, learning the length of its stride and cutting inside the turn.",
+   "shadow": "Running so far ahead of your friends that the quarry has only one hunter to fight.",
+   "natural_trigrams": [
+    {
+     "trigram": "zhen",
+     "line": null
+    },
+    {
+     "trigram": "xun",
+     "line": null
+    },
+    {
+     "trigram": "li",
+     "line": null
+    }
+   ],
+   "testing_trigrams": [
+    {
+     "trigram": "gen",
+     "line": null
+    },
+    {
+     "trigram": "kun",
+     "line": null
+    },
+    {
+     "trigram": "kan",
+     "line": null
+    }
+   ],
+   "shadow_trigrams": [
+    {
+     "trigram": "zhen",
+     "line": 6
+    },
+    {
+     "trigram": "li",
+     "line": 6
+    },
+    {
+     "trigram": "qian",
+     "line": 6
+    }
+   ],
+   "dao_verbs": [
+    "hunts",
+    "pursues",
+    "strikes"
+   ]
+  },
+  "tianxia.aspect.phasing": {
+   "name": "Phasing",
+   "status": "owner",
+   "source_names": {
+    "marker_catalogue": "Phasing",
+    "trigram_catalogue": "Phasing"
+   },
+   "reality_principle": "You can choose which part of a blow meets flesh.",
+   "dao_trail": "Sliding past a spear point, breathing through a reed mat and learning to put your weight back on the right foot.",
+   "shadow": "Flinching from a friend's hand as readily as from an enemy's blade.",
+   "natural_trigrams": [
+    {
+     "trigram": "xun",
+     "line": null
+    },
+    {
+     "trigram": "kan",
+     "line": null
+    },
+    {
+     "trigram": "gen",
+     "line": null
+    }
+   ],
+   "testing_trigrams": [
+    {
+     "trigram": "zhen",
+     "line": null
+    },
+    {
+     "trigram": "li",
+     "line": null
+    },
+    {
+     "trigram": "kun",
+     "line": null
+    }
+   ],
+   "shadow_trigrams": [
+    {
+     "trigram": "xun",
+     "line": 6
+    },
+    {
+     "trigram": "kan",
+     "line": 6
+    },
+    {
+     "trigram": "gen",
+     "line": 6
+    }
+   ],
+   "dao_verbs": [
+    "passes",
+    "evades",
+    "escapes"
+   ]
+  },
+  "tianxia.aspect.chakra_imbuement": {
+   "name": "Chakra Imbuement",
+   "status": "owner",
+   "source_names": {
+    "marker_catalogue": "Chakra Imbuement",
+    "trigram_catalogue": "Chakra Imbuement"
+   },
+   "reality_principle": "A tool can carry the strength of one hand into another.",
+   "dao_trail": "Wrapping a spear for a shaking hand, beating time for the shield line, sending your breath upriver in a medicine bowl.",
+   "shadow": "Choosing who gets the last charge before you know who will need it.",
+   "natural_trigrams": [
+    {
+     "trigram": "kun",
+     "line": null
+    },
+    {
+     "trigram": "li",
+     "line": null
+    },
+    {
+     "trigram": "zhen",
+     "line": null
+    }
+   ],
+   "testing_trigrams": [
+    {
+     "trigram": "kan",
+     "line": null
+    },
+    {
+     "trigram": "gen",
+     "line": null
+    }
+   ],
+   "shadow_trigrams": [
+    {
+     "trigram": "kun",
+     "line": 6
+    },
+    {
+     "trigram": "li",
+     "line": 6
+    }
+   ],
+   "dao_verbs": [
+    "charges",
+    "arms",
+    "protects"
+   ]
+  },
+  "tianxia.aspect.drain": {
+   "name": "Drain",
+   "status": "owner",
+   "source_names": {
+    "marker_catalogue": "Drain",
+    "trigram_catalogue": "Drain"
+   },
+   "reality_principle": "Strength passes from one body to another in the instant it leaves the first.",
+   "dao_trail": "Listening for a swordsman's exhalation, catching the heat of a wound, taking a fever into your own chest.",
+   "shadow": "Waiting for a friend to falter because you could use the breath.",
+   "natural_trigrams": [
+    {
+     "trigram": "kan",
+     "line": null
+    },
+    {
+     "trigram": "dui",
+     "line": null
+    },
+    {
+     "trigram": "xun",
+     "line": null
+    }
+   ],
+   "testing_trigrams": [
+    {
+     "trigram": "li",
+     "line": null
+    },
+    {
+     "trigram": "kun",
+     "line": null
+    }
+   ],
+   "shadow_trigrams": [
+    {
+     "trigram": "kan",
+     "line": 6
+    },
+    {
+     "trigram": "dui",
+     "line": 6
+    }
+   ],
+   "dao_verbs": [
+    "steals",
+    "withers",
+    "drains"
+   ]
   }
  }
 }

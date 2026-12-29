@@ -31,6 +31,8 @@ def status(record: dict[str, Any], paths: list[str]) -> dict[str, Any]:
     """A Foundation holds whoever walks only Paths it supports."""
     from non_aspect_authority.service import COMPACT_TO_CANONICAL
     supported = {COMPACT_TO_CANONICAL[p] for p in record["compatible_path_ids"]}
+    if record.get("seated_wheels") and COMPACT_TO_CANONICAL["CHAKRA"] not in paths:
+        return {"legal": False, "reasons": ["A seated Wheel requires the Chakra Path."]}
     names = [p.rsplit(".", 1)[-1].replace("_", " ").title() for p in paths if p not in supported]
     reasons = ["This Foundation does not support your active Paths: " + ", ".join(names) + "."] if names else []
     return {"legal": not reasons, "reasons": reasons}

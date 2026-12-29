@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power Aspect (Supernatural Darkness, Sensory Control, Shadow Melds & Night Mobility) |
 | **Qi Expression** | Primary: Hidden Yin Qi · Supporting: Shadow Qi, Water-Depth Qi, Fear Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Night-Bound Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Night-Bound Body)*, Chakra *(with a teacher)* |
 | **Core Loop** | Drop areas of supernatural **Darkness**, tailor them with **Darkness** augments, grant tactical **Melds** as an Action, strike from obscurity with **Shadow Bolt**, and teleport between shadows |
 
 ### Dao Profile

@@ -1,6 +1,6 @@
-# Cultivation Methods Catalog (All 132 Methods)
+# Cultivation Methods Catalog (All 142 Methods)
 
-This catalog covers all **132 canonical Tianxia Cultivation Methods**, grouped by their Path advancement scope. Each entry lists its Method ID, granted Path(s), AP routing & multiplier, **Access** tier, and its active **Resource**, **Breakthrough**, and **Foundation** shapes.
+This catalog covers all **142 canonical Tianxia Cultivation Methods**, grouped by their Path advancement scope. Each entry lists its Method ID, granted Path(s), AP routing & multiplier, **Access** tier, and its active **Resource**, **Breakthrough**, and **Foundation** shapes.
 
 **Method Access:** Only **Open Sect Basic** (`METHOD-001`) is automatically open to every starting cultivator without an in-world acquisition route. **Open Sect Multi-Path Primer** (`METHOD-081`) is an open starting primer for multi-Path instruction, while every other Method requires acquiring access in play or backstory through a matching teacher, sect, lineage, scripture, recovery arc, covenant, or restricted inheritance.
 
@@ -1232,7 +1232,86 @@ A retired registrar gives you a slate and a damp rag. Write down the offices you
 
 ---
 
-## Dual-Path Methods (26)
+## Chakra Methods (6)
+
+| ID | Method | Granted Path(s) | Routing | AP Multiplier |
+|---|---|---|---|---|
+| `METHOD-133` | **River Stair Method** | Chakra | Exclusive | 1× single-Path advancement |
+| `METHOD-134` | **Green Bee Medicine Method** | Chakra | Exclusive | 1× single-Path advancement |
+| `METHOD-135` | **Tiger Under the Ford Method** | Chakra | Exclusive | 1× single-Path advancement |
+| `METHOD-136` | **Red Pepper Furnace Method** | Chakra | Exclusive | 1× single-Path advancement |
+| `METHOD-137` | **Hollow Log Calling Method** | Chakra | Exclusive | 1× single-Path advancement |
+| `METHOD-138` | **Banyan Watch Method** | Chakra | Exclusive | 1× single-Path advancement |
+
+### METHOD-133 — River Stair Method
+**Granted Path(s):** Chakra · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access
+
+- **Resource Shape:** Neutral — no modifier
+- **Breakthrough Shape:** Baseline — no modifier
+- **Foundation Shape:** Open — no specific Foundation theme
+- **Circulation: Take the Weight:** Once per round when an enemy hits you or an ally within 5 feet of you, you may take the hit yourself. Gain `PB d4 + your Chakra key ability modifier` Temporary HP before the damage. Afterward you may trade places with the original target if it was a willing ally, or step up to 5 feet without provoking Opportunity Attacks.
+- **Great Circulation: Give It Back:** From level 10, after Take the Weight, the attacker takes `PB d6` Bludgeoning damage if within 5 feet of you. You may knock it Prone or push it up to 15 feet away.
+
+A ferryman teaches you to take the weight of a loaded boat on one shoulder while a small boy unties the mooring rope.
+
+### METHOD-134 — Green Bee Medicine Method
+**Granted Path(s):** Chakra · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Specialist Teacher or Recovery Arc
+
+- **Resource Shape:** Deep Reservoir — increase maximum Chakra Points by PB
+- **Breakthrough Shape:** Stable — +PB to Chakra breakthrough checks while Heart is open
+- **Foundation Shape:** Compatible — Heart, Life, Medicine, Poison
+- **Circulation: Lift the Sting:** Once per round after a Move, choose yourself or an ally you see within 30 feet. The patient regains `PB d4` HP. End Poisoned or Frightened on the patient. You may pass that condition to one enemy you see within 5 feet of you until the end of your next turn.
+- **Great Circulation: Send the Bees:** From level 10, when you Lift the Sting, your bees can carry the condition to an enemy within 30 feet instead. Choose one enemy you see within that range to take `PB d6` Poison damage even if you carried no condition.
+
+You learn to draw a sting with two fingernails while the rest of the hive takes a professional interest.
+
+### METHOD-135 — Tiger Under the Ford Method
+**Granted Path(s):** Chakra · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture
+
+- **Resource Shape:** Deep Reservoir — increase maximum Chakra Points by PB
+- **Breakthrough Shape:** Stable — +PB to Chakra breakthrough checks while Water is open
+- **Foundation Shape:** Focused — Water, Athletics, Wrestling, Predator
+- **Circulation: Catch the Hock:** Once per round on your turn after moving at least 10 feet or using Slip the Net, deal `PB d4` extra Slashing damage on your next melee hit against an enemy this turn. Pull it up to 10 feet toward you or trade places with it if adjacent. Neither of you provokes Opportunity Attacks for this movement.
+- **Great Circulation: Under the Surface:** From level 10, roll d6s for Catch the Hock in place of d4s. The enemy falls Prone and cannot take Reactions until the start of your next turn. You may immediately move up to half your Speed without provoking Opportunity Attacks, dragging it alongside you.
+
+A striped back lies level with the water, and the deer on the bank takes one more drink.
+
+### METHOD-136 — Red Pepper Furnace Method
+**Granted Path(s):** Chakra · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Common or Wandering Access
+
+- **Resource Shape:** Great Reservoir — increase maximum Chakra Points by 2 × PB
+- **Breakthrough Shape:** Harsh — +PB to Chakra breakthrough checks with Furnace open, −PB with it closed
+- **Foundation Shape:** Focused — Furnace, Fire, Blood, Yang
+- **Circulation: Bite the Seed:** Once per round on your turn when you hit an enemy in melee, you may pay your PB in HP to add `PB d6` Fire damage to the hit. You can burn Temporary HP toward the price, point for point. If you used Stoke the Coals on this hit, push the enemy up to 10 additional feet away.
+- **Great Circulation: Spit the Husk:** From level 10, when you Bite the Seed, you may spit fire at a second enemy you see within 15 feet of you or the first target. It takes Fire damage equal to the extra damage rolled and loses its Reactions until the start of your next turn.
+
+At the pepper market a pupil must name the farm by the heat of a single seed, preferably before asking for milk.
+
+### METHOD-137 — Hollow Log Calling Method
+**Granted Path(s):** Chakra · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Sect Teacher, Lineage, or Scripture
+
+- **Resource Shape:** Deep Reservoir — increase maximum Chakra Points by PB
+- **Breakthrough Shape:** Stable — +PB to Chakra breakthrough checks while Throat is open
+- **Foundation Shape:** Compatible — Throat, Sound, Music, Thunder
+- **Circulation: Call Across the Cut:** Once per round after a Move or a Chakra Point payment, choose an ally within 60 feet who hears you. It may move up to 15 feet without provoking Opportunity Attacks and has Advantage on its next attack before your next turn. If you used Halt, it may spend its Reaction to make one weapon attack or unarmed strike immediately after moving.
+- **Great Circulation: Answering Drum:** From level 10, the ally's first hit before your next turn deals `PB d6` extra Thunder damage. It may push the target up to 15 feet away or draw it up to 15 feet closer.
+
+Across the ravine a second drummer taps back the names of the pupils whose voices reached him.
+
+### METHOD-138 — Banyan Watch Method
+**Granted Path(s):** Chakra · **Routing:** Exclusive (all method ap to granted path) · **AP Cost:** 1× single-Path advancement · **Access:** Restricted Clan Covenant
+
+- **Resource Shape:** Deep Reservoir — increase maximum Chakra Points by PB
+- **Breakthrough Shape:** Stable — +PB to Chakra breakthrough checks while Eye or Crown is open
+- **Foundation Shape:** Focused — Eye, Crown, Protection, Insight
+- **Circulation: Count the Shadows:** At the start of your turn, choose an enemy you see within 60 feet. Until the start of your next turn, its first attack has Disadvantage and your first attack against it has Advantage. After you use a Move you may transfer any unused benefits to another enemy you see within 60 feet.
+- **Great Circulation: Find the Body:** From level 10, once per round when your watched enemy misses before your next turn, it takes `PB d6` Psychic damage and its Speed becomes 0 until the start of your next turn. You may immediately move up to half your Speed toward it without provoking Opportunity Attacks.
+
+The watch captain counts the shadows at the foot of the banyan before she counts the people up in it.
+
+---
+
+## Dual-Path Methods (30)
 
 | ID | Method | Granted Path(s) | Routing | AP Multiplier |
 |---|---|---|---|---|
@@ -1262,6 +1341,10 @@ A retired registrar gives you a slate and a damp rag. Write down the offices you
 | `METHOD-121` | **Hungry Moon Tide Canon** | Qi Cultivation (min Paths remain within one attainment step; both must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; both must clear each Realm boundary.) | Integrated | 3× dual-orthodox advancement |
 | `METHOD-122` | **Breath Between Words** | Qi Cultivation (min For every 2 AP to Spirit Awakening, at least 1 AP to Qi Cultivation.), Spirit Awakening (min For every 2 AP to Spirit Awakening, at least 1 AP to Qi Cultivation.) | Integrated | 3× dual-orthodox advancement |
 | `METHOD-123` | **Golden-Needle Dream Surgery** | Qi Cultivation (min Equal cumulative AP in Qi Cultivation and Spirit Awakening.), Spirit Awakening (min Equal cumulative AP in Qi Cultivation and Spirit Awakening.) | Integrated | 3× dual-orthodox advancement |
+| `METHOD-139` | **Elephant Ferry Concordance** | Chakra, Body Refining (at least 1 AP to each Path per Realm) | Parallel | 3× dual-orthodox advancement |
+| `METHOD-140` | **Hornbill and Adder Method** | Chakra, Body Refining (at least 1 AP to each Path per Realm) | Parallel | 3× dual-orthodox advancement |
+| `METHOD-141` | **Rain Jar Meridian Method** | Chakra, Qi Cultivation (at least 1 AP to each Path per Realm) | Parallel | 3× dual-orthodox advancement |
+| `METHOD-142` | **Night Ferry Soul Covenant** | Chakra, Spirit Awakening (at least 1 AP to each Path per Realm) | Parallel | 3× dual-orthodox advancement |
 
 ### METHOD-081 — Outer Court Twin-Current Primer
 **Granted Path(s):** Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Open Sect Multi-Path Primer
@@ -1653,6 +1736,65 @@ The scripture consists of little hooks in the margins of a book of public notice
 
 The night physician hands you a needle and lies down on the empty bed beside the patient. On each outbreath follow the physician into the patient's dream and draw a little of the hurt out through the eye of the needle. Keep a pear on the sill to put it in. By morning the physician can tell from the smell of the fruit which patients will be up for breakfast.
 
+### METHOD-139 — Elephant Ferry Concordance
+**Granted Path(s):** Chakra, Body Refining (at least 1 AP to each Path per Realm) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture
+
+- **Resource Shape:** Per-Path Typed
+  - **Chakra Resource Shape:** Neutral — no modifier
+  - **Body Refining Resource Shape:** Deep Reservoir — increase maximum Stamina by PB
+- **Breakthrough Shape:** Per-Path Typed
+  - **Chakra Breakthrough Shape:** Stable — +PB to Chakra breakthrough checks while Root is open
+  - **Body Refining Breakthrough Shape:** Baseline — no modifier
+- **Foundation Shape:** Focused — Root, Body, Strength, Protection
+- **Circulation: Brace the Ferry:** Once per round after spending Stamina, gain `PB d4` Temporary HP. Once per round after a Move or a Chakra Point payment, give one ally within 15 feet `PB d4` Temporary HP. You may then carry that ally up to 10 feet, moving together without provoking Opportunity Attacks and ending side by side.
+- **Great Circulation: Tip the Raft:** From level 10, once per round when Brace the Ferry has given both you and an ally Temporary HP this round, stamp your foot after any movement. Each enemy within 10 feet of you or the ally takes `PB d6` Bludgeoning damage once and must pass a Strength save against your Chakra Save DC or fall Prone.
+
+The keeper teaches you to load an elephant across two boats by persuading it to put down one foot at a time.
+
+### METHOD-140 — Hornbill and Adder Method
+**Granted Path(s):** Chakra, Body Refining (at least 1 AP to each Path per Realm) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Rare Sect Inheritance
+
+- **Resource Shape:** Per-Path Typed
+  - **Chakra Resource Shape:** Deep Reservoir — increase maximum Chakra Points by PB
+  - **Body Refining Resource Shape:** Neutral — no modifier
+- **Breakthrough Shape:** Per-Path Typed
+  - **Chakra Breakthrough Shape:** Baseline — no modifier
+  - **Body Refining Breakthrough Shape:** Stable — +PB to Body Refining breakthrough checks while Furnace is open
+- **Foundation Shape:** Compatible — Furnace, Eye, Iron Fist, Poison
+- **Circulation: Strike High:** Once per round after a Move, your next unarmed strike against an enemy before the end of your next turn has Advantage. On a miss you may immediately make one unarmed strike against a different enemy in reach. Once per round after spending Stamina, you may move up to 10 feet without provoking Opportunity Attacks.
+- **Great Circulation: Strike Low:** From level 10, a hit with either strike from Strike High deals `PB d6` extra Piercing damage. If you spent Stamina this round, the target is also Poisoned until the end of its next turn.
+
+The novice watches the bright beak over the door and steps straight onto a length of painted rope.
+
+### METHOD-141 — Rain Jar Meridian Method
+**Granted Path(s):** Chakra, Qi Cultivation (at least 1 AP to each Path per Realm) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Sect Teacher, Lineage, or Scripture
+
+- **Resource Shape:** Per-Path Typed
+  - **Chakra Resource Shape:** Deep Reservoir — increase maximum Chakra Points by PB
+  - **Qi Cultivation Resource Shape:** Deep Reservoir — increase maximum Qi by PB
+- **Breakthrough Shape:** Per-Path Typed
+  - **Chakra Breakthrough Shape:** Stable — +PB to Chakra breakthrough checks while Water is open
+  - **Qi Cultivation Breakthrough Shape:** Baseline — no modifier
+- **Foundation Shape:** Compatible — Water, Weather, Qi, Meridians
+- **Circulation: Wet the Clay:** Once per round after a Move or a Chakra Point payment, you may draw one enemy you see within 30 feet up to 15 feet toward you or push it that far away. Once per round after spending Qi, gain `PB d4` Temporary HP and you may follow the next enemy you push with Wet the Clay this round up to the same distance without provoking Opportunity Attacks.
+- **Great Circulation: Split the Jar:** From level 10, once per round after Wet the Clay has moved an enemy and given you Temporary HP this round, you may breathe lightning in a 30-foot line 5 feet wide. Each creature in it makes a Dexterity save against your Chakra Save DC, taking `PB d8` Lightning damage on a failure or half on a success.
+
+In the potters' quarter every roof has a copper spout and every third jar has a long black crack.
+
+### METHOD-142 — Night Ferry Soul Covenant
+**Granted Path(s):** Chakra, Spirit Awakening (at least 1 AP to each Path per Realm) · **Routing:** Parallel (owner distributed) · **AP Cost:** 3× dual-orthodox advancement · **Access:** Restricted Clan Covenant
+
+- **Resource Shape:** Per-Path Typed
+  - **Chakra Resource Shape:** Neutral — no modifier
+  - **Spirit Awakening Resource Shape:** Deep Reservoir — increase maximum Resonance by PB
+- **Breakthrough Shape:** Per-Path Typed
+  - **Chakra Breakthrough Shape:** Stable — +PB to Chakra breakthrough checks while Heart or Crown is open
+  - **Spirit Awakening Breakthrough Shape:** Baseline — no modifier
+- **Foundation Shape:** Focused — Heart, Crown, Spirit, Protection
+- **Circulation: Pay the Passage:** Once per round after a Move or a Chakra Point payment, give one enemy you see within 60 feet your Resonance Mark until the end of your next turn. One ally within 5 feet of that enemy may immediately move up to 15 feet toward you without provoking Opportunity Attacks. Once per round after spending Resonance, restore `PB d4` HP to one ally you see within 30 feet.
+- **Great Circulation: Ring for the Far Bank:** From level 10, once per round when an enemy within 60 feet bearing your Resonance Mark damages you or an ally, it takes `PB d6` Psychic damage. One injured creature of your choice gains `PB d4` Temporary HP and may immediately exchange places with you if willing.
+
+The night pilot keeps a little bell under the seat for passengers too faint to call from the mud.
 
 ---
 
@@ -1660,15 +1802,15 @@ The night physician hands you a needle and lies down on the empty bed beside the
 
 | ID | Method | Granted Path(s) | Routing | AP Multiplier |
 |---|---|---|---|---|
-| `METHOD-085` | **Three Courts Heavenly Burden Canon** | Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) | Integrated | 5× three-orthodox advancement |
-| `METHOD-124` | **Three Treasures Returning Canon** | Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) | Integrated | 5× three-orthodox advancement |
+| `METHOD-085` | **Three Courts Heavenly Burden Canon** | Body Refining (min Exact equal AP across the three granted Paths at all times.), Qi Cultivation (min Exact equal AP across the three granted Paths at all times.), Spirit Awakening (min Exact equal AP across the three granted Paths at all times.) | Integrated | 5× three-orthodox advancement |
+| `METHOD-124` | **Three Treasures Returning Canon** | Body Refining (min Exact equal AP across the three granted Paths at all times.), Qi Cultivation (min Exact equal AP across the three granted Paths at all times.), Spirit Awakening (min Exact equal AP across the three granted Paths at all times.) | Integrated | 5× three-orthodox advancement |
 | `METHOD-125` | **Five-Storm Court Rotation** | Body Refining (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Qi Cultivation (min At least 1 AP to each granted Path per Realm before repeated investment in either.), Spirit Awakening (min At least 1 AP to each granted Path per Realm before repeated investment in either.) | Parallel | 5× three-orthodox advancement |
 | `METHOD-126` | **Beggar-King's Borrowed Heaven** | Body Refining (min Paths remain within one attainment step; all three must clear each Realm boundary.), Qi Cultivation (min Paths remain within one attainment step; all three must clear each Realm boundary.), Spirit Awakening (min Paths remain within one attainment step; all three must clear each Realm boundary.) | Integrated | 5× three-orthodox advancement |
 | `METHOD-127` | **Unburied General's Rank Canon** | Body Refining (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation and 1 AP to Spirit Awakening.), Qi Cultivation (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation and 1 AP to Spirit Awakening.), Spirit Awakening (min For every 2 AP to Body Refining, at least 1 AP to Qi Cultivation and 1 AP to Spirit Awakening.) | Integrated | 5× three-orthodox advancement |
-| `METHOD-128` | **Sitting-and-Forgetting Canon** | Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) | Integrated | 5× three-orthodox advancement |
+| `METHOD-128` | **Sitting-and-Forgetting Canon** | Body Refining (min Exact equal AP across the three granted Paths at all times.), Qi Cultivation (min Exact equal AP across the three granted Paths at all times.), Spirit Awakening (min Exact equal AP across the three granted Paths at all times.) | Integrated | 5× three-orthodox advancement |
 
 ### METHOD-085 — Three Courts Heavenly Burden Canon
-**Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance
+**Granted Path(s):** Body Refining (min Exact equal AP across the three granted Paths at all times.), Qi Cultivation (min Exact equal AP across the three granted Paths at all times.), Spirit Awakening (min Exact equal AP across the three granted Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance
 
 - **Resource Shape:** Per-Path Typed
   - **Body Refining Resource Shape:** Narrow Channel — decrease max Path resource by PB; gain +PB to compatible breakthrough checks
@@ -1679,13 +1821,13 @@ The night physician hands you a needle and lies down on the empty bed beside the
   - **Qi Cultivation Breakthrough Shape:** Severe — +2 × PB to compatible clean circulation or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks
   - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible soul integrity or three-court alignment breakthrough checks; −2 × PB to incompatible breakthrough checks
 - **Foundation Shape:** Focused only where one Foundation legally supports the relevant Path expressions; never creates a missing expression. Particularly demanding with Heavy-Gold Body, Heavenly Body, or Ash-Born Remnant Core.
-- **Circulation: Lay the Weights:** Your first payment from each pool each round places a weight on one hostile creature within 30 feet of you: Stamina places Stone, Qi Brass, Resonance Jade. Each stays until reassigned or the fight ends. Once per round at the end of your turn, one hostile creature within 30 feet carrying any of your weights takes one d4 of Force damage per point of your Proficiency Bonus. With all three it also falls Prone.
+- **Circulation: Lay the Weights:** Your first payment from each of this Method’s pools each round places a weight on one hostile creature within 30 feet of you: Stamina places Stone, Qi Brass, Resonance Jade. Each stays until reassigned or the fight ends. Once per round at the end of your turn, one hostile creature within 30 feet carrying any of your weights takes one d4 of Force damage per point of your Proficiency Bonus. With all three it also falls Prone.
 - **Great Circulation: Two Courts Agree:** Roll d6s instead of d4s for Lay the Weights. If the chosen creature carries at least two of your weights, it cannot take Reactions until the start of your next turn. The third court can still bring it to its knees.
 
 Before dawn the palace tutor sets a stone on the pupil's shoulders, a brass cup of water on the lower lip and a jade tablet bearing a name in the lap. Keep the stone level, the water still and the name in mind. At sunrise the tutor asks for the name first. A man of thirty in this office looks old enough to be his own father.
 
 ### METHOD-124 — Three Treasures Returning Canon
-**Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance
+**Granted Path(s):** Body Refining (min Exact equal AP across the three granted Paths at all times.), Qi Cultivation (min Exact equal AP across the three granted Paths at all times.), Spirit Awakening (min Exact equal AP across the three granted Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Forbidden or Imperial Three-Courts Inheritance
 
 - **Resource Shape:** Per-Path Typed
   - **Body Refining Resource Shape:** Neutral — no modifier
@@ -1753,7 +1895,7 @@ At the grain market an old man in a good hat lends you an empty bowl. Sit with i
 On the morning after a battle walk the field with a fistful of tally sticks. For each man still lying out, put a stick into the ground, call his rank and breathe in the answer. The last surviving file clerk teaches the order of the calls and leaves before anyone answers him by name. When a master of this canon halts on a road, it takes a full minute for the sound of marching to stop.
 
 ### METHOD-128 — Sitting-and-Forgetting Canon
-**Granted Path(s):** Body Refining (min Exact equal AP across all three Paths at all times.), Qi Cultivation (min Exact equal AP across all three Paths at all times.), Spirit Awakening (min Exact equal AP across all three Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Restricted Quietist Scripture
+**Granted Path(s):** Body Refining (min Exact equal AP across the three granted Paths at all times.), Qi Cultivation (min Exact equal AP across the three granted Paths at all times.), Spirit Awakening (min Exact equal AP across the three granted Paths at all times.) · **Routing:** Integrated (equal split) · **AP Cost:** 5× three-orthodox advancement · **Access:** Restricted Quietist Scripture
 
 - **Resource Shape:** Per-Path Typed
   - **Body Refining Resource Shape:** Neutral — no modifier
@@ -1765,6 +1907,6 @@ On the morning after a battle walk the field with a fistful of tally sticks. For
   - **Spirit Awakening Breakthrough Shape:** Severe — +2 × PB to compatible dreams, inward sight, or forgetting breakthrough checks; −2 × PB to incompatible spirit domination breakthrough checks
 - **Foundation Shape:** Focused — Empty Bowl Soul Anchor, Hollow Sky Vessel, Long-Breath Stillness, Dream-Mirror Soul Anchor; strained with foundations that require constant motion.
 - **Circulation: Put Down the Limbs:** Walk 5 feet or more on your turn and you lose Reactions until the start of your next turn. Once per round, if you end your turn without walking, apply each benefit you earned this turn. Spent Stamina: gain temporary Hit Points equal to your Proficiency Bonus. Spent Qi: one visible enemy within 30 feet has Disadvantage on its next attack roll. Spent Resonance: you have Advantage on your next save. Both roll effects expire at the start of your next turn.
-- **Great Circulation: Nobody on the Mat:** At level 10, once per round when you finish your turn without walking and have spent from at least two of your three Path pools that turn, you become Invisible until the start of your next turn. If you spent from all three, you may also teleport up to 30 feet to an unoccupied space you can see. The hollow in the mat stays where it was.
+- **Great Circulation: Nobody on the Mat:** At level 10, once per round when you finish your turn without walking and have spent from at least two of this Method’s three Path pools that turn, you become Invisible until the start of your next turn. If you spent from all three, you may also teleport up to 30 feet to an unoccupied space you can see. The hollow in the mat stays where it was.
 
 A potter who lives above the ferry teaches this scripture on market mornings. Sit on a rush mat with a lump of clay in either hand and let the names of things go by with the carts. First you forget the ache in your fingers, then which hand holds the heavier lump, then the hands. The potter still comes down to help unload the ferry. Nobody thinks to charge her for the crossing.

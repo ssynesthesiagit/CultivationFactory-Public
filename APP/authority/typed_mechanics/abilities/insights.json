@@ -2131,7 +2131,7 @@
    "amount": null,
    "concentration": false
   },
-  "target": "one commanded servant",
+  "target": {"text": "One commanded servant"},
   "effects": [
    {
     "type": "on_event",
@@ -2201,7 +2201,7 @@
    "concentration": false,
    "text": "Until the scene ends"
   },
-  "target": "self",
+  "target": {"text": "Self"},
   "effects": [
    {
     "type": "on_event",
@@ -2732,7 +2732,7 @@
    "amount": null,
    "concentration": false
   },
-  "target": "self",
+  "target": {"text": "Self"},
   "effects": [
    {
     "type": "on_event",
@@ -29288,5 +29288,2282 @@
    "trigger_events": null
   },
   "effects": []
+ },
+ "insight.roots-across-the-road": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "entered_reach",
+    "by": "enemy",
+    "effects": [
+     {
+      "type": "opportunity_attack",
+      "applies_to": "target"
+     }
+    ],
+    "on": "self",
+    "to": "actor",
+    "free": false,
+    "optional": true
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "Rooted",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "speed_zero": true
+      }
+     }
+    ],
+    "opportunity": true
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.sink_the_heel"
+    ],
+    "to_answers": {
+     "*": [
+      {
+       "type": "if_target_state",
+       "states": [
+        "in_strike_reach"
+       ],
+       "effects": [
+        {
+         "type": "choose_effects",
+         "applies_to": "target",
+         "name": "Strike",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Opportunity Attack",
+           "effects": [
+            {
+             "type": "opportunity_attack",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.feet-like-rain": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "Rain stride",
+      "duration": "until_removed",
+      "speed_delta": 10
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.slip_the_net"
+    ],
+    "by_label": {
+     "Slip through": {
+      "before": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "Rain step",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "ignore_difficult": true,
+         "firm_ground": [
+          "water",
+          "liquid"
+         ],
+         "climb_without_check": true
+        },
+        "climb_speed_ft": "walk",
+        "on_expire": [
+         {
+          "type": "release_grip",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "effects": [
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 15,
+        "no_oa": true,
+        "now": true,
+        "mode": "fly"
+       }
+      ]
+     },
+     "Take an ally": {
+      "before": [
+       {
+        "type": "state",
+        "applies_to": "both",
+        "name": "Rain step",
+        "duration": "until_end_of_turn",
+        "rule": {
+         "ignore_difficult": true,
+         "firm_ground": [
+          "water",
+          "liquid"
+         ],
+         "climb_without_check": true
+        },
+        "climb_speed_ft": "walk",
+        "on_expire": [
+         {
+          "type": "release_grip",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ],
+      "effects": [
+       {
+        "type": "rider_step",
+        "applies_to": "both",
+        "distance_ft": 15,
+        "no_oa": true,
+        "now": true,
+        "choose_order": true,
+        "mode": "fly"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.coal-in-the-fist": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "resistance",
+    "applies_to": "self",
+    "damage_types": [
+     "fire"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "self",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "formula": "pb"
+     }
+    ],
+    "of": [
+     "tianxia.path.chakra.feature.open_palm",
+     "tianxia.path.chakra.feature.stoke_the_coals"
+    ],
+    "limit": "once_per_turn"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.stoke_the_coals"
+    ],
+    "change": {
+     "match": {
+      "type": "forced_movement"
+     },
+     "set": {
+      "after_displacement": [
+       {
+        "type": "zone",
+        "duration": "until_start_of_your_next_turn",
+        "zone_spec": {
+         "name": "Coal",
+         "center": "departure",
+         "shape": "cube",
+         "size_ft": 5,
+         "triggers": [
+          {
+           "name": "Coal",
+           "on": [
+            "enter",
+            "start"
+           ],
+           "first_entrant": true,
+           "effects": [
+            {
+             "type": "damage",
+             "applies_to": "enemies_in_area",
+             "damage_types": [
+              "fire"
+             ],
+             "dice": {
+              "sides": 10,
+              "count": "$N"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.a-place-by-the-hearth": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.share_the_beat"
+    ],
+    "plus_range_ft": 30,
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "Hearth",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Share",
+        "effects": [
+         {
+          "type": "if_state",
+          "states": [
+           "not down"
+          ],
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "self",
+            "formula": "pb"
+           }
+          ]
+         },
+         {
+          "type": "if_target_state",
+          "states": [
+           "not down"
+          ],
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "ally",
+            "formula": "pb"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Give both",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "ally",
+          "formula": "pb"
+         },
+         {
+          "type": "if_target_state",
+          "states": [
+           "not down"
+          ],
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "ally",
+            "formula": "pb"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "to_answers": {
+     "*": [
+      {
+       "type": "choose_effects",
+       "applies_to": "target",
+       "name": "Hearth",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Share",
+         "effects": [
+          {
+           "type": "if_state",
+           "states": [
+            "not down"
+           ],
+           "effects": [
+            {
+             "type": "healing",
+             "applies_to": "self",
+             "formula": "pb"
+            }
+           ]
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "not down"
+           ],
+           "effects": [
+            {
+             "type": "healing",
+             "applies_to": "ally",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Give both",
+         "effects": [
+          {
+           "type": "healing",
+           "applies_to": "ally",
+           "formula": "pb"
+          },
+          {
+           "type": "if_target_state",
+           "states": [
+            "not down"
+           ],
+           "effects": [
+            {
+             "type": "healing",
+             "applies_to": "ally",
+             "formula": "pb"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "change": {
+     "match": {
+      "range_ft": 30
+     },
+     "set": {
+      "range_ft": 60
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.horn-of-the-ferry": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.halt"
+    ],
+    "plus_range_ft": 60,
+    "by_label": {
+     "Shout": {
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "applies_to": "target",
+        "name": "Horn of the Ferry",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Push and topple",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "direction": "away",
+            "distance_ft": 15,
+            "optional": true,
+            "after_displacement": [
+             {
+              "type": "rider_step",
+              "applies_to": "ally",
+              "distance_ft": "speed",
+              "no_oa": true,
+              "now": true,
+              "vacated_by": "answer"
+             }
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "change": {
+     "match": {
+      "choose_ally_ft": 60
+     },
+     "set": {
+      "choose_ally_ft": 120,
+      "remember_ally": "answer"
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.two-tracks-in-the-mud": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "initiative"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.tigers_mark"
+    ],
+    "change": {
+     "match": {
+      "type": "mark"
+     },
+     "set": {
+      "shared_aim": true
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.a-quiet-seat": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "Quiet Seat",
+      "duration": "until_removed",
+      "rule": {
+       "concentration_mode": "ADVANTAGE"
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.still_the_mind"
+    ],
+    "first": [
+     {
+      "type": "roll_modifier",
+      "applies_to": "ally",
+      "roll": "save",
+      "consume": "next",
+      "duration": "until_start_of_your_next_turn",
+      "on_success": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "exclude_first": true,
+        "exclude_self": true,
+        "range_ft": 30,
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "target",
+          "roll_target": {
+           "kind": "save",
+           "next": true
+          },
+          "duration": "until_start_of_your_next_turn"
+         }
+        ]
+       }
+      ],
+      "amount": "1d4"
+     }
+    ],
+    "set": {
+     "assist_die": 4,
+     "assist_success": [
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "exclude_first": true,
+       "exclude_self": true,
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "advantage",
+         "applies_to": "target",
+         "roll_target": {
+          "kind": "save",
+          "next": true
+         },
+         "duration": "until_start_of_your_next_turn"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.temple-gate-reversal": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An enemy in reach misses you or an ally in melee",
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "melee_only": true,
+     "where": {
+      "by_within_ft": "reach"
+     }
+    },
+    {
+     "kind": "ally_missed",
+     "melee_only": true,
+     "where": {
+      "by_within_ft": "reach"
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 2
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "granted_weapon_attack",
+    "applies_to": "target",
+    "at": "target",
+    "unarmed": true,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "sides": 8,
+       "count": 2
+      }
+     },
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "Reversal",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Push",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 10,
+          "optional": true
+         }
+        ]
+       },
+       {
+        "label": "Exchange",
+        "effects": [
+         {
+          "type": "swap_places",
+          "applies_to": "target"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "wheel_use",
+    "order": "$ordered",
+    "position": "lowest"
+   }
+  ],
+  "free": false,
+  "optional": true,
+  "wheel_power": true
+ },
+ "insight.read-the-next-blow": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.pulse_reading"
+    ],
+    "effects": [
+     {
+      "type": "read_creature",
+      "applies_to": "target",
+      "facts": [
+       "defenses"
+      ]
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "advantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "save",
+         "vs": "first"
+        },
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "disadvantage",
+        "applies_to": "target",
+        "roll_target": {
+         "kind": "attack",
+         "vs": "first",
+         "reverse": true
+        },
+        "duration": "until_start_of_your_next_turn"
+       }
+      ],
+      "prefer": "wounded"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.the-other-bank": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack targets you",
+   "trigger_reading": [
+    {
+     "kind": "attacked"
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "wheel_use",
+    "order": "$ordered",
+    "position": "water",
+    "extra": true
+   },
+   {
+    "type": "disadvantage",
+    "applies_to": "attacker",
+    "roll": "triggering_attack",
+    "roll_target": {
+     "kind": "attack",
+     "preview": {
+      "kind": "attack",
+      "group": "attack"
+     }
+    },
+    "duration": "instant"
+   }
+  ],
+  "free": false,
+  "optional": true,
+  "once": "scene",
+  "once_group": "Other Bank",
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An attack targets an ally",
+     "trigger_reading": [
+      {
+       "kind": "ally_attacked",
+       "range_ft": 5
+      }
+     ]
+    },
+    "free": false,
+    "optional": true,
+    "cost": [],
+    "once": "scene",
+    "once_group": "Other Bank",
+    "effects": [
+     {
+      "type": "wheel_use",
+      "order": "$ordered",
+      "position": "water",
+      "extra": true,
+      "companion": true,
+      "pay": true
+     },
+     {
+      "type": "disadvantage",
+      "applies_to": "attacker",
+      "roll": "triggering_attack",
+      "roll_target": {
+       "kind": "attack",
+       "preview": {
+        "kind": "attack",
+        "group": "attack"
+       }
+      },
+      "duration": "instant"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.red-milk-of-the-banyan": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "pool_bonus": {
+   "chakra": 2
+  },
+  "wheel_power": true,
+  "circuit": {
+   "keep_credit": true
+  }
+ },
+ "insight.the-child-behind-you": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.share_the_beat"
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "no_oa": true,
+      "now": true,
+      "converge": true,
+      "range_ft": 60
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "within 5"
+      ],
+      "effects": [
+       {
+        "type": "ac_bonus",
+        "applies_to": "self",
+        "flat": 2,
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "ac_bonus",
+        "applies_to": "target",
+        "flat": 2,
+        "duration": "until_start_of_your_next_turn"
+       },
+       {
+        "type": "choose_effects",
+        "applies_to": "target",
+        "name": "Exchange",
+        "count": 1,
+        "allow_decline": true,
+        "options": [
+         {
+          "label": "Trade places",
+          "effects": [
+           {
+            "type": "swap_places",
+            "applies_to": "target"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "to_answers": {
+     "*": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": "speed",
+       "no_oa": true,
+       "now": true,
+       "converge": true,
+       "range_ft": 60
+      },
+      {
+       "type": "if_target_state",
+       "states": [
+        "within 5"
+       ],
+       "effects": [
+        {
+         "type": "ac_bonus",
+         "applies_to": "self",
+         "flat": 2,
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "ac_bonus",
+         "applies_to": "target",
+         "flat": 2,
+         "duration": "until_start_of_your_next_turn"
+        },
+        {
+         "type": "choose_effects",
+         "applies_to": "target",
+         "name": "Exchange",
+         "count": 1,
+         "allow_decline": true,
+         "options": [
+          {
+           "label": "Trade places",
+           "effects": [
+            {
+             "type": "swap_places",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.the-crocodile-turns": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "circuit": {
+   "after_hit": [
+    {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "prone"
+      },
+      {
+       "type": "state",
+       "applies_to": "target",
+       "name": "Pinned down",
+       "duration": "until_end_of_its_next_turn",
+       "rule": {
+        "cannot_stand": true
+       }
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": "half_speed",
+       "no_oa": true,
+       "now": true,
+       "carry_target": true
+      }
+     ],
+     "on_success": [
+      {
+       "type": "forced_movement",
+       "applies_to": "target",
+       "direction": "away",
+       "distance_ft": 10,
+       "optional": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "insight.a-breath-in-reserve": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "d20_rewrite",
+    "rules": [
+     {
+      "name": "A Breath in Reserve",
+      "who": "team",
+      "rolls": [
+       "save"
+      ],
+      "abilities": [
+       "CON",
+       "WIS"
+      ],
+      "range_ft": 30,
+      "see": true,
+      "op": "succeed",
+      "limit": "fight",
+      "uses": 1,
+      "then": {
+       "always": [
+        {
+         "type": "gain_resource",
+         "applies_to": "self",
+         "resource_id": "resource:core.chakra",
+         "formula": "pb"
+        },
+        {
+         "type": "wheel_use",
+         "order": "$ordered",
+         "position": "any"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.drum-at-both-ends": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.halt"
+    ],
+    "numbers": {
+     "save_dc": 1
+    },
+    "by_label": {
+     "Call a step": {
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "range_ft": 60,
+        "effects": [
+         {
+          "type": "same_effects",
+          "of": "itself"
+         }
+        ],
+        "exclude_self": true,
+        "prefer": "ally",
+        "exclude_first": true,
+        "needs_target": [
+         "hearing"
+        ],
+        "requires_perception": true
+       }
+      ]
+     },
+     "Shout": {
+      "effects": [
+       {
+        "type": "extra_targets",
+        "who": "hostile",
+        "range_ft": 60,
+        "effects": [
+         {
+          "type": "same_effects",
+          "of": "itself"
+         }
+        ],
+        "exclude_first": true,
+        "needs_target": [
+         "hearing"
+        ],
+        "requires_perception": true
+       }
+      ]
+     }
+    },
+    "rows": {
+     "choose_effects": {
+      "different_ally": true
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.a-hand-on-the-gunwale": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "circuit": {
+   "on_shield": [
+    {
+     "type": "extra_targets",
+     "who": "ally",
+     "range_ft": 30,
+     "effects": [
+      {
+       "type": "temp_hp",
+       "applies_to": "target",
+       "flat_by_cl": [
+        [
+         1,
+         16,
+         10
+        ],
+        [
+         17,
+         40,
+         20
+        ]
+       ]
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "ally",
+       "distance_ft": 10,
+       "no_oa": true,
+       "now": true
+      }
+     ],
+     "exclude_self": true,
+     "prefer": "ally"
+    }
+   ],
+   "falling_release": [
+    {
+     "type": "remove_condition",
+     "applies_to": "target",
+     "conditions": [
+      "grappled",
+      "restrained"
+     ],
+     "count": 1
+    }
+   ]
+  }
+ },
+ "insight.no-empty-place-at-supper": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "You or an ally would fall to 0 HP",
+   "trigger_reading": [
+    {
+     "kind": "drop_to_zero",
+     "range_ft": 30
+    },
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 30
+    }
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "protected",
+    "keep": 1
+   },
+   {
+    "type": "healing",
+    "applies_to": "protected",
+    "formula": "cl",
+    "dice": {
+     "sides": 10,
+     "count": 4
+    }
+   },
+   {
+    "type": "stand_up",
+    "applies_to": "protected",
+    "after_damage": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "ally",
+    "distance_ft": "speed",
+    "no_oa": true,
+    "now": true,
+    "after_damage": true,
+    "toward_owner": true
+   }
+  ],
+  "free": true,
+  "optional": true,
+  "includes_self": true,
+  "use_limit": "once_per_scene",
+  "wheel_power": true
+ },
+ "insight.flood-through-seven-gates": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.chakra",
+      "formula": "cl+key"
+     },
+     {
+      "type": "wheel_use",
+      "order": "$ordered",
+      "position": "end"
+     },
+     {
+      "type": "wheel_use",
+      "order": "$ordered",
+      "position": "middle"
+     }
+    ],
+    "self": "spent_half chakra",
+    "limit": "once_per_scene",
+    "optional": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.sun-under-the-ribs": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "circuit": {
+   "splash": [
+    {
+     "type": "extra_targets",
+     "who": "hostile",
+     "range_ft": 10,
+     "effects": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "damage_types": [
+        "fire"
+       ],
+       "damage_bonus_group": "Circuit",
+       "reuse_as": "fire"
+      },
+      {
+       "type": "choose_effects",
+       "applies_to": "target",
+       "name": "Scorch",
+       "count": 1,
+       "allow_decline": true,
+       "options": [
+        {
+         "label": "Push",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "away",
+           "distance_ft": 15,
+           "optional": true
+          }
+         ]
+        },
+        {
+         "label": "Draw",
+         "effects": [
+          {
+           "type": "forced_movement",
+           "applies_to": "target",
+           "direction": "toward",
+           "distance_ft": 10,
+           "optional": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "count": 2,
+     "exclude_first": true
+    }
+   ],
+   "hit_dice": {
+    "count": "$force",
+    "sides": 12
+   },
+   "hit_group": "Circuit"
+  }
+ },
+ "insight.one-breath-for-the-company": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "applies_to": "creatures_in_area",
+    "name": "One Breath",
+    "duration": "one_minute",
+    "follows_owner": true,
+    "inside": [
+     {
+      "id": "company",
+      "who": "ally",
+      "name": "One Breath",
+      "rule": {
+       "save_against": {
+        "mode": "ADVANTAGE",
+        "abilities": [
+         "CON",
+         "WIS"
+        ]
+       },
+       "damage_resistances": [
+        "PSYCHIC",
+        "THUNDER"
+       ]
+      }
+     }
+    ],
+    "triggers": []
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "One Breath",
+    "duration": "one_minute",
+    "ends_if_unconscious": true
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "follows_owner": true
+  },
+  "use_limit": "once_per_scene",
+  "wheel_power": true,
+  "circuit": {
+   "on_direction": [
+    {
+     "type": "if_state",
+     "states": [
+      [
+       "One Breath",
+       "not this round Company"
+      ]
+     ],
+     "effects": [
+      {
+       "type": "remember_round",
+       "name": "Company"
+      },
+      {
+       "type": "extra_targets",
+       "who": "ally",
+       "range_ft": 30,
+       "effects": [
+        {
+         "type": "rider_step",
+         "applies_to": "ally",
+         "distance_ft": 10,
+         "no_oa": true,
+         "now": true
+        }
+       ],
+       "exclude_self": true,
+       "prefer": "ally",
+       "count": "any",
+       "choose": false,
+       "each": true,
+       "initiative_order": true,
+       "sight": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "insight.open-hand-battery": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "item_limit",
+    "bonus": 1,
+    "small": true,
+    "prime_on_handoff": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.skin-remembers-the-charge": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.skin_battery_mark"
+    ],
+    "change": {
+     "match": {
+      "kind": "worn_charge"
+     },
+     "set": {
+      "per_target": 2
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.release_saturation"
+    ],
+    "rows": {
+     "discharge": {
+      "prime_other_mark": true
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.bearer-knows-the-pulse": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "prime_item",
+        "applies_to": "target",
+        "release": {
+         "type": "discharge",
+         "use": "move",
+         "label": "Move",
+         "effects": [
+          {
+           "type": "rider_step",
+           "applies_to": "ally",
+           "distance_ft": "speed",
+           "no_oa": true,
+           "now": true
+          }
+         ]
+        }
+       }
+      ],
+      "exclude_self": true,
+      "prefer": "ally",
+      "requires_state": [
+       "charges 1"
+      ],
+      "willing": true
+     }
+    ],
+    "optional": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.refuse-the-easy-pulse": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.draw_breath",
+     "tianxia.talent.drain.hook_the_overflow",
+     "tianxia.talent.drain.feed_the_open_wheel",
+     "tianxia.talent.drain.leeching_palm",
+     "tianxia.talent.drain.fear_sweat_opening",
+     "tianxia.talent.drain.wound_straw_method",
+     "tianxia.talent.drain.bitter_pulse_tolerance",
+     "tianxia.talent.drain.quiet_leaving_method",
+     "tianxia.talent.drain.hollow_the_step",
+     "tianxia.talent.drain.gasping_knot",
+     "tianxia.talent.drain.brimming_body",
+     "tianxia.talent.drain.mercy_siphon",
+     "tianxia.talent.drain.monster_leech_instinct",
+     "tianxia.talent.drain.capacity_without_harmony",
+     "tianxia.talent.drain.wheel_bruising_theft",
+     "tianxia.talent.drain.many_mouths_under_skin",
+     "tianxia.talent.drain.sever_the_overflow",
+     "tianxia.talent.drain.black_mosquito_scripture",
+     "tianxia.talent.drain.living_mandala_leech",
+     "tianxia.talent.drain.stolen_eternal_now",
+     "tianxia.talent.drain.empty_the_overfull_heart",
+     "tianxia.talent.drain.closed_court_of_empty_breaths",
+     "tianxia.talent.drain.hollow_physician_reversal",
+     "tianxia.talent.drain.hungry_banyan_root_canon"
+    ],
+    "instead": {
+     "name": "Refuse the Easy Pulse",
+     "match": {
+      "type": "catch_pulse"
+     },
+     "option": {
+      "label": "Leave the pulse",
+      "while": "not Refused",
+      "effects": [
+       {
+        "type": "state",
+        "applies_to": "self",
+        "name": "Refused",
+        "duration": "until_removed"
+       },
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "Left in peace",
+        "duration": "until_end_of_your_next_turn",
+        "rule": {
+         "no_opportunity_attacks": true
+        }
+       },
+       {
+        "type": "rider_step",
+        "applies_to": "self",
+        "distance_ft": 10,
+        "no_oa": false,
+        "now": true
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.keep-the-breath-moving": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.drain.mercy_siphon"
+    ],
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "ally",
+      "distance_ft": 15,
+      "no_oa": true,
+      "now": true
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 15,
+      "no_oa": true,
+      "now": true
+     },
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "use_now",
+        "of": "tianxia.talent.drain.draw_breath"
+       }
+      ],
+      "needs_target": [
+       "living enemy"
+      ]
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.bitter-becomes-fuel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "hp_paid",
+    "by": "self",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.chakra",
+      "formula": "pb"
+     },
+     {
+      "type": "stand_up",
+      "applies_to": "self"
+     }
+    ],
+    "of": [
+     "tianxia.talent.drain.feed_the_open_wheel"
+    ],
+    "self": "not down",
+    "limit": "once_per_short_rest"
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.gentle-reassembly": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "Reassemble",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Stand",
+        "effects": [
+         {
+          "type": "stand_up",
+          "applies_to": "self"
+         }
+        ]
+       },
+       {
+        "label": "Step",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 5,
+          "no_oa": true,
+          "now": true
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "conditions": [
+     "state.half_there"
+    ],
+    "limit": "once_per_turn"
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.slip_the_body"
+    ],
+    "change": {
+     "match": {
+      "damage_types": [
+       "force"
+      ]
+     },
+     "set": {
+      "formula": "-2*pb"
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.phase-with-the-blow": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.half_phase_guard"
+    ],
+    "change": {
+     "match": {
+      "type": "rider_step",
+      "only_if_zero": true
+     },
+     "replace": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "now": true
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": 5,
+       "no_oa": true,
+       "now": true,
+       "only_if_zero": true
+      }
+     ]
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.anchor-in-the-breath": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.drive_the_phase"
+    ],
+    "change": {
+     "match": {
+      "type": "rider_step",
+      "distance_ft": "speed"
+     },
+     "set": {
+      "return_through_ft": 15,
+      "while_state": "half_there"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.phasing.drive_the_phase"
+    ],
+    "change": {
+     "match": {
+      "type": "choose_effects",
+      "name": "Recenter"
+     },
+     "set": {
+      "after_return": true
+     }
+    }
+   }
+  ]
+ },
+ "insight.hunter-knows-the-trail": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "d20_rewrite",
+    "rules": [
+     {
+      "name": "Hunter Knows the Trail",
+      "rolls": [
+       "check"
+      ],
+      "skills": [
+       "perception",
+       "stealth"
+      ],
+      "who": "self",
+      "other": "marked Prey",
+      "op": "advantage",
+      "when": "before"
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "effects": [
+     {
+      "type": "on_event",
+      "event": "effect_ended",
+      "by": "enemy",
+      "effects": [
+       {
+        "type": "advance_mark",
+        "applies_to": "target",
+        "mark": "Prey"
+       }
+      ],
+      "conditions": [
+       "hidden"
+      ],
+      "subject": "marked Prey"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.the-body-pounces-before-thought": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "use_now",
+        "of": "tianxia.talent.predator.name_the_prey",
+        "free": true
+       }
+      ]
+     }
+    ],
+    "optional": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.mercy-is-also-apex": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_kill",
+    "by": "self",
+    "effects": [
+     {
+      "type": "stabilize",
+      "applies_to": "target"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "3*pb",
+      "duration": "one_minute"
+     },
+     {
+      "type": "stand_up",
+      "applies_to": "self"
+     }
+    ],
+    "subject": "marked Prey",
+    "melee": true,
+    "optional": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.warm-hands-remember": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "rows": {
+     "healing": {
+      "reroll_ones_if": "bloodied",
+      "recover_rerolled_hit_die": true
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.open-the-distant-breath": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 30
+     },
+     "requires_hearing": true
+    },
+    "change": {
+     "match": {
+      "type": "extra_targets",
+      "range_ft": 5
+     },
+     "set": {
+      "range_ft": 30,
+      "sight": false,
+      "needs_target": [
+       "ally",
+       "kind living",
+       "wounded",
+       "hearing"
+      ]
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.vitality.lend_breath"
+    ],
+    "change": {
+     "match": {
+      "type": "on_event",
+      "event": "creature_hit"
+     },
+     "set": {
+      "self": [
+       "acting",
+       "donor ready"
+      ]
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "insight.the-healer-eats-last": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "own_hit",
+    "by": "ally",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "The Healer Eats Last",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "Recover",
+        "effects": [
+         {
+          "type": "recover_die",
+          "applies_to": "self"
+         }
+        ]
+       },
+       {
+        "label": "Heal",
+        "effects": [
+         {
+          "type": "if_state",
+          "states": [
+           "bloodied"
+          ],
+          "effects": [
+           {
+            "type": "healing",
+            "applies_to": "self",
+            "dice": {
+             "sides": 10,
+             "count": 1
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "actor": "ready_strike",
+    "advantage": true,
+    "limit": "once_per_scene"
+   }
+  ],
+  "wheel_power": true
  }
 }

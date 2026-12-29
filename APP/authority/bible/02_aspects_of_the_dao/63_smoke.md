@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental Terrain & Subterfuge Power Aspect (Real Smoke Veils, Smoke Traces, Breath-Smothering, Ember Cinders & Chimney Escapes) |
 | **Qi Expression** | Primary: Smoke Qi · Supporting: Fire-Residue Qi, Wind Qi, Concealment Qi, Breath Qi |
-| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Open:** Body Refining *(via Smoke-Lung Body)* |
+| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Open:** Body Refining *(via Smoke-Lung Body)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Raise a **Smoke Veil**, catch enemy movement or attacks as **Smoke Traces**, spend traces on reactive **Smoke Responses** (blinding, choking, slipping away), and vanish into **Court of Hidden Witnesses** |
 
 ### Dao Profile

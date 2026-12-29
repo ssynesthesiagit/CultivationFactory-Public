@@ -45,6 +45,8 @@ source, refreshed on reuse; it ends at the end of the owner's next turn.
 
 import copy
 from typing import Any
+from .read_queries import shared_query
+from .effect_rows import walk_effects
 
 
 BLOCK = "path_rider"
@@ -53,22 +55,15 @@ NEXT_UNARMED = "condition:typed.path_next_unarmed"
 NEXT_UNARMED_DAMAGE = "condition:typed.path_next_unarmed_damage"
 
 
-def _walk(rows):
-    for row in rows or []:
-        if isinstance(row, dict):
-            yield row
-            for branch in ("on_hit", "on_miss", "on_fail", "on_success", "effects"):
-                yield from _walk(row.get(branch))
-
-
 def _rows(engine, actor, kind):
-    return [row for row in (getattr(engine, "typed_passive_rows", {}) or {}).get(actor.entity_id, [])
-            if row.get("block") == BLOCK and row.get("kind") == kind]
+    rows = getattr(engine, "typed_passive_rows", {}).get(actor.entity_id, ())
+    return shared_query(engine, ("path_rider", actor.entity_id, kind),
+                        lambda: [r for r in rows if r.get("block") == BLOCK and r.get("kind") == kind])
 
 
 def _unarmed(typed):
     return any(row.get("type") == "attack" and row.get("attack_kind") == "unarmed"
-               for row in _walk(typed.get("effects")))
+               for row in walk_effects(typed.get("effects")))
 
 
 def passive_marker(ctx: Any, row: dict[str, Any]) -> None:
@@ -83,6 +78,9 @@ def compile_passives(info: dict[str, Any]) -> None:
                 continue
             row = {**copy.deepcopy(spec), "block": BLOCK, "feature_id": mid, "name": mech.get("name"),
                    "pb": info["pb"], "cl": info["numbers"].get("cl"), "save_dc": info["numbers"].get("save_dc")}
+            if row.get("trained") and row.get("kind") == "check_charge":
+                from .table_growth import training, granted_tool_keys
+                row["trained"] = sorted(granted_tool_keys(training(info["owner_sheet"])))
             info["passives"].append(row)
             if spec.get("kind") == "unarmed_types":
                 for action in info.get("actions") or []:

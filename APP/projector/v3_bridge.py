@@ -443,6 +443,7 @@ def _validated_subpath_events(
     raw_events: list[dict[str, Any]] | None,
     *,
     milestone_target_cl: int,
+    path_ids: list[str] | tuple[str, ...] = tuple(path_keys.PATHS),
 ) -> list[dict[str, Any]]:
     """Return the authenticated Subpath events required by this projection.
 
@@ -452,7 +453,7 @@ def _validated_subpath_events(
         raw_events or [],
         key=lambda event: (int(event["sequence"]), event["subject"]["record_id"]),
     )
-    if events or milestone_target_cl < 3:
+    if events or not any(path_keys.subpath_due(key, milestone_target_cl) for key in path_ids):
         return events
     raise FoundryError(
         "PROJECTION_REQUIRED_EVENT_COUNT_INVALID",
@@ -2659,31 +2660,11 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         key=lambda event: (int(event["sequence"]), event["subject"]["record_id"]),
     )
     path_ids = [event["subject"]["record_id"] for event in path_events]
-    canonical_all_path_ids = {
-        "tianxia.path.body_refining",
-        "tianxia.path.qi_cultivation",
-        "tianxia.path.spirit_awakening",
-    }
-    if len(path_events) == 1:
-        pass
-    elif len(path_events) == len(canonical_all_path_ids) and set(path_ids) == canonical_all_path_ids:
-        # The normal wizard may commit the authenticated Method's complete
-        # three-Path grant.  Keep the historical single-Path projection
-        # shape as the primary view, while retaining every Path below.
-        pass
-    elif (
-        1 < len(path_events) < len(canonical_all_path_ids)
-        and len(path_ids) == len(set(path_ids))
-        and set(path_ids).issubset(canonical_all_path_ids)
-    ):
-        # A generic production project may deliberately select a bounded
-        # subset of the canonical Paths; preserve every selected Path while
-        # retaining the primary-path ledger shape below.
-        pass
-    else:
+    selected = set(path_ids)
+    if not path_ids or len(selected) != len(path_ids) or (len(path_ids) > 1 and not selected.issubset(path_keys.PATHS)):
         raise FoundryError(
             "PROJECTION_REQUIRED_EVENT_COUNT_INVALID",
-            "The projection requires one Path, a bounded canonical Path subset, or the authenticated canonical three-Path grant.",
+            "The projection requires one Path or a set of distinct canonical Paths.",
             details={"kind": "path_acquisition", "count": len(path_events), "record_ids": path_ids},
         )
     starting_proficiency = _validated_starting_proficiency_lock(
@@ -2693,7 +2674,6 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         origin_event=origin,
     )
     path_event = path_events[0] if path_events else None
-    # A Subpath is chosen at CL3: before it there may be no Subpath event, from it on there must be one.
     milestone_target_cl = max(
         (
             event.get("advancement", {}).get("target_cl")
@@ -2704,7 +2684,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
     )
     subpath_events = _validated_subpath_events(
         by_kind.get("subpath_acquisition"),
-        milestone_target_cl=milestone_target_cl,
+        milestone_target_cl=milestone_target_cl, path_ids=path_ids,
     )
 
     generic_subpath_owners = _validate_generic_subpath_owners(subpath_events, event_records, path_ids)
@@ -2722,7 +2702,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         ),
         None,
     )
-    if subpath is None and subpath_events:
+    if subpath is None and subpath_events and path_keys.PATHS[path_ids[0]]["subpath_levels"]:
         raise FoundryError(
             "PROJECTION_SUBPATH_PRIMARY_OWNER_MISSING",
             "No authenticated Subpath acquisition is bound to the projection's explicit primary Path.",
@@ -3028,11 +3008,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
         return own[0]["resource_id"]
 
     def resource_display_name(resource_id: str) -> str:
-        return {
-            "tianxia.resource.qi": "Qi",
-            "tianxia.resource.stamina": "Stamina",
-            "tianxia.resource.resonance": "Resonance",
-        }.get(resource_id, resource_id.rsplit(".", 1)[-1].replace("_", " ").title())
+        return path_keys.PATHS[path_keys.BY_RESOURCE[resource_id]]["points"]
 
     levels = []
     cumulative_talents: list[str] = []
@@ -3384,7 +3360,7 @@ def reduce_v3(*, root_dir: Path, registry: Any, project: dict[str, Any], events:
                 {
                     "event_id": event_id,
                     "packet_id": packet_by_event[event_id],
-                    "target_cl": subpath_events_by_id[event_id]["advancement"].get("target_cl", 3),
+                    "target_cl": subpath_events_by_id[event_id]["advancement"].get("target_cl", path_keys.PATHS[generic_subpath_owners[event_id]]["subpath_levels"][0]),
                 }
                 for event_id, granted_event_ids in granted_ids_by_subpath_event.items()
                 if granted_id in granted_event_ids

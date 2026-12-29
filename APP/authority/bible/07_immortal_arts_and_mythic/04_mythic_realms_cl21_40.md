@@ -2,7 +2,7 @@
 
 Mortal legends end at **CL 20 (Immortal Realm)**. Beyond the heavenly threshold, cultivators step through five **Mythic Realms (CL 21–40)**—where your cultivated Aspects stop being techniques you cast and become the physical body you inhabit, the permanent territory that surrounds you, the law enemies must obey, the primordial origin you embody, and finally a portable world of your own.
 
-Every Mythic Realm gift is **always on**, costs **0 CP / Stamina / Qi / Resonance**, carries **no per-rest, weekly, or monthly cooldowns**, and runs purely by rules with no external adjudication. Per-turn and per-round cadences printed in this chapter (the once-per-turn **Dao Body** floor, once-per-trigger extra Reaction, and per-encounter *Unbroken Sovereign Stand*) or on individual Aspect rows (such as once-per-turn bonus strikes, free teleports, free Mandates, or once-per-round Fate floors) govern how often those specific triggers fire inside a round.
+Every Mythic Realm gift is **always on**, costs **0 CP / Stamina / Qi / Resonance / Chakra Points**, carries **no per-rest, weekly, or monthly cooldowns**, and runs purely by rules with no external adjudication. Per-turn and per-round cadences printed in this chapter (the once-per-turn **Dao Body** floor, once-per-trigger extra Reaction, and per-encounter *Unbroken Sovereign Stand*) or on individual Aspect rows (such as once-per-turn bonus strikes, free teleports, free Mandates, or once-per-round Fate floors) govern how often those specific triggers fire inside a round.
 
 ---
 
@@ -64,14 +64,14 @@ Your Mythic Dao is never picked from a menu—it emerges directly from the Aspec
 
 Every new **Overall CL** gained from **CL 21 through CL 40** grants (catching up a lower Path grants only that Path's CL 21+ Path rule, never duplicate Overall CL grants):
 - **Hit Points:** Largest attained Path Hit Die average (or roll) + Constitution modifier + Mythic Vitality bonus (`+2 HP` per CL in Void/Dao Lord, `+4 HP` per CL in Heavenly Emperor/Primordial, `+6 HP` per CL in Transcendence).
-- **Path Resource Scaling:** Increase each advancing Path's maximum Stamina, Qi, or Resonance by its normal per-level increment, plus **`+2` bonus capacity per Mythic Realm** entered on that Path.
+- **Path Resource Scaling:** Increase each advancing Path's maximum Stamina, Qi, Resonance, or Chakra Points by its normal per-level increment, plus **`+2` bonus capacity per Mythic Realm** entered on that Path.
 - **Level Talents & Immortal Art Slots:** Gain **`+1` Level Talent** and **`+1` Immortal Art slot** at every new Overall CL from CL 21 through CL 40 (see Chapter 1 of this book).
 - **Mythic Ability / Insight Milestones:** At **CL 22, CL 26, CL 30, CL 34, and CL 38**, choose either **`+2` to an ability score** (or `+1` to two scores, up to your current Mythic Realm cap), **1 Cultivation Insight** (plus its printed `+1` ability bonus if any), OR **1 eligible Secret Inheritance** whose Aspect prerequisites you meet.
 - **True Teleport *(Void Realm CL 21+ Action)*:** If you know the **Way of Space**, the **Way of the Stars**, or at least one refined Immortal Art using the **Transport** Dao Divinity, you gain the **True Teleport** action at **0 CP** (no Mishap roll on anchored or visited sites):
   - **Action** *(same plane)* or **1-Minute Ritual** *(any known plane)* | **Range:** 30 ft | **Targets:** Yourself plus up to **`2 × PB` willing creatures** and carried objects.
   - **Effect:** Transport instantly to any spatial anchor, Star Anchor, Star Map site, or familiar location you have previously visited or read. Arriving at an unvisited site known only by description requires a `DC 20` Cultivation Check (on failure, arrive safely `1d10` miles away in the nearest open space—never inside solid matter). Blocked only by equal-or-higher-Realm spatial seals.
 
-Levels 21–40 also grant a **Subpath gift** at **CL 23** and **CL 33** (Book 3), a **Path gift** at **CL 26, CL 31, CL 36, and CL 40** (*Cultivator's Handbook*, Chapters 4–6), and open the **Void Realm Talents (CL 21+)** and **Heavenly Emperor Realm Talents (CL 31+)** of every Aspect from which you may learn talents (Book 2). Those Aspect talents are chosen and paid for like any other Aspect talent, and each counts normally toward **Dao Weight**.
+Levels 21–40 also grant a **Subpath or Wheel gift** at **CL 23** and **CL 33** (Book 3), a **Path gift** at **CL 26, CL 31, CL 36, and CL 40** (*Cultivator's Handbook*, Chapters 4–6A), and open the **Void Realm Talents (CL 21+)** and **Heavenly Emperor Realm Talents (CL 31+)** of every Aspect from which you may learn talents (Book 2). Those Aspect talents are chosen and paid for like any other Aspect talent, and each counts normally toward **Dao Weight**.
 
 ---
 
@@ -115,11 +115,12 @@ Every Aspect in **Book 2: Aspects of the Dao** ends with a standardized **`## My
 
 ## 5. Post-20 Path Rules (CL 21+)
 
-Each core Path gains one permanent post-20 rule when that Path reaches **CL 21+** (always on, 0 cost; multi-Path cultivators gain each rule for every Path at CL 21+). Full canonical rules live in **Cultivator's Handbook, Chapters 4–6**:
+Each core Path gains one permanent post-20 rule when that Path reaches **CL 21+** (always on, 0 cost; multi-Path cultivators gain each rule for every Path at CL 21+). Full canonical rules live in **Cultivator's Handbook, Chapters 4–6A**:
 
 - **Body Refining — *Wears the Dao*** *(canonical text: Cultivator's Handbook, Chapter 4)*: Wears all blended Dao damage types directly on weapons and unarmed strikes (`+2d10` to Dao Body floor, `+PB` to other hits), doubles Dao Body Speed bonuses, expands Dao Body aura `+10 ft`, and marks lower-Realm melee attackers.
 - **Qi Cultivation — *Projects the Dao*** *(canonical text: Cultivator's Handbook, Chapter 5)*: Doubles Dao Territory radius (`240-ft` base) and Aspect/Mythic range, anchors simultaneous Territory/Decree centers on floating Domain Armaments (unified non-stacking field), and ignores Half/Three-Quarters Cover and lower-Realm spatial interference.
 - **Spirit Awakening — *Shares the Dao*** *(canonical text: Cultivator's Handbook, Chapter 6)*: Shares Leading Dao Mark types, blended hazard immunity, Resistance/Immunity, and Leading Dao Body movement with chosen allies and bonded spirits, and uses your Soul Fragment and bonded spirits within 1 mile as simultaneous Territory/Decree origin points.
+- **Chakra — *Turns the Dao*** *(Cultivator’s Handbook, Chapter 6A)*: Raises the Move number to 5, grants Chakra CL in Temporary HP on a Wheel switch or any Mandala Center Move in combat and opens Dao Body damage types to Open Palm and Stoke the Coals.
 
 ---
 

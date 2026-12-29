@@ -1,3 +1,4 @@
+import {PATH_POOLS} from "./newcomer-data.js?v=olddata1";
 import {MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
 
 export const SAVED_FIGHT_UNSUPPORTED_MESSAGE = "This fight was saved with an older version and can't continue — start a new one.";
@@ -58,7 +59,7 @@ export function playerError({code = "", status = 0, validationErrors = null, req
   if (/MAP_SIZE/.test(code)) return "The map size is invalid. Use a whole number from 6 to 80 for width and 6 to 60 for height, then save again.";
   if (/BACKGROUND|UPLOAD/.test(code) || status === 413) return "The image could not be uploaded. Choose a PNG, JPEG or WebP image under 12 MB, then upload again.";
   if (/MAP_WALL|MAP_TOO_COMPLEX/.test(code)) return "The map's walls could not be saved. Undo the last wall edit or simplify the walls, then save again.";
-  if (/POWERING/.test(code)) return "This ability cannot be paid for by the pool you chose. On your sheet, under “Which pool pays”, pick one of the pools offered — Stamina, Qi or Resonance, the energy your character spends — then save again.";
+  if (/POWERING/.test(code)) return `This ability cannot be paid for by the pool you chose. On your sheet, under “Which pool pays”, choose an available pool (${Object.values(PATH_POOLS).join(", ")}) and save again.`;
   // The refusals of the notes in the journal (notes.js -> POST /api/tabletop/characters/<id>/notes…). Their own codes have to be
   // answered here: the status fallbacks below word a 400 as a fight setup and a 404 as a lost fight or map.
   if (code === "NOTE_EMPTY") return "Write something in the note first, then add it.";

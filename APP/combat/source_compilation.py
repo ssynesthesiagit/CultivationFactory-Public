@@ -107,6 +107,7 @@ _FIELDS = {
     "aspect_paid_reach": frozenset({"kind", "aspect", "pool", "ft"}),  # Aspect actions paid from pool reach this much farther
     "through_silence": frozenset({"kind", "aspect"}),  # Aspect techniques ignore Silence and Deafened
     "support_bonus": frozenset({"kind", "aspect", "pool", "once_group", "formula"}),  # once-per-turn bonus on Aspect damage reduction rolls
+    "exchange_cost": frozenset({"kind", "pool", "amount", "minimum"}),
     "technique_cheaper": frozenset({"kind", "of", "amount", "minimum"}),  # one technique a turn costs less (cost_reductions.cheaper)
     "authority_contest": frozenset({"kind"}),
     "formation_node": frozenset({"kind"}),

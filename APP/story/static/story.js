@@ -557,7 +557,7 @@ function forming() {
 const does = one => el("details", {}, el("summary", {}, "What it does"), one.does.map(each => el("p", {}, el("strong", {}, `${each.name}${each.from > 1 ? `, from level ${each.from}` : ""}. `), each.text)));
 /** What a Method is like, what it does to the qi in a body and on the way up, and what else comes with it. */
 const method = one => [el("p", {}, one.text), ...`${one.holds}; ${one.rises}`.split("; ").map(line => el("p", { className: "muted" }, `${line}.`)), one.does.length ? does(one) : null];
-const PATHS = { "Body Refining": { pool: "Stamina", means: "Flesh and bone become the weapon." }, "Qi Cultivation": { pool: "Qi", means: "You breathe in the world's qi and shape it." }, "Spirit Awakening": { pool: "Resonance", means: "The soul wakes, and you hear things." } };
+const PATHS = { "Body Refining": { pool: "Stamina", means: "Flesh and bone become the weapon." }, "Qi Cultivation": { pool: "Qi", means: "You breathe in the world's qi and shape it." }, "Spirit Awakening": { pool: "Resonance", means: "The soul wakes, and you hear things." }, "Chakra": { pool: "Chakra Points", means: "You turn the Wheels in your body as you move." } };
 
 const plainly = text => text.replace(/\s+/g, " ").trim();
 

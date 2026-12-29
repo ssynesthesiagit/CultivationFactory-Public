@@ -52,6 +52,8 @@ def level_features(rules: Any, paths: list[str], subpaths: list[str], cl: int) -
     for entry in path_level(rules, {"path": paths}, cl):
         by_id = {row["canonical_id"]: row for row in published_path_records()[entry["path_id"]]["compatibility"]["factory"]["stage2_authority"]["features"]}
         rows += [by_id[key] for key in entry["automatic_feature_record_ids"]]
+    rows += [{"canonical_id": key, "display_name": rule["name"]} for key, rule in feature_choices.contracts().items()
+             if rule.get("wheel_cl") == cl and key.partition(".feature.")[0] in paths]
     for key in subpaths:
         rows += [row for row in source().subpaths[key]["feature_progression"] if row["granted_at_cl"] == cl]
     return [{"canonical_id": row["canonical_id"], "display_name": row["display_name"]} for row in rows]
@@ -176,7 +178,7 @@ class Walk:
 
     def path(self) -> None:
         wanted = self.wanted.get("path", [])
-        paths = self.slot("path", "path", "Path", self.menus.paths, needs=max(1, len(wanted)), most=3)
+        paths = self.slot("path", "path", "Path", self.menus.paths, needs=max(1, len(wanted)), most=len(self.menus.paths))
         paths.sort(key=[row["id"] for row in self.menus.paths].index)
         self.have["paths"] = paths
         for path_id in paths:
@@ -270,7 +272,8 @@ class Walk:
     def walk_paths(self, cl: int, climbs: bool = True) -> None:
         """What each Path brings on the levels it passes now."""
         for path_id, passed in risen(self.stood, self.have["paths"], cl, climbs, self.choices).items():
-            if 3 in passed:
+            levels = path_keys.PATHS[path_id]["subpath_levels"]
+            if levels and levels[0] in passed:
                 self.subpath(path_id, cl)
             schools = [key for key in self.subpaths if source().subpaths[key]["owning_path_id"] == path_id]
             for level in passed:
@@ -293,6 +296,12 @@ class Walk:
             if row.get("acquisition"):
                 continue
             key = row["feature_id"]
+            if row.get("wheel") == "foundation":
+                self.foundation(cl)
+                if self.choices.get("foundation"):
+                    seats = verified_foundation_records()[self.choices["foundation"][0]].get("seated_wheels")
+                    if seats:
+                        row["options"] = [o for o in row["options"] if o["id"] in seats]
             options = [{"id": option["id"], "name": option.get("name") or option["id"]} for option in row["options"]]
             picked = self.slot(chapter, f"pick:{key}", feature["display_name"], options, level=cl, line=row["prompt"], told=row["pool"].split("#")[0])
             if picked:
@@ -304,6 +313,11 @@ class Walk:
             self.founded = True
             records = verified_foundation_records()
             verdicts = {key: table_foundation.status(record, paths) for key, record in records.items()}
+            opened = feature_choices.wheels(self.built, cl)["open"]
+            for key, record in records.items():
+                seats = record.get("seated_wheels")
+                if seats and not set(seats).intersection(opened):
+                    verdicts[key] = {"legal": False, "reasons": ["Open the " + " or ".join(seats) + " Wheel first."]}
             self.slot("path", "foundation", "Foundation", self.menus.foundations(), level=cl, why=lambda key: None if verdicts[key]["legal"] else sentence(verdicts[key]["reasons"]))
 
     def advance(self, cl: int) -> None:
@@ -564,7 +578,7 @@ class Walk:
 
     def why_aspect(self, aspect_id: str, known_is_fine: bool = False) -> str | None:
         have = {**self.have, "aspects": set()} if known_is_fine else self.have
-        status = table_advance.aspect_status(aspect_id, have)
+        status = table_advance.aspect_status(aspect_id, {**have, "taught": (aspect_id,)} if known_is_fine and not self.draft.get("from") else have)
         return None if status["legal"] else sentence(status["reasons"])
 
     def why_inheritance(self, record_id: str) -> str | None:
@@ -584,7 +598,7 @@ class Walk:
         status = table_advance.talent_status(row["record"], self.have, won=won)
         if not status["legal"]:
             return sentence(status["reasons"])
-        refused = path_access.blocked(record_id, self.have["paths"], owned_ids=self.have["talents"])
+        refused = path_access.blocked(record_id, self.have["paths"], owned_ids=self.have["talents"], learned=self.have["aspects"])
         return sentence([refused]) if refused else None
 
     def why_insight(self, record_id: str, stands: dict[str, Any]) -> str | None:
@@ -689,7 +703,7 @@ class Walk:
         wanted = [rule["target_id"] for rule in row["record"].get("typed_constraints") or []
                   if rule.get("kind") == "talent" and rule.get("target_id") in self.menus.talents and rule["target_id"] not in self.have["talents"]]
         ready = {**self.have, "cl": TOP, "talents": self.have["talents"] | set(wanted)}
-        return wanted if wanted and table_advance.talent_status(row["record"], ready)["legal"] and not path_access.blocked(record_id, self.have["paths"]) else []
+        return wanted if wanted and table_advance.talent_status(row["record"], ready)["legal"] and not path_access.blocked(record_id, self.have["paths"], learned=self.have["aspects"]) else []
 
     def look(self) -> dict[str, Any]:
         self.missing += [row["slot"] for row in self.chapters["arts"] if "designs" in row and not row.get("optional") and len(row["designs"]) < row["needs"]]

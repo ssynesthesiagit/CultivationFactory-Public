@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental Terrain & Adaptation Power Aspect (Water Basins, Currents, Soaked States, Cleansing, Crushing Depth & Tidal Tsunamis) |
 | **Qi Expression** | Primary: Water Qi · Supporting: Flow Qi, Depth Qi, Cleansing Qi, Memory Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Tidal Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening, Chakra · **Conditional:** Body Refining *(via Tidal Body)* |
 | **Core Loop** | Sculpt **Basins** and **Currents** with **Shape Current**, lash and drench foes **Soaked** via **Water Lash**, redirect allies and waves with **Return the Flow**, and drown battlefields in **Ocean-Sovereign Incarnation** |
 
 ### Dao Profile

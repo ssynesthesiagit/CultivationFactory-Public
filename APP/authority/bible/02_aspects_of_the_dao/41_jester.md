@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Public Bait, Propositions & Punchlines, Pratfalls, Borrowed Roles & Absurd Counters) |
 | **Qi Expression** | Primary: Reversal Qi · Supporting: Joy Qi, Chaos Qi, Mockery Qi, Fate-Tilt Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Body Refining *(via Acrobat of the Crooked Step)*, Qi Cultivation |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Body Refining *(via Acrobat of the Crooked Step)*, Qi Cultivation · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Designate a **Foil** and **Proposition** with **Set the Scene**, punish them when they take the bait via **Deliver the Punchline**, render arrogant foes **Flustered**, and turn overcommitment into psychic backlash |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Jester Rules
 
-- **Key Ability:** Default **Charisma** (WIS for Spirit Awakening; your Body Refining key ability for Body Refining Pratfalls/props).
+- **Key Ability:** Default **Charisma** (WIS for Spirit Awakening; your Body Refining key ability for Body Refining Pratfalls/props, CON/WIS for Chakra).
 - **Non-Magical Bait:** *Set the Scene* and *Deliver the Punchline* are tactical, social, and timing provocations—not Charmed effects (creatures immune to Charmed are affected normally as long as they can perceive you).
 - **Flustered:** Aspect-specific state lasting until the start of your next turn: **cannot take Reactions**, and has **Disadvantage** on its next attack roll or ability check (Disadvantage ends after that roll; no-Reactions lasts the full round).
 - **Starter Perks:** Learning Way of the Jester grants proficiency in **Performance**, **Deception**, or **Acrobatics** (or 1 bonus Mortal Jester talent if proficient in all three), **Set the Scene**, **Deliver the Punchline**, and **1 Mortal Punchline talent** free.

@@ -10,7 +10,7 @@
   "sources": {
     "catalog": {
       "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
-      "sha256": "ad190c1df66fcb3ddba9c3a2d9463df65339544272075326fea33e4083aac4b7"
+      "sha256": "e365103ceb18f9d02b612324baf9e69f85634c624551d8a1abb43817b9d0a073"
     }
   },
   "wealth": {
@@ -2321,6 +2321,80 @@
       "option_b": {
         "entries": [],
         "coin_cc": 500
+      },
+      "fallback_option": "option_a"
+    },
+    "tianxia.path.chakra": {
+      "model": "5.5e Fighter/Monk",
+      "option_a": {
+        "entries": [
+          {
+            "kind": "item",
+            "item_id": "tianxia.mortal.armor.lacquered_lamellar",
+            "quantity": 1
+          },
+          {
+            "kind": "choice",
+            "options": [
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.weapon.jian",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.weapon.dao",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.weapon.qiang",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.weapon.chui",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.weapon.guandao_yanyuedao",
+                "quantity": 1
+              }
+            ],
+            "fallback_index": 0
+          },
+          {
+            "kind": "choice",
+            "options": [
+              {
+                "kind": "item",
+                "item_id": "tianxia.mortal.armor.shield",
+                "quantity": 1
+              },
+              {
+                "kind": "category",
+                "menu": "martial_melee"
+              }
+            ],
+            "fallback_index": 0
+          },
+          {
+            "kind": "item",
+            "item_id": "tianxia.mortal.weapon.biao_qiang",
+            "quantity": 4
+          },
+          {
+            "kind": "item",
+            "item_id": "tianxia.mortal.gear.explorer_s_pack",
+            "quantity": 1
+          }
+        ],
+        "coin_cc": 100
+      },
+      "option_b": {
+        "entries": [],
+        "coin_cc": 1550
       },
       "fallback_option": "option_a"
     }

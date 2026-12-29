@@ -607,6 +607,10 @@ def set_weapon_readiness(engine: Any, actor: Any, weapon: str, held: bool, *,
     while only a drawn weapon contributes its physical grip and can attack.
     Consumers must establish possession before calling this mutation.
     """
+    if not held:
+        from .item_charges import retire
+        if item := item_of(carrying_of(engine, actor.entity_id), weapon_action=weapon):
+            retire(engine, object_id(actor.entity_id, item["key"]), source, shared_only=True)
     readiness = dict(actor.equipment_readiness)
     readiness[weapon] = hand if held and hand else int(held)
     name = engine.action_catalog[weapon].display_name.removesuffix(" attack")
@@ -900,6 +904,8 @@ def lay_down(engine: Any, actor: Any, item: dict[str, Any], source: str) -> None
             "dropped_at": actor.position.model_dump(mode="json")}
     if item.get("weapon_action"):
         data["disables_action"] = item["weapon_action"]  # the engine offers its "Pick up" within reach
+    from .item_charges import retire
+    retire(engine, object_id(actor.entity_id, key), source, shared_only=True)
     engine._apply_condition(actor, DROPPED, source, actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
 
 
@@ -1338,6 +1344,9 @@ def can_drop_held_object(engine: Any, holder: Any, item: dict[str, Any]) -> bool
     identity = str(item.get('object') or '')
     current = next((row for row in held_possessions(engine, holder)
                     if row.get('object') == identity), None)
+    if any(c.data.get("stamp") and c.data.get("object") == identity and c.data.get("protected")
+           for maker in engine.state.actors.values() for c in maker.conditions.values()):
+        return False
     return current is not None and not any(current.get(flag) for flag in
             ('artifact', 'soul_bound', 'fused', 'protected', 'sealed'))
 
@@ -1448,12 +1457,14 @@ def transfer_object(ctx: Any, eff: dict[str, Any]) -> None:
         required = carry.holding_hands(engine, str(item.get("weapon_action") or ""))
         place = ("an accessible carried location" if location == "carried" else
                  "an empty hand" if required == 1 else f"{required} empty hands")
-        say = f"{ability}: {actor.display_name} {verb} {data['item_name']} in {place} on {ctx.target.display_name}."
+        if eff.get("from") == "thief" and result == PLANT:
+            say = f"{ability}: {actor.display_name} hands {data['item_name']} to {ctx.target.display_name}."
+        else:
+            say = f"{ability}: {actor.display_name} {verb} {data['item_name']} in {place} on {ctx.target.display_name}."
     elif result == PLANT:
         data["held_by"] = ctx.target.entity_id
         condition_id = DISARMED
-        say = (f"{ability}: {actor.display_name} plants {data['item_name']} in {ctx.target.display_name}'s hands "
-               f"(\"plant one Tiny object in an accessible location on the target\").")
+        say = f"{ability}: {actor.display_name} puts {data['item_name']} in {ctx.target.display_name}'s hands."
     elif result == FALL or not carry.free_hands(engine, actor):
         spot = _landing_spot(ctx, actor, ability, feet=int(eff.get("landing_range_ft") or ADJACENT_FT),
                              object_id=identity if eff.get("landing_range_ft") else "",
@@ -1642,6 +1653,8 @@ def _transfer_record(engine: Any, identity: str, key: str, victim: Any) -> tuple
 def _rehome(engine: Any, owner: Any, iid: str | None, data: dict[str, Any], *, source: str, actor_id: str,
             condition_id: str = DISARMED) -> None:
     """Record an item's new holder or square as its own removal and its own application, so a saved fight replays it."""
+    from .item_charges import retire
+    retire(engine, _record_identity(owner, data), source, shared_only=True)
     if iid is not None and iid in owner.conditions:
         old = owner.conditions.pop(iid)
         engine._append_event("CONDITION_REMOVED", source, actor_id=actor_id, target_ids=(owner.entity_id,),

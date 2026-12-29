@@ -10,11 +10,11 @@
   "sources": {
     "bible_book6_mundane": {
       "path": "authority/bible/06_treasury_and_armory/01_economy_and_mundane_gear.md",
-      "sha256": "0230bd2bed10b28b1e406fbed37e1d2fba7bb7b58bba881a47bacdf65d8c4848"
+      "sha256": "8256fd7693d167ebcebf7e3b93e7d3ee29a86663d730661445935a6e6b25406b"
     },
     "bible_book6_chassis": {
       "path": "authority/bible/06_treasury_and_armory/02_custom_forging_and_materials.md",
-      "sha256": "eb0601cc16cb4eb07d7759354b288ee293cfa36547878476e8486e11fddfcdcc"
+      "sha256": "f44d906387396e43b263c4ac73d039e10371b364ddc4b663519bc3e5c163256f"
     }
   },
   "counts": {

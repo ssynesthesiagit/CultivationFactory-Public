@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial / Battle-Dress Aspect (Armor Mastery, Fitted Suits, Concealed Plates & Reactive Defenses) |
 | **Qi Expression** | Primary: Armor Qi · Supporting: Lamellar Qi, Mountain-Pattern Qi, Mirror Qi, Battle-Dress Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Designate **Fitted Armor**, turn battle dress into a seamless extension of breath and Qi circuits, deflect lethal blows with reactive plating, and ascend into an unbreakable walking fortress |
 
 ### Dao Profile
@@ -18,7 +18,7 @@
 ## Core Armaments Rules
 
 - **Scope:** Way of Armaments governs armor, helmets, battle robes, shields (proficiency only), concealment, mobility, and reactive armor defenses. Weapons belong to *Way of Weapons*; crafting belongs to *Way of the Blacksmith*.
-- **Key Ability:** Uses your Path key ability (STR, DEX, or CON for Body Refining; INT/CHA for Qi; WIS for Spirit).
+- **Key Ability:** Uses your Path key ability (STR, DEX, or CON for Body Refining; INT/CHA for Qi; WIS for Spirit, CON/WIS for Chakra).
 - **Fitted Armor:** Spend 10 minutes or a Long Rest fitting one suit of proficient armor (1 Fitted Armor at a time). Most Foundation+ Way of Armaments talents require wearing your Fitted Armor.
 - **Free Starter Talent:** Learning Way of Armaments automatically grants **Fitted Armor** plus **1 Mortal Way of Armaments talent** of your choice.
 

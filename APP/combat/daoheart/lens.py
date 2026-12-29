@@ -2,6 +2,7 @@
 
 The places and scales of these numbers belong to the trained network (heart.npz): a change here needs new training.
 """
+from path_keys import CP_POOLS
 import math, re
 import numpy as np
 from ..condition_tone import condition_name, declared_rule, hurts
@@ -10,7 +11,7 @@ from .nature import C, CF, COMP, FIT, PF, WF, dao_vector, dear, deeds_of, doubt,
 SEATS = 8
 LIFE = 500.0
 ENDS = ("END_TURN", "HOLD_POSITION")
-POOLS = ("resource:core.qi", "resource:core.stamina", "resource:core.resonance")
+POOLS = CP_POOLS
 
 
 def share(a, left, top): a = min(a, left); return LIFE * (a / max(1, top) + (a / max(1, left)) ** 2) if a > 0 else 0.0

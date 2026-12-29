@@ -954,6 +954,8 @@ def reaction_teleport(ctx: Any, row: dict[str, Any]) -> bool:
     if not actor.active or feet <= 0:
         return False
     cells = destinations(ctx.engine, actor, feet, where=row.get("where"), requires_sight=row.get("sight") is not False)
+    if row.get("beside_target"):
+        cells = [cell for cell in cells if ctx.engine._distance_actor_to_cell(ctx.target, cell) <= 5]
     if only := row.get("destination_filter"):
         cells = [cell for cell in cells if only(cell)]
     if not cells:

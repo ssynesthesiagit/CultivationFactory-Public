@@ -21,7 +21,7 @@ Methods are long-term scriptures, never daily loadouts. You cannot switch Primar
 - **Resource & Attainment Continuity:**
   - Any **historical Path levels or attainment** you already earned stay yours permanently.
   - Future Method-directed AP flows according to your **new** Primary Method's routing rules.
-  - Recalculate maximum **Stamina, Qi, or Resonance** immediately; if current points exceed the new maximum, trim them to the new cap (switching Methods never restores spent points).
+  - Recalculate maximum **Stamina, Qi, Resonance, or Chakra Points** immediately; if current points exceed the new maximum, trim them to the new cap (switching Methods never restores spent points).
 
 ---
 
@@ -33,7 +33,7 @@ Every Cultivation Method specifies how your earned **Advancement Points (AP)** a
 |---|---|
 | **Exclusive (Single-Path)** | All Method-directed AP flows into the Method's single granted Path at **1× single-Path advancement cost**. |
 | **Dual-Path (Balanced / Split)** | Grants AP advancement across **two** Paths simultaneously (using the Method's printed split/minimum commitment and standard multi-Path AP multiplier). |
-| **Tri-Path (All Three Paths)** | Rare sovereign or supreme scriptures granting AP across **Body Refining, Qi Cultivation, and Spirit Awakening** under their printed commitment ratios and multipliers. |
+| **Tri-Path (Three Granted Paths)** | Rare sovereign or supreme scriptures granting AP across **Body Refining, Qi Cultivation, and Spirit Awakening** under their printed commitment ratios and multipliers. |
 | **Unbound / Adaptive** | Flexible scriptures that allow you to direct AP to eligible Paths you have lawfully unlocked, subject to the Method's printed constraints. |
 
 ---
@@ -52,6 +52,7 @@ Every specialized Method modifies cultivation across three clear pillars:
 Every Method prints a **Circulation** after its three shapes: the way their breath runs in a fight.
 
 - **Circulation:** Yours from the day the Method becomes your Primary Method.
-- **Great Circulation:** Added to it at Core Formation (CL 10).
+- **Great Circulation:** Added to it at Core Formation (Overall CL 10).
 - **No Button:** A Circulation answers what you do anyway: spending from a Path pool, striking, walking or standing still. It takes no Action unless its text says so.
 - **One Breath:** Only your Primary Method circulates. When you change Methods, the old Circulation stops and the new one begins.
+- **Chakra Methods:** Resolve Circulation benefits triggered by spending points or using a Move after the triggering ability resolves in combat. For `PB d4`, roll one d4 per point of your Proficiency Bonus, and likewise for larger dice.

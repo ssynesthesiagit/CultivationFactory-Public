@@ -6,7 +6,7 @@ from combat import falling, zones
 from combat.attack_modes import crossing_modes, owned_removals
 from combat.gate2_runtime_models import Position
 from combat.typed_executor import Context, teleport_subject
-from combat.typed_reactions import on_d20_pending
+from combat.typed_reactions import _counts_as_mundane, on_d20_pending
 from tests.foundation_fight import FOE, ME, Fight
 from tests.h1_support import ready, script
 
@@ -61,6 +61,17 @@ def test_long_range_help_starts_at_its_level(cl, helped):
     f = fight("AIR_BASE_GATHER_CURRENT", AIR + "wind_riding_weapon_cutting", cl=cl)
     aim(f, "Gather Current: Press", 4, 6)
     assert bool(owned_removals(f.e, f.me, f.foe, True)) is helped
+
+
+@pytest.mark.parametrize("delivery, magical", [("ranged", True), ("melee", False)])
+def test_only_shots_into_the_current_become_magical(delivery, magical):
+    """An attack is ranged by its delivery, not by its reach, and the question may come from something without a target."""
+    f = fight("AIR_BASE_GATHER_CURRENT", AIR + "wind_riding_weapon_cutting")
+    aim(f, "Gather Current: Press", 4, 6)
+    typed = {"mundane": True, "range_ft": 10, "weapon": {"attack_delivery": delivery},
+             "effects": [{"type": "attack", "attack_kind": "weapon"}]}
+    assert _counts_as_mundane(f.e, typed, ME, target=f.foe) is not magical
+    assert _counts_as_mundane(f.e, typed, ME)
 
 
 def test_a_fall_is_shortened_by_the_reaction():

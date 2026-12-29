@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental Terrain Power Aspect (Shifting Dunes, Scouring Grit, Quicksand Burial, Heat Mirages & Fused Glass) |
 | **Qi Expression** | Primary: Sand Qi · Supporting: Earth Qi, Wind Qi, Erosion Qi, Glass-Origin Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(Desert-Hardened Frame)*, Spirit Awakening *(Desert Memory Soul)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(Desert-Hardened Frame)*, Spirit Awakening *(Desert Memory Soul)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Spread **Sand Terrain** with **Gather Sand**, lash and blind foes with **Scouring Hand**, drag enemies **Buried** into quicksand or glass prisons, and turn fortresses to dust |
 
 ### Dao Profile

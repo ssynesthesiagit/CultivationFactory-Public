@@ -27,7 +27,7 @@ Cultivators wear magical regalia across distinct **body slots** modeled on class
 - **Exceeding Realm Ability Caps:** Because enhancement bonuses are magical gear bonuses rather than natural advancement, they add directly to your ability score and **may exceed your Realm's normal Ability Score Cap**.
 - **Immediate Effects vs. 24-Hour Stabilization:**
   - **Immediately upon attuning and wearing:** Apply your new ability modifier to ability checks, saving throws, attack rolls, damage rolls, AC, Initiative, and Save DCs. A **Constitution** enhancement treasure immediately increases your current and maximum Hit Points by `(modifier increase) × Overall CL`. Removing or unattuning it immediately subtracts that same amount from your maximum and current Hit Points (this removal cannot reduce your current Hit Points below 1 on its own).
-  - **After 24 continuous hours worn and attuned:** The enhancement bonus stabilizes and also counts toward maximum **Cultivation Point pools (Stamina, Qi, Resonance)**, **prerequisites**, and **training calculations**. Removing or unattuning the item immediately drops those derived values back to your unenhanced score, and any current CP above the reduced maximum is lost.
+  - **After 24 continuous hours worn and attuned:** The enhancement bonus stabilizes and also counts toward maximum **Cultivation Point pools (Stamina, Qi, Resonance, Chakra Points)**, **prerequisites**, and **training calculations**. Removing or unattuning the item immediately drops those derived values back to your unenhanced score, and any current CP above the reduced maximum is lost.
 - **Alternate Traditional Forms:** Sects sometimes craft these same enhancements in other logical 3.5 body slots (such as a Neck-slot *Periapt of Serene Wisdom* or Hands-slot *Gauntlets of Giant Might* for `+2`). Custom variants use the exact same Grade, Attunement, cost, and rules, occupying the slot of their chosen form.
 
 | Ability | Slot | +2 (Saint · 2,000 GT) | +4 (Sovereign · 20,000 GT) | +6 (Imperial · 100,000 GT) |
@@ -1804,7 +1804,7 @@ If the bag is destroyed, occupants appear Prone in the nearest unoccupied spaces
 **Grade:** Saint · **Type:** Wondrous Item · **Attunement:** 1 Attunement Slot(s) · **Appraisal:** 2000 GT · *Aspects: Qiweaving, Medicine, Water*
 
 The kettle prepares six servings of meridian-clearing tea during a Short or Long Rest using herbs worth 1 Mid-Grade Spirit Stone.
-A creature can drink one serving during that rest to regain expended CP, Stamina, or Resonance equal to its Proficiency Bonus.
+A creature can drink one serving during that rest to regain expended Stamina, Qi, Resonance, or Chakra Points equal to its Proficiency Bonus.
 A creature can benefit from the kettle only once per Long Rest.
 For 1 hour after drinking, the creature has Advantage on saving throws against effects that would prevent it from spending its Path resource or that would corrupt its circulation.
 

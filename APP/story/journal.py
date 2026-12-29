@@ -213,6 +213,8 @@ def _shut(scene, key: str) -> str:
         return (aspect_versions.refused(key, arts.held(one)) or "You can take it up with your next level.") if own else f"It is a version of the {this['of']}, which comes first."
     if own:
         return "It belongs to a Way of yours. Whenever you practise it, you roll twice and keep the better one."
+    if not manuals.allows(one, this["aspect"], taught=one["body"]["met"][key]["how"] == "taught"):
+        return "It does not go with your path."
     if one["body"]["level"] < this.get("level", 1):
         return f"It asks for level {this['level']}."
     return "" if arts.spare(one) > 0 else "Not before your next level: you have learned as much as one level holds."

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Unarmed Combat, Stance Forms, Meridian Strikes & Grounded War-Body Zenith) |
 | **Qi Expression** | Primary: Hardened-Body Qi · Supporting: Metal Qi, Bone Qi, Yang Qi, Impact Qi |
-| **Paths** | **Primary:** Body Refining *(via Iron Body Scripture)* · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining *(via Iron Body Scripture)* · **Open:** Qi Cultivation, Spirit Awakening, Chakra |
 | **Core Loop** | Scale unarmed blows with your **Iron Fist Die**, render foes **Opened** via **Open the Gate**, chain **Form**, **Sequence**, **Guard**, and **Meridian** techniques into devastating combinations, and shatter weapons, formations, and bones with empty hands |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Iron Fist Rules
 
-- **Key Ability:** Choose **Strength, Dexterity, or Constitution** as your Iron Fist ability when learning this Aspect (applies to Unarmed Strike attacks, damage, and Iron Fist Save DCs).
+- **Key Ability:** When learning this Aspect, choose **Strength, Dexterity, or Constitution** as your Iron Fist ability. Through Chakra, use your Chakra key ability instead. This ability governs Unarmed Strike attacks, damage, and Iron Fist Save DCs.
 - **Iron Fist Die:** Replaces your Unarmed Strike damage die: **Mortal `1d6`** · **Foundation `1d8`** · **Core Formation `1d10`** · **Nascent Soul `1d12`**.
 - **Open the Gate / Opened:** When you hit a creature with an Unarmed Strike (or Shove/Grapple it), it becomes **Opened** until the end of your next turn (1 instance per target). *Form*, *Sequence*, and *Meridian* talents exploit **Opened** targets for heavy secondary effects.
 - **Form Limit:** Apply **1 Form talent** per Unarmed Strike unless a talent (such as *Hundred-Form Combination* or *Court of One Hundred Forms*) expands the limit.
@@ -28,7 +28,7 @@
 ## Base Abilities
 
 ### Iron Fist Training & Unarmed Flurry
-- Your Unarmed Strikes use your **Iron Fist Die** (`d6 / d8 / d10 / d12`) + your **Iron Fist ability modifier** (STR, DEX, or CON).
+- Your Unarmed Strikes use your **Iron Fist Die** (`d6 / d8 / d10 / d12`) + your **Iron Fist ability modifier** (STR, DEX, or CON, or your Chakra key ability through Chakra).
 - When you take the Attack action using Unarmed Strikes, you may make **1 additional Unarmed Strike** as a **Bonus Action** (with full ability modifier damage).
 
 ### Open the Gate

@@ -6,7 +6,7 @@ from .condition_names import condition_label, printed_name
 from .display_text import display_text
 from .item_uses import DESTROYED
 from .state_events import is_retained_update
-from .feed_brief import brief
+from .feed_brief import additions, brief
 from .unmaking import NO_REACTIONS_AGAINST
 
 # Items and the load (combat/carry.py): said plainly, not as conditions.
@@ -393,7 +393,10 @@ def format_history_feed(
         cause = payload.get("display_source_id") or source_id  # the recorded id of what caused this row (feed_brief)
         roll_id = payload.get("roll_id")
         linked_roll = roll_by_id.get(str(roll_id)) if roll_id else None
+        # Fixed damage consumes no dice and shares its counter with the next roll.
         roll = linked_roll or (payload if payload.get("expression") else None)
+        if payload.get("expression") and "counter_start" in payload and payload["counter_start"] == payload["counter_end"]:
+            roll = payload
         weapon = ((action_profiles or {}).get(source_id) or {}).get("weapon") or {}
         # The engine's primary attack damage records its critical-hit status;
         # separate effect rolls must not inherit the weapon's ability label.
@@ -500,7 +503,10 @@ def format_history_feed(
                             and rolled.get("name") and rolled["name"] != source:
                         dealt_by, cause = str(rolled["name"]), rolled["cause"]
                 source = dealt_by  # what dealt this packet, for its summary clause too
-                summary = f"{actor} — {dealt_by} dealt {amount} {damage_type} to {targets or 'the target'}"
+                summary = (f"{actor} lost {amount} HP to {dealt_by}" if damage_type == "self" else
+                           f"{actor} — {dealt_by} dealt {amount} {damage_type} to {targets or 'the target'}")
+                if extra := additions(payload, lambda key: _name(key, definition_names)):
+                    summary += f" ({extra})"
                 summary += _damage_gap(payload, reduced_by)
                 if isinstance(remaining, int):
                     summary += f"; {remaining} HP remained"
@@ -538,10 +544,15 @@ def format_history_feed(
             else:
                 summary = f"{actor} moved from unknown cell to {_pos_text(after)}"
                 summary += distance_text + "."
+        elif event_type == "ATTACK_CRITICAL_RESOLVED":
+            result = "a critical hit" if payload["critical"] else "a normal hit"
+            summary = f"{actor}'s attack against {targets} counts as {result}."
         elif event_type == "RESOURCE_SPENT":
             resource = _name(payload.get("resource_id"), definition_names)
             payments[(actor_id, source_id)] = payload
-            if str(payload.get("resource_id") or "").startswith("resource:uses."):
+            if source_id == "passive:resource_clock.expired":
+                summary = f"{actor} lost {payload['amount']} {resource} when it expired."
+            elif str(payload.get("resource_id") or "").startswith("resource:uses."):
                 summary = f"{actor} used {resource.removesuffix(' uses')}; {payload.get('remaining', 'unknown')} uses remain in this fight."
             else:
                 summary = f"{actor} spent {payload.get('amount', 'an unrecorded amount')} {resource} for {source}; {payload.get('remaining', 'unknown')} remained."
@@ -556,6 +567,11 @@ def format_history_feed(
             summary = f"{actor}'s {_name(payload.get('resource_id'), definition_names)} expired."
         elif event_type == "RESOURCE_TRIGGERED":
             summary = f"{actor} triggered {_name(payload.get('resource_id'), definition_names)} through {source}."
+        elif event_type == "CONDITION_UPDATED" and payload["data"].get("vessel"):
+            item = payload["data"]
+            summary = f"{item['label']} has {item['charges']} of {item['capacity']} charges" + (" and is Brimming." if item["brim"] else ".")
+        elif event_type == "CONDITION_UPDATED" and "opened" in payload["data"]:
+            summary = f"{actor} marked {targets} with {payload['data']['label']}."
         elif event_type == "CONDITION_APPLIED":
             record = payload.get("gate3_condition_after") or {}
             conditions[str(payload.get("instance_id"))] = record  # so the line for its end can name it
@@ -687,6 +703,8 @@ def format_history_feed(
                 summary += "; the resulting pool was not recorded."
         elif event_type == "REACTION_RESOLVED" or (event_type == "DAMAGE_REDUCTION_APPLIED" and payload.get("carried_budget")):
             summary = reaction_words(payload, actor, targets, source)
+            if payload.get("reroll"):
+                summary += f" {targets} rerolled with Disadvantage: {_roll_text(payload['reroll'])}."
             spend = payload.get("spend")
             passive_reduction = (payload.get("passive") or payload.get("carried_budget")) and payload.get("checkpoint") == "DAMAGE_APPLICATION" and type(payload.get("reduction")) is int and payload["reduction"] > 0
             if not passive_reduction and isinstance(spend, int) and spend:
@@ -790,6 +808,8 @@ def format_history_feed(
             # An uncommanded creature Dodges automatically; the companion also holds its ground.
             summary = _COMPANION_DEFAULTS.get(str(payload.get("behavior") or ""),
                                                "{actor} took no action, so it takes the Dodge action.").format(actor=actor)
+        elif event_type == "PER_TURN_USES_RESET":
+            summary = f"{actor} can use once-per-turn abilities again."
         elif event_type == "ONCE_PER_TURN_CLAIMED":
             # This used to fall through to the dead-placeholder
             # else. An internal once-per-turn guard changed nothing a player can see, so it is
@@ -822,8 +842,6 @@ def format_history_feed(
             summary = str(payload["log"])  # a plug-in's own plain line (combat/zones.py note)
         elif event_type == "PASSIVE_TRIGGERED" and payload.get("on_event"):
             summary = f"{actor} triggered {source}."
-        elif event_type == "PER_TURN_USES_RESET":
-            summary = f"{actor} regained their once-per-turn uses."
         elif event_type == "TYPED_DASH_GRANTED":
             summary = f"{actor} gained a Dash."
         elif event_type == "LIFE_STATE_CHANGED":

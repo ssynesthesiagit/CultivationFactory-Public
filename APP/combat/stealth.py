@@ -45,6 +45,9 @@ def concealment_permission(engine: Any, actor: ActorState, inside: str | None = 
     from . import motion
     from .zones import lesser_concealment
 
+    if inside and inside.startswith("covered "):
+        from .event_filters import _in_state
+        return _in_state(engine, actor, actor, inside)
     return inside == "obscured" and motion.obscured(engine, actor) or bool(lesser_concealment(engine, actor))
 
 
@@ -83,6 +86,9 @@ def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     square), "covered" (that, or cover from every enemy that sees it), "anywhere"."""
     if not actor.active or hidden(actor) is not None or hiding_denied(actor, ("visual_concealment", "sound_reliance")) or watched(engine, actor):
         return False
+    if inside == "cover_or_ally":
+        return in_cover(engine, actor) or any(a is not actor and a.active and a.team_id == actor.team_id
+                and engine._distance_actor_to_actor(actor, a) <= 5 for a in engine.state.actors.values())
     if inside == "anywhere" or inside == "covered" and in_cover(engine, actor):
         return True
     return concealment_permission(engine, actor, "obscured" if inside == "covered" else inside) or not any(sees(engine, foe, actor) for foe in foes(engine, actor))
@@ -196,7 +202,7 @@ def after_move(engine: Any, mover: ActorState) -> None:
     area it hid in with Hide in Darkness."""
     break_veil(engine, mover, "move")
     iid = hidden(mover)
-    if iid is None or concealment_permission(engine, mover, (mover.conditions[iid].data or {}).get("inside")):
+    if iid is None or mover.turn_flags.get("stay_hidden") or concealment_permission(engine, mover, (mover.conditions[iid].data or {}).get("inside")):
         return
     if any(sees(engine, foe, mover) for foe in foes(engine, mover)):
         reveal(engine, mover, "move", "seen")
@@ -295,7 +301,8 @@ def hide(engine: Any, actor: ActorState, bonus: int, source: str, mode: str = "N
     if success:
         data = {"stealth_total": total,
                 **({"hiding_basis": ",".join(basis)} if basis != ("visual_concealment", "sound_reliance") else {}),
-                **({"inside": "obscured"} if inside in ("obscured", "covered") else {})}
+                **({"inside": "obscured"} if inside in ("obscured", "covered") else
+                   {"inside": inside} if inside and inside.startswith("covered ") else {})}
         engine._apply_condition(actor, HIDDEN, source, actor.entity_id, expires_on="UNTIL_REMOVED", data=data)
         for row in motion._active(engine, actor, "hide_shared"):
             near = [ally for ally in engine.state.actors.values() if ally is not actor and ally.team_id == actor.team_id

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Hybrid Martial / Power Control Aspect (Links, Tethers, Prisons, Rescue Lines & Anchors) |
 | **Qi Expression** | Primary: Binding Qi · Supporting: Metal Qi, Earth-Anchor Qi, Karma/Obligation Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Strike with **Chain Lash**, fasten **Tethers** to render foes **Bound** or **Restrained**, **Anchor** allies against falls and displacement, and lock down escape routes with **Prisons** |
 
 ### Dao Profile

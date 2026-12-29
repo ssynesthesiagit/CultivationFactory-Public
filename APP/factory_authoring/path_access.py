@@ -1,21 +1,15 @@
-"""Which Paths may learn which Aspects (what a body's Qi may reach: combat/body_variants.py).
-
-authority/Tianxia_Aspect_Path_Access_R1.json holds each Aspect's printed Primary / Secondary / Rare Path lines. A Path
-not listed cannot learn the Aspect (Ash lists Qi Cultivation and Spirit Awakening only). Conditional routes map a Path id to true for an un-gated printed route, or to a gate dict carrying any_owned_record_ids (the Venom Body Method/Scripture unlock); can_learn treats every non-dict route as a free route.
-"""
-
+"""A Path may learn its primary and open Aspects, plus conditional routes whose requirements it meets."""
 from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
+from path_keys import ASPECTS, BODY_REFINING as BODY, PATHS
 from rule_files import rule_json
 
 APP = Path(__file__).resolve().parents[1]
-ACCESS = APP / "authority" / "Tianxia_Aspect_Path_Access_R1.json"
 TYPED = APP / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json"
-BODY = "tianxia.path.body_refining"
 
 
 @lru_cache(maxsize=1)
@@ -25,28 +19,31 @@ def _mechanics() -> dict[str, dict[str, Any]]:
 
 
 def access() -> dict[str, Any]:
-    return rule_json(ACCESS)["aspects"]
+    return ASPECTS
 
 
 def mechanic(talent_id: str) -> dict[str, Any] | None:
     return _mechanics().get(talent_id)
 
 
-def can_learn(aspect_id: str, paths: Iterable[str], owned_ids: Iterable[str] = ()) -> bool:
-    entry = access().get(aspect_id)
+def can_learn(aspect_id: str, paths: Iterable[str], owned_ids: Iterable[str] = (), *, taught: bool = False) -> bool:
     paths = set(paths)
-    if entry is None or not paths:
-        return True  # an unknown Aspect, or no Path chosen yet: nothing to check
-    if paths & {*entry["primary"], *entry["open"]}:
+    if aspect_id not in ASPECTS or not paths:
         return True
     owned = set(owned_ids)
-    return any(path in paths and (not isinstance(route, dict) or
-               bool(owned.intersection(route.get("any_owned_record_ids", ()))))
-               for path, route in entry["conditional"].items())
+    for key in paths & PATHS.keys():
+        path = PATHS[key]
+        if aspect_id in path["primary"] or aspect_id in path["open"]:
+            return True
+        if aspect_id in path["conditional"]:
+            route = path["conditional"][aspect_id]
+            if not isinstance(route, dict) or (taught and route.get("teacher")) or owned.intersection(route.get("any_owned_record_ids", ())):
+                return True
+    return False
 
 
 def blocked(choice_id: str, paths: Iterable[str], aspect_of_route: dict[str, str] | None = None,
-            owned_ids: Iterable[str] = ()) -> str | None:
+            owned_ids: Iterable[str] = (), learned: Iterable[str] = ()) -> str | None:
     """Why this choice is not for a character of these Paths, or None."""
     paths = set(paths)
     if not paths:
@@ -55,6 +52,9 @@ def blocked(choice_id: str, paths: Iterable[str], aspect_of_route: dict[str, str
     row = None if aspect_id else mechanic(choice_id)
     if row is not None:
         aspect_id = row.get("aspect_id")
+    # The Background and Sect Trial already granted access to this Aspect.
+    if aspect_id in learned and any(PATHS[key]["index"]["path_profile"].get("background_access") for key in paths):
+        return None
     if aspect_id and not can_learn(aspect_id, paths, owned_ids):
         return f"{access()[aspect_id]['name']} is not an Aspect your Path can learn"
     return None

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Power / Script & Illustration Aspect (Living Ink, Marks, Seals, Painted Beasts & True Names) |
 | **Qi Expression** | Primary: Inscription Qi · Supporting: Record Qi, Water-Ink Qi, Law/Name Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Inked Body Insight)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Inked Body Insight)*, Chakra *(with a teacher)* |
 | **Core Loop** | Conjure **Living Ink**, whip **Ink Lash** from yourself or distant **Ink Marks**, paint living beasts and scripture walls, teleport along ink lines, and bind reality through written **Seals** |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Ink Rules
 
-- **Key Ability:** Default **Intelligence** (Qi Cultivation), **Wisdom** (Spirit Awakening), or **your Body Refining key ability** (Body Refining with *Inked Body*).
+- **Key Ability:** Default **Intelligence** (Qi Cultivation), **Wisdom** (Spirit Awakening), or **your Body Refining key ability** (Body Refining with *Inked Body*), or **Constitution or Wisdom** (Chakra).
 - **Ink Marks:** Maintain up to **`PB + key mod`** active Ink Marks at once (last **1 hour** by default; creating beyond cap fades oldest). Choose **obvious** or **concealed** (Perception/Investigation vs Save DC to spot) when placing.
 - **Scope:** Way of Ink governs living calligraphy, marks, painted constructs, and seals—distinct from *Way of Talismans* (consumable paper writs) and *Way of Formations* (large anchored arrays).
 

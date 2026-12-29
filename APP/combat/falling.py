@@ -152,6 +152,12 @@ def cushion(engine, actor, distance, less_by="fall_damage_less"):
         rule = {**(held.data or {}), **rule}
         value = lambda key: formula_value(rule[key], numbers_of(engine, engine.state.actors[held.source_actor_id]))[0] if rule.get(key) else 0  # noqa: E731
         feet, less = max(feet, value("fall_ignored_ft")), less + value(less_by)
+    if less_by == "fall_damage_less" and actor.turn_flags.pop("_round_climbing_grant", False):
+        for other in engine.state.actors.values():
+            if engine._distance_actor_to_actor(actor, other) <= 5:
+                for held in other.conditions.values():
+                    if held.source_actor_id == actor.entity_id:
+                        feet = max(feet, held.data.get("placement", {}).get("landing_allowance", 0))
     for row in _traits(engine, actor, "safe_fall"):
         feet = max(feet, row["distance_ft"] if row.get("first") else distance if distance <= row.get("distance_ft", distance) else 0)
     for row in _traits(engine, actor, less_by):

@@ -1,4 +1,5 @@
 // Generated from Bible-sourced rules by tools/newcomer_text_data.py.
+export const PATH_POOLS = {"qi": "Qi", "stamina": "Stamina", "resonance": "Resonance", "chakra": "Chakra Points"};
 export const RESOURCE_RULES = {};
 Object.assign(RESOURCE_RULES, {
   "Affliction Adaptation": [
@@ -11,6 +12,20 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.body.heaven_answering_adaptive_body.feature.perfect_counter_evolution",
       "name": "Perfect Counter-Evolution",
       "text": "CL18 - Perfect Counter-Evolution\nReaction\nTrigger: You take a valid unadapted damage type or fail a save imposing an eligible condition.\nCost: 2 Stamina\nLimit: Once per round\n- Damage Response: Gain the Adaptation before damage is finalized and apply its benefits to the triggering packet.\n- Affliction Response: Gain the Affliction Adaptation and reroll the failed save, using the new result.\nReturn the Lesson deals 4d8 Force instead of 2d8.\nYou still cannot adapt to Void, untyped damage, maximum-Hit-Point loss, aging, Realm Suppression, CL reduction, permanent identity rewriting, or an effect explicitly barring adaptation."
+    }
+  ],
+  "Air Root": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Air Root",
+      "text": "- Name: Air Root\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Air Root when you roll Initiative, use your seated Wheel’s Move (Still the Mind), succeed on a Wisdom or Charisma save or hit a hostile creature while within 10 feet of an ally. Refresh a root you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Keep the Name\n - Evict the Guest\n - Root Stroke"
+    }
+  ],
+  "Amber Drop": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Amber Drop",
+      "text": "- Name: Amber Drop\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Slip the Net or Tiger's Mark), deal Piercing damage to a hostile creature or leave one below full Hit Points with an attack.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of combat\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Match the Pulse\n - Second Sting"
     }
   ],
   "Ancestral Resonance": [
@@ -96,6 +111,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 - Four-Hand Sequence\nOnce per turn when you take the Attack action, spend 1 Battle Hand to choose one:\n- Draw or stow two weapons.\n- Move 5 feet without provoking.\n- Gain +1 AC until your next turn.\n- After one attack misses, add Proficiency Bonus to the attack roll, potentially turning it into a hit.\n- After one attack hits, deal additional damage equal to Proficiency Bonus.\nOnly one Battle Hand can modify the same attack roll."
     }
   ],
+  "Beat": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Beat",
+      "text": "- Name: Beat\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Slip the Net or Stoke the Coals), hit a hostile creature with a melee attack, or see an ally within 15 feet hit one.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Crossed Petals\n - Barefoot Courage\n\nCL10 - Counter-Resonance\nReaction\nTrigger: You or a creature within 10 feet takes damage from an attack or area effect.\nCost: 2 Stamina and 1 Body Beat\nLimit: Once per round\nReduce damage to one protected creature by 3d8 + your Body Refining key ability modifier.\nIf reduced to 0, each chosen hostile creature within 10 feet of the protected creature makes a Constitution save, taking 2d8 Thunder damage and being pushed 10 feet on a failure, or half damage and no push on a success.\n\nCL3 - Bone-Drum Strike\nYour unarmed strikes may deal Thunder damage.\nTrigger: You hit with an unarmed strike.\nCost: 1 Body Beat\nLimit: Once per turn\nDeal an additional 1d8 Thunder damage, increasing to 2d8 at CL11 and 3d8 at CL17.\nChoose one:\n- No Reactions until the start of the target's next turn.\n- Push 5 feet.\n- Disadvantage on its next Constitution save to maintain Concentration before the start of your next turn.\n- One object, temporary barrier, or Formation Anchor struck takes additional Thunder damage equal to twice your Proficiency Bonus."
+    }
+  ],
   "Beauty Mark": [
     {
       "source": "tianxia.talent.beauty.social_perception_craft#gentle_smile_method",
@@ -122,9 +144,9 @@ Object.assign(RESOURCE_RULES, {
       "text": "Deep Bite & Execution Mark (Bite / Execution)\n- Deep Bite: Spend 1 CP or Focus to make Bite last 1 minute (target must spend an Action and beat your Save DC to clear it)."
     },
     {
-      "source": "tianxia.subpath.body.oni_blood.feature.bite_the_mask",
-      "name": "Bite the Mask",
-      "text": "CL23 — Bite the Mask\nWhen you test Blood Hunger, you may bite down on the mask and attempt restraint. On a success, regain 4 Stamina and gain Blood Drinker healing as if you had felled a qualifying enemy. On a failure, keep the usual penalties and immediately move up to your Speed toward a Bloodied enemy without provoking Opportunity Attacks."
+      "source": "foundation.black_jaguar_shadow_pelt.low_bite",
+      "name": "Low Bite",
+      "text": "Features\n - Low Bite: No Action, when you hit a hostile creature within 5 feet, spend 1 Scent. Deal PB d6 extra damage of the hit's type. If it was already below half its maximum Hit Points, it falls Prone."
     }
   ],
   "Bitter Dreg": [],
@@ -133,6 +155,20 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Bitter Heartfire",
       "text": "- Name: Bitter Heartfire\n- Maximum: 1\n- Starting: 0\n- Gain: You miss a hostile creature, a hostile creature succeeds on a save against a technique of this Foundation, or you fail a save or check against a hostile creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Bitter Return Strike\n - Refuse the Bitter Lesson\n - Heartfire Surge"
+    }
+  ],
+  "Black Gall": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Black Gall",
+      "text": "- Name: Black Gall\n- Maximum: 1\n- Starting: 0\n- Gain: When Bottle the Fever succeeds or a hostile creature damages you, you may gain 1 Black Gall if empty.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next Short or Long Rest\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Bitter Draught\n - Spit Black\n - Clear the Gall"
+    }
+  ],
+  "Black Petal": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Black Petal",
+      "text": "- Name: Black Petal\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Stoke the Coals or Slip the Net) or finish your turn in combat without spending Chakra Points.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of the scene\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Bitter Tea\n - Night Pollen"
     }
   ],
   "Black Vein Strain": [
@@ -183,6 +219,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.blood_moon_execution_saber_cultivator.feature.write_the_first_sentence",
       "name": "Write the First Sentence",
       "text": "CL3 — Write the First Sentence\nApply Blood-Moon Mark\nTrigger: You hit a creature with a saber-family weapon or saber-delivered cultivation technique.\nCost: 1 Qi\nLimit: Once per turn\nApply one Blood-Moon Mark.\nAfter applying the mark, learn:\n- Whether the target is above or below half its Hit Point maximum.\n- Whether it has active regeneration or automatic healing.\n- Whether an active cultivation effect is preventing death or restoring it from 0 Hit Points.\n- Whether its body is ordinary, transformed, projected, possessed, reconstructed, or an external vessel.\nYou do not automatically learn exact Hit Points, hidden abilities, or the precise name of the effect.\nMarked Cut\nOnce per turn when you damage a marked creature with a saber-family weapon or Qi-powered saber technique, deal additional Slashing or Necrotic damage equal to:\nyour Proficiency Bonus + the number of Blood-Moon Marks on it\nRead the Execution Line\nBonus Action\nChoose one creature bearing at least one mark within 120 feet.\nLearn one of the following:\n- Its current Hit Points.\n- Its current Cultivation Points.\n- The location of one active bodily or cultivation weakness.\n- The Source CL of one effect preventing death, healing it automatically, or restoring it from 0 Hit Points.\n- Whether its body can survive decapitation, dismemberment, heart destruction, Core destruction, or soul displacement.\nA concealed higher-authority effect requires a Cultivation Check against its save DC. On failure, you learn that the answer is concealed."
+    }
+  ],
+  "Blue Flash": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Blue Flash",
+      "text": "- Name: Blue Flash\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Slip the Net or Tiger's Mark), roll Initiative, leave a hostile creature’s reach on your turn, or have a hostile creature miss you with an attack.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of combat\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Look Here\n - Fold Brown"
     }
   ],
   "Body Beat": [
@@ -240,6 +283,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL3 - Internal Brood\nGain Resistance to Poison damage and Advantage against disease.\nAt the start of your turn, spend 1 Brood to regain 1d8 + your Body Refining key ability modifier Hit Points, increasing to 2d8 at CL11 and 3d8 at CL17. This requires no action, functions once per turn, and cannot heal you at 0 Hit Points.\nInfesting Strike\nTrigger: You hit with an unarmed strike.\nCost: 1 Brood\nLimit: Once per turn\nSaving Throw: Constitution\nDeal an additional 1d8 Poison or Necrotic damage. On a failed save, the target becomes Infested until the end of your next turn."
     }
   ],
+  "Bud": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Bud",
+      "text": "- Name: Bud\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Stoke the Coals or Share the Beat), roll Initiative, take damage from a hostile creature, or see an ally within 30 feet become Bloodied.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of combat\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Plant the Orchid\n - Burst the Husk"
+    }
+  ],
   "Burden Mark": [
     {
       "source": "tianxia.talent.earth.burden_the_blade_the_ground_keeps_score_burden#the_ground_keeps_score",
@@ -263,7 +313,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "authority/bible/01_cultivators_handbook/01_welcome_and_core_rules.md",
       "name": "CP",
-      "text": "CP (Cultivation Points): Spendable energy for techniques: Stamina (Body Refining), Qi (Qi Cultivation), or Resonance (Spirit Awakening)."
+      "text": "CP (Cultivation Points): Spendable energy for techniques: Stamina (Body Refining), Qi (Qi Cultivation), Resonance (Spirit Awakening), or Chakra Points (Chakra)."
     }
   ],
   "CXP": [],
@@ -304,6 +354,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.talent.chains.chain_armor_rescue_line_chain_the_door_chain_script_seal#chain_script_seal",
       "name": "Chain-Script Seal",
       "text": "Chain Armor, Rescue Line, Chain the Door & Chain-Script Seal\nRequires: CL 5+\n- Chain-Script Seal (Action, 30 ft, 1 min, 3 CP): Brand a creature, spirit, or object (Charisma save): links to Link-Sense/Anchor the Link and forces Disadvantage on its first attempt to turn Invisible, phase, or teleport."
+    }
+  ],
+  "Chakra Points": [
+    {
+      "source": "authority/bible/01_cultivators_handbook/06a_chakra.md",
+      "name": "Chakra Points",
+      "text": "Cultivation Points: Chakra Points (Chakra CL × key ability modifier, minimum 0)\nRecovery: Short Rest: Half maximum Chakra Points, rounded down (2/Long Rest) · Long Rest: Full · Full Cultivation Session: Full (1/Long Rest)"
     }
   ],
   "Character Scroll": [
@@ -366,6 +423,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Clean Notch",
       "text": "- Name: Clean Notch\n- Maximum: 1\n- Starting: 0\n- Gain: After you hit a hostile creature with a melee attack of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Into the Notch\n - Take the Weight"
+    }
+  ],
+  "Clear Pulse": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Clear Pulse",
+      "text": "- Name: Clear Pulse\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Slip the Net or Tiger's Mark), take the Hide action, or regain Hit Points from an ally.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of combat\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Green Ambush"
     }
   ],
   "Contagion Token": [
@@ -571,6 +635,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Coated Weapon (Bonus Action, 1 min, 1 CP): Coat one weapon, unarmed strike, or 10 ammo pieces—once per turn on a hit, add +PB Poison or Acid and force a Con save or apply 1 Dose Mark."
     }
   ],
+  "Downbeat": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Downbeat",
+      "text": "- Name: Downbeat\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Downbeat when you roll Initiative, use your seated Wheel’s Move (Halt or Share the Beat), hit a hostile creature with a technique of this Foundation or succeed on a Dexterity or Constitution save. Refresh a Downbeat you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Duck Together\n - Break the Bank"
+    }
+  ],
   "Dragon-Wind Momentum": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
@@ -607,6 +678,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.dream_qi_cultivator.feature.dream_refinement",
       "name": "Dream Refinement",
       "text": "CL10 — Dream Refinement\nYou learn to consume the distortion around a real mind without automatically devouring that mind’s defining self.\nRefine a Waking Dream\nAction\nRange: 60 feet\nCost: 4 Qi\nLimit: Once per turn\nSaving Throw: Wisdom\nChoose one creature affected by at least one of the following:\n- Asleep.\n- Charmed.\n- Frightened.\n- A Dream-tagged effect.\n- An Illusion it has not overcome.\n- One of your Lucid Distortions.\n- Your Shared Dream Concordance.\n- Your Dream Ascension field.\nA willing creature may choose to fail.\nFailed Save:\n- The target takes 6d8 Psychic damage.\n- Choose one: regain 2 Qi, gain Temporary Hit Points equal to 3 × PB, or remove one Lucid Distortion or Dream condition you created on the target.\nSuccessful Save:\n- The target takes half damage.\n- You gain no Qi or Temporary Hit Points.\nYou can regain Qi through Refine a Waking Dream once per round and no more than PB times during one scene.\nHarvest a Surface Dream\nRitual Time: 10 minutes\nRange: Touch\nCost: 2 Qi\nTarget: One sleeping, dreaming, Unconscious, Incapacitated, Restrained, Completely Subdued, or willing creature with genuine consciousness\nSaving Throw: Wisdom\nA willing creature may choose to fail. A helpless target still saves unless another feature removes resistance.\nOn a failed save, choose one:\nRefine Cultivation Residue\nChoose one Cultivation Point resource the target possesses.\n- Drain current points up to your Proficiency Bonus.\n- Regain Qi equal to the amount actually drained.\n- The target cannot recover those drained points until it completes a Full Cultivation Session or receives equal- or higher-Source-CL dream restoration.\n- The target gains one level of Exhaustion.\nRefine Surface Memory\n- Observe one brief memory fragment connected to a declared person, place, object, or event.\n- The fragment cannot reveal a true name, Secret inheritance, sealed memory, or defining identity without a Cultivation Check against the protecting authority.\n- The target has Disadvantage on one relevant Intelligence or Wisdom check before its next long rest as the surface association becomes blurred.\n- The memory is not permanently removed.\nRefine Emotional Residue\n- Learn the strongest emotion attached to the current dream.\n- Gain one Dream Resonance until the end of your next long rest.\n- Spend the Resonance to add 1d8 to one Dream-tagged damage or healing roll, or to one Cultivation Check involving Dreams.\nYou can hold one Dream Resonance. Gaining another replaces it.\nOn a successful save:\n- You gain nothing.\n- The target takes 2d8 Psychic damage.\n- If sleeping, it awakens unless another effect keeps it asleep.\n- It knows an outside presence attempted to enter its dream unless the intrusion is concealed by another authority.\nRepeated Harvesting\nA genuine willing donor, patient, captive, sleeper, enemy, or condemned target can be harvested repeatedly. Each additional Harvest before the target completes a Full Cultivation Session or long rest causes:\n- One additional level of Exhaustion on a failed save.\n- 2d8 additional Psychic damage.\n- Disadvantage on the target’s save after the second successful harvest.\nRepeated harvesting can kill or psychologically ruin a target. Ordinary Dream Qi does not thereby gain the right to steal a defining dream permanently.\nInvalid Recursive Sources\nDream Refinement cannot regain Qi from yourself, a consciousness created by your own feature, a mindless construct, a disposable illusion, a recursive copy, or an entity incapable of genuine dreams unless its Source Rule gives it an equivalent independent inner state."
+    }
+  ],
+  "Dream Stone": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Dream Stone",
+      "text": "- Name: Dream Stone\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Stoke the Coals or Still the Mind), succeed on a Wisdom save against a hostile creature, use Take the Dream or see an ally within 30 feet miss a hostile creature.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of the scene\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Chew the Stone\n - Spit the Pit"
     }
   ],
   "Dream Thread": [
@@ -770,6 +848,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL33 — Four Rooms, One Key\nWhen you open the Palace of the Final Riddle, raise a free Puzzle Wall beside each Clue Node. The walls share the Palace’s duration and Concentration. Solving a Final Riddle opens a permanent 5-foot passage of the solver’s choice in the matching wall. When a Node falls or is solved, its wall vanishes. You may teleport each willing ally adjacent to that Node to an open space beside any active Node."
     }
   ],
+  "Firefly": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Firefly",
+      "text": "- Name: Firefly\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Firefly when you use your seated Wheel’s Move (Share the Beat or Still the Mind), hit a hostile creature with a technique of this Foundation or see an ally within 60 feet drop to 0 Hit Points. Refresh a light you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Third Light\n - Walk Beside Me\n - Mourners' Fire"
+    }
+  ],
   "First Water": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
@@ -778,6 +863,13 @@ Object.assign(RESOURCE_RULES, {
     }
   ],
   "Flash-Drawn Talisman": [],
+  "Fold": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Fold",
+      "text": "- Name: Fold\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Sink the Heel or Tiger's Mark), start your turn within 5 feet of a hostile creature, or have a hostile creature miss you in melee.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Clip the Reach\n - Prayer Cut"
+    }
+  ],
   "Forge Mark": [
     {
       "source": "BLACKSMITH_BASE_TEMPER_THE_TOOL",
@@ -968,12 +1060,19 @@ Object.assign(RESOURCE_RULES, {
       "text": "Choruses, Echoes & Counter-Harmonies\nRequires: CL 5+\n- Disruptive Harmony (Reaction when enemy within 60 ft casts/activates a technique, 2 CP): Force a Con or Wis save (target's choice) or suffer 3d8 Psychic/Thunder and Disadvantage on its attack/Concentration roll (or allies gain Advantage on saves vs that technique)."
     },
     {
-      "source": "tianxia.subpath.body.five_viscera_immortal_furnace.feature.fivefold_organ_harmony",
-      "name": "Fivefold Organ Harmony",
-      "text": "CL14 - Fivefold Organ Harmony\nAll five Furnaces are active simultaneously, with separate once-per-turn limits.\nAlso gain Resistance to Acid and Poison, Immunity to ordinary disease, immunity to spoiled or ordinarily poisonous food, and add your Body Refining key ability modifier to one healing roll from a potion, pill, medicine, medicinal food, or alchemical consumable.\nExcess healing from such a consumable becomes Temporary Hit Points, to a maximum of twice your Proficiency Bonus."
+      "source": "tianxia.talent.drain.capacity_without_harmony",
+      "name": "Capacity Without Harmony",
+      "text": "Capacity Without Harmony\nNo action\nRange: Self\nCost: 1 Stolen Pulse and 8 additional HP\nUse Limit: Once per Short Rest\nPull up to PB Cultivation Points from one of the source’s pools, capped by your missing Chakra Points, and regain that many Chakra Points. If you take fewer than PB, you may make up the difference from your marrow, regaining the balance up to your maximum and becoming Dazed until the end of your next turn."
     }
   ],
   "Heart Aspect": [],
+  "Heave": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Heave",
+      "text": "- Name: Heave\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Sink the Heel or Share the Beat), roll Initiative, take damage from a hostile creature, or see an ally within 30 feet fall Prone.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of combat\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Over My Shoulder\n - Under the Yoke"
+    }
+  ],
   "Heaven's Notice": [
     {
       "source": "authority/bible/02_aspects_of_the_dao/24_fate.md",
@@ -1000,6 +1099,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Held Breath",
       "text": "- Name: Held Breath\n- Maximum: 1\n- Starting: 0\n- Gain: At the end of your turn if you moved less than 5 feet that turn. Forced movement and teleportation do not count.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Stitch the Hem\n - Read the String\n - Narrow the World"
+    }
+  ],
+  "Honeycomb": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Honeycomb",
+      "text": "- Name: Honeycomb\n- Maximum: 1\n- Starting: 0\n- Gain: In combat, gain 1 Honeycomb when you use your seated Wheel’s Move (Share the Beat or Halt) or a technique of this Foundation heals an ally or reduces damage to one. Refresh a comb you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Pass the Spoon\n - Guard Bees"
     }
   ],
   "Impurity": [
@@ -1081,6 +1187,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Name: Jade Bead\n- Maximum: 1\n- Starting: 0\n- Gain: After you use a technique of this Foundation with a listed cost of at least 2 CP, or after a hostile creature damages you and you are Bloodied.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Tip the Vessel\n - Splinter Through"
     }
   ],
+  "Jade Fruit": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Jade Fruit",
+      "text": "- Name: Jade Fruit\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Jade Fruit when you use your seated Wheel’s Move (Share the Beat) or you hit a hostile creature with a technique of this Foundation. Refresh a fruit you already hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Split the Fruit\n - Green Bark"
+    }
+  ],
   "Joint Seal": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
@@ -1126,6 +1239,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "Kindle the Rising, Force the Rising & Rising Thread\n- Kindle the Rising (Bonus Action, 60 ft, 0 CP): Place a Kindled Mark on yourself, a willing ally, or an unattended object/effect you created."
     }
   ],
+  "Knock": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Knock",
+      "text": "- Name: Knock\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Sink the Heel or Halt), hit a hostile creature in melee, or touch a Barrier with Sound the Wall.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Hollow the Beam\n - Hold the Roof\n - Loose Flagstone"
+    }
+  ],
   "Knot Tension": [
     {
       "source": "tianxia.tradition.spirit.knot_weaver.feature.pull_both_ends",
@@ -1136,6 +1256,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.tradition.spirit.knot_weaver.feature.tie_the_moment",
       "name": "Tie the Moment",
       "text": "CL6 — Tie the Moment\nReaction\nTrigger: A Resonance Marked creature within 60 feet involved in an Observed Tie makes an attack roll, saving throw, or ability check, or willingly moves 10 feet or more\nCost: 3 Resonance or 1 Knot Tension\nDeclare the tug before the outcome is finalized. Choose one:\n- subtract 1d6 from the triggering attack roll or saving throw;\n- reduce the triggering movement by 10 feet;\n- deny Advantage granted by the other side of the Observed Tie on the triggering roll;\n- if the triggering creature moved away from the other side, pull it 5 feet back after its movement resolves;\n- if it targeted the other side with a hostile effect, impose one ordinary Spiritual Pressure effect after the effect resolves.\nTie the Moment cannot reverse an already resolved event, create an attack target that was illegal at declaration, or force a creature to spend an additional limited resource.\nCounter-Tug\nAn equal- or higher-Source-CL target may spend its Reaction to make a Charisma saving throw. On success, reduce the numerical adjustment by half or ignore the forced movement. This does not refund your cost."
+    }
+  ],
+  "Last Laugh": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Last Laugh",
+      "text": "- Name: Last Laugh\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Last Laugh when you roll Initiative, use your seated Wheel’s Move (Stoke the Coals or Halt), hit a hostile creature in melee or a hostile creature misses you. Refresh a laugh you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of combat\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Catch a Heel\n - Fever Pitch\n - Over the Rail"
     }
   ],
   "Life Echo": [
@@ -1377,6 +1504,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Name: Moon-Sea Radiance\n- Maximum: 1\n- Starting: 0\n- Gain: After you pay CP for a technique of this Foundation, a hostile creature fails a save against one, or you reduce damage to yourself or an ally.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Tide-Moon Interposition\n - Moon-Disc Descent\n - Deep-Water Bearing"
     }
   ],
+  "Mouthful": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Mouthful",
+      "text": "- Name: Mouthful\n- Maximum: 1\n- Starting: 0\n- Gain: Swallow the Blow gives you 1 Mouthful worth as many points as the damage it stopped. Record the amount stopped.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn or when spent\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Spit Iron\n - Poison-Burning Liver"
+    }
+  ],
   "Nightmare Essence": [
     {
       "source": "tianxia.subpath.qi.nightmare_dream_qi_cultivator.feature.the_dream_finds_another_sleeper",
@@ -1413,6 +1547,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "CL14 — Feast of Sleeping Minds\nDream Harvest Field\nAction\nRange: 90 feet\nArea: 30-foot-radius, 30-foot-high cylinder\nDuration: 1 minute\nConcentration: Required\nCost: 7 Qi\nHostile creatures treat the area as difficult terrain.\nA hostile creature makes a Wisdom saving throw when it:\n- Enters for the first time during a turn.\n- Starts its turn inside.\nFailed Save\n- 4d8 Psychic damage.\n- Gain a Nightmare Seed.\n- If already bearing a Seed, it becomes Drowsing until the start of its next turn: it may take an Action or Bonus Action, not both, and cannot take Reactions.\nSuccessful Save\n- Half damage.\n- No Seed.\nFeed the Field\nOnce per round when a creature inside fails a Dream, Illusion, Charmed, Frightened, sleep, or Nightmare saving throw, choose one:\n- Gain one Nightmare Essence.\n- Regain 2 Qi.\n- Grant yourself or one ally Temporary Hit Points equal to twice your Proficiency Bonus.\n- Move your Domain Armament 20 feet.\nDream Through the Weapon\nA bound weapon, bow, mirror, incense vessel, bell, pillow charm, or other legal Dream focus used as your Domain Armament may originate:\n- Nightmare Seed.\n- Devour Dream.\n- Sleepwalker Command.\n- Shared Nightmare Prison.\nA weapon-delivered Dream technique applies only to the first qualifying attack unless it explicitly states otherwise."
     }
   ],
+  "Oath Ring": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Oath Ring",
+      "text": "- Name: Oath Ring\n- Maximum: 1\n- Starting: 0\n- Gain: Gain or refresh 1 Oath Ring after planting your first watch in combat, using your seated Wheel’s Move (Sink the Heel or Share the Beat) or seeing a hostile creature enter your watch.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Keep the Threshold\n - Out You Go\n - Door Brace"
+    }
+  ],
   "Offering": [
     {
       "source": "tianxia.talent.spirit_companions.gentle_offering_method",
@@ -1430,6 +1571,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Old Light",
       "text": "- Name: Old Light\n- Maximum: 1\n- Starting: 0\n- Gain: Spend CP on a technique of this Foundation, hit a hostile creature with one or have a hostile creature fail a save against one.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Sovereign Ray\n - Distant Core Guard\n - Omen Witness"
+    }
+  ],
+  "Omen": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Omen",
+      "text": "- Name: Omen\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Omen when you roll Initiative, use Pulse Reading on a hostile creature, hit one with a technique of this Foundation or use your seated Wheel’s Move (Tiger's Mark). Refresh the Omen if held.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Wake the Sleeper\n - Dust in the Cut"
     }
   ],
   "Omen Die": [
@@ -1470,6 +1618,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Name: Pack Echo\n- Maximum: 1\n- Starting: 0\n- Gain: Hit a hostile creature with a technique of this Foundation while an ally is within 30 feet of you or the target. Any hit on a hostile beast, monstrosity, spirit beast or demon beast also counts.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Pack-Marrow Strike\n - Marrow Pack Guard\n - Beast-Sense Witness"
     }
   ],
+  "Palm Seal": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Palm Seal",
+      "text": "- Name: Palm Seal\n- Maximum: 1\n- Starting: 0\n- Gain: Press the Seal puts 1 Palm Seal on a weapon or shield. Stamping ends your previous seal.\n- Timing: after stamping\n- Frequency: once per use of Press the Seal\n- Expiry: end of your next Long Rest\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Wake the Edge\n - Brace the Rim"
+    }
+  ],
   "Pattern": [
     {
       "source": "tianxia.talent.formations.additional_pattern_repeatable",
@@ -1480,6 +1635,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.talent.drunken_style.laughing_at_certain_death_no_pattern_the_world_swings_wide_falling_upward#no_pattern_to_counter",
       "name": "No Pattern to Counter",
       "text": "- No Pattern to Counter: While Focused, Advantage on saves/checks against divination, movement-locking, or pattern-reading counters."
+    }
+  ],
+  "Pearl": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Pearl",
+      "text": "- Name: Pearl\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Pearl when you roll Initiative, use your seated Wheel’s Move (Slip the Net or Tiger's Mark), succeed on a Wisdom save or a hostile creature misses you. Refresh a Pearl you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Return the Look\n - Late Reflection\n - Pearl Flash"
     }
   ],
   "Perfect Lot": [
@@ -1504,6 +1666,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.talent.alchemy.heaven_defying_resurrection_pills_legendary_recipes#heaven_defying_pill",
       "name": "Heaven-Defying Pill",
       "text": "Heaven-Defying & Resurrection Pills (Legendary Recipes)\n- Heaven-Defying Pill (Legendary, DC 28, 30 days, 1/year): Craft legendary permanent-boon pills (Body Rebuilding, Meridian Rebirth, Tribulation Shield, or Great Breakthrough Pill granting +5 + Advantage on a Realm breakthrough). Select one legendary formula each time you learn this talent: Ability Formula (permanently raise one ability score by +2, up to the campaign Realm cap, 1/lifetime per consumer), Heavenly Purification Formula (purge one major curse, severe poison, spiritual injury, alchemical corruption, or Pill Impurity crisis, Secret, divine, or artifact afflictions may require an opposed check), or Heavenly Resistance Formula (grant one daily use of Legendary Resistance per Long Rest, 1/lifetime per consumer)."
+    }
+  ],
+  "Plume": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Plume",
+      "text": "- Name: Plume\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Halt or Tiger's Mark), roll Initiative or see a hostile creature within 60 feet attack an ally.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Scarlet Alarm\n - Catcall"
     }
   ],
   "Prepared Talisman": [
@@ -1535,6 +1704,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "TAL_FORCE_DISMISS_ANCHOR#pressure_anchor",
       "name": "Pressure Anchor",
       "text": "- Pressure Anchor: You always count as your own Pressure Anchor. Maintain up to PB external Pressure Anchors on willing creatures, unattended objects, or 5-ft surfaces (last 1 hour, dismiss freely)."
+    }
+  ],
+  "Prop Root": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Prop Root",
+      "text": "- Name: Prop Root\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Sink the Heel or Slip the Net), enter water or Difficult Terrain on your turn, or hit a hostile creature with a melee attack.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Raise the Ford\n - Ebb at the Knee"
     }
   ],
   "Pulse Seal": [
@@ -1651,6 +1827,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Name: Remnant Cinder\n- Maximum: 1\n- Starting: 0\n- Gain: When you spend CP on a technique of this Foundation, a hostile creature within 60 feet of you falls to 0 Hit Points, or you succeed on a save against fear or possession.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Last Cinder Guard\n - Ash-Remnant Strike\n - Survivor Cinder Breath"
     }
   ],
+  "Reply": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Reply",
+      "text": "- Name: Reply\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Reply after you roll Initiative, use your seated Wheel’s Move (Halt) or hit a hostile creature with a technique of this Foundation. Refresh a Reply you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Answer Back\n - Clear the Road\n - Crack the Reed"
+    }
+  ],
   "Resonance": [
     {
       "source": "authority/bible/01_cultivators_handbook/06_spirit_awakening.md",
@@ -1668,6 +1851,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.subpath.qi.cinder_heart_cultivator.feature.cinder_touch",
       "name": "Cinder Touch",
       "text": "CL3 — Cinder Touch\nGain Resistance to Fire damage.\nOnce per turn, when one of your Qi-powered techniques deals damage, one creature damaged by the activation takes additional Fire damage equal to your Proficiency Bonus.\nRevealing Ember\nAfter applying Cinder Touch, mark the damaged creature with a visible ember until the start of your next turn. While marked:\n- It sheds Dim Light in a 5-foot radius.\n- It cannot benefit from Invisible against you.\n- It cannot Hide from you using darkness, smoke, ash, or heat distortion alone.\n- Its location is revealed to you while within 60 feet and on the same plane.\nA creature may bear one Revealing Ember from you."
+    }
+  ],
+  "Ring": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Ring",
+      "text": "- Name: Ring\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Still the Mind or Slip the Net), succeed on a Wisdom or Charisma save, or hit a hostile creature within 10 feet.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Price of a Step\n - Coil Around the Mind\n - Second Turn of the Coil"
     }
   ],
   "Rising Mark": [
@@ -1742,6 +1932,20 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Beast-Bone Broth & Predator's Course: Store bone/shell meals as Bone Satiety (unlocks Thick Hide at 2 × PB at CL 5); Predator Step adds +10 ft jump and Advantage tracking Bloodied foes."
     }
   ],
+  "Scarlet Tail": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Scarlet Tail",
+      "text": "- Name: Scarlet Tail\n- Maximum: 1\n- Starting: 1\n- Gain: Finish a short or long rest, or use your seated Wheel’s Move (Slip the Net or Stoke the Coals) while you lack a tail.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: none\n- Same Event: You must have the tail before the triggering event.\n- Spends:\n - Leave the Tail\n - Boiling Escape\n - Last Piece"
+    }
+  ],
+  "Scent": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Scent",
+      "text": "- Name: Scent\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Scent when you use your seated Wheel’s Move (Sink the Heel or Tiger's Mark) or damage a hostile creature with a technique of this Foundation. Refresh the Scent if you have one.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - After the Heel\n - Low Bite\n - Under the Leaves"
+    }
+  ],
   "Scripture Ash": [
     {
       "source": "tianxia.subpath.qi.cremation_cinder_heart.feature.kindle_the_prison",
@@ -1805,6 +2009,13 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Lingering Trace (Imprint, +1 CP): Extend a Shadow Mark to 8 hours—while within 1 mile, sense direction, life, consciousness, and mark status (track up to PB targets)."
     }
   ],
+  "Shell Plate": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Shell Plate",
+      "text": "- Name: Shell Plate\n- Maximum: 3\n- Starting: 3 when you roll Initiative\n- Gain: In combat, regrow 1 Shell Plate after you use your seated Wheel’s Move (Sink the Heel or Still the Mind) or end your turn in the space where you started it.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of combat\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Cast a Plate\n - Scrape Clean\n - Green Edge"
+    }
+  ],
   "Shroud": [
     {
       "source": "tianxia.talent.weather.lingering_mantle_persistent_shroud_2_cp",
@@ -1815,6 +2026,27 @@ Object.assign(RESOURCE_RULES, {
       "source": "tianxia.talent.weather.core_stormlord_arts#pressure_cracking_shroud",
       "name": "Pressure-Cracking Shroud",
       "text": "Core Stormlord Arts\nRequires: CL 10+\n- Pressure-Cracking Shroud (2 CP): Spend 2 CP on a failed Shroud save inside matching gathered weather to strip enemy Resistance to that damage type for 1 round."
+    }
+  ],
+  "Signal": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Signal",
+      "text": "- Name: Signal\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Sink the Heel or Halt), roll Initiative, hit a hostile creature in melee or see an ally within 30 feet do so.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Clear the Tunnel\n - Set the Wedges"
+    }
+  ],
+  "Silk": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Silk",
+      "text": "- Name: Silk\n- Maximum: 1\n- Starting: 0\n- Gain: In combat, gain 1 Silk when you use your seated Wheel’s Move (Slip the Net or Still the Mind) or a hostile creature damages you. Refresh the Silk you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Close the Seam\n - Silk Dressing"
+    }
+  ],
+  "Silver Drop": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Silver Drop",
+      "text": "- Name: Silver Drop\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Silver Drop when you use your seated Wheel’s Move (Slip the Net), hit a hostile creature within 5 feet, succeed on a save against Poisoned or end Poisoned with Draw Venom. Refresh a drop you already hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Silver Fang\n - Moon in the Cup"
     }
   ],
   "Sketched Talisman": [],
@@ -1917,6 +2149,13 @@ Object.assign(RESOURCE_RULES, {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Spirit-Source Dew",
       "text": "- Name: Spirit-Source Dew\n- Maximum: 1\n- Starting: 0\n- Gain: After you restore Hit Points to another creature, give another creature temporary Hit Points or reduce damage to another creature.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Returning Source Guard\n - Feed the Living Circuit\n - Gentle Source Pulse"
+    }
+  ],
+  "Spring": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Spring",
+      "text": "- Name: Spring\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Sink the Heel or Halt), jump at least 10 feet on your turn, or succeed on a Dexterity save against a hostile creature.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Up from the Reed\n - Two Heels Down"
     }
   ],
   "Spring Dew": [
@@ -2076,7 +2315,7 @@ Object.assign(RESOURCE_RULES, {
     {
       "source": "tianxia.tradition.spirit.well_of_hours.feature.the_well_has_no_bottom",
       "name": "The Well Has No Bottom",
-      "text": "CL18 — The Well Has No Bottom\nYou reveal the local truth that every present moment rests above an immeasurable depth of moments that might have been.\nAction\nRange: 90 feet\nArea: 30-foot-radius sphere\nCost: 10 Resonance\nDuration: Concentration, up to 1 minute\nThe area becomes a Well of Hours, a spiritual-temporal field and Source Rule.\nWhen the field appears, record the following for every creature of your choice currently in the area:\n- its space;\n- its current Hit Points;\n- its ordinary conditions.\nThis record is its Round Image.\nAt the start of each of your turns, replace the Round Image of each chosen creature currently in the field with its current state. When a creature enters the field after it appears, you may choose it for the field. If chosen and still in the field, it gains a Round Image at the start of your next turn.\nFriendly Current\nEach willing creature you choose that starts its turn in the field chooses one benefit:\n- move up to 10 feet without provoking opportunity attacks;\n- stand from Prone without spending movement;\n- draw or stow one item and use Spiritual Sense;\n- gain Temporary Hit Points equal to 2 × your Proficiency Bonus;\n- suppress one ordinary Spiritual Pressure effect on itself until the end of the turn.\nHostile Undertow\nThe first time each round a hostile creature in the field voluntarily moves, makes an attack, activates a technique, or takes a Reaction, it makes a Wisdom saving throw.\nFailed Save: Apply Delayed Movement, Delayed Strike, Delayed Technique, or Delayed Reaction without spending Resonance or gaining Time Debt. The creature also becomes Resonance Marked until the end of its next turn.\nSuccessful Save: Choose one:\n- reduce its Speed by 10 feet until the start of its next turn;\n- it cannot take Reactions until the start of its next turn.\nA creature that succeeds against Hostile Undertow twice during the same activation becomes immune to it for the remainder of that activation unless your Source CL increases.\nReturn to the Bell\nOnce during the activation, when a creature of your choice in the field takes damage, fails a saving throw, is moved, gains a condition, or is reduced to 0 Hit Points, you may use your Reaction to return it to its Round Image.\n- Place it in its recorded space or the nearest legal space within 15 feet.\n- If the recorded Hit Point value is higher, set its Hit Points to that value.\n- Remove ordinary conditions gained after the image was recorded.\n- Restore no Resonance, Stamina, Qi, Hit Dice, item charges, consumed materials, actions, Bonus Actions, Reactions, movement, Concentration, Aspect resources, Insight uses, Domain activations, or other spent resources.\n- Do not restore a destroyed Cultivation Asset, severed limb, broken Foundation, consumed soul, permanent Hidden Injury, completed death, or higher-authority consequence unless a successful Cultivation Check and the originating Source Rule both permit temporal restoration.\nAfter using Return to the Bell:\n- set your Time Debt to its maximum;\n- take 3d10 Psychic damage.\nThis damage ignores Resistance and Immunity and cannot be redirected, deferred, transferred, or reduced by a Well of Hours feature.\nDrink the Unlived Hour\nOnce on each of your turns, you may gain 1 Time Debt to use Borrowed Second without spending Resonance.\nYou can choose Borrowed Second’s weapon-attack or Mind Spike option only once during the entire activation of The Well Has No Bottom.\nCollapse of the Well\nWhen the field ends:\n- every Deferred Consequence whose subject is inside it resolves immediately unless already answered;\n- your remaining Time Debt is converted into Temporal Arrears normally.\nYou cannot activate The Well Has No Bottom again until:\n1. you have no Time Debt;\n2. you have no Temporal Arrears;\n3. after the previous field ends, you complete the Temporal Arrears clearing procedure, even if you had no Arrears remaining.\nThis is a defined cultivation-recharge procedure, not a short-rest or long-rest limit.\nA higher-Source-CL Time, Fate, Void, Samsara, Boundary, Seal, Formation, divine, artifact, or conceptual authority can contest individual operations of the field. Ordinary anti-magic does not automatically erase it unless that effect also suppresses cultivation Source Rules."
+      "text": "CL18 — The Well Has No Bottom\nYou reveal the local truth that every present moment rests above an immeasurable depth of moments that might have been.\nAction\nRange: 90 feet\nArea: 30-foot-radius sphere\nCost: 10 Resonance\nDuration: Concentration, up to 1 minute\nThe area becomes a Well of Hours, a spiritual-temporal field and Source Rule.\nWhen the field appears, record the following for every creature of your choice currently in the area:\n- its space;\n- its current Hit Points;\n- its ordinary conditions.\nThis record is its Round Image.\nAt the start of each of your turns, replace the Round Image of each chosen creature currently in the field with its current state. When a creature enters the field after it appears, you may choose it for the field. If chosen and still in the field, it gains a Round Image at the start of your next turn.\nFriendly Current\nEach willing creature you choose that starts its turn in the field chooses one benefit:\n- move up to 10 feet without provoking opportunity attacks;\n- stand from Prone without spending movement;\n- draw or stow one item and use Spiritual Sense;\n- gain Temporary Hit Points equal to 2 × your Proficiency Bonus;\n- suppress one ordinary Spiritual Pressure effect on itself until the end of the turn.\nHostile Undertow\nThe first time each round a hostile creature in the field voluntarily moves, makes an attack, activates a technique, or takes a Reaction, it makes a Wisdom saving throw.\nFailed Save: Apply Delayed Movement, Delayed Strike, Delayed Technique, or Delayed Reaction without spending Resonance or gaining Time Debt. The creature also becomes Resonance Marked until the end of its next turn.\nSuccessful Save: Choose one:\n- reduce its Speed by 10 feet until the start of its next turn;\n- it cannot take Reactions until the start of its next turn.\nA creature that succeeds against Hostile Undertow twice during the same activation becomes immune to it for the remainder of that activation unless your Source CL increases.\nReturn to the Bell\nOnce during the activation, when a creature of your choice in the field takes damage, fails a saving throw, is moved, gains a condition, or is reduced to 0 Hit Points, you may use your Reaction to return it to its Round Image.\n- Place it in its recorded space or the nearest legal space within 15 feet.\n- If the recorded Hit Point value is higher, set its Hit Points to that value.\n- Remove ordinary conditions gained after the image was recorded.\n- Restore no Resonance, Stamina, Qi, Chakra Points, Hit Dice, item charges, consumed materials, actions, Bonus Actions, Reactions, movement, Concentration, Aspect resources, Insight uses, Domain activations, or other spent resources.\n- Do not restore a destroyed Cultivation Asset, severed limb, broken Foundation, consumed soul, permanent Hidden Injury, completed death, or higher-authority consequence unless a successful Cultivation Check and the originating Source Rule both permit temporal restoration.\nAfter using Return to the Bell:\n- set your Time Debt to its maximum;\n- take 3d10 Psychic damage.\nThis damage ignores Resistance and Immunity and cannot be redirected, deferred, transferred, or reduced by a Well of Hours feature.\nDrink the Unlived Hour\nOnce on each of your turns, you may gain 1 Time Debt to use Borrowed Second without spending Resonance.\nYou can choose Borrowed Second’s weapon-attack or Mind Spike option only once during the entire activation of The Well Has No Bottom.\nCollapse of the Well\nWhen the field ends:\n- every Deferred Consequence whose subject is inside it resolves immediately unless already answered;\n- your remaining Time Debt is converted into Temporal Arrears normally.\nYou cannot activate The Well Has No Bottom again until:\n1. you have no Time Debt;\n2. you have no Temporal Arrears;\n3. after the previous field ends, you complete the Temporal Arrears clearing procedure, even if you had no Arrears remaining.\nThis is a defined cultivation-recharge procedure, not a short-rest or long-rest limit.\nA higher-Source-CL Time, Fate, Void, Samsara, Boundary, Seal, Formation, divine, artifact, or conceptual authority can contest individual operations of the field. Ordinary anti-magic does not automatically erase it unless that effect also suppresses cultivation Source Rules."
     }
   ],
   "Temporary CP": [
@@ -2238,11 +2477,32 @@ Object.assign(RESOURCE_RULES, {
       "text": "- Name: True Point\n- Maximum: 1\n- Starting: 0\n- Gain: After you place a mark on a hostile creature or hit one with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Close the Stitch\n - Turn the Point\n - Touch the Thought"
     }
   ],
+  "Tuft": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Tuft",
+      "text": "- Name: Tuft\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Sink the Heel or Still the Mind), roll Initiative, climb at least 10 feet on your turn, or start your turn at least 10 feet above an ally within 30 feet.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of your next turn\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Spread the Crown\n - Soft Landing"
+    }
+  ],
   "Turning Tide": [
     {
       "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
       "name": "Turning Tide",
       "text": "- Name: Turning Tide\n- Maximum: 1\n- Starting: 0\n- Gain: After you spend Stamina or Qi, or hit a hostile creature with a technique of this Foundation.\n- Timing: after the trigger resolves\n- Frequency: once per round\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Flood Stroke\n - Give With the Ebb\n - Change Banks"
+    }
+  ],
+  "Twist": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Twist",
+      "text": "- Name: Twist\n- Maximum: 1\n- Starting: 0\n- Gain: Gain 1 Twist when you grapple a hostile creature, hit one with an unarmed strike or use your seated Wheel’s Move (Sink the Heel or Slip the Net). Refresh a Twist you hold.\n- Timing: after the trigger resolves\n- Frequency: once per round from the triggers above\n- Expiry: end of your next turn\n- Same Event: Cannot be spent on the same event that generated it.\n- Spends:\n - Death Roll\n - Shut the Jaws"
+    }
+  ],
+  "Twitch": [
+    {
+      "source": "authority/bible/04_methods_and_foundations/02_foundations_rules_and_catalog.md",
+      "name": "Twitch",
+      "text": "- Name: Twitch\n- Maximum: 1\n- Starting: 0\n- Gain: Use your seated Wheel’s Move (Tiger's Mark or Halt), hit a hostile creature with a technique of this Foundation or see a hostile creature within 30 feet move at least 5 feet on its turn.\n- Timing: after resolution\n- Frequency: once per round for the triggers above\n- Expiry: end of combat\n- Same Event: Spend only what you held before the triggering event.\n- Spends:\n - Stitch Sleeves\n - Feel the Pluck"
     }
   ],
   "Unwritten Trace": [

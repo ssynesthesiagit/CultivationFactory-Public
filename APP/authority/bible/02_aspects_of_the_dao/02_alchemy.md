@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Power / Refinement & Volatile Combat Aspect |
 | **Qi Expression** | Primary: Furnace Qi · Supporting: Medicinal Qi, Fire Qi, Refinement Qi, Earth-Digestive Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining (via *Body as Cauldron*) |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening, Chakra · **Conditional:** Body Refining (via *Body as Cauldron*) |
 | **Core Loop** | Refine game-changing **Pills & Elixirs** in downtime, sling **Field Formulae** and **Volatile Pellets** in combat, and summon **Pill Spirits** |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Alchemy Rules
 
-- **Alchemy Key Ability:** **Intelligence** by default (or **Wisdom** via Spirit Awakening, **your Body Refining key ability** via Body Refining's *Body as Cauldron*).
+- **Alchemy Key Ability:** **Intelligence** by default (or **Wisdom** via Spirit Awakening, **your Body Refining key ability** via Body Refining's *Body as Cauldron*, or **Constitution or Wisdom** via Chakra).
 - **Alchemy Check:** `d20 + PB + Alchemy Key Mod`. Before rolling, spend up to **PB CP** to add **`+1` per CP spent** to the check.
 - **Cauldrons & Pill Rarity (Low-Gold Pricing):** Refining requires alchemist's supplies and a cauldron (Travel Cauldron `50 ST` handles Common/Uncommon; Bronze Pill Cauldron `50 GT` handles Rare and grants `+1`; Spirit Furnace `500 GT` handles Very Rare+ and grants `+2`). Improvised gear imposes `−2` on Common/Uncommon checks.
 
@@ -105,7 +105,7 @@ Launch a meridian-blocking smoke pellet. Target makes a Constitution save: **Fai
 
 ### Restorative, Energy & Treacherous Pills *(Uncommon Recipes)*
 **Prerequisite:** CL 5+
-- **Qi Infusion Pill & Stamina Boiling Pill *(Uncommon, `15 GT` ingredients, 3 CP/Stamina refinement, Bonus Action, 1/Short Rest)*:** Recover **`2d6 + PB` CP** (*Qi Infusion Pill* for Qi/Resonance, or *Stamina Boiling Pill* for Body Refining Stamina).
+- **Qi Infusion Pill & Stamina Boiling Pill *(Uncommon, `15 GT` ingredients, 3 CP/Stamina refinement, Bonus Action, 1/Short Rest)*:** Recover **`2d6 + PB` CP** (*Qi Infusion Pill* for Qi/Resonance, or *Stamina Boiling Pill* for Stamina or Chakra Points).
 - **Pill of Restoration *(Action)*:** Ends one Disease, Poisoned condition, or 1 level of non-0-CP Exhaustion, and restores `4d8 + key mod` HP.
 - **False Medicine Pill *(Uncommon, Treacherous)*:** Perfectly mimics one beneficial recipe you know (Study check vs your Save DC to spot). When consumed, grants no benefit and forces a Constitution save: **Fail** = **Poisoned** until finishing a Short Rest; **Success** = Poisoned until end of next turn.
 - **Smoke of Returning Breath *(Medicine)*:** With *Medicinal Smoke*, the target may end **Deafened** or **Blinded**, stand from **Prone** freely, or gain **Advantage** on its next Constitution save before your next turn.

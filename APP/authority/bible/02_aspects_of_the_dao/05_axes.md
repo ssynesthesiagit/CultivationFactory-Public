@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Hewing, Hooking, Guard-Breaking & Execution) |
 | **Qi Expression** | Primary: Hewing Qi · Supporting: Metal Qi, Wood-Cleaving Qi, Earth-Weight Qi, Execution Qi |
-| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Plant **Bite** into enemy guards and armor with **Hewing Strike** or **Cast Axe**, hook shields aside, split barriers, and cash out **Bite** for brutal executions |
 
 ### Dao Profile

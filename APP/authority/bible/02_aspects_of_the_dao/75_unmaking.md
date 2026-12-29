@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted High-Risk Power Aspect (Ruin Channels, Self-Damaging Overdraw, Anti-Structure Erasure & Six Ruin Forms) |
 | **Qi Expression** | Primary: Unmaking Qi · Supporting: Ruin Qi, Destructive Yin Qi, Severance Qi, Entropy Qi, Black-Vein Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Foreign:** Chakra |
 | **Core Loop** | Charge a weapon or limb with **Ruin Channel** or fire **Black Trace**, risk **Crack** and **Black Vein Strain** to unleash catastrophic **Overdraw** bursts, and ascend through the **Six Ruin Forms** |
 
 ### Dao Profile

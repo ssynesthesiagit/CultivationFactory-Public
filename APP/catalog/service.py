@@ -591,6 +591,7 @@ class CoreCatalogImporter:
         manifest's compendium, owner Subpath documents) are declared here too.
         """
         from non_aspect_authority.owner_subpaths import load_owner_subpaths
+        from path_keys import PATHS
         from character_creation.starting_proficiency_authority import TOOL_REGISTRY_PATH
 
         paths: list[Path] = [
@@ -599,9 +600,7 @@ class CoreCatalogImporter:
             APP_ROOT / "authority/bible" / ORIGIN_INSIGHTS_BOOK,
             BIBLE_SECTION_STORE,
             APP_ROOT / "non_aspect_authority/authority/Tianxia_Path_Index_Master_P2A.json",
-            APP_ROOT / "non_aspect_authority/authority/body_refining.path_index.p2a.json",
-            APP_ROOT / "non_aspect_authority/authority/qi_cultivation.path_index.p2a.json",
-            APP_ROOT / "non_aspect_authority/authority/spirit_awakening.path_index.p2a.json",
+            *(APP_ROOT / "non_aspect_authority/authority" / row["index_file"] for row in PATHS.values()),
             APP_ROOT / "non_aspect_authority/authority/Tianxia_Subpath_Tradition_Index_Master_P2B.json",
             APP_ROOT / "non_aspect_authority/authority/subpath_tradition_index_bible.json",
             BACKGROUND_AUTHORITY, BACKGROUND_ROUTES,
@@ -850,11 +849,8 @@ class CoreCatalogImporter:
                 dependencies=_string_list(raw.get("dependencies")),
                 acquisition_channels=["path-selection"],
             )
-        for detailed_name in (
-            "body_refining.path_index.p2a.json",
-            "qi_cultivation.path_index.p2a.json",
-            "spirit_awakening.path_index.p2a.json",
-        ):
+        from path_keys import PATHS
+        for detailed_name in (row["index_file"] for row in PATHS.values()):
             p = APP_ROOT / "non_aspect_authority/authority" / detailed_name
             d = _json(p)
             h = sha256_file(p)

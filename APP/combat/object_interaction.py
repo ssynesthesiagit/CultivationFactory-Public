@@ -25,6 +25,8 @@ def claim(engine, actor, source):
     """Record the same persisted receipt regardless of which interaction used it."""
     if used(actor):
         raise ValueError('Your free object interaction has already been used this turn.')
+    from .creature_passage import come_back
+    come_back(engine, actor, source)
     actor.turn_flags[FLAG] = int(actor.turns_started)
     engine._append_event('ONCE_PER_TURN_CLAIMED', source, actor_id=actor.entity_id,
                          payload={'scope': SCOPE, 'turns_started': int(actor.turns_started)})

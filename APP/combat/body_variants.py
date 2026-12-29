@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from typing import Any, Iterable
 
+import path_keys
 from factory_authoring import body_refining_variants
 from factory_authoring.path_access import BODY, TYPED, access
 from rule_files import rule_json
@@ -45,6 +46,8 @@ def path_synergies(owner_sheet: dict[str, Any], mechanics: dict[str, Any]) -> li
     aspects = {str(key) for key in (owner_sheet.get("aspects_and_talents") or {}).get("aspect_record_ids") or []}
     paths = _paths(owner_sheet)
     return [key for key, row in mechanics.items() if row.get("kind") == "path_synergy" and row["aspect_id"] in aspects and row["path_id"] in paths
+            and (not row.get("key_required") or row["key_required"] == path_keys.sheet_key(owner_sheet, row["path_id"]))
+            and (not row.get("seated") or any(row["seated"] in owner_sheet["path_and_subpath"]["wheels"][place] for place in ("primary", "foundation")))
             and (row["path_id"] != BODY or body_refining_variants.selected(row["aspect_id"], owner_sheet)
                  or not body_refining_variants.default_variant(row["aspect_id"]))]
 

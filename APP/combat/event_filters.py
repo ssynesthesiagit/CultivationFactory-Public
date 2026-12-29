@@ -202,8 +202,8 @@ from __future__ import annotations
 
 import itertools
 from typing import Any
+from path_keys import QI_CULTIVATION
 from .relation_models import opposed
-from .attack_delivery import is_ranged
 from .source_expressions import is_path_or_subpath_feature
 from .mark_limits import count
 
@@ -279,9 +279,12 @@ def scope(engine: Any, owner: Any) -> dict[str, Any]:
 
 def in_scope(engine: Any, owner: Any, typed: dict[str, Any]) -> bool:
     """Whether this technique or attack is one the owner's Foundation names."""
+    return in_pool_scope(scope(engine, owner), typed)
+
+
+def in_pool_scope(wanted, typed):
     from .typed_reactions import _source_attack_kinds
 
-    wanted = scope(engine, owner)
     return bool(wanted.get("weapon") and WEAPON_ATTACKS & _source_attack_kinds(typed)) or typed.get("aspect") in wanted.get("aspects", ())
 
 
@@ -669,7 +672,7 @@ def weapon_words(typed: dict[str, Any]) -> set[str]:
 
 
 # A technique carried by the floating Domain Armament ("conducts") is an attack of that Armament too.
-ARMAMENT = "tianxia.path.qi_cultivation.feature.domain_armament#"
+ARMAMENT = QI_CULTIVATION + ".feature.domain_armament#"
 CARRIERS = {"armament": ARMAMENT + "assault"}
 
 
@@ -679,11 +682,11 @@ def _from_armament(typed: dict[str, Any]) -> bool:
 
 
 def _names(typed: dict[str, Any]) -> set[Any]:
+    from .condition_requirements import _ranged
     from .typed_reactions import _source_attack_kinds
 
     kinds = _source_attack_kinds(typed)
-    ranged = any(is_ranged({"attack_kind": kind}, typed.get("range_ft"), typed.get("weapon")) for kind in kinds)
-    return kinds | {"ranged" if ranged else None} | {"path_feature" if is_path_or_subpath_feature(typed.get("source")) else None} | {tag.lower() for tag in typed.get("tags") or ()} | {
+    return kinds | {"ranged" if _ranged(typed) else None} | {"path_feature" if is_path_or_subpath_feature(typed.get("source")) else None} | {tag.lower() for tag in typed.get("tags") or ()} | {
         typed.get("source"), typed.get("made_by"), typed.get("option_of"), CARRIERS["armament"] if _from_armament(typed) else None, f"{typed.get('option_of')}#{str(typed.get('option_label')).lower().replace(' ', '_')}",
         str(typed.get("unarmed_option") or "").split("_")[0], CARRIERS.get(typed.get("carried_by")), "conducted" if typed.get("carries") else None,
                  {"answer": "paired_strike", "lead": "paired_lead"}.get(typed.get("pair_role"))}
@@ -849,6 +852,54 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         pool = pool_id(who, state[8:])
         return who.resources[pool] >= who.resource_maximums[pool]
+    if state == "realm origin":
+        from .source_expressions import numbers_of
+        return numbers_of(engine, owner)["cl"] >= 36
+    if state == "near living or spirit":
+        from .summons import of_group
+        return of_group(engine, owner, who, "spirit") or (engine._distance_actor_to_actor(owner, who) <= 30
+            and _in_state(engine, owner, who, "living"))
+    if state in ("has implement", "can strike with charge", "can guard with charge", "armor nearby", "charge nearby"):
+        from .item_charges import available, chargeable, nearby_items, protectors
+        if state == "can strike with charge":
+            return bool(available(engine, owner, who, "strike"))
+        if state == "can guard with charge":
+            return bool(protectors(engine, owner, who, "guard"))
+        if state in ("armor nearby", "charge nearby"):
+            return bool(nearby_items(engine, owner, who, 5, armor=state == "armor nearby"))
+        return bool(chargeable(engine, owner, who, {"drive": True}))
+    if state == "holding vessel":
+        from .item_charges import chargeable, held_possessions
+        vessels = chargeable(engine, owner, who, {})
+        return any(item["object"] in vessels for item in held_possessions(engine, who))
+    if state == "standard in hand":
+        from .item_charges import chargeable
+        from .path_numbers import _rows
+        return any(chargeable(engine, owner, owner, row) for row in _rows(engine, owner, "standard"))
+    if state in ("living", "living enemy"):
+        from .creature_types import matches
+        return who.current_hp > 0 and matches(who, ["living"]) and (state == "living" or opposed(who, owner))
+    if state == "draw range":
+        from .path_numbers import _rows
+        from .pulses import _exposed
+        limits = _rows(engine, owner, "draw_limit")
+        opening = _rows(engine, owner, "pulse_opening")
+        reach = limits[0]["range_ft"] if limits else opening[0]["range_ft"] if opening and _exposed(engine, owner, who) else 30
+        return engine._distance_actor_to_actor(owner, who) <= reach
+    if state.startswith("can pay "):
+        return who.current_hp > int(state[8:])
+    if state.startswith("charges "):
+        from .item_charges import stores
+        return bool(stores(engine, owner, who, amount=int(state[8:])))
+    if state == "crossed or unseen":
+        return _was_hidden(engine, owner) or _in_state(engine, owner, who, "crossed")
+    if state.startswith("covered "):
+        from .stealth import foes
+        return all(engine.cover_from(engine._actor_volume(enemy), enemy.entity_id, who)["bonus"] >= 5
+                   or not engine._line_of_sight_actor_to_actor(enemy, who)
+                   for enemy in foes(engine, who) if engine._distance_actor_to_actor(enemy, who) <= int(state.split()[1]))
+    if state == "crossed":
+        return bool(owner.turn_flags.get("crossed:" + who.entity_id))
     if state == "hidden":
         return _was_hidden(engine, who)
     if state == "fooled":
@@ -1079,6 +1130,11 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return any(m.target_field == "healing_reduction" and m.value == "none" for m in who.modifiers.values())
     if state == "wounded":
         return who.current_hp < who.maximum_hp
+    if state.startswith("this round "):
+        return who.turn_flags.get("once_per_round:fact." + state[11:]) == engine.state.round_number
+    if state.startswith("spent_half "):
+        pool = "resource:core." + state.split()[1]
+        return 2 * who.resources[pool] < who.resource_maximums[pool]
     if state == "spent_half":
         from .typed_executor import CP_POOLS
         return any(2 * who.resources[pool] < who.resource_maximums[pool] for pool in CP_POOLS if pool in who.resources)
@@ -1210,6 +1266,13 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         from .paid_relocation import paid
 
         return state[5:] in paid(engine, who)
+    if state.startswith("spent this turn "):
+        for entry in reversed(engine.events):
+            if entry.event_type == "TURN_STARTED":
+                break
+            if entry.event_type == "RESOURCE_SPENT" and entry.actor_id == who.entity_id and entry.payload["resource_id"] == state[16:]:
+                return True
+        return False
     if state == "spent":  # it has no Cultivation Points left
         from .roll_modifiers import cp_pool
 
@@ -1612,6 +1675,23 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
         return engine._distance_actor_to_actor(owner, who) <= max(5, strike.reach_ft or 0 if strike else 0)
     if state.startswith("within "):  # "within 5": that close to the owner
         return engine._distance_actor_to_actor(owner, who) <= int(state[7:])
+    if state.startswith("owns mark "):
+        from .typed_executor import bears_mark
+        return any(bears_mark(other, owner.entity_id, state[10:]) for other in engine.state.actors.values())
+    if state == "donor ready":
+        from .giving import hit_dice_left
+        if owner.turn_flags.get("typed_once_turn:donation") or (owner.current_hp <= owner.proficiency_bonus and not hit_dice_left(engine, owner)):
+            return False
+        reach = max((held.data.get("rule", {}).get("remote_touch", 5) for held in owner.conditions.values()), default=5)
+        return any(a is not owner and a.team_id == owner.team_id and a.current_hp < a.maximum_hp
+                   and engine._distance_actor_to_actor(owner, a) <= reach and _in_state(engine, owner, a, "kind living")
+                   for a in engine.state.actors.values())
+    if state.startswith("stage "):
+        return any(state[6:] in held.data.get("opened", ()) and held.source_actor_id == owner.entity_id for held in who.conditions.values())
+    if state.startswith("guarded "):
+        return any(other.active and other.current_hp > 0 and other is not who and other.team_id == who.team_id
+                   and not _in_state(engine, owner, other, "unconscious") and engine._distance_actor_to_actor(other, who) <= int(state[8:])
+                   for other in engine.state.actors.values())
     if state.startswith("crowded "):  # "crowded 10": another enemy of the owner stands within that many feet of it
         return any(other.active and other is not who and opposed(other, owner) and engine._distance_actor_to_actor(other, who) <= int(state[8:])
                    for other in engine.state.actors.values())
@@ -1641,6 +1721,17 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
 
         return sum(ally.active and ally.team_id == owner.team_id and engine._distance_actor_to_actor(ally, who) <= (
             physical_melee_reach(engine, ally) or 5) for ally in engine.state.actors.values()) > 1
+    if state.startswith("barrier within "):
+        from . import zones
+        from .effect_cover import stats, sections_of, hit_points_left
+        feet = int(state.split()[-1])
+        return any(engine._distance_actor_to_cell(who, c) <= feet and hit_points_left(z, c) > 0
+                   for z in zones.typed_zones(engine) if stats(z) for c in sections_of(z))
+    if state.startswith("above ally "):
+        height, radius = map(int, state.split()[2:])
+        return any(ally.active and ally is not who and ally.team_id == who.team_id and
+                   (who.position.z - ally.position.z) * engine.grid.square_size_ft >= height and
+                   engine._distance_actor_to_actor(who, ally) <= radius for ally in engine.state.actors.values())
     if state == "beside_ally":
         return any(ally.active and ally is not owner and ally.team_id == owner.team_id and min(
             engine._distance_actor_to_actor(ally, who), engine._distance_actor_to_actor(ally, owner)) <= 30
@@ -1873,6 +1964,18 @@ def path_near(engine, owner, actor, subject, near):
     return touches(engine, actor, zones.owned(engine, owner, near["area"]), near["feet"], _between(actor.position, subject.position))
 
 
+def weapon_stamp(engine, owner, label, event):
+    from .typed_reactions import _typed
+    from .weapon_delivery import weapon_identity
+    source = event.get("source_id")
+    arm = getattr(engine, "_struck_with", {}).get(source) or source
+    key = weapon_identity(engine, arm, _typed(engine, arm), getattr(engine.action_catalog.get(arm), "parameters", None))
+    from .item_charges import held_possessions, stamps
+    held = stamps(owner, label)
+    return next(((owner, held[item["object"]]) for item in held_possessions(engine, event["actor"])
+                 if item.get("weapon_action") == key and item["object"] in held), None)
+
+
 def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -> bool:
     """Whether the event is one the line names. ``had_condition: "hidden"`` checks the subject before damage;
     ``as: {"fire": ["flame"]}`` maps damage to the names in ``kept``; ``approached_ft: 10`` counts steps closer to its subject."""
@@ -2020,6 +2123,8 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         held = active(engine, owner, line["recorded_in"])
         if not held or event["source_id"] != technique_of(engine, held.data["rule"]["recorded"]):
             return False
+    if line.get("weapon_of_actor") and not weapon_stamp(engine, owner, line["weapon_of_actor"], event):
+        return False
     if line.get("weapon_of"):
         from .typed_executor import active
         from .typed_reactions import _typed
@@ -2165,6 +2270,12 @@ def fits(engine: Any, owner: Any, line: dict[str, Any], event: dict[str, Any]) -
         return False
     if line.get("to_zero") is not None and (event.get("left") == 0) is not line["to_zero"]:  # "damage_reduced": nothing (false: something) is left of the damage
         return False
+    if line.get("already_bloodied") and (subject.current_hp + event["amount"]) * 2 > subject.maximum_hp:
+        return False
+    if line.get("farther"):
+        from .movement_history import latest_start
+        if engine._distance_actor_to_actor(owner, actor) <= engine._distance_actor_to_cell(owner, latest_start(engine, actor)):
+            return False
     if line.get("to_bloodied") and not event["subject"].current_hp * 2 <= event["subject"].maximum_hp < (event["subject"].current_hp + event["amount"]) * 2:
         return False
     if line.get("to_half") and event.get("amount", 0) < event.get("left", 0):  # "damage_reduced": at least half of it was stopped

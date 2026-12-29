@@ -10,13 +10,14 @@ from functools import lru_cache
 import random
 import re
 
+from path_keys import ASPECTS as ACCESS, PATHS as PATH_TABLE
 from combat import aspect_versions, table_method
 from factory_authoring import aspect_dao
 from . import arts, mortal, signs
 
 BIBLE = mortal.APP / "authority" / "bible"
 ASPECTS = BIBLE / "02_aspects_of_the_dao"
-PATHS = {"Body Refining": "Stamina", "Qi Cultivation": "Qi", "Spirit Awakening": "Resonance"}  # and what fills a body on each of them
+PATHS = {row["name"]: row["points"] for row in PATH_TABLE.values()}  # and what fills a body on each of them
 
 
 def walks(person: dict) -> str:
@@ -106,10 +107,11 @@ def every() -> dict[str, dict]:
         name = re.sub(r"\s*\*.*", "", re.search(r"^# (.+)", text, re.M)[1])
         key = file.stem.split("_", 1)[1]
         record = "tianxia.aspect." + key
+        access = ACCESS[record].get("access_category", kind[1])
         dao = aspect_dao.character_dao({record: 0})
         layer, posture = dao["layers"][0], dao["posture"]
         out[name] = {
-            "name": name, "key": key, "file": file.name, "record": record, "grade": next((at for at, word in ((4, "Forbidden"), (3, "Secret"), (2, "Restricted")) if word in kind[1]), 1), "principle": layer["reality_principle"], "shadow": layer["shadow"],
+            "name": name, "key": key, "file": file.name, "record": record, "grade": next((at for at, word in ((4, "Forbidden"), (3, "Secret"), (2, "Restricted")) if word in access), 1), "principle": layer["reality_principle"], "shadow": layer["shadow"],
             "lines": whole(dao["hexagram"]),
             "nature": posture["natural"]["image"], "tested": posture["testing"]["image"]}
     return out

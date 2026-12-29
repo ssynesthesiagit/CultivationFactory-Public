@@ -1,6 +1,6 @@
 # Path & General Cultivation Insights
 
-This chapter contains all **218 Path-wide and General Cultivation Insights** spanning Qi Cultivation, Body Refining, and Spirit Awakening.
+This chapter contains all **238 Path-wide and General Cultivation Insights** spanning Qi Cultivation, Body Refining, Spirit Awakening, and Chakra.
 
 
 ---
@@ -2623,6 +2623,198 @@ These benefits occur once per Tribulation event, not once per phase.
 
 ---
 
+## Chakra — Cultivation Insights (20)
+
+Choose one of these in place of an Ability Score Improvement when you meet its prerequisites. Each grants the listed +1 once. Pay CP in Chakra Points. Use your Move number for N and your Chakra Save DC for saves. An extra Move still uses that Wheel for the round unless stated otherwise.
+
+### Roots Across the Road
+**Prerequisite:** Chakra CL 4+, Root Wheel open · **Ability Bonus (+1):** Strength, Constitution
+
+**Ability Increase (Level Selection):** Increase your Strength or Constitution score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Enemies provoke an Opportunity Attack from you when they willingly enter your melee reach. When you hit with an Opportunity Attack, the target's Speed becomes 0 for the rest of the turn. Once per round when Sink the Heel catches an attacker in reach, you may make an Opportunity Attack against it without spending a Reaction.
+
+### Feet Like Rain
+**Prerequisite:** Chakra CL 4+, Water Wheel open · **Ability Bonus (+1):** Dexterity, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Dexterity or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Your Speed increases by 10 feet. When you use Slip the Net, you and any companion moving with you ignore Difficult Terrain and can run across liquids and up walls for the rest of the turn. Either of you may end this movement by jumping up to 15 feet to an empty space without provoking Opportunity Attacks. If you end the turn without support, you fall.
+
+### Coal in the Fist
+**Prerequisite:** Chakra CL 4+, Furnace Wheel open · **Ability Bonus (+1):** Strength, Constitution
+
+**Ability Increase (Level Selection):** Increase your Strength or Constitution score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+You gain Resistance to Fire damage. Once per turn on an Open Palm hit, add your PB in Fire damage. If you push that enemy with Stoke the Coals, leave a coal in the space it left until the start of your next turn. The first enemy to enter that space or start its turn there takes `N d10` Fire damage and puts the coal out.
+
+### A Place by the Hearth
+**Prerequisite:** Chakra CL 4+, Heart Wheel open · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Share the Beat reaches 60 feet. Once per round after either form resolves in combat, you and any chosen ally each regain HP equal to your PB if above 0 HP. You may give your share to the ally instead, even if it is at 0 HP.
+
+### Horn of the Ferry
+**Prerequisite:** Chakra CL 4+, Throat Wheel open · **Ability Bonus (+1):** Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Charisma score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Halt reaches 120 feet. On a failed save you may push the target up to 15 feet away and knock it Prone. One ally answering the call may move into the space it left without provoking Opportunity Attacks if that space is within the ally's Speed.
+
+### Two Tracks in the Mud
+**Prerequisite:** Chakra CL 4+, Eye Wheel open · **Ability Bonus (+1):** Dexterity, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Dexterity or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+You have Advantage on Initiative rolls. Tiger's Mark lasts until the end of your next turn even after an attack. You and the chosen attacker have Advantage on every attack against the target while it lasts. Only the chosen attacker's first attack can deal the extra damage, and Watch the Reeds allows only one Reaction attack per mark.
+
+### A Quiet Seat
+**Prerequisite:** Chakra CL 4+, Crown Wheel open · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+You have Advantage on saves to maintain Concentration. Add `1d4` to the save aided by either form of Still the Mind. Once per round on a success, give a different ally you see within 30 feet Advantage on its next save before the start of your next turn.
+
+### Temple Gate Reversal
+**Prerequisite:** Chakra CL 8+ · **Ability Bonus (+1):** Strength, Constitution
+
+**Ability Increase (Level Selection):** Increase your Strength or Constitution score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+**Reaction** | **Range:** Unarmed reach | **Cost:** 2 CP | **Trigger:** An enemy in reach misses you or an ally with a melee attack  
+Make one unarmed strike against the attacker. On a hit, deal `2d8` extra Bludgeoning damage and push it up to 10 feet away or exchange places with it. You may immediately use the free form of your lowest Open Wheel without a Bonus Action.
+
+### Read the Next Blow
+**Prerequisite:** Chakra CL 8+ · **Ability Bonus (+1):** Wisdom, Dexterity
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Dexterity score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Pulse Reading also reveals the target's damage Immunities and Vulnerabilities. Choose yourself or one ally you see within 60 feet. Until the start of your next turn the target has Disadvantage on attacks against that combatant, who has Advantage on saves against its techniques.
+
+### The Other Bank
+**Prerequisite:** Chakra CL 8+, Water Wheel open · **Ability Bonus (+1):** Dexterity, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Dexterity or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+**Reaction** | **Range:** 5 ft (15 ft with Ebb Tide) | **Trigger:** An attack targets you or an ally you see in range, before the roll | **Use Limit:** Once per scene  
+If the attack targets you, use Slip the Net's free form immediately. For an ally, use the paid form immediately at its usual cost and take it with you. This extra use costs no Bonus Action and leaves your normal use untouched. The attack misses if its target leaves reach or range or gains Total Cover, and otherwise has Disadvantage.
+
+### Red Milk of the Banyan
+**Prerequisite:** Chakra CL 8+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Increase your maximum Chakra Points by `2 × PB`. When you use Vital Assimilation after a Short Rest, gain both benefits and double the Chakra Points it restores. When you use Vital Assimilation on Initiative, you may take both opening benefits. Your next paid Primary Move that fight costs no CP.
+
+### The Child Behind You
+**Prerequisite:** Chakra CL 8+, Heart Wheel open · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+After you use either form of Share the Beat on an ally, you may move up to your Speed toward it without provoking Opportunity Attacks. If you finish within 5 feet of it, you both gain +2 AC until the start of your next turn. If adjacent, you may then trade places with it if willing.
+
+### The Crocodile Turns
+**Prerequisite:** Chakra CL 12+ · **Ability Bonus (+1):** Strength, Constitution
+
+**Ability Increase (Level Selection):** Increase your Strength or Constitution score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Once on each of your turns when Stable Wheel Circuit adds damage to a hit, the target makes a Strength save against your Chakra Save DC. On a failure it falls Prone and cannot stand until the end of its next turn. You may then drag it up to half your Speed, moving with it without provoking Opportunity Attacks. On a success, you may push it up to 10 feet away.
+
+### A Breath in Reserve
+**Prerequisite:** Chakra CL 12+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+**No Action** | **Range:** 30 ft | **Trigger:** You or an ally you see fails a Constitution or Wisdom save | **Use Limit:** Once per scene  
+Turn the failure into a success and regain Chakra Points equal to your PB. You may immediately use the free form of any unused Open Wheel without spending a Bonus Action.
+
+### Drum at Both Ends
+**Prerequisite:** Chakra CL 12+, Throat Wheel open · **Ability Bonus (+1):** Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Charisma score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Halt can target two different creatures in range. For the free form, call two allies. For the paid form, choose two enemies and raise the save DC by 1 against both. Each saves separately and each failure lets a different ally answer.
+
+### A Hand on the Gunwale
+**Prerequisite:** Chakra CL 12+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Once per Move when Living Circuit grants you Temporary HP, choose one ally you see within 30 feet. It gains 10 Temporary HP (20 at Chakra CL 17) and may immediately move up to 10 feet without provoking Opportunity Attacks. When the Move is Falling, it may also end Grappled or Restrained before moving.
+
+### No Empty Place at Supper
+**Prerequisite:** Chakra CL 16+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+**No Action** | **Range:** 30 ft | **Trigger:** Damage would drop you or an ally you see to 0 HP without killing the target outright | **Use Limit:** Once per scene  
+The target drops to 1 HP instead, regains `4d10 + your Chakra CL` HP and may stand for free. It may immediately move up to its Speed toward you or an ally it sees without provoking Opportunity Attacks. You can use this while Incapacitated.
+
+### Flood Through Seven Gates
+**Prerequisite:** Chakra CL 16+ · **Ability Bonus (+1):** Constitution, Wisdom
+
+**Ability Increase (Level Selection):** Increase your Constitution or Wisdom score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+**No Action** | **Range:** Self | **Trigger:** You start your turn below half your maximum Chakra Points | **Use Limit:** Once between Full Cultivation Sessions  
+Regain Chakra Points equal to your Chakra CL plus your Chakra key ability modifier. You may immediately use a Bonus Action Move from either end of your Open Wheels and another from any middle Wheel, in that order, paying neither CP nor Bonus Actions. These count against their normal limits and can complete a Full Climb or Full Fall through Living Circuit.
+
+### Sun Under the Ribs
+**Prerequisite:** Chakra CL 16+ · **Ability Bonus (+1):** Strength, Constitution
+
+**Ability Increase (Level Selection):** Increase your Strength or Constitution score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+Your Stable Wheel Circuit damage dice become d12s. When the hit lands, choose up to two other enemies within 10 feet of you. Each takes Fire damage equal to the Force damage rolled for Stable Wheel Circuit. You may push each scorched enemy up to 15 feet away or draw it up to 10 feet toward you.
+
+### One Breath for the Company
+**Prerequisite:** Chakra CL 16+ · **Ability Bonus (+1):** Wisdom, Charisma
+
+**Ability Increase (Level Selection):** Increase your Wisdom or Charisma score by 1, to the maximum allowed by your current Realm.
+
+**Source CL:** Chakra Source CL unless a named Aspect or other Source Rule supplies the effect.
+
+**Bonus Action** | **Area:** 30-ft aura around you | **Cost:** 6 CP | **Duration:** 1 minute | **Use Limit:** Once per scene  
+You and allies in the aura have Advantage on Constitution and Wisdom saves and Resistance to Psychic and Thunder damage. Once per round when you Rise or Fall, each ally in the aura may immediately move up to 10 feet without provoking Opportunity Attacks, in Initiative order. The aura moves with you and ends if you fall Unconscious.
+
+---
+
 ## Additional Path & General Cultivation Insights
 
 ### Adamantine Breath
@@ -2808,7 +3000,7 @@ Once between Full Cultivation Sessions, when one of these effects would affect y
 
 Requires: Form a profound mutual bond with another willing cultivator
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -2841,7 +3033,7 @@ If destroyed, restore it through a 7-day reconstruction project using materials 
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -2923,7 +3115,7 @@ A creature may benefit from Dreamwalker only Once between Full Cultivation Sessi
 
 Requires: CL4+ and one willing cultivator who also knows Dual Cultivation or has a compatible paired-cultivation method
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -2986,7 +3178,7 @@ The corpse does not need an intact mouth.
 
 Requires: Technique Forging access
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Repeatable: Repeatable; choose a different Forged Technique each time
 
@@ -3006,7 +3198,7 @@ Record the chosen technique. This reduction does not stack with another cost red
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3028,7 +3220,7 @@ Repeatable: Twice
 
 Ability Increase (Level Selection): Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
-When you gain this Insight, choose one active Path-resource pool: Stamina, Qi, or Resonance. Increase that pool's maximum by 2 × your Proficiency Bonus.
+When you gain this Insight, choose one active Path-resource pool: Stamina, Qi, Resonance, or Chakra Points. Increase that pool's maximum by 2 × your Proficiency Bonus.
 
 Recalculate the increase whenever your Proficiency Bonus changes. If selected twice, you may choose the same pool again or a different active pool. This Insight never creates a Path or resource pool you do not possess.
 
@@ -3207,7 +3399,7 @@ You must use the new result.
 
 Requires: CL8+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3288,7 +3480,7 @@ You age gracefully and do not suffer ordinary penalties caused solely by advance
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3380,7 +3572,7 @@ Round the final work time up to the next full training day. Material cost and Te
 
 Requires: CL12+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3448,7 +3640,7 @@ This reduction does not stack with another cost reduction on the same activation
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3478,7 +3670,7 @@ This does not make you Invisible, suppress physical evidence, defeat higher-auth
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3592,7 +3784,7 @@ This does not identify a creature, reveal a complete memory, or bypass a conceal
 
 Requires: Spirit Awakening, CL12+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3628,7 +3820,7 @@ Effects that read your thoughts
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3644,7 +3836,7 @@ The materials are destroyed. This recovery cannot raise the pool above its maxim
 
 Requires: CL8+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Constitution, Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3674,7 +3866,7 @@ You reduce a severe consequence of a sufficiently failed Technique-Forging Check
 
 Requires: Technique Forging access
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3690,7 +3882,7 @@ Stable Meridians does not change the failed check into a success, restore spent 
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3706,7 +3898,7 @@ Apply this Insight once to one activation. It does not waive consumed materials,
 
 Requires: CL8+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 
@@ -3902,7 +4094,7 @@ If Initiative begins, you also cannot take Reactions until the start of your fir
 
 Requires: CL4+
 
-Cultivation points are your Path's resource: Stamina, Qi or Resonance.
+Cultivation points are your Path's resource: Stamina, Qi, Resonance, or Chakra Points.
 
 Ability Increase (Level Selection): Increase your Intelligence, Wisdom, or Charisma score by 1, to the maximum allowed by your current Realm.
 

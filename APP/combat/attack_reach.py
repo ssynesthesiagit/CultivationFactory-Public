@@ -54,6 +54,12 @@ def maximum(engine, actor, action, *, base=None, opportunity=False, reaction=Fal
             base = int(base) + sum(int(row.get('melee_plus_ft') or 0) for row in rows)
         elif int(base) > 5 and suits(typed, {'reach'}) and any('reach' in (row.get('weapon_loses') or ()) for row in rows):
             base = int(base) - 5
+        if is_unarmed(action):
+            from .path_numbers import _rows
+            from .item_charges import stores
+            for rule in _rows(engine, actor, "charged_reach"):
+                if any(rule["kind_item"] in item.data["kinds"] for item in stores(engine, actor, actor)):
+                    base += rule["ft"]
         if rows and not opportunity and engine.state.current_actor_id == actor.entity_id and is_unarmed(action):
             base += sum(row.get('unarmed_turn_ft', 0) for row in rows)
         if not opportunity and any(isinstance(e, dict) and e.get('shield_disc') for e in typed.get('effects') or []):

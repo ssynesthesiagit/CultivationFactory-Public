@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Active-Defense Aspect (Active Defense, Deflections, Shield Faces, Redirected Blows & Throwing Discs) |
 | **Qi Expression** | Primary: Shield Qi · Supporting: Metal Qi, Earth Qi, Guardian Qi, Oath Qi |
-| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining · **Open:** Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Meet incoming blows with **Active Defense**, trigger **Deflect** counters (Disarm, Shove, Redirect), advance behind a **Shield Face**, and awaken **Sovereign Shield-Soul Bastion** |
 
 ### Dao Profile

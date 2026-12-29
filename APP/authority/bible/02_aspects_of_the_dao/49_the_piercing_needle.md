@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Duelist Aspect (Feints, Precision Thrusts, Vital Exploits, Weapon Binds, Parries & Vacuum Cuts) |
 | **Qi Expression** | Primary: Needle-Edge Qi · Supporting: Thrust Qi, Wind-Slit Qi, Opening-Sense Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation, Spirit Awakening *(All Paths)* |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Create an opening with **Feint**, unleash **Fatal Thrust** with precision dice and **Exploit** secondary effects, turn blades aside with **Parry and Riposte** or **Bind Weapon**, and end duels cleanly with **The One Opening Beneath Heaven** |
 
 ### Dao Profile
@@ -18,7 +18,7 @@
 ## Core Piercing Needle Rules
 
 - **Needle Weapons:** Works with any **Piercing, Finesse, or Light melee weapon** (rapier, jian, dagger, spear, shortsword, iron needle, hairpin)—or Unarmed Strikes if you have *Empty-Hand Needle Form*.
-- **Needle Ability:** Use **Dexterity** (or your Path key ability if using Qi/Spirit Needle projection) for Piercing Needle Save DCs and attacks.
+- **Needle Ability:** Use **Dexterity** (or your Path key ability for Chakra or Qi/Spirit Needle projection) for Piercing Needle Save DCs and attacks.
 - **Opening Advantage:** Many Piercing Needle talents trigger whenever you attack a creature with **Advantage** or a creature you have **Feinted** this turn.
 - **Exploits:** You may apply **one Exploit** talent to each *Fatal Thrust* hit (two in *Zero-Motion Duelist Zenith*).
 

@@ -10,6 +10,7 @@ ActionDefinition.costs at compile time so normal manual/AI admission refuses
 an unaffordable choice before its benefits; legacy saved definitions keep
 their effect payments but cannot buy benefits free.
 """
+from path_keys import CP_POOLS
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -112,7 +113,7 @@ def unresolved_fixed_alternative(action):
     """
     if action is None:
         return False  # movement/end-turn candidates have no typed action
-    if any(pool in {'resource:core.qi', 'resource:core.stamina', 'resource:core.resonance'}
+    if any(pool in CP_POOLS
            and amount > 0 for pool, amount in action.costs):
         return False
     source = mechanic_of(action)

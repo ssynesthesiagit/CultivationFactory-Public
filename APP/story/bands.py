@@ -35,7 +35,7 @@ def every(land: str) -> dict[str, dict]:
             jobs[name] = {"title": name, "place": place, "hours": int(hours), "danger": int(danger), "about": about, "wrongs": wrongs, "who": ""}
         at = edges.get(title) or atlas.beside(land, atlas.towns(land)[town]["at"], Random(title), (40, 160))
         out[title] = one | {"title": title, "kind": kind, "force": how == "force", "town": town, "country": country, "levels": list(map(int, levels.split())), "level": int(level),
-                            "rim": title in edges, "path": {"body": "Body Refining", "qi": "Qi Cultivation", "spirit": "Spirit Awakening"}[path], "at": at, "jobs": jobs}
+                            "rim": title in edges, "path": {"body": "Body Refining", "qi": "Qi Cultivation", "spirit": "Spirit Awakening", "chakra": "Chakra"}[path], "at": at, "jobs": jobs}
     return out
 
 

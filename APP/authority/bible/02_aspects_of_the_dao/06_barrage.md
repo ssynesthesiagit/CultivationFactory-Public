@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Sustained Ranged Pressure, Hidden Weapons & Volleys) |
 | **Qi Expression** | Primary: Projectile Qi · Supporting: Metal Qi, Wind Qi, Repetition Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Overwhelm defenses with rapid **Barrage** follow-ups, modify rhythm with **Blitz** talents, bend angles with **Redirection**, and fill the sky with enemy-only **Volleys** |
 
 ### Dao Profile

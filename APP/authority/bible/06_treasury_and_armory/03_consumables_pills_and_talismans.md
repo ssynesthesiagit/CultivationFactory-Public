@@ -390,7 +390,7 @@ The pill prevents hunger and ordinary malnutrition during that period, but it do
 ### Minor Qi-Returning Pill
 **Grade:** Spiritual · **Family:** Pills and Elixirs · **Activation:** Bonus Action · **Price:** 200 GT per 4 pills · *Aspects: Alchemy, Qiweaving, Life*
 
-Regain expended CP, Stamina, or Resonance equal to your Proficiency Bonus.
+Regain expended Stamina, Qi, Resonance, or Chakra Points equal to your Proficiency Bonus.
 A creature can regain a Path resource from this pill only once per Short Rest, even if it consumes additional copies.
 
 ### Nine-Breath Recovery Pill
@@ -844,7 +844,7 @@ The incense does not expose omissions, compel speech, or determine objective tru
 ### Meridian-Recovery Incense
 **Grade:** Saint · **Family:** Incense · **Activation:** Light during a Short Rest · **Price:** 1000 GT per 2 bundles · *Aspects: Alchemy, Qiweaving, Life*
 
-Up to six creatures that remain within 15 feet for the full Short Rest regain expended CP, Stamina, or Resonance equal to their Proficiency Bonus.
+Up to six creatures that remain within 15 feet for the full Short Rest regain expended Stamina, Qi, Resonance, or Chakra Points equal to their Proficiency Bonus.
 Each affected creature counts as having consumed one Saturating consumable.
 A creature can benefit from this incense only once per Long Rest.
 
@@ -864,7 +864,7 @@ When the effect ends, you cannot Dash until the end of your next turn.
 ### Meridian-Cleansing Elixir
 **Grade:** Saint · **Family:** Pills and Elixirs · **Activation:** Bonus Action · **Price:** 1000 GT per 4 vials · *Aspects: Alchemy, Qiweaving, Medicine*
 
-Regain expended CP, Stamina, or Resonance equal to twice your Proficiency Bonus.
+Regain expended Stamina, Qi, Resonance, or Chakra Points equal to twice your Proficiency Bonus.
 You can also immediately repeat one saving throw against an effect that prevents you from spending that resource, corrupts your circulation, or imposes a cultivation-related condition that normally permits repeated saves.
 A creature can benefit from this elixir only once per Long Rest.
 
@@ -888,7 +888,7 @@ A successful save halves the damage.
 **Grade:** Saint · **Family:** Poisons · **Activation:** Bonus Action to apply · **Price:** 1000 GT per 3 doses · *Aspects: Poison, Drain, Qiweaving*
 
 A creature damaged by the coated weapon makes a DC 15 Constitution saving throw.
-On a failed save, it takes `4d8` poison damage, loses expended or available CP, Stamina, or Resonance equal to its Proficiency Bonus, and cannot regain that resource until the end of its next turn.
+On a failed save, it takes `4d8` poison damage, loses expended or available Stamina, Qi, Resonance, or Chakra Points equal to its Proficiency Bonus, and cannot regain that resource until the end of its next turn.
 On a successful save, it takes half damage and loses no resource.
 This poison cannot reduce a resource below 0.
 
@@ -1117,7 +1117,7 @@ If consumed by a living creature as an Action instead, the pill immediately rest
 Ignite the golden-jade talisman and declare one concrete **battlefield decree** affecting a **120-foot-radius area** centered on a point you can see within **300 feet** for **1 minute** (no Concentration). Choose one decree:
 - **No Flight:** Non-Immortal flight fails inside the area; airborne creatures descend harmlessly at 60 feet per round and cannot lift off.
 - **No Teleportation:** Spatial movement, planar stepping, and teleportation into, out of, or within the area fail automatically unless powered by an equal or stronger Immortal Artifact or Mythic Law.
-- **Still All Hostile Qi:** Hostile creatures inside must succeed on a **DC 21 Charisma saving throw** at the start of their turn or be unable to spend CP, Stamina, or Resonance until the end of that turn.
+- **Still All Hostile Qi:** Hostile creatures inside must succeed on a **DC 21 Charisma saving throw** at the start of their turn or be unable to spend Stamina, Qi, Resonance, or Chakra Points until the end of that turn.
 - **Shatter Lesser Law:** Immediately end all ongoing Imperial-grade or weaker Domains, barriers, illusions, and spells within the area.
 Once ignited, the talisman burns cleanly into golden ash.
 

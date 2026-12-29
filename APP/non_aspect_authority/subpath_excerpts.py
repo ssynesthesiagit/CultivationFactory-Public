@@ -252,6 +252,16 @@ def resolve_bible(key: str, text: str, root: Path | None = None, pin_list: str =
 
     root reads a copy of another pin instead of the pinned Bible; pin_list names that pin's own digest list.
     """
+    if key.startswith("tianxia.path."):
+        from path_keys import PATHS
+        path = PATHS.get(key.partition(".feature.")[0])
+        if path and path["index"].get("wheels"):
+            index = path["index"]
+            section = next(row["source_sections"][0] for row in index["features"] if row["canonical_id"] == key)
+            source = section.get("factory_path", index["source"]["factory_path"])
+            part = bible_line_span(source.removeprefix("authority/bible/"), section["source_line_start"], section["source_line_end"], root=root, pin_list=pin_list)
+            return part.text, {"path": source, "line": part.line_start, "end_line": part.line_end,
+                               "file_sha256": part.file_sha256, "text_sha256": part.section_sha256}
     if key.startswith(("tianxia.subpath.", "tianxia.tradition.")):
         excerpt = subpath_excerpt(key)
         if not excerpt:

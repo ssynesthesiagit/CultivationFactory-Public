@@ -314,6 +314,20 @@ def test_an_art_that_holds_several_names_them_all(catalog_environment):
     assert said["tianxia.talent.dark.eternal_darkness_shadow_walker"].startswith("Eternal Darkness")
 
 
+def test_taught_chakra_way_is_available_only_after_creation(catalog_environment):
+    creation = create_app(catalog_environment["settings"]).state.creation
+    rules, leveling = creation.rules(), Leveling(creation)
+    way = "tianxia.aspect.vitality"
+    assert way not in {row["id"] for row in rules.menus.aspects}
+    made = creation.make(core.fill(rules, {"id": "x", "level": 1, "power": "heroic", "choices": {"path": ["tianxia.path.chakra"]}}, seed=42))
+    def options():
+        return {option["id"] for step in leveling.look(made, 2, {})["steps"] if step["slot"] == "training:2" for option in step["options"]}
+    assert way not in options()
+    leveling.ways.write(made, way, "taught")
+    assert way in options()
+    assert leveling.look(made, 2, {"training:2": [way]})["choices"]["training:2"] == [way]
+
+
 def test_the_story_rolls_an_elders_arts_and_gear_once_and_the_gear_can_be_taken(catalog_environment, tmp_path, monkeypatch):
     from story import body, forming, mortal
     from story.world import World

@@ -54,6 +54,8 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
         if relation(engine, actor, target) != ENEMY:
             return reject('TARGET_RELATION', 'This action requires an enemy target.')
     elif kind == 'ALLY_OR_SELF':
+        if target is actor and (action.parameters.get('typed') or {}).get('other_ally'):
+            return reject('TARGET_RELATION', 'Choose another ally to move with you.')
         if relation(engine, actor, target) != ALLY:
             return reject('TARGET_RELATION', 'This action requires you or an ally as its target.')
     elif kind == 'ANY_CREATURE':
@@ -86,6 +88,13 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                 return reject('COST', 'The stored discount applies only to the original target.')
     if reach is not None and engine._distance_actor_to_actor(actor, target) > reach:
         return reject('TARGET_RANGE', f'While held, you can affect only creatures within {reach} feet of you.')
+    for effect in (action.parameters.get("typed") or {}).get("effects", []):
+        if effect.get("type") == "charge_item" and not effect.get("shared"):
+            from .item_charges import chargeable, can_see
+            if not effect.get("touch") and not can_see(engine, actor, target):
+                return reject('TARGET_CONDITION', 'The item must be visible.')
+            if not chargeable(engine, actor, target, effect) and not (effect.get("touch") and chargeable(engine, actor, actor, effect)):
+                return reject('TARGET_CONDITION', 'No matching item is in reach.')
     needs = action.parameters.get('target_requires_condition')
     if needs and not any(_bears(engine, actor, target, one) for one in ([needs] if isinstance(needs, str) else needs)):
         return reject('TARGET_CONDITION', 'The target does not have the effect required by this action.')
@@ -111,7 +120,12 @@ def allowed(engine, actor, target, action, *, allow_remembered=False):
                 return reject('TARGET_CONDITION', f'The target must bear {number} of your {" or ".join(marks)}s.')
     if action.parameters.get('target_requires_state'):
         from .event_filters import _in_state
-        if not _in_state(engine, actor, target, action.parameters['target_requires_state']):
+        required = action.parameters['target_requires_state']
+        for state in required if isinstance(required, list) else [required]:
+            if _in_state(engine, actor, target, state):
+                continue
+            if isinstance(state, str) and state.startswith('marked ') and len(state.split()) == 2:
+                return reject('TARGET_CONDITION', f'The target must bear your {state[7:]} mark.')
             return reject('TARGET_CONDITION', 'The target is not in the position or state this action requires.')
     if action.parameters.get('needs_hold'):
         from .hold_position import hold_on

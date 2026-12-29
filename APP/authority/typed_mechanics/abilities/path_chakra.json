@@ -1,0 +1,2090 @@
+{
+ "tianxia.path.chakra.feature.sink_the_heel": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "ground_ward",
+    "applies_to": "self",
+    "radius_ft": 5,
+    "exit_ft": 10,
+    "conditions": [
+     "forced_movement",
+     "prone"
+    ],
+    "duration": "until_start_of_your_next_turn"
+   }
+  ],
+  "move": "root",
+  "once": "round",
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An attack hits you",
+     "classification": {
+      "kinds": [
+       "hit"
+      ]
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": "$guard",
+       "sides": 10
+      },
+      "formula": "key_ability_modifier"
+     }
+    ],
+    "brace": {
+     "conditions": [
+      "forced_movement",
+      "prone"
+     ],
+     "catch_ft": 5
+    }
+   }
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  }
+ },
+ "tianxia.path.chakra.feature.banyan_stance": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "zone",
+      "applies_to": "creatures_in_area",
+      "name": "Banyan Stance",
+      "duration": "until_end_of_scene",
+      "follows_owner": true,
+      "centered_on_self": true,
+      "area": {
+       "shape": "emanation",
+       "size_ft": 5,
+       "centered_on_self": true
+      },
+      "difficult": {
+       "who": "hostile",
+       "owner": "grounded"
+      }
+     }
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.sink_the_heel"
+    ],
+    "answers": [
+     {
+      "activation": {
+       "economy": "reaction",
+       "trigger_events": [
+        {
+         "kind": "ally_hit",
+         "range_ft": 5
+        }
+       ]
+      },
+      "cost": [
+       [
+        {
+         "resource": "chakra",
+         "amount": 1
+        }
+       ]
+      ],
+      "effects": [
+       {
+        "type": "damage_modifier",
+        "applies_to": "self",
+        "dice": {
+         "count": "$guard",
+         "sides": 10
+        },
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "brace": {
+       "conditions": [
+        "forced_movement",
+        "prone"
+       ],
+       "catch_ft": 5
+      }
+     }
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "block": "condition_immunity",
+    "conditions": [
+     "forced_movement",
+     "prone"
+    ],
+    "self": "grounded"
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.the_temple_stays": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning"
+      ],
+      "dice": {
+       "count": 12,
+       "sides": 10
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "ground_ward",
+    "applies_to": "self",
+    "radius_ft": 30,
+    "exit_ft": 10,
+    "conditions": [
+     "forced_movement",
+     "prone"
+    ],
+    "duration": "until_end_of_your_next_turn",
+    "next_guard": {
+     "type": "damage_modifier",
+     "applies_to": "self",
+     "dice": {
+      "count": "$guard",
+      "sides": 10
+     },
+     "formula": "key_ability_modifier"
+    }
+   }
+  ],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "exclude_self": true
+  }
+ },
+ "tianxia.path.chakra.feature.slip_the_net": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "move": "water",
+  "once": "round",
+  "options": [
+   {
+    "label": "Slip through",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "$step",
+      "now": true,
+      "no_oa": true,
+      "through_enemies": true,
+      "exchange": true
+     }
+    ],
+    "cost": []
+   },
+   {
+    "label": "Take an ally",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "both",
+      "distance_ft": "$double_step",
+      "now": true,
+      "no_oa": true,
+      "through_enemies": true,
+      "choose_order": true
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 1
+      }
+     ]
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "ally",
+     "other_ally": true
+    }
+   }
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  }
+ },
+ "tianxia.path.chakra.feature.ebb_tide": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "release": [
+    "restrained",
+    "grappled"
+   ],
+   "gather_ft": 15
+  }
+ },
+ "tianxia.path.chakra.feature.carry_them_ashore": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "allied_turns",
+    "applies_to": "self",
+    "radius_ft": 60,
+    "effects": [
+     {
+      "type": "healing",
+      "applies_to": "self",
+      "dice": {
+       "count": 10,
+       "sides": 10
+      }
+     },
+     {
+      "type": "remove_condition",
+      "conditions": [
+       "grappled",
+       "restrained",
+       "prone"
+      ],
+      "count": "all",
+      "applies_to": "self"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "now": true,
+      "no_oa": true,
+      "exchange": true,
+      "through_enemies": true
+     }
+    ]
+   }
+  ],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  }
+ },
+ "tianxia.path.chakra.feature.stoke_the_coals": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "applies_to": "target",
+    "attack_kind": "unarmed",
+    "count": 1,
+    "no_damage": true,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "bludgeoning",
+       "fire"
+      ],
+      "owner_chooses_type": true,
+      "dice": {
+       "count": 1,
+       "sides": 6
+      },
+      "formula": "key_ability_modifier",
+      "dao_types": true
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "direction": "away",
+      "distance_ft": 10,
+      "optional_distance_ft": true
+     }
+    ],
+    "on_miss": [],
+    "strike_with": {
+     "source": "tianxia.path.chakra.feature.open_palm"
+    }
+   }
+  ],
+  "move": "furnace",
+  "once": "round",
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "You hit a creature with a melee attack",
+     "classification": {
+      "kinds": [
+       "own_hit"
+      ],
+      "melee_only": true
+     }
+    },
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 2
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "extra_damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "dice": {
+       "count": "$extra",
+       "sides": 10
+      },
+      "dao_types": true,
+      "on_hit_bonus": null
+     },
+     {
+      "type": "choose_effects",
+      "applies_to": "target",
+      "name": "Vent the heat",
+      "options": [
+       {
+        "label": "Push",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "direction": "away",
+          "distance_ft": 10,
+          "optional_distance_ft": true
+         }
+        ]
+       },
+       {
+        "label": "Leap",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "damage_types": [
+           "fire"
+          ],
+          "formula": "key_ability_modifier",
+          "leap_ft": 5,
+          "dao_types": true
+         }
+        ]
+       },
+       {
+        "label": "Neither",
+        "effects": []
+       }
+      ],
+      "count": 1
+     }
+    ],
+    "free": true,
+    "optional": true
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  }
+ },
+ "tianxia.path.chakra.feature.burn_the_venom": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.stoke_the_coals"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 15
+     }
+    }
+   }
+  ],
+  "circuit": {
+   "reach_ft": 15,
+   "burn": {
+    "type": "if_target_state",
+    "of": "self",
+    "conditions": [
+     "poisoned"
+    ],
+    "effects": [
+     {
+      "type": "remove_condition",
+      "conditions": [
+       "poisoned"
+      ],
+      "count": "all",
+      "applies_to": "self"
+     },
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "flat": "$cl",
+      "dao_types": true
+     }
+    ]
+   }
+  }
+ },
+ "tianxia.path.chakra.feature.open_the_kiln": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "fire"
+      ],
+      "dice": {
+       "count": 16,
+       "sides": 10
+      }
+     },
+     {
+      "type": "forced_movement",
+      "direction": "away",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "optional_distance_ft": true,
+      "track_push": true
+     },
+     {
+      "type": "state",
+      "applies_to": "target",
+      "rule": {
+       "no_reactions": true
+      },
+      "name": "scorched",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   },
+   {
+    "type": "follow_one",
+    "applies_to": "self",
+    "strike": {
+     "type": "granted_weapon_attack",
+     "applies_to": "self",
+     "optional": true,
+     "unarmed": true,
+     "strike_with": {
+      "source": "tianxia.path.chakra.feature.open_palm"
+     },
+     "at": "target"
+    }
+   }
+  ],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "centered_on_self": true,
+   "exclude_self": true
+  }
+ },
+ "tianxia.path.chakra.feature.share_the_beat": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "temp_hp",
+    "applies_to": "ally",
+    "formula": "key_ability_modifier",
+    "flat": "$N"
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "$step",
+    "now": true,
+    "no_oa": true,
+    "converge": true,
+    "range_ft": 30
+   }
+  ],
+  "move": "heart",
+  "once": "round",
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger": "An ally you see would take damage",
+     "classification": {
+      "kinds": [
+       "ally_damaged"
+      ],
+      "range_ft": 30
+     },
+     "requires_sight_of_subject": true
+    },
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 1
+      }
+     ]
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "ally",
+      "dice": {
+       "count": "$guard",
+       "sides": 10
+      },
+      "formula": "key_ability_modifier"
+     }
+    ],
+    "share_hp": true
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  }
+ },
+ "tianxia.path.chakra.feature.second_pulse": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "ally_shield": "$cl",
+   "revive": {
+    "type": "healing",
+    "applies_to": "ally",
+    "formula": "key_ability_modifier",
+    "hit_dice": 1,
+    "revive_ally": true
+   }
+  }
+ },
+ "tianxia.path.chakra.feature.beat_for_two": {
+  "activation": {
+   "economy": "reaction",
+   "trigger_events": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 60
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 8
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "ally",
+    "keep": 1
+   },
+   {
+    "type": "healing",
+    "applies_to": "ally",
+    "dice": {
+     "count": 12,
+     "sides": 10
+    },
+    "shield_owner": true
+   },
+   {
+    "type": "stand_up",
+    "applies_to": "ally",
+    "after_damage": true
+   },
+   {
+    "type": "state",
+    "applies_to": "ally",
+    "rule": {
+     "pay_with_temp": true
+    },
+    "name": "Shared heartbeat",
+    "duration": "until_start_of_your_next_turn",
+    "after_damage": true
+   }
+  ],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "once": "scene",
+  "requires_sight_of_subject": true
+ },
+ "tianxia.path.chakra.feature.halt": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "move": "throat",
+  "once": "round",
+  "options": [
+   {
+    "label": "Call a step",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "applies_to": "ally",
+      "name": "Answer the call",
+      "options": [
+       {
+        "label": "Move",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "ally",
+          "distance_ft": "$step",
+          "now": true,
+          "no_oa": true
+         }
+        ]
+       },
+       {
+        "label": "Stand and draw",
+        "effects": [
+         {
+          "type": "remove_condition",
+          "applies_to": "ally",
+          "conditions": [
+           "prone"
+          ],
+          "count": "all"
+         },
+         {
+          "type": "draw_weapon",
+          "applies_to": "ally"
+         }
+        ]
+       }
+      ],
+      "count": 1,
+      "chooser": "target",
+      "allow_decline": true
+     }
+    ],
+    "cost": [],
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "requires_hearing": true,
+    "requires_perception": true
+   },
+   {
+    "label": "Shout",
+    "effects": [
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "thunder"
+        ],
+        "dice": {
+         "count": "$N",
+         "sides": 8
+        }
+       },
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "shaken",
+        "duration": "until_start_of_your_next_turn",
+        "rule": {
+         "no_reactions": true
+        }
+       },
+       {
+        "type": "choose_effects",
+        "applies_to": "ally",
+        "name": "Answer the call",
+        "options": [
+         {
+          "label": "Move",
+          "effects": [
+           {
+            "type": "rider_step",
+            "applies_to": "ally",
+            "distance_ft": "$step",
+            "now": true,
+            "no_oa": true
+           }
+          ]
+         },
+         {
+          "label": "Stand and draw",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "ally",
+            "conditions": [
+             "prone"
+            ],
+            "count": "all"
+           },
+           {
+            "type": "draw_weapon",
+            "applies_to": "ally"
+           }
+          ]
+         }
+        ],
+        "count": 1,
+        "choose_ally_ft": 60,
+        "chooser": "target",
+        "allow_decline": true
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 1
+      }
+     ]
+    ]
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  }
+ },
+ "tianxia.path.chakra.feature.voice_of_the_drum": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "stop": {
+    "economy": "reaction",
+    "trigger_events": [
+     {
+      "kind": "leaves_space",
+      "range_ft": 60,
+      "requires_sight": true
+     }
+    ]
+   }
+  }
+ },
+ "tianxia.path.chakra.feature.down_on_your_knees": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "thunder"
+      ],
+      "dice": {
+       "count": 13,
+       "sides": 10
+      }
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "until_end_of_your_next_turn"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ],
+    "spare_friends": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "now": true,
+      "no_oa": true
+     }
+    ]
+   }
+  ],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "area": {
+   "shape": "cone",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "exclude_self": true
+  }
+ },
+ "tianxia.path.chakra.feature.tigers_mark": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "move": "eye",
+  "once": "round",
+  "options": [
+   {
+    "label": "Mark",
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Tiger's Mark",
+      "duration": "until_end_of_your_next_turn",
+      "next_attack": {
+       "ignore_cover": true,
+       "advantage": true
+      }
+     }
+    ],
+    "cost": []
+   },
+   {
+    "label": "Choose a shooter",
+    "effects": [
+     {
+      "type": "mark",
+      "applies_to": "target",
+      "mark": "Tiger's Mark",
+      "duration": "until_end_of_your_next_turn",
+      "next_attack": {
+       "ignore_cover": true,
+       "advantage": true,
+       "shooter_ft": 90,
+       "damage": {
+        "type": "damage",
+        "applies_to": "target",
+        "damage_types": [
+         "piercing"
+        ],
+        "dice": {
+         "count": "$N",
+         "sides": 8
+        }
+       }
+      }
+     }
+    ],
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 1
+      }
+     ]
+    ]
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  }
+ },
+ "tianxia.path.chakra.feature.watch_the_reeds": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "watch": true
+  },
+  "sense": {
+   "sense": "blindsight",
+   "range_ft": 30,
+   "when": "always"
+  },
+  "blocks": [
+   {
+    "block": "condition_immunity",
+    "conditions": [
+     "surprised"
+    ]
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.the_last_hiding_place": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "ranged",
+    "applies_to": "target",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "damage_types": [
+       "force"
+      ],
+      "dice": {
+       "count": 14,
+       "sides": 10
+      }
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "state",
+    "applies_to": "target",
+    "rule": {
+     "exposed_to_team": true,
+     "watch_team": true
+    },
+    "name": "In plain sight",
+    "duration": "one_minute"
+   }
+  ],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "requires_perception": true
+ },
+ "tianxia.path.chakra.feature.still_the_mind": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "advantage",
+    "applies_to": "ally",
+    "on": "saving throws",
+    "roll_target": {
+     "kind": "save",
+     "next": true
+    },
+    "duration": "until_start_of_your_next_turn"
+   },
+   {
+    "type": "repeat_save",
+    "applies_to": "ally",
+    "count": 1,
+    "recipient_only": true,
+    "choose_targets": true
+   }
+  ],
+  "move": "crown",
+  "once": "round",
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "blocks": [
+   {
+    "block": "save_rescue",
+    "cost": 1,
+    "resource": "chakra",
+    "abilities": [
+     "STR",
+     "DEX",
+     "CON",
+     "INT",
+     "WIS",
+     "CHA"
+    ],
+    "bonus": "$N",
+    "assist_ft": 30,
+    "borrow_die": true,
+    "keeps_compiling": true
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  }
+ },
+ "tianxia.path.chakra.feature.clear_sky": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "spare": true
+  },
+  "blocks": [
+   {
+    "block": "resistance",
+    "damage_types": [
+     "psychic"
+    ],
+    "keeps_compiling": true
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.call_the_name": {
+  "activation": {
+   "economy": "reaction",
+   "trigger_events": [
+    {
+     "kind": "own_turn_start"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "allied_turns",
+    "applies_to": "self",
+    "radius_ft": 30,
+    "effects": [
+     {
+      "type": "remove_condition",
+      "conditions": [
+       "charmed",
+       "frightened",
+       "paralyzed",
+       "stunned",
+       "possessed",
+       "possession"
+      ],
+      "count": "all",
+      "applies_to": "self"
+     },
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "on": "saving throws",
+      "roll_target": {
+       "kind": "save",
+       "spare": true,
+       "share_die": true
+      },
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "use_limit": "once_per_scene",
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "free": true,
+  "once": "scene",
+  "while_incapacitated": true,
+  "optional": true,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  }
+ },
+ "tianxia.path.chakra.feature.open_palm": {
+  "activation": {
+   "economy": "passive",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "natural_weapon",
+    "abilities": [
+     "$key"
+    ],
+    "dice": "1d6",
+    "damage_types": [
+     "BLUDGEONING"
+    ],
+    "name": "Open Palm"
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.chakra_response": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": null,
+   "requirement": null
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 1
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "save_rescue",
+    "resource": "chakra",
+    "cost": 1,
+    "abilities": [
+     "$key"
+    ],
+    "unless_proficient": true,
+    "bonus": "pb"
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.pulse_reading": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "hp_percent",
+     "conditions"
+    ],
+    "only_kind": [
+     "living"
+    ]
+   }
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "target": {
+   "kind": "any_creature"
+  },
+  "requires_perception": true
+ },
+ "tianxia.path.chakra.feature.deep_pulse_reading": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "read": "tianxia.path.chakra.feature.pulse_reading"
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.path.chakra.feature.pulse_reading"
+    ],
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 60
+     },
+     "effects": [
+      {
+       "type": "read_creature",
+       "applies_to": "target",
+       "facts": [
+        "hp_percent",
+        "conditions",
+        "resistances",
+        "point_balances"
+       ],
+       "only_kind": [
+        "living"
+       ]
+      },
+      {
+       "type": "mark",
+       "applies_to": "target",
+       "mark": "Exposed weakness",
+       "duration": "until_start_of_your_next_turn",
+       "next_attack": {
+        "advantage": true,
+        "shooter_ft": 60,
+        "or_save": true
+       },
+       "only_kind": [
+        "living"
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.vital_assimilation": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "opening": true
+  }
+ },
+ "tianxia.path.chakra.feature.extra_attack": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "extra_attack",
+    "attacks_by_cl": {
+     "5": 2
+    }
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.chakra_forging": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "magical_strikes"
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.vital_grounding": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "resistance",
+    "damage_types": [
+     "poison"
+    ],
+    "keeps_compiling": true
+   },
+   {
+    "block": "defense",
+    "defenses": [
+     {
+      "kind": "save_advantage",
+      "against": [
+       "poisoned",
+       "disease",
+       "exhaustion"
+      ]
+     }
+    ],
+    "keeps_compiling": true
+   }
+  ],
+  "answers": [
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger_events": [
+      {
+       "kind": "forced_moved",
+       "range_ft": 30
+      },
+      {
+       "kind": "ally_forced_moved",
+       "range_ft": 30
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "forced_movement",
+      "distance_ft": "any",
+      "applies_to": "self"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "now": true,
+      "no_oa": true,
+      "closer": true,
+      "toward": "source_or_ally"
+     }
+    ],
+    "requires_sight_of_subject": true
+   },
+   {
+    "activation": {
+     "economy": "reaction",
+     "trigger_events": [
+      {
+       "kind": "condition_gained",
+       "range_ft": 30,
+       "conditions": [
+        "prone"
+       ]
+      },
+      {
+       "kind": "ally_condition_gained",
+       "range_ft": 30,
+       "conditions": [
+        "prone"
+       ]
+      }
+     ]
+    },
+    "effects": [
+     {
+      "type": "prevent_condition",
+      "conditions": [
+       "prone"
+      ],
+      "applies_to": "self"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "now": true,
+      "no_oa": true,
+      "closer": true,
+      "toward": "source_or_ally"
+     }
+    ],
+    "requires_sight_of_subject": true
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.living_circuit": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "shield": "$shield"
+  }
+ },
+ "tianxia.path.chakra.feature.stable_wheel_circuit": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "hit": {
+    "type": "damage",
+    "applies_to": "target",
+    "damage_types": [
+     "force"
+    ],
+    "dice": {
+     "count": "$force",
+     "sides": 10
+    }
+   },
+   "assist_ft": 30,
+   "climb": [
+    {
+     "type": "granted_weapon_attack",
+     "applies_to": "self",
+     "optional": true,
+     "unarmed": "too"
+    }
+   ],
+   "fall": [
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": "speed",
+     "now": true,
+     "no_oa": true
+    },
+    {
+     "type": "resistance",
+     "damage_types": [
+      "all"
+     ],
+     "applies_to": "self",
+     "duration": "until_start_of_your_next_turn"
+    }
+   ]
+  }
+ },
+ "tianxia.path.chakra.feature.open_wheel_authority": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "waive": true
+  }
+ },
+ "tianxia.path.chakra.feature.inner_mandala": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "defense",
+    "defenses": [
+     {
+      "kind": "save_advantage",
+      "against": [
+       "charmed",
+       "frightened",
+       "paralyzed",
+       "possession",
+       "possessed"
+      ]
+     }
+    ],
+    "keeps_compiling": true
+   }
+  ]
+ },
+ "tianxia.path.chakra.feature.name_held_in_the_body": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "blocks": [
+   {
+    "block": "save_rescue",
+    "resource": "chakra",
+    "abilities": [
+     "INT",
+     "WIS",
+     "CHA"
+    ],
+    "reaction": false,
+    "cost": 4,
+    "success": true,
+    "once": "scene",
+    "bonus": 0
+   }
+  ],
+  "circuit": {
+   "extend_ft": 60,
+   "end_one": {
+    "type": "remove_condition",
+    "conditions": [
+     "charmed",
+     "frightened",
+     "paralyzed",
+     "stunned"
+    ],
+    "count": 1,
+    "applies_to": "self"
+   }
+  },
+  "area": {
+   "shape": "emanation",
+   "size_ft": 60,
+   "centered_on_self": true
+  }
+ },
+ "tianxia.path.chakra.feature.living_mandala": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "gain_resource",
+      "applies_to": "self",
+      "resource_id": "resource:core.chakra",
+      "flat": 5
+     }
+    ]
+   }
+  ],
+  "circuit": {
+   "levels": {
+    "26": {
+     "river": true,
+     "share_step": {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "half_speed",
+      "now": true,
+      "no_oa": true
+     },
+     "share_strike": {
+      "type": "granted_weapon_attack",
+      "applies_to": "self",
+      "optional": true,
+      "unarmed": true
+     }
+    },
+    "31": {
+     "decree": "tianxia.path.chakra.feature.halt"
+    },
+    "36": {
+     "counter": [
+      {
+       "type": "rider_step",
+       "applies_to": "self",
+       "distance_ft": "speed",
+       "now": true,
+       "no_oa": true
+      },
+      {
+       "type": "granted_weapon_attack",
+       "applies_to": "self",
+       "optional": true,
+       "unarmed": "too"
+      }
+     ]
+    },
+    "40": {
+     "world": true
+    }
+   }
+  }
+ },
+ "tianxia.path.chakra.feature.chakra_awakening": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.retained_wheel_foundation": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.deepen_primary_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.deepen_foundation_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.deepen_all_open_wheels": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.ability_score_improvement_or_cultivation_insight": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.primary_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.open_wheel_2": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.foundation_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.open_wheel_3": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.open_wheel_4": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.open_wheel_5": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.open_wheel_6": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.open_wheel_7": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.apex_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.second_apex": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.mandala_center": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": []
+ },
+ "tianxia.path.chakra.feature.first_breath": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "protect": "$protect",
+   "protect_ft": 30,
+   "rise": [
+    {
+     "type": "rider_step",
+     "applies_to": "self",
+     "distance_ft": 10,
+     "now": true,
+     "no_oa": true
+    }
+   ]
+  }
+ },
+ "tianxia.path.chakra.feature.rising_and_falling": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "circuit": {
+   "strike": {
+    "type": "granted_weapon_attack",
+    "applies_to": "self",
+    "optional": true,
+    "unarmed": true,
+    "strike_with": {
+     "source": "tianxia.path.chakra.feature.open_palm"
+    }
+   }
+  }
+ }
+}

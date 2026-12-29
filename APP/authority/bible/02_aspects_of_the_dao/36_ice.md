@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental Terrain / Control Aspect (Frost Lattice, Fracture Marks, Mirrors, Prisons & Shatter Bursts) |
 | **Qi Expression** | Primary: Ice Qi · Supporting: Water Qi, Yin Qi, Stillness Qi, Preservation Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(via Cold-Marrow Body)* · **Conditional:** Spirit Awakening *(Crystal Stillness)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining *(via Cold-Marrow Body)* · **Conditional:** Spirit Awakening *(Crystal Stillness)*, Chakra *(with a teacher)* |
 | **Core Loop** | Weave **Frost Lattice** across the battlefield, apply **Fracture Marks** via **Shard Needle** and enemy movement, spend marks on **Fracture Responses** to freeze steps or shatter space, and trap foes in crystal prisons |
 
 ### Dao Profile

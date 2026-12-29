@@ -57,6 +57,7 @@ def plain_text(text: str) -> str:
 
 
 PATH_LINES = {
+    "Chakra": "Open Wheels in your body to move, protect allies and strike. Choose Constitution or Wisdom.",
     "Body Refining": "Your body is the weapon. The most hit points, and you strike up close with fists or arms.",
     "Qi Cultivation": "You shape Qi into techniques: strikes from afar, areas, control of the field.",
     "Spirit Awakening": "You speak with what others cannot see: companions, blessings, curses and healing.",
@@ -189,7 +190,6 @@ class Menus:
             rows = [{"id": row["record_id"], "name": row["display_name"], "line": line(row.get("summary") or "")} for row in by_type[kind]]
             return sorted(rows, key=lambda row: row["name"])
 
-        self.paths = [{"id": key, "name": row["display_name"], "line": PATH_LINES[row["display_name"]]} for key, row in authority.path_profiles.items()]
         self.methods = []
         for key, row in authority.methods.items():
             taught = [COMPACT_TO_CANONICAL[grant["path_id"]] for grant in row["explicit_ap_grants"] if grant["grants_attainment_points"]]
@@ -198,7 +198,11 @@ class Menus:
             turns = "".join(f"{each['name']}: {clip(plain_text(each['text']))} " for each in row["features"][:1])
             self.methods.append({"id": key, "name": row["name"], "line": f"{turns}{words}. {plain(row['acquisition']['access_tier'])}.", "paths": taught,
                                  "narrow": any(shape["delta_proficiency_bonus_units"] < 0 for shape in shapes)})
-        self.aspects = [{**row, "line": core_loops().get(row["name"]) or row["line"], "group": self._aspect_group(row["id"])} for row in options("aspect")]
+        taught_paths = {key for method in self.methods for key in method["paths"]}
+        self.paths = [{"id": key, "name": row["display_name"], "line": PATH_LINES[row["display_name"]]}
+                      for key, row in authority.path_profiles.items() if key in taught_paths]
+        self.all_aspects = [{**row, "line": core_loops().get(row["name"]) or row["line"], "group": self._aspect_group(row["id"])} for row in options("aspect")]
+        self.aspects = [row for row in self.all_aspects if not path_access.access()[row["id"]].get("access_category")]
         self.origins = [{**row, "line": plain_text(records[row["id"]]["summary"])} for row in options("origin_insight")]
         self.peoples, self.likenesses, self.hungers = ([{"id": name, "name": name, "line": line} for name, line in rows.items()] for rows in
                                                        ({name: row["line"] for name, row in peoples.peoples().items()}, peoples.likenesses(), peoples.hungers()))

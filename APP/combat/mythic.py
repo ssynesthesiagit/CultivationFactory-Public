@@ -121,17 +121,22 @@ class Dao:
         self.texts = {}
         self.types = list(dict.fromkeys(kind for aspect in self.daos for kind in damage_types(aspect)))
         self.leading = next(iter(self.daos), None)
+        self.decree_move = None
         self.aura = 40 if BODY in self.paths else 30
+        self.gift_rows = dict(rules()["aspects"])
+        for key in ids if self.daos else ():
+            if custom := mechanics.get(key, {}).get("realm_gifts"):
+                self.gift_rows[mechanics[key]["aspect_id"].rpartition(".")[2]] = custom
         self.rows = {}
         for aspect in self.daos:
-            rows = rules()["aspects"][aspect.rpartition(".")[2]]
+            rows = self.gift_rows[aspect.rpartition(".")[2]]
             self.rows[aspect] = _filled(rows, types=self.types, aura=self.aura, reach=self.reach_of(aspect), territory=self.territory_of(aspect)[1],
                                         body=f"{names[aspect]}: Dao Body", origin=next((self.mechanics[key]["name"] for key in rows["origin"]["of"] if key in self.mechanics), ""))
         self.marks = [row for rows in self.rows.values() for row in rows["mark"]]
 
     def territory_of(self, aspect: str) -> tuple[str, str]:
         """The id and the name of its Territory: those of the Domain it makes permanent."""
-        key = rules()["aspects"][aspect.rpartition(".")[2]].get("domain")
+        key = self.gift_rows[aspect.rpartition(".")[2]].get("domain")
         return (key, self.mechanics[key]["name"]) if key else (f"{KEY}{aspect}.dao_territory", re.search(r"`Domain:` \*([^*]+)\*", printed(aspect)["Dao Territory"])[1])
 
     def reach_of(self, aspect: str) -> int:
@@ -160,10 +165,13 @@ class Dao:
             if self.daos and self.cl >= row["from_cl"]:
                 yield _ability(KEY + name.lower().replace(" ", "_"), name, re.search(rf"\*\*{name}:\*\* (.+)", book)[1],
                                **_filled(row["parts"], types=self.types))
+        gifts = {BODY: self._wears, QI: self._projects, SPIRIT: self._shares}
         for path in self.paths if self.daos else ():
+            if path not in gifts:
+                continue
             page = next((ROOT / "authority/bible/01_cultivators_handbook").glob(f"[0-9][0-9]_{path.rpartition('.')[2]}.md")).read_text(encoding="utf-8")
             name, text = re.search(r"Mythic Path Rule: (.+)\n(?:.+\n)((?:- .+\n)+)", page).groups()
-            yield _ability(KEY + path, name, text, **{BODY: self._wears, QI: self._projects, SPIRIT: self._shares}[path]())
+            yield _ability(KEY + path, name, text, **gifts[path]())
 
     def shown(self, gifts: Any) -> list[dict[str, str]]:
         """For the character sheet: every gift in the book's own words, the Aspects' first, then what the realm and the Path give."""
@@ -195,15 +203,19 @@ class Dao:
                 effects.append({"type": "on_event", "event": "turn_start", "by": "enemy", "to": "actor",
                                 "actor": [f"inside {self.territory_of(aspect)[1]}"], "effects": [{"type": "choose_heading"}]})
             punishment = self._punishment(aspect, on)
+            if self.decree_move:
+                punishment.append({"type": "decree_move"})
             limits = {word: value for word, value in on.items() if word not in ("of", "effects")}
             who, side = ("subject", {"on": "enemy"}) if on.get("of") == "subject" else ("actor", {"by": "enemy", "to": "actor"})
             effects.append({"type": "on_event", **side, "limit": "once_per_use", **limits, who: [f"inside {self.territory_of(aspect)[1]}", *_listed(on.get(who))], "effects": punishment})
+            if aid := rows.get("per_patient"):
+                effects.append({**effects[-1], "each_target": True, "to": "subject", "effects": aid})
         return {"effects": effects}
 
     def _punishment(self, aspect: str, on: dict[str, Any]) -> list[dict[str, Any]]:
         """What a creature suffers that breaks this Aspect's Decree by ``on``."""
         rows, world = self.rows[aspect]["decree"], self.cl >= LEVELS[-1] and aspect == self.leading
-        damage = _damage("Dao World" if world else "Decree", self.types)
+        damage = _damage("Dao World" if world else "Decree", rows.get("damage_types", self.types))
         if states := rows.get("damage_when"):
             damage = {"type": "if_target_state", "states": states, "effects": [damage]}
         harm = [damage, *rows.get("effects", []), *on.get("effects", [])]
@@ -261,6 +273,7 @@ class Dao:
                 rows, text = _joined(rows, world), f"{text}\n{printed(aspect)['Dao World']}"
             size = self.reach_of(aspect)
             ability, fail, always, _ = rows.pop("save"), rows.pop("fail", []), rows.pop("always", []), rows.pop("acts", [])
+            types = rows.pop("damage_types", self.types)
             starts, answers = [], always  # an answer to an event always listens; what it waits for ("while") is the Territory's own state
             # Economy-only options share one permanent Domain.
             options = domain.get("options") or []
@@ -277,7 +290,7 @@ class Dao:
                 if struck := next(((trigger, row) for trigger in triggers if trigger.get("who") == "hostile" for row in trigger["effects"] if _saves(row)), None):
                     struck[0]["effects"].remove(struck[1])
                     printed_save = struck[1] if struck[1]["type"] == "save" else printed_save
-                harm = [_damage("Dao Territory", self.types)] if aspect == self.leading else []
+                harm = [_damage("Dao Territory", types)] if aspect == self.leading else []
                 more = {(row["type"], row.get("condition")) for row in fail}  # the greater push, not both
                 also = [row for row in printed_save["on_fail"] if row["type"] not in ("damage", "extra_damage") and (row["type"], row.get("condition")) not in more]
                 blow = {"who": "hostile", "on": ["enter", "start"], "voluntary": True, "effects": [

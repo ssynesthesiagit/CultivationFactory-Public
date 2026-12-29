@@ -91,6 +91,7 @@ class Climb(Walk):
         sheet, have = self.sheet, table_advance.known(self.sheet)
         block, foundation = sheet["aspects_and_talents"], sheet.get("foundation") or {}
         self.have.update({key: have[key] for key in ("cl", "pb", "paths", "aspects", "talents")})
+        self.have["taught"] = self.now.get("taught", ())
         self.scores = dict(table_advance.current_scores(sheet))
         self.stood = table_advance.path_levels(sheet)
         self.schools = entered_subpaths(sheet)
@@ -270,7 +271,7 @@ class Climb(Walk):
         self.rows.insert(at, row)
         arts = [self.menus.talents[key]["option"] for key in self.near() if self.why_talent(key) is None]
         arts += [{**self.option(key), "group": f"Out of your journal: {self.option(key)['group']}"} for key in sorted(self.now["ways"]) if self.recorded(key)]
-        aspects = [{**one, "group": "New Aspects"} for one in self.menus.aspects if self.why_aspect(one["id"]) is None]
+        aspects = [{**one, "group": "New Aspects"} for one in self.menus.all_aspects if self.why_aspect(one["id"]) is None]
         row["options"] = [*(self.option(key) for key in row["picked"]), *sorted(arts, key=lambda one: one["group"]), *aspects]
         best = Best()
         arts.sort(key=lambda one: best._talent(self, "", one), reverse=True)
@@ -279,7 +280,7 @@ class Climb(Walk):
         row["fits"] = [one["id"] for one in [*arts[:FITTING - 4], *aspects[:4]]]
 
     def option(self, key: str) -> dict[str, Any]:
-        return self.menus.talents[key]["option"] if key in self.menus.talents else {**next(row for row in self.menus.aspects if row["id"] == key), "group": "New Aspects"}
+        return self.menus.talents[key]["option"] if key in self.menus.talents else {**next(row for row in self.menus.all_aspects if row["id"] == key), "group": "New Aspects"}
 
     # ------------------------------------------------------------------ what came of it
 

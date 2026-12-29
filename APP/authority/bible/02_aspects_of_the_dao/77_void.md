@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Secret Nullification Power Aspect (Hollowed State, Barrier/Buff Erosion, Empty Steps, Technique Refusal & Void Domains) |
 | **Qi Expression** | Primary: Void Qi · Supporting: Absence Qi, Space Qi, Yin Qi, Nullification Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Hollow-Meridian Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Hollow-Meridian Body)* · **Foreign:** Chakra |
 | **Core Loop** | Inflict **Hollowed** and Void Pressures with **Void Needle** and **Hollow Touch**, strip enemy buffs and Barriers with **Erode Technique** and **Unmake Barrier**, blink via **Empty Step**, and silence powers inside **Court of the Empty Horizon** |
 
 ### Dao Profile

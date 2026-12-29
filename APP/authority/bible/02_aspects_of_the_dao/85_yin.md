@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Forbidden Metaphysical Power Aspect (Waning Marks, Diminishing Responses, Preservation, Anti-Repetition & Receptive Stillness) |
 | **Qi Expression** | Primary: Yin Qi · Supporting: Water Qi, Stillness Qi, Hidden Qi, Preservation Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Still Vessel Body)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Still Vessel Body)*, Chakra *(with a teacher)* |
 | **Core Loop** | Place **Waning Marks** on overreaching enemies (or endangered allies), spend marks on **Diminishing Responses** to cut damage, aim, movement, and healing, lock out repeated enemy techniques, and draw foes into **Court of Waning Return** |
 
 ### Dao Profile

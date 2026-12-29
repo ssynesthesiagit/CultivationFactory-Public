@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power / Elemental / Mobility & Control Aspect |
 | **Qi Expression** | Primary: Wind Qi · Supporting: Breath Qi, Motion Qi, Sky Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining (via *Bellows Body*), Spirit Awakening |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Body Refining (via *Bellows Body*), Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Shape **Air Currents** with directional **Vectors**, lash and hurl foes with **Wind Lash**, deflect volleys, and command the sky |
 
 ### Dao Profile

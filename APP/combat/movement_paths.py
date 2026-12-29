@@ -12,18 +12,18 @@ from .gate2_runtime_models import Position
 
 
 def resolve(engine, actor, path, source, *, kind='willing', feet=None, intent=None,
-            provokes=True, ignore_oa_from=(), source_actor_id=None, ctx=None):
+            provokes=True, ignore_oa_from=(), source_actor_id=None, ctx=None, through=False):
     from .control_flow import CheckpointError
     try:
         return _resolve(engine, actor, path, source, kind=kind, feet=feet, intent=intent,
-            provokes=provokes, ignore_oa_from=ignore_oa_from, source_actor_id=source_actor_id, ctx=ctx)
+            provokes=provokes, ignore_oa_from=ignore_oa_from, source_actor_id=source_actor_id, ctx=ctx, through=through)
     except CheckpointError:
         raise
     except Exception as exc:
         raise CheckpointError(f'Movement path failed: {exc}') from exc
 
 
-def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignore_oa_from, source_actor_id, ctx=None):
+def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignore_oa_from, source_actor_id, ctx=None, through=False):
     if kind not in {'willing', 'granted', 'forced'} or not isinstance(source, str) or not source:
         raise ValueError('A movement path needs its source and a supported movement kind')
     from .granted_movement import Route, moving_intent
@@ -61,7 +61,7 @@ def _resolve(engine, actor, path, source, *, kind, feet, intent, provokes, ignor
     if not count:
         return 0
     actual, blocked = forced_steps(engine, actor, path[1:count+1], source, intent, count, report_contact=True,
-                                  source_actor_id=source_actor_id)
+                                  source_actor_id=source_actor_id, through=through)
     return (len(actual)-1) * engine.grid.square_size_ft
 
 
@@ -93,7 +93,7 @@ def landed_forced_step(engine, actor, previous, destination, *, interrupt_drag=T
                and int(ev.payload.get('reduced_to', 0)) > 0 for ev in engine.events[before:]))))
 
 
-def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_contact=False, source_actor_id=None, end_supported=False, pushed=False):
+def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_contact=False, source_actor_id=None, end_supported=False, pushed=False, through=False):
     """Internal shared executor after forced-movement reactions reduced distance.
 
     Typed push/pull feeds its directional route here; plug-ins use resolve above.
@@ -113,7 +113,10 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
                 engine.state.terminal_result is None or getattr(engine, '_final_rider_active', False))
         if not valid():
             break
-        if not engine.grid.volume_step_legal(previous, nxt, occupied_cells=engine._occupied_volumes_except(actor.entity_id),
+        occupied = engine._occupied_volumes_except(actor.entity_id)
+        if through:
+            occupied = occupied - set(engine._actor_volume(engine.state.actors[source_actor_id]))
+        if not engine.grid.volume_step_legal(previous, nxt, occupied_cells=occupied,
                                       footprint=engine._footprint(actor)):
             blocked = nxt
             break
@@ -122,7 +125,10 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
             remaining_ft=(maximum_steps-len(path)+1)*engine.grid.square_size_ft, source_id=source)
         if interruptions or not valid():
             break
-        if not engine.grid.volume_step_legal(previous, nxt, occupied_cells=engine._occupied_volumes_except(actor.entity_id),
+        occupied = engine._occupied_volumes_except(actor.entity_id)
+        if through:
+            occupied = occupied - set(engine._actor_volume(engine.state.actors[source_actor_id]))
+        if not engine.grid.volume_step_legal(previous, nxt, occupied_cells=occupied,
                                       footprint=engine._footprint(actor)):
             blocked = nxt
             break
@@ -141,6 +147,9 @@ def forced_steps(engine, actor, steps, source, intent, maximum_steps, *, report_
             remaining_ft=(maximum_steps-len(path)+1)*engine.grid.square_size_ft, source_id=source)
         if interruptions:
             break
+    if through:
+        from .creature_passage import finish
+        finish(engine, actor, path)
     if blocked is not None and report_contact:
         engine._record_movement_collision(actor, blocked)
     engine._append_event('MOVEMENT_COMMITTED', source, actor_id=actor.entity_id, payload={

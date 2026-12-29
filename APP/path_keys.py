@@ -1,25 +1,12 @@
-"""A character's Path key ability: the legal choices and the one recorded pick.
-
-Body Refining's key ability is Strength, Dexterity or Constitution, Qi
-Cultivation's is Intelligence or Charisma, each chosen once; Spirit Awakening's
-is Wisdom (Cultivator's Handbook, 03_paths_and_multipathing.md:7-9). The Path
-index files own the options. A character's pick is recorded once, on its Path
-acquisition (the Stage 2 event's details, then the sheet's Path row and, for the
-primary Path, identity.key_ability). This module reads the options and the
-recorded pick; nothing here chooses a key for a character.
-
-Writers (Stage 2 acquisition, the creator's step, the table's Grow add-path)
-call checked(); readers (projector, combat compiler, table, plug-ins) call
-sheet_key(). Legality is checked where a key is written, not on every read.
-"""
+"""Path rules indexed by canonical ID. A character's chosen key lives on its acquisition and sheet."""
 from __future__ import annotations
 
-from functools import lru_cache
-import json
+import re
 from pathlib import Path
 from typing import Any, Mapping
 
 from app.core import FoundryError
+from rule_files import rule_json
 
 ABILITY_NAMES = {
     "STR": "Strength", "DEX": "Dexterity", "CON": "Constitution",
@@ -27,26 +14,72 @@ ABILITY_NAMES = {
 }
 
 
-BODY_REFINING = "tianxia.path.body_refining"
-_AUTHORITY = Path(__file__).resolve().parent / "non_aspect_authority" / "authority"
+APP = Path(__file__).resolve().parent
+ASPECTS = rule_json(APP / "authority/Tianxia_Aspect_Path_Access_R1.json")["aspects"]
 
 
-@lru_cache(maxsize=1)
-def _paths() -> dict[str, dict[str, Any]]:
-    master = json.loads((_AUTHORITY / "Tianxia_Path_Index_Master_P2A.json").read_text(encoding="utf-8"))
+def path_table(root: Path) -> dict[str, dict[str, Any]]:
+    """Join each published Path index to its chassis and Aspect routes without changing the signed index."""
+    authority = root / "non_aspect_authority/authority"
+    master = rule_json(authority / "Tianxia_Path_Index_Master_P2A.json")
     codes = {name: code for code, name in ABILITY_NAMES.items()}
     paths = {}
     for row in master["paths"]:
-        index = json.loads((_AUTHORITY / row["index_file"]).read_text(encoding="utf-8"))
-        options = tuple(codes[name] for name in index["path_profile"]["key_ability"]["options"])
-        paths[row["canonical_id"]] = {"name": row["display_name"], "options": options}
+        key = row["canonical_id"]
+        index = rule_json(authority / row["index_file"])
+        profile = index["path_profile"]
+        # The index omits long rests and some weapon training. Read the printed chassis.
+        chapter = (root / row["source"]["factory_path"]).read_text(encoding="utf-8")
+        chassis = dict(re.findall(r"^\| \*\*(.+?)\*\* \| (.+?) \|$", chapter, re.M))
+        paths[key] = {
+            "name": row["display_name"], "compact": key.rsplit(".", 1)[1].upper(),
+            "resource_id": row["resource_id"], "points": row["resource_name"],
+            "pool": row["resource_id"].rsplit(".", 1)[1], "hit_die": int(profile["hit_die"][1:]),
+            "options": tuple(codes[name] for name in profile["key_ability"]["options"]),
+            "recovery": chassis["Recovery"], "armor": profile["armor_training"],
+            "weapons": re.split(r"[;·] ", chassis["Armor & Weapons"])[1], "skills": profile["skills"],
+            "subpath_levels": tuple(cl for feature in index["features"]
+                                    if feature["feature_kind"] in ("subpath_selection", "subpath_feature_slot")
+                                    for cl in feature["granted_at_cl"]),
+            "primary": {aid for aid, entry in ASPECTS.items() if key in entry["primary"]},
+            "open": {aid for aid, entry in ASPECTS.items() if key in entry["open"]},
+            "conditional": {aid: entry["conditional"][key] for aid, entry in ASPECTS.items() if key in entry["conditional"]},
+            "index": index, "index_file": row["index_file"],
+        }
     return paths
 
 
+PATHS = path_table(APP)
+BY_NAME = {row["name"]: key for key, row in PATHS.items()}
+BY_SHORT_NAME = {name.split()[0]: key for name, key in BY_NAME.items()}
+COMPACT_TO_CANONICAL = {row["compact"]: key for key, row in PATHS.items()}
+BY_RESOURCE = {row["resource_id"]: key for key, row in PATHS.items()}
+BODY_REFINING = BY_SHORT_NAME["Body"]
+QI_CULTIVATION = BY_SHORT_NAME["Qi"]
+# Existing characters spend Qi first, then the other Paths in publication order.
+POOLS = {key: PATHS[key]["pool"] for key in (QI_CULTIVATION, *PATHS)}
+CORE_IDS = {pool: "resource:core." + pool for pool in POOLS.values()}
+CP_POOLS = tuple(CORE_IDS.values())
+POOL_NAMES = {CORE_IDS[pool]: PATHS[key]["points"] for key, pool in POOLS.items()}
+POOL_KEYS = {row["points"].lower(): row["pool"] for row in PATHS.values()}
+
+
+def pool_key(name: str) -> str:
+    return POOL_KEYS.get(name.lower(), name.lower())
+
+
+QI_SOURCES = (QI_CULTIVATION + ".", "tianxia.subpath.qi.")
+
+
+def subpath_due(path_id: str, cl: int) -> bool:
+    levels = PATHS[path_id]["subpath_levels"]
+    return bool(levels) and cl >= levels[0]
+
+
 def _path(path_id: Any) -> dict[str, Any]:
-    path = _paths().get(path_id) if isinstance(path_id, str) else None
+    path = PATHS.get(path_id) if isinstance(path_id, str) else None
     if path is None:
-        raise FoundryError("PATH_KEY_PATH_UNKNOWN", "This is not one of the three Paths, so it has no key ability.",
+        raise FoundryError("PATH_KEY_PATH_UNKNOWN", "This is not a known Path, so it has no key ability.",
                            details={"path_id": path_id}, status_code=409)
     return path
 
@@ -57,8 +90,8 @@ def _list(codes: tuple[str, ...]) -> str:
 
 
 def is_path(value: Any) -> bool:
-    """Whether a value is one of the three Path IDs."""
-    return isinstance(value, str) and value in _paths()
+    """Whether a value is a known Path ID."""
+    return isinstance(value, str) and value in PATHS
 
 
 def key_options(path_id: str) -> tuple[str, ...]:
@@ -79,12 +112,12 @@ def ability_code(value: Any) -> str | None:
 
 
 def _missing(path_id: Any) -> FoundryError:
-    if path_id in _paths():
+    if path_id in PATHS:
         message = (f"No key ability is recorded for {path_name(path_id)}. "
                    f"Choose {_list(key_options(path_id))} as its permanent key ability.")
     else:
         message = "No key ability is recorded for this character's Path."
-    options = list(key_options(path_id)) if path_id in _paths() else []
+    options = list(key_options(path_id)) if path_id in PATHS else []
     return FoundryError("PATH_KEY_ABILITY_MISSING", message,
                         details={"path_id": path_id, "options": options}, status_code=409)
 
@@ -121,9 +154,8 @@ def _primary_path_id(sheet: Mapping[str, Any]) -> Any:
     identity = sheet.get("identity") or {}
     block = sheet.get("path_and_subpath") or {}
     ids = list(identity.get("path_ids") or block.get("path_record_ids") or [])
-    by_name = {path["name"]: path_id for path_id, path in _paths().items()}
     return (block.get("path_record_id") or identity.get("path_id") or (ids[0] if ids else None)
-            or by_name.get(identity.get("path")))
+            or BY_NAME.get(identity.get("path")))
 
 
 def _path_rows(sheet: Mapping[str, Any]):
@@ -155,7 +187,7 @@ def sheet_key(sheet: Mapping[str, Any], path_id: str | None = None) -> str:
             raise FoundryError("PATH_KEY_ABILITY_ILLEGAL", "The recorded key ability is not one of the six abilities.",
                                details={"path_id": target, "key_ability": value}, status_code=409)
         return code
-    if target in _paths() and len(key_options(target)) == 1:
+    if target in PATHS and len(key_options(target)) == 1:
         return key_options(target)[0]
     raise _missing(target)
 

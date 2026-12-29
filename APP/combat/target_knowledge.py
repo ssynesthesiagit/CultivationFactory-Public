@@ -129,6 +129,10 @@ def _unseen_clause_allows(engine: Any, viewer: Any, target: Any, action: Any) ->
     from .typed_executor import bears_mark
     if not bears_mark(target, viewer.entity_id, str(mark)):
         return False
+    if stage := clause.get("stage"):
+        from .event_filters import _in_state
+        if not _in_state(engine, viewer, target, "stage " + stage):
+            return False
     blocked_by = clause.get('blocked_by') or ()
     if isinstance(blocked_by, str):
         blocked_by = (blocked_by,)

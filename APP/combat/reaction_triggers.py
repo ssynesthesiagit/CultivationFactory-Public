@@ -40,7 +40,7 @@ RUNNABLE_KINDS = frozenset({
     "creature_acts", "leaves_space",  # before the act, and before the step (prepared_attack.py)
     "initiative", "grapple_failed", "strength_contest_failed", "ally_grapple_succeeded", "multi_damage", "ally_drop_to_zero", "own_action",
     # Step 8: another creature moves, drops to 0 HP, saves, or regains HP (typed_reactions.on_creature_event).
-    "moved", "teleported", "displaced", "stood_up", "any_drop_to_zero", "creature_save_failed", "creature_save_succeeded", "healed",
+    "moved", "teleported", "displaced", "stood_up", "any_drop_to_zero", "before_area_save", "creature_save_failed", "creature_save_succeeded", "healed",
     # A creature gains the Hidden or Invisible condition (combat/stealth.py fires it).
     "starts_hiding", "became_hidden",
     # A creature opens a lasting area; {"walled": true} reads a Barrier with Hit Points only (zones.place_zone).
@@ -81,7 +81,7 @@ RUNNABLE_KINDS = frozenset({
     # A trap goes off, or only clicks (combat/traps.py).
     "trap_triggered", "trap_clicked", "sigil_triggered",
     # A wall is struck, about to break, or broken (effect_cover._damage): actor whoever did it, subject the wall's owner.
-    "mark_removed", "wall_opened", "bound_object_broken", "structure_damaged", "structure_destroyed", "structure_would_break", "object_would_break", "cracked",
+    "mark_removed", "wall_opened", "bound_object_broken", "structure_damaged", "structure_destroyed", "structure_threatened", "structure_would_break", "object_would_break", "cracked",
     # A creature moved through another's space (creature_passage.entered): actor the mover, subject the one passed.
     "passed_through",
     # A creature failed its roll to get out of a hold (posture.stayed_held): actor the held one, subject its holder.

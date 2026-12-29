@@ -173,6 +173,10 @@ def quote(engine: Any, actor: Any, source_id: str, rows, *, target_id=None) -> t
     """``rows`` as they are paid, and what is used up by paying them: [(state or trait, points saved)]."""
     if not any(amount for _rid, amount in rows):
         return tuple(rows), []
+    if credit := actor.turn_flags.get("once_per_round:free_form"):
+        action = engine.action_catalog.get(source_id)
+        if action and action.parameters.get("typed", {}).get("source") == credit:
+            return (), []
     listed = tuple(rows)
     rows, used = apply(engine, actor, listed, source_id), []
     for found in (next_cut(engine, actor, source_id, target_id), cheaper(engine, actor, source_id)):

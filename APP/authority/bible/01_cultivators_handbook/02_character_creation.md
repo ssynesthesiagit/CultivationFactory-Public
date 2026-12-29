@@ -112,17 +112,17 @@ Choose **exactly one Origin Insight** from Chapter 14. Your Origin Insight repre
 - Your Origin Insight stays with you permanently across all Realms.
 
 ### 5. Method & Path Initiation
-Every character starts with all three Paths (**Body Refining, Qi Cultivation, Spirit Awakening**) at **level 0**. Level 0 Paths grant no features.
+Every character starts with all four Paths (**Body Refining, Qi Cultivation, Spirit Awakening, Chakra**) at **level 0**. Level 0 Paths grant no features.
 
 Your **Primary Method** initiates you into cultivation and determines how your Attainment Points (AP) route into your Paths:
 - **Default Sect-Trained Method:** If you do not pick a specific Method from *Book 4: Cultivation Methods & Foundations*, sect-trained cultivators begin with the **Outer Gate Root Method**, which initiates and routes AP to **Qi Cultivation**.
-- Choosing a Body Refining, Spirit Awakening, or Multi-Path Method initiates the corresponding Path(s) to **level 1**.
-- For **Body Refining**, choose **Strength**, **Dexterity**, or **Constitution** as your permanent Key Ability. For **Qi Cultivation**, choose **Intelligence** or **Charisma** as your permanent Key Ability.
+- Choosing a Body Refining, Spirit Awakening, Chakra, or Multi-Path Method initiates the corresponding Path(s) to **level 1**.
+- For **Body Refining**, choose **Strength**, **Dexterity**, or **Constitution** as your permanent Key Ability. For **Qi Cultivation**, choose **Intelligence** or **Charisma** as your permanent Key Ability. Spirit Awakening uses **Wisdom**. For **Chakra**, choose **Constitution** or **Wisdom** permanently at initiation. A wandering teacher can teach you the **River Stair Method** at creation.
 
 For each Path you attain above level 0, gain:
 - **2 Skill Proficiencies** chosen from that Path's skill list (excluding skills you already have).
 - **Armor & Weapon Training** granted by that Path.
-- **Core Path Features** up to that Path's attained level, plus a **Subpath** at Path level 3 (and Subpath features at 6, 10, 14, and 18).
+- **Core Path Features** up to that Path's attained level, plus a **Subpath** at Path level 3 (and Subpath features at 6, 10, 14, and 18) or, for **Chakra**, **Wheels** from Path level 1 (Chapter 6A).
 
 ### 6. Sect-Trial Dao Aspect & Baseline Talents (CL 1)
 Entering CL 1 awakens your **Sect-Trial Dao Aspect** (traditionally triggered by the sect's Initiation Pill):
@@ -161,7 +161,7 @@ Every starting CL 1+ character receives:
 | Statistic | Level 0 Mortal | CL 1 Cultivator |
 |---|---|---|
 | **Proficiency Bonus** | +0 | +2 |
-| **Hit Dice** | 1d6 | 1d12 (Body) or 1d8 (Qi / Spirit) |
+| **Hit Dice** | 1d6 | 1d12 (Body), 1d10 (Chakra), or 1d8 (Qi / Spirit) |
 | **Starting Hit Points** | `6 + CON mod` (min 1) | Max Hit Die + `CON mod` (min 1) *(replaces Level 0 HP)* |
 | **Saving Throw Proficiencies** | None | None from orthodox Paths (Paths grant active defensive features instead) |
 | **CP Pool** | None | Active per attained Path |

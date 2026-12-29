@@ -68,6 +68,8 @@ ASKS = {"choose_effects", "menu", "paid_option", "handle_item", "set_traps", "ge
 
 def _asks(row) -> bool:
     """Whether this row answers the Initiative roll with a question for its owner."""
+    if row.get("block") == "circuit":
+        return bool(row.get("opening"))
     if row.get("block") == "generic":
         return row.get("kind") == "initiative" and bool(row.get("ask")) and not row.get("held_back") and not row.get("free")
     from .effect_rows import walk_effects

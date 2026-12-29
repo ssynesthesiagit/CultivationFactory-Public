@@ -15,6 +15,7 @@ With loud=True each call prints the events that followed. ME, ALLY, FOE are the 
 from contextlib import contextmanager
 
 from combat import needle, typed_executor, typed_reactions
+from combat import ability_checks, effect_endings, loadout, save_context  # noqa: F401  they keep needle.ask as they find it: load them before a test puts another in its place
 from combat.gate2_runtime_models import ActionIntent, DiceSpec
 from non_aspect_authority.foundation_features import features_for_stage
 from non_aspect_authority.foundation_mechanics import verified_foundation_records

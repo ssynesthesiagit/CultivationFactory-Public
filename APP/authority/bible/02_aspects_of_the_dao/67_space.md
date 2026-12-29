@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Restricted Dimensional Power Aspect (Short Teleports, Linked Gates, Spatial Storage, Dimensional Locks & Folded Battlefields) |
 | **Qi Expression** | Primary: Space Qi · Supporting: Distance Qi, Void Qi, Direction Qi, Boundary Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Spatial Meridian Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Spatial Meridian Body)* · **Foreign:** Chakra |
 | **Core Loop** | Blink around danger with **Fold Step** and **Blink Guard**, trap foes behind **Dimensional Seals**, open **Close Gates**, and command distance inside **Folded Battlefield** |
 
 ### Dao Profile

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Broken Rhythm, Swaying Defense, Misdirection & Impossible Counters) |
 | **Qi Expression** | Primary: Imbalance Qi · Supporting: Wine Qi, Flow Qi, Body-Rhythm Qi, Chance Qi |
-| **Paths** | **Primary:** Body Refining *(via Loose Body, Unbroken Root)*, Spirit Awakening · **Open:** Qi Cultivation |
+| **Paths** | **Primary:** Body Refining *(via Loose Body, Unbroken Root)*, Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Sway out of line with **Reeling Step**, tag foes **Off-Rhythm** or bait them with **False Openings**, deflect hits with **Swaying Guard**, and redirect missed blows into devastating counters |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Drunken Master Rules
 
-- **Key Ability & Attack Forms:** Default key ability is **Dexterity** (STR, DEX, or CON for Body Refining; WIS for Spirit Awakening). Works with Unarmed Strikes, improvised melee weapons, melee weapons, and body checks—alcohol is pure flavor, never required.
+- **Key Ability & Attack Forms:** Default key ability is **Dexterity** (STR, DEX, or CON for Body Refining; WIS for Spirit Awakening, CON/WIS for Chakra). Works with Unarmed Strikes, improvised melee weapons, melee weapons, and body checks—alcohol is pure flavor, never required.
 - **Off-Rhythm:** Aspect-specific state lasting until the start of your next turn (1 instance per foe). Represents a foe misreading your stance, distance, and beat; powers Way of the Drunken Master defenses and counters.
 - **False Opening:** Baiting an enemy with a deliberate stumble: the foe gains **Advantage** on its next attack roll against you before your next turn, and making that attack immediately renders it **Off-Rhythm** (and vulnerable to your redirection counters).
 - **One Style Talent per Trigger:** Apply at most **1** Way of the Drunken Master talent per attack, miss, or *Swaying Guard* trigger unless upgraded.

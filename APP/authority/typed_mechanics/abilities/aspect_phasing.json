@@ -1,0 +1,3224 @@
+{
+ "tianxia.talent.phasing.slip_the_body": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "movement",
+    "applies_to": "self",
+    "distance_ft": 10
+   },
+   {
+    "type": "bearer_action",
+    "state": "half_there",
+    "name": "Come back",
+    "economy": "no_action",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.half_there"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.half_phase_guard": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits you or you fail a Dexterity save against a damaging effect",
+   "trigger_reading": [
+    {
+     "kind": "damaged",
+     "where": {
+      "attack": true
+     }
+    },
+    {
+     "kind": "damaged",
+     "where": {
+      "from_save": [
+       "DEX"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": "$dice",
+     "sides": 10
+    },
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "now": true,
+    "no_oa": true,
+    "only_if_zero": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.drive_the_phase": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Half-There",
+   "requires_state": "half_there"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "options": [
+   {
+    "label": "Pierce",
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "piercing",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "phases": {
+        "kinds": [
+         "door",
+         "shutter"
+        ],
+        "materials": [
+         "wood"
+        ]
+       }
+      }
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "now": true,
+      "no_oa": true,
+      "obstacle": true,
+      "on_exit": [
+       {
+        "type": "choose_effects",
+        "name": "Recenter",
+        "count": 1,
+        "options": [
+         {
+          "label": "Recenter",
+          "effects": [
+           {
+            "type": "extra_targets",
+            "count": 1,
+            "range_ft": 5,
+            "who": "ally",
+            "effects": [
+             {
+              "type": "remove_condition",
+              "applies_to": "self",
+              "condition": "state.half_there"
+             },
+             {
+              "type": "temp_hp",
+              "applies_to": "target",
+              "formula": "2*pb+key_mod",
+              "duration": "until_start_of_your_next_turn"
+             }
+            ]
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.piercing"
+     }
+    ],
+    "range": {
+     "kind": "self"
+    },
+    "target": {
+     "kind": "self"
+    }
+   },
+   {
+    "label": "Overphase",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": "$dice",
+         "sides": 8
+        },
+        "damage_types": [
+         "force"
+        ],
+        "formula": "key_ability_modifier"
+       }
+      ],
+      "on_miss": []
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": 10,
+      "now": true,
+      "no_oa": false,
+      "no_oa_from_target": true
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "creature"
+    }
+   },
+   {
+    "label": "Recenter",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.half_there"
+     },
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "2*pb+key_mod",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "ally_or_self"
+    }
+   }
+  ]
+ },
+ "tianxia.talent.phasing.narrow_step_method": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Slip the Body"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.slip_the_body",
+     "tianxia.talent.phasing.companion_slip"
+    ],
+    "plus_ft": 10,
+    "plus_ft_to": [
+     "movement",
+     "rider_step"
+    ],
+    "change": {
+     "match": {
+      "type": "movement"
+     },
+     "set": {
+      "safe_finish": true
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.phasing.skin_under_the_net": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Augment on Slip the Body",
+   "requirement": "Water open"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.slip_the_body",
+     "tianxia.talent.phasing.companion_slip"
+    ],
+    "first": [
+     {
+      "type": "escape_hold",
+      "conditions": [
+       "grappled",
+       "restrained"
+      ],
+      "pool": "resource:core.chakra",
+      "cp": 1,
+      "label": "Skin Under the Net",
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Pull",
+        "count": 1,
+        "options": [
+         {
+          "label": "Pull",
+          "effects": [
+           {
+            "type": "forced_movement",
+            "applies_to": "target",
+            "distance_ft": 5,
+            "direction": "toward"
+           }
+          ]
+         }
+        ],
+        "allow_decline": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.phasing.blind_spot_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you cross an enemy's space while Half-There",
+   "requirement": "Eye open"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "left_space",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Blind Spot Step",
+      "count": 1,
+      "options": [
+       {
+        "label": "Hide",
+        "effects": [
+         {
+          "type": "hide",
+          "applies_to": "self",
+          "mode": "ADVANTAGE",
+          "inside": "covered 30"
+         }
+        ],
+        "while": "covered 30"
+       },
+       {
+        "label": "Ally moves",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "range_ft": 5,
+          "effects": [
+           {
+            "type": "rider_step",
+            "applies_to": "ally",
+            "distance_ft": 10,
+            "now": true,
+            "no_oa_from_first": true
+           }
+          ],
+          "range_from_user": false,
+          "exclude_self": true,
+          "within_ft_of_first": 5
+         }
+        ],
+        "while": "not covered 30"
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "while": "half_there",
+    "limit": "once_per_turn",
+    "on": "enemy"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.breath_between_blows": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Half-Phase Guard against a melee attack"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.half_phase_guard",
+     "tianxia.talent.phasing.defensive_half_phase",
+     "tianxia.talent.phasing.pass_the_killing_edge",
+     "tianxia.talent.phasing.vanish_from_the_certain_blow"
+    ],
+    "effects": [
+     {
+      "type": "guard_wrist",
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "state",
+        "applies_to": "target",
+        "name": "checked_wrist",
+        "duration": "until_end_of_your_next_turn",
+        "rule": {
+         "no_opportunity_attacks": true
+        }
+       }
+      ]
+     }
+    ],
+    "change": {
+     "match": {
+      "type": "rider_step",
+      "only_if_zero": true,
+      "applies_to": "self"
+     },
+     "set": {
+      "vacated": {
+       "range_ft": 5
+      }
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.phasing.root_side_fall": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Augment on Half-Phase Guard"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.half_phase_guard",
+     "tianxia.talent.phasing.defensive_half_phase",
+     "tianxia.talent.phasing.pass_the_killing_edge",
+     "tianxia.talent.phasing.vanish_from_the_certain_blow"
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "after_roll": {
+       "pool": "resource:core.chakra",
+       "cp": 1,
+       "label": "Root-Side Fall",
+       "effects": [
+        {
+         "type": "ignore_push"
+        },
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "prone",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "choose_effects",
+         "name": "Return",
+         "count": 1,
+         "options": [
+          {
+           "label": "Come back",
+           "effects": [
+            {
+             "type": "remove_condition",
+             "applies_to": "self",
+             "condition": "state.half_there"
+            }
+           ]
+          }
+         ],
+         "allow_decline": true
+        }
+       ]
+      },
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "applies_to": "self"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.phasing.ground_slip_phase": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you become Half-There"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "special",
+   "text": "While Half-There"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "passage",
+    "rule": {
+     "ignore_difficult": true,
+     "standing_cost_ft": 5
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Stand",
+      "count": 1,
+      "options": [
+       {
+        "label": "Stand",
+        "effects": [
+         {
+          "type": "stand_up",
+          "applies_to": "self"
+         }
+        ],
+        "while": "prone"
+       },
+       {
+        "label": "Help up",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "range_ft": 5,
+          "effects": [
+           {
+            "type": "stand_up",
+            "applies_to": "target"
+           }
+          ],
+          "exclude_self": true,
+          "needs_target": [
+           "prone"
+          ]
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "conditions": [
+     "state.half_there"
+    ],
+    "limit": "once_per_turn",
+    "where": {
+     "self": "grounded"
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.wall_shadow_passage": {
+  "activation": {
+   "economy": "action",
+   "requires_state": "half_there"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "piercing",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "phases": {
+      "materials": [
+       "wood",
+       "stone",
+       "ice",
+       "earth",
+       "soil",
+       "loose earth"
+      ],
+      "max_ft": 5
+     }
+    }
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "now": true,
+    "no_oa": true,
+    "straight": true,
+    "obstacle": true,
+    "on_exit": [
+     {
+      "type": "choose_effects",
+      "name": "Recenter",
+      "count": 1,
+      "options": [
+       {
+        "label": "Overphase",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "range_ft": 5,
+          "who": "hostile",
+          "effects": [
+           {
+            "type": "attack",
+            "attack_kind": "cultivation_melee",
+            "count": 1,
+            "on_hit": [
+             {
+              "type": "damage",
+              "applies_to": "target",
+              "dice": {
+               "count": "$dice",
+               "sides": 8
+              },
+              "damage_types": [
+               "force"
+              ],
+              "formula": "key_ability_modifier"
+             }
+            ],
+            "on_miss": []
+           },
+           {
+            "type": "rider_step",
+            "applies_to": "self",
+            "distance_ft": 10,
+            "now": true,
+            "no_oa": false,
+            "no_oa_from_target": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "label": "Recenter",
+        "effects": [
+         {
+          "type": "extra_targets",
+          "count": 1,
+          "range_ft": 5,
+          "who": "ally",
+          "effects": [
+           {
+            "type": "remove_condition",
+            "applies_to": "self",
+            "condition": "state.half_there"
+           },
+           {
+            "type": "temp_hp",
+            "applies_to": "target",
+            "formula": "2*pb+key_mod",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.piercing"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.defensive_half_phase": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Augment on Half-Phase Guard",
+   "trigger_reading": [
+    {
+     "kind": "ally_damaged",
+     "range_ft": 5,
+     "where": {
+      "attack": true
+     }
+    },
+    {
+     "kind": "ally_damaged",
+     "range_ft": 5,
+     "where": {
+      "from_save": [
+       "DEX"
+      ]
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "text": "Self or 5 ft"
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": "$dice",
+     "sides": 10
+    },
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "state",
+    "applies_to": "protected",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true,
+    "guard_self": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "half_there",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "free_passage": true,
+       "return_strike": true,
+       "interrupted": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "prone",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "shield_useless": true,
+       "unprovoking": true
+      },
+      "label": "Half-There",
+      "ends_if_incapacitated": true
+     }
+    ]
+   },
+   {
+    "type": "state",
+    "applies_to": "protected",
+    "name": "guarded",
+    "duration": "until_start_of_your_next_turn",
+    "rule": {
+     "attacked_with": "DISADVANTAGE"
+    },
+    "ends_with": "half_there"
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "protected",
+    "distance_ft": 5,
+    "now": true,
+    "no_oa": true,
+    "only_if_zero": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.strength_phase": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Half-There, Furnace open",
+   "requires_state": "half_there"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "choose_effects",
+      "name": "Drive",
+      "count": 1,
+      "options": [
+       {
+        "label": "Push and follow",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 20,
+          "direction": "away",
+          "optional": true,
+          "follow_step": {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": 20,
+           "now": true,
+           "no_oa": true,
+           "toward": "target",
+           "closer": true
+          }
+         }
+        ]
+       },
+       {
+        "label": "Pull through",
+        "effects": [
+         {
+          "type": "forced_movement",
+          "applies_to": "target",
+          "distance_ft": 10,
+          "direction": "through",
+          "optional": true
+         }
+        ],
+        "while_target": "crossed"
+       }
+      ],
+      "allow_decline": false
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.companion_slip": {
+  "activation": {
+   "economy": "bonus_action",
+   "needs_target": [
+    "ally"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "state",
+    "applies_to": "target",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 10,
+    "now": true,
+    "no_oa": true,
+    "record_crossings": "leader"
+   },
+   {
+    "type": "with_reaction",
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "ally",
+      "distance_ft": "half_speed",
+      "now": true,
+      "no_oa": true,
+      "record_crossings": "companion"
+     },
+     {
+      "type": "granted_weapon_attack",
+      "by": "target",
+      "melee": true,
+      "unarmed": "too",
+      "optional": true,
+      "against_steps": [
+       "leader",
+       "companion"
+      ]
+     }
+    ],
+    "by": "target",
+    "optional": true
+   }
+  ],
+  "wheel_power": true,
+  "target": {
+   "kind": "ally",
+   "other_ally": true
+  }
+ },
+ "tianxia.talent.phasing.smoke_breath_passage": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Slip the Body",
+   "requirement": "Throat open"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "special",
+   "text": "While Half-There"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.slip_the_body",
+     "tianxia.talent.phasing.companion_slip"
+    ],
+    "change": {
+     "match": {
+      "name": "half_there",
+      "applies_to": "self"
+     },
+     "set": {
+      "rule": {
+       "free_passage": true,
+       "return_strike": true,
+       "interrupted": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "prone",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "shield_useless": true,
+       "unprovoking": true,
+       "damage_resistance_rules": [
+        {
+         "kind": "resistance",
+         "damage_types": [
+          "POISON",
+          "THUNDER"
+         ]
+        }
+       ],
+       "see_through": [
+        "dense smoke",
+        "wax smoke"
+       ],
+       "see_through_ft": 30
+      },
+      "on_expire": [
+       {
+        "type": "extra_targets",
+        "who": "ally",
+        "count": 1,
+        "range_ft": 5,
+        "effects": [
+         {
+          "type": "resistance",
+          "applies_to": "target",
+          "damage_types": [
+           "poison",
+           "thunder"
+          ],
+          "duration": "until_start_of_your_next_turn"
+         }
+        ],
+        "exclude_self": true
+       }
+      ],
+      "also_on_removal": true
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.phasing.living_circuit_phase": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you come back with a melee attack"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "passage",
+    "after_strike": [
+     {
+      "type": "choose_effects",
+      "name": "Living Circuit Phase",
+      "count": 1,
+      "options": [
+       {
+        "label": "Slip again",
+        "effects": [
+         {
+          "type": "state",
+          "applies_to": "self",
+          "name": "half_there",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+           "free_passage": true,
+           "return_strike": true,
+           "interrupted": [
+            {
+             "type": "condition",
+             "applies_to": "self",
+             "condition": "prone",
+             "duration": "until_end_of_turn"
+            },
+            {
+             "type": "damage",
+             "applies_to": "self",
+             "dice": {
+              "count": 2,
+              "sides": 8
+             },
+             "damage_types": [
+              "force"
+             ]
+            }
+           ],
+           "shield_useless": true,
+           "unprovoking": true
+          },
+          "label": "Half-There",
+          "ends_if_incapacitated": true
+         },
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": 10,
+          "now": true,
+          "no_oa": true
+         }
+        ],
+        "once": "round",
+        "once_group": "tianxia.talent.phasing.living_circuit_phase"
+       },
+       {
+        "label": "Reserve",
+        "effects": [
+         {
+          "type": "state",
+          "applies_to": "self",
+          "name": "reserve",
+          "duration": "until_start_of_your_next_turn",
+          "rule": {}
+         }
+        ],
+        "once": "round",
+        "once_group": "tianxia.talent.phasing.living_circuit_phase"
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.half_phase_guard",
+     "tianxia.talent.phasing.defensive_half_phase",
+     "tianxia.talent.phasing.pass_the_killing_edge",
+     "tianxia.talent.phasing.vanish_from_the_certain_blow"
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "dice": {
+       "count": 2,
+       "sides": 10
+      },
+      "if_held": "reserve"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.reserve"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.phasing.phase_shear_strike": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Half-There",
+   "requires_state": "half_there"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "choose_effects",
+        "name": "Phase-Shear",
+        "count": 1,
+        "options": [
+         {
+          "label": "Stun",
+          "effects": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "stunned",
+            "duration": "until_start_of_your_next_turn"
+           }
+          ]
+         },
+         {
+          "label": "Bypass armor",
+          "effects": [
+           {
+            "type": "state",
+            "applies_to": "target",
+            "name": "insubstantial",
+            "duration": "until_end_of_your_next_turn",
+            "rule": {
+             "armor_useless": true,
+             "shield_useless": true
+            }
+           }
+          ]
+         }
+        ],
+        "allow_decline": false
+       }
+      ],
+      "on_success": []
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.pass_the_killing_edge": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Augment on Half-Phase Guard against a melee weapon hit",
+   "trigger_reading": [
+    {
+     "kind": "hit",
+     "melee_only": true,
+     "where": {
+      "weapon": true
+     }
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": "$dice",
+     "sides": 10
+    },
+    "formula": "key_ability_modifier"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "redirect_hit",
+    "range_ft": 5,
+    "other_in_reach": true,
+    "then": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "now": true,
+      "no_oa": true,
+      "distance_ft": "half_speed"
+     }
+    ],
+    "attacker_save": {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "dex",
+     "dc": "technique_save_dc",
+     "on_success": []
+    }
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "half_speed",
+    "now": true,
+    "no_oa": true,
+    "only_if_zero": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.flesh_does_not_hold_me": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": "Water or Crown open"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "end_effect",
+    "applies_to": "self",
+    "conditions": [
+     "grappled",
+     "restrained"
+    ],
+    "select": "any",
+    "count": "all",
+    "remember_holders": "grappled"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "half_speed",
+    "now": true,
+    "no_oa": true,
+    "along_path": {
+     "shelter": {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": null,
+      "duration": "one_minute",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      }
+     }
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.predator_vanishing_step": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you hit with Overphase"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.drive_the_phase",
+     "tianxia.talent.phasing.wall_shadow_passage"
+    ],
+    "attack": {
+     "on_hit": [
+      {
+       "type": "choose_effects",
+       "name": "Predator Vanishing Step",
+       "count": 1,
+       "options": [
+        {
+         "label": "Vanish",
+         "effects": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 8
+           },
+           "damage_types": [
+            "force"
+           ]
+          },
+          {
+           "type": "rider_step",
+           "applies_to": "self",
+           "distance_ft": "half_speed",
+           "now": true,
+           "no_oa_from_target": true,
+           "replaces_step": true
+          },
+          {
+           "type": "hide",
+           "applies_to": "self"
+          }
+         ],
+         "costs": [
+          [
+           "resource:core.chakra",
+           3
+          ]
+         ],
+         "while_target": "crossed or unseen",
+         "once": "turn",
+         "once_group": "tianxia.talent.phasing.predator_vanishing_step"
+        }
+       ],
+       "allow_decline": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.phasing.inner_mandala_phase": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "inner_mandala",
+    "duration": "one_minute",
+    "rule": {},
+    "effect_kind": "stance"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "extra_targets",
+    "who": "ally",
+    "count": 1,
+    "range_ft": 5,
+    "effects": [
+     {
+      "type": "state",
+      "applies_to": "target",
+      "name": "half_there",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "free_passage": true,
+       "return_strike": true,
+       "interrupted": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "prone",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "shield_useless": true,
+       "unprovoking": true
+      },
+      "label": "Half-There",
+      "ends_if_incapacitated": true
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "ally",
+      "distance_ft": "half_speed",
+      "now": true,
+      "no_oa": true
+     }
+    ],
+    "exclude_self": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "half_speed",
+    "now": true,
+    "no_oa": true
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Slip",
+      "count": 1,
+      "options": [
+       {
+        "label": "Slip",
+        "effects": [
+         {
+          "type": "state",
+          "applies_to": "self",
+          "name": "half_there",
+          "duration": "until_end_of_your_next_turn",
+          "rule": {
+           "free_passage": true,
+           "return_strike": true,
+           "interrupted": [
+            {
+             "type": "condition",
+             "applies_to": "self",
+             "condition": "prone",
+             "duration": "until_end_of_turn"
+            },
+            {
+             "type": "damage",
+             "applies_to": "self",
+             "dice": {
+              "count": 2,
+              "sides": 8
+             },
+             "damage_types": [
+              "force"
+             ]
+            }
+           ],
+           "shield_useless": true,
+           "unprovoking": true
+          },
+          "label": "Half-There",
+          "ends_if_incapacitated": true
+         },
+         {
+          "type": "extra_targets",
+          "who": "ally",
+          "count": 1,
+          "range_ft": 5,
+          "effects": [
+           {
+            "type": "state",
+            "applies_to": "target",
+            "name": "half_there",
+            "duration": "until_end_of_your_next_turn",
+            "rule": {
+             "free_passage": true,
+             "return_strike": true,
+             "interrupted": [
+              {
+               "type": "condition",
+               "applies_to": "self",
+               "condition": "prone",
+               "duration": "until_end_of_turn"
+              },
+              {
+               "type": "damage",
+               "applies_to": "self",
+               "dice": {
+                "count": 2,
+                "sides": 8
+               },
+               "damage_types": [
+                "force"
+               ]
+              }
+             ],
+             "shield_useless": true,
+             "unprovoking": true
+            },
+            "label": "Half-There",
+            "ends_if_incapacitated": true
+           },
+           {
+            "type": "rider_step",
+            "applies_to": "ally",
+            "distance_ft": "half_speed",
+            "now": true,
+            "no_oa": true
+           }
+          ],
+          "exclude_self": true
+         },
+         {
+          "type": "rider_step",
+          "applies_to": "self",
+          "distance_ft": "half_speed",
+          "now": true,
+          "no_oa": true
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ],
+    "while": "inner_mandala"
+   }
+  ],
+  "wheel_power": true,
+  "while_active": [
+   {
+    "state": [
+     "inner_mandala",
+     "half_there"
+    ],
+    "name": "Inner Mandala Phase: Return",
+    "economy": "action",
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "now": true,
+      "no_oa": true,
+      "along_path": {
+       "hostile": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 6,
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ]
+          },
+          {
+           "type": "condition",
+           "applies_to": "target",
+           "condition": "prone",
+           "duration": "until_end_of_turn"
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "ally": [
+        {
+         "type": "if_state",
+         "target_states": [
+          "half_there"
+         ],
+         "effects": [
+          {
+           "type": "granted_weapon_attack",
+           "by": "target",
+           "commanded": true,
+           "melee": true,
+           "against_steps": [
+            "chosen"
+           ],
+           "optional": true,
+           "unarmed": "too"
+          }
+         ]
+        }
+       ],
+       "most": 3
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.half_there"
+     }
+    ]
+   }
+  ],
+  "use_limit": "once_per_long_rest"
+ },
+ "tianxia.talent.phasing.vanish_from_the_certain_blow": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Augment on Half-Phase Guard against an attack",
+   "trigger_reading": [
+    {
+     "kind": "hit"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "special",
+   "text": "As the guard"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "damage_modifier",
+    "applies_to": "self",
+    "dice": {
+     "count": "$dice",
+     "sides": 10
+    },
+    "formula": "key_ability_modifier",
+    "reroll_with": "DISADVANTAGE"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "now": true,
+    "no_oa": true,
+    "only_if_miss": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 5,
+    "now": true,
+    "no_oa": true,
+    "only_if_zero": true
+   }
+  ],
+  "wheel_power": true,
+  "use_limit": "once_per_round"
+ },
+ "tianxia.talent.phasing.walk_the_unheld_boundary": {
+  "activation": {
+   "economy": "action",
+   "requires_state": "half_there"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "piercing",
+    "duration": "until_end_of_turn",
+    "rule": {
+     "phases": {
+      "barrier": true,
+      "max_ft": 5,
+      "dc": 12,
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "dice": {
+         "count": 4,
+         "sides": 8
+        },
+        "damage_types": [
+         "force"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "now": true,
+    "no_oa": true,
+    "obstacle": true,
+    "follow_through": [
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "half_there",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "free_passage": true,
+       "return_strike": true,
+       "interrupted": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "prone",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "shield_useless": true,
+       "unprovoking": true
+      },
+      "label": "Half-There",
+      "ends_if_incapacitated": true
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "piercing",
+      "duration": "until_end_of_turn",
+      "rule": {
+       "phases": {
+        "barrier": true,
+        "max_ft": 5
+       }
+      }
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "now": true,
+      "no_oa": true,
+      "obstacle": true
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.piercing"
+     }
+    ]
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.piercing"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.the_body_everyone_missed": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Half-There, Speed of at least 30 ft",
+   "requires_state": "half_there"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": 30,
+    "now": true,
+    "no_oa": true,
+    "along_path": {
+     "hostile": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 12,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "dazed",
+         "duration": "until_end_of_its_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "ally": [
+      {
+       "type": "state",
+       "applies_to": "target",
+       "name": "half_there",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "free_passage": true,
+        "return_strike": true,
+        "interrupted": [
+         {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "prone",
+          "duration": "until_end_of_turn"
+         },
+         {
+          "type": "damage",
+          "applies_to": "self",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ],
+        "shield_useless": true,
+        "unprovoking": true
+       },
+       "label": "Half-There",
+       "ends_if_incapacitated": true
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "ally",
+       "distance_ft": "half_speed",
+       "now": true,
+       "no_oa": true
+      }
+     ]
+    },
+    "straight": true,
+    "exact_distance": true,
+    "minimum_speed_ft": 30
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.half_there"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.phasing.thunderbird_half_blink": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Furnace, Throat or Eye open, Thunderbird Half-Blink scripture"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 14
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true,
+    "flight_through": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "2*speed",
+    "now": true,
+    "no_oa": true,
+    "along_path": {
+     "hostile": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 16,
+          "sides": 10
+         },
+         "damage_types": [
+          "thunder"
+         ]
+        },
+        {
+         "type": "condition",
+         "applies_to": "target",
+         "condition": "stunned",
+         "duration": "until_end_of_its_next_turn"
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "ally": [
+      {
+       "type": "state",
+       "applies_to": "target",
+       "name": "half_there",
+       "duration": "until_end_of_your_next_turn",
+       "rule": {
+        "free_passage": true,
+        "return_strike": true,
+        "interrupted": [
+         {
+          "type": "condition",
+          "applies_to": "self",
+          "condition": "prone",
+          "duration": "until_end_of_turn"
+         },
+         {
+          "type": "damage",
+          "applies_to": "self",
+          "dice": {
+           "count": 2,
+           "sides": 8
+          },
+          "damage_types": [
+           "force"
+          ]
+         }
+        ],
+        "shield_useless": true,
+        "unprovoking": true
+       },
+       "label": "Half-There",
+       "ends_if_incapacitated": true
+      },
+      {
+       "type": "rider_step",
+       "applies_to": "ally",
+       "distance_ft": "speed",
+       "now": true,
+       "no_oa": true
+      }
+     ],
+     "within_ft": 5,
+     "cross_allies": true
+    }
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.half_there"
+   }
+  ],
+  "wheel_power": true,
+  "use_limit": "once_per_week"
+ },
+ "tianxia.talent.phasing.seven_wheel_no_place_body": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits you or you fail a Dexterity save",
+   "requirement": "CL 20+, all seven Wheels open, Seven-Wheel No-Place Body scripture",
+   "trigger_reading": [
+    {
+     "kind": "hit"
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 15
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "avert_hit",
+    "applies_to": "self"
+   },
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "now": true,
+    "no_oa": true,
+    "along_path": {
+     "hostile": [
+      {
+       "type": "save",
+       "applies_to": "target",
+       "ability": "dex",
+       "dc": "technique_save_dc",
+       "on_fail": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "dice": {
+          "count": 14,
+          "sides": 10
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "on_success": [
+        {
+         "type": "half_damage",
+         "applies_to": "target"
+        }
+       ]
+      }
+     ],
+     "ally": []
+    }
+   },
+   {
+    "type": "remove_condition",
+    "applies_to": "self",
+    "condition": "state.half_there"
+   }
+  ],
+  "wheel_power": true,
+  "use_limit": "once_per_week",
+  "answers": [
+   {
+    "name": "No-Place Body",
+    "activation": {
+     "economy": "reaction",
+     "trigger_reading": [
+      {
+       "kind": "creature_save_failed",
+       "includes_self": true,
+       "where": {
+        "subject": "self",
+        "abilities": [
+         "DEX"
+        ]
+       }
+      }
+     ]
+    },
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 15
+      }
+     ]
+    ],
+    "use_limit": "once_per_week",
+    "effects": [
+     {
+      "type": "set_outcome",
+      "applies_to": "self",
+      "outcome": "success",
+      "this_save": "evade"
+     },
+     {
+      "type": "state",
+      "applies_to": "self",
+      "name": "half_there",
+      "duration": "until_end_of_your_next_turn",
+      "rule": {
+       "free_passage": true,
+       "return_strike": true,
+       "interrupted": [
+        {
+         "type": "condition",
+         "applies_to": "self",
+         "condition": "prone",
+         "duration": "until_end_of_turn"
+        },
+        {
+         "type": "damage",
+         "applies_to": "self",
+         "dice": {
+          "count": 2,
+          "sides": 8
+         },
+         "damage_types": [
+          "force"
+         ]
+        }
+       ],
+       "shield_useless": true,
+       "unprovoking": true
+      },
+      "label": "Half-There",
+      "ends_if_incapacitated": true
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "self",
+      "distance_ft": "speed",
+      "now": true,
+      "no_oa": true,
+      "along_path": {
+       "hostile": [
+        {
+         "type": "save",
+         "applies_to": "target",
+         "ability": "dex",
+         "dc": "technique_save_dc",
+         "on_fail": [
+          {
+           "type": "damage",
+           "applies_to": "target",
+           "dice": {
+            "count": 14,
+            "sides": 10
+           },
+           "damage_types": [
+            "force"
+           ]
+          }
+         ],
+         "on_success": [
+          {
+           "type": "half_damage",
+           "applies_to": "target"
+          }
+         ]
+        }
+       ],
+       "ally": []
+      }
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "self",
+      "condition": "state.half_there"
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.phasing.moon_moth_between_body_step": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature misses you with a melee attack",
+   "trigger_reading": [
+    {
+     "kind": "missed",
+     "melee_only": true
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "self",
+    "distance_ft": "speed",
+    "now": true,
+    "no_oa": true
+   },
+   {
+    "type": "if_state",
+    "target_states": [
+     "within 5"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Return",
+      "count": 1,
+      "options": [
+       {
+        "label": "Come back",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_melee",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 26,
+             "sides": 10
+            },
+            "damage_types": [
+             "force"
+            ]
+           }
+          ],
+          "on_miss": []
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ],
+  "wheel_power": true,
+  "use_limit": "once_per_round"
+ },
+ "tianxia.talent.phasing.five_wheel_reassembly": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "An attack hits a willing ally you can see within range",
+   "trigger_reading": [
+    {
+     "kind": "ally_hit",
+     "range_ft": 30
+    }
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "avert_hit",
+    "applies_to": "protected",
+    "visible": true
+   },
+   {
+    "type": "state",
+    "applies_to": "protected",
+    "name": "half_there",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "free_passage": true,
+     "return_strike": true,
+     "interrupted": [
+      {
+       "type": "condition",
+       "applies_to": "self",
+       "condition": "prone",
+       "duration": "until_end_of_turn"
+      },
+      {
+       "type": "damage",
+       "applies_to": "self",
+       "dice": {
+        "count": 2,
+        "sides": 8
+       },
+       "damage_types": [
+        "force"
+       ]
+      }
+     ],
+     "shield_useless": true,
+     "unprovoking": true
+    },
+    "label": "Half-There",
+    "ends_if_incapacitated": true
+   },
+   {
+    "type": "rider_step",
+    "applies_to": "protected",
+    "distance_ft": "speed",
+    "now": true,
+    "no_oa": true,
+    "along_path": {
+     "only_attacker": true,
+     "hostile": [
+      {
+       "type": "choose_effects",
+       "name": "Return",
+       "count": 1,
+       "options": [
+        {
+         "label": "Come back",
+         "effects": [
+          {
+           "type": "remove_condition",
+           "applies_to": "self",
+           "condition": "state.half_there"
+          },
+          {
+           "type": "save",
+           "applies_to": "target",
+           "ability": "con",
+           "dc": "technique_save_dc",
+           "on_fail": [
+            {
+             "type": "damage",
+             "applies_to": "target",
+             "dice": {
+              "count": 34,
+              "sides": 10
+             },
+             "damage_types": [
+              "force"
+             ]
+            }
+           ],
+           "on_success": [
+            {
+             "type": "half_damage",
+             "applies_to": "target"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "allow_decline": true,
+       "chooser": "self"
+      }
+     ]
+    }
+   }
+  ],
+  "wheel_power": true,
+  "use_limit": "once_per_round"
+ },
+ "version.phasing.heavy_body_honest_step": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "version": {},
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.drive_the_phase"
+    ],
+    "drop": [
+     "option:Pierce"
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.phasing.half_phase_guard",
+     "tianxia.talent.phasing.defensive_half_phase",
+     "tianxia.talent.phasing.pass_the_killing_edge",
+     "tianxia.talent.phasing.vanish_from_the_certain_blow"
+    ],
+    "effects": [
+     {
+      "type": "damage_modifier",
+      "applies_to": "self",
+      "formula": "double_pb",
+      "grounded": true
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.phasing.wall_shadow_passage",
+     "tianxia.talent.phasing.walk_the_unheld_boundary"
+    ],
+    "set": {
+     "activation": {
+      "economy": "passive"
+     },
+     "effects": []
+    }
+   }
+  ]
+ },
+ "version.phasing.blink_sick_body": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "version": {},
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.drive_the_phase",
+     "tianxia.talent.phasing.wall_shadow_passage"
+    ],
+    "by_label": {
+     "Overphase": {
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "self",
+        "formula": "pb",
+        "damage_types": [
+         "force"
+        ]
+       }
+      ]
+     }
+    },
+    "damage": {
+     "dice": 2
+    },
+    "change": {
+     "match": {
+      "type": "rider_step",
+      "distance_ft": 10
+     },
+     "set": {
+      "double_on_hit": true
+     }
+    }
+   }
+  ]
+ },
+ "synergy.chakra.phasing.chakra_constitution": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "passage",
+    "bloodied": true,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb",
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true,
+  "key_only": "CON"
+ },
+ "synergy.chakra.phasing.chakra_wisdom": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "passage",
+    "rule": {
+     "save_against": {
+      "mode": "ADVANTAGE",
+      "against": [
+       "frightened"
+      ],
+      "abilities": [
+       "WIS"
+      ]
+     },
+     "check_mode": {
+      "Perception": "ADVANTAGE"
+     }
+    }
+   },
+   {
+    "type": "on_event",
+    "event": "effect_ended",
+    "by": "self",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "who": "hostile",
+      "count": 1,
+      "range_ft": 999,
+      "effects": [
+       {
+        "type": "help_advantage",
+        "seen_by_ft": 30
+       }
+      ],
+      "needs_target": [
+       "crossed"
+      ],
+      "sight": false
+     }
+    ],
+    "conditions": [
+     "state.half_there"
+    ],
+    "limit": "once_per_round"
+   }
+  ],
+  "wheel_power": true,
+  "key_only": "WIS"
+ },
+ "synergy.chakra.phasing.root_as_primary_or_foundation_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.phasing.half_phase_guard",
+     "tianxia.talent.phasing.defensive_half_phase",
+     "tianxia.talent.phasing.pass_the_killing_edge",
+     "tianxia.talent.phasing.vanish_from_the_certain_blow"
+    ],
+    "effects": [
+     {
+      "type": "ignore_push",
+      "optional": true
+     }
+    ]
+   }
+  ],
+  "seated": "root"
+ }
+}

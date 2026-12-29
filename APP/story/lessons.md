@@ -3,7 +3,7 @@ Truth: A first stirring of qi may feel like heat in the palm. When the body open
 Lesson: With their hands well apart on their knees the pupils breathe at the teacher’s pace until somebody feels warm. The teacher gives the warmth a little errand, from the heel of the hand to the tip of the smallest finger. One pupil gets it all the way there by rubbing. The teacher sits on both hands and sends the heat to one ear till it glows pink.
 
 ## The Loaded Basket
-Truth: Body Refining spends Stamina to put strength into flesh and bone. Qi Cultivation draws in the world’s qi and spends Qi to shape it. The arts of Spirit Awakening draw on Resonance, the strength of the awakened soul.
+Truth: Body Refining spends Stamina to put strength into flesh and bone. Qi Cultivation draws in the world’s qi and spends Qi to shape it. The arts of Spirit Awakening draw on Resonance, the strength of the awakened soul. Those who turn the Wheels in their bodies spend Chakra Points.
 Lesson: A loaded basket goes along the row at arm’s length. The teacher has the pupils feel the strain in their arms, then the little rush of air that comes up when they lower the load. Those who have woken the soul turn away and tell when the carrier comes near. Halfway down the row the bottom falls out. The next pupil is handed a fine pair of handles.
 
 ## The Fourth Pace

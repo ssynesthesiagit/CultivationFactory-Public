@@ -1,0 +1,2309 @@
+{
+ "tianxia.talent.chakra_imbuement.saturate_vessel": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "by": "self",
+    "effects": [
+     {
+      "type": "prepare_items",
+      "pick": true,
+      "touch": true,
+      "duration": "until_removed",
+      "maximum": 2,
+      "upgrade": 10
+     }
+    ],
+    "once": "scene"
+   }
+  ],
+  "wheel_power": true,
+  "target": {
+   "kind": "ally_or_self"
+  },
+  "options": [
+   {
+    "label": "Quick ×1",
+    "effects": [
+     {
+      "type": "charge_item",
+      "applies_to": "target",
+      "amount": 1,
+      "touch": true,
+      "duration": "one_minute",
+      "after": []
+     }
+    ],
+    "economy": "bonus_action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Action ×1",
+    "effects": [
+     {
+      "type": "charge_item",
+      "applies_to": "target",
+      "amount": 1,
+      "touch": true,
+      "duration": "one_minute",
+      "after": []
+     }
+    ],
+    "economy": "action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 1
+      }
+     ]
+    ]
+   },
+   {
+    "label": "Action ×2",
+    "effects": [
+     {
+      "type": "charge_item",
+      "applies_to": "target",
+      "amount": 2,
+      "touch": true,
+      "duration": "one_minute",
+      "after": []
+     }
+    ],
+    "economy": "action",
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "ally_or_self"
+    },
+    "cost": [
+     [
+      {
+       "resource": "chakra",
+       "amount": 2
+      }
+     ]
+    ]
+   }
+  ],
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.saturate_vessel"
+    ],
+    "from_cl": 10,
+    "options": [
+     {
+      "label": "Action ×3",
+      "effects": [
+       {
+        "type": "charge_item",
+        "applies_to": "target",
+        "amount": 3,
+        "touch": true,
+        "duration": "one_minute",
+        "after": []
+       }
+      ],
+      "economy": "action",
+      "range": {
+       "kind": "feet",
+       "feet": 5
+      },
+      "target": {
+       "kind": "ally_or_self"
+      },
+      "cost": [
+       [
+        {
+         "resource": "chakra",
+         "amount": 3
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chakra_imbuement.drive_the_vessel": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "has implement"
+   ],
+   "needs_target": [
+    "not unseen"
+   ]
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": "$dice",
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "formula": "key_ability_modifier",
+      "saturation": true
+     },
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "prime_item",
+        "applies_to": "target"
+       }
+      ],
+      "range_from_user": "either",
+      "exclude_self": true,
+      "needs_target": [
+       "charges 1"
+      ],
+      "sight": false
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.release_saturation": {
+  "activation": {
+   "economy": "passive",
+   "requirement": "Bearer activation"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "As listed"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "check_charge",
+    "use": "tool",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    }
+   },
+   {
+    "type": "path_passive",
+    "kind": "releases",
+    "effects": [
+     {
+      "type": "bearer_action",
+      "name": "Motion-Surge",
+      "use": "move",
+      "economy": "bonus_action",
+      "target": "ally",
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "discharge",
+        "use": "move",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "ally",
+          "distance_ft": 15,
+          "now": true,
+          "no_oa": true,
+          "ignore_difficult_terrain": true
+         }
+        ],
+        "label": "Motion-Surge"
+       }
+      ]
+     },
+     {
+      "type": "bearer_action",
+      "name": "Medicine-Surge",
+      "use": "heal",
+      "economy": "action",
+      "target": "ally",
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "discharge",
+        "use": "heal",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": "$dice",
+           "sides": 10
+          },
+          "saturation": true
+         }
+        ],
+        "label": "Medicine-Surge"
+       }
+      ],
+      "needs_target": [
+       "living"
+      ]
+     },
+     {
+      "type": "bearer_action",
+      "name": "Voice-Surge",
+      "use": "voice",
+      "economy": "bonus_action",
+      "target": "enemy",
+      "range_ft": 30,
+      "effects": [
+       {
+        "type": "discharge",
+        "use": "voice",
+        "effects": [
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "choose_effects",
+            "name": "Voice-Surge",
+            "count": 1,
+            "options": [
+             {
+              "label": "Push",
+              "effects": [
+               {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 15,
+                "direction": "away"
+               }
+              ]
+             },
+             {
+              "label": "Pull",
+              "effects": [
+               {
+                "type": "forced_movement",
+                "applies_to": "target",
+                "distance_ft": 15,
+                "direction": "toward"
+               }
+              ]
+             }
+            ],
+            "allow_decline": false
+           }
+          ],
+          "on_success": []
+         }
+        ]
+       }
+      ],
+      "needs_target": [
+       "hearing"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_end",
+    "by": "any",
+    "effects": [
+     {
+      "type": "prime_item",
+      "applies_to": "target",
+      "unused": true
+     }
+    ],
+    "to": "actor",
+    "actor": "charges 1"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "any",
+    "effects": [
+     {
+      "type": "discharge",
+      "use": "strike",
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": "$dice",
+         "sides": 10
+        },
+        "damage_types": [
+         "force"
+        ],
+        "saturation": true
+       }
+      ],
+      "strike": true
+     }
+    ],
+    "actor": "can strike with charge",
+    "to": "subject"
+   },
+   {
+    "type": "on_event",
+    "event": "hit",
+    "by": "any",
+    "effects": [
+     {
+      "type": "discharge",
+      "use": "guard",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "key_ability_modifier",
+        "duration": "one_minute",
+        "dice": {
+         "count": "$dice",
+         "sides": 10
+        },
+        "saturation": true
+       }
+      ],
+      "protect": true
+     }
+    ],
+    "to": "subject",
+    "subject": "can guard with charge"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.pass_the_beat": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Bearer, after a Release"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "chargeable",
+    "items": {
+     "weapon": {
+      "allows": [
+       "strike"
+      ],
+      "words": [],
+      "drive": true,
+      "grip": true
+     },
+     "wraps": {
+      "allows": [
+       "strike"
+      ],
+      "words": [
+       "wrap"
+      ],
+      "unarmed": true,
+      "drive": true
+     },
+     "shield": {
+      "allows": [
+       "guard"
+      ],
+      "words": [],
+      "armor": true,
+      "grip": true
+     },
+     "armor": {
+      "allows": [
+       "guard"
+      ],
+      "words": [],
+      "armor": true
+     },
+     "skin": {
+      "allows": [
+       "guard",
+       "move"
+      ],
+      "words": []
+     },
+     "boots": {
+      "allows": [
+       "move"
+      ],
+      "words": [
+       "boot"
+      ]
+     },
+     "charm": {
+      "allows": [
+       "move",
+       "heal",
+       "warn"
+      ],
+      "words": [
+       "charm"
+      ],
+      "drive": true,
+      "small": true
+     },
+     "bowl": {
+      "allows": [
+       "heal",
+       "drink"
+      ],
+      "words": [
+       "bowl"
+      ],
+      "drive": true,
+      "small": true
+     },
+     "pot": {
+      "allows": [
+       "drink"
+      ],
+      "words": [
+       "pot, iron",
+       "pot_iron"
+      ],
+      "drive": true,
+      "small": true
+     },
+     "tool": {
+      "allows": [
+       "tool"
+      ],
+      "words": [
+       ".tool.",
+       ".instrument."
+      ],
+      "drive": true,
+      "small": true
+     },
+     "bell": {
+      "allows": [
+       "voice"
+      ],
+      "words": [
+       "bell"
+      ],
+      "drive": true,
+      "small": true
+     },
+     "drum": {
+      "allows": [
+       "voice"
+      ],
+      "words": [
+       "drum",
+       ".instrument.gu"
+      ],
+      "drive": true,
+      "small": true
+     },
+     "bead": {
+      "allows": [
+       "warn"
+      ],
+      "words": [
+       "bead"
+      ],
+      "drive": true,
+      "small": true
+     },
+     "material": {
+      "allows": [
+       "resist"
+      ],
+      "words": [
+       "fang",
+       "hide",
+       "scale"
+      ],
+      "drive": true,
+      "small": true
+     }
+    },
+    "base": [
+     "strike",
+     "guard",
+     "move",
+     "heal",
+     "tool",
+     "voice"
+    ]
+   },
+   {
+    "type": "path_passive",
+    "kind": "pass_charge",
+    "range_ft": 5,
+    "release": {
+     "type": "discharge",
+     "use": "move",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "ally",
+       "distance_ft": 15,
+       "now": true,
+       "no_oa": true,
+       "ignore_difficult_terrain": true
+      }
+     ],
+     "label": "Motion-Surge"
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.brimming_weapon": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Your charged weapons and wraps"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "strike"
+    ],
+    "bonus": "key_ability_modifier"
+   },
+   {
+    "type": "path_passive",
+    "kind": "charged_weapons",
+    "from_cl": 5,
+    "range_ft": 30,
+    "save": {
+     "type": "save",
+     "applies_to": "target",
+     "ability": "str",
+     "dc": "technique_save_dc",
+     "on_fail": [
+      {
+       "type": "damage",
+       "applies_to": "target",
+       "dice": {
+        "count": "$dice",
+        "sides": 10
+       },
+       "damage_types": [
+        "force"
+       ],
+       "formula": "key_ability_modifier",
+       "saturation": true
+      },
+      {
+       "type": "condition",
+       "applies_to": "target",
+       "condition": "disarmed",
+       "duration": "until_removed"
+      }
+     ],
+     "on_success": [
+      {
+       "type": "half_damage",
+       "applies_to": "target"
+      }
+     ]
+    }
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.stone_pot_burner": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "releases",
+    "effects": [
+     {
+      "type": "bearer_action",
+      "name": "Stone Pot Burner",
+      "use": "drink",
+      "economy": "bonus_action",
+      "target": "ally",
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "discharge",
+        "use": "drink",
+        "effects": [
+         {
+          "type": "temp_hp",
+          "applies_to": "target",
+          "formula": "key_ability_modifier",
+          "duration": "one_minute",
+          "dice": {
+           "count": "$dice",
+           "sides": 10
+          },
+          "saturation": true
+         },
+         {
+          "type": "state",
+          "applies_to": "target",
+          "name": "warm",
+          "duration": "until_start_of_its_next_turn",
+          "rule": {
+           "save_mode": {
+            "CON": "ADVANTAGE"
+           }
+          }
+         }
+        ],
+        "handoff": true
+       }
+      ],
+      "needs_target": [
+       "living"
+      ]
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.breath_set_vessel": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Augment on Saturate Vessel"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.saturate_vessel"
+    ],
+    "options": [
+     {
+      "label": "Breath-Set: Quick ×1",
+      "effects": [
+       {
+        "type": "charge_item",
+        "applies_to": "target",
+        "amount": 1,
+        "touch": false,
+        "duration": "one_minute",
+        "after": [
+         {
+          "type": "rider_step",
+          "applies_to": "ally",
+          "distance_ft": 10,
+          "now": true,
+          "no_oa": true,
+          "toward": "caster",
+          "closer": true
+         }
+        ]
+       }
+      ],
+      "economy": "bonus_action",
+      "range": {
+       "kind": "feet",
+       "feet": 30
+      },
+      "target": {
+       "kind": "ally_or_self"
+      },
+      "cost": [
+       [
+        {
+         "resource": "chakra",
+         "amount": 2
+        }
+       ]
+      ],
+      "needs_target": [
+       "not unseen",
+       "can charge"
+      ]
+     },
+     {
+      "label": "Breath-Set: Action ×1",
+      "effects": [
+       {
+        "type": "charge_item",
+        "applies_to": "target",
+        "amount": 1,
+        "touch": false,
+        "duration": "one_minute",
+        "after": [
+         {
+          "type": "rider_step",
+          "applies_to": "ally",
+          "distance_ft": 10,
+          "now": true,
+          "no_oa": true,
+          "toward": "caster",
+          "closer": true
+         }
+        ]
+       }
+      ],
+      "economy": "action",
+      "range": {
+       "kind": "feet",
+       "feet": 30
+      },
+      "target": {
+       "kind": "ally_or_self"
+      },
+      "cost": [
+       [
+        {
+         "resource": "chakra",
+         "amount": 2
+        }
+       ]
+      ],
+      "needs_target": [
+       "not unseen",
+       "can charge"
+      ]
+     },
+     {
+      "label": "Breath-Set: Action ×2",
+      "effects": [
+       {
+        "type": "charge_item",
+        "applies_to": "target",
+        "amount": 2,
+        "touch": false,
+        "duration": "one_minute",
+        "after": [
+         {
+          "type": "rider_step",
+          "applies_to": "ally",
+          "distance_ft": 10,
+          "now": true,
+          "no_oa": true,
+          "toward": "caster",
+          "closer": true
+         }
+        ]
+       }
+      ],
+      "economy": "action",
+      "range": {
+       "kind": "feet",
+       "feet": 30
+      },
+      "target": {
+       "kind": "ally_or_self"
+      },
+      "cost": [
+       [
+        {
+         "resource": "chakra",
+         "amount": 3
+        }
+       ]
+      ],
+      "needs_target": [
+       "not unseen",
+       "can charge"
+      ]
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.saturate_vessel"
+    ],
+    "from_cl": 10,
+    "options": [
+     {
+      "label": "Breath-Set: Action ×3",
+      "effects": [
+       {
+        "type": "charge_item",
+        "applies_to": "target",
+        "amount": 3,
+        "touch": false,
+        "duration": "one_minute",
+        "after": [
+         {
+          "type": "rider_step",
+          "applies_to": "ally",
+          "distance_ft": 10,
+          "now": true,
+          "no_oa": true,
+          "toward": "caster",
+          "closer": true
+         }
+        ]
+       }
+      ],
+      "economy": "action",
+      "range": {
+       "kind": "feet",
+       "feet": 30
+      },
+      "target": {
+       "kind": "ally_or_self"
+      },
+      "cost": [
+       [
+        {
+         "resource": "chakra",
+         "amount": 4
+        }
+       ]
+      ],
+      "needs_target": [
+       "not unseen",
+       "can charge"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chakra_imbuement.skin_battery_mark": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "When you use Saturate Vessel by touch"
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "worn_charge",
+    "role": "skin"
+   },
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "guard"
+    ],
+    "items": [
+     "skin"
+    ],
+    "bonus": "pb"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.warning_pulse_bead": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Self or 5 ft"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "save_charge",
+    "use": "warn",
+    "ability": "DEX",
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "effects": [
+     {
+      "type": "rider_step",
+      "applies_to": "ally",
+      "distance_ft": 10,
+      "now": true,
+      "no_oa": true
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.overfull_vessel_practice": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "charges 1"
+   ],
+   "needs_target": [
+    "not unseen"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_item",
+    "amount": 1,
+    "ordinary": [
+     {
+      "type": "hp_cost",
+      "amount": 4,
+      "unreducible": true
+     }
+    ],
+    "full": [
+     {
+      "type": "extra_targets",
+      "who": "ally",
+      "count": 1,
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "stand_up",
+        "applies_to": "target"
+       }
+      ],
+      "exclude_self": true,
+      "needs_target": [
+       "prone"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "dex",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 8
+      },
+      "damage_types": [
+       "force"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.brimming_armor": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "guard"
+    ],
+    "items": [
+     "shield",
+     "armor"
+    ],
+    "reduce": "pb",
+    "brace": [
+     "forced_movement"
+    ]
+   },
+   {
+    "type": "path_passive",
+    "kind": "lend_charge",
+    "range_ft": 5
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.medicine_battery": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Your Medicine-Surge vessels"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "releases",
+    "effects": [
+     {
+      "type": "bearer_action",
+      "name": "Medicine-Surge: Quick",
+      "use": "heal",
+      "economy": "bonus_action",
+      "target": "ally",
+      "range_ft": 5,
+      "effects": [
+       {
+        "type": "discharge",
+        "use": "heal",
+        "effects": [
+         {
+          "type": "healing",
+          "applies_to": "target",
+          "formula": "key_ability_modifier",
+          "dice": {
+           "count": "$dice",
+           "sides": 10
+          },
+          "saturation": true
+         }
+        ],
+        "label": "Medicine-Surge"
+       }
+      ],
+      "needs_target": [
+       "living"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "heal"
+    ],
+    "bloodied": true,
+    "bonus": "pb",
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Recovery",
+      "count": 1,
+      "options": [
+       {
+        "label": "Stand",
+        "effects": [
+         {
+          "type": "stand_up",
+          "applies_to": "target"
+         }
+        ]
+       },
+       {
+        "label": "Step",
+        "effects": [
+         {
+          "type": "rider_step",
+          "applies_to": "ally",
+          "distance_ft": 5,
+          "now": true,
+          "no_oa": true
+         }
+        ]
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.monster_material_battery": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Self or 5 ft"
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "resist_charge",
+    "use": "resist",
+    "types": [
+     "ACID",
+     "COLD",
+     "FIRE",
+     "LIGHTNING",
+     "POISON"
+    ],
+    "duration": "until_start_of_your_next_turn",
+    "handoff": true
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.ally_bearer_seal": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "An ally you can see in range uses one of your Releases"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "on_release",
+    "range_ft": 60,
+    "cp": 2,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "pb+key",
+      "duration": "one_minute"
+     },
+     {
+      "type": "rider_step",
+      "applies_to": "ally",
+      "distance_ft": "half_speed",
+      "now": true,
+      "no_oa": true
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.living_circuit_armory": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "has implement"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 5
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "range_ft": 30,
+    "who": "ally",
+    "count": "pb",
+    "each": true,
+    "prefer": "all",
+    "effects": [
+     {
+      "type": "charge_item",
+      "applies_to": "target",
+      "amount": 2,
+      "touch": false,
+      "duration": "one_minute",
+      "first_full": true
+     }
+    ],
+    "needs_target": [
+     "hearing",
+     "can charge"
+    ],
+    "sight": false
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.relayed_release": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "An ally you can see in range makes one of your Releases on their turn"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "on_release",
+    "range_ft": 60,
+    "cp": 3,
+    "relay": true,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "target",
+      "formula": "key_ability_modifier",
+      "duration": "one_minute",
+      "dice": {
+       "count": 3,
+       "sides": 10
+      }
+     }
+    ],
+    "answer": {
+     "type": "granted_weapon_attack",
+     "by": "target",
+     "unarmed": "too"
+    },
+    "once": "round"
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.stored_technique_pulse": {
+  "activation": {
+   "economy": "passive",
+   "trigger": "Augment on Saturate Vessel"
+  },
+  "cost": [],
+  "range": {
+   "kind": "touch",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "releases",
+    "effects": [
+     {
+      "type": "bearer_action",
+      "name": "Stored Technique Pulse: Release",
+      "use": "stored",
+      "economy": "action",
+      "target": "enemy",
+      "range_ft": 60,
+      "effects": [
+       {
+        "type": "discharge",
+        "use": "stored",
+        "effects": [
+         {
+          "type": "attack",
+          "attack_kind": "cultivation_ranged",
+          "count": 1,
+          "on_hit": [
+           {
+            "type": "damage",
+            "applies_to": "target",
+            "dice": {
+             "count": 9,
+             "sides": 8
+            },
+            "damage_types": [
+             "thunder"
+            ]
+           },
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "dazed",
+            "duration": "until_end_of_next_turn"
+           }
+          ],
+          "on_miss": []
+         }
+        ],
+        "from_target": true
+       }
+      ],
+      "needs_target": [
+       "not unseen"
+      ]
+     }
+    ]
+   }
+  ],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.saturate_vessel"
+    ],
+    "options": [
+     {
+      "label": "Stored Technique Pulse",
+      "effects": [
+       {
+        "type": "charge_item",
+        "applies_to": "target",
+        "amount": 1,
+        "touch": true,
+        "duration": "one_minute",
+        "stored": true,
+        "items": [
+         "weapon",
+         "drum",
+         "charm"
+        ]
+       }
+      ],
+      "cost": [
+       [
+        {
+         "resource": "chakra",
+         "amount": 6
+        }
+       ]
+      ],
+      "range": {
+       "kind": "feet",
+       "feet": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.chakra_imbuement.vessel_remembers_the_hand": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Your Tool-Surge vessels"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "check_charge",
+    "use": "tool",
+    "minimum": 10,
+    "dice": {
+     "count": 1,
+     "sides": 6
+    },
+    "trained": true,
+    "initiative": true,
+    "range_ft": 5
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.burst_as_weapon": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "charges 1"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_item",
+    "amount": 1,
+    "applies_to": "self"
+   },
+   {
+    "type": "save",
+    "applies_to": "creatures_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 10,
+       "sides": 8
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 20,
+      "direction": "away"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "creatures_in_area"
+     }
+    ],
+    "ally_alternative": {
+     "requires": "charges 1",
+     "label": "Ride the burst",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "ally",
+       "distance_ft": 20,
+       "now": true,
+       "no_oa": true,
+       "away_from_user": true
+      }
+     ]
+    }
+   }
+  ],
+  "area": {
+   "shape": "cone",
+   "size_ft": 30,
+   "centered_on_self": true
+  },
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.mandala_vessel_web": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "applies_to": "self",
+    "name": "mandala_web",
+    "duration": "one_minute",
+    "rule": {},
+    "effect_kind": "stance"
+   },
+   {
+    "type": "path_passive",
+    "kind": "extend_relay",
+    "state": "mandala_web",
+    "range_ft": 60,
+    "releases": [
+     {
+      "type": "discharge",
+      "use": "heal",
+      "effects": [
+       {
+        "type": "healing",
+        "applies_to": "target",
+        "formula": "key_ability_modifier",
+        "dice": {
+         "count": "$dice",
+         "sides": 10
+        },
+        "saturation": true
+       }
+      ],
+      "label": "Medicine-Surge"
+     }
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "turn_start",
+    "by": "self",
+    "effects": [
+     {
+      "type": "refill_items",
+      "range_ft": 60
+     }
+    ],
+    "while": "mandala_web"
+   }
+  ],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.drive_the_vessel"
+    ],
+    "while": "mandala_web",
+    "change": {
+     "match": {
+      "type": "damage"
+     },
+     "set": {
+      "dice": {
+       "count": 6,
+       "sides": 10
+      }
+     }
+    }
+   }
+  ],
+  "use_limit": "once_per_long_rest"
+ },
+ "tianxia.talent.chakra_imbuement.living_relic_saturation": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "charges 2"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 11
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_item",
+    "amount": 2,
+    "applies_to": "self"
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 12,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "forced_movement",
+      "applies_to": "target",
+      "distance_ft": 30,
+      "direction": "away"
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area"
+     }
+    ]
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "allies_in_area",
+    "formula": null,
+    "duration": "one_minute",
+    "flat": 30
+   },
+   {
+    "type": "prime_item",
+    "applies_to": "allies_in_area",
+    "release": {
+     "type": "discharge",
+     "use": "move",
+     "effects": [
+      {
+       "type": "rider_step",
+       "applies_to": "ally",
+       "distance_ft": 15,
+       "now": true,
+       "no_oa": true,
+       "ignore_difficult_terrain": true
+      }
+     ],
+     "label": "Motion-Surge"
+    }
+   }
+  ],
+  "area": {
+   "shape": "line",
+   "size_ft": 60,
+   "centered_on_self": true,
+   "width_ft": 10
+  },
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.one_body_many_hands": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Damage would drop a visible ally in range to 0 HP",
+   "trigger_reading": [
+    {
+     "kind": "ally_drop_to_zero",
+     "range_ft": 120,
+     "where": {
+      "subject": [
+       "not unseen",
+       "charge nearby"
+      ]
+     }
+    }
+   ],
+   "requires_sight_of_subject": true
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 120
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "hold_at_1hp",
+    "applies_to": "target",
+    "keep": 1
+   },
+   {
+    "type": "empty_item",
+    "applies_to": "protected",
+    "nearby": 5
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "protected",
+    "formula": "key_ability_modifier",
+    "duration": "one_minute",
+    "dice": {
+     "count": 5,
+     "sides": 10
+    }
+   }
+  ],
+  "wheel_power": true,
+  "use_limit": "once_per_short_rest"
+ },
+ "tianxia.talent.chakra_imbuement.great_clan_battery_standard": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "standard in hand"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 15
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "standard",
+    "shared": 120,
+    "standards": [
+     "spear",
+     "standard",
+     "qiang"
+    ],
+    "applies_to": "self",
+    "raised_as": "weapon"
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "con",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 16,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "stunned",
+      "duration": "until_end_of_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area"
+     }
+    ]
+   },
+   {
+    "type": "charge_item",
+    "applies_to": "self",
+    "amount": "2*pb",
+    "duration": "one_minute",
+    "shared": 120,
+    "allows": [
+     "strike",
+     "guard"
+    ]
+   }
+  ],
+  "area": {
+   "shape": "emanation",
+   "size_ft": 120,
+   "centered_on_self": true
+  },
+  "wheel_power": true,
+  "use_limit": "once_per_week"
+ },
+ "tianxia.talent.chakra_imbuement.forge_tree_heart_canon": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "on_release",
+    "use": "strike",
+    "range_ft": 60,
+    "cp": 5,
+    "restore": 2,
+    "effects": [
+     {
+      "type": "granted_weapon_attack",
+      "by": "target"
+     }
+    ],
+    "once": "round",
+    "items": [
+     "weapon"
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "tianxia.talent.chakra_imbuement.living_stone_rampart": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "armor nearby"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "spend_item",
+    "amount": 1,
+    "applies_to": "self",
+    "nearby": 5
+   },
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "str",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 30,
+       "sides": 10
+      },
+      "damage_types": [
+       "force"
+      ],
+      "remember_roll": true
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_end_of_your_next_turn"
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage",
+      "applies_to": "enemies_in_area"
+     }
+    ]
+   },
+   {
+    "type": "temp_hp",
+    "applies_to": "paying_bearer",
+    "formula": "half_rolled",
+    "duration": "one_minute"
+   }
+  ],
+  "wheel_power": true,
+  "area": {
+   "shape": "emanation",
+   "size_ft": 30,
+   "centered_on_self": true
+  }
+ },
+ "version.chakra_imbuement.crude_battle_battery_method": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "strike",
+     "guard"
+    ],
+    "dice": 1
+   },
+   {
+    "type": "path_passive",
+    "kind": "item_limit",
+    "items": [
+     "weapon",
+     "wraps",
+     "armor",
+     "shield"
+    ]
+   }
+  ],
+  "version": {},
+  "wheel_power": true
+ },
+ "version.chakra_imbuement.breath_seal_only_method": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "item_limit",
+    "items": [
+     "drum",
+     "bell",
+     "charm"
+    ],
+    "voice": true
+   },
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "voice"
+    ],
+    "extra_ft": 15,
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "until_end_of_next_turn"
+     }
+    ]
+   }
+  ],
+  "version": {},
+  "wheel_power": true
+ },
+ "version.chakra_imbuement.living_vessel_mercy_method": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "item_limit",
+    "uses": [
+     "heal",
+     "move",
+     "guard"
+    ]
+   },
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "heal",
+     "move",
+     "guard"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "End Poisoned",
+      "count": 1,
+      "allow_decline": true,
+      "options": [
+       {
+        "label": "End Poisoned",
+        "effects": [
+         {
+          "type": "end_effect",
+          "applies_to": "target",
+          "conditions": [
+           "poisoned"
+          ],
+          "select": "any",
+          "count": "all"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "version": {},
+  "wheel_power": true
+ },
+ "synergy.chakra.chakra_imbuement.chakra": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "item_bonus",
+    "uses": [
+     "move"
+    ],
+    "open_wheels": "$open",
+    "wheel": "heart",
+    "ally_only": true,
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb",
+      "duration": "one_minute"
+     }
+    ]
+   }
+  ],
+  "wheel_power": true
+ },
+ "synergy.body_refining.chakra_imbuement.body_refining": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "charged_reach",
+    "kind_item": "wraps",
+    "ft": 5
+   }
+  ],
+  "wheel_power": true
+ },
+ "synergy.qi_cultivation.chakra_imbuement.qi_cultivation": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "wheel_power": true,
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.chakra_imbuement.drive_the_vessel"
+    ],
+    "set": {
+     "ignores_cover": true
+    }
+   }
+  ]
+ },
+ "synergy.spirit_awakening.chakra_imbuement.spirit_awakening": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "path_passive",
+    "kind": "bonded_range",
+    "of": "tianxia.talent.chakra_imbuement.ally_bearer_seal"
+   }
+  ],
+  "wheel_power": true
+ }
+}

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Precision Aspect (Acupuncture Gates, Nerve Locks, Meridian Seals, Interrupts & Pulse-Reading) |
 | **Qi Expression** | Primary: Meridian Qi · Supporting: Needle Qi, Body-Gate Qi, Flow-Interruption Qi |
-| **Paths** | **Primary:** Body Refining, Spirit Awakening · **Open:** Qi Cultivation |
+| **Paths** | **Primary:** Body Refining, Spirit Awakening · **Open:** Qi Cultivation, Chakra |
 | **Core Loop** | Land **Precision Contact** to place a **Point**, stack a second tap to **Close a Seal**, disrupt actions with **Counterpoints**, and project **Meridian Flick** across the battlefield |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Pressure Points Rules
 
-- **Pressure Points Ability:** Choose **Dexterity** or **Wisdom** (or **your Body Refining key ability** via Body Refining synergy) for your Pressure Points Save DC (`8 + PB + mod`) and precision tool attacks.
+- **Pressure Points Ability:** Choose **Dexterity** or **Wisdom** (or **your Body Refining key ability** via Body Refining synergy, or your Chakra key ability via Chakra) for your Pressure Points Save DC (`8 + PB + mod`) and precision tool attacks.
 - **Martial Focus:** Way of Pressure Points uses **Martial Focus** (hold 1 at a time; expend without an Action for Counterpoints and advanced Seals; regain via *Patient Hand*, *Two-Finger Doctrine*, or Short Rest).
 - **Points & Seals:** Landing a **Precision Contact** (1/turn for free; 2/turn at Nascent Soul) lets you **Apply a Point** (instant nerve/stance disruption), **Close a Seal** (consuming an existing Point on the target for a heavy lock), or **Read the Body** (*Reading Touch*). A creature holds 1 of your Points at a time (`2` with *Twin Gate Method*, `3` in *Sovereign Nine-Gate Hand*).
 - **Readable Body:** Mortal techniques require anatomy, joints, or structural seams. At **Foundation Realm** (*Meridian-Sight Touch*), you read spiritual seams, Qi gates, elemental currents, and construct hinges—affecting virtually any creature.

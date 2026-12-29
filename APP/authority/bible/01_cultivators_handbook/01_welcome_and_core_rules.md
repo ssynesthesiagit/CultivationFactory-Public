@@ -3,7 +3,7 @@
 **Tianxia: The Immortal's Path** is a xianxia cultivation tabletop RPG built on the **2024 D&D 5e (5.5e)** rules baseline. If you know how to roll a d20, make an attack, force a saving throw, and take Actions, Bonus Actions, and Reactions, you already know how to play.
 
 Cultivation layers three major systems on top of 5.5e:
-- **Paths** (Body Refining, Qi Cultivation, Spirit Awakening) replace traditional classes and give you your Hit Die, Cultivation Points, and core features.
+- **Paths** (Body Refining, Qi Cultivation, Spirit Awakening, Chakra) replace traditional classes and give you your Hit Die, Cultivation Points, and core features.
 - **Aspects of the Dao** replace spell lists and martial maneuvers with modular, high-power techniques—from Fire, Sword, and Lightning to Ash, Wax, Karma, and Unmaking.
 - **Realms, Methods, Foundations, and Insights** shape how you advance, break through mortal limits, and leave your mark on the world.
 
@@ -15,11 +15,11 @@ Cultivation layers three major systems on top of 5.5e:
 |---|---|
 | **CL (Cultivation Level)** | Your overall power level, equal to your **highest attained Path level**. |
 | **PB (Proficiency Bonus)** | Scales with your overall CL (+2 to +6 from CL 1–20). |
-| **CP (Cultivation Points)** | Spendable energy for techniques: **Stamina** (Body Refining), **Qi** (Qi Cultivation), or **Resonance** (Spirit Awakening). |
+| **CP (Cultivation Points)** | Spendable energy for techniques: **Stamina** (Body Refining), **Qi** (Qi Cultivation), **Resonance** (Spirit Awakening), or **Chakra Points** (Chakra). |
 | **Realm** | Your major stage of cultivation (Mortal, Foundation, Core Formation, Nascent Soul, Immortal, and Mythic Realms). |
-| **Path** | Your cultivation chassis: Body Refining, Qi Cultivation, or Spirit Awakening. |
-| **Subpath** | A specialized school, scripture, or tradition chosen at Path level 3 (features at 3, 6, 10, 14, and 18). |
-| **Aspect** | A domain of martial, elemental, spiritual, or conceptual mastery (85 total in *Aspects of the Dao*). |
+| **Path** | Your cultivation chassis: Body Refining, Qi Cultivation, Spirit Awakening, or Chakra. |
+| **Subpath** | A specialized school, scripture, or tradition chosen at Path level 3 (features at 3, 6, 10, 14, and 18). Chakra opens Wheels instead. |
+| **Aspect** | A domain of martial, elemental, spiritual, or conceptual mastery (90 total in *Aspects of the Dao*). |
 | **Talent** | A specific ability learned inside an Aspect you know. |
 | **Technique** | Any attack or ability a character activates: a basic strike, a Talent, an Aspect base ability, a Path or Subpath ability, a Recorded Art, a Forged Technique, or an Immortal Art. Moving, Dash, Dodge, Hide, and using an item are not techniques unless a rule says so. |
 | **Method** | Your cultivation technique for cycling energy and routing Attainment Points (AP) into one or more Paths. |
@@ -65,7 +65,7 @@ Mythic progression is built into Tianxia by default. Full Mythic Realm gifts, Da
 
 ## Core Cultivation Math
 
-Every Path uses its own **Key Ability** (Strength, Dexterity, or Constitution for Body Refining; Intelligence or Charisma for Qi Cultivation; Wisdom for Spirit Awakening). When a technique calls for a roll, use the Key Ability of the Path powering it:
+Each Path has its own **Key Ability**. Body Refining uses Strength, Dexterity, or Constitution. Qi Cultivation uses Intelligence or Charisma. Spirit Awakening uses Wisdom. Chakra uses Constitution or Wisdom. When a technique calls for a roll, use the Key Ability of the Path powering it:
 
 - **Cultivation Save DC:** `8 + PB + Path Key Ability Modifier`
 - **Cultivation Attack Modifier:** `PB + Path Key Ability Modifier`
@@ -100,7 +100,7 @@ Tianxia uses three rest intervals:
 When two rules conflict, resolve them in this order:
 1. The specific ability, talent, item, or technique being used.
 2. Any named dependency referenced by that ability (such as an Aspect core keyword).
-3. Your Path and Subpath rules.
+3. Your Path and its Subpath, Tradition, or Wheel rules.
 4. Shared Tianxia rules in this Handbook.
 5. Standard 2024 D&D 5e (5.5e) rules.
 

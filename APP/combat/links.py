@@ -52,7 +52,7 @@ def tie(ctx: Any, row: dict[str, Any]) -> None:
         shared["tether_at"] = _burst_center(ctx, {"name": name, "within_ft": row["range_ft"]}).model_dump(mode="json")
     if row.get("split_damage"):
         shared["split_damage"] = True
-    ends = [first, other] if other and (row.get("tether_ft") or row.get("split_damage")) else [first]
+    ends = [first, other] if other and (row.get("tether_ft") or row.get("split_damage") or row.get("both_ends")) else [first]
     if row.get("save"):
         dc = int(ctx.numbers["save_dc"])
         if any(opposed(end, actor) and engine._roll_save(end, row["save"].upper(), dc, ctx.source).total >= dc for end in ends):
@@ -106,6 +106,8 @@ def tied(ctx: Any, row: dict[str, Any]) -> None:
                                 [{"type": "hp_cost", "amount": int(gift[0]), "restore_times": 1}])
         if other and row.get("effects"):
             run_effects(replace(ctx, target=other, targets=[other]), row["effects"])
+            if row.get("also_mover"):
+                run_effects(replace(ctx, target=first, targets=[first]), row["effects"])
 
 
 def _reel(ctx: Any, held: Any, first: Any, other: Any, feet: int, instead: bool) -> None:

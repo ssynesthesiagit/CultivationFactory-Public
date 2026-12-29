@@ -352,9 +352,11 @@ def shield_bonus_held(engine: Any, actor: Any) -> int:
 
 def shield_ac_take_back(engine: Any, target: Any) -> int | None:
     """The part of the Shield's +2 AC to take back when the fighter no longer has the Shield (dropped, taken, or broken)."""
+    from .typed_executor import condition_rules
+    if any(rule.get("armor_useless") for rule in condition_rules(target)):
+        return -body_armor_ac(engine, target) - shield_bonus_earning(engine, target)
     if shield_item_key(engine, target) is None:
         return None  # legacy broken shields remain owned by shield_riders
-    from .typed_executor import condition_rules
 
     if any(rule.get("shield_useless") for rule in condition_rules(target)):
         return -compiled_shield_bonus(engine, target) or None

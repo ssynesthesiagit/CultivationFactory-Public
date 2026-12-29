@@ -18,6 +18,8 @@ import re
 from canonical_catalog.service import CanonicalCatalogAuthorityService
 from character_creation import feature_choices
 from combat import aspect_versions
+from factory_authoring import path_access
+from path_keys import BY_NAME
 from . import arts, atlas, dao, insight, mind, mortal, scars, sect
 from .world import DAY, DEEP, clock_label
 
@@ -83,7 +85,7 @@ def subject(kind: str, key: str) -> dict:
         return {**this, "says": f"It teaches {this['name']}, an art of the {this['of']}{f', to whoever has come as far as level {this["level"]}' if this['level'] > 1 else ''}."}
     if kind == "way":
         way = next(way for way in dao.every().values() if way["record"] == key)
-        return {"name": f"the {way['name']}", "grade": way["grade"], "aspect": key, "of": way["name"], "says": f"It opens the {way['name']} to whoever has qi, with a first art of it."}
+        return {"name": f"the {way['name']}", "grade": way["grade"], "aspect": key, "of": way["name"], "says": f"It opens the {way['name']} with a first art of it for whoever walks a path that allows it."}
     if kind == "version":
         this = dao.versions()[key]
         return {**this, "name": f"{this['name']} of the {this['of']}", "says": f"It describes how some walk the {this['of']}, and nobody else does: {arts.art(key)['text']}"}
@@ -238,8 +240,9 @@ def fair(scene, dice: random.Random) -> list[dict]:
     """The books that a sect has copied for its disciples: a scripture that they can go over to, a Way, an art, every second time one of their own, now and then a version of a Way of theirs."""
     has = scene.actor["body"]
     grade = 1 + (has["level"] >= 5 and dice.random() < 1 / 2)
-    own = [key for key in _every("art", grade) if teachable()[key]["aspect"] in has["learned"]]
-    rows = {"method": _carry(scene.actor, _every("method", 1), dice), "way": _every("way", 1), "art": own if own and dice.random() < 1 / 2 else _every("art", grade)}
+    available = [key for key in _every("art", grade) if allows(scene.actor, teachable()[key]["aspect"])]
+    own = [key for key in available if teachable()[key]["aspect"] in has["learned"]]
+    rows = {"method": _carry(scene.actor, _every("method", 1), dice), "way": [key for key in _every("way", 1) if allows(scene.actor, key)], "art": own if own and dice.random() < 1 / 2 else available}
     if (other := [key for key in _every("version", 1) if dao.versions()[key]["aspect"] in has["learned"]]) and dice.random() < SHARED:
         rows["version"] = other
     books = [copy_of(dice, kind, dice.choice(keys)) for kind, keys in rows.items()]
@@ -365,6 +368,12 @@ def against(one: dict, kind: str, this: dict) -> tuple[int, int, str]:
     return (10 + has["learned"][this["aspect"]], 0, "advantage") if this["aspect"] in has["learned"] else (this["dc"], 0, "")
 
 
+def allows(one: dict, aspect: str, taught: bool = False) -> bool:
+    """Whether their paths let them learn this Way or an art of it."""
+    has = one["body"]
+    return aspect in has["learned"] or path_access.can_learn(aspect, (BY_NAME[path] for path in has["paths"]), has["arts"], taught=taught)
+
+
 def _shut(scene, item: dict) -> str:
     """Why nothing can be learned from it now."""
     one, spec, this = scene.actor, item["data"]["treasure"], of(item)
@@ -383,6 +392,8 @@ def _shut(scene, item: dict) -> str:
         return f"It is for {' and '.join(this['paths'])}." if not has["paths"].keys() & {*this["paths"]} else f"Not before {clock_label(data['turns'])}." if data.get("turns", 0) > scene.world.now else scene.world.bodies.refuses(one, spec["id"])
     if kind == "version":
         return aspect_versions.refused(spec["id"], arts.held(one)) or ("The leaves that say how it goes are the missing ones." if item["data"].get("known") and spec["state"] == "torn" else "")
+    if not allows(one, this["aspect"]):
+        return "It does not go with your path."
     if has["level"] < this.get("level", 1):
         return f"It asks for level {this['level']}."
     if kind == "art" and this["aspect"] in has["learned"] and spec["id"] not in has["open"]:
@@ -519,7 +530,7 @@ def lessons(scene) -> dict[str, dict]:
             out |= {f"Learn {teachable()[key]['name']} from {who['name']}": {"who": who, "kind": "art", "id": key} for key in dice.sample(new, min(TEACHES, len(new)))}
             if (own := dao.follows(who)) and own not in arts.met(one) and not aspect_versions.refused(own, arts.held(one)):
                 out[f"Learn {subject('version', own)['name']} from {who['name']}"] = {"who": who, "kind": "version", "id": own}
-        elif room and (firsts := scene.world.bodies.first(one, way["record"])):
+        elif room and allows(one, way["record"], taught=True) and (firsts := scene.world.bodies.first(one, way["record"])):
             out[f"Learn the {way['name']} from {who['name']}"] = {"who": who, "kind": "way", "id": way["record"], "first": dice.choice(firsts)}
     return out
 

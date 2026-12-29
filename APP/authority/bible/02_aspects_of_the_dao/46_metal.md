@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental Power Aspect (Refined Edges, Needles, Loadstone Magnetism, Bell Resonance & White Tiger Slaughter) |
 | **Qi Expression** | Primary: Metal Qi · Supporting: Earth-Ore Qi, Sword-Edge Qi, Magnetic Qi, Bell-Thunder Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Iron Marrow Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Iron Marrow Body)*, Chakra *(with a teacher)* |
 | **Core Loop** | **Sharpen** blades, rain **Needle Flicks**, pull armored foes with **Loadstone Command**, shatter stances with **Bell-Metal Resonance**, and ascend into **Ninefold Adamant Body** |
 
 ### Dao Profile

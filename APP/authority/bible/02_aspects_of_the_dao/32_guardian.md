@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Delayed Damage, Interception, Challenges, Patrol Zones & Unbreakable Defense) |
 | **Qi Expression** | Primary: Protective Qi · Supporting: Earth Qi, Shield Qi, Oath Qi, Body-Bearing Qi |
-| **Paths** | **Primary:** Body Refining *(via Adamant Frame)* · **Open:** Qi Cultivation, Spirit Awakening |
+| **Paths** | **Primary:** Body Refining *(via Adamant Frame)* · **Open:** Qi Cultivation, Spirit Awakening · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Delay incoming damage inside your **Held Harm Pool**, step in front of allies with **Interpose**, lock foes down via **Challenge** or **Patrol**, and turn absorbed pain back on attackers |
 
 ### Dao Profile

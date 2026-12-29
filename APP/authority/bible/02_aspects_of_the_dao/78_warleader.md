@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Command & Battlefield-Order Aspect (Battle Standards, Momentum Marks, Command Responses, War Shouts & Army Choreography) |
 | **Qi Expression** | Primary: Command Qi · Supporting: War Qi, Mandate Qi, Sound/Banner Qi, Human-Relation Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Body Refining *(Frontline Banner Body)*, Qi Cultivation *(Strategic Meridian Orders)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Body Refining *(Frontline Banner Body)*, Qi Cultivation *(Strategic Meridian Orders)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Raise a **Standard** with **Set the Standard**, earn **Momentum Marks** when allies follow it, spend Momentum on instant **Command Responses**, and turn the tide with **War Shouts** and **Court of Moving Banners** |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Warleader Rules
 
-- **Key Ability & Command Range:** Default **Charisma** (Spirit Awakening may use **Wisdom**, Qi may use **Intelligence**, Body Refining may use **your Body Refining key ability** on the frontline). **Command Range** is **30 feet** (`60 ft` in *Court of Moving Banners*, `120 ft` with *Ten Thousand Banners Doctrine*). Conscious allies in range who can see or hear you are **Commanded** (including yourself).
+- **Key Ability & Command Range:** Default **Charisma** (Spirit Awakening may use **Wisdom**, Qi may use **Intelligence**, Body Refining may use **your Body Refining key ability** on the frontline, Chakra uses **Constitution or Wisdom**). **Command Range** is **30 feet** (`60 ft` in *Court of Moving Banners*, `120 ft` with *Ten Thousand Banners Doctrine*). Conscious allies in range who can see or hear you are **Commanded** (including yourself).
 - **Martial Focus:** Way of the Warleader uses **Martial Focus** for heavy Shouts and Domains (regain via *Focusing Tactics* or Short Rest).
 - **Standards:** Raise 1 **Standard** as a **Bonus Action** (lasts until start of your next turn; maintain 2 with *Layered Orders*, 3 with *Ten Thousand Banners*).
 - **Momentum Marks:** Hold up to **`PB` Momentum Marks**. Gain 1 per turn when your side uses Help, strikes your called objective or hits a foe hemmed in under your Standard. Spend Momentum (No Action, 1/round) on **Command Responses**:

@@ -31,7 +31,7 @@ class Leveling:
         """The character as it is: its base, its growth record, the sheet they make, and what it has come across of the Dao."""
         combat = self.table.combat
         return {"base": combat._factory_owner_sheet(project_id, apply_table=False), "saved": table_advance.normalized(self.table.buttons.get(project_id).get("advancement")),
-                "sheet": combat._factory_owner_sheet(project_id), "ways": self.ways.open(project_id)}
+                "sheet": combat._factory_owner_sheet(project_id), "ways": self.ways.open(project_id), "taught": self.ways.taught(project_id)}
 
     def draft(self, project_id: str, sheet: dict[str, Any], level: int, choices: dict[str, list[str]], designs: Made = None) -> dict[str, Any]:
         """A draft as the walk reads it, with what is remembered of how the character was made."""

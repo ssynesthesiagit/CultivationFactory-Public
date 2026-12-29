@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Construct & Control Power Aspect (Articulated Vessels, Control Threads, Tension Marks, Substitutions & Marionette Theaters) |
 | **Qi Expression** | Primary: Puppet Qi · Supporting: Thread Qi, Spirit Qi, Wood/Mechanism Qi, Control Qi |
-| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Open / Conditional:** Body Refining *(via Muscle-Thread Body / Self-Marionette)* |
+| **Paths** | **Primary:** Qi Cultivation, Spirit Awakening · **Open / Conditional:** Body Refining *(via Muscle-Thread Body / Self-Marionette)* · **Conditional:** Chakra *(with a teacher)* |
 | **Core Loop** | Activate a **Puppet Vessel** with **Raise the Vessel**, strike and plant **Tension Marks** via **Puppet Strike**, spend Tension on **Tension Responses**, and orchestrate **Thousand-Puppet Incarnation** |
 
 ### Dao Profile

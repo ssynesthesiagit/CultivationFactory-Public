@@ -494,7 +494,9 @@ class CharacterSheetService:
         # Talent learning uses the same source-bound choice route as Path
         # acquisition. New sheets ask here; missing legacy answers are not guessed.
         from character_creation.feature_choices import project_acquisitions
+        from combat.table_advance import open_wheels
         project_acquisitions(snapshot)
+        open_wheels(snapshot)
         self._publish_worn_armour(snapshot, ledger)
         self._publish_starting_loadout(snapshot)
         return snapshot

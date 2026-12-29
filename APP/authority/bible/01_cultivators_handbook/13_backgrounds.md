@@ -6,7 +6,7 @@ Every cultivator chooses **one Background** representing their mortal life befor
 - **Ability Increase:** Add `+2` to one of the three listed abilities, or `+1` each to two of them (maximum **20** at creation).
 - **Skills:** 2 fixed skill proficiencies.
 - **Tools / Languages / Trades:** As listed.
-- **Background Aspect & Talent:** Choose one Aspect/Talent pair from the Background's list. Active Aspects work immediately at CL 1; **Dormant** or **Preparatory** Aspects activate at CL 1 once supported by a compatible Path, Method, teacher, or GM story trigger.
+- **Background Aspect & Talent:** Choose one Aspect/Talent pair from the Background's list. Chakra can learn and power your Background Aspect even if it is Foreign (Chapter 6A). Active Aspects work immediately at CL 1; **Dormant** or **Preparatory** Aspects activate at CL 1 once supported by a compatible Path, Method, teacher, or GM story trigger.
 - **Starting Equipment:** Kept alongside your CL 1 Path Starting Kit (Chapter 12). Wealth Tier sets your higher-CL treasure budget multiplier.
 
 ---

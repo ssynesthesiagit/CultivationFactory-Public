@@ -1,0 +1,2807 @@
+{
+ "tianxia.talent.predator.name_the_prey": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "mark",
+    "applies_to": "target",
+    "mark": "Prey",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "limit": "1",
+    "stages": [
+     {
+      "label": "First Blood",
+      "effects": [
+       {
+        "type": "rider_step",
+        "distance_ft": 10,
+        "applies_to": "self",
+        "now": true,
+        "no_oa": true,
+        "toward": "target"
+       }
+      ],
+      "opens": "wounded"
+     },
+     {
+      "label": "Alone",
+      "effects": [
+       {
+        "type": "state",
+        "name": "cut_off",
+        "duration": "until_end_of_its_next_turn",
+        "applies_to": "target",
+        "rule": {
+         "no_reactions": true,
+         "no_help": true
+        }
+       }
+      ],
+      "opens": "not guarded 10"
+     },
+     {
+      "label": "Flight",
+      "effects": [
+       {
+        "type": "rider_step",
+        "distance_ft": "half_speed",
+        "applies_to": "self",
+        "now": true,
+        "no_oa": true,
+        "toward": "target",
+        "closer": true
+       },
+       {
+        "type": "if_adjacent",
+        "effects": [
+         {
+          "type": "state",
+          "name": "caught",
+          "duration": "until_end_of_turn",
+          "applies_to": "target",
+          "rule": {
+           "no_reactions": true
+          }
+         }
+        ]
+       }
+      ],
+      "opens": "fled"
+     },
+     {
+      "label": "Bloodied",
+      "effects": [
+       {
+        "type": "state",
+        "name": "crowded_wound",
+        "duration": "until_end_of_its_next_turn",
+        "applies_to": "target",
+        "rule": {
+         "healing_denied": true,
+         "disadvantage_against_others": true
+        }
+       }
+      ],
+      "opens": "bloodied",
+      "while_target": "within 5"
+     }
+    ],
+    "menu": "Hunt move and hit options",
+    "replace_name": "Take up the trail"
+   },
+   {
+    "type": "on_event",
+    "event": [
+     "creature_hit",
+     "damaged",
+     "moved",
+     "teleported",
+     "forced_moved",
+     "any_drop_to_zero",
+     "condition_gained"
+    ],
+    "effects": [
+     {
+      "type": "advance_mark",
+      "applies_to": "target",
+      "mark": "Prey"
+     }
+    ],
+    "watcher": "any_creature",
+    "self": "owns mark Prey",
+    "answers_own": true
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "requires_sight": true,
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "kind living",
+    "not down"
+   ]
+  },
+  "while_active": [
+   {
+    "name": "Release Prey",
+    "economy": "no_action",
+    "activation": {
+     "needs": [
+      "owns mark Prey"
+     ]
+    },
+    "cost": [],
+    "range": {
+     "kind": "self"
+    },
+    "effects": [
+     {
+      "type": "advance_mark",
+      "mark": "Prey",
+      "release": true,
+      "applies_to": "self"
+     }
+    ]
+   }
+  ],
+  "realm_gifts": {
+   "mark": [
+    {
+     "type": "speed",
+     "applies_to": "target",
+     "flat": -20,
+     "duration": "until_start_of_your_next_turn"
+    }
+   ],
+   "body": {
+    "moves": {
+     "walk": 40,
+     "climb": "walk"
+    },
+    "aura": {
+     "inside": [
+      {
+       "id": "visible_trail",
+       "who": "hostile",
+       "name": "Visible Trail",
+       "rule": {
+        "hiding_denied": [
+         "visual_concealment",
+         "sound_reliance"
+        ],
+        "suppress_hide_invisibility_against_source": true
+       },
+       "is": "marked Prey"
+      }
+     ]
+    }
+   },
+   "territory": {
+    "save": "dex",
+    "fail": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked Prey"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone",
+        "duration": "until_removed"
+       }
+      ],
+      "otherwise": []
+     }
+    ]
+   },
+   "decree": {
+    "on": [
+     {
+      "event": "moved",
+      "actor": "marked Prey",
+      "farther": true
+     }
+    ],
+    "effects": [
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": "until_end_of_its_next_turn"
+     }
+    ]
+   },
+   "origin": {
+    "of": [
+     "tianxia.talent.predator.manticore_kings_killing_spine",
+     "tianxia.talent.predator.red_moon_pack_scripture"
+    ]
+   },
+   "world": {
+    "inside": [
+     {
+      "id": "trail",
+      "who": "hostile",
+      "name": "Trail",
+      "rule": {
+       "speed_halved": true,
+       "no_benefit_from": [
+        "invisible",
+        "hidden"
+       ]
+      },
+      "is": "marked Prey"
+     }
+    ]
+   }
+  }
+ },
+ "tianxia.talent.predator.close_the_distance": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "sight"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "distance_ft": "half_speed",
+    "applies_to": "self",
+    "now": true,
+    "no_oa": false,
+    "toward": "target",
+    "closer": true,
+    "only_oa_target": true,
+    "cross_stage": "Alone",
+    "ignore_difficult_terrain": true
+   },
+   {
+    "type": "if_target_state",
+    "states": [
+     "stage Bloodied"
+    ],
+    "effects": [
+     {
+      "type": "temp_hp",
+      "applies_to": "self",
+      "formula": "pb",
+      "duration": "until_start_of_your_next_turn"
+     }
+    ],
+    "otherwise": []
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  }
+ },
+ "tianxia.talent.predator.killing_pounce": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 1,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing"
+      ],
+      "formula": "key_ability_modifier",
+      "dice_by_cl": [
+       [
+        1,
+        4,
+        1,
+        10
+       ],
+       [
+        5,
+        9,
+        2,
+        10
+       ],
+       [
+        10,
+        14,
+        3,
+        10
+       ],
+       [
+        15,
+        19,
+        4,
+        10
+       ],
+       [
+        20,
+        40,
+        5,
+        10
+       ]
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked Prey"
+      ],
+      "effects": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 1,
+         "sides": 6
+        },
+        "damage_types": [
+         "slashing"
+        ],
+        "dice_by_cl": [
+         [
+          1,
+          4,
+          1,
+          6
+         ],
+         [
+          5,
+          9,
+          1,
+          8
+         ],
+         [
+          10,
+          14,
+          2,
+          8
+         ],
+         [
+          15,
+          19,
+          3,
+          8
+         ],
+         [
+          20,
+          40,
+          4,
+          8
+         ]
+        ]
+       }
+      ],
+      "otherwise": []
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked Prey"
+      ],
+      "effects": [
+       {
+        "type": "speed",
+        "applies_to": "target",
+        "flat": -10,
+        "duration": "until_end_of_its_next_turn"
+       }
+      ],
+      "otherwise": []
+     }
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "use_limit": "once_per_turn",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy"
+   ]
+  }
+ },
+ "tianxia.talent.predator.blood_on_the_wind": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "sense": "First Blood"
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.predator.close_the_distance"
+    ],
+    "aim": {
+     "unseen_exception": {
+      "mark": "Prey",
+      "stage": "First Blood",
+      "range_ft": 60
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.low_grass_stalking": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.close_the_distance"
+    ],
+    "effects": [
+     {
+      "type": "choose_effects",
+      "name": "Low Grass Stalking",
+      "options": [
+       {
+        "label": "Hide",
+        "effects": [
+         {
+          "type": "basic_action",
+          "action": "hide",
+          "inside": "covered"
+         }
+        ],
+        "once_group": "tianxia.talent.predator.low_grass_stalking",
+        "once": "turn"
+       }
+      ],
+      "allow_decline": true
+     }
+    ]
+   },
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "change": {
+     "match": {
+      "label": "First Blood"
+     },
+     "set": {
+      "effects": [
+       {
+        "type": "rider_step",
+        "distance_ft": 10,
+        "applies_to": "self",
+        "now": true,
+        "no_oa": true,
+        "toward": "target"
+       }
+      ],
+      "also": [
+       {
+        "label": "Hide",
+        "effects": [
+         {
+          "type": "basic_action",
+          "action": "hide",
+          "inside": "covered"
+         }
+        ],
+        "once_group": "tianxia.talent.predator.low_grass_stalking",
+        "once": "turn"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.hamstring_pounce": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "strike": "tianxia.talent.predator.killing_pounce",
+      "hit_options": [
+       {
+        "label": "Hamstring Pounce · Trip",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         },
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "condition",
+            "applies_to": "target",
+            "condition": "prone",
+            "duration": "until_removed"
+           }
+          ],
+          "on_success": []
+         }
+        ],
+        "while_target": "stage Flight",
+        "costs": [
+         [
+          "resource:core.chakra",
+          1
+         ]
+        ],
+        "rider": "tianxia.talent.predator.hamstring_pounce",
+        "display_label": "Hamstring Pounce · Trip (+1 CP)"
+       },
+       {
+        "label": "Hamstring Pounce · Slow",
+        "effects": [
+         {
+          "type": "damage",
+          "applies_to": "target",
+          "dice": {
+           "count": 1,
+           "sides": 8
+          },
+          "damage_types": [
+           "slashing"
+          ]
+         },
+         {
+          "type": "save",
+          "applies_to": "target",
+          "ability": "str",
+          "dc": "technique_save_dc",
+          "on_fail": [
+           {
+            "type": "speed",
+            "applies_to": "target",
+            "flat": -20,
+            "duration": "until_end_of_its_next_turn"
+           }
+          ],
+          "on_success": []
+         }
+        ],
+        "costs": [
+         [
+          "resource:core.chakra",
+          1
+         ]
+        ],
+        "rider": "tianxia.talent.predator.hamstring_pounce",
+        "display_label": "Hamstring Pounce · Slow (+1 CP)"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.beast_path_feet": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "landing_allowance": 30
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey",
+     "tianxia.talent.predator.close_the_distance"
+    ],
+    "rows": {
+     "rider_step": {
+      "climb": true
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.fear_smell_recognition": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "on_name": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "frightened|bloodied"
+        ],
+        "effects": [
+         {
+          "type": "advantage",
+          "applies_to": "self",
+          "roll_target": {
+           "kind": "attack",
+           "vs": "target",
+           "next": true
+          },
+          "duration": "until_end_of_your_next_turn"
+         }
+        ]
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "guarded 10"
+        ],
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": 10,
+          "applies_to": "self",
+          "now": true,
+          "no_oa": true,
+          "toward": "target",
+          "closer": true
+         }
+        ],
+        "otherwise": []
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.claw_hand_method": {
+  "activation": {
+   "economy": "no_action",
+   "trigger": "When you hit your Prey with an Unarmed Strike",
+   "trigger_reading": {
+    "kind": "own_hit",
+    "range_ft": 5,
+    "where": {
+     "subject": "marked Prey",
+     "of": [
+      "unarmed"
+     ]
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_damage",
+    "applies_to": "target",
+    "dice": {
+     "count": 2,
+     "sides": 8
+    },
+    "damage_types": [
+     "piercing",
+     "bludgeoning"
+    ],
+    "owner_chooses_type": true,
+    "on_hit_bonus": null
+   },
+   {
+    "type": "state",
+    "name": "clipped",
+    "duration": "until_start_of_your_next_turn",
+    "applies_to": "target",
+    "rule": {
+     "no_opportunity_attacks": true
+    }
+   },
+   {
+    "type": "choose_effects",
+    "name": "Pull",
+    "options": [
+     {
+      "label": "Pull 5 feet",
+      "effects": [
+       {
+        "type": "directed_forced_movement",
+        "applies_to": "target",
+        "distance_ft": 5,
+        "within_ft": 5
+       }
+      ]
+     }
+    ],
+    "allow_decline": true
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "free": true,
+  "use_limit": "once_per_turn"
+ },
+ "tianxia.talent.predator.red_line_pounce": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 6,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "prone",
+      "duration": "until_removed"
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "marked Prey",
+    "stage Bloodied"
+   ]
+  },
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "on_fall": [
+       {
+        "type": "temp_hp",
+        "applies_to": "self",
+        "formula": "none",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        },
+        "dice": {
+         "count": 3,
+         "sides": 8
+        }
+       },
+       {
+        "type": "state",
+        "name": "follow_quarry",
+        "duration": "until_end_of_turn",
+        "applies_to": "self",
+        "rule": {}
+       }
+      ],
+      "fall_from": "tianxia.talent.predator.red_line_pounce",
+      "on_name": [
+       {
+        "type": "if_target_state",
+        "states": [
+         "follow_quarry"
+        ],
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": "half_speed",
+          "applies_to": "self",
+          "now": true,
+          "no_oa": true,
+          "toward": "target",
+          "closer": true
+         }
+        ],
+        "otherwise": [],
+        "of": "self"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.no_escape_from_the_body": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "on_flee": [
+       {
+        "type": "pursue",
+        "pool": "resource:core.chakra",
+        "cost": 2,
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": "half_speed",
+          "applies_to": "self",
+          "now": true,
+          "no_oa": true,
+          "toward": "target",
+          "closer": true
+         },
+         {
+          "type": "if_adjacent",
+          "effects": [
+           {
+            "type": "granted_weapon_attack",
+            "unarmed": true,
+            "at": "target"
+           }
+          ]
+         }
+        ],
+        "label": "Follow (2 CP)"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.pack_takes_the_weak_side": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 3,
+       "sides": 8
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ],
+    "by": "ally",
+    "actor": "weak_side",
+    "subject": "marked Prey",
+    "limit": "once_per_turn"
+   },
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "effects": [
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "state.weak_side"
+      ],
+      "count": "all"
+     }
+    ],
+    "by": "ally",
+    "actor": "weak_side",
+    "subject": "marked Prey",
+    "to": "actor"
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "share": {
+       "type": "extra_targets",
+       "count": 1,
+       "range_ft": 30,
+       "who": "ally",
+       "effects": [
+        {
+         "type": "rider_step",
+         "distance_ft": 10,
+         "applies_to": "ally",
+         "now": true,
+         "no_oa": true
+        },
+        {
+         "type": "state",
+         "name": "weak_side",
+         "duration": "until_start_of_your_next_turn",
+         "applies_to": "target",
+         "rule": {}
+        }
+       ],
+       "needs_target": [
+        "ally"
+       ],
+       "prefer": "all",
+       "each": true
+      },
+      "share_stage": "Alone"
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.killing_heat_does_not_cool": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "moved",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "state.killing_heat_move"
+      ],
+      "count": "all"
+     }
+    ],
+    "on": "enemy",
+    "subject": [
+     "marked Prey",
+     "killing_heat_move"
+    ]
+   },
+   {
+    "type": "on_event",
+    "event": "strike_settled",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 4,
+       "sides": 8
+      },
+      "damage_types": [
+       "fire"
+      ]
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "state.killing_heat_attack"
+      ],
+      "count": "all"
+     }
+    ],
+    "by": "enemy",
+    "actor": [
+     "marked Prey",
+     "killing_heat_attack"
+    ],
+    "subject": "not self",
+    "to": "actor"
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "strike": "tianxia.talent.predator.killing_pounce",
+      "hit_options": [
+       {
+        "label": "First move",
+        "effects": [
+         {
+          "type": "state",
+          "name": "killing_heat_move",
+          "duration": "until_end_of_its_next_turn",
+          "applies_to": "target",
+          "rule": {}
+         }
+        ],
+        "costs": [
+         [
+          "resource:core.chakra",
+          2
+         ]
+        ],
+        "rider": "tianxia.talent.predator.killing_heat_does_not_cool",
+        "display_label": "First move (+2 CP)"
+       },
+       {
+        "label": "First attack against another",
+        "effects": [
+         {
+          "type": "state",
+          "name": "killing_heat_attack",
+          "duration": "until_end_of_its_next_turn",
+          "applies_to": "target",
+          "rule": {}
+         }
+        ],
+        "costs": [
+         [
+          "resource:core.chakra",
+          2
+         ]
+        ],
+        "rider": "tianxia.talent.predator.killing_heat_does_not_cool",
+        "display_label": "First attack against another (+2 CP)"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.throat_cut_silence": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Throat open"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 5,
+       "sides": 8
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "stage Alone"
+      ],
+      "effects": [
+       {
+        "type": "choose_effects",
+        "name": "Silence",
+        "options": [
+         {
+          "label": "Prey",
+          "effects": [
+           {
+            "type": "save",
+            "applies_to": "target",
+            "ability": "con",
+            "dc": "technique_save_dc",
+            "on_fail": [
+             {
+              "type": "condition",
+              "applies_to": "target",
+              "condition": "silenced",
+              "duration": "until_end_of_its_next_turn"
+             }
+            ],
+            "on_success": []
+           }
+          ]
+         },
+         {
+          "label": "Guard",
+          "effects": [
+           {
+            "type": "extra_targets",
+            "count": 1,
+            "range_ft": 0,
+            "who": "hostile",
+            "effects": [
+             {
+              "type": "save",
+              "applies_to": "target",
+              "ability": "con",
+              "dc": "technique_save_dc",
+              "on_fail": [
+               {
+                "type": "condition",
+                "applies_to": "target",
+                "condition": "silenced",
+                "duration": "until_end_of_its_next_turn"
+               }
+              ],
+              "on_success": []
+             }
+            ],
+            "within_ft_of_first": 15,
+            "range_from_user": false,
+            "exclude_first": true,
+            "needs_target": [
+             "hearing"
+            ]
+           }
+          ]
+         }
+        ],
+        "while_target": "guarded 15"
+       }
+      ],
+      "otherwise": [
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "con",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "silenced",
+          "duration": "until_end_of_its_next_turn"
+         }
+        ],
+        "on_success": []
+       }
+      ]
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  }
+ },
+ "tianxia.talent.predator.the_chase_eats_distance": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.close_the_distance"
+    ],
+    "set": {
+     "effects": [],
+     "options": [
+      {
+       "label": "Close the Distance",
+       "effects": [
+        {
+         "type": "rider_step",
+         "distance_ft": "half_speed",
+         "applies_to": "self",
+         "now": true,
+         "no_oa": false,
+         "toward": "target",
+         "closer": true,
+         "only_oa_target": true,
+         "cross_stage": "Alone",
+         "ignore_difficult_terrain": true
+        },
+        {
+         "type": "if_target_state",
+         "states": [
+          "stage Bloodied"
+         ],
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "otherwise": []
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "chakra",
+          "amount": 1
+         }
+        ]
+       ]
+      },
+      {
+       "label": "The Chase Eats Distance",
+       "effects": [
+        {
+         "type": "rider_step",
+         "distance_ft": "speed",
+         "applies_to": "self",
+         "now": true,
+         "no_oa": false,
+         "toward": "target",
+         "closer": true,
+         "only_oa_target": true,
+         "cross_stage": "Alone",
+         "ignore_difficult_terrain": true,
+         "escort_stage": "Flight",
+         "carry_name": "Carry an ally"
+        },
+        {
+         "type": "if_target_state",
+         "states": [
+          "stage Bloodied"
+         ],
+         "effects": [
+          {
+           "type": "temp_hp",
+           "applies_to": "self",
+           "formula": "pb",
+           "duration": "until_start_of_your_next_turn"
+          }
+         ],
+         "otherwise": []
+        },
+        {
+         "type": "if_adjacent",
+         "effects": [
+          {
+           "type": "advantage",
+           "applies_to": "self",
+           "roll_target": {
+            "kind": "attack",
+            "vs": "target",
+            "next": true
+           },
+           "duration": "until_end_of_turn"
+          }
+         ]
+        }
+       ],
+       "cost": [
+        [
+         {
+          "resource": "chakra",
+          "amount": 3
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.ambush_from_the_living_world": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Hidden from your Prey",
+   "needs": [
+    "hidden"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 30
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "distance_ft": 30,
+    "applies_to": "self",
+    "now": true,
+    "no_oa": true,
+    "toward": "target",
+    "closer": true
+   },
+   {
+    "type": "if_adjacent",
+    "effects": [
+     {
+      "type": "advantage",
+      "applies_to": "self",
+      "roll_target": {
+       "kind": "attack",
+       "vs": "target",
+       "next": true
+      },
+      "duration": "until_end_of_turn"
+     },
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 11,
+         "sides": 8
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       },
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "dazed",
+        "duration": "until_end_of_its_next_turn"
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "stage Alone"
+        ],
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": 15,
+          "applies_to": "self",
+          "now": true,
+          "no_oa": true,
+          "carry_target": true
+         }
+        ],
+        "otherwise": []
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  }
+ },
+ "tianxia.talent.predator.break_the_herd_line": {
+  "activation": {
+   "economy": "action",
+   "needs": [
+    "foe 20 marked Prey"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 7
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "enemies_in_area",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 9,
+       "sides": 8
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "marked Prey"
+      ],
+      "effects": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "prone",
+        "duration": "until_removed"
+       }
+      ],
+      "otherwise": []
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       "not marked Prey"
+      ],
+      "effects": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "distance_ft": 20,
+        "direction": "away"
+       }
+      ],
+      "otherwise": []
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "advance_mark",
+    "applies_to": "self",
+    "mark": "Prey"
+   }
+  ],
+  "area": {
+   "shape": "cone",
+   "size_ft": 20,
+   "centered_on_self": true,
+   "includes_mark": "Prey"
+  },
+  "scales_with": "tianxia.path.chakra"
+ },
+ "tianxia.talent.predator.the_prey_shows_its_door": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "special",
+   "text": "Same as the attack"
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "effects": [
+     {
+      "type": "advance_mark",
+      "applies_to": "target",
+      "mark": "Prey",
+      "borrow": "actor"
+     },
+     {
+      "type": "remove_condition",
+      "applies_to": "target",
+      "conditions": [
+       "state.open_door"
+      ],
+      "count": "all"
+     }
+    ],
+    "by": "ally",
+    "subject": [
+     "marked Prey",
+     "open_door"
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "strike": "tianxia.talent.predator.killing_pounce",
+      "hit_options": [
+       {
+        "label": "The Prey Shows Its Door",
+        "effects": [
+         {
+          "type": "ac_bonus",
+          "applies_to": "target",
+          "flat": -3,
+          "duration": "until_start_of_your_next_turn"
+         },
+         {
+          "type": "state",
+          "name": "open_door",
+          "duration": "until_start_of_your_next_turn",
+          "applies_to": "target",
+          "rule": {}
+         }
+        ],
+        "costs": [
+         [
+          "resource:core.chakra",
+          3
+         ]
+        ],
+        "rider": "tianxia.talent.predator.the_prey_shows_its_door",
+        "display_label": "The Prey Shows Its Door (+3 CP)"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.living_circuit_hunt": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "carry_stage": "Carry a stage",
+      "on_replace": [
+       {
+        "type": "rider_step",
+        "distance_ft": "half_speed",
+        "applies_to": "self",
+        "now": true,
+        "no_oa": true,
+        "toward": "target",
+        "closer": true
+       },
+       {
+        "type": "if_adjacent",
+        "effects": [
+         {
+          "type": "granted_weapon_attack",
+          "unarmed": true,
+          "at": "target"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.inner_mandala_of_the_apex_beast": {
+  "activation": {
+   "economy": "bonus_action",
+   "requirement": "Crown open"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "apex_stride",
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    },
+    "applies_to": "self",
+    "rule": {
+     "save_against": {
+      "mode": "ADVANTAGE",
+      "against": [
+       "charmed",
+       "frightened"
+      ]
+     }
+    }
+   },
+   {
+    "type": "speed",
+    "applies_to": "self",
+    "flat": 30,
+    "duration": {
+     "kind": "minutes",
+     "amount": 1
+    }
+   },
+   {
+    "type": "extra_targets",
+    "count": 1,
+    "range_ft": 60,
+    "who": "hostile",
+    "effects": [
+     {
+      "type": "same_effects",
+      "of": "tianxia.talent.predator.name_the_prey"
+     }
+    ],
+    "needs_target": [
+     "kind living",
+     "not down"
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "use_limit": "once_per_long_rest",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "paired": "apex_stride"
+     }
+    }
+   }
+  ],
+  "while_active": [
+   {
+    "name": "While in the stance",
+    "economy": "action",
+    "activation": {
+     "economy": "action",
+     "needs": [
+      "apex_stride"
+     ]
+    },
+    "cost": [],
+    "range": {
+     "kind": "feet",
+     "feet": 5
+    },
+    "target": {
+     "kind": "enemy",
+     "requires_state": [
+      "enemy",
+      "marked Prey"
+     ]
+    },
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 8,
+         "sides": 10
+        },
+        "damage_types": [
+         "slashing"
+        ]
+       },
+       {
+        "type": "save",
+        "applies_to": "target",
+        "ability": "str",
+        "dc": "technique_save_dc",
+        "on_fail": [
+         {
+          "type": "condition",
+          "applies_to": "target",
+          "condition": "prone",
+          "duration": "until_removed"
+         },
+         {
+          "type": "state",
+          "name": "pinned",
+          "duration": "until_start_of_your_next_turn",
+          "applies_to": "target",
+          "rule": {
+           "speed_zero": true
+          }
+         }
+        ],
+        "on_success": []
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ]
+ },
+ "tianxia.talent.predator.death_arrives_on_four_feet": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "sight"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "rider_step",
+    "distance_ft": "speed+30",
+    "applies_to": "self",
+    "now": true,
+    "no_oa": true,
+    "toward": "target",
+    "closer": true,
+    "mode": "fly"
+   },
+   {
+    "type": "if_adjacent",
+    "effects": [
+     {
+      "type": "attack",
+      "attack_kind": "cultivation_melee",
+      "count": 1,
+      "on_hit": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 14,
+         "sides": 10
+        },
+        "damage_types": [
+         "piercing"
+        ]
+       },
+       {
+        "type": "if_target_state",
+        "states": [
+         "stage Flight"
+        ],
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": 30,
+          "applies_to": "self",
+          "now": true,
+          "no_oa": true,
+          "carry_target": true
+         }
+        ],
+        "otherwise": []
+       }
+      ],
+      "on_miss": []
+     }
+    ]
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  }
+ },
+ "tianxia.talent.predator.apex_killing_window": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 12
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 16,
+       "sides": 10
+      },
+      "damage_types": [
+       "slashing"
+      ]
+     },
+     {
+      "type": "save",
+      "applies_to": "target",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "on_fail": [
+       {
+        "type": "condition",
+        "applies_to": "target",
+        "condition": "stunned",
+        "duration": "until_end_of_its_next_turn"
+       }
+      ],
+      "on_success": [
+       {
+        "type": "state",
+        "name": "pinned",
+        "duration": "until_end_of_its_next_turn",
+        "applies_to": "target",
+        "rule": {
+         "speed_zero": true
+        }
+       }
+      ]
+     },
+     {
+      "type": "if_target_state",
+      "states": [
+       [
+        "stage First Blood",
+        "stage Alone",
+        "stage Flight",
+        "stage Bloodied"
+       ]
+      ],
+      "effects": [
+       {
+        "type": "state",
+        "name": "bound",
+        "duration": "until_end_of_its_next_turn",
+        "applies_to": "target",
+        "rule": {
+         "no_teleport": true
+        }
+       }
+      ],
+      "otherwise": []
+     }
+    ],
+    "on_miss": []
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "use_limit": "once_per_short_rest",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "marked Prey",
+    "stage Bloodied"
+   ]
+  }
+ },
+ "tianxia.talent.predator.the_herd_knows": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Heart or Throat open"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "extra_targets",
+    "count": "pb",
+    "range_ft": 60,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "target_reaction",
+      "applies_to": "target",
+      "options": [
+       {
+        "label": "Move and attack",
+        "effects": [
+         {
+          "type": "rider_step",
+          "distance_ft": "half_speed",
+          "applies_to": "self",
+          "now": true,
+          "no_oa": true,
+          "toward": "first"
+         },
+         {
+          "type": "granted_weapon_attack",
+          "unarmed": "too",
+          "at": "first"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "needs_target": [
+     "ally",
+     "hearing"
+    ],
+    "prefer": "all",
+    "each": true,
+    "sight": false,
+    "current_mark": "Prey"
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  }
+ },
+ "tianxia.talent.predator.manticore_kings_killing_spine": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Manticore King's Killing Spine scripture"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 14
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_ranged",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 20,
+       "sides": 10
+      },
+      "damage_types": [
+       "piercing"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "restrained",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      },
+      "condition_data": {
+       "rule": {
+        "no_teleport": true
+       }
+      },
+      "repeat_save": {
+       "ability": "str",
+       "when": "end"
+      }
+     }
+    ],
+    "on_miss": []
+   },
+   {
+    "type": "on_event",
+    "event": "creature_save_failed",
+    "effects": [
+     {
+      "type": "advance_mark",
+      "applies_to": "target",
+      "mark": "Prey",
+      "open": "chosen"
+     }
+    ],
+    "by": "self",
+    "subject": "marked Prey",
+    "repeat": true,
+    "of": [
+     "tianxia.talent.predator.manticore_kings_killing_spine"
+    ],
+    "answers_own": true
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  },
+  "use_limit": "once_per_week",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.manticore_kings_killing_spine"
+    ],
+    "from_cl": 36,
+    "set": {
+     "range": {
+      "kind": "feet",
+      "feet": 120
+     }
+    }
+   }
+  ]
+ },
+ "tianxia.talent.predator.red_moon_pack_scripture": {
+  "activation": {
+   "economy": "action",
+   "requirement": "Pack Takes the Weak Side, Red Moon Pack scripture"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 13
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "save",
+    "applies_to": "target",
+    "ability": "wis",
+    "dc": "technique_save_dc",
+    "on_fail": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 18,
+       "sides": 10
+      },
+      "damage_types": [
+       "thunder"
+      ]
+     },
+     {
+      "type": "condition",
+      "applies_to": "target",
+      "condition": "frightened",
+      "duration": {
+       "kind": "minutes",
+       "amount": 1
+      }
+     }
+    ],
+    "on_success": [
+     {
+      "type": "half_damage"
+     }
+    ]
+   },
+   {
+    "type": "extra_targets",
+    "count": 100,
+    "range_ft": 60,
+    "who": "ally",
+    "effects": [
+     {
+      "type": "state",
+      "name": "shared_quarry",
+      "duration": "until_start_of_your_next_turn",
+      "applies_to": "target",
+      "rule": {
+       "advantage_against_mark": "Prey"
+      }
+     },
+     {
+      "type": "advance_mark",
+      "applies_to": "target",
+      "mark": "Prey",
+      "borrow": "target"
+     }
+    ],
+    "needs_target": [
+     "ally",
+     "hearing"
+    ],
+    "prefer": "all",
+    "each": true,
+    "sight": false,
+    "choose": false
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  },
+  "use_limit": "once_per_week"
+ },
+ "tianxia.talent.predator.no_den_in_the_world": {
+  "activation": {
+   "economy": "bonus_action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 4
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 600
+  },
+  "duration": {
+   "kind": "hours",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "extend_mark",
+    "applies_to": "target",
+    "mark": "Prey",
+    "hours": 1
+   },
+   {
+    "type": "read_creature",
+    "applies_to": "target",
+    "facts": [
+     "direction"
+    ]
+   },
+   {
+    "type": "state",
+    "name": "scent",
+    "duration": {
+     "kind": "hours",
+     "amount": 1
+    },
+    "applies_to": "target",
+    "rule": {}
+   },
+   {
+    "type": "on_event",
+    "event": "teleported",
+    "effects": [
+     {
+      "type": "reaction_teleport",
+      "distance_ft": 600,
+      "beside_target": true,
+      "sight": false
+     }
+    ],
+    "on": "enemy",
+    "subject": [
+     "marked Prey",
+     "scent"
+    ],
+    "optional": true,
+    "free": false
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "use_limit": "once_per_short_rest",
+  "target": {
+   "kind": "enemy",
+   "requires_state": [
+    "enemy",
+    "marked Prey"
+   ]
+  }
+ },
+ "tianxia.talent.predator.white_ape_devours_the_escape_route": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "Your Prey would willingly move or teleport out of range",
+   "trigger_reading": {
+    "kind": "leaves_space",
+    "range_ft": 10,
+    "where": {
+     "subject": "marked Prey",
+     "leaving_range": 10
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "chakra",
+     "amount": 9
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 10
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "attack",
+    "attack_kind": "cultivation_melee",
+    "count": 1,
+    "on_hit": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "dice": {
+       "count": 34,
+       "sides": 10
+      },
+      "damage_types": [
+       "bludgeoning"
+      ]
+     },
+     {
+      "type": "state",
+      "name": "pinned",
+      "duration": "until_end_of_its_next_turn",
+      "applies_to": "target",
+      "rule": {
+       "speed_zero": true
+      }
+     },
+     {
+      "type": "stop_movement",
+      "applies_to": "target",
+      "teleport": true
+     }
+    ],
+    "on_miss": [
+     {
+      "type": "advance_mark",
+      "applies_to": "target",
+      "mark": "Prey",
+      "open": "Flight"
+     }
+    ],
+    "reach_ft": 10
+   }
+  ],
+  "scales_with": "tianxia.path.chakra"
+ },
+ "version.predator.pack_bound_predator": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "effects": [
+     {
+      "type": "extra_targets",
+      "count": 1,
+      "range_ft": 30,
+      "who": "ally",
+      "effects": [
+       {
+        "type": "temp_hp",
+        "applies_to": "target",
+        "formula": "2*pb",
+        "duration": {
+         "kind": "minutes",
+         "amount": 1
+        }
+       }
+      ],
+      "needs_target": [
+       "ally"
+      ],
+      "prefer": "all",
+      "each": true,
+      "required": true
+     }
+    ],
+    "by": "self",
+    "subject": "marked Prey",
+    "limit": "once_per_turn"
+   }
+  ],
+  "version": {},
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "needs": [
+     "friend 30 ally"
+    ]
+   }
+  ]
+ },
+ "version.predator.apex_solitary": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "creature_hit",
+    "effects": [
+     {
+      "type": "damage",
+      "applies_to": "target",
+      "formula": "2*pb",
+      "damage_types": [
+       "piercing"
+      ]
+     }
+    ],
+    "by": "self",
+    "subject": "marked Prey",
+    "self": "not friend 10 ally",
+    "limit": "once_per_turn"
+   }
+  ],
+  "version": {},
+  "scales_with": "tianxia.path.chakra",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.the_herd_knows"
+    ],
+    "set": {
+     "activation": {
+      "economy": "passive"
+     },
+     "effects": []
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.predator.name_the_prey"
+    ],
+    "rows": {
+     "mark": {
+      "solitary": true
+     }
+    }
+   },
+   {
+    "of": [
+     "tianxia.talent.predator.red_moon_pack_scripture"
+    ],
+    "drop": [
+     "extra_targets"
+    ]
+   }
+  ]
+ },
+ "synergy.chakra.predator.chakra_constitution": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "key_required": "CON",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.close_the_distance"
+    ],
+    "rows": {
+     "rider_step": {
+      "adjacent_buffer": "Bloodied"
+     }
+    }
+   }
+  ]
+ },
+ "synergy.chakra.predator.chakra_wisdom": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "initiative",
+    "effects": [
+     {
+      "type": "advance_mark",
+      "applies_to": "target",
+      "mark": "Prey",
+      "offer": true
+     }
+    ],
+    "by": "self"
+   }
+  ],
+  "scales_with": "tianxia.path.chakra",
+  "key_required": "WIS"
+ },
+ "synergy.chakra.predator.furnace_as_primary_or_foundation_wheel": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self",
+   "feet": 0
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [],
+  "scales_with": "tianxia.path.chakra",
+  "seated": "furnace",
+  "upgrades": [
+   {
+    "of": [
+     "tianxia.talent.predator.killing_pounce"
+    ],
+    "attack": {
+     "on_hit": [
+      {
+       "type": "if_target_state",
+       "states": [
+        [
+         "marked Prey",
+         "bloodied"
+        ]
+       ],
+       "effects": [
+        {
+         "type": "damage",
+         "applies_to": "target",
+         "formula": "pb",
+         "damage_types": [
+          "fire"
+         ]
+        }
+       ],
+       "otherwise": []
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

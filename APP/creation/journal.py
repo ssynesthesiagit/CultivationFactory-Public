@@ -47,7 +47,7 @@ def _watch(leveling: Any, project_id: str, mine: set[str]) -> None:
 def look(leveling: Any, project_id: str) -> dict[str, Any]:
     """The journal on the character sheet: the Aspects it knows, with the arts that its level has opened, and what else it has come across."""
     now, menus = leveling.stand(project_id), leveling.creation.rules().menus
-    have = table_advance.known(now["sheet"])
+    have = {**table_advance.known(now["sheet"]), "taught": now["taught"]}
     mine = {*have["aspects"], *have["talents"]}
     _watch(leveling, project_id, mine | now["ways"])
     versions = {row["id"]: {**row, "aspect": aspect_id} for aspect_id, rows in menus.versions.items() for row in rows}
@@ -64,7 +64,7 @@ def look(leveling: Any, project_id: str) -> dict[str, Any]:
 
     def opened(aspect_id: str) -> list[str]:
         rows = [menus.talents[key] for key in menus.talents_of.get(aspect_id, ()) if key not in have["talents"]]
-        return [row["option"]["name"] for row in rows if row["open"] and table_advance.talent_status(row["record"], have)["legal"] and not path_access.blocked(row["option"]["id"], have["paths"], owned_ids=have["talents"])]
+        return [row["option"]["name"] for row in rows if row["open"] and table_advance.talent_status(row["record"], have)["legal"] and not path_access.blocked(row["option"]["id"], have["paths"], owned_ids=have["talents"], learned=have["aspects"])]
 
     of = lambda key: versions.get(key) or (menus.talents[key]["option"] if key in menus.talents else {**aspects[key], "group": ""})
     met = [{"id": key, "name": menus.names[key], "kind": "version" if key in versions else "art" if key in menus.talents else "aspect", "of": of(key)["group"], "line": of(key)["line"], **row, "waits": waits(key)}

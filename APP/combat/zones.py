@@ -37,6 +37,7 @@ the effect's source or name, and survives ordinary table commits and cold reload
 
 from __future__ import annotations
 
+from path_keys import CP_POOLS
 import copy
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
@@ -527,7 +528,7 @@ def create(ctx: Any, spec: dict[str, Any], *, at: Position | None = None) -> Zon
         choice, = pick(engine, actor, "blessing", spec["name"], list(areas), subject=ctx.target, labels=labels, optional=False)
         source = areas[choice].trigger_profile
         spec = {**spec, "part_of_area": choice, "inside": source["inside"], "triggers": source["triggers"]}
-    key = ("zone_created", ctx.source, _anchor_id(ctx, spec), spec.get("mark"))
+    key = ("zone_created", ctx.source, _anchor_id(ctx, spec), spec.get("mark"), spec.get("name"))
     if ctx.damage_cache.get(key):
         return None
     ctx.damage_cache[key] = True
@@ -1740,6 +1741,8 @@ def _zone_is_difficult(engine, zone, actor, *, nonmagical_ignored=None):
     if any(owner_id == zone.owner_id and ground_names(zone) & set(rule.get("hampered_by") or ()) for owner_id, rule in _ground_rules(engine, actor)):
         return True  # the ground of whoever laid this rule on it is hard for it
     if isinstance(rule, dict):
+        if rule.get("owner") and not _in_state(engine, engine.state.actors[zone.owner_id], engine.state.actors[zone.owner_id], rule["owner"]):
+            return False
         if rule.get("flying"):  # hard only for what is off the ground
             from .falling import supported
             if supported(engine, actor):
@@ -3552,6 +3555,10 @@ def a_line_aimed_at_its_user_own_square(engine: Any, actor: Any, candidate: Any,
     if destination is None:
         return None
     area = ((getattr(action, "parameters", None) or {}).get("typed") or {}).get("area") or {}
+    if required := area.get("includes_mark"):
+        return any(typed_executor.bears_mark(other, actor.entity_id, required)
+                   and typed_executor.in_area(engine, actor.position, destination, other.position, area)
+                   for other in engine.state.actors.values())
     if not area.get("placed"):
         return None
     return None if typed_executor.aim_gives_direction(area, actor.position, destination) else False
@@ -3588,7 +3595,7 @@ def spent_in_field(engine, event):
         return
     if event.event_type != 'RESOURCE_SPENT' or int((event.payload or {}).get('amount') or 0) <= 0:
         return
-    if (event.payload or {}).get('resource_id') not in {'resource:core.qi', 'resource:core.stamina', 'resource:core.resonance'}:
+    if (event.payload or {}).get('resource_id') not in CP_POOLS:
         return
     actor = engine.state.actors.get(event.actor_id)
     if actor is None:

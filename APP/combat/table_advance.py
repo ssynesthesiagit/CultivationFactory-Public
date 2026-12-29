@@ -57,11 +57,8 @@ def _path_statistic_formulas() -> dict[str, Any]:
 
 
 def level_increase_rule(sheet: dict[str, Any]) -> dict[str, Any]:
-    identity = sheet.get("identity") or {}
-    paths = identity.get("path_ids") or (sheet.get("path_and_subpath") or {}).get("path_record_ids") or []
-    if not paths and identity.get("path_id"):
-        paths = [identity["path_id"]]
-    return ability_change_rule(paths)
+    # Ability milestones belong to overall level, including the shared Mythic Realms.
+    return ability_change_rule([])
 
 
 NOTES_SCHEMA = "TianxiaCharacterNotes.v1"
@@ -270,15 +267,9 @@ def _published_formulas() -> dict[str, dict[str, Any]]:
     return found
 
 
-@lru_cache(maxsize=1)
-def _path_of_pool() -> dict[str, str]:
-    return {row["resource_id"]: path_id for path_id, record in published_path_records().items()
-            for row in record["compatibility"]["factory"]["stage2_authority"].get("resources", ())}
-
-
 def _at_path_level(context: dict[str, Any], resource_id: str) -> dict[str, Any]:
     """A Path's pool is reckoned with the level of that Path."""
-    return {**context, "cl": context["path_levels"].get(_path_of_pool().get(resource_id), context["cl"])}
+    return {**context, "cl": context["path_levels"].get(path_keys.BY_RESOURCE.get(resource_id), context["cl"])}
 
 
 def path_pools(paths: Iterable[str], method_id: str | None, context: dict[str, Any]) -> list[dict[str, Any]]:
@@ -696,7 +687,9 @@ def aspect_status(aspect_id: str, have: dict[str, Any]) -> dict[str, Any]:
     entry = path_access.access().get(aspect_id)
     if entry is None:
         return {"legal": False, "gm": True, "reasons": ["GM: this Aspect's Path access is not recorded"]}
-    if not path_access.can_learn(aspect_id, have["paths"], have["talents"]):
+    if entry.get("access_category") and aspect_id not in have.get("taught", ()):
+        return {"legal": False, "gm": True, "reasons": [entry["access_category"] + " Aspect"]}
+    if not path_access.can_learn(aspect_id, have["paths"], have["talents"], taught=aspect_id in have.get("taught", ())):
         return {"legal": False, "gm": False, "reasons": [f"not open to {', '.join(path.split('.')[-1].replace('_', ' ').title() for path in have['paths']) or 'these Paths'}"]}
     return {"legal": True, "gm": False, "reasons": []}
 
@@ -964,6 +957,18 @@ def require_ability_history(history: dict[str, Any]) -> None:
                            status_code=409)
 
 
+def open_wheels(sheet: dict[str, Any]) -> None:
+    """Write the Wheels a character has opened, and what each gives, into its sheet."""
+    for key, cl in path_levels(sheet).items():
+        wheel_rows = path_keys.PATHS.get(key, {}).get("index", {}).get("wheels")
+        if wheel_rows:
+            paths = sheet["path_and_subpath"]
+            ranks = feature_choices.wheels(paths.get("feature_build_choices", {}), cl)
+            paths["wheels"] = ranks
+            grants = [wheel_rows[name][part] for rank, part in (("open", "move"), ("deepened", "deepened"), ("apex", "apex")) for name in ranks[rank]]
+            paths["path_feature_record_ids"] = list(dict.fromkeys([*paths["path_feature_record_ids"], *grants]))
+
+
 def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None = None) -> dict[str, Any]:
     """The sheet with the table's additions: learned Aspects (and their base abilities), learned talents and
     Forged Techniques. The input sheet is not changed."""
@@ -1047,6 +1052,7 @@ def apply(sheet: dict[str, Any], document: Any, mechanics: dict[str, Any] | None
     # menu/resolver and project only the fields named by the source contract.
     answers = [*table["feature_choices"], *(answer for kind in ("aspects", "talents")
                for row in table[kind] for answer in row.get("feature_choices") or [])]
+    open_wheels(out)
     return feature_choices.project_acquisitions(out, answers)
 
 
@@ -1084,7 +1090,7 @@ def forge_request(sheet: dict[str, Any], design: dict[str, Any], talent_rows: It
     for row in bases:
         aspects.setdefault(row["aspect_id"], row["aspect_id"].split(".")[-1].replace("_", " ").title())
     return {"seed": f"table:{project_id}:{design.get('name') or ''}", "project_id": project_id, "cl": have["cl"], "pb": have["pb"],
-            "path_id": have["path_id"] or "tianxia.path.qi_cultivation", "key_ability": path_keys.sheet_key(sheet, have["path_id"]),
+            "path_id": have["path_id"] or path_keys.QI_CULTIVATION, "key_ability": path_keys.sheet_key(sheet, have["path_id"]),
             "known_aspects": [{"aspect_id": key, "display_name": value} for key, value in sorted(aspects.items())],
             "known_talents": rows, "known_forged_technique_count": len(have["forged"]),
             "concept": {"name": design.get("name"), "intent": design.get("intent"), "base_form": design.get("base_form"),

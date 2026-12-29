@@ -272,7 +272,7 @@ def advance_sheet(sheet: dict[str, Any], levels: list[dict[str, Any]]) -> dict[s
         paths["subpath_record_ids"] = list(selected.values())
         if len(selected) == 1:
             paths["subpath_record_id"] = next(iter(selected.values()))
-        build = resolve_feature_choices(rows, level.get("feature_choices") or {}, required=False)
+        build = resolve_feature_choices(rows, level.get("feature_choices") or {}, required=False, existing=paths.get("feature_build_choices"))
         paths.setdefault("duplicate_feature_notes", []).extend(notes)
         paths.setdefault("feature_build_choices", {}).update(build)
         feature_ids = paths.setdefault("path_feature_record_ids", [])

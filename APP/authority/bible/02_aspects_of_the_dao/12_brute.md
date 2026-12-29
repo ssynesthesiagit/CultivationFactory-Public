@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial / Body-Leverage Aspect (Shoves, Throws, Collisions, Terrain Wrecking & Tremors) |
 | **Qi Expression** | Primary: Force-of-Body Qi · Supporting: Earth Qi, Yang Qi, Bone/Muscle Qi |
-| **Paths** | **Primary:** Body Refining *(via Mountain-Rooted Frame)* · **Conditional:** Qi Cultivation or Spirit Awakening *(via Path synergy or inheritance scripture)* |
+| **Paths** | **Primary:** Body Refining *(via Mountain-Rooted Frame)* · **Conditional:** Qi Cultivation or Spirit Awakening *(via Path synergy or inheritance scripture)* · **Open:** Chakra |
 | **Core Loop** | Control space with **Brutal Shove** and **Manhandle** secondary effects, smash foes into walls and each other for **Hammer** collisions, stomp earthquakes, and hurl enemies across the battlefield |
 
 ### Dao Profile

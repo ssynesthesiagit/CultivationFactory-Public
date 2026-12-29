@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power Aspect (Pressure Anchors, Transmitted Impact, Barriers & Kinetic Counterpressure) |
 | **Qi Expression** | Primary: Pressure Qi · Supporting: Qian/Heaven Qi, Motion Qi, Invisible-Impact Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Force-Tempered Body or Inner Pressure Body)* |
+| **Paths** | **Primary:** Qi Cultivation · **Open:** Spirit Awakening · **Conditional:** Body Refining *(via Force-Tempered Body or Inner Pressure Body)* · **Foreign:** Chakra |
 | **Core Loop** | Plant **Pressure Anchors**, unleash **Impact** from yourself or any anchor, intercept blows with **Counterpressure**, raise **Barriers**, and store kinetic force for shattering rebounds |
 
 ### Dao Profile

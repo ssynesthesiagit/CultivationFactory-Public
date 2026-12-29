@@ -907,9 +907,9 @@
    "source": {
     "line_end": 575,
     "line_start": 575,
-    "section_sha256": "ef4dced079bce34ce7d0bb04881d697ff34252cfc52a5fbe01d2fd117baba5fb"
+    "section_sha256": "96f4551bcb586123b945c6dc16526e40457bcdbfa16e9002367d6c6f2f17af3c"
    },
-   "text": "You have Advantage on saving throws against effects that would prevent you from spending CP, Stamina, or Resonance."
+   "text": "You have Advantage on saving throws against effects that would prevent you from spending Stamina, Qi, Resonance, or Chakra Points."
   },
   {
    "aspect_influences": [],
@@ -2395,11 +2395,11 @@
  "sources": {
   "bible_book6": {
    "path": "authority/bible/06_treasury_and_armory/02_custom_forging_and_materials.md",
-   "sha256": "eb0601cc16cb4eb07d7759354b288ee293cfa36547878476e8486e11fddfcdcc"
+   "sha256": "f44d906387396e43b263c4ac73d039e10371b364ddc4b663519bc3e5c163256f"
   },
   "catalog": {
    "path": "authority/Tianxia_Mundane_Equipment_Catalog_R1.json",
-   "sha256": "ad190c1df66fcb3ddba9c3a2d9463df65339544272075326fea33e4083aac4b7"
+   "sha256": "e365103ceb18f9d02b612324baf9e69f85634c624551d8a1abb43817b9d0a073"
   }
  }
 }

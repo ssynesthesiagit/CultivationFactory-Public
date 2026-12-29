@@ -10,7 +10,7 @@ Write for a player who knows basic D&D 5e (2024 / 5.5e) and wants to run a chara
 
 ### Core Rules
 - **Plain, active second person ("you").** Lead every ability with one sentence saying what happens in play.
-- **State rules once, in one place.** Universal definitions (Barriers, Domains, Formation Anchors, Concentration, Area Recipients, Source CL) live in the Cultivator's Handbook and Aspect Frontmatter—never repeated verbatim inside 85 separate entries.
+- **State rules once, in one place.** Universal definitions (Barriers, Domains, Formation Anchors, Concentration, Area Recipients, Source CL) live in the Cultivator's Handbook and Aspect Frontmatter—never repeated verbatim inside 90 separate entries.
 - **Compact fact line on every active ability.** Use one clean line:
   `**Action** | **Range:** 60 ft | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP`
   Omit free costs (`0 CP`), omit `Duration` for instantaneous effects, and include `**Use Limit:**` or `**Prerequisite:**` only when present.
@@ -33,9 +33,9 @@ Every book reflects the current live Factory rules:
 
 | System | Bible Canon |
 |---|---|
-| **Paths & Multi-Pathing** | All three Paths (Body Refining, Qi Cultivation, Spirit Awakening) start at level 0. A legal Method initiation brings a Path to level 1. Path levels track independently; **Overall CL** = highest attained Path level. Gestalt features (duplicates don't stack; highest wins). |
-| **Hit Points** | One HP/Hit Die progression at Overall CL using the largest Hit Die among Paths above level 0 (d12 for Body, d8 for Qi/Spirit). |
-| **CP Pools & Floors** | Tracked separately per Path: Body Stamina = `Body CL × CON mod` (min 0); Qi = `Qi CL × INT or CHA mod` (min `2 × Qi CL`); Spirit Resonance = `Spirit CL × WIS mod` (min `2 × Spirit CL`). |
+| **Paths & Multi-Pathing** | All four Paths (Body Refining, Qi Cultivation, Spirit Awakening, Chakra) start at level 0. A legal Method initiation brings a Path to level 1. Path levels track independently; **Overall CL** = highest attained Path level. Gestalt features (duplicates don't stack; highest wins). |
+| **Hit Points** | One HP/Hit Die progression at Overall CL using the largest Hit Die among Paths above level 0 (d12 for Body, d10 for Chakra, d8 for Qi/Spirit). |
+| **CP Pools & Floors** | Tracked separately per Path: Body Stamina = `Body CL × CON mod` (min 0); Qi = `Qi CL × INT or CHA mod` (min `2 × Qi CL`); Spirit Resonance = `Spirit CL × WIS mod` (min `2 × Spirit CL`), Chakra Points = `Chakra CL × chosen CON or WIS mod` (min 0). |
 | **Reaching 0 CP** | Dropping any CP pool from above 0 to 0 gives **1 level of Exhaustion** (applies in and out of combat). |
 | **Starting Talents** | At CL 1 with an active Background: **3 baseline talents** (Background talent + Sect-Trial Aspect talent + CL 1 level talent). Total free talents at CL `n` = **`n + 2`**. Up to 3 trained choices per new highest CL. |
 | **Skills, Origins, Foundations** | 2 nonduplicate skills per Path first attained above 0; 1 mandatory Origin Insight; 1 Foundation required at CL 5+; ASI or Cultivation Insight at overall CL 4, 8, 12, 16, 19 (once per character). |
@@ -92,7 +92,7 @@ All scaling aligns cleanly to the four standard player Realms: **Mortal (CL 1–
 | **Nascent Soul Apex (Archetype-Specific)** | — | — | — | **10–15 CP, 1 min, no Conc, 1/LR:** Stance attacks `6d10–8d10` / `6d12` (Offensive) or `5d10–6d10` (Control/Support, never below live); Aerial Ascension (elemental/cosmic only), Martial Zenith, Grand Domain, Phantom Step, Masterwork/Legion, Court Edict, or Immortal Sanctuary |
 | **Secret Inheritance (CL 17+, Varied by Dao Tier)** | — | — | — | **10–15 CP, 1/Week or Quest-bound:** **Offensive:** `18d10–20d10` (below Unmaking's `24d10` self-harm ceiling); **Control/Support:** `14d10–16d10` (Sound `20d10` live floor) + supreme terrain, lock, reflection, or non-blast miracles |
 
-### Aspect Entry Template (Standardized Across All 85 Aspects)
+### Aspect Entry Template (Standardized Across All 90 Aspects)
 
 Every Aspect follows this exact order so players and the Factory app can read any Aspect in seconds:
 1. **Header & Quick Profile Table** (Type, Qi Expression, Primary / Open / Conditional Paths, Key Mechanics)
@@ -105,5 +105,5 @@ Every Aspect follows this exact order so players and the Factory app can read an
 8. **Nascent Soul Realm Talents** (CL 15+)
 9. **Secret Inheritance** (CL 17+, GM/story gated)
 10. **Optional Cultivation Variants** (2–3 clean, mutually exclusive variants with real trade-offs and zero busywork)
-11. **Path Synergies** (Qi Cultivation, Spirit Awakening, Body Refining — crisp mechanical hooks, no tangled cross-prerequisite loops)
+11. **Path Synergies** (Qi Cultivation, Spirit Awakening, Body Refining, Chakra where eligible — crisp mechanical hooks, no tangled cross-prerequisite loops)
 12. **Cultivation Insights** (4–6 clean Aspect-linked Insights)

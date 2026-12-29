@@ -5048,7 +5048,7 @@ def _probe_retype_eruption_strike():
     # Bible 45_magma.md: "Add +3d8 Fire or Bludgeoning (+4d8 CL 10), knock the target 10 feet
     # away, and leave Molten Terrain under its feet" -- no saving throw and no menu.
     modifier, = _retype_mechanic("tianxia.talent.magma.volcanic_control_siege_arts#eruption_strike")["answers"]
-    damage = next(row for row in modifier["effects"] if row["type"] == "damage")
+    damage = next(row for row in modifier["effects"] if row["type"] == "extra_damage")
     assert damage["dice"] == {"count": 3, "sides": 8}
     assert damage["dice_by_cl"] == [[1, 9, 3, 8], [10, 40, 4, 8]]
     push = next(row for row in modifier["effects"] if row["type"] == "forced_movement")

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Forbidden Restricted Power Aspect (Probability, Omens, Edicts, Auspices & Spoken Mandates) |
 | **Qi Expression** | Primary: Fate Qi · Supporting: Chance Qi, Thread Qi, Omen Qi, Time-Shadow Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Fortune-Tempered Body Insight)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Fortune-Tempered Body Insight)* · **Foreign:** Chakra |
 | **Core Loop** | Read destiny with **Sense the Ledger**, nudge d20 rolls with **Twist of Fate**, and weave **Edicts** (auras), **Auspices** (hour-long stars with Release bursts), and **Words** (decisive decrees) while managing **Heaven's Notice** |
 
 ### Dao Profile

@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power Aspect (Vitality Manipulation, Crimson Threads, Sacrifice, Healing & Bloodlines) |
 | **Qi Expression** | Primary: Blood Qi · Supporting: Water-Vital Qi, Lineage Qi, Sacrifice Qi |
-| **Paths** | **Primary:** Body Refining *(via Iron Blood)*, Spirit Awakening · **Open:** Qi Cultivation |
+| **Paths** | **Primary:** Body Refining *(via Iron Blood)*, Spirit Awakening · **Open:** Qi Cultivation, Chakra |
 | **Core Loop** | Link targets with **Blood Threads**, exploit **Bloodied** foes, trade HP for CP via **Crimson Sacrifice**, mend or shield allies, and awaken—or usurp—ancestral bloodlines |
 
 ### Dao Profile

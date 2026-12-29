@@ -84,7 +84,12 @@
     "Weather": "Way of Weather",
     "Wrestling": "Way of Wrestling",
     "Yang": "Way of Yang",
-    "Yin": "Way of Yin"
+    "Yin": "Way of Yin",
+    "Vitality": "Way of Vitality",
+    "Predator": "Way of Predator",
+    "Phasing": "Way of Phasing",
+    "Chakra Imbuement": "Way of Chakra Imbuement",
+    "Drain": "Way of Drain"
   },
   "aliases_other_spellings_to_short_name": {
     "Hidden Eye": "The Hidden Eye",
@@ -106,7 +111,9 @@
   "titles": {},
   "heading_suffixes": {
     "*(Scout)*": "unchanged",
-    "*(Fencing)*": "unchanged"
+    "*(Fencing)*": "unchanged",
+    "*(Restricted)*": "unchanged",
+    "*(Forbidden)*": "unchanged"
   },
   "articles": {
     "a Aspect": "an Aspect",

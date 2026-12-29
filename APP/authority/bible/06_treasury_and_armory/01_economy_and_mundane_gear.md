@@ -43,6 +43,11 @@ At character creation (CL 1), every character receives **both** their **Backgrou
   - Priest’s Pack
   - **9 ST** in starting coin
 - **Option B (Pure Coin):** **5 GT** (buy your own Path gear directly from the Mundane Equipment catalog below).
+
+### Chakra Starting Kit
+- **Option A (Gear + Coin):** Choose from the Body Refining starting gear above, including its 1 GT.
+- **Option B (Pure Coin):** **15 GT 5 ST**.
+
 ### Starting Coin & Higher-CL Treasure Budgets
 Starting coin scales by your Background's **Wealth Tier** (*Destitute / Humble / Modest / Comfortable / Wealthy / Aristocratic*) and your starting Cultivation Level (see Book 1, Chapter 11 for the CL 1–20 treasure budget table).
 

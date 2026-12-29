@@ -98,8 +98,8 @@ def sheet(mids, *, cl=10, dc=16, primary="Qi", key="INT", body_key="CON", score=
             continue
         if any(row["path_id"] == owner for row in granted_paths):
             continue
-        # Body Refining's pick is body_key; a one-option Path (Spirit Awakening) resolves itself.
-        row_key = path_keys.checked(owner, body_key if owner == path_keys.BODY_REFINING else None)
+        # Use the first printed key for other granted Paths.
+        row_key = path_keys.checked(owner, body_key if owner == path_keys.BODY_REFINING else path_keys.key_options(owner)[0])
         granted_paths.append({"path_id": owner, "display_name": path_keys.path_name(owner), "key_ability": row_key})
     if granted_paths:
         identity["paths"] = granted_paths

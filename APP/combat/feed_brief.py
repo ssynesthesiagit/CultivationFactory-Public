@@ -34,6 +34,11 @@ def _sentence(text: str) -> str:
     return text if text.endswith((".", "!", "?", "…")) else text + "."
 
 
+def additions(payload, label):
+    return ", ".join(f"{label(part['source_id'])} added {part['amount']} {part['damage_type'].lower()}"
+                     for part in payload.get("damage_components", ()) if "source_id" in part)
+
+
 def brief(event: dict[str, Any], event_type: str, payload: dict[str, Any], roll: dict[str, Any] | None,
           summary: str, *, actor: str, targets: str, source: str, cause: Any,
           actor_names: dict[str, str], label: Callable[[Any], str], speakers: dict[str, dict[str, Any]],
@@ -121,6 +126,8 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
         text = f"{subject}{'dealt ' if subject else ''}{amount} {f'{kind} ' if kind else ''}damage"
         text += f" to {aimed}" if aimed else ""
         notes = ["critical hit"] if payload.get("critical") is True else []
+        if extra := additions(payload, label):
+            notes.append(extra)
         absorbed, remaining = payload.get("temporary_hp_absorbed"), payload.get("remaining_hp")
         if type(absorbed) is int and absorbed > 0:
             notes.append(f"{absorbed} taken by temporary HP")

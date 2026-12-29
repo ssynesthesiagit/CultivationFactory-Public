@@ -255,7 +255,8 @@ def zero_hp(engine: Any, target: Any, source_id: str, intent: Any) -> str | None
             rider = engine.state.actors[shelter.source_actor_id]
             engine._remove_condition_instance(rider, shelter.data["passenger"], source_id)
             engine._remove_condition_instance(target, shelter.instance_id, source_id)
-    stable = any(rule.get("stable") for rule in typed_executor.condition_rules(target))  # an effect on it keeps it stable
+    from .pulses import spare
+    stable = spare(engine, target, source_id, intent) or any(rule.get("stable") for rule in typed_executor.condition_rules(target))  # an effect on it keeps it stable
     traits = rows(engine, target)
     if "disperses" in traits:
         return None
@@ -590,17 +591,9 @@ def heal_to(engine: Any, target: Any, amount: int, source_id: str, actor_id: str
     """
     if is_dead(target):
         return 0
-    amount = typed_executor._reduced_healing(
+    amount = typed_executor.stored_healing_reductions(
         engine, target, amount, healer=engine.state.actors.get(actor_id), source=source_id)
-    before = target.current_hp
-    target.current_hp = min(target.maximum_hp, target.current_hp + amount)
-    from .deferred_damage import reduce
-    reduce(engine, target, before + amount - target.current_hp, source_id)
-    if target.current_hp > before:
-        from . import typed_reactions
-
-        typed_reactions.on_creature_event(engine, target, "healed", by=engine.state.actors.get(actor_id), source_id=source_id, amount=target.current_hp - before, rose=not before)
-    restored = _healing_event(engine, target, amount, source_id, actor_id, before)
+    restored = engine._heal(target, amount, source_id, actor_id or target.entity_id, notify_healed=True)
     if restored == 0:
         note(engine, source_id, target, f"{target.display_name} regains no Hit Points.")
     return restored
@@ -726,7 +719,7 @@ def _roll_save(engine: Any, target: Any, source_id: str):
     return roll
 
 
-def death_save(engine: Any, target: Any, source_id: str = "system:death_save") -> None:
+def death_save(engine: Any, target: Any, source_id: str = "system:death_save", *, ignore_failure=False) -> bool | None:
     """Make the creature's death saving throw now (the start of its turn, or Quiet Burial's early one)."""
     if not target.active or target.life_state != "DYING" or is_dead(target):
         return
@@ -753,7 +746,7 @@ def death_save(engine: Any, target: Any, source_id: str = "system:death_save") -
         if engine.state.current_actor_id == target.entity_id:  # it is its own turn: it may act
             target.action_available = target.bonus_action_available = target.reaction_available = True
             target.movement_remaining_ft = engine._effective_speed(target)
-        return
+        return True
     if natural != 1 and roll.total >= DC:
         ok += 1
         if engine.state.rules.get("zero_hp") == "dying_2024":
@@ -764,7 +757,9 @@ def death_save(engine: Any, target: Any, source_id: str = "system:death_save") -
             _set_record(target, ok, bad)
         if ok >= SUCCESSES:
             stabilize(engine, target, source_id)
-        return
+        return True
+    if ignore_failure:
+        return False
     bad += 2 if natural == 1 else 1
     _set_record(target, ok, bad)
     if engine.state.rules.get("zero_hp") == "dying_2024":
@@ -1144,7 +1139,8 @@ def death_save_now(ctx: Any, eff: dict[str, Any]) -> None:
         if not eff.get("plain"):
             ctx.engine._apply_condition(subject, MODE, ctx.source, ctx.actor.entity_id, expires_on="UNTIL_REMOVED",
                                         data={"rule": {"death_save_mode": {"mode": "ADVANTAGE", "first": True}}, "label": "Advantage on the next death saving throw"})
-        death_save(ctx.engine, subject, ctx.source)
+        if death_save(ctx.engine, subject, ctx.source, ignore_failure=eff.get("ignore_failure")) and eff.get("on_success"):
+            typed_executor.run_effects(ctx.on_hit_context(subject), eff["on_success"])
 
 
 def _pass_failed_save(ctx: Any, actor: Any, eff: dict[str, Any]) -> None:

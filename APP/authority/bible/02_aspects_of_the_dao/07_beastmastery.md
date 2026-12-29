@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Aspect (Mounts, Packs, Spirit Beasts & Coordinated Battle) |
 | **Qi Expression** | Primary: Beast Qi · Supporting: Wood-Life Qi, Bloodline Qi, Bond Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation, Body Refining *(via Iron-Saddle Body)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation, Body Refining *(via Iron-Saddle Body)*, Chakra |
 | **Core Loop** | Choose **Rider** or **Tamer**, coordinate **Joint Actions** and **Pack** pressure with Beast Allies, and ascend to sovereign mounted or ten-thousand-beast dominion |
 
 ### Dao Profile

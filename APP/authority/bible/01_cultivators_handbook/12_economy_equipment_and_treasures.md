@@ -31,6 +31,7 @@ Every CL 1+ character receives **their Background Equipment** (Chapter 13) **plu
 | **Body Refining** | Lacquered Lamellar; 1 martial melee weapon (*Jian*, *Dao*, *Qiang*, *Chui*, or *Guandao*); 1 Shield **or** a second martial melee weapon; 4 Javelins (*Biao Qiang*); Explorer's Pack; 10 ST | **155 ST** |
 | **Qi Cultivation** | Lacquered Leather; *Gun* (Quarterstaff) or two *Bi Shou* (Daggers); Qi Focus (jade orb); Scholar's Pack; 5 ST | **55 ST** |
 | **Spirit Awakening** | *Gun* (Quarterstaff) or Sickle; Spirit Tablet; Herbalism Kit; Priest's Pack; 9 ST | **50 ST** |
+| **Chakra** | Choose from the same gear as Body Refining | **155 ST** |
 
 ---
 
@@ -82,7 +83,7 @@ When building a character above CL 1, multiply the baseline CL budget by your **
 | **17–19** | Prosperous | `×1.8` |
 | **20** | Windfall | `×3.0` |
 
-*(Even a rich heir cannot buy above their Realm grade cap—extra wealth buys superior mundane gear, pills, talismans, or more lower-grade treasures.)*
+*(Even a rich heir cannot buy above their Realm grade cap—a character's weapon and armor follow their CL, while their wealth changes what they own beside them: superior mundane gear, pills, talismans, or more lower-grade treasures.)*
 
 ---
 

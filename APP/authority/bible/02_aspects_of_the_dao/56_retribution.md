@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Martial Counterattack Aspect (Prepared Counterstrikes, Interceptions, Launches, Spell-Breaking & Timing Mastery) |
 | **Qi Expression** | Primary: Punishment Qi · Supporting: Karma Qi, Metal-Judgment Qi, Fire-Wrath Qi |
-| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening |
+| **Paths** | **Primary:** Body Refining, Qi Cultivation · **Open:** Spirit Awakening · **Foreign:** Chakra |
 | **Core Loop** | Prepare **Counterstrike** with chosen triggers and a **Counter Talent**, punish enemy commitments as a **Reaction** (which restores itself on a hit), and dominate timing with **Court of the Awaiting Blade** |
 
 ### Dao Profile

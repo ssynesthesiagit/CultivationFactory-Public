@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | True Hybrid Aspect (Body Lightening/Heavying, Weight Shifts, Crushing Fields & Local Down) |
 | **Qi Expression** | Primary: Weight Qi · Supporting: Earth Qi, Space Qi, Orbit/Relation Qi |
-| **Paths** | **Primary:** Body Refining *(Weight Arts)*, Qi Cultivation *(Field Arts)* · **Conditional:** Spirit Awakening *(via Gravitic Soul Insight)* |
+| **Paths** | **Primary:** Body Refining *(Weight Arts)*, Qi Cultivation *(Field Arts)* · **Conditional:** Spirit Awakening *(via Gravitic Soul Insight)* · **Foreign:** Chakra |
 | **Core Loop** | Toggle **Weight Shift** between **Body Lightening** (speed/leaps/agility) and **Body Heavying** (immovable density/crushing strikes), deliver **Weighted Strikes**, pull/ground foes with **Field Arts**, and rewrite which way is down |
 
 ### Dao Profile

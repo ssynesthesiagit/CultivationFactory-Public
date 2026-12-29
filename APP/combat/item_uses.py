@@ -136,6 +136,9 @@ def destroy(engine: Any, owner: Any, *, source: str, key: str = "",
         data["disables_action"] = weapon
     engine._apply_condition(owner, DESTROYED, source, actor_id or owner.entity_id,
                             expires_on="UNTIL_REMOVED", data=data, unavoidable=True)
+    if key:
+        from .item_charges import retire
+        retire(engine, carry.object_id(owner.entity_id, key), source)
     # Retire placement receipts, not merely their visual hand occupant. Native
     # pickup/recovery also reads these records; debris is not a dropped weapon.
     for filed in engine.state.actors.values():

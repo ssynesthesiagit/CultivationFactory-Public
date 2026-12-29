@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Elemental & Environmental Power Aspect (Six Weather Signs, Sky Mantles, Cloud Shrouds, Storm Fields & Four-Season Reversals) |
 | **Qi Expression** | Primary: Weather Qi · Supporting: Wind Qi, Water Qi, Thunder Qi, Sky Qi |
-| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Spirit Awakening, Body Refining *(via Inner Mantle Scripture)* |
+| **Paths** | **Primary:** Qi Cultivation · **Conditional:** Spirit Awakening, Body Refining *(via Inner Mantle Scripture)* · **Open:** Chakra |
 | **Core Loop** | Diagnose skies with **Read the Sky**, buff allies with **Sky Mantle**, curse enemies with **Cloud Shroud**, escalate **Gather Weather** fields into howling Storms, and command **Court of Changing Skies** |
 
 ### Dao Profile
@@ -17,7 +17,7 @@
 
 ## Core Weather Rules
 
-- **Key Ability:** Choose **Wisdom** or **Charisma** (or your Path key ability—**your Body Refining key ability** via *Inner Mantle Scripture*).
+- **Key Ability:** Choose **Wisdom** or **Charisma** (or your Path key ability—**your Body Refining key ability** via *Inner Mantle Scripture*, **CON/WIS** for Chakra).
 - **Weather Severity Scale (0–4):** **0** (calm), **1** (Mortal: mild wind/rain/frost/heat/dust), **2** (Foundation: heavy storms, blinding squalls, freezing/scorching hazards), **3** (Core Formation: battlefield gale/deluge/blizzard/heatwave), **4** (Nascent Soul: mythic typhoon, haboob, whiteout blizzard, furnace-sun).
 - **The Six Weather Signs:** Learn **1 Weather Sign** free when acquiring Way of Weather (learn additional Signs as Mortal talents):
   - **Wind Sign:** *Mantle:* `+10 ft` Speed (`+15` Foundation, `+20` Core, `+30` Nascent) + Opportunity Attacks at Disadvantage after moving 10+ ft. *Shroud:* Str save or **`1d8/2d8/3d8/4d8 + key mod` Slashing/Bludgeoning** + pushed 5 ft & ranged attack Disadvantage.

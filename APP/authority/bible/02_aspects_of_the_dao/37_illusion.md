@@ -4,7 +4,7 @@
 |---|---|
 | **Type** | Power Aspect (False Premises, Figments, Glamers, Invisibility & Psychic Phantasms) |
 | **Qi Expression** | Primary: Mirage Qi · Supporting: Light Qi, Dream Qi, Mind Qi, Xun-Subtle Qi |
-| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Mirage Body Insight)* |
+| **Paths** | **Primary:** Spirit Awakening · **Open:** Qi Cultivation · **Conditional:** Body Refining *(via Mirage Body Insight)*, Chakra *(with a teacher)* |
 | **Core Loop** | Plant **False Premises** and launch **Phantom Stings**, conjure sensory **Figments** and moving **Glamers**, trigger **Misdirection Responses** when foes act on false assumptions, and turn belief itself into psychic trauma |
 
 ### Dao Profile

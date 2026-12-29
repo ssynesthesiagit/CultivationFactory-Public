@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from path_keys import QI_SOURCES
 
 
 def profile(engine, actor, action):
@@ -27,8 +28,7 @@ def profile(engine, actor, action):
         level = known_level(engine, actor)
     qi = typed.get('qi_powered')
     if type(qi) is not bool:
-        qi = any(pool == 'resource:core.qi' and amount > 0 for pool, amount in action.costs) or source.startswith(
-            ('tianxia.path.qi_cultivation.', 'tianxia.subpath.qi.'))
+        qi = any(pool == 'resource:core.qi' and amount > 0 for pool, amount in action.costs) or source.startswith(QI_SOURCES)
     return {'source_id': source, 'source_cl': int(level) if type(level) is int else 0,
             'source_kind': str(category), 'qi_powered': int(qi)}
 
