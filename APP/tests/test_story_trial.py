@@ -20,7 +20,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     assert any("disciples with ropes" in row["text"] for row in seen["lines"]) and climb["events"][0] in play.asked[-1]
     assert play.act(who, "Yes.", kind="ask")["lines"][-1]["text"] == "Yes."
     for number in range(6):
-        seen = play.act(who, "LEAD", f"THROUGH | strength | I leave peg {number}.", f"Outcome {number}.", text=f"Deed {number}.")
+        seen = play.act(who, "LEAD", f"THROUGH | strength | I leave peg {number}.", f"Outcome {number}.", *["TELL | I like whittling."] * (number == 5), text=f"Deed {number}.")
         now = seen["you"]["climb"]
         assert now["went"][-1] == f"I leave peg {number}" and now["hours"] + now["strength"] == 5 - number
         assert now["along"] == climb["along"] and seen["you"]["hp"] == seen["you"]["max_hp"]
@@ -28,6 +28,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
         if number < 5:
             assert climb["events"][number + 1] in play.asked[-1] and "I leave peg 0" in play.asked[-1]
     assert seen["you"]["trial"] == "weighing" and seen["place"]["name"] == "The Bell Ridge"
+    assert calling.QUESTIONS[0] in play.asked[-1] and seen["lines"][-1]["data"]["choices"] == ["I like whittling."]  # the last passage asks the first question
     names = ("Way of Air", "Way of Traps")
     seen = play.ways(who, "".join(f"{name} | You did it.\n" for name in names))  # what they did opens the Ways
     assert f"- Deed {trial.EVENTS - 1}." in play.asked[-3] and tuple(way["name"] for way in seen["offer"]["ways"]) == names

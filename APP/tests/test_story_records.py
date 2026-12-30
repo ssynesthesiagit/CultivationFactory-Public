@@ -297,6 +297,10 @@ def test_a_walk_and_a_spoken_start_leave_the_others_where_they_were(play, monkey
     play._run(("BEGINS", "The stair."), lambda: play.game.play(two["party"], two["player"], "I begin the trial."))
     assert now(two["player"])["you"]["trial"] == "climbing" and now(stays)["you"]["trial"] == "waiting"
     assert now(stays)["gate"] and not now(stays)["others"]
+    three = play.born()
+    left = play.born(party=three["party"])["player"]
+    play.act(three, "YES", "They reach a hollow.", "TIME | 1 minute", text='I say, "Wait for me here." I walk southwest for one day.')
+    assert now(left)["place"]["id"] != now(three["player"])["place"]["id"] and "“Wait for me here.”" in now(left)["lines"][-1]["text"]  # they still hear what is said on the way out
 
 
 def test_a_model_moves_only_after_a_person_and_reads_only_its_own_page(play, monkeypatch):
@@ -332,6 +336,7 @@ def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_the
         return "Lin waves."
 
     assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, 'I think "my house" and wave, calling “Hold on!”', hear) == 'Lin waves. “Hold on!”'
+    assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, 'I think, "He lies."', lambda _, asked, shape: "NONE." if "He lies" not in asked else asked) == ""
     for move in ('I nod. "Will you come?"', 'I nod, "Will you come?"'):
         assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, move, hear) == 'Lin waves. “Will you come?”'
     who = play.born()
