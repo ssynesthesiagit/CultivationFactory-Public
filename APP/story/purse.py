@@ -25,6 +25,12 @@ DRAUGHT = (0, 1, 2, 3, 4)
 PICK = """A buyer tells a dealer what they want. Choose the closest of the things on the list by what it does, whom it fits and the Way it suits. Answer with its exact name."""
 
 
+def earned(scene, marks, state, rate, days, work):
+    pay, state["fraction"] = divmod(rate * days * DAY + state.get("fraction", 0), SEASON)
+    scene.on_coin(marks, scene.actor["name"], f"+{pay} CC", f"for work as {work}")
+    return pay
+
+
 def wages(level, pay):
     grade = treasures.carried(level)
     if not grade:

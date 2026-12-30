@@ -62,6 +62,46 @@ Each matter gives the game master a choice of two things that may lie behind it.
 - She lost it trying to hold the seat while the carpenter drove a peg. A gold cap on the other side bears the stamp of the Shell Bank.
 - The tooth points towards its owner wherever the boat turns. The woman has spent three nights trying to find the beast that took her brother's leg.
 
+## A woman at the Dry Loft shakes out a blanket for {name}. Little white lumps run down to the foot. She asks for help catching them before the shivering man on the next bed gets his turn under it.
+- They are hailstones sewn into a whaler's summer quilt. The cold is all that keeps his crushed foot from swelling.
+- They are the last teeth of a comb that walks through the wool looking for lice. One has found a scalp.
+
+## A new hand leans over and begs {name} to kick him the moment he starts to snore. He offers his breakfast. The other sleepers are laying copper on the floor between the beds.
+- His snore sounds exactly like the order to launch. Six hands have gone down the ladder once already.
+- He talks in his sleep after the first snort. The stakes are shares in a pearl bed he found.
+
+## A woman rubbing salt off the newly fished stops at {name} with a wet rag. She asks for a drawing of the blue fish on a man's back before she wipes it away. His wife is coming up the ladder.
+- The fish is the mark of a crew lost years ago. His wife has been drawing a pension for him.
+- A fresh fish laid against his back has left a print of its scales. The woman has never seen that kind this far north and wants the fishing boats out tonight.
+
+## At supper the ladle comes to {name} with a whole fish balanced across it. The cook asks which end to give the bed behind the curtain. A hand sticks out holding a silver tael for the head.
+- A jaw wound leaves the patient only the soft cheeks to eat. The proud fool has told the cook he likes a tail.
+- A pearl diver felt something hard go down the fish's throat just as the net took him. His partner is going through the guts downstairs.
+
+## A gasping sailor begs {name} to knock the shutter out of the Dry Loft window. The woman outside has both feet braced against it. She says each pane costs a week's wages.
+- He spent two days breathing through a knot hole. A clear view of the sky will let him breathe again.
+- The woman outside hangs by her belt from the catch. The sailor saw her take his pay while he lay under the window.
+
+## Someone slides a blue basin under {name}'s chin and says to be quick about it. A line of very pale men waits behind the bed. The last has a pot of red paint and is marking the beams.
+- They all ate the same bad roe. The paint tells the doctor which beds still need a dose.
+- The basin belongs to a seasick master. He pays a copper for each man who will swear the whole loft felt the floor move when he came in.
+
+## A net hand tips a purse out on the boards and asks {name} to take whatever is missing from the wreck before the cracks claim it. One coin stands on edge and rolls towards the stairs.
+- The boards slope towards a loose tread where the hand's partner collects most of every purse.
+- The coin always runs home. Its owner is being carried out under a sail and has just begun to breathe.
+
+## A shipwright comes to {name} with a splinter long as a dinner knife. He wants a witness when he pulls it out of his coat. The man who steered the rescue boat has his bags packed.
+- The wood fits a split in the tiller. The helmsman reported it twice and was sent out again.
+- The splinter came from the chest the shipwright broke open while the crew worked the net. The helmsman is taking the empty chest to the owner.
+
+## A woman from Dry Sound presses {name}'s palm flat to the floor and signs a question over it. Something knocks twice. The men carrying in the last bed want to set it down on that very spot.
+- A pilot caught under the landing is giving the turns round a new bank of sand. His partner is still out there with a full boat.
+- The floor repeats the beat of the weakest heart in the room. She wants the doctor at the right bed before the next long gap.
+
+## A man with a green cord asks {name} to accept his finest bowl before the lamps go out. His old watch mate blocks the way with a cracked one and says to make him use that.
+- The fine bowl belongs to a pair who ate together for thirty years. To give it away tonight would tell the whole loft the pair has parted.
+- The cracked bowl has a plug of wax over a hole. The man owes a water oath and intends to let his share run out.
+
 # A town
 
 ## At White Mat a woman has bought a sword for the gold under the binding. The seller has tied the scabbard on so tight she cannot get at the last turn. {who} offers {name} half the gold to free it in front of the Mat Keepers. A finger of bare steel will cost the seller's fleet its place at the market. The seller keeps offering to hold the hilt.
@@ -155,6 +195,66 @@ Each matter gives the game master a choice of two things that may lie behind it.
 ## At Dry Sound a pilot has set out forty cups on the beach. At each cry of the cliff a row breaks. {who} will pay {name} a silver tael to move the unbroken cups up the sand in the order the pilot signs. A captain is already steering by the gaps. His own signaller stands tied at the rail with one hand free.
 - The pilot is showing where the sound passes overhead. The free hand is telling the beach how much taller the mast is than the pilot thinks.
 - The cups came out of the signaller's house. He knows which one his wife drinks from and will jump when he sees it set beside the deep channel.
+
+## At White Mat a porter three ladders up calls to {name} to catch a falling ladder for a copper. The woman at the foot offers two to let it hit the mat. The porter has begun to sway.
+- The woman rents out floor by the length. A ladder laid flat will put her over the sum she owes Aunt Wei.
+- Her brother is trapped in the tea stack. The only way to get him out is to lay the ladder across two stalls and crawl over.
+
+## A buyer at Red Shoal asks {name} to smell his sleeves and pick one before he shakes hands on a winter's oil. The seller keeps trying to catch his elbow.
+- One sleeve was dipped a year ago. Only the good oil still smells clean after a summer in a chest.
+- The buyer has lost his sense of smell. His coat is smouldering at the elbow. The seller thinks the first man to smell it will expose him.
+
+## At First House two men carry a door past {name} at a run. A woman follows with the frame. She wants {name} to stand in it until the Door Court finishes counting hands.
+- The door serves two houses in turn. Tonight they disagree on which street should get a new roof.
+- The frame is all that holds up a runaway's claim to her home. The men have sold the rest to a ship in need of shutters.
+
+## A water seller at Sweetwater hands {name} a cup and asks for the price of a drink in it. A crowd waits with copper ready. The cup takes both hands to lift and the plug is already out.
+- The crowd has chipped in to buy a single drink for a thirsty ox. The seller's father promised a cup for a copper in front of them all.
+- The cup is cut from a pipe. Every heartbeat it stays out costs a crew water they have paid for.
+
+## At Glass Beach {who} wants {name} to stand between a spyglass and the sun while a buyer reads a sail. The Lens House will break the glass if he gets the name wrong again.
+- The seller has scratched a ship's name on the lens. It shows best against a dark coat.
+- The buyer is reading tomorrow's sail. Its owner is still in the yard painting over the name the buyer keeps calling out.
+
+## A cook at Seal Inlet offers {name} hot meals for a week to help drag a frozen lump out of the rendering fire. The Oil Guild wants it left in. The whole row of lamps is dying.
+- It is a block of oil round a whaler's body. The family need to know which boat to stop waiting for.
+- Inside the ice is a pot from Blue Kilns. It has been drinking heat for a year and the cook knows where to point the mouth.
+
+## At Kindly Bay a man jumps into a sack as the Open Hands put it up for sale. His sister presses five copper on {name} to bid for the lot. He shouts from inside that he is worth at least a gold tael.
+- His captain sold the crew's food back to the fleet. The man wants a public count of how many meals fit in the sack with him.
+- He ran away from the cookhouse of the man bidding against his sister. She needs the sack carried to the far scales where his boat waits.
+
+## A bride at High Rain asks {name} to unpick one stitch of her wedding sail while her groom holds the ladder. He begs for the red one. She points to a white one already straining hard.
+- The red lets out a breeze that will carry them to his home. The white takes them to hers. Both families have supper on.
+- The white thread is a Sister's warning of a storm sewn in by mistake. The groom thinks the shaking means his bride is afraid of him.
+
+## At Copper Fort a man hands {name} a green thumb and begs for help finding the rest before inspection. A great bronze officer stands on the quay with both hands behind his back.
+- The statue has been going under ships a thumb at a time to pay for passage. Its maker is on the inspection boat.
+- The thumb fits a living officer. A curse is turning him to copper wherever he touched a bribe.
+
+## An Underbank grandmother asks {name} to read a name on a wet board without touching the scale beside it. Her sons are about to take the board apart for a cradle.
+- A cousin adopted at sea wrote the stroke backwards from below. Grandmother wants the cousin seated with the family tonight.
+- The board is a rubbing of the Shell Bank's list of debtors. The sons want to plane the names off before the bank can collect.
+
+## A man in a farmer's coat at Narrow Gate pushes a razor into {name}'s hand. He offers a sack of grain for a clean shave before the tax boat puts in. A red sash ties his beard to a post.
+- The beard hides a collector's brand. The men who burnt his farm are coming to see if he survived.
+- A collector grew that beard in hiding. The post stands on the last field he took and the farmer who owns it is fetching a knife.
+
+## At Kindly Bay a woman with both hands in splints asks {name} to lift her arms above the rail. Her crew is nailing a board over the gap and an Open Hands boat is coming fast.
+- The crew voted to fight while she was below. She can save their lives at the cost of the grain they borrowed against their homes.
+- She broke her wrists trying to force another sailor's palms open. The boat coming alongside carries her partners in the sale.
+
+## At Split Cape a widow wants {name} to lend her a good hat for ten breaths. The Three Flags clerk is looking up from his book and two fine crews are waiting to hear her plan.
+- Her late husband drew a route on the lining of a hat he gave away. She has tried on every hat on the quay but one.
+- The creditors know her by her bare white head. One crew will sail on the strength of her name and the other has orders to take her.
+
+## At Black Steps a smith asks {name} to hold a strip of iron under water until he says enough. His apprentice has a hand over his mouth. The water is getting hot.
+- The apprentice is keeping him from calling too soon. The last blade broke off in a diver's shoe and the diver is here for the new one.
+- The smith is trying to shout that a pocket of steam has opened under the step. The apprentice wants the whole shop gone with the books.
+
+## On Many Roofs a baker offers {name} a full garden frame for one dry corner of a coat. Rain has begun and a gardener is running down the street with a fist shut tight.
+- The last seeds of a salt pear sprout at the first drop and die unless they have deep soil. The street with the deep beds is still coming alongside.
+- The gardener holds a coal from a house whose fire has lasted nine generations. The baker needs it to light the oven of a rival he ruined.
 
 # The sect
 
@@ -294,6 +394,54 @@ Each matter gives the game master a choice of two things that may lie behind it.
 - The woman knows how long a ship can drift on a handful of rice a day. Her husband is still on Spare Rock and she wants a boat sent there first.
 - The basin tips with the deck. A keeper has moved the water casks to one side to make the rice gather on the road where his family sell provisions.
 
+## A whistle sounds for the third time inside the Net Hall. A new hand asks {name} to blow it once more before Clerk Wen comes round the screen. All the old hands have their bowls upside down.
+- Four calls bring everyone to the boats. The new hand saw a swimmer and has no right to give the order.
+- The whistle was taken from a drowned officer. Each call brings another wet man into line outside and the old hands know what they eat.
+
+## A watch mate who has stayed awake for two nights offers {name} a whole day off to stand by the bed for a minute. The instant the eyes shut a wet hand creeps over the edge.
+- The hand belongs to a friend who walks in his sleep and has twice gone over the rail. Both men could sleep if someone tied their belts together.
+- The mate cut a rope with a man still clinging to it. The man has come for the knife.
+
+## A pupil plants a little bone tiller in {name}'s fist and demands a launch. A cry comes from beyond the reef. The Boat Keeper is halfway through a bowl of stew and keeps chewing.
+- The pupil gave away the keeper's tiller to make a vacancy. The cry comes from a man paid to swim out and wait.
+- The keeper is choking on a bone. The pupil has been told never to touch a superior and the cry is getting weaker.
+
+## Doctor Usha hands {name} a tea strainer and asks for every speck that comes out of a cold man's sleeve. His mate offers to wash the whole coat for nothing before the water cools.
+- A tiny half-spirit rode in the cuff through the wreck. The mate thinks the little bites on the man's arm are killing him. Each one starts his heart again.
+- The man has been hiding black iron dust in his clothes for pay. His mate has enough in his own sleeves to drag him under on the next launch.
+
+## A drummer begs {name} to hit the drum a fraction late as Oar Master Jin sends the boats out. One crew has tied all its left hands together. The stakes are a winter of bailing.
+- The crew have learnt to pull on the sound that comes back off the rock. A late beat will put them into it.
+- A rower lost the use of one arm saving the drummer. His friends can carry him through the trial if the stroke is slow enough.
+
+## The first catch barely covers the bottom of the pot. A cook puts the ladle in {name}'s hand and goes outside to face the newly fished. A fat bream jumps inside his shirt.
+- He has been keeping the best alive against a second boatload coming in. A lookout has just signalled an empty boat.
+- The bream took a hook through his skin when he bent over the catch. He needs the doctor and the fish needs to stop jumping.
+
+## A pupil up a mast invites {name} to name a spot on the water and promises to land on it. Pilot Fen says to pick carefully. She has put her own boat up against the pupil's next year of wages.
+- The pupil can jump as far as a shadow reaches. A cloud is about to cover the sun.
+- Fen knows the pupil cannot swim. She wants to see who will put a boat under a fool before he falls.
+
+## Clerk Wen pushes a slate under {name}'s nose and asks which line to wash off before a yellow escort walks in. Both lines describe the same survivor. One calls her a cook and one gives the name of the ship she commanded.
+- She owes Safe Conduct for a ship she rammed. The escort has brought the cook's unpaid wages.
+- Her cook took command when the officers fled. The escort has a warrant for the officer who took the first boat away.
+
+## A sneezing net hand begs {name} to put the ship's cat ashore before the crew take their places. Every man on the boat is whispering in its ear. One has begun to cry.
+- They crossed the true drop and are telling the cat their dreams. The last man to tell a person instead never slept again.
+- The cat's fur is full of chalk from a hidden lesson. The hand sneezes each time the cat walks past the pupil who stole it.
+
+## Pilot Fen ties a strip of sail over a pupil's eyes and asks {name} to lead the way along the rail. The pupil whispers that the next six feet of rail are missing. Fen says the lesson is nearly over.
+- The pupil saw the gap before the cloth went on. Fen wants someone willing to take directions from a blind guide.
+- The rail came away in the pupil's hands this morning. Below the gap a mate is still hanging from one end.
+
+## Two women put a bowl apiece in front of {name} and ask which makes the sweeter sound. A bashful young hand waits with a fish cut exactly in half. The boats leave on opposite watches tonight.
+- The women each want the hand as a bowl mate. He has already promised his watch to the woman washing up.
+- The women have eaten together for years. One is losing her hearing and needs a bowl she can hear struck from the next boat.
+
+## A survivor who cannot speak taps out a story on {name}'s arm. Clerk Wen needs a name before the rescue crew divide their gift of rope. A hand in the back starts tapping a different ending.
+- The survivor is spelling the name of a sailor still tied to the bottom of the net. The second hand is trying to give the depth.
+- The survivor wants the rope given back to the ship that cut its rigging to help. The second hand has already sold his share.
+
 # Their own past
 
 ## A length of wood from the wreck has turned up in the hands of {who}. It bears a row of little cuts and the name {name} used before the green net came down. {who} offers to return it for the story of the longest cut. Somebody has put fresh oil on that one. It is just the length of {name}'s hand from wrist to fingertip.
@@ -332,6 +480,46 @@ Each matter gives the game master a choice of two things that may lie behind it.
 - The money came from the crew of the fine ship. They sailed under {name}'s name to get clear of a squadron search and want to keep it.
 - The old sailor sends both stories whenever a ship is lost. He keeps the burial money and sells the names of the new captains to the lenders at Split Cape.
 
+## A cook sets down a covered pot and asks {name} to say where that smell belongs before the lid comes off. An old shipmate has offered a silver tael for the right answer and passage to the place.
+- It is the sour broth served the night before the wreck. The cook needs to find the one passenger who refused it and stayed awake.
+- A spice carried in the seams of a salvaged chest has come up in the steam. The shipmate hopes to find the tree his mother planted on a moving street.
+
+## A diver drops one heavy shoe at {name}'s feet. He wants the name of the person who tied that knot on the day of the wreck. He has a knife out and the knot is round a human ankle bone.
+- The knot was tied to sink a body already dead. His family will pay for the rest of the bones.
+- The diver taught that knot to a friend who swore never to leave him. The other end is still tied round his own waist and has just pulled tight.
+
+## An old acquaintance arrives waving a will and begs {name} to die on paper for one more night. At dawn the clerk will hand over a boat kept idle since the wreck.
+- The boat has been hired out every night. Tomorrow's payment finally clears the wages owed to the drowned crew.
+- The will leaves the boat to whoever kept asking for news. The acquaintance has come every day and cannot bear to go home empty.
+
+## A painter holds up a picture of {name} going down with the ship. The frame is worth more than the picture. He begs for one sitting before the family who paid for it arrive.
+- He painted the wrong survivor out of the wreck. The family sold their house to keep a search boat out for the face in his picture.
+- He put himself in the boat rowing away. He wants to paint over his own face while someone who was there watches.
+
+## An old sailor catches sight of {name} and starts undoing knots in his beard. One is too tight. He asks for help before the last of the sun goes. His daughter says that knot must stay until he dies.
+- Each knot stands for someone lost. He promised to sail again when the last came loose and his daughter needs him ashore.
+- The hard knot holds a note his daughter put there the night the ship went down. Her lover was on the wrong watch and she knows why.
+
+## A pay clerk sings half a verse to {name} and waits with a brush poised over a row of names. He will pay every singer on the old crew if he hears the end before the captain comes back.
+- The song gives the road the captain sold as his own discovery. Its singers are owed a share of every crossing.
+- A verse was added after the wreck to name the men who cut the boat loose. The clerk has a gallows list under the pay sheet.
+
+## A stranger bares a long scar and asks {name} to lay a hand over it while the tide is out. Something moves along the seam when the stranger speaks of the wreck. A doctor stands by with a hot blade.
+- A strip of the rescue net healed into the wound. The doctor can draw it out if someone holds the other end steady.
+- The stranger carries a memory that belongs to someone on the wreck. A touch will pass it on and the blade will burn away whatever remains.
+
+## A porter at the sale of wreck goods rolls a little barrel to {name} and asks for a bid before he reads the mark aloud. A voice inside offers twice whatever the porter gets to keep it shut.
+- A half-spirit who slept through the wreck has woken among the goods. The mark gives a family that would pay dearly to have the sleeper back.
+- An old messmate hid in the barrel this morning. The porter is selling a whole cargo on the strength of a talking sample.
+
+## From across the quay comes the call for supper on the lost ship. A woman with a split lip asks {name} to answer it before the caller goes round the point. She tries to whistle and blood comes out.
+- Her brother has spent every evening since the wreck calling his scattered mess together. Tonight they have enough hands to buy a boat.
+- The caller is a bird that picks up the last sound it heard ashore. It has fresh blood on its beak and knows where the woman got her cut.
+
+## A shipmate pushes a raft made of two doors out to {name} and asks for help turning it over. He has carried it since the wreck and will put it on the fire tonight if the marks underneath are still there.
+- He scratched a tally each time he turned a swimmer away. One of them has carved an answer on the underside.
+- He took the doors from a sinking cabin and has dreamed of the people inside ever since. A row of bolt holes shows which side they were locked on.
+
 # Ashore
 
 ## A swimmer in the harbour mouth has come up with a square of copper nailed to the sole of his shoe. The squadron from Copper Fort has waved him through and stopped the rice ship behind him. {who} has a berth for {name} if the ship gets in before the chain rises. The swimmer is quite willing to lend the shoe. His price goes up with every link.
@@ -369,6 +557,46 @@ Each matter gives the game master a choice of two things that may lie behind it.
 ## The first person to greet {name} is a farmer from Narrow Gate with a basin of brown water. He wants the mud off the shoes of everyone who came by the empire ship. {who} will pay {name} a silver tael to go first and say which bank the boat left from. A Red Sash has drawn a knife and is scraping the last dry clod off the plank.
 - The farmer knows the red clay of his own fields. He has heard the collectors dug a new channel and wants to know whether the river has reached his land.
 - He has planted every seed he washed out of a traveller's shoes. The first ears of rice are ready and the Red Sash wants enough seed to take home.
+
+## A landing clerk holds out a pair of muddy boots to {name}. Unless someone puts them on and walks back down the plank the ship has one more arrival than it can account for. The tide is taking the plank away.
+- A naga went ashore on feet and came back under water. The clerk owes a head tax out of his own purse.
+- Both boots are packed with earth from a farm the Red Sashes won back. A collector wants proof its owner has left the land.
+
+## An innkeeper offers {name} the first pinch of salt from a new sack. The rest of the passengers have their hands out too. A little old woman sits on the sack and says a pinch will cost the inn its roof.
+- The salt kept a named storm off her boat. It has come ashore inside the sack and rain is darkening the rafters.
+- The inn was pledged for a load of fine salt. Under the top handful the sack is full of cheap white sand.
+
+## A captain throws his hat ashore and asks {name} to bring it back before any of his crew can put it on. His mate has a foot on the brim and a silver tael for anyone who keeps it there.
+- The captain swore to yield command to the first hand ashore in his hat. His mate wants a vote instead.
+- The hat has a live coal in the crown from the last port. A streak of smoke leads all the way back to the oil boat.
+
+## A harbour doctor offers {name} a clean berth to carry a yellow rag up the signal pole. The ship nearest the steps is cutting her lines. Several people on her deck have bright yellow mouths.
+- The mouths are stained with the medicine. The people who refused it are already in the market and the doctor wants the gates closed.
+- A fruit merchant has paid for an empty quay until his cargo sells. The rag means sickness here and a good price for fruit where the sailors come from.
+
+## A pilot asks {name} to copy a greeting made by two hands on the cliff. He has only one hand free and the crowd on the steps has begun to back away.
+- In the signs of Dry Sound the second hand tells how far to turn. A ship behind the crowd is about to ride up the steps.
+- A local insult looks just like half the greeting. The last man ashore lost a tooth and the pilot is holding it under his tongue.
+
+## A bell hauled out of the harbour starts ringing as {name} steps ashore. A diver offers half the salvage for help dropping it straight back in. The auctioneer has a mallet raised for the last bid.
+- His partner is breathing the air caught under a second bell below. The ringing means the rope between them is pulling it over.
+- The bell once called a crew to arms. Their bones are coming up the beach with knives between their teeth.
+
+## A woman doubled over with pain grips {name}'s sleeve and asks how far the tide comes up the landing. Her family wants the bed carried above the wet line. She offers her last two copper to stay where she is.
+- Her household owes service for every member born ashore. Her oldest son is already on his way to the fort.
+- She is a naga on human feet. She needs deep water to change shape and her family has mistaken her signs for pain.
+
+## Four sweating men offer {name} a turn in a covered chair if the passenger can be got out of it before the welcome party arrives. A dignified voice inside insists on being carried back aboard.
+- The passenger lent his good trousers to a survivor on the crossing. His students are coming down to bow to him.
+- The men have carried the chair through wet paint. Its underside bears the mark of a house the passenger swore to burn on sight.
+
+## The fee boat comes alongside as a sailor hands {name} an axe. He wants a straight cut through a pole rising out of the hatch. A woman below is pushing it up as hard as she can.
+- Safe Conduct counted one mast on departure. A second now would eat up the crew's pay for the crossing.
+- The pole props up a deck buckling under welcome gifts. The sailor wants to cut it short enough to get a wedge on top.
+
+## An exile asks {name} to take the end of a long sash up the beach. A boat from Spare Rock waits to see if anyone ashore takes the other end. The cloth is coming apart in the wash.
+- His family promised to take him home when he could pay for the silk he ruined. The last yard is woven from his own hair.
+- The sash ties him to a second exile under the boat. Only one name is on the pardon and the guards have started to pull.
 
 # The road
 
@@ -564,6 +792,58 @@ Each matter gives the game master a choice of two things that may lie behind it.
 - The owner locked a captured Open Hands sailor inside and paint is coming off the prisoner's sleeves.
 - Moonlight comes through a palm cut into the sail by a crew tired of carrying treasure for a single copper each.
 
+## On the thirtieth still morning a laundress asks {name} to buy the captain's shirt for five copper before he wakes. The cook has a pan under it. A single drop swells at the cuff.
+- The captain has been collecting a fee on every drop wrung out for the crew. The laundress wants him to pay for a drink of his own sweat.
+- A drop from that cuff killed a rat yesterday. The cook needs a witness when he tests the captain's private water jar.
+
+## A pilot stops singing halfway through a turn and points at {name} to supply a rhyme for sand. A black rock slips past close enough to touch. The crew are already pulling two ways.
+- The next mark is a hand cut into the rock. A rival pilot has chiselled off the fingers and left a fist.
+- The pilot is choking on a fish bone. The rhyme is land and he is trying to point out a beach close enough to run aground on.
+
+## Between the two southern roads a letter basket sails into reach. A man offers {name} a gold ring to miss it. His wife is at the bow with a long pole and a much better view.
+- He sent himself a love letter to make her jealous. He has just recognised the landlord's kiss on the lid.
+- The basket carries the ring's other half. His wife has spent years paying a man on the homeward road to keep her first husband alive.
+
+## A loose end of rope stands straight up in the water. A deck hand shoves a knife at {name} and points to the rail bending down. A voice from the water begs for one more pull.
+- A diver has found the strip of green water round a downrush. His rope is the only guide through.
+- A man cut loose from a wreck tied himself to the first line he saw. The wreck is still chained to his leg.
+
+## A steward brings {name} a hollow wooden belly and asks how much food a man could hide in it. The fattest passenger is about to be put over the side in a tub for eating the winter stores.
+- The passenger eats through a hole in his throat. The wooden belly is his bowl and it holds less than a cup.
+- The belly fits over a hole in the storeroom wall. The steward's tame monkey is asleep inside with both cheeks full.
+
+## A yellow escort demands a second fee halfway home. The captain offers {name} the use of his spyglass to count the masts on the horizon before he pays. The escort has a torch at the ready.
+- The first escort sold its flag to a fishing crew. The real guards burn a tuft of hair from each masthead to seal the bargain.
+- There is only one mast out there. A line of mirrors on little floats makes a fleet and the torch sends the order to close in.
+
+## A passenger in gold cloth offers {name} a sleeve to hang over the stern. All along the rail sailors are tearing bright things off their coats. A great fan of colour spreads behind the boat.
+- A courting sea bird has taken the ship for a rival. A flash of gold low on the water will bring its beak down there.
+- Sunlight on a slick of Red Shoal oil has given away a boat lying low in the wake. The passenger wants to signal it while the crew hide.
+
+## A whisper from the Chasm of Echoes names a price for {name}'s head. The man at the steering oar asks for a louder price for his own before the next stroke comes back. He looks close to tears.
+- The crew behind have orders to take the dearer prisoner alive. The steersman's sister is aboard with money for his release.
+- He has boasted for years of the sum on his head. His old crew are holding a sale of carved figureheads and his has drawn no bid.
+
+## A seam in the sail starts whistling through its teeth. A Sister of Rain asks {name} to bite the thread while she ties a knot. The captain orders her to let the whole seam go before the rocks close in.
+- The seam holds a day's wind blowing straight at the rocks. The sister can turn it with the knot if she has someone to hold fast.
+- The thread runs through the captain's coat. One good gust will take him aloft. The sister saw him sew it there after he read a letter from home.
+
+## The lead comes back coated in flour. A baker asks {name} for a taste before the pilot turns the boat. A pale bank is rising ahead and the galley floor is thick with flour too.
+- A bread ship went down on the bank this morning. The baker knows where a man can breathe inside the cargo.
+- The cook greased the lead with dough to get a turn towards home. The pale bank is the belly of a sleeping beast.
+
+## A little red boat draws level and its rower asks {name} to count his strokes aloud. On the tenth a crack runs up the ship's steering oar. The rower lifts both hands clear of the water.
+- He saw a saw cut open a little with each pull. The man who made it is standing by with a spare oar at a desperate price.
+- He learnt a stroke that splits wood at a distance. The count tells his partner under the hull when to set the wedge.
+
+## Two enemy captains have tied their boats stern to stern. A swimmer brings {name} both ends of a tow line and begs for a direction before the men on deck see each other's flags through the mist.
+- The captains are brothers taking their mother home. She made them promise that neither would go first into the harbour.
+- One boat is full of fever cases. The other has orders to tow it clear of the road and sink it with the crew aboard.
+
+## A burial sail bumps the hull from ahead for the third time. The dead man's bowl mate asks {name} to take the last stitch out before the crew see his face again. One eye shows through the cloth.
+- The current has brought the wrong body back. The man they meant to bury is sitting up in the sail still on deck.
+- The mate ran a long thread from the sail to his own sleeve and has been hauling his friend back every time he loses heart.
+
 # The wild
 
 ## Far out in the calms a single patch of rain moves round a boat in a circle. {who} offers {name} half the catch to hold a copper basin overhead and wade round the reef after it. Lightning has punched neat holes in the other basins and the boat has been dry for days.
@@ -757,3 +1037,43 @@ Each matter gives the game master a choice of two things that may lie behind it.
 ## On a lonely beach below a hill of shells a woman is burying a boat one basket of sand at a time. {who} offers {name} the anchor to help finish before the moon comes up. The boat could carry everyone home and a dark line of water is creeping up the far side of the hill.
 - The woman has seen a leviathan pass here before. A buried boat can survive the pull if the crew climbs high enough.
 - A Castaway stole the boat from Spare Rock and hopes to hide it from the owners coming over the hill at moonrise.
+
+## On a bare reef {who} asks {name} to stand stock still while a sheet of spotted skin creeps over both pairs of feet. A long shadow circles above and the skin is warm.
+- A flat fish hides anything it covers from the hunting birds. It wants the little crabs stirred up by frightened feet.
+- The skin belongs to a ray that folds round its prey. The shadow is a fisher's kite with a hook ready to lift the lot.
+
+## A limping gatherer offers {name} a string of pearls to step in the next wet footprint across a spit. Each print has a red dot in the heel. The tide will cover the trail in minutes.
+- A buried spine springs up once and stays down. The gatherer needs a safe path back for a friend too heavy to carry.
+- The marks are drops of blood from a beast walking backwards. Its open mouth is buried at the end of the trail.
+
+## A camper hands {name} one end of a sleeping mat and shouts to pull. Half the beach has fallen away and the other end goes into a hole full of angry voices.
+- A whole party took shelter under the mat when the sand went. They can climb it if someone holds the edge.
+- The mat belongs to a storm that has come to collect. Every voice is the same debtor at a different age begging to be let go.
+
+## A woman with cracked lips turns a fish inside out and asks {name} to hold it open under a trickle of salt water. She has a cup ready under the tail and a dog is trying to nose her aside.
+- The fish drinks salt and weeps fresh water. Its eyes are still on the beach in a gull's beak.
+- A tiny spring comes up through the sand under the tail. The woman wants a witness to her miracle before she sells the fish.
+
+## An egg hunter asks {name} to sit on a warm stone while he gets a rope. A crack sounds from the seat of his trousers and something inside them peeps.
+- He has sewn a pocket into each leg to hatch gulls on long walks. The mother is coming back for the egg under the stone.
+- The stone is an egg laid by a cliff bird. The hunter has a whistle in his pocket and wants the mother down low enough to rope.
+
+## A glass gatherer holds out a hammer to {name}. Lightning has joined his shadow to a sheet of black glass. He wants the head knocked off it before the clouds come round again.
+- The glass keeps the last thing it saw. A second flash will put the man himself inside beside the flat black shape.
+- He stood over a murdered partner when the flash came. The outline of the knife shows plainly in the shadow's hand.
+
+## A woman stranded on a rock begs {name} to row past without waving. On the next rock a man made of old clothes waves both sleeves. A real boat has just turned towards him.
+- She has waited a year for company. The figure draws boats onto a ledge where they can land easily and never get off.
+- She escaped the men in the boat at dawn. The coat on the figure belongs to the one who went overboard trying to stop her.
+
+## A Wake Rider hands {name} a spoon to scrape amber from a floating log. He wants just enough taken off to let one end rise. A thin stream of bubbles escapes from under it.
+- A second rider has a foot caught in the fork. The first has been selling air to him through a reed and his money has run out.
+- The log is a whale's old harpoon. Its heavy end points straight down at a line of winter wrecks and the rider wants a bearing.
+
+## A hungry pilgrim asks {name} to finish a bowl of rice on a rock before the gulls get to it. He has tied his hands together and the grains are moving about in the bowl.
+- He promised to feed a traveller every day he went without food. The last traveller left a little live shrimp under the rice for him.
+- The rice covers the bait in a spring trap. The pilgrim has already spent a day trying to get his own hands out.
+
+## A brown eye opens in the bottom of a pool and {who} asks {name} to shade it with a coat. A line of red floats goes under one by one out at sea.
+- The eye belongs to a great ray. Each time it blinks the net tightens on a diver working underneath.
+- The pool is a lens over a lookout's shaft. The men below will cut the floats loose and let a stolen pearl bed sink as soon as it goes dark.

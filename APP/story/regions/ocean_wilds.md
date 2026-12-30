@@ -224,3 +224,87 @@ Live: Fill skins at the cliff seep, eat winkles and bed down on the top landing.
 - The Resting Hollow: Air trapped under an overhang tastes of smoke from a charcoal fire.
 - The Silver Trail: A dropped purse has drawn half the divers away from the steps.
 - The Last Dry Landing: The apprentice offers double wages for help finishing his master's order before the fleet arrives.
+
+## The Sweet Mud Fans
+Sweetwater | water | 1 | round the foot of the black cliffs with a pole and a shallow boat
+See: Fingers of pale mud spread out into the bay. Cows stand belly deep half a mile from land drinking the sea. A man on a raft keeps asking them to move over.
+Said: A pipe broke under the cliff years ago. The Well House will pay for the leak to be stopped. The people who grow rice in the mud say the water ran sweet long before anyone had a pipe.
+Live: Skim the fresh water before the tide stirs it. Dig little white clams with a toe and sleep up on the rafts. A bundle of rice shoots buys a dry blanket.
+- The Cowman's Spring: A jet lifts a cow's belly just enough to make her look round each time it comes.
+- The Pipe Prints: Perfect circles in the mud lead to a potter stamping them out with a jar. The Well House pays him by the length he traces.
+- The Floating Threshing Floor: A boat powerfully built for war goes round and round under a load of dancing farmers.
+- The Bitten Cup: A cup with a mouthful missing hangs by a string. Water taken here sets hard in the teeth.
+- Six Inches of Empire: A tax collector has planted a flag on the only bit of dry land. The pole is sinking faster than he can haul it up.
+- The Eel Furrows: Silver eels follow the plough for worms. A girl with a bent spoon gets one in the basket at every turn.
+- A Fence for Water: A wall of waxed cloth keeps the tide out of a little field. A pair of hands presses through it from the salt side.
+- The Borrowed Flood: A farmer is rolling up his whole crop on a reed mat before the owner of the mud gets back.
+
+## The Timber Turn
+Old Hulls | sea | 2 | by letting a loose chip show the way out of the yards
+See: A slow wheel of wood turns in the open sea. On the outside loose spars roll underfoot. In the middle a man walks on solid boards pushing a barrow full of nails.
+Said: The Yard Moot throws away every piece that cries out under the saw. A builder here has put up a fine hall out of the pieces. At night the neighbours can hear people inside voting on where to sail.
+Live: Water collects in the hollows of old boats. Split soft wood for fat white grubs or trade nails for smoked fish. Tie a bed to two beams that turn together.
+- The Barrow Road: Iron nail heads stand up through the boards in two straight rows. The wheels fit between them nicely. Feet have a harder time.
+- The Hall of Loose Ends: Each time the vote goes against the builder another plank works free and sets off on its own.
+- The Pitch Mirror: A pool of black pitch shows the underside of the raft. A man down there is trying to read the name off a beam.
+- The Merry Capstan: Four old hands walk round it singing for the pleasure of it. Far out on the rim a whole tree comes up by the roots.
+- The Woodpecker's Anvil: A red bird has beaten a gold tack flat enough to cover its nest. It drives off thieves with a second tack.
+- The Cook's Gap: Soup costs a copper on the near side and nothing on the far side. The cook pulls the gap wider with his foot.
+- The Yard of Widows: A dozen women have each found a piece of the same cabin. All were promised the bed.
+- A Rudder for the Wheel: A master has lashed himself to a steering oar. The whole turn has moved a hand's breadth against the current since breakfast.
+
+## The Crumbling Classrooms
+Chalk Isle | height | 3 | up the pale slope behind the last place a school boat can lie
+See: Great white steps climb the hill. Half a lesson stands on the wall of each step. The other half lies face down on the step below. A crack runs up between the feet of a teacher still writing.
+Said: The Ash School pays well for a pair of lines that fit. Someone fitted a fall to a lesson on light feet and walked straight up the cliff. His friends are taking up a collection to get him down.
+Live: Catch rain in the deep strokes of the writing. Roast pigeons over dry grass and bed down on the dark rock that shows through under the chalk.
+- The Wrong Way Up: A man clings by his toes to the underside of a ledge. He will pay for a line of writing to be turned over.
+- The Pigeon Posture: Birds on one ledge stand with wings spread exactly like the drawing behind them. A pupil copying the birds lifts off the ground each time a hawk goes by.
+- The White Cough: A cloud of chalk boils out of a hole. Voices inside ask for a wet sack to breathe through.
+- The Pearl Crack: Fees dropped from the high seats roll down here. A sharp little sword comes feeling along the crack after each one.
+- The Rainswept Proof: Last night's rain washed the proud letters off a boast. Beneath it a shaky hand gives the names of the pupils who died trying.
+- The Moving Bench: A slab with seats cut in it slides a little further downhill at every clap from the class.
+- The Long Division: Two brothers are sawing a lesson in half for a sick parent who can only afford the cure for one leg.
+- The Bare Patch of Sky: From one hollow a line of holes through the hill lets a watcher see a star at noon. The star gets bigger as the hill settles.
+
+## The White Rookeries
+Spare Rock | stone | 2 | past the egg ledges with a pot over the head
+See: Gulls rise off a row of black teeth and leave them white. Men with scrapers work down the faces on ropes. The boat beneath them has a green garden growing out of a single sack of dirt.
+Said: Many Roofs pays better for a boat of bird muck than for a boat of eggs. The Castaways are split over which to gather. The cook would like the sacks marked more clearly.
+Live: Bring water from camp in stoppered gourds. Boil the eggs well away from the scrapers. Sleep under a boat pulled high and sell the white crust by dry weight.
+- The Hatchet Perch: A gull drops stolen tools on shellfish to break them open. A man with a fine new axe is trying to teach it to miss.
+- The Blind Descent: A scraper has drawn eyes on the back of his hat. The birds have learnt to come straight at his face.
+- The Green Sack: A vine runs out of the sack into a crack in the boat. A ripe melon on the other side keeps the sea out.
+- The Yolk Steps: Broken eggs have set in the sun like yellow glass. The tracks of a barefoot thief end in a long smear.
+- The Kindly Umbrella: An exile offers shelter under a wing of sail. He tells a year of his life for each drop that hits it.
+- The Salt Lick for Birds: White birds go in and pink ones come out. The pool will dye a wedding sail for the price of getting it past them.
+- The Nest of Good Hair: A gull sits on a fine black wig. From down the cliff comes the voice of a barber offering free shaves for life.
+- The Vote on the Wind: Two cooks hold up pans of food. Every bird that lands counts for a vote and one pan is full of glue.
+
+## The Feast Below the Horns
+Hook Roads | sea | 4 | down a lifting rope where the water turns greasy under the wooden horns
+See: A dead whale hangs halfway to the bottom on a tangle of lines. White fish go in through the mouth and come out pink at the gills. Lamps move about inside the rib cage.
+Said: A ship went down under the whale. The Deep Hooks have promised the families first pick of what comes up. A woman from Breastbone has paid for the ribs and insists that anything inside them came with the beast.
+Live: Take air down in a bell and fresh water in skins. Fish with a hook held out at arm's length. Sleep in turns on the lifting boat while somebody watches the lines.
+- The Pink Run: Fish burst from the gills hard enough to knock a mask off. One in every dozen has a little silver coin in its mouth.
+- The Oil Ceiling: Under the slick a lamp burns upside down. A diver warms his hands at it and keeps his hair well clear.
+- The Jaw Winch: A cable round a back tooth hauls the wreck a little higher with every bite the dead whale takes.
+- Supper Inside the Ribs: A woman in a bubble packs bowls in straw. She has set a place for her husband and the spoon keeps moving.
+- The Red Orchard Below: A forest of red worms grows on a fallen strip of meat. Their tips follow the beat of the nearest heart.
+- The Door in the Flank: A cabin door opens out of the flesh. A tenant from Sternfield has come all this way to ask who took his room.
+- The Soft Rung: A white shark lies along the lifting ladder with its mouth open. Little fish keep its teeth clean and the ladder clear of fingers.
+- The Price of a Rib: A Bone Cutter has sawn halfway through the arch that holds the whale up. His lamp shows a second set of cuts coming from inside the bone.
+
+## The Week of Two Noons
+Far Tooth | sea | 5 | across the wake when the same patch of sun comes down on the bow twice
+See: On one side of a line of foam men walk dry shod between pools. On the other the same men dive from a cliff into deep water. A red outrigger lies in pieces on both sides.
+Said: After a leviathan passes the tide comes twice at noon. The Wake Riders reckon a good hand can go out with one tide and come home with the other. This week a whole crew came home to find their own funeral half over.
+Live: Keep water sealed against the salt that gets into wells. Eat the fish left high on the rock at the first noon. Lash the boat well above the second wet line before sleeping.
+- The First Funeral: A widow offers a bowl of mourning rice to each of her husbands. One knows who cooked it. The other knows who paid.
+- The Amber Leap: A lump of amber rolls off a cliff twice a day. The man who caught it yesterday falls with it each time and gets one more shout for help.
+- The Unfaithful Ward: A painted circle bars the way out of a pool. Outside it hungry beasts wait for the painter to finish rubbing out his name.
+- The Long Scar Seen Sideways: A white ridge runs to the edge of sight. It takes a watch to see that the whole ridge is turning over.
+- The Dry Oars: Oars stand upright in bare sand and pull together. A boat far overhead jerks ahead with each stroke.
+- The Second Breakfast Fire: A cook from the broken outrigger has everyone's memories of home. He is making the meal each of them misses most and begging for someone to tell him what he likes.
+- The Hill of Loose Water: A hill rises without wind. At the top a school of whales breaks the surface and flees downhill towards the boats.
+- The End of the Week: A line of ordinary wet sand moves out from shore. Behind it only one set of footprints comes out of each pair.

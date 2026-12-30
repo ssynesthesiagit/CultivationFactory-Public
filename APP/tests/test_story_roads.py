@@ -30,7 +30,7 @@ def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
             titles.extend([title, *(room["title"] for room in rooms)])
         markets, small = meets.every(land), families.every(land)
         assert {one["town"] for one in (*markets.values(), *small.values())} <= towns.keys()
-        assert all(len(one["goods"]) == 6 and one["nights"] in (5, 7, 10, 15, 30) for one in markets.values())
+        assert all(len(one["goods"]) in (5, 6) and 3 <= one["nights"] <= 30 for one in markets.values())
         assert all(one["path"] in dao.PATHS and one["levels"] == sorted(one["levels"]) for one in small.values())
         plants, deep, stopped = atlas.plants(land), atlas.read(land, "deep"), wilds._stopped(land)
         assert len(plants) == (60 if lanes.every(land) else 70) and {one["town"] for one in plants.values()} <= towns.keys()

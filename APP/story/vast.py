@@ -107,9 +107,9 @@ def here(scene):
 
 
 def _known(scene, one):
-    if ages.known(scene.actor, one["land"], one["age"]):
+    if ages.every(one["land"])[one["age"]]["last"] == one["title"] and ages.known(scene.actor, one["land"], one["age"]):
         return range(len(one["entries"]))
-    return scene.actor["data"].get("stones", {}).get(one["land"], {}).get(one["age"], {}).get("ways", [])
+    return scene.actor["data"].get("stones", {}).get(one["land"], {}).get(one["age"], {}).get("trails", {}).get(one["title"], [])
 
 
 def _hint(scene, one):
@@ -125,7 +125,7 @@ def hears(scene, prose):
             if gate is None and _known(scene, one):
                 continue
             for hero in scene.living:
-                ages.trace(hero, one["land"], one["age"], _hint(scene, one) if gate is None else gate)
+                ages.trace(hero, one["land"], one["age"], one["title"], _hint(scene, one) if gate is None else gate)
 
 
 def _state(world, one):

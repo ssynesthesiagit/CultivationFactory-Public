@@ -1,5 +1,5 @@
 import pytest
-from story import ages, atlas, country, gm, lanes, mortal, sect, standing, tangles, trial, vast, veins, walking, wilds
+from story import ages, atlas, country, gm, lanes, mortal, sect, standing, tangles, trial, vast, veins, walkers, walking, wilds
 
 from tests.story_play import QI, disciple, play, vow
 
@@ -56,6 +56,7 @@ def test_a_guest_has_one_hearth_and_a_song_home(play, monkeypatch):
     assert go("High Pot")["place"]["name"] == "Thread Market"
     seen = play.act(who, "The guide shakes her head.", "TIME | 1 minute", kind="walk", text="north 1 0")
     assert seen["place"]["name"] == "Thread Market" and not seen["country"]["around"]
+    monkeypatch.setattr(walkers, "road", lambda *_: "")  # somebody really walks this stretch
     for town in ("Reed Bend", "Thread Market"):
         assert go(town)["stays"]
         seen = play.act(who, "SAFE", "Dry feet.", "TIME | 1 minute", text="I follow the last line of the song.")
@@ -74,7 +75,7 @@ def test_above_the_flood_line_a_bed_and_an_old_mark(play, monkeypatch):
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
     who, world = disciple(play, land="jungle", coin=40000)
     assert len(country.kinds("jungle")) == 24 and len(ages.every("jungle")) == 7
-    assert all(ages.every("jungle")[place["age"]]["last"] == title for title, place in vast.every("jungle").items())
+    assert all(age["last"] in vast.every("jungle") for age in ages.every("jungle").values())
     with world.saving():
         world.seed, world.country = 13, {}
         world.set("country seed", world.seed)

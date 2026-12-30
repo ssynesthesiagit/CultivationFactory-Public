@@ -540,3 +540,183 @@ Ends:
 - The herd goes first. | Pull Davi off and beat the drum before the far side clears. | Most of the cows reach dry ground. The people on both banks have spent a year bringing the dead out of the ford. | Muni gives up half the herd to support the survivors.
 - A new bank goes round them. | Bring every digger to cut a second channel. Leave the call going till the far bank can answer for itself. | The herd stands on firm mud long enough for help to come. The new stream takes the best grazing and the families sell their cows. | Buyers drive the herd east to feed the forts.
 - The last bucket tips. | Leave the note to the frogs. | The pasture has a thousand calves without mothers. The reed shop serves soup to the people who still come in carrying buckets. | A thirsty herd comes down the next river at the sound of a flute.
+
+## In Front of the Elephant
+Ground: j g = | Level: 4 9 | Days: 19
+Seats: ash stride grass, flood log comb, green bunch terraces, funeral clay cut, treaty drum nursery, hide boat shallows
+Seen: Tell a lie in front of the grey elephant they call the old cow and she puts you on her back. She lets you down when you tell the truth. The banks used her to settle little quarrels over grazing till the day the new dam broke. Asked who gave the order to cut it, the chief of {house} said "I did." Up he went. Six hundred people have made the same confession since. All six hundred sit behind him on a back that now runs the length of the river bend. The cow is walking towards the next dam. The men who tried to turn her lie flat in the grass.
+Truth A: Nobody cut the dam. The elephants took back their own timber. The old bargain gave the herd a strip of grass for every log pulled out of the river. Where the bank had no grass left the handlers promised to give the log back on demand. The cow pulled the first one out when the calves came looking for food. The people up on her back all drew lots to take the blame. A herd that kills a man here is put to the spear. The chief has been feeding that herd out of his hands for forty years.
+Truth B: The chief gave the order on the far bank. The grey cow hears two questions at once and lifts a speaker for a lie in either answer. The two banks used to put a judge on either side and ask together. A drummer has been standing behind the other ear asking each speaker who will pay for the drowned farms. Each speaker has to answer "I will" to the beat before speaking to the judge. Nobody on the cow has a copper left. The drummer has bought the rights to every strip the river leaves bare while the owners are away.
+Truth C: The cow picks up anyone who tells a lie about the dead. The men mourned at the broken dam are alive on rafts under the floor of the next one. They cut the first dam themselves to float the rafts out of a dry channel. They are carrying the ash jars of a whole bank away from ground that has begun to send its dead home hungry. The cow can smell the jars. Every confession begins with the names of the men who died.
+People:
+### Tiru Van
+chief of the lower bank | grass | 13 chakra | he, 64
+Wants: The spear party sent home before the herd arrives. Knows: The cow will step over a sleeping handler. Hides: He paid the first ten speakers with his own grazing rights. Says to a stranger: "Sleep across the path. I'll sing to you." If pressed: He throws down the bag of lots.
+### Manda Kel
+keeper of the dam | comb | 12 body | she, 46
+Wants: A name to give the widows before the next flood. Knows: In which direction a wet log slides out. Hides: She took the night crew off to shore up her kitchen. Says to a stranger: "My stove seats sixty. You can sleep there." If pressed: She will spear the cow to save the dam.
+### Jasu Mir
+seller of green fruit | terraces | 0 none | he, 35
+Wants: Two days to bring in fodder from the hills. Knows: How many mouths are coming behind the cow. Hides: He has let his best fruit ripen for beer. Says to a stranger: "She'll take it if you peel it." If pressed: He tips a whole vat into the path.
+### Rini Kad
+washer of bones | cut | 0 none | she, 59
+Wants: Something of each lost man to show the elephants. Knows: The smell of a jar lifted after burial. Hides: She filled seven empty jars with hearth ash to get the mourners home. Says to a stranger: "Hold this while I wash my hands again." If pressed: She knocks the bottoms out in order.
+### Balu Jen
+judge with the small drum | nursery | 6 chakra | he, 31
+Wants: A seat among the great callers. Knows: The two questions at every hearing. Hides: He practises throwing his voice from bank to bank during funerals. Says to a stranger: "Say it into my good ear." If pressed: He calls a hearing with nobody in sight.
+### Heti Sol
+raft hand | shallows | 2 body | she, 22
+Wants: A clear passage under the dam. Knows: How to ride a log through the teeth. Hides: She sold the same escape to men on both banks. Says to a stranger: "Cling to the end with the leaves." If pressed: She goes first with a lamp in her teeth.
+Strands:
+- grass | A shower of little sticks falls off the cow. | A: Every lot says to take the blame for a grey hide. B: A second question is cut under each name. C: Each stick bears the mark of a boat still in service. | comb, nursery
+- comb | One log sticks out a long way. | A: A trunk has twisted it free from the dry side. B: The chief's own axe stands in it on the far bank. C: Inside the cut a raft rope leads upstream. | shallows, terraces
+- terraces | The calves put their feet on a row of stumps. | A: Each stump marks a strip owed to the herd. B: The drummer has cut a buyer's mark on each. C: Mud from the calves' feet holds pieces of burial clay. | cut, grass
+- cut | The washer tries a confession without the names. | A: The cow lifts her till she mentions a trunk. B: A voice at the other ear asks who pays. C: The cow leaves her standing till she names the dead. | nursery, shallows
+- nursery | Two drums face opposite banks. | A: Inside one lies a promise to return timber on demand. B: A speaking reed leads from the judge's seat to the far ear. C: A call from under the dam gives the missing men's answer. | terraces, comb
+- shallows | A raft pole comes up through a seam. | A: It pushes out a tuft of grey hair caught deep in the joint. B: The blade carries the chief's order across the water in his own cuts. C: A lost man lifts it to clear a space for jars. | grass, cut
+Clock:
+- 2 | The people on top eat a whole cutting of fruit. | price bread 2
+- 3 | The cow puts a foot on each side of the crossing. | shut
+- 4 | The spear party catches the fruit seller trying to wet the bowstrings. | dead Jasu Mir
+- 4 | The herd comes down through the planted banks. | empty 2
+- 6 | The dam breaks under the weight of people jumping down. | empty 4
+Ends:
+- Down one at a time. | Give the herd your own purchase of grazing, ask at both ears or bring up the living. Stand surety for the drowned farms so the speakers can come down without a fight. | Both dams hold. Half your harvest goes to the other bank. The cow tries only quarrels over fruit. | She has picked up a man who says he owns the river.
+- The long court. | Feed the riders and teach the cow to turn along the high ground for a trail of beer. | A moving court hears every quarrel. The farms under the trail have gone to grass. | The court wants a bridge into the lands of {foe}.
+- Spear law. | Clear a landing for the riders and give the dam keeper a shot at the cow. | The wall stands. Men drag the logs by hand and drown by the dozen. | A calf comes out of the trees carrying a judge.
+- All together. | Let the herd reach the dam with the riders still aboard. | Two bends are one lake. A crowd still stands on the bank each day calling names. | A raft comes in with six hundred meals laid out.
+
+## Salt for the Other Bank
+Ground: = j | Level: 8 14 | Days: 24
+Seats: salt bark galleries, sour lime refuge, millet braid village, hide boat shallows, guest cord walk, third night lodge
+Seen: The salt from the white trees makes you taste what the person opposite you is eating. The two banks hold a feast each year. Every rich household sits down across a narrow table from a poor one. This year the rich have been eating boiled millet for nine days. Across the table the hungry have tasted roast duck till they weep at the sight of a feather. Nobody can get up. A boatman who pulled his wife away fell dead beside her. At {walk} the head of {house} has sent for bigger ducks. A mile of tables still runs out of sight round the bend.
+Truth A: The salt joins the two mouths till both swallow the same thing at once. Tear a pair apart and both choke. Even a helper who touches a mouth can choke with them. The first feast ended with a lime passed down the middle and cut in half for each pair. A lodge cook left it off this year. He needs the guests to stay till the third night after the grain boats arrive. His fighters are eating their way out of a hunger that grows with each meal. As long as they taste plain millet they can put the spoon down. The boats are a week late.
+Truth B: The salt joins whoever sits opposite along the whole length of the root it grew on. Everyone on one side is eating for a single old woman at the head. She sits opposite a hungry root in a pot. The growers used to give the root a meal at the end of the feast and plant it back. The buyer who owns the grove has cut the root into lengths for sale. One piece went in every duck to keep it sweet on the road. The woman can feel the knife go in at every carving.
+Truth C: The diners are free to go as soon as the two hosts trade places. The rich host died at the first bite. His people have kept him upright by passing a pole through the back of his chair. The poor host knows it. She has spent nine days bargaining for the dead man's strip of salt bark. The man on the other end of the pole is his heir. All he has to do is sit down in the chair. He cannot bear the taste of plain millet. He grew up on the poor side.
+People:
+### Lali Pern
+host of the short benches | village | 0 none | she, 54
+Wants: A strip of bark for every kitchen on her bank. Knows: Who has missed a swallow. Hides: She chose her guests for the strength of their teeth. Says to a stranger: "Sit sideways if you must sit." If pressed: She slides a letter under a plate to the other side.
+### Devan Sur
+son of the long bench | walk | 17 body | he, 38
+Wants: His father carried out in honour. Knows: What a guest must do to take a host's place. Hides: He was born in a grain shed and adopted at sixteen. Says to a stranger: "Don't call me by that name here." If pressed: He will kill to keep the serving hands from opening the screens.
+### Pili Kesh
+cook for the fighters | lodge | 16 chakra | he, 42
+Wants: A meal his men can leave unfinished. Knows: How to make a man put his spoon down by touching his elbow. Hides: He has been eating the scraps off his men's plates at night. Says to a stranger: "Watch my hand. Slap it hard." If pressed: He lets you lead a fighter away from the table by inches.
+### Yani Tar
+seller of cut limes | refuge | 0 none | she, 24
+Wants: Her place back at the end of the feast. Knows: The order of the dishes for twenty years. Hides: She has slipped a pip into every guest's pocket for luck. Says to a stranger: "There's a tree in your coat." If pressed: She finds a willing pair for a trial.
+### Keshu Dey
+buyer of living bark | galleries | 7 spirit | he, 60
+Wants: His buyers through the cord with their bundles. Knows: How much root a tree can lose. Hides: He sold the right to strip both sides this season. Says to a stranger: "The tree gets a rest next year." If pressed: He cuts a strip off his walking stick and chews it.
+### Saru Lim
+eldest guest | shallows | 3 chakra | she, 82
+Wants: To get to the boat where her husband is waiting. Knows: Who first sat each host down. Hides: She has been passing her food to a dog under the table. Says to a stranger: "He's a good dog. He likes everything." If pressed: She pulls the cloth up.
+Strands:
+- galleries | A strip curls in the buyer's mouth. | A: It lets go as he and his clerk swallow together. B: The eldest guest cries out at the bite half a mile away. C: Two men trading places at the head free a whole bench of cutters. | refuge, walk
+- refuge | A pair take half a lime apiece. | A: Both can rise after the same sour swallow. B: A pot at the head shudders and spits two pips. C: They taste the dead host's last mouthful as his chair shifts. | village, shallows
+- village | A guest has scratched each course into the bench. | A: The last mark from every earlier year is a split fruit. B: The cuts run into a live root down the middle. C: Two arrows cross under the places of honour. | lodge, galleries
+- shallows | The dog is licking a pot. | A: The woman can lift a foot each time they swallow together. B: A cut root inside licks him back through the holes where pieces were taken. C: The dog pulls a pole and the far host nods with it. | walk, lodge
+- walk | A servant takes a duck behind the screens. | A: The cook cuts a slice of lime out of its bill. B: Inside is a white root that fits the pot exactly. C: Flies settle on the host's open eyes. | galleries, village
+- lodge | The fighters leave a little grain on each plate. | A: A note under one promises the cook limes when the grain comes. B: The grains form a trail of shoots back to the eldest guest. C: The heir tries a spoonful and brings it up before he can sit. | shallows, refuge
+Clock:
+- 3 | The hunters buy every grain they can get for bait. | price rice 2
+- 4 | The fighters bar the path to the last duck pond. | shut
+- 5 | The eldest guest dies trying to turn her chair towards the boats. | dead Saru Lim
+- 5 | A row of fat lamps goes over in a struggle for bones. | burnt lodge
+- 7 | The table breaks in the middle. The survivors blame the opposite bank. | war
+Ends:
+- A meal in common. | Share the limes, buy back every bit of root or put the heir in the chair and trade places. Take the fighters to your table and feed them through a lean season. | Both banks serve the same stew. Your friends lock the pantry when your guests arrive. | A fighter leaves half a bowl untouched and asks to open a school.
+- A seat for life. | Keep the bond and organise a service of boats with fresh food from both banks. | The benches rule the valley. A cook can have a law passed between courses. | A tax on ducks brings an armed delegation downriver.
+- Cut the table. | Break the bond by force at the rich end under cover of the screens and carry away whoever can still move. | The buyers have the grove. The poor bank eats plain grain facing a row of empty chairs. | The heirs want to put names to the men behind the screens.
+- The broken feast. | Let the food give out. | At every crossing a man makes you eat a pinch of salt facing him before you may pass. | A passenger tastes the supper of a chief long dead.
+
+## The Small Voice
+Ground: j f h | Level: 1 6 | Days: 32
+Seats: burial root dispensary, canopy splice, guest cord walk, roof leaf quarry, shoulder bath, cliff wax shelves
+Seen: Anyone asking for adoption here must use the small voice of a child. The smaller the voice, the bigger the bed the family tree grows for the new member. A man who could hardly speak got a bed as wide as a field. He let the people burnt out of the high villages sleep on it. Last night the bed turned over. The man was asleep on the underside this morning with his cheek against the wood. Two hundred other sleepers fell to their deaths. The elders of {house} want the man to ask for a second bed under the first. He has opened his mouth. A little leaf sticks out.
+Truth A: The tree turns a bed over to give the sleeper a clean side. The old families put a mat under each sleeper and turn the mats themselves before dawn. The man sold the mats to buy wax to seal his throat. He wants to give the whole burnt district a roof in one breath. The leaf is a plug to keep him from swallowing the wax. His hosts know how to turn the mats. They will teach their own relations for nothing. Every other sleeper must pay for adoption first.
+Truth B: The man asked to be taken in by two households on opposite sides of a single tree. Each side has a right to his company every other night. The bed goes round by the shortest way. The hosts on the underside have gone home to the burnt clearings to look for their cattle. They left a leaf in his mouth with their half of his name written on it. A caller can speak for the absent family by reading it aloud. The man is afraid they will call him all the way to the clearings.
+Truth C: A bed grows towards the smallest voice it hears asking for room. A company of wax gatherers trapped under the bed has been calling through a hollow branch. Their voices reach the man through a leaf in his mouth. At night he falls asleep and the leaf slips out. The voices come from below again. The foreman has told the families that the whole company died in the fire. He is collecting the money for a funeral for every worker still tapping at the wood.
+People:
+### Oru Jat
+new member of the tree | splice | 0 none | he, 33
+Wants: The old people on the ground brought up first. Knows: Where the wood is thin enough to hear through. Hides: He could shout loud enough to clear a market before the fire. Says to a stranger: "Mm." If pressed: He draws a bed on your hand with a wet finger.
+### Nila Bor
+eldest of the upper house | dispensary | 9 chakra | she, 65
+Wants: A proper bowl for every claimant. Knows: How to get a tree to take back a bed. Hides: She keeps a spare bowl under her skirt for a man she turned away. Says to a stranger: "Try it smaller. I can still hear you." If pressed: She puts the bowl into your hands.
+### Bira Lom
+foreman of the wax crews | shelves | 10 body | he, 44
+Wants: The funeral money before the flowers wilt. Knows: The hollows under every great branch. Hides: He sent the crews out after the call to come down. Says to a stranger: "There was good light for an hour yet." If pressed: He will kill a climber for his rope.
+### Veni Jal
+maker of sleeping mats | quarry | 0 none | she, 48
+Wants: A dry place to stack a thousand mats. Knows: How to work on the underside by her toes. Hides: She bought used bedding for the price of a meal. Says to a stranger: "Feel that side. Still warm." If pressed: She lends a mat with loops for six pairs of feet.
+### Ranu Vik
+messenger of the lower house | walk | 3 spirit | he, 26
+Wants: A full count of his people before he takes the cord down. Knows: Each half of a house name. Hides: He answered for two families to get a double share of medicine. Says to a stranger: "Give me the end of it. I can do the rest." If pressed: He calls through the trunk.
+### Keli San
+washer of the fallen | bath | 0 none | she, 56
+Wants: Somebody to stay with her through the night shift. Knows: What the sleepers held on to. Hides: She has told the elders they all died asleep. Says to a stranger: "You take the hands." If pressed: She shows you the marks in the palms.
+Strands:
+- splice | A leaf moves against the man's lips. | A: Warm wax runs down the stalk. B: Half a name shows in the wet veins. C: Six different mouths are asking for a ladder. | shelves, walk
+- dispensary | A little bed turns in a fork. | A: A fresh mat stops it halfway round. B: It swings to whichever family calls the sleeper. C: A very small plea from below bends it down. | quarry, bath
+- walk | The cord goes round the trunk twice. | A: A mat seller's bill hangs where the names should be. B: The two halves of the man's name face opposite ways. C: A tug from inside the branch answers a roll of the missing. | bath, dispensary
+- quarry | A woman hangs by her toes turning mats. | A: The wood stops moving wherever she works. B: The lower mats still hold cattle ropes with two house marks. C: The mats quiver with the voices coming up the hollow stems. | splice, shelves
+- bath | The dead have green palms. | A: Each has a strip of dirty bedding leaf under the nails. B: Each has gripped a name cut into the lower face of the bed. C: Little holes in the leaves fit the wax crews' climbing spikes. | walk, quarry
+- shelves | A rope hangs into a burnt hollow. | A: The man traded all his mats for a thumb of throat wax here. B: On the end hangs a message asking the lower house to come home for its turn. C: A living climber fastens his own funeral wreath to it. | dispensary, splice
+Clock:
+- 4 | Families trade their bread for sound mats to sling under the branches. | price bread 2
+- 5 | The elders draw the guest cord tight across the climb. | shut
+- 6 | The foreman cuts the wrong rope in the dark. | dead Bira Lom
+- 8 | The bed sweeps a row of cooking fires into the dry leaves. | burnt quarry
+- 9 | The high folk go down to sleep on the burnt ground. | empty 3
+Ends:
+- A place on the floor. | Turn the mats, bring both houses round to one side or get the crews out. Ask in your own smallest voice for the survivors and accept a lifetime's share of their nursing. | Everyone sleeps low. The tree sends you a bowl wherever you go when somebody is sick. | A bowl arrives full of salt water from across the sea.
+- The high house. | Help the elders take back the great bed and grow small ones for those who can pay. | The upper house is rich. A town of people with sore throats lives underneath. | A singer offers to speak for the whole town.
+- Six loops apiece. | Lash the sleepers to the wood with the mat maker's loops and keep a crew to turn them. | The bed is a village on both sides. The washer has to go up for the dead. | One side has voted to cut itself free.
+- The long drop. | Let the fires reach the lower branches. | The burnt ground is crowded with people sleeping on their bellies with both hands spread. | A leaf comes up through a pillow asking for a place.
+
+## An Itch Between the Shoulders
+Ground: j = | Level: 16 22 | Days: 11
+Seats: serpent cup houses, shoulder bath, hide boat shallows, crocodile clay wall, lotus listening beds, forked rain watch
+Seen: Once a year the great river serpents rub against the red wall to get out of their old skins. This year the skins have gone on swimming. Each does exactly what its owner did a year ago. Last year the herd went up a flooded channel a mile wide. Today there are twelve villages growing millet in it. The first skin went through a hall full of reapers without slowing down. Forty died. At {bath} a Naga woman has been rubbing her back against a post till it bleeds. She says the herd will turn aside for her. She needs somebody to scratch a place she cannot reach. The hunt master of {house} has promised a boat to the first man to bring him her head.
+Truth A: Last year the woman led the herd away from a bank of bad water. She took her full serpent shape and turned them with a stroke of her tail. Her old skin is still on her back in a strip down the middle. Get it off whole and it will swim out ahead to make the turn again. The boat builders cut the rest off her while she slept. They have stretched it over the ribs of the boats now carrying the reapers to safety. She needs the strip wide enough to take those pieces back.
+Truth B: The skins copy the tracks cut in the clay by last year's scales. The woman put a line of hooks down her back to score a deeper track across the others. She meant to lead the skins into a lake where her people would have the hides for roofs. A builder has taken the scored clay in blocks to face a new wall round the millet. The hooks have caught under her scales. She needs them out to score a fresh way before the skins begin to circle the wall.
+Truth C: A skin swims the length of the meal its owner swallowed before shedding. Last year the herd swallowed great lengths of lotus stem to keep the flood from choking the beds. The woman taught them. She kept the last end of every stem under a scale on her back to pull out if a beast began to choke. The stems have grown through her hide. Each new yard of growth sends a skin another yard up the old channel. Cut too deep and the ends will slip away into the river and grow all summer.
+People:
+### Seli Vun
+Naga tender of the herd | bath | 26 chakra | she, 58
+Wants: A hand steady enough to work without looking away. Knows: Where a serpent feels a touch through a yard of hide. Hides: She took a boatload of silver to keep the herd upriver last year. Says to a stranger: "Use the spoon. My nails are gone." If pressed: She takes her long shape across the channel to buy an hour.
+### Karu Dev
+builder of flood boats | shallows | 24 body | he, 39
+Wants: A boat for every street before the next skin. Knows: Which way a cut will run under strain. Hides: His best boat has room for fifty and a booking for ninety. Says to a stranger: "You'll have to sit in the water." If pressed: He will kill to keep a single boat afloat.
+### Miri Pah
+captain of the reapers | wall | 5 body | she, 32
+Wants: Time to bring in the grain for {house}. Knows: The order in which the new wall went up. Hides: She told the reapers the first skin was a piece of cloth. Says to a stranger: "They'd have run before I could get the doors open." If pressed: She lends her crew for a breach.
+### Nalin Ro
+keeper of the long cups | houses | 9 spirit | he, 63
+Wants: The live herd kept clear of the hunters. Knows: How to tell a feeding stroke from a turn. Hides: He let the young serpents sleep under the reapers' hall. Says to a stranger: "The floor was warm on both sides." If pressed: He calls a cow to the steps.
+### Vela Kir
+lotus cutter | beds | 0 none | she, 47
+Wants: Her lake open to the flood again. Knows: How to stop cut stems taking root. Hides: She broke the first bank last year to save her crop. Says to a stranger: "Boil the ends before you throw them away." If pressed: She opens a lane through the flowers.
+### Danu Mot
+watcher of the old flood | watch | 0 none | he, 21
+Wants: His warning taken down from the list of bad jokes. Knows: Every turn the herd made last year. Hides: He copied the last mile from a boatman's song after falling asleep. Says to a stranger: "I can sing you where I woke up." If pressed: He climbs onto a skin to see the turn.
+Strands:
+- houses | A cow raises her nose to a cup. | A: She turns to follow a patch of hide on a passing boat. B: Her scales fit the shallow tracks in the steps. C: A stem runs out of her mouth all the way to the bath. | watch, bath
+- bath | The spoon catches between two scales. | A: A strip of dry skin lifts and makes a turning stroke. B: A hook comes out carrying red clay in its barb. C: Green sap fills the spoon and a skin stops for a breath. | shallows, beds
+- shallows | A boat bucks under the passengers. | A: Its sides strain towards the strip on the woman's back. B: A scored brick in the bow has drawn a skin after it. C: The skin below moves exactly as fast as a stem uncoils from the keel. | wall, houses
+- wall | A skin turns sharply at a dry corner. | A: A patch off the lead boat hangs on the corner. B: Deep scratches run round the corner from block to block. C: A fresh lotus shoot has just turned towards the light. | beds, watch
+- beds | A cutter drags a hooked pole through the flowers. | A: A missing tail piece twists out of a boat shed. B: The pole runs smoothly in a deep groove leading to the lake. C: Pinch a stem and a skin wrinkles to a stop. | bath, wall
+- watch | A strip of last year's flood marks hangs from the tower. | A: A long thin leader crosses the herd at the turn. B: The marks match the order of the blocks before the builders moved them. C: The watcher has tied a knot for every fathom swallowed. | houses, shallows
+Clock:
+- 1 | The buyers take the uncut crop for a handful of grain a field. | price rice 3
+- 2 | A hide stretches across both landings. | shut
+- 2 | The watcher goes under a moving fold. | dead Danu Mot
+- 3 | The hunters come for the herd and drive the live beasts inland. | beasts 2
+- 3 | The last skin brushes the millet flat all the way to {town}. | empty 5
+Ends:
+- A good scratch. | Get the strip back together, score a turn with the hooks or boil the severed ends. Put your fortune into boats for the people on the wrong side of the turn. | The villages stand. The builders own your boats for another ten years. The woman can sleep on her back. | Her first new scale shows the course of a river nobody knows.
+- A lake of hides. | Open the bank and tow the skins in with the whole fleet under oars. | Every roof sheds rain. The lotus cutters eat bought grain on credit. | A roof has begun to crawl towards the river.
+- Another flood. | Cut through the bank above the villages and carry the harvest away on the skins. | The reapers live on boats with grain to sell. The herd has lost its rubbing wall. | A great cow has chosen the side of a fort instead.
+- The old channel. | Leave the woman at the post and wait for the skins to pass. | Bare red clay runs through twelve fields of broken pots. The hunters sell seats on the wall. | A herd of men in stitched hides goes into the river to fetch the silver.

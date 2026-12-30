@@ -85,3 +85,87 @@ After: A hunter offers to walk ahead swinging a bell on a pole. She wants first 
 - A ball of wool full of trapped calls | A sealed clay jar. | The last buyer unwound enough to hear his own teacher.
 - A cat cub's first shed claw | A night on the outer fence. | Its mother comes back to smell the post each dawn.
 - A saddle that remembers the way to water | A live camel to try it on. | The last well it visited is now a salt pit.
+
+## The Cuff Introductions
+Eren | 5 | 1 6 | in the narrow lane between the locked rooms
+Keeper: Veyru Tal | His collar comes up to his eyes. | He wants to hire a better class of man to go home to his father for the feast.
+See: A coat comes round the corner walking by itself. At the knees a small woman looks out to see how the bidding goes. A buyer takes its arm and the two stroll off.
+Heard: Ask the pawnbroker with one fine sleeve for an introduction to the rest of the coat. He will chalk a price inside your cuff.
+Rules: Introduce yourself by what you wear. Speak a name kept here and the whole lane may hear what you left in your room.
+After: A little tailor runs after the coats taking orders for alterations. He carries a knife for the customers who want to be taller by a head.
+- A courier's inside pocket | 3 ST | The post still delivers to it.
+- An evening in a captain's boots | Stand his morning watch. | His men have arranged a mutiny for dawn.
+- A widow's right to open a room | A description of the bed. | Her husband is asleep in it and she doubts the death notice.
+- A patch that takes the colour of its backing | 6 ST | Over a wound it goes clear.
+- A lesson in walking like a rich man | A hot meal for two. | The teacher needs somebody to lean on since the stroke.
+- The blue sleeve with the clerk's ring | 2 GT | A finger curls round the buyer's wrist as soon as the cloth warms.
+
+## The Betting Kerf
+Tash | 7 | 2 9 | astride the long saw after the partners go to bed
+Keeper: Keldai Or | A woman with a black nail on each thumb sits on the handle. | She wants to buy the cooks out before they learn how far the crack runs.
+See: Each rider hangs a purse over the tooth below. A man with an oil lamp walks backwards along the cut. Buyers study the little bubbles rising in his footprints.
+Heard: A cook will trade a place on the blade for a taste of something that grew above ground. Bring it still on the stem.
+Rules: Slide a purse towards the part you want. At the first creak everyone lifts their feet. Whatever drops in belongs to the diggers below.
+After: A barefoot man offers to fetch dropped purses. His friends will pull the saw the length of one stroke while you lean over.
+- The first finger off the pale end | 4 GT | A partner has already sold the underside to a cook.
+- A spoonful of oil from the cut | 2 ST | It bubbles against living skin where a bone has cracked.
+- The use of a listener's jaw | Chew his food till winter. | His jaw still hears through a table after he takes it off.
+- A tooth that cuts only on the pull | 8 ST | A cord tied to it leads to a sleeping digger.
+- A blind stone wrapped in fresh dough | Bake it here and split the loaf. | The seller needs a witness to whatever comes out.
+- The right to stop the saw once | Find the missing handle man. | He is wedged under the far trestle holding it up.
+
+## The Tent That Comes Apart
+The Long Fair | 10 | 1 5 | inside a marriage tent with the stitching picked loose
+Keeper: Alshek Nur | She has two thimbles on one thumb. | She wants to keep the witnesses at the fair until she finds her own husband.
+See: Each sale takes a piece off the tent. Couples sit close under what is left. Outside a dealer walks a calf round and round so its mother will keep the buyers in.
+Heard: The aunt in two left slippers gives a loose thread to anyone who brings back a wedding dish clean.
+Rules: Bring somebody who saw you arrive. You need the same person to see you leave. The last two out have to catch the calf.
+After: Two men who saw every bargain offer their memories for hire. One can remember a marriage all the way back to before the spouses met.
+- A roof flap that keeps out voices | 5 ST | A plea for help from inside dies in the cloth too.
+- A first calf yet to stand | A tent big enough for one. | The cow has been standing over a second calf since dark.
+- A witness with a perfect eye for hands | Take him to White Bench. | He saw the judge lift a veil.
+- A dowry chest that follows a whistle | 1 GT | The old owner whistles in her sleep.
+- A wool cord spun by both spouses | Untwist it for them. | The last strand is a living hair from each head.
+- A share in a breeding male's next season | 9 ST | He will cross a whole camp to be near a particular striped blanket.
+
+## The Flood Catch
+Blue Clay | 15 | 3 10 | in the bed of the last flood among the jars too heavy to shift
+Keeper: Dervai Ko | Wet clay has set on his legs up to the knee. | He buried his share of a robbery here before the river changed its bed.
+See: Buyers tap the jars with a spoon. A deep note brings a potter with a hammer. People at the back have tied their belts to trees well up the bank.
+Heard: Take a southern grain dealer a jar that rattles when empty. She will knock out the false foot and draw the way in the dust.
+Rules: Stand downhill of the jar you choose. Everything that comes out past your knees goes free to whoever can catch it.
+After: On the way up a party with fine cloth asks to strain the water from your boots. They have little hooks sewn through the cloth.
+- A green jar with a pulse | 7 ST | A fish inside has learnt the heartbeat of the man carrying it.
+- A flood mark from a drowned house | Show the potter where it stood. | His father was on the roof when it went by.
+- A cup of water from before the last drought | 3 GT | A well owner knows the taste and will sue for every drop.
+- A lesson in firing wet clay from within | Lend both hands for a mould. | The teacher needs a hand to fit a print on a sealed door.
+- A reed basket of white bones | 6 ST | They fit together into a little foot that can find its own bank.
+- One night's warning of the next flood | Sleep in the bed with the watch. | The watcher has been getting his warnings from his own drowned ghost.
+
+## The Mile Given Back
+Brass Mile | 7 | 4 12 | on the roof above the funeral clerks
+Keeper: Oshmi Ved | She goes barefoot with a tally cut into each sole. | She wants to join up enough short walks to bring her father past his old front door.
+See: A chalk road winds between the chimneys. Customers walk it carrying a clerk on their backs. At every turn a name is rubbed off a slate below the skylight.
+Heard: Offer to pay a stranger's last mile at the funeral desk. The clerk asks how many stairs you can climb with a grown man up.
+Rules: A clerk must see the whole bargain from above your shoulders. If his foot touches the roof the counting starts again.
+After: A keeper waits downstairs to offer a dead porter for the walk home. He adds the walk to the nearest open account.
+- The last hundred paces of a salt debt | 8 ST | They end inside a pit now full of brine.
+- A page of the roadside kitchen tallies | Read it to the widows below. | One widow has been collecting for a man alive upstairs.
+- A yellow cord rubbed white at one end | 4 ST | Pulled straight it shows the height of the load last hung from it.
+- A place in the shade of a file | Carry the keeper's dog. | The dog bites anyone who smells of grave lime.
+- A funeral paid in advance | 2 GT | The buyer has to lie for a portrait before leaving. The clerk sells copies to the cutters.
+- A lesson in loosening a dead grip | Give the teacher his pen back. | The hand round it is his own old writing hand lost at the wrist.
+
+## The Sale on the Downstroke
+Under the Ribs | 30 | 7 18 | on the beam the climbers lower to move a street
+Keeper: Irbai Senk | A grey climber has a plumb line hanging from her lip. | She needs a buyer strong enough to hold the beam while she slips a house out from under it.
+See: As the beam goes down it passes lit windows. At each one a family holds up what it can spare to lighten the house. Far below a bowyer tries the curve of the beam with a string.
+Heard: Return a fallen peg to a climber with the wood still clinging to it. He will let you ride up in the bucket of new ones.
+Rules: Pay through the window before the sill goes by. Anyone reaching back up has to hang on there until the next lowering.
+After: A landlord walks the buyers home measuring their shadows. He means to charge for all the ground they covered on the way down.
+- A rib sliver that bends towards danger | 3 GT | It points at the beam until the buyer gets well clear.
+- A room with an hour of sun a year | Brace the room below. | The sun falls on a line of writing cut into the floor.
+- A bowstring made of lifting rope | 12 ST | It hums before a roof gives way anywhere along the street.
+- The view through a climber's left eye | Close your own till morning. | He has gone up to cut a rival loose and wants a witness to an accident.
+- A jar of marrow still warm | 6 GT | A crack opens in the nearest bone each time the lid comes off.
+- A climb to the highest bow wood | Carry a hat up for the seller. | His brother is waiting above with an arrow for whoever wears it.

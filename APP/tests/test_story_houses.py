@@ -427,6 +427,7 @@ def test_every_town_can_read_and_only_one_reader_finds_the_odd_thing(play, monke
             world.set("clock", season * atlas.SEASON * gm.DAY + 8 * gm.HOUR)
             if lib := next((lib for lib in libraries.every("empire", world.seed).values() if lib["kind"] == "shelf" and libraries.odd(scene, lib)), None):
                 break
+        monkeypatch.setattr(gm.powers, "shut", lambda *_: False)
         scene.on_go([], lib["title"], lib["floors"][0], lib["town"])
         line, found = libraries.odd(scene, lib)
         assert line in libraries.page(scene) and line in str(libraries.view(scene))

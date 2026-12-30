@@ -85,3 +85,87 @@ After: Friends of the dispossessed stretch a net across the shallows. They let a
 - A bark grower's last living strip | A remedy for his wife | It bears the original measure of the valley. The surveyors have widened it by twelve villages.
 - The right to ask a ferryman one question under oath | Buy his boat | He carried both singers the night the herd promise changed. He recognises them by their weight.
 - A knot tied for a dead carrier | Bring his load back to his mother | It covers only the dead man. His mother needs the knot to prove who asked him in.
+
+## The Potters Buy Back Yesterday
+The Listening Kiln | 9 | 1 7 | in the yard where cracked jars cool mouth to mouth
+Keeper: Potter Yemvalli | A woman of 68 has white slip in the creases round her mouth. | She is buying up every scrap of the day her husband died to find out who made him laugh at the end.
+See: The buyers sit in pairs with a jar between their knees. One puts an ear to a crack. The other stops the mouth with a cheek. Every so often two strangers put their arms round each other.
+Heard: Bring the firing crew a spout that finishes a sentence. Ask for the bit that came before.
+Rules: Each buyer has to tell the other something they wish they had said. A jar that hears a lie repeats it at the top of its voice till the liar pays for the breakage.
+After: A family that bought up a whole funeral waits along the clay path with sacks. They feel each throat for a second voice.
+- The beginning of a laugh in a thumb pot | 8 copper | The end is in a jar already buried under a magistrate's bed.
+- A lid that keeps a quarrel fresh | 2 silver | It keeps both parties just as angry till somebody opens it.
+- A clay tongue for a singer | A song in the potter's own kitchen | It can sing only the verses her neighbours heard through the wall.
+- A pardon spoken into a hot cup | Bring the prisoner here to drink | The jailer has bought the saucer that carries the sentence.
+- A potful of yesterday's market cries | 11 copper | A man reported drowned last rains can be heard buying a second wedding coat.
+- The last breath before a difficult answer | Give the seller time to leave town | It lasts as long as the speaker needs. His creditors have been waiting since spring.
+
+## The Inside of the Uniform
+The Sunken Ford | 4 | 2 10 | in the smoke under a row of coats hung out to air
+Keeper: Corporal Bessur | A man of 35 has cut every button off his shirt. | He is fitting out a crew to march into Red Landing and draw the back pay of a dead company.
+See: Headless officers bow to one another. Bare feet show below the hems. A cook moves a fish rack aside to admit a man still dripping from the ford.
+Heard: Send back a smoked fish with the backbone pinned to the wrapping like a badge. The free boat comes back for the pins.
+Rules: Give orders only to someone wearing higher rank. A buyer who forgets has to stand outside in full dress while the patrol goes by.
+After: A pay clerk takes the short path with a lamp and a roll of names. His escort grabs anyone who turns at a call.
+- A collar that answers to captain | 3 silver | It turns the wearer's head at the sound of a voice from his old company.
+- A tunic still drawing rice | Feed the woman at the last post | She has been turning up as her own dead husband for six years.
+- A towman's coat stuffed with grass | Pull a barge off a shoal | A lash on the back still reaches a sleeper at Red Landing.
+- A pass for a cart of dirty linen | 18 copper | The washer counts the bundles both ways and recognises a man's weight.
+- A lesson in falling out of step | Carry a lame soldier home | The teacher can leave a marching line without losing the sound of his feet.
+- A belt with a fort key for a buckle | Let the cook in first | The key opens the grain room. His crew have tunnelled up under it.
+
+## The Auction by Ripeness
+Kadalivana | 6 | 0 5 | round the warm wall of a brewing shed
+Keeper: Aunt Dovvini | A woman of 50 wears a green leaf over one eye. | Her sons owe every brewer in the lane. She wants to hear which one will give them time.
+See: A banana hangs over each lot. Buyers make lower and lower offers as the skins go black. At the first soft thump everyone dives for the fruit.
+Heard: Ask a plate maker for a leaf with a gossip's ear. Hold it to the warm wall to hear tonight's first price.
+Rules: The last bid before the fruit drops wins. A hand caught warming a skin goes into the mash to stir till dawn.
+After: Men who lost a bid tip the full brewing jars downhill and follow the buyers who run with both hands full.
+- A bunch that laughs at a high note | 9 copper | The split skins show little teeth marks from the inside.
+- A brewer's account scratched on a green skin | Pay for his supper | The figures darken first where he has changed a debt.
+- A rope made from the first crop after the White Flood | 1 silver | Wet it and it strains towards a patch of dry land now under a storehouse.
+- A jar of talk from the Leaf Chiefs | A rumour the seller can use tonight | The yeast repeats the loudest words in each room it passes through.
+- A cutting that bears on the first night | Half the first bunch | It draws a year's growth from the plants on either side.
+- A bride's place on a wide raft | Make the groom laugh | She wants to watch from the bank to see which aunt he helps aboard first.
+
+## The Sick Beasts' Courtesy
+Grey Camp | 12 | 3 14 | in the ring the herd makes round a lame animal at night
+Keeper: Foot Doctor Marruvi | A woman of 47 wears a leather apron thick with thorns. | She wants to treat a war elephant without his old handlers seeing the brand she put on him.
+See: An elephant holds a lamp in the curl of her trunk. A leopard lies on its back with all four paws up. Behind it a man on a mat tries to look as small as he can.
+Heard: Leave a thorn in the split end of a hauling stick. If the cow returns the stick clean, follow her when the bells come off.
+Rules: The patient names the price by stamping. The seller may walk away. Anyone who laughs at an animal's complaint gets carried outside by the tender part in question.
+After: Ivory thieves watch for the lamp to go out. They follow the smell of foot oil to animals too sore to run.
+- A boot for a split pad | 2 silver | The stitching leaves a trail like a bare human heel.
+- A salve for harness sores | 7 copper | A hidden brand shows up bright through the grease.
+- The right to ride beside a dying bull | Take his last load | He promised to carry a whole grove's ashes to open grass.
+- A cat's lesson in setting a shoulder | Lie still under her paw | The cat knows how to slip the joint loose again at a touch.
+- A thorn pulled from a road spirit | Plant it where the road should end | The road stops growing there and puts out side paths instead.
+- A bell fitted to a deaf cow | A day walking in front | Its beat comes up through the feet. The herd can follow across a flooded plain.
+
+## Bets on the First Rattle
+Rattle Ridge | 8 | 5 19 | on the crossbars below the lowest set of warning bones
+Keeper: Oddsmaker Jeppal | A man of 60 has a pencil tucked into a hole in his ear. | He has put his house on a warning from the west and sent his daughter east to fetch the truth.
+See: Each valley has a bowl on a swinging board. Men slide coins along it with blunt sticks. The watcher above has both feet tied well clear of the bones.
+Heard: Lose a copper down a tower leg. A runner gives it back with the mark of the valley that pays best.
+Rules: All sticks down when the first bone moves. A late hand takes the warning to the winning valley on foot ahead of the storm.
+After: A crew with empty bowls is sawing the rungs off the winners' ladder. A long chute inside the leg still reaches the river.
+- A bowl that tips before a landslip | 4 silver | It leans away from the first house to go.
+- A runner's share in the west road | Carry one warning unpaid | The road has fallen in. A mile of families still pay at the far end.
+- A bone from a tower that never sounded | Find the watchman's grave | It shakes at a lie told by anyone standing above the grave.
+- A storm seen through a watcher's left eye | 2 gold | Close the right eye and the storm is still one hill away. It has already passed the tower.
+- A list of bets placed by the Suns | Get the clerk across the clear river | The heaviest stakes lie on the path of a troop of hungry beasts.
+- One pull on the relief cord | Stand the next wet watch | It wakes every retired runner who ever slept in this tower.
+
+## Houses for the Length of a Meal
+Reed Bend | 3 | 1 8 | on a sand spit that comes bare between two runs of the ferry
+Keeper: Mat Seller Ulmiri | A woman of 39 has a door latch on a string round her waist. | She hopes to put her mother's old lane back together long enough to walk a blind woman home.
+See: A whole street goes up in the time it takes to boil millet. A man puts up a front door and steps round it to borrow a roof. Each shop has a family sitting down to eat inside.
+Heard: Give the Small Fig Grove a bowl with a house scratched underneath. A sleeper in the loft will draw the turn down to the spit.
+Rules: Eat a mouthful in any house you want to buy. A person who takes a second helping has agreed to feed the family until the next meeting.
+After: Land buyers cut loose the marker ropes when the ferry turns. In the dark they can take a whole house off the wrong end of the spit.
+- A door that remembers a knock | 12 copper | Two taps and a scrape let the old household in wherever it stands.
+- A wall with the flood marks on | Give the builder a bed above the top line | The newest mark is wet and rising.
+- A kitchen that folds into a carrying pole | Cook for the last four owners | All four arrive hungry whenever the pole is laid across two forks.
+- A patch of floor still warm from a dog | Bring back his rope | The dog can find this spot from either bank.
+- A window looking into a lost lane | 3 silver | Someone across the lane puts a light out when a face appears.
+- Half a roof with a good gutter | Share the first rain | The other half is a day's walk away. A family there has its cups out.

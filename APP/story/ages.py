@@ -52,9 +52,9 @@ def known(hero, land, key):
     return hero["data"].get("stones", {}).get(land, {}).get(key, {}).get("read", False)
 
 
-def trace(hero, land, key, gate):
-    """One way to the last place can be known before the whole age is understood."""
-    ways = discovery(hero, land, key).setdefault("ways", [])
+def trace(hero, land, key, title, gate):
+    """One way to a vast place can be known before the whole age is understood."""
+    ways = discovery(hero, land, key).setdefault("trails", {}).setdefault(title, [])
     if gate not in ways:
         ways.append(gate)
 
@@ -100,8 +100,8 @@ def journal(hero):
         for key, seen in entries.items():
             age, read = every(land)[key], seen.get("read")
             signs = [f"{see} {meaning}" if read else see for n, (see, meaning) in enumerate(age["signs"]) if read or str(n) in seen]
-            if read or seen.get("ways"):
-                signs.append("The trail leads to " + age["last"] + ".")
+            if trails := [age["last"]] * bool(read) + [title for title in seen.get("trails", ()) if not read or title != age["last"]]:
+                signs.append("The trail leads to " + " and ".join(trails) + ".")
             out.append(dict(name=age["name"] if read else "Unknown builders", land=mortal.region(land)["name"], about=" ".join(signs)))
     return out
 
@@ -159,5 +159,5 @@ def find(scene, marks, one, choice):
     road = atlas.found(scene)[title]
     world.learns(scene.ids, road["mouth"])
     for hero in scene.living:
-        trace(hero, land, age["key"], layer["sign"] % 3)
+        trace(hero, land, age["key"], age["last"], layer["sign"] % 3)
     return f"They have found {title}. {road['about']} A mark points the way to {age['last']}. They are still outside. " + ("It has been stripped already." if "shut" in road else "Show the way down. Stop at the entrance.")

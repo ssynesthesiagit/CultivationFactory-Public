@@ -541,3 +541,183 @@ Ends:
 - Twelve nights for the ships. | Bring every waiting crew through in small boats under the light beside the weed. Leave the spawning beds as they are. | The ships sail full again. The islands sell their nets to buy passage to other grounds. | Nine crews ask Ti to take them back for the next spawning.
 - A dark bed at sea. | Turn Su's whole tow over to Pala. Float the egg ropes out beyond the shoal under the gardens. | The catch is good. Half the waiting ships came in empty. The growers have given up beans and take a share of the fish. | The owners of the empty ships come looking for the guide who offered six abreast.
 - Day without end. | Leave the keepers adding shade and the searchers carrying lights while the mirrors turn at dawn. | You can see a copper on the bottom from the cliff. There is nobody left to dive for it. The eggs lie white as rice. | A boat from {town} brings twenty painters to find out how much of the sea a person can see before going blind.
+
+## Hands Above the Rail
+Ground: ~ | Level: 3 8 | Days: 16
+Seats: surrender float, green net crescent, cabin flotilla, underside street, thirds anchorage, red fish kitchens
+Seen: A whole crew here can be made to open both hands at once. The Open Hands spare a ship that shows two empty palms. In four days they have taken the cargo of every ship out of {town}. Aboard the last one a man let go of a line with seven divers on it. At {float} the captain of the raiders stands ready to hang him for murder. She has given {house} her word that every surrender was freely made. The man says he was picking a bone out of his fish.
+Truth A: The crews have taken the old oath of the Divided Ships. Whatever a lookout does with his hands every hand aboard must do. The pilots used it to get a whole crew up the rigging in the dark. The new articles call the man with the best eyes on board the lookout. A seller of spectacles has sent a man with a pair of very good glasses on every ship. He gets his pick of the cargo. The man on the diving ship took both hands off the glasses to catch a gull.
+Truth B: A reef surgeon used to join the hands of his pupils to his own by sewing one long hair through the cuffs of their coats. The laundries still get the hair out of his old mattress. The line runs from coat to coat through the rail where the men hang them to dry. The divers' captain paid to have all hands joined to the cook. He wanted the men to stop work when she did. Three of his last crew died of the heat. The cook put both hands up to show how big a fish was.
+Truth C: A little flat fish lives under the tongue of a bigger one and makes it open its mouth when there is food about. In a human mouth it opens the hands instead. All the little fish in a shoal feed together. A buyer for the raiders puts one in every sailor's helping of raw roe. She keeps the mother in her mouth. She has only to take a bite. A tooth in the condemned man's dinner cut his tongue. The little fish tasted blood and started the whole shoal feeding.
+People:
+### Cai Ruolan
+captain of prizes | float | 13 body | she, 44
+Wants: The people who pay her to leave their ships alone to keep paying. Knows: A surrender holds even if the sailor regrets it. Hides: She let the last captain buy his cargo back before the divers came up. Says to a stranger: "Tie my fingers first. I'll come aboard." If pressed: She will kill a man who draws steel on a yielded deck.
+### Du Shunbao
+line tender | flotilla | 0 none | he, 31
+Wants: To eat one more meal with his mates. Knows: The first man to drop his cup sat facing aft. Hides: He had wound the line about a pin against orders. Somebody took it off. Says to a stranger: "I'd have had to stand up to let them go." If pressed: He shows the fresh wood under his nails.
+### Luo Caiping
+cook of the diving ship | kitchens | 0 none | she, 60
+Wants: To keep her kitchen open to the crews on shore. Knows: Which table had the first helping. Hides: She took the line off the pin to hang a kettle. Says to a stranger: "I can tell you who ate the bone." If pressed: She takes the kettle into court.
+### Meng Haizhu
+agent for the prizes | anchorage | 11 spirit | she, 39
+Wants: All the buyers to sail before the hearing. Knows: Who went aboard each ship last. Hides: She has a private share in the sale of everything the dead owned. Says to a stranger: "A coat with two good sleeves will fetch six." If pressed: She offers the buyers up by name for a boat.
+### Pu Mingda
+diving captain | street | 7 qi | he, 51
+Wants: His right to hire men back. Knows: Three captains have had the same trouble in port. Hides: He struck the tender before he looked at the pin. Says to a stranger: "I've brought the rail along." If pressed: He gives a demonstration with his officers aboard.
+### Fan Xiaolu
+keeper of the rescue boats | crescent | 2 body | he, 23
+Wants: A way to hold a drowning man. Knows: A closed loop will take a man under the arms. Hides: His crews already go out with their thumbs tied in. Says to a stranger: "Bite the cord if I go over." If pressed: He lends a boat still wet from a rescue.
+Strands:
+- float | A guard has the prisoner's dinner under a bowl. | A: In the spoon a tiny glass lens makes the grain of the wood stand up. B: A hair runs through the cuff to a splinter of rail. C: A flat fish claps its jaws on a bloody crumb. | kitchens, street
+- kitchens | The cook seats the whole crew again on shore. | A: The man facing aft has two white circles round his eyes. B: The men in borrowed coats alone copy her hands. C: The first table opens up when the buyer bites a nut. | anchorage, crescent
+- street | The captain has hung his coat over the rail. | A: A copy of the oath in the lining gives the test of sight. B: Lift the cuff and every sleeve along the rail comes up. C: A fish in the pocket opens wide as the captain eats. | flotilla, kitchens
+- anchorage | A buyer has laid out her share on a mat. | A: The best bale has gone to a maker of lenses. A red train a mile long is still wound round it. B: The receipt for the coats bears the captain's thumb. C: The buyer feeds a broad tail at the corner of her mouth. | street, float
+- crescent | A boat comes in with every thumb still tied. | A: Take the glasses off a passenger and the keenest boatman leads the rest. B: Change coats on the quay and a boatman still follows the cook. C: The men who spat out the roe can untie themselves. | float, flotilla
+- flotilla | A gull has made a nest in the lookout's hat. | A: The bird has pecked two holes through a pair of fine glasses. B: The lining is stuffed with hair from a mattress bearing a surgeon's hook. C: The gull feeds live flat fish to its brood from a pot of roe. | crescent, anchorage
+Clock:
+- 2 | The raiders take the boats bringing breakfast to the hearing. | price bread 2
+- 2 | The divers' kin hang a chain across the passage. | shut
+- 3 | The captain keeps her word at the yardarm. | dead Du Shunbao
+- 4 | The rescue crews leave their boats on the beach. | empty 1
+- 5 | The first escort sent by {foe} fires arrows into a crowd of raised hands. | war
+Ends:
+- A meal in court. | Reproduce the surrender aboard the court ship. Clear the tender and put up your own goods for the divers' families while you chase the buyers. | The crews hold their lines. You have recovered a quarter of your stake. The cook eats by herself. | A buyer offers the missing bales for the release of a captain in {town}.
+- A kinder fleet. | Give the raiders the means of making ships yield in return for a share for every crew. | Few get hurt. Nobody will carry anything worth stealing. | The raiders ask for a turn at the treasure ships of the empire.
+- Thumbs in. | Teach the rescue crews to work in loops and help the divers seize the prizes. | Every boat carries a noose. The divers decide which crews deserve a tow. | A noose comes back round the neck of an envoy.
+- The high rail. | Let the sentence stand and the escorts come. | Men on both sides shoot at the first hand above a rail. Supper comes through a hatch. | A fleet of hungry men with their hands bound begs entry to {town}.
+
+## The Boat in the Lead
+Ground: ~ | Level: 14 20 | Days: 12
+Seats: deaf pilot perch, cup relay, wake comb, gale sewing rock, letter wind, pumice fleet
+Seen: The boat in the lead in the great race can see over the edge of the sea. For two hundred years the winner has come back with the way to a fresh island. A thousand little boats follow the winner out to settle it. This year a rowing boat with a single man aboard has kept the lead for nine days. Behind him the masters have burst the hearts of thirty rowers. A woman up on {perch} signs the same thing over and over. The man in front is rowing backwards. The head of {house} has staked the winter rice on him.
+Truth A: The man is holding the finish still. The Island Drovers set the end of the course on a great ray with an island on its back. When a boat touches its nose the ray dives and lets the island float free. This one is too young. Its back still shows through the fields. The man has his painter through its lip. Every stroke away from the finish keeps the ray facing him. Turn it loose and it will take the whole fleet down in the suck of its dive.
+Truth B: The man has finished. What the pilots see over the edge is the way home from the new island. The first boat has to row that road backwards to bring the two ends together. The judges have lengthened the course each night by paying the wind sellers to blow the starting boats back. They have already sold plots on last year's island a second time. They need the settlers to give up and take what they can get.
+Truth C: The leading boat can see a little farther into the next day with each length it gains. The man saw a great ridge break the surface across the course at noon on the tenth day. He has spent nine days trying to lose by a length. The other boats have taken his frantic signs for a challenge. His sister on the cliff has seen the ridge in the shine on his blade. She wants all the boats turned side on so their pilots can see it too.
+People:
+### Zhu Kaitai
+holder of the lead | relay | 5 body | he, 42
+Wants: One fresh pair of arms. Knows: A relief sitting on his knees counts as the same man under race law. Hides: He can no longer feel his hands. Says to a stranger: "You'll have to bite the knots." If pressed: He lets one blade trail to show what happens.
+### Zhu Yancui
+reader of signs | perch | 24 spirit | she, 46
+Wants: One judge to climb up here. Knows: How to throw a picture from a blade onto white cloth. Hides: She told her brother to foul the favourites if he could. Says to a stranger: "Stand where I can see your ears." If pressed: She will put out the eyes of a man who cuts her cloth down.
+### Gong Fusheng
+judge afloat | fleet | 22 qi | he, 72
+Wants: A winner his creditors will accept. Knows: The exact width of the old course. Hides: He mortgaged the stands with the spectators still on them. Says to a stranger: "Sit down. You're worth more seated." If pressed: He orders the second boat to make a dash.
+### Sha Lianyu
+seller of short winds | rock | 8 qi | she, 29
+Wants: Her seams back before dark. Knows: How far the starts have drifted. Hides: She sold the same wind to two boats sailing opposite ways. Says to a stranger: "You'll get your half on the turn." If pressed: She unpicks the hem on a judge's sail.
+### Mo Jinghe
+settlers' surveyor | wind | 0 none | he, 55
+Wants: Fresh land for his nine hundred clients. Knows: What an island looks like the day before it comes free. Hides: His own family have a good plot already. Says to a stranger: "I've a hoe each for you both." If pressed: He opens a roll of maps still damp from copying.
+### Yin Danzhi
+stroke of the second boat | comb | 16 body | she, 34
+Wants: To beat the man in front once in her life. Knows: How to come alongside under one oar. Hides: She has given the last of her drinking water to the steersman. Says to a stranger: "Spit on my palms." If pressed: She offers a dead man's seat.
+Strands:
+- relay | A spare blade touches the water ahead of the leader. | A: A vast lip closes over it beside a taut line. B: The blade comes out wet with fresh water from a distant inlet. C: Its shine shows the racing boats after a wreck. | comb, perch
+- comb | The second boat gains half a length. | A: The nose under the finish swings towards her. B: The inlet ahead opens wider as the two bows meet. C: Her stroke sees a ridge at noon in a patch of dawn light. | wind, fleet
+- perch | White cloth flaps over the signaller's head. | A: A field on the cloth rises with each beat of a fin. B: Two shores draw apart whenever the starting flag snaps. C: The sun stands overhead in the picture all morning. | rock, comb
+- rock | The wind sellers have laid their empty seams out in order. | A: Each points into the breath holes of a ray. B: The judge paid for nine nights of wind against the start. C: The tenth seam is wet already in the picture on a blade. | fleet, relay
+- wind | A survey kite comes down with red mud on its string. | A: The mud holds flakes of tender skin. B: The new shore matches the missing half of the judge's oldest map. C: In the mud lie chips of the very stands still afloat. | perch, rock
+- fleet | The judge lets down a lead from the stands. | A: The weight dances over a row of soft spines. B: Nine lengths of fresh cord measure the drift from the start. C: The line goes slack as a black ridge starts up from the bottom. | relay, wind
+Clock:
+- 1 | A ridge of water swamps the boats on the outside. | shut
+- 2 | The survivors buy up the rice laid by for the winner. | price rice 3
+- 2 | The second stroke dies with her hands cupped for a drink. | dead Yin Danzhi
+- 3 | The spectators tear the stands apart for rafts. | empty 1
+- 4 | The last racing boats go under together. The creditors of {foe} take the ports. | ruler
+Ends:
+- A lap of honour. | Sit on the leader's knees and hold his place till the ray matures, the start is towed back or the ridge passes. Pay for water all the way out. | Nine hundred roofs stand on new ground. Your fingers still close only round an oar. | Somebody at the far end of the island has started a race back.
+- A dead heat. | Bring the two boats abreast and insist on the judges dividing the winter stake. | Both crews eat well. The settlers live on the dismantled stands. | The surveyor stakes out plots on the decks of {foe}.
+- The short course. | Help the judge settle everyone on last year's island by force. | Two families hoe each strip in shifts. Men sleep across the furrows with knives. | The old settlers hire a wind to carry off the newcomers.
+- At any price. | Leave the judge to call for a last effort. | The prize rice feeds the men who collect the debts. Empty boats keep coming round the turn. | A creditor wants a crew to follow one beyond the finish.
+
+## The Mourners at Low Water
+Ground: ~ = | Level: 6 12 | Days: 28
+Seats: three tide wreck, black heel stair, jar ice skerries, green net crescent, loose whale fall, bread fissure
+Seen: When a life is still owed here, the dead float face up in their burial sails over the living party to the debt. For years a family could find a runaway debtor by following a single body. At low water yesterday eleven thousand dead came into the lagoon. All face up. Beneath them on the mud stands a woman with a green bowl. She says she has never been pulled from the sea. The men of {house} have tied her to a stake till they know how much she owes. The first tide came up to her chin and drowned six men trying to get through the bodies to her.
+Truth A: She stands on the deck of a sunken rescue ship. The Return Nets once hauled the ship itself out of a hole where the sea ran downwards. Each hand who helped got a share of the debt. The rescuers all went to sea in the same green shirts. The ship has spent two hundred years under the mud with a live patch of weed in its seams. Yesterday the woman drove her stake through the weed. The ship is dying. The dead have come for the last chance of collecting. Save one ship with her timbers and they can all go home.
+Truth B: Each body follows the person who holds its rescuer's bowl. A bowl passed on with a meal gives the new owner the place of the old debtor. Last winter a baker collected every cracked bowl on the coast and had them ground into glaze. The woman won the first new bowl in a draw for the hungry. The baker kept the rest for his ovens. Once the bread comes out every eater will have a little of that glaze in his teeth.
+Truth C: The woman saved all eleven thousand. In the ice below {skerries} a day on the old winter quay lasts a hundred years outside. She spent yesterday cutting a fleet out of the ice. Each crew promised to take her off on the way home. They lived long lives and died owing her a place. At the turn of the tide she must go back under the ice unless one of their boats takes her aboard. The dead have brought the boards of their boats with them.
+People:
+### Nie Wenshu
+woman on the mud | wreck | 0 none | she, 38
+Wants: Somebody to come out and eat with her. Knows: A channel knee deep even at high water. Hides: She drove the stake herself to mark a claim on the mud. Says to a stranger: "Mind the shells. I've got shoes for you." If pressed: She gives up the bowl if you will take a letter too.
+### Qiu Manshuang
+collector for the bereaved | stair | 15 spirit | she, 66
+Wants: A share for every household before the bodies part. Knows: How the dead offer payment when a debt runs the other way. Hides: She has counted her own grandfather twice. Says to a stranger: "He had two homes. Come and see." If pressed: She cuts a face free of the sail for you.
+### Deng Heshan
+baker for the ice boats | fissure | 4 qi | he, 53
+Wants: The ovens opened before the crews leave. Knows: Which potter made the woman's bowl. Hides: His draw was fixed to favour people who slept on the mud. Says to a stranger: "You get the crust for a copper." If pressed: He lets you break the floor of one oven.
+### Ji Zhaolu
+captain of the green boats | crescent | 16 body | he, 45
+Wants: The dead out of the way of his boats. Knows: How to lash a ship together before the tide turns. Hides: He took a fee to keep his boats ashore yesterday. Says to a stranger: "You can see where they tried to swim." If pressed: He will kill the man holding his bow rope.
+### Kuang Meixia
+ice cutter | skerries | 8 body | she, 27
+Wants: The right to cut a way to the old quay. Knows: Where the winter crews left their letters. Hides: She burns a bundle each night for warmth. Says to a stranger: "Take a dry one from the middle." If pressed: She lends you her long saw and stays behind.
+### Xie Baichuan
+maker of bone pins | fall | 0 none | he, 71
+Wants: To sell a pin for every shroud that comes open. Knows: The marks of six generations of shipwrights. Hides: He has been stripping boards off the dead. Says to a stranger: "You can have that one. It's my father's." If pressed: He takes you under his floor.
+Strands:
+- wreck | The woman lifts the bowl over her head. | A: A deck under her feet rises with a groan. B: Every head on the water rises a hand's breadth. C: The dead hold the open ends of their shrouds out to her like seats. | stair, fissure
+- stair | A collector has turned a hundred bodies into the wind. | A: Under every green sleeve a hand has the same tow scar. B: The hands all cup a bowl of a different size. C: Each hand holds out a little plank with a place to sit marked on it. | fall, crescent
+- fissure | Green grit sticks to the first loaf. | A: It is weed from a live seam in the baker's wreck wood. B: A corpse slides over the first man to bite. C: The grit is ice round a letter offering the woman a berth. | skerries, fall
+- crescent | The oldest boat has a roll of rescue fees inside the tiller. | A: Eleven thousand hands shared one tow. B: A drawing shows a debtor giving away his bowl with soup in it. C: The woman's mark releases a crew from the winter quay two centuries ago. | wreck, skerries
+- skerries | A packet of letters has thawed out. | A: The ship is listed as still owing a rescue. B: A potter asks for broken bowls against a share in the ovens. C: Yesterday's cut in the ice runs through two hundred years of dates. | stair, wreck
+- fall | A board in the pin maker's floor is wet. | A: The green seam bleeds under a pin. B: A smear of glaze draws a dead sailor under the boards. C: The plank fits the next man's board down to the nail holes. | fissure, crescent
+Clock:
+- 3 | The bread boats give up trying to land. | price bread 3
+- 4 | The dead fill the last channel. | shut
+- 5 | Boats break the ice to get round. The cutters lose their huts. | empty 1
+- 7 | The pin maker goes under his floor for a board and stays there. | dead Xie Baichuan
+- 9 | The collectors give {foe} the whole shore against the debt. | ruler
+Ends:
+- All aboard. | Buy back the boards. Build a boat round the old seams, carry the glaze out to sea or give the woman her promised berth. Stay aboard till the last family has seen its dead away. | Your boat has cost you a fortune and a winter. The lagoon is clear. The collectors still come to dinner. | The woman asks you to deliver a letter addressed to a ship under {town}.
+- A long account. | Put the bowl and the stake in the collectors' hands and lead the dead to deep water on a raft with the woman aboard. | The bereaved draw a toll from visitors. The woman sleeps at sea. | A party of divers offers to cut the raft free.
+- Cut them loose. | Open the shrouds and let the tide take the dead out of their sails. | The living eat. All down the coast families hunt for heads by lamplight. | A man brings home a head that knows where he has been.
+- The second burial. | Leave the woman to the rising mud. | A bank of sail cuts the lagoon off from the sea. The collectors rent out strips to dry fish. | A fresh green bowl comes up in a well inland.
+
+## A Better Red
+Ground: ~ | Level: 9 16 | Days: 25
+Seats: red fish kitchens, garden tow, pearl breathing ring, weed canopy, whale milk ground, vanishing egg cay
+Seen: A fish here takes its colour from the last thing it eats. Whatever loses its colour to a fish goes clear as glass. The cooks have always fed the catch red petals before the sale. This morning a bride at {tow} walked down a row of boats to show off a red train a mile long. At the far end she turned round. Behind her you could see right down through the fleet to the bottom. Eleven men have died walking off decks they could no longer see. The bride's mother has promised {house} a red fleet by the wedding feast. She has ordered all the gardens tipped into the sea.
+Truth A: The train was made of weed. Its long roots had fastened to every hull on the walk. A single fish at the hem could eat the colour out of everything joined to the roots. A grower has spent years getting the weed to take hold below the water. He wanted a mat strong enough to hold a town. He is keeping the roots wet while the cooks hunt fish. Dry a span of root and colour runs back up it as far as the first fork.
+Truth B: The clear fish have learnt to take a meal by looking up through a pearl lens. The bride's mother hired divers to lay lenses under the walk so that her people below could watch. The first fish ate the whole view. The surface of a lens still holds the colours until the next meal. Each fish that eats it gets a fresh picture of the fleet. Turn the lenses face down and the next meal will put the fleet's colours on the bottom where a painter can scrape them up.
+Truth C: A shipwright mixed ground scales with the red paint for the wedding fleet. At the first taste of the train the scales began to feed as if they still had mouths. They are eating their way inwards through the wood. His own boat has gone clear to the last nail. He has paid the milk crews to rub fat into the planks at night. Fat fills a scale for a day. He needs time to get his men off before anybody sees the bill for good red earth.
+People:
+### Huang Xiuyun
+mother of the bride | kitchens | 20 qi | she, 56
+Wants: The visiting fleet to see what her island can afford. Knows: A guest can call off the match by going home hungry. Hides: She has pawned the serving dishes to hire divers. Says to a stranger: "Have a petal. We eat them too." If pressed: She offers her own robe for the first trial.
+### Huang Fenlan
+bride and pilot | tow | 7 spirit | she, 32
+Wants: To sail herself home after the feast. Knows: Each boat by the noise its rudder makes. Hides: She cut off the train halfway back and let a maid drag it. Says to a stranger: "I'm here. That's a hat on a stick." If pressed: She leads a walk with a pot of soot.
+### Pan Yousong
+grower of mats | canopy | 0 none | he, 62
+Wants: A town with room to plant fruit trees. Knows: How to lift a bed without tearing the roots. Hides: His workers live in the holds due to be filled with soil. Says to a stranger: "Lie here and I'll show you the orchard." If pressed: He puts a blade to the oldest fork.
+### Ge Chunshui
+diver for the guests | ring | 18 body | she, 40
+Wants: The people below to get the same feast as those above. Knows: Where every lens points. Hides: She charges the guests to watch the bride dressing her hair. Says to a stranger: "The comb alone weighs a pound." If pressed: She will drown a thief among the lenses.
+### Yao Zhenhai
+master of the yards | cay | 6 body | he, 49
+Wants: His last payment before the sand goes under. Knows: Where a man can still see the bottom of a boat. Hides: His men have put red earth in the pay chest to make up the weight. Says to a stranger: "Put your foot where the gull stands." If pressed: He breaks a plank across his knee.
+### Tu Shouyi
+milk boat boy | ground | 0 none | he, 19
+Wants: To take his first boat out alone. Knows: Which hulls the milk crews visited. Hides: He sells the skin off every pan. Says to a stranger: "It comes off like a glove." If pressed: He will row underneath with a lamp.
+Strands:
+- kitchens | A fish in a pan has a white line down its back. | A: The line forks exactly like a root under the walk. B: A cook sees herself waving on its back. C: Each loose scale eats a red spot out of the pan. | canopy, cay
+- tow | The bride has shaken soot along the walk. | A: Black runs out along the roots to the cut hem. B: The dust holds everywhere outside a perfect circle. C: Bare wood keeps the soot and painted wood eats it. | ring, kitchens
+- ring | A diver holds a red fan below a lens. | A: The fan fades only where it brushes a root. B: A fish above her takes the whole fan on its side. C: The painted handle fades inside her fist. | ground, canopy
+- canopy | A dry patch has appeared in the mats. | A: Half a boat has come back as far as the first fork. B: A hole in the leaves casts a red disc onto a fish below. C: Wind brings a shower of scales off a new hull. Each eats a hole of light. | cay, tow
+- ground | Grease floats up in round patches. | A: It outlines a net of roots joining all the ships. B: Under each patch a fish has a picture of a milk boat on its belly. C: The planks below each patch keep their grain till tomorrow. | kitchens, ring
+- cay | The master has taken a boat to pieces. | A: Even the nails have little roots through their eyes. B: Only the side facing the divers has gone clear. C: In the fresh cut tiny jaws work under the paint. | tow, ground
+Clock:
+- 3 | Guests hire men to scatter flour ahead of their feet. | price flour 3
+- 5 | The last gardeners go over the side after their beds. | empty 1
+- 4 | An unseen cooking fire reaches the oil tubs. | burnt kitchens
+- 6 | The guests pull up the walk to keep the fire off their ships. | shut
+- 7 | The bride goes out by ear and strikes a ship without a rudder. | dead Huang Fenlan
+Ends:
+- A wedding in patches. | Buy the gardens outright and refuse to tip them in. Dry the roots, scrape up the picture or strip the paint. Spend the season marking every edge for the pilot. | The couple run a ferry between green beds. Your land is worth less than the rope you bought to fence it. | A painter wants the one clear ship left for a journey under the ice.
+- All in red. | Feed the gardens to the fish and nail the bright skins to the decks. | The wedding is talked of everywhere. The island buys its greens a leaf at a time. | A gardener offers a fleet to whoever brings his trees back.
+- A private view. | Sell the clear hulls to the divers and help the guests get home by rope. | Rich people dine looking down at the poor fishing for scraps underfoot. | A diver has seen a council of war through the floor.
+- The empty sea. | Let the guests cut themselves loose. | Pilots beat the water with poles. A mast through the sail is often the first sign of another ship. | The Open Hands offer good pay to a pilot who can steer by ear.

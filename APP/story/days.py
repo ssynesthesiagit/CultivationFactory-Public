@@ -145,7 +145,7 @@ def go_on(world: World, land: dict, embed) -> None:
 
 def people(world: World, land: dict) -> list[dict]:
     """Everybody alive in this land who has a name of their own and somewhere to be. A beast is nobody, and whoever rules a house has no part in what goes on by itself."""
-    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL AND json_extract(data,'$.file') IS NULL AND json_extract(data,'$.rules') IS NULL AND json_extract(data,'$.visitor') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
+    return [one for one in world.things("kind='person' AND region=? AND state='' AND place IS NOT NULL AND json_extract(data,'$.beast') IS NULL AND json_extract(data,'$.file') IS NULL AND json_extract(data,'$.rules') IS NULL AND json_extract(data,'$.visitor') IS NULL AND json_extract(data,'$.walker') IS NULL", land["key"]) if one["name"][0].isupper() and not re.search(r" [a-z]{4}", one["name"])]
 
 
 def _comes(world: World, land: dict, at: int, town, expected, rooms) -> None:
