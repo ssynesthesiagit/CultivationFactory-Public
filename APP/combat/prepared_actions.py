@@ -2,8 +2,8 @@
 
 Supplemental actions use their own economy through the normal candidate gates.
 
-Ready: the fighter spends its Action, says what it will do (one attack, an ability of its own that costs an Action, or a move up
-to its Speed) and which moment it waits for (:func:`_moments`: the reaction events the game already announces). It then holds a
+Ready: the fighter spends its Action, says what it will do (one attack, an ability of its own that costs an Action, a teleport of its
+own, or a move up to its Speed) and which moment it waits for (:func:`_moments`: the reaction events the game already announces). It then holds a
 condition that carries a reaction row of its own (``data["answer"]``, read by typed_reactions._generic_rows), so when that moment
 comes the ordinary reaction question is asked, and "yes" spends its Reaction. An ability is paid for as it is readied, and one that
 is no weapon attack is held with Concentration. Not used by the start of its next turn, it is gone. The computer is never offered it.
@@ -12,6 +12,9 @@ from .state_events import remember_recorded_event
 
 READY = "system:combat.ready"
 READIED = "condition:typed.readied"
+READY_TEXT = ("Decide now, act later: choose one attack, an ability that costs an Action, a teleport of yours or a move, and what you wait for, such as "
+              "an enemy coming within reach or an enemy attacking you. When it happens you are asked, and doing it takes your Reaction. An ability is "
+              "paid for now and, unless it is a weapon attack, held with Concentration. If it has not happened by your next turn, it is lost.")
 MOMENTS = {"enters_range", "creature_acted", "leaves_reach"}
 
 
@@ -58,9 +61,7 @@ def install_ready(engine):
     engine.action_catalog[READY] = ActionDefinition(
         source_definition_id=READY, display_name='Ready', owner_id='*', economy='ACTION', resolution_kind='TYPED', target_kind='SELF', parameters={
             'typed': {'effects': [{'type': 'ready'}], 'numbers': {}, 'riders': []},
-            'description': 'Spend your Action now and act later, with your Reaction. Choose what you will do (one attack, an ability that costs an '
-                           'Action, or a move up to your Speed) and what you wait for. When that happens you are asked whether to do it. An ability is '
-                           'paid for now and, unless it is a weapon attack, held with Concentration. If you have not done it when your next turn starts, it is lost.'})
+            'description': READY_TEXT})
 
 
 def offer_ready(engine, actor):
@@ -71,6 +72,8 @@ def offer_ready(engine, actor):
 def _acts(engine, actor):
     """What the fighter can ready: key -> (name, how far it reaches in feet or None, the effect that does it, its cost, the ability
     it is one way to use)."""
+    from .action_legality import action_vetoed
+    from .ai_tactics import _own_prerequisites
     from .attack_reach import current_reach
     from .borrowed_abilities import techniques
     from .weapon_delivery import ready_weapons, triggered_melee_weapon
@@ -82,18 +85,20 @@ def _acts(engine, actor):
         acts['attack'] = ('One attack', max(current_reach(engine, actor, weapon) for weapon in weapons),
                           {'type': 'granted_weapon_attack', 'at': 'target', 'unarmed': not armed}, (), 'attack')
     acts['move'] = ('Move up to your Speed', None, {'type': 'rider_step', 'distance_ft': 'speed'}, (), 'move')
-    for action in techniques(engine, actor, {'type': 'cast_technique', 'economies': ['ACTION'], 'any': True}):
-        if not action.parameters.get('targeting_variant_of') and engine._can_pay(actor, action.costs, source_id=action.source_definition_id):  # it goes off at a creature
-            area = (action.parameters['typed'].get('area') or {}).get('size_ft')
-            acts[action.source_definition_id] = (
-                action.display_name, action.range_ft or action.reach_ft or area,
-                {'type': 'cast_technique', 'readied': action.source_definition_id, 'name': action.display_name}, action.costs,
-                action.parameters['typed'].get('option_of') or (action.variant.base_key if action.variant else action.source_definition_id))
+    hops = [action for action in map(engine.action_catalog.get, actor.action_ids) if action.economy in ('ACTION', 'BONUS_ACTION') and action.target_kind == 'SELF'
+            and any(row.get('type') == 'teleport' for row in (action.parameters.get('typed') or {}).get('effects') or ())]
+    for action in hops + techniques(engine, actor, {'type': 'cast_technique', 'economies': ['ACTION'], 'any': True}):
+        key, typed = action.source_definition_id, action.parameters['typed']
+        if not action.parameters.get('targeting_variant_of') and engine._can_pay(actor, action.costs, source_id=key) \
+                and _own_prerequisites(engine, actor, action) and not action_vetoed(engine, actor, action):  # it goes off at a creature
+            acts[key] = (action.display_name, None if action in hops else action.range_ft or action.reach_ft or (typed.get('area') or {}).get('size_ft'),
+                         {'type': 'cast_technique', 'readied': key, 'name': action.display_name}, action.costs,
+                         typed.get('option_of') or (action.variant.base_key if action.variant else key))
     return acts
 
 
 def _moments(engine, actor, feet):
-    """What it can wait for: key -> (words, the reaction moment). ``feet``: how far the readied act reaches (None: a move)."""
+    """What it can wait for: key -> (words, the reaction moment). ``feet``: how far the readied act reaches (None: a move or a teleport)."""
     from .typed_reactions import opportunity_reach
 
     reach = int(opportunity_reach(engine, actor) or 5)
@@ -101,8 +106,10 @@ def _moments(engine, actor, feet):
     near = {'kind': 'enters_range', 'at_step': True, 'in_sight': True}
     acted = {'kind': 'creature_acted', 'range_ft': feet, 'requires_sight': True}
     return {'near': (f'an enemy comes within {reach} feet of you', {**near, 'range_ft': reach}),
+            **({'close': ('an enemy comes within 30 feet of you', {**near, 'range_ft': 30})} if not feet else {}),
             **({'view': (f'an enemy comes into view, or within {far} feet of you', {**near, 'range_ft': far})} if far else {}),
-            'attacks': ('an enemy has attacked', {**acted, 'where': {'weapon': True}}),
+            'at_you': ('an enemy has attacked you or caught you with an ability (after it hits or misses)', {'kind': 'creature_acted', 'at_owner': True}),
+            'attacks': ('an enemy has attacked anyone', {**acted, 'where': {'weapon': True}}),
             'technique': ('an enemy has used a Technique', {**acted, 'where': {'technique': True}}),
             **({'away': ('an enemy moves out of your reach', {'kind': 'leaves_reach'})} if far or not feet else {})}
 

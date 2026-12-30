@@ -6077,6 +6077,17 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
 
 
 # ---------------------------------------------------------------- more moments
+def _aimed_at(engine: Any, actor: Any, watcher: Any) -> bool:
+    """Whether what the actor has just done was done to the watcher: it was attacked, or made to save or harmed by it."""
+    for event in reversed(engine.events):
+        if event.event_type == "INTENT_ACCEPTED" and event.actor_id == actor.entity_id:
+            return watcher.entity_id in (event.target_ids or ())
+        if event.event_type == "SAVE_ROLLED" and event.actor_id == watcher.entity_id \
+                or event.event_type in ("ATTACK_ROLLED", "DAMAGE_COMMITTED") and event.actor_id == actor.entity_id and watcher.entity_id in (event.target_ids or ()):
+            return True
+    return False
+
+
 def on_action_completed(engine: Any, actor: Any, economy: str, source_definition_id: str) -> None:
     """After an Action or Bonus Action resolves: "a marked creature completes an Action, Bonus Action, Reaction ..."
     (creature_acted) and the actor's own "whenever you take the Dodge action" (own_action)."""
@@ -6085,7 +6096,8 @@ def on_action_completed(engine: Any, actor: Any, economy: str, source_definition
     if is_setting_action(engine.action_catalog.get(source_definition_id)):
         return  # the sealed caller transports free settings as ACTION candidates
     action = source_definition_id.rsplit(".", 1)[-1]
-    on_creature_event(engine, actor, "creature_acted", source_id=source_definition_id, action=action, accept=lambda row, watcher: not row.get("economies") or economy in row["economies"])
+    on_creature_event(engine, actor, "creature_acted", source_id=source_definition_id, action=action,
+                      accept=lambda row, watcher: (not row.get("economies") or economy in row["economies"]) and (not row.get("at_owner") or _aimed_at(engine, actor, watcher)))
 
     motion.after_action(engine, actor, economy, source_definition_id)  # Coordinated Movement, Gather the Current
     if action in ("dodge", "dash", "disengage", "hide", "search", "help", "grapple") or action.startswith("shove"):

@@ -11,7 +11,7 @@ const SPENDS = {ACTION: "action", BONUS_ACTION: "bonus_action", REACTION: "react
 export const UNSAID = "The table is not offering this now. Press it to see why.";
 export const ASKED = "Used when its moment comes.";
 
-export const sectionOf = row => row.kind === "combo" ? "combos"
+export const sectionOf = row => row.kind === "combo" ? "combos" : row.id === "act:system:combat.ready" ? "reactions"  // one spends an Action to have it
   : row.group === "attacks" && row.economy === "ACTION" ? "attacks" : SECTION_OF[row.economy] || "free";
 const isCombat = row => row.kind !== "roll" && row.id !== "turn:end";
 const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
@@ -154,7 +154,7 @@ export function copiesOf(entry, refuse) {
 /** What a row does as [kind, words], always in this order. The action type is named only where the section does not. */
 export function facts(row, section = "") {
   const d = row.detail || {};
-  const usual = sectionOf(row) === section || (section === "attacks" && row.economy === "ACTION");
+  const usual = (SECTION_OF[row.economy] || "free") === section || (section === "attacks" && row.economy === "ACTION");
   return [["hit", d.to_hit && `${d.to_hit.replace("-", "−")} to hit`], ["save", d.save], ["damage", d.damage], ["range", d.range],
     ["area", d.area], ["attacks", d.attacks > 1 && `${d.attacks} attacks`], ["cost", d.cost],
     ["type", !usual && row.kind !== "combo" && ECONOMY_LABELS[row.economy]], ["when", row.modifier?.precondition]].filter(([, words]) => words);
