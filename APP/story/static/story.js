@@ -53,13 +53,21 @@ async function call(path, body, method = "POST") {
 
 // The game master
 
-async function showMasters() {
-  const { chosen, masters } = await call("/masters");
+async function showMasters(world) {
+  const mine = playing, outside = world === undefined;
+  const { chosen, masters } = await call(outside ? "/masters" : `/masters?world=${world}`);
+  if (mine !== playing) return;
   const now = masters.find(one => one.id === chosen);
-  document.querySelector("#master-name").textContent = `Game master: ${now.name}`;
-  const pick = one => el("button", { type: "button", className: "master", ariaPressed: String(one.id === chosen), onclick: async () => { await call("/masters", { id: one.id }, "PUT"); showMasters(); } },
+  document.querySelector("#master-name").replaceChildren(el("span", {}, "Game master: "), now.name);
+  const choose = async id => {
+    await call("/masters", { id, world }, "PUT");
+    if (mine === playing) showMasters(world);
+  };
+  const pick = one => el("button", { type: "button", className: "master", ariaPressed: String(one.id === chosen), onclick: () => choose(one.id) },
     el("strong", {}, one.name), el("span", {}, one.about), el("span", {}, one.ready ? "Ready" : one.local ? "Not running" : "Not installed"));
-  document.querySelector("#master-list").replaceChildren(...masters.map(pick), el("p", {}, "Accounts are for playing alone. With friends, use a local one."));
+  document.querySelector("#master-list").replaceChildren(
+    el("p", {}, outside ? "New worlds start with this game master." : "This choice applies to everyone in this world."),
+    el("p", {}, "With friends, use DeepSeek through Command Code or a local game master."), ...masters.map(pick));
 }
 
 // The threshold
@@ -298,6 +306,7 @@ async function play(player) {
   const mine = ++playing;
   older = []; card = null; painted.clear();
   if (!await see(player, mine)) return;
+  showMasters(view.world);
   tab = "you";
   document.body.dataset.view = "play";
   const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow, onfocus: () => fold(false),
@@ -1698,9 +1707,13 @@ function about(one) {
 async function route() {
   playing++;
   hush();
+  document.querySelector("#masters").open = false;
+  document.querySelector("#master-name").textContent = "Game master";
+  document.querySelector("#master-list").replaceChildren();
   document.body.classList.remove("side-open");
   const player = Number(location.hash.slice(1));
   if (player) return play(player);
+  showMasters();
   home = await call("");
   const past = home.lives.find(one => one.returns && location.hash === `#again-${one.id}`);
   if (past) return birth({ world: home.worlds.find(one => one.number === past.world), land: past.region, past });
@@ -1710,5 +1723,4 @@ await session();
 addEventListener("popstate", ({ state }) => { document.body.classList.toggle("side-open", state === "sheet"); // a picture opened from the journal goes back to it
   document.querySelectorAll("#board, #large").forEach(one => one.remove()); });
 addEventListener("hashchange", route);
-showMasters();
 await route();

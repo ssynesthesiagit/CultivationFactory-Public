@@ -264,7 +264,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     play._run(("You find them asleep.", "TIME | 1 minute"), goes)
     assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The ferry leaves.", "The clerk sleeps.", f'"You" in it is {world.thing(who["player"])["name"]}', "whom they know well"))
     assert "The ferry leaves. " in (mine := told(now())) and "You find them asleep." in mine and "The clerk sleeps." not in mine
-    assert "The clerk sleeps. " in (theirs := told(who)) and "You find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and "You come to " in mine and "comes to " not in theirs
+    assert "The clerk sleeps. " in (theirs := told(who)) and f"{name} find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and "You come to " in mine and "comes to " not in theirs
     with monkeypatch.context() as soon:
         soon.setattr(gm, "ENOUGH", 9), soon.setattr(gm, "KEEP", 1)
         play.act(who, "They sit up.", "TIME | 1 minute", "The clerk slept until a friend came.", text="I wake her.")  # the "you" of the last passage is whoever it was told to
@@ -286,7 +286,7 @@ def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_the
     comes = f"{mine} reads: {named(other)}"  # who somebody was before stays theirs to tell
     assert texts(me)[-2:] == ["You knock.", comes]
     play.act({"party": party, "player": other}, "You wave.", "HOLD | I nod.", "TIME | 1 minute", text="I wave, and think of geese.")
-    assert texts(other)[-2:] == ["I wave, and think of geese.", "You wave."] and texts(me)[-2:] == [comes, f"{mine} reads: You wave."]
+    assert texts(other)[-2:] == ["I wave, and think of geese.", "You wave."] and texts(me)[-2:] == [comes, f"{mine} reads: {named(other)} wave, and think of geese.\n\n{named(other)} wave."]  # the storyteller gets it with the name of whoever did it, and what they said
     assert lines(me)[-1]["data"]["choices"] == lines(other)[-1]["data"]["choices"] == ["I nod."]  # whoever has acted last
     before = texts(me)
     play.act({"party": party, "player": other}, "No.", kind="ask", text="Can I fly?")
@@ -403,6 +403,8 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     read = []
     monkeypatch.setattr(models, "embed", lambda texts, patience: read.extend(texts) or [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(table.Table, "play", lambda *_, **__: None)
+    monkeypatch.setattr(table.Table, "write", lambda *_: None)
+    monkeypatch.setattr(table.ground, "laid", lambda place, *_: {"ground": {"place": "meadow", "lights": "few", "name": place["name"]}})
     monkeypatch.setattr(models, "ready", lambda row: False)
     app = FastAPI()
     routes.register_story_routes(app, settings=SimpleNamespace(data_dir=tmp_path), tabletop=None)
@@ -418,10 +420,16 @@ def test_a_new_world_waits_with_a_month_of_its_own_behind_it(tmp_path, monkeypat
     call.put("/api/story/masters", json={"id": "luna"})
     new, old = call.get("/api/story").json()["worlds"]
     assert old["reign"] == first["reign"] != new["reign"] and new["number"] == 1 and call.get("/api/story/masters").json()["chosen"] == "luna"
+    master = lambda number: call.get(f"/api/story/masters?world={number}").json()["chosen"]
+    assert master(0) == master(1) == "luna"  # neither has a choice of its own yet
+    call.put("/api/story/masters", json={"world": 0, "id": "deepseek-friends"})
     other = born(1)
+    call.put("/api/story/masters", json={"id": "sundance"})
     lives = call.get("/api/story").json()["lives"]
+    assert (master(0), master(1), master(2)) == ("deepseek-friends", "luna", "sundance")
     assert {life["id"]: life["world"] for life in lives} == {one: 0, other: 1}
-    assert call.get(f"/api/story/lives/{other}").json()["you"]["id"] == other
+    seen = call.get(f"/api/story/lives/{other}").json()
+    assert seen["you"]["id"] == other and seen["world"] == 1
     begun()  # two tables at one world, as only here, would write over each other's heads
     assert book_read and [text for text in read if text in book_read] == book_read  # the second world has the book from the first
     theirs = table.Table(tmp_path / "story", Sheets(tmp_path), 1).world  # a character sheet belongs to the life that woke with it, until that life is deleted

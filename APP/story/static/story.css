@@ -354,14 +354,13 @@ button.row:hover strong { color: var(--cf-link-hover); }
   .rail-link { margin-left: auto; padding-inline: 0; }
   .masters { order: 1; }
   .masters summary { padding-right: 0; }
-  .masters > div { position: absolute; inset: 100% 0 auto; padding: var(--space-3) var(--space-4) var(--space-4); background: var(--cf-rail); box-shadow: 0 10px 28px -14px var(--cf-shadow); }
+  .masters > div { position: absolute; inset: 100% 0 auto; max-height: 75dvh; overflow-y: auto; padding: var(--space-3) var(--space-4) var(--space-4); background: var(--cf-rail); box-shadow: 0 10px 28px -14px var(--cf-shadow); }
   .hours { display: none; }
   [data-view="play"] { height: 100dvh; min-height: 0; }
-  [data-view="play"] .brand span:last-child, [data-view="play"] .rail-foot > * { display: none; }
-  .rail-place { flex: 1; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); align-items: baseline; padding: 0; }
+  [data-view="play"] .brand span:last-child, [data-view="play"] .rail-link, [data-view="play"] #master-name span { display: none; }
+  .rail-place { flex: 1; padding: 0; }
   .rail-place h1 { font-size: var(--text-md); font-family: var(--cf-font-body); font-weight: 600; }
   .rail-place p:not(.rail-clock) { display: none; }
-  .rail-clock { text-align: right; }
   [data-view="threshold"] #page, [data-view="birth"] #page { padding: var(--space-5) var(--space-4) var(--space-7); gap: var(--space-6); }
   [data-view="play"] #page { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); height: auto; min-height: 0; }
   .scroll { padding: var(--space-4); }

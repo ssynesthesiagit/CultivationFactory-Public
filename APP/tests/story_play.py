@@ -203,7 +203,7 @@ def play(tmp_path, monkeypatch):
                 return otherwise
         if system == pace.TURNS_TO:
             other = talk[-1].removeprefix("Also there: ").partition(",")[0]
-            return other if "I ask her" in talk[-1] or " reads: You find them" in talk[-1] else "nobody"
+            return other if "I ask her" in talk[-1] or re.search(" reads: [^.]+ find them", talk[-1]) else "nobody"
         if system == delves.STEPS:
             steps, does = talk[-1].partition("The steps:\n")[2].split("\nWhat they do: ")
             return next((line[0] for line in steps.split("\n") if line[3:].removesuffix(" (walked before)") in does), "NONE")

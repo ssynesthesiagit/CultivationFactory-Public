@@ -141,6 +141,8 @@ class Table:
             world.db.execute("UPDATE thing SET data=json_set(data,'$.heat',json_object((SELECT region FROM thing AS party WHERE party.id=json_extract(thing.data,'$.party')),json_extract(data,'$.heat'))) WHERE kind='player' AND json_type(data,'$.heat')='integer'")
             world.db.execute("UPDATE thing SET data=json_set(json_remove(data,'$.spent'),'$.attained',json_object(coalesce(json_extract(data,'$.path'),'Qi Cultivation'),coalesce(json_extract(data,'$.attained'),0))) WHERE kind='player' AND 'integer' IN (json_type(data,'$.attained'),json_type(data,'$.spent'))")  # from when nobody walked two paths
             world.db.execute("INSERT INTO words(text,ref) SELECT name||'. '||json_extract(data,'$.wants'),'w'||id FROM thing WHERE json_type(data,'$.wants')='text' AND 'w'||id NOT IN (SELECT ref FROM words)")  # from when nobody's business could be found by itself
+            if world.things("kind='player'"):  # from when one was chosen for all worlds
+                self._keeps_master()
             if world.setting("crews") is None:
                 for camp in world.things("kind='place' AND json_extract(data,'$.band') IS NOT NULL"):
                     wilds.settles(world, camp["region"], camp["id"], bands.every(camp["region"])[camp["data"]["band"]])
@@ -159,7 +161,12 @@ class Table:
     # Which model runs the game
 
     def model(self) -> dict:
-        return models.chosen(self.folder)
+        return models.chosen(self.folder, self.world.setting("master"))
+
+    def _keeps_master(self) -> None:
+        """A world that has no game master of its own keeps the one that new worlds begin with, whoever is chosen for those later."""
+        if not self.world.setting("master") and (name := models.starting(self.folder)):
+            self.world.set("master", name)
 
     # Beginning
 
@@ -244,6 +251,7 @@ class Table:
     def _born(self, life: dict, house: str, stands: dict, start: dict, party_id: int | None) -> tuple[int, int]:
         """Put somebody into the world with what they bring from home, into this party or into one of their own."""
         world = self.world
+        self._keeps_master()  # the empty world is made before anyone picks a game master on the front page
         party_id = party_id or world.add("party", life["name"], place=start["id"], region=life["region"], data={"last": world.now})
         place = world.thing(party_id)["place"]
         data = {key: value for key, value in life.items() if key not in ("name", "equipment", "keepsake", "start", "against", "place", "signs")}
@@ -1700,7 +1708,7 @@ class Table:
 
     def _write(self, region: str) -> None:
         try:
-            if model := models.writer(self.folder):
+            if model := models.writer(self.folder, self.model()):
                 heaven.write(self.world, lambda system, words: models.ask(model, system, [words], limit=3200, heat=0.9))
                 crews = [title for title, row in self.world.setting("crews", {}).items() if row["land"] == region and row["boss"] and len(row["done"]) == 5]
                 for kind in self.world.fresh.lacks(region, crews):
@@ -1769,7 +1777,7 @@ class Table:
 
         heard = world.rows("SELECT e.text,e.at FROM event e JOIN heard h ON h.event=e.id WHERE h.who=? ORDER BY e.id DESC LIMIT 20", one["id"])
         return {
-            "game": games.view(scene), "skip": pace.free(scene),
+            "world": self.number, "game": games.view(scene), "skip": pace.free(scene),
             "party": party_id, "clock": clock_label(world.now), "season": days.season(scene.land, world.now, world), "hour": world.now % 1440 // 60, "region": {key: scene.land[key] for key in ("key", "name", "native", "hanzi", "tribe")}, "map": atlas.view(scene), "country": walking.view(scene, known),
             "place": {"id": place["id"], "name": place["name"], "about": place["about"], "in": inside and inside["name"]},
             "gate": place["name"] == scene.land["gate"] and scene.rank == "waiting",
