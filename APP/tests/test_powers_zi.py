@@ -292,3 +292,12 @@ def test_an_automatic_defence_asks_before_it_takes_the_reaction_of_a_readied_act
         assert any("fire_ward" in one for one in asked) is held and not f.me.reaction_available
         assert any(e.event_type == "ATTACK_ROLLED" and e.actor_id == ME for e in f.e.events) is held
     assert not bears(f.me, "readied")
+
+
+# Why: targeting an ally can drop the user before the Bonus Action is paid.
+def test_a_fighter_downed_by_declaring_a_bonus_action_cannot_finish_it():
+    f = Fight(["tianxia.talent.ice.frost_sheathed_guard_bonus_action_30_ft_1_min_1_cp"], qi=5)
+    run(f, ME, {"type": "condition", "condition": "captivated", "duration": "until_removed"}, by=FOE)
+    f.me.current_hp = 1
+    press(f, "Frost-Sheathed Guard", ALLY, dice=(4, 4, 4))
+    assert f.me.current_hp == 0 and not f.ally.temporary_hp

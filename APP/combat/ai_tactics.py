@@ -210,6 +210,8 @@ def _position_key(position):
 
 def _lost_from(engine, actor, foes, candidates):
     """For every square it could walk to: the foes it knows the place of now and would lose there (behind a wall, or deafened by the dark)."""
+    if not foes or not (actor.action_available or actor.bonus_action_available):
+        return {}
     from .read_queries import read_frame
     from .target_knowledge import can_see, located
     from .zones import current_inside_grants
@@ -590,8 +592,12 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             if engine.action_catalog[aid].concentration:
                 info["lost"] = held.get("damage") or 2 * held.get("control", 0)
     if not foes and READY in actions:
-        blow = best_blow(engine, actor)
-        actions[READY].update(readied=blow[1] if blow else 0, costs=blow[2] if blow else ())
+        from .typed_reactions import can_react, _uses_reaction
+        blow = best_blow(engine, actor) if can_react(engine, actor) else None
+        # Other automatic answers may spend the Reaction before the foe shows itself.
+        competing = any(_uses_reaction(row) and not row.get("held_back") and row["block"] != "opportunity"
+                        for row in engine.typed_reaction_rows.get(actor.entity_id, ()))
+        actions[READY].update(readied=blow[1] * (.5 if competing else 1) if blow else 0, costs=blow[2] if blow else ())
     flank_positions = _flank_positions(engine, actor, known_actors, foes, candidates, own_frame)
     bodies = _exposed_bodies(engine, actor)
     # What the actor can spend on defence instead of its next technique.
