@@ -4629,7 +4629,7 @@ function presetBar(sides, fightName, mapSelect, lightSelect, skillSelect, charac
     const restores = sides.map((side, index) => fillSavedTeam(side, preset.teams[index] || [], characters));
     if (preset.arena_id && [...mapSelect.options].some(option => option.value === preset.arena_id)) mapSelect.value = preset.arena_id;
     lightSelect.value = preset.light || "";
-    skillSelect.value = preset.computer_skill || 4;
+    skillSelect.value = preset.computer_skill || COMPUTER_SKILLS.length;
     describe();
     fightName.value = preset.fight_name || "";
     const results = await Promise.all(restores);

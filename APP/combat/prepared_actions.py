@@ -77,9 +77,10 @@ def best_blow(engine, actor):
     aimed at an unseen enemy that has just struck; nothing it gets back only by a Long Rest waits for a moment that may not come."""
     from .target_knowledge import is_attack
     from .weapon_delivery import ready_weapons
+    from .attack_reach import current_reach
 
     best = None
-    for key, (_name, _feet, _effect, costs, _ability) in _acts(engine, actor).items():
+    for key, (_name, feet, _effect, costs, _ability) in _acts(engine, actor).items():
         forms = ready_weapons(engine, actor).values() if key == 'attack' else [engine.action_catalog[key]] if key in engine.action_catalog else ()
         for action in forms:
             typed = action.parameters.get('typed') or {}
@@ -87,6 +88,9 @@ def best_blow(engine, actor):
             if action.target_kind == 'SELF' or held and actor.concentration or 'long' in str(typed.get('use_limit')).lower():
                 continue
             damage = (action.parameters.get('expected_damage') or 0) * (.5 if held else 1) * (1 if key == 'attack' or is_attack(action) else .5)
+            # A foe showing itself need not come close enough to touch.
+            reach = current_reach(engine, actor, action) if key == 'attack' else feet
+            damage *= min(1, (reach or 0) / 30)
             if damage > (best[1] if best else 0):
                 best = (key, damage, costs)
     return best

@@ -1776,6 +1776,10 @@ class Gate2Engine:
             candidates.append(self._candidate(CandidateKind.HOLD_POSITION, actor, "system:combat.hold_position", "Hold position"))
         if sources is None or SYSTEM_TURN in sources:
             candidates.append(self._candidate(CandidateKind.END_TURN, actor, SYSTEM_TURN, "End turn"))
+        if computer and flight.profile(self, actor).speed_ft:
+            from .flight_decision import useful_heights
+            levels = useful_heights(self, actor)
+            candidates = [c for c in candidates if not c.metadata.get("teleport") or c.destination.z in levels]
         if intent is not None and intent.destination is not None:  # the rules look at the chosen square only, at each of its heights
             at = intent.destination
             candidates = [c for c in candidates if c.destination is None or (c.destination.x, c.destination.y) == (at.x, at.y)]
@@ -1987,6 +1991,10 @@ class Gate2Engine:
             return hazard_by_cell[cell]
         routes = [(destination, route, False) for destination, route in reachable.items()]
         routes.extend((destination, route, True) for destination, route in alternatives)
+        levels = None
+        if intent is None and movement_grant_ft is None and candidate_knowledge.active(self) and flight.profile(self, actor).speed_ft:
+            from .flight_decision import useful_heights
+            levels = useful_heights(self, actor)
         for destination, route, route_bound in routes:
             if (actor.summon or {}).get("swarm") and not self.grid.volume_legal(
                     destination, footprint=self._footprint(actor), occupied_cells=occupied_cells):
@@ -1995,6 +2003,8 @@ class Gate2Engine:
                 continue
             path, cost = route[:2]
             mode = route[2] if len(route) > 2 else "walk"
+            if mode == "fly" and levels and destination.z not in levels:
+                continue
             if extra_cost and len(route) == 2:
                 cost *= self._drag_multiplier(actor)
             can_jump_down = False
@@ -2552,7 +2562,9 @@ class Gate2Engine:
                 elif candidate.kind == CandidateKind.MOVE:
                     self._resolve_movement(actor, candidate, intent, interrupt_after=before_acceptance)
                 elif candidate.kind in {CandidateKind.ACTION, CandidateKind.BONUS_ACTION}:
-                    self._play_action(actor, self.action_catalog[candidate.source_definition_id], candidate, intent)
+                    # Targeting someone can itself deal damage and drop the acting creature.
+                    if actor.active and actor.life_state in (None, "CONSCIOUS"):
+                        self._play_action(actor, self.action_catalog[candidate.source_definition_id], candidate, intent)
                 elif candidate.kind == CandidateKind.HOLD_POSITION:
                     from .hold_position import claim
                     claim(self, actor)

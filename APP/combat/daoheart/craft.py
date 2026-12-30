@@ -19,6 +19,7 @@ class Craft(Worth):
     def __init__(self, ctx, lore=1.0, tempo=0.0, seen=None, arts=None):
         """tempo: how much it minds giving the enemy a free blow. seen: from how many squares each enemy was seen to strike. arts: what an enemy is known to be able to do."""
         self.lore, self.tempo, self.seen, self.arts, self.scale = lore, tempo, seen or {}, arts, 1.0
+        self.threats = {}
         self.names = {id(info): source for source, info in ctx.tactics.get("actions", {}).items()}
         self.tried, self.told = Counter(), Counter()  # (art, target): how often in this fight, and the harm it did
         for e in ctx.recent_events:
@@ -69,7 +70,11 @@ class Craft(Worth):
     def threat(self, foe):
         """From how far this enemy walks up and strikes hard in one turn."""
         if self.arts:
-            arts = self.arts(foe.entity_id, self.actor.armor_class); return self.walk(foe) + max((feet for feet, harm, _ in arts if harm >= .5 * max(row[1] for row in arts)), default=5)
+            if foe.entity_id not in self.threats:
+                arts = self.arts(foe.entity_id, self.actor.armor_class)
+                strong = .5 * max((harm for _, harm, _ in arts), default=0)
+                self.threats[foe.entity_id] = self.walk(foe) + max((feet for feet, harm, _ in arts if harm >= strong), default=5)
+            return self.threats[foe.entity_id]
         return self.walk(foe) + 5 * self.seen[foe.entity_id] + 5 if foe.entity_id in self.seen else USUAL[2][0]
 
     def fear(self, foe, feet):

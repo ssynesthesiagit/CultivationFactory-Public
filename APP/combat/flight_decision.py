@@ -151,6 +151,12 @@ def attacks_of(view, actor, *, own):
     return tuple(out)
 
 
+def _out_of_reach(engine, foe):
+    """The lowest height above this foe that its melee attacks do not reach."""
+    reach = max((maximum(engine, foe, action) or 0 for action in attacks_of(engine, foe, own=False)), default=0)
+    return foe.position.z + engine._footprint(foe).width_cells + reach // engine.grid.square_size_ft
+
+
 def highest_useful(engine, actor):
     """The highest square the computer's own flyer has any use for.
 
@@ -158,13 +164,27 @@ def highest_useful(engine, actor):
     roof and perceived foe, one square out of that foe's melee reach. People keep the whole sky.
     """
     from .candidate_knowledge import roster
-    size = engine.grid.square_size_ft
     top = max(actor.position.z, engine.grid.altitude_ceiling_z)
     for foe in roster(engine):
         if foe.active and relation(engine, actor, foe) == ENEMY:
-            reach = max((maximum(engine, foe, action) or 0 for action in attacks_of(engine, foe, own=False)), default=0)
-            top = max(top, foe.position.z + engine._footprint(foe).width_cells + reach // size)
+            top = max(top, _out_of_reach(engine, foe))
     return top
+
+
+def useful_heights(engine, actor):
+    """The heights a computer's flyer weighs: the ground, the roofs, its own, as low as it gets this turn,
+    level with each creature it knows, and just out of each foe's melee reach."""
+    from .flight import remaining
+    from .target_knowledge import actors_for
+    z = actor.position.z
+    levels = {0, z, max(0, z - remaining(engine, actor, "fly") // engine.grid.square_size_ft),
+              *(roof.walk_ft // 5 for roof in engine.grid.roof_surfaces)}
+    for other in actors_for(engine, actor):
+        if other.active:
+            levels.add(other.position.z)
+            if relation(engine, actor, other) == ENEMY:
+                levels.add(_out_of_reach(engine, other))
+    return levels
 
 
 def _expiry_due(view, holder, row, checkpoint):
