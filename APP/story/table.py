@@ -121,8 +121,8 @@ class Table:
                 if place["id"] in visited or "keeper" in place["data"]:
                     roads.settle_city(self.world, land, place["name"])
         threading.Thread(target=self._wake, daemon=True).start()
-        for party, turn in (self.world.setting("playing") or {}).items():  # the game was stopped in the middle of these turns
-            self.play(int(party), *turn)
+        for turn in (self.world.setting("playing") or {}).values():  # the game was stopped in the middle of these turns
+            self.play(self._party(turn[0]), *turn)
 
     def _begun(self) -> None:
         """What is true in this world alone: its reign, the day it begins, and one answer to each mystery in the world book, drawn once and kept."""
@@ -317,8 +317,9 @@ class Table:
             if kind != "open" and (live := self.live.get(party_id) or {}).get("busy") and live["who"] == player_id:
                 raise ValueError("The game master is still answering.")
             self.next[party_id] += 1  # whoever comes to others walks in when the passage being told has ended, and what a friend does comes next too
-            self.changed.wait_for(lambda: not self._telling(party_id))
+            self.changed.wait_for(lambda: not self._telling(self._party(player_id)))
             self.next[party_id] -= 1
+            party_id = self._party(player_id)
             if kind not in ("open", *APART, "fight", *GOES):
                 if name := fight.others(scene := gm.Scene(self.world, party_id, player_id)):
                     raise ValueError(f"{name} has a fight before them, and that comes first.")
@@ -326,9 +327,13 @@ class Table:
                     raise ValueError("You lie there beaten, and all that you can do is speak.")
             self._takes(party_id, player_id, games.public(self.world.thing(party_id)["data"], player_id, text) if kind == "you" else text, kind)
         with self.world.saving():
-            self._playing(party_id, [player_id, text, kind])
+            self._playing(player_id, [player_id, text, kind])
         goes = kind in GOES or kind == "you" and any(named(friend["name"], text) for friend in self._near(gm.Scene(self.world, party_id, player_id)))
         threading.Thread(target=self._goes if goes else self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
+
+    def _party(self, player_id: int) -> int:
+        """Whom a player is with right now. When a friend's passage is written down, the friend may have gone somewhere else with it."""
+        return self.world.thing(player_id)["data"]["party"]
 
     @contextmanager
     def _seat(self, *parties: int):
@@ -360,21 +365,19 @@ class Table:
         try:
             with self._seat(party_id), world.turn:
                 self._record(party_id, self.model())
+                party_id = self._party(player_id)
                 friend = int(text) if kind == "join" else self._sought(party_id, player_id, text) if kind == "you" else None
             with self._seat(party_id, *([world.thing(friend)["data"]["party"]] if friend else [])), world.turn, world.saving():
                 there = self._beside(party_id, player_id, friend) if friend else party_id if kind == "you" else self._apart(party_id, player_id, kind == "climb")
                 if kind == "you" and friend:
                     self._comes(there, player_id, friend)
-                self._playing(party_id)
         except Exception as problem:
-            return self._failed(party_id, problem)
+            return self._failed(player_id, problem)
         if there != party_id:
             with self.changed:
                 self._show(party_id, busy=False)
                 self.changed.wait_for(lambda: not self._telling(there))
                 self._takes(there, player_id, text, kind)
-        with world.saving():
-            self._playing(there, [player_id, text, kind])
         self._turn(there, player_id, text, kind)
 
     def _apart(self, party_id: int, player_id: int, climb: bool = False) -> int:
@@ -442,17 +445,17 @@ class Table:
             self._line(here, "note", None, f"{scene.actor['name']} leaves.", {"type": "go"})
         scene.keep(due)
 
-    def _playing(self, party_id: int, turn: list | None = None) -> None:
+    def _playing(self, player_id: int, turn: list | None = None) -> None:
         """Keep the turn being played, so that a restart of the game goes on with it."""
-        others = {party: one for party, one in (self.world.setting("playing") or {}).items() if party != str(party_id)}
-        self.world.set("playing", others | ({str(party_id): turn} if turn and turn[2] in ("open", "you", "ask", "join", "part") else {}))
+        others = {key: one for key, one in (self.world.setting("playing") or {}).items() if one[0] != player_id}
+        self.world.set("playing", others | ({str(player_id): turn} if turn and turn[2] in ("open", "you", "ask", "join", "part") else {}))
 
-    def _failed(self, party_id: int, problem: Exception, lost: str = "") -> None:
+    def _failed(self, player_id: int, problem: Exception, lost: str = "") -> None:
         """The browser gets its text back and the reason, and the log says where it happened."""
         traceback.print_exception(problem)
         with self.world.saving():
-            self._playing(party_id)
-        self._show(party_id, busy=False, error=self._reason(problem), lost=lost)
+            self._playing(player_id)
+        self._show(self._party(player_id), busy=False, error=self._reason(problem), lost=lost)
 
     def _tick(self, party_id: int) -> int:
         return (self.live.get(party_id) or {}).get("turn", 0) + 1
@@ -482,6 +485,8 @@ class Table:
             try:
                 self._keep_sheets()
                 self._record(party_id, model)  # only if the last passage could not be recorded
+                if (there := self._party(player_id)) != party_id:
+                    return threading.Thread(target=self._turn, args=(there, player_id, text, kind), daemon=True).start()
                 scene = gm.Scene(world, party_id, player_id)
                 if kind not in (*APART, "vow"):
                     scene.actor["data"].pop("awakened", None)  # the first thing they do
@@ -715,9 +720,9 @@ class Table:
                         scene.party["data"]["unrecorded"] = {"line": line, "loose": bool(beat.get("loose") or kind in pace.ARRIVALS or kind == "open" and pace.free(scene) or scene.place["id"] != scene.began["id"] and not leap), "at": began, "who": player_id, "next": beat.get("next") or fight.helpless(scene) and next((one["id"] for one in scene.living if one["id"] not in scene.party["data"]["mercy"]), None) or player_id, "asked": asked, "stumbles": trial.failed(rolls), "fell": bool(rolls and scene.fell), "errand": bool(errand), "look": stays, "mercy": scene.party["data"].pop("mercy") if decided else None,
                                                               "settled": settled + ["TIME", "REST"] * bool(scene.leads) + ["FIGHT"] * bool(errand and not stays and standing.last(scene)) + (["COIN"] if scene.marks or great.busy(scene) or errand and standing.pays(errand) else []) + ["TIME"] * any("hours" in roll for roll in rolls) + ["ITEM"] * bool(scene.find) + (["HEAL"] if used else []), "used": used and used["name"]}
                     self._keep(scene)
-                    self._playing(party_id)
+                    self._playing(player_id)
             except Exception as problem:
-                return self._failed(party_id, problem, text if kind in ("you", "ask") else "")
+                return self._failed(player_id, problem, text if kind in ("you", "ask") else "")
             self._show(party_id, busy=False, text="", eyes=[] if kind in APART or kind == "open" and not joined else [one["id"] for one in scene.living if one["id"] != player_id])
             for key in dict.fromkeys((scene.land["house"], scene.land["key"])):
                 self.write(key)
@@ -856,7 +861,7 @@ class Table:
                             break
                 if not scene.actor["state"]:
                     marks += trial.after(scene, owed["stumbles"])
-                self._marks(party_id, marks)
+                self._marks(party_id, marks, owed["who"])
                 del scene.party["data"]["unrecorded"]
                 scene.party["data"]["last"] = world.now
                 scene.keep()
@@ -879,7 +884,7 @@ class Table:
                     player["data"]["last_bill"] = note
             changed += trial.stay(scene, others) + libraries.due(scene) + great.after(scene) + sect.goes_on(scene) + bands.rises(scene) + bands.shares(scene)
             lanes.belongs(scene, changed)
-            self._marks(party_id, changed)
+            self._marks(party_id, changed, owed["who"])
             del scene.party["data"]["unrecorded"]
             scene.party["data"]["last"] = world.now
             scene.keep()
@@ -907,28 +912,33 @@ class Table:
         with self.world.saving():
             if taken != "NO":
                 cargo.robbed(scene, marks := [], taken)
-                self._marks(party_id, marks)
+                self._marks(party_id, marks, owed["who"])
                 if taken != "PASS":
                     settled = [*settled, "ITEM", "COIN"]
-            self._marks(party_id, scene.save(called, settled))
+            self._marks(party_id, scene.save(called, settled), owed["who"])
             if sect.of(one) and scene.place["name"] == mortal.region(one["data"]["sect"])["standing"]["disciple"]["mat"]:
                 sect.of(one)["home"] = True
-            self._marks(party_id, losses)
+            self._marks(party_id, losses, owed["who"])
             creeds.settle(scene, belief)
             webs.settle(scene, verdict)
             vast.record(scene, called)
             for roll in heights.read(scene, called):
                 self._line(party_id, "roll", one["id"], roll["text"], roll)
-            self._marks(party_id, springs.settle(scene, result))
+            self._marks(party_id, springs.settle(scene, result), owed["who"])
             if tried:
-                self._marks(party_id, tried.after(scene, owed["stumbles"]))
+                self._marks(party_id, tried.after(scene, owed["stumbles"]), owed["who"])
             if owed.get("errand") and scene.leads:
                 with scene.led():
-                    self._marks(party_id, standing.after(scene, called, owed["stumbles"], owed.get("fell"), owed.get("look")))
+                    self._marks(party_id, standing.after(scene, called, owed["stumbles"], owed.get("fell"), owed.get("look")), owed["who"])
             if owed.get("mercy"):
-                self._marks(party_id, fight.spared(scene, owed["mercy"]))
+                self._marks(party_id, fight.spared(scene, owed["mercy"]), owed["who"])
             scene.party["data"]["unrecorded"] |= {"moved": {item: holder["id"] for item, holder in scene.moved.items()}, "sought": scene.sought}
             self._keep(scene)
+        with self.changed:  # and whoever stayed behind may already have said what they do next
+            live = self.live.get(party_id) or {}
+            if live.get("busy") and (there := self._party(live["who"])) != party_id:
+                self.live[there], self.live[party_id] = live, {"busy": False, "turn": self._tick(party_id)}
+                self.changed.notify_all()
 
     def _says(self, model: dict, *asked, **how) -> str:
         with self.world.waiting():

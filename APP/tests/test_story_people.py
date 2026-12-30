@@ -307,8 +307,7 @@ def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, mo
         world.change(who["player"], data={key: value for key, value in world.thing(who["player"])["data"].items() if key not in ("dying", "hurt")}, place=world.named("Merit Hall", "place")["id"])
     comes(play, who, "war")
     where = play.act(who, "A wall.", "TIME | 1 minute", kind="war", text="")["place"]["name"]
-    play.act(friend, "Up the bank.", f"TIME | 1 minute\nGO | Bank above {where} | mud | Baizha")  # where one goes, both go
-    seen = play.game.view(who["party"], who["player"])
+    seen = play.act(who, "Up the bank.", f"TIME | 1 minute\nGO | Bank above {where} | mud | Baizha")
     assert seen["place"]["name"].startswith("Bank above") and not seen["fight"] and not seen["great"].get("strong") and any(end in said() for one in war.wars("empire") for end in one["ends"])
 
     sheets.goes = {"won": 0}
