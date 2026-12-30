@@ -20,7 +20,7 @@ button, input, select, textarea { font: inherit; color: var(--cf-text); }
 button { display: inline-flex; gap: var(--space-2); align-items: center; justify-content: center; min-height: 38px; padding: var(--space-2) var(--space-4); border: 1px solid var(--cf-line-strong); border-radius: var(--cf-radius); background: transparent; font-weight: 600; line-height: 1.25; cursor: pointer; }
 @media (hover: hover) { button:hover:not(:disabled) { border-color: var(--cf-accent); background: var(--cf-tile); } }
 button:active:not(:disabled) { translate: 0 1px; }
-button:disabled { border-color: var(--cf-line); color: var(--cf-faint); cursor: default; }
+button:disabled, [inert] button { border-color: var(--cf-line); color: var(--cf-faint); cursor: default; }
 button[aria-pressed="true"] { border-color: var(--cf-accent); background: var(--cf-chip); color: var(--cf-chip-text); }
 .primary:not(:disabled) { border-color: var(--cf-accent); background: var(--cf-accent); color: var(--cf-on-accent); }
 .primary:hover:not(:disabled) { background: var(--cf-accent-hover); }
