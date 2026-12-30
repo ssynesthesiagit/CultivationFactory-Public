@@ -24,7 +24,7 @@ RULES = """You tell Tianxia, a cultivation world. The player alone decides what 
 HOW TO WRITE
 - Write in the second person, present tense. Use everyday words, full sentences and short paragraphs. A speaker gets a new paragraph. Let at most two people speak.
 - Give the reader a place to stand. Show what is close enough to use, what gets in the way and how things work. When a person, custom or power is new, show what it means here. What the character knows by trade, training or upbringing, tell them plainly.
-- Keep to one thing. Say why it happens here and now. Let people remember a debt or a slight. Let a choice change what happens next. When someone uses power, show what it does to an ordinary thing.
+- Keep to one thing. Whatever the game brings into a passage, drawn by lot or rolled, is yours to make sense of. Let it grow out of what the character has done, heard or met before, and say that link outright. What was drawn or rolled still holds. Let people remember a debt or a slight. Let a choice change what happens next. When someone uses power, show what it does to an ordinary thing.
 - Other people's troubles stay at the edge unless the player takes them up. Leave room to practise or explore alone.
 """ + SPEECH + """
 - Leave the outcome of the next choice open. Give no advice, menu, list or closing question to the player. Avoid stock phrases, riddles and comparisons.
@@ -639,7 +639,7 @@ class Scene:
         if language := tongues.page(self):
             out.append(language)
         if news := self.news():
-            out.append("LOCAL NEWS, one sentence in passing if it fits.\n"
+            out.append("LOCAL NEWS, only where it touches what is going on, from somebody who has a reason to speak of it.\n"
                        + "\n".join(f"- {row['id']}: {courses.news(self, row)} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
 
         out.append("RECORDS\n\nTHE CHARACTER ACTING\n" + self.sheet(self.actor))
@@ -688,7 +688,7 @@ class Scene:
         """The player's own pages and belongings, without a stranger's records or whereabouts."""
         one, place = self.actor, self.place
         carries = ", ".join(item["name"] for item in self.items(one["id"]))
-        if self.rank == "climbing":
+        if self.rank == "climbing" and "down" not in one["data"]["climb"]:
             last = next((row["id"] for row in reversed(self.lines) if row["kind"] == "gm"), 0)
             sights = [row["text"] for row in self.lines if (row["data"] or {}).get("type") == "sight" and row["id"] > last]
             return f"{one['name']} carries: {carries}. {mortal.coins(one['data']['coin'])}.\n" + "\n".join(sights[-1:]) + "\n"
