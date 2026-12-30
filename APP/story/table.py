@@ -103,7 +103,7 @@ class Table:
         self.world.fresh = fresh.Shelf(folder)  # what has never happened in any of them
         self.folder = folder
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
-        self.changed, self.reading = threading.Condition(), threading.Lock()
+        self.changed, self.reading = threading.Condition(), threading.RLock()
         self.seated, self.next = set(), Counter()  # the parties whose passages are being told or written down, and how many of a party wait to say what they do next
         self.tailor, self.made = ThreadPoolExecutor(1), {}  # sheets for whoever is about to fight, one after the other, and the ground they fight on: person or place -> what it adds to them
         self.meant: dict[str, list[float]] = {}
@@ -506,7 +506,7 @@ class Table:
                 if market and kind not in (*danger.STAYS, "buy", "sell", "aside", "instalment", "homeward"):
                     kind, text = "homeward", ""
                 learns = scene.actor["data"]["trial"] in ("weighing", "offered") and (lambda system, question, shape: self._says(model, system, [question], heat=0.3, shape=shape))
-                said, meant = text, kind == "you" and (("lesson", calling.hears(scene, text, self._judge, learns)) if learns else fight.looks(scene, text, self._judge))
+                said, typed, meant = text, kind == "you", kind == "you" and (("lesson", calling.hears(scene, text, self._judge, learns)) if learns else fight.looks(scene, text, self._judge))
                 if meant:
                     kind, text = meant
                 deep, within = standing.deep(scene), vast.here(scene) or delves.here(scene)
@@ -730,7 +730,7 @@ class Table:
                 self.write(key)
             try:
                 if kind not in APART:
-                    self._each(party_id, model, line, said if kind in ("you", "linger") else "" if kind in ("open", "join") else None)
+                    self._each(party_id, model, line, said if typed else "" if kind in ("open", "join") else None, scene.began["id"])
                     self._record(party_id, model)
                     self._go_on(mortal.region(scene.land["key"]))
                     if world.now // HOUR > scene.listening // HOUR:
@@ -756,10 +756,10 @@ class Table:
         """What was asked last, and the passage that answered it."""
         return [owed["asked"], self.world.one("SELECT text FROM line WHERE id=?", owed["line"])["text"]]
 
-    def _each(self, party_id: int, model: dict, line: int, words: str | None) -> None:
-        """Everybody there reads the passage through their own eyes, and has things of their own to do next. All of it is asked for at the same time."""
+    def _each(self, party_id: int, model: dict, line: int, words: str | None, where: int) -> None:
+        """Everybody ``where`` it began reads the passage through their own eyes, and has things of their own to do next. All of it is asked for at the same time."""
         world = self.world
-        actor = world.thing(self.live[party_id]["who"])
+        actor = {**world.thing(self.live[party_id]["who"]), "place": where}
 
         def one(reader: dict) -> None:
             with world.turn:
@@ -786,7 +786,7 @@ class Table:
                 if not self.next[party_id]:
                     self._offer(party_id, model, player)
 
-        players = [p for p in world.things("kind='player' AND state='' AND (place=? OR json_extract(data,'$.party')=?)", actor["place"], party_id)
+        players = [p for p in world.things("kind='player' AND state='' AND (place=? OR json_extract(data,'$.party')=?)", where, party_id)
                    if p["data"]["party"] == party_id or words and eyes.together(actor, p)]
         with ThreadPoolExecutor(len(players) or 1) as all_:
             jobs = [all_.submit(one, reader) for reader in players]
@@ -802,7 +802,8 @@ class Table:
         scene = gm.Scene(world, party_id, player)
         one, offered, acted, read = scene.actor, [], player == owed["who"], eyes.told(world, scene.actor, 9)
         tried, stumbles = ordeal(one), owed["stumbles"] * acted
-        if not read or "game" in scene.party["data"] or one["state"] == "dead" or one["data"].get("dying") or one["data"]["trial"] == "offered" or tried and not tried.lost(one, stumbles) and tried.last(one):
+        over = tried and not tried.lost(one, stumbles) and tried.last(one)
+        if not read or "game" in scene.party["data"] or one["state"] == "dead" or one["data"].get("dying") or one["data"]["trial"] == "offered" or over and tried is realm:
             return  # there is nothing to choose
 
         waiting = pace.called(scene) and not scene.party["data"].get("threat")
@@ -820,12 +821,10 @@ class Table:
         beaten = not acted and not fight.helpless(scene) and fight.fighters(scene, scene.party["data"].get("mercy", ()))  # their friend lies before them
         asker = world.thing(owed["who"]) if not acted and not beaten and player == owed["next"] else None  # or has just turned to them
         purse_now = mortal.coins(one["data"]["coin"] - (scene.has_time and purse.owes(scene, one)))
-        if one["data"]["trial"] == "weighing":
+        if one["data"]["trial"] == "weighing" or over:  # the last passage of the climb asks the first question
             question, shape = calling.OFFER.format(name=one["name"], question=calling.asked(one["data"])["text"]), calling.FOUR
         elif tried is trial and not trial.lost(one, stumbles):
-            climb = one["data"]["climb"]
-            here = climb["events"][len(climb["went"])].format(name=one["name"]) if scene.land["house"] == "empire" else scene.last
-            question, shape = f"In my way now: {here}\n{trial.OFFER}", dao.shape(("BEAR", "BEND", "GIVE", "DARE"))
+            question, shape = f"In my way now: {scene.last}\n{trial.OFFER}", dao.shape(("BEAR", "BEND", "GIVE", "DARE"))
         elif not (asker or beaten) and (waiting or pace.free(scene)):
             place = pace.mat(scene)
             home = f", or ask where to sleep (use the name {place['name']} only if the player has read it)" if place else ""
@@ -949,7 +948,7 @@ class Table:
 
     def _wake(self) -> None:
         """Before anyone plays: new pages get their meaning, and new people their lives."""
-        with WAKING:
+        with self.reading, WAKING:  # a turn played meanwhile does not begin to read by itself
             if self.number:
                 self.world.shares(self.folder / "world.db")
             self._read()
