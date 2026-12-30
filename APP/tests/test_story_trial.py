@@ -36,12 +36,20 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     before = skill()
     path, purse = seen["offer"]["ways"][1]["paths"][0], seen["you"]["coin"]
     *gear, coin = seen["offer"]["kits"][path]["option_a"].split("; ")
-    seen = play.act(who, "You wake.", "TIME | 1 hour", "The climb, summed up.", kind="vow", text=vow(seen, names[1], path, "option_a", "I answer for it | always."))  # by now the old lines are folded
+    seen = play.act(who, "You wake.", "TIME | 1 hour",
+                    "Zou Youdai | IN | A ferry girl of nineteen with a gap in her teeth. | She wants to fly between the terraces. | 2 | held up the wet sheet for them\n"
+                    "Jiang Xuantang | OUT | A man of eighteen from a temple. | He wants a bed of his own. | 1 | could not get up any more", "The climb, summed up.", kind="vow", text=vow(seen, names[1], path, "option_a", "I answer for it | always."))  # by now the old lines are folded
     you = seen["you"]
     assert all("another weapon" in thing or {item["name"] for item in you["items"]} & {thing, *thing.split(" or ")} for thing in gear) and you["coin"] == purse + 10 * int(coin.split()[0])  # of some there is a choice
     assert (you["trial"], you["level"], you["aspect"], seen["nature"]["words"]) == ("disciple", 1, names[1], "I answer for it | always.") and seen["place"]["name"] == "The Bell Ridge"
     assert not seen["arts"]["versions"] and [way["name"] for way in seen["journal"]["ways"]] == sorted(("Way of Ash", names[1]))
     assert you["hp"] == you["max_hp"] >= 7 and skill() == before + 2
+    world, story = play.game.world, next(asked for asked in play.asked if "WHAT THE TELLER WAS GIVEN" in asked)
+    zou = world.named("Zou Youdai", "person")  # whoever came through beside them lives there from now on, and remembers it
+    assert "> Deed 0." in story and "Outcome 5." in story and climb["along"] in story
+    assert (world.thing(zou["place"])["name"], zou["data"]["level"], zou["data"]["wants"], mind.aged(zou["about"])) == ("Disciples' Terrace", 1, "She wants to fly between the terraces.", 19)
+    assert f"Toward {you['name']} +2: held up the wet sheet for them." in gm.Scene(world, who["party"], who["player"]).person(zou, True)
+    assert "Taken in as well: Zou Youdai" in [row["text"] for row in seen["lines"]] and not world.named("Jiang Xuantang", "person") and seen["you"]["climb"]["with"] == ["Zou Youdai"]
     assert any("no candidate any more" in asked for asked in play.asked)  # or the game master goes on as if the trial were still to come
 
 
