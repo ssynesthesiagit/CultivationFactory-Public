@@ -844,11 +844,11 @@ function composer() {
   document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight?.match);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
-  const tried = document.querySelector("#trial"), { event } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
-  tried.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
+  const tried = document.querySelector("#trial"), { climb, storm } = you, errand = view.standing?.errand;
   tried.replaceChildren(...errand?.depth ? [el("strong", {}, errand.title), ` · Depth ${errand.room.number}, ${errand.room.title}. ${errand.gate}`] : errand ? [el("strong", {}, `${errand.own ? errand.own.head : STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${[errand.lead, errand.mate].filter(Boolean).join(" and ")}.${errand.room ? ` Room ${errand.room.number}: ${errand.room.title}.` : ""}`]
-    : storm ? [el("strong", {}, `Heaven's storm. ${storm.won} of 3 answers have held, ${storm.lost} of 3 have not. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse. Meet it with what you can do, or give up something dear for good.", storm.guard && !storm.over ? ` ${storm.guard.name} stands beside you.` : ""]
-    : [el("strong", {}, `The trial, ${event} of ${you.climb.events.length}. `), you.tells, " You can look around or stop to catch your breath."]);
+    : storm?.part ? [el("strong", {}, `Heaven's storm. ${storm.won} of 3 answers have held, ${storm.lost} of 3 have not. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse. Meet it with what you can do, or give up something dear for good.", storm.guard && !storm.over ? ` ${storm.guard.name} stands beside you.` : ""]
+    : you.trial === "climbing" && climb.event ? [el("strong", {}, `The trial, ${climb.event} of ${climb.events.length}. `), you.tells, " You can look around or stop to catch your breath."] : []);
+  tried.hidden = you.state === "dead" || !tried.firstChild;
   instead.replaceChildren(...(inside || []));
 }
 
