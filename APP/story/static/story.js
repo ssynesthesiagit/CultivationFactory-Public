@@ -38,15 +38,16 @@ async function call(path, body, method = "POST") {
   const ask = async () => {
     for (;;) {
       const answer = await fetch(`/api/story${path}`, body === undefined ? {} : { method, headers: { "content-type": "application/json", "x-foundry-token": token }, body: JSON.stringify({ ...body, once }) }).catch(() => null);
-      away.hidden = Boolean(answer) && answer.status !== 502; // 502: the phone's relay finds no game
-      if (away.hidden) return answer;
+      const said = await answer?.text().catch(() => null) ?? null; // null: the signal went before all of it had come
+      away.hidden = said !== null && answer.status !== 502; // 502: the phone's relay finds no game
+      if (away.hidden) return [answer, said];
       await new Promise(done => setTimeout(done, 1000));
     }
   };
-  let answer = await ask();
-  if (answer.status === 403) { await session(); answer = await ask(); } // the game was restarted after this page loaded
+  let [answer, said] = await ask();
+  if (answer.status === 403) { await session(); [answer, said] = await ask(); } // the game was restarted after this page loaded
   if (body === undefined && ![...document.querySelectorAll("textarea")].some(one => one.value)) checkBuild(answer.headers.get("X-Factory-Build"), ownBuild(import.meta.url)); // after an update of the game the page loads again, but never while somebody writes
-  const data = await answer.json().catch(() => ({}));
+  const data = await new Response(said).json().catch(() => ({}));
   if (!answer.ok) throw new Error(typeof data.detail === "string" ? data.detail : data.detail?.message || "The Factory did not accept that. Reload the page and try again.");
   return data;
 }
@@ -358,7 +359,7 @@ async function see(player, mine) {
 
 async function play(player) {
   const mine = ++playing;
-  older = []; card = null; painted.clear();
+  older = []; card = null; painted.clear(); sending = false;
   if (!await see(player, mine)) return;
   showMasters(view.world);
   tab = "you";
@@ -426,25 +427,27 @@ function follow() {
 }
 
 async function send(kind, text = document.querySelector("#say").value.trim()) {
+  if (sending) return;
   const box = document.querySelector("#say");
   if (!text && (kind === "you" || kind === "ask")) return box.focus();
   wrong("");
   if (!wide.matches) { box.blur(); fold(true); lower(); } // the answer needs the room the keyboard or the sheet takes
-  const next = document.querySelector("#next");
+  const mine = playing, next = document.querySelector("#next");
   next.hidden = !telling || telling === view.you.id; // while a friend is being answered, this waits and comes next
   sending = true; still();
-  try {
-    await call(`/lives/${view.you.id}/turn`, { text, kind });
-    box.value = ""; grow(); follow();
-    document.querySelector("#hail").replaceChildren();
-  } catch (problem) { wrong(problem.message); }
+  const refused = await call(`/lives/${view.you.id}/turn`, { text, kind }).then(() => "", problem => problem.message);
+  if (mine !== playing) return;
   next.hidden = true; sending = false; still();
+  if (refused) return wrong(refused);
+  box.value = ""; grow(); follow();
+  document.querySelector("#hail").replaceChildren();
 }
 
-/** Nobody does two things at once: the buttons rest while your own turn is being told or waits for a friend's. */
+/** Nobody does two things at once: the buttons and the choices rest while your own turn is on its way, waits for a friend's or is being told. */
 let telling = 0, sending = false;
 function still() {
   for (const each of document.querySelectorAll("#composer button:not(#fold), #instead button")) each.disabled = sending || telling === view.you.id;
+  document.querySelector("#choices").inert = sending;
 }
 
 /** Put words in the composer for the player to finish. */
