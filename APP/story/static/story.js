@@ -410,14 +410,18 @@ function fold(small) {
 }
 function wrong(text) { document.querySelector("#wrong").textContent = text; }
 
-/** Put the newest turn at the top of the view. Its text then stays still while the rest of it comes in below. */
+/** Put the player's newest turn at the top of the view. Its text then stays still while the rest of it comes in below. What friends do comes in below it too, and the view goes down only as far as it takes to read that. */
 function follow() {
   const box = document.querySelector("#scroll"), rest = document.querySelector("#rest"), y = one => one.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-  let start = document.querySelector("#now").firstElementChild || [...document.querySelectorAll("#lines > :is(.passage, .aside-answer)")].at(-1);
-  if (!start) return;
-  while (start.previousElementSibling?.matches(".said, .roll, .landscape, .arrive:has(+ .landscape)")) start = start.previousElementSibling;
-  rest.style.height = `${Math.max(0, y(start) - 16 + box.clientHeight - y(rest))}px`;
-  box.scrollTop = y(start) - 16;
+  const told = [...document.querySelectorAll("#lines > :is(.passage, .aside-answer)")], last = told.at(-1), own = telling === view.you.id && document.querySelector("#now").firstElementChild || told.findLast(one => !one.theirs) || last;
+  if (!own) return;
+  const top = start => {
+    while (start.previousElementSibling?.matches(".said, .roll, .landscape, .arrive:has(+ .landscape)")) start = start.previousElementSibling;
+    return y(start) - 16;
+  };
+  const at = last ? Math.max(top(own), Math.min(top(last), y(rest) - box.clientHeight)) : top(own);
+  rest.style.height = `${Math.max(0, at + box.clientHeight - y(rest))}px`;
+  box.scrollTop = at;
   held = box.scrollTop; follows = true;
 }
 
@@ -672,8 +676,7 @@ async function before() {
 function drawn(lines) {
   const out = [];
   for (const line of lines) {
-    if (line.kind === "note" && line.who && line.who !== view.you.id) continue;  // it is for the player whose character it is about
-    if (line.kind === "gm") out.push(passage(line.text, line.id), ...line.data?.picture ? [picture(line.id)] : []);
+    if (line.kind === "gm") out.push(Object.assign(passage(line.text, line.id), { theirs: line.who && line.who !== view.you.id }), ...line.data?.picture ? [picture(line.id)] : []);
     else if (line.kind === "look") out.push(passage(line.text, line.id));
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
@@ -682,7 +685,7 @@ function drawn(lines) {
     else if (line.kind === "roll") out.push(rolled(line.data));
     else if (line.data?.type === "dao") out.push(el("div", { className: "turning" }, el("p", {}, line.text.split(":")[0]), el("p", { className: "dao" }, line.data.dao)));
     else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to wake, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
-    else if (line.data?.type === "go") {
+    else if (line.data?.type === "go" && line.data.text) {  // a place is a new chapter, and somebody who comes or leaves is a note
       out.push(el("p", { className: "arrive" }, line.text));
       if (line.data.painting) out.push(landscape(line.data.painting));
     }
@@ -821,7 +824,7 @@ function now(live) {
     else inside.push(live.text ? passage(live.text) : el("p", { className: "thinking" }, live.kind === "open" ? "The game master is setting the scene" : live.kind === "fight" ? "The fight is under way" : live.rolls.length ? "The game master is seeing it through" : "The game master is deciding"));
   }
   const box = document.querySelector("#scroll"), turn = document.querySelector("#now");
-  if (live.busy && !turn.firstElementChild && box.scrollHeight - box.scrollTop - box.clientHeight < 140) follows = true; // a new turn, and nobody is reading further up
+  if (live.busy && live.who === view.you.id && !turn.firstElementChild && box.scrollHeight - box.scrollTop - box.clientHeight < 140) follows = true; // a new turn, and nobody is reading further up
   turn.replaceChildren(...inside);
   document.querySelector("#choices").hidden = live.busy && live.who === view.you.id;
   if (live.busy && !document.querySelector("#composer").hidden) document.querySelector("#instead").hidden = true;

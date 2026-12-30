@@ -301,6 +301,23 @@ def test_a_walk_and_a_spoken_start_leave_the_others_where_they_were(play, monkey
     left = play.born(party=three["party"])["player"]
     play.act(three, "YES", "They reach a hollow.", "TIME | 1 minute", text='I say, "Wait for me here." I walk southwest for one day.')
     assert now(left)["place"]["id"] != now(three["player"])["place"]["id"] and "“Wait for me here.”" in now(left)["lines"][-1]["text"]  # they still hear what is said on the way out
+    four = play.born()
+    other = play.born(party=four["party"])["player"]
+    here, written = now(other)["place"], table.Table._written
+
+    def meanwhile(*args):  # whoever stays has said what they do next before it is written down that the first one has gone
+        monkeypatch.setattr(table.Table, "_written", written)
+        play.game.play(four["party"], other, "I count the carts.")
+        written(*args)
+    monkeypatch.setattr(table.Table, "_written", meanwhile)
+    play.left.extend(("You walk to the weir.", "TIME | 1 hour\nGO | Weir | white water | Baizha", "Nine carts.", "TIME | 1 minute"))
+    play.game.play(four["party"], four["player"], "I walk to the weir.")
+    while play.left or any(live["busy"] for live in play.game.live.values()):
+        play.game.wait(four["party"], other, play.game.live[four["party"]]["turn"], 0.05)
+    begun("_turn")
+    texts = lambda player: [line["text"] for line in now(player)["lines"]]
+    assert now(other)["place"] == here and {"I count the carts.", "Nine carts."} <= {*texts(other)} and "Weir" not in texts(other)
+    assert now(four["player"])["place"]["name"] == "Weir" and "Weir" in texts(four["player"]) and "Nine carts." not in texts(four["player"])
 
 
 def test_a_model_moves_only_after_a_person_and_reads_only_its_own_page(play, monkeypatch):
