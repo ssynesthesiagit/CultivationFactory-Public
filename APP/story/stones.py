@@ -189,7 +189,6 @@ def cut(scene, marks: list[dict], sold: bool = False) -> str:
     """The stone is cut through, for the character or for whoever has bought it from them."""
     world, one, land = scene.world, scene.actor, scene.land["stones"]
     by, stone = _bidder(scene), one["data"].pop("stone")
-    scene.party["data"]["scene"] = 0  # whatever went on before this is over
     owner, inside, name = by if sold else one, stone["inside"], stone["name"]
     how = f"{land['keeper']} has set the saw to it again for {one['name']}"
     if sold:
@@ -200,7 +199,6 @@ def cut(scene, marks: list[dict], sold: bool = False) -> str:
     if inside == "alive":
         matter = pace.drawn(world, scene.land["key"], one["name"], land["keeper"], "In a stone")
         pace.begins(scene, matter)
-        scene.party["data"]["scene"] = pace.AFTER["open"] * len(scene.living)
         world.happened(f"Something alive came out of a blind stone at {land['at']}.", place=scene.place["id"], region=scene.land["key"], reach="town", about=scene.ids)
         return WAKES.format(how=how, stone=name, clock=now, matter=matter["text"], name=one["name"])
     worth, what, after = 0, None, ""

@@ -40,8 +40,10 @@ def test_a_walled_city_bars_its_gate_and_somebody_who_comes_too_late_is_outside(
     monkeypatch.setattr(walls, "COMES", (20,))
     left = late("Talapur")["you"]["coin"]
     scene_is(play, who, 1)
-    seen = play.act(who, "That is settled.", "The bar comes off.", "TIME | 1 minute")
-    assert (seen["place"]["name"], seen["you"]["coin"]) == ("Talapur", left - walls.gate(walled["Talapur"])["cost"]) and "The bar comes off the gate of Talapur" in play.asked[-2]
+    seen = play.act(who, "That is settled.", "TIME | 1 minute")
+    assert seen["place"]["name"] != "Talapur" and seen["you"]["coin"] == left
+    seen = play.act(who, "The bar comes off.", "TIME | 1 minute", kind="sleep", text="")
+    assert (seen["place"]["name"], seen["you"]["coin"]) == ("Talapur", left - walls.gate(walled["Talapur"])["cost"])
 
 
 def test_the_great_cities_fit_together(play, monkeypatch):
@@ -232,8 +234,8 @@ def test_the_host_receives_those_who_keep_the_peace(play, monkeypatch):
     monkeypatch.setattr(world.fresh, "unheard", lambda pool: title if title in pool else unheard(pool))
     monkeypatch.setattr(hidden, "falls", lambda chance: chance in (hidden.CORNER, hidden.DEEP))
     monkeypatch.setattr(pace, "left", LEFT)
-    scene_is(play, who, 1)
-    seen = play.act(who, "It is done.", "An opening.", "TIME | 1 minute")
+    scene_is(play, who, 0)
+    seen = play.act(who, "An opening.", "TIME | 1 minute", kind="skip", text="")
     place = world.setting("found")[title]
     assert seen["place"]["name"] == title and not seen["springs"]
     monkeypatch.setattr(roads, "harm", lambda *_: "")
@@ -568,12 +570,15 @@ def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play, monkeypatch):
     seen = play.act(who, "Rain.", "TIME | 2 minutes")
     assert seen["you"]["coin"] == 50000  # nothing is taken out of a purse in the middle of a matter
     seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
-    assert 0 < seen["you"]["coin"] < 50000 and seen["money"]["orders"][0]["due"] == 160
+    assert seen["you"]["coin"] == 50000 and seen["money"]["orders"][0]["due"] == 160
     with world.saving():
         world.set("clock", 2 * purse.SEASON - 10)
     scene_is(play, who, 1)
-    had, seen = seen["you"]["coin"], play.act(who, "The bunk is hers.", "Somebody sits down.", "AWAY | I stand up.", "TIME | 1 minute")
-    assert seen["you"]["coin"] < had and f"more money than the {mortal.coins(seen['you']['coin'])} in the purse" in "".join(play.asked[-3:])  # what the next season costs is not offered to be spent
+    had, seen = seen["you"]["coin"], play.act(who, "The bunk is hers.", "TIME | 1 minute")
+    assert seen["you"]["coin"] == had
+    scene_is(play, who, 0)
+    seen = play.act(who, "Somebody sits down.", "AWAY | I stand up.", "TIME | 1 minute", kind="skip", text="")
+    assert seen["you"]["coin"] < had and f"more than the {mortal.coins(seen['you']['coin'])} in the purse" in play.asked[-2]
     seen = play.act(who, "One more tally.", "TIME | 1 minute", kind="instalment", text=f"{order['id']} 40")
     assert seen["money"]["orders"][0]["due"] == 120
     seen = play.act(who, "She hands it over.", "TIME | 1 minute", kind="instalment", text=str(order["id"]))
@@ -590,17 +595,19 @@ def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play, monkeypatch):
 
 
 def test_idle_coin_brings_somebody_who_remembers(play, monkeypatch):
+    monkeypatch.setattr(pace, "left", LEFT)
     who, world = disciple(play, coin=50000)
     scene = gm.Scene(world, who["party"], who["player"])
     monkeypatch.setattr(hidden, "falls", lambda chance: True)
     with world.saving():
+        assert not purse.drawn(scene, world.now, strangers=False)
         text, spot, more = pace._matter(scene, "", world.now)
         pace.begins(scene, more)
         scene.keep()
     cost = more["hand"]["cost"]
     assert 4900 <= cost <= 49000 // 3 and not purse.drawn(scene, world.now)
     seen = play.act(who, "She counts it.", "TIME | 1 minute", kind="claim", text="Pay")
-    assert seen["you"]["coin"] == 50000 - cost and not seen["money"]["hand"]
+    assert seen["you"]["coin"] == 50000 - cost and not seen["money"]["hand"] and seen["skip"]
     scene = gm.Scene(world, who["party"], who["player"])
     assert purse.drawn(scene, world.now + purse.SEASON)["returned"]
 

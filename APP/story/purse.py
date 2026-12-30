@@ -115,9 +115,14 @@ def bill(one, items, wall, scene=None):
     return living, care, dues
 
 
+def first(one):
+    """The first season boundary at least a full season after joining."""
+    return one["data"]["house"]["joined"] * DAY // SEASON + 2 if one["data"].get("house") else 0
+
+
 def owes(scene, one):
     """What the season takes that has ended while the passage was told, and is not paid for yet."""
-    if scene.world.now // SEASON <= one["data"].get("season", scene.world.now // SEASON):
+    if scene.world.now // SEASON < first(one) or scene.world.now // SEASON <= one["data"].get("season", scene.world.now // SEASON):
         return 0
     return min(one["data"]["coin"], sum(bill(one, treasures.among(scene.items(one["id"])), scene.city.get("gate"), scene)))
 
@@ -145,6 +150,11 @@ def season(scene, one, due=False):
             release(scene, order, one)
     if now <= since or not due:
         return
+    if since < first(one) - 1:
+        since = data["season"] = first(one) - 1
+        data["saved"] = data["coin"]  # earnings in the free season stay theirs
+        if now == since:
+            return
     items = treasures.among(scene.items(one["id"]))
     cash, credit = data["coin"], data.get("merit", 0)
     income = share = 0
@@ -191,7 +201,7 @@ def beds(scene):
 
 
 def sleep(scene, marks, bed, inn=""):
-    from . import inns, standing
+    from . import caves, inns, sect, standing
     one = scene.actor
     if inn:
         scene.on_go(marks, inn)
@@ -209,6 +219,8 @@ def sleep(scene, marks, bed, inn=""):
     if inns.here(scene, "inns"):
         bed = bed or "Common floor"
     elif at_home(scene):
+        if sect.home(scene) and not caves.held(scene.world, one):
+            scene.on_go(marks, standing.of(scene)["mat"])
         return "They slept in their own bed for nothing."
     if (price := beds(scene).get(bed)) is None:
         return "They slept where they could." if place(scene) else ""
@@ -427,7 +439,7 @@ def hands(land):
     return out
 
 
-def drawn(scene, at):
+def drawn(scene, at, strangers=True):
     """A piece of good or bad luck comes back in a later scene. Never show the private lines on the page."""
     from . import hidden
     data, land = scene.actor["data"], scene.land["key"]
@@ -438,7 +450,7 @@ def drawn(scene, at):
         return
     lost = data.get("recognised")
     blood = lost and lost["land"] == land and at < lost["until"]
-    if not blood and not hidden.falls(spare / (spare + max(100, budget(scene.actor)))):
+    if not blood and (not strangers or not hidden.falls(spare / (spare + max(100, budget(scene.actor))))):
         return
     choices = [row for row in hands(land) if row["level"] <= scene.actor["body"]["level"]]
     known = [row for row in choices if row["kind"] == "blood"] if blood else []

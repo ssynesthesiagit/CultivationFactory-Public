@@ -62,7 +62,7 @@
     },
     "disciple": {
       "is":"an outer disciple of the Home Bearers with two white loops on a strap and a place at the family table",
-      "wears":"a grey wool coat and a carrying strap with two white loops","gives":"a bowl of hot meal, a bed beside the other bearer and a first class in finding the names of the dead","enters":"ties their strap beside another on the search roll for Rush Well",
+      "wears":"a grey wool coat and a carrying strap with two white loops","gives":"a bowl of hot meal, a bed beside the other bearer and a first class in finding the names of the dead","enters":"ties a second strap beside theirs and shows them where the search roll for Rush Well hangs, open to them whenever they choose",
       "page":"Disciples of the Home Bearers","errands":"duties","at":"The Return Hall","clerk":"Kirin","books":"The Name Room","chamber":"The Still Grave","mat":"The Paired Beds",
       "costs":{"pill":15,"reading":3,"chamber":10},"pay":{"1":15,"2":45,"3":135},"wants":["books","beasts"],
       "bouts":{"field":8,"custom": "ring_out", "name":"The Two Ends","at":"The Sand Ring","hour":17,"host":"Bala","comer":"a bearer from the long road","healed":true,"about":"Each fighter holds one end of a carrying strap. Get the other over the line or make them let go.","between":"Bala rubs the arms with warm oil and the healers set every hurt right in an hour"},

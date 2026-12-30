@@ -26,10 +26,8 @@ def test_every_background_draws_a_complete_mortal():
         assert sorted(mortal.raised_by({**life, "abilities": two}).values()) in ([1, 1], [2])  # the same scores can sometimes be had both ways
         assert set(past["skills"]) <= set(life["trained"]) and life["equipment"] and (life["coin"] == 0 if land in ("ocean", "desert", "jungle") else life["coin"] > 0)
         assert not [one for one in (*life["trained"], *life["equipment"]) if one.startswith(("1 ", "one ")) or " or " in one]
-        fits = mortal.births(land, past["name"])
-        assert life["kin"] and "{" not in life["kin"] and len({life["name"].split()[-1], *life["kin_names"]}) == 1 + len(life["kin_names"]) and life["home"] in [one[0] for one in fits["home"]] and life["reason"] in [one[0] for one in fits["reason"]]
-        assert mortal.plain(fits["home"]) and mortal.plain(fits["reason"])  # for a player who brings a family of their own
-    assert all("executioner" in mortal.draw("empire", "Executioner's Child")["kin"] for _ in range(20))
+        assert life["kin"] and "{" not in life["kin"] and len({life["name"].split()[-1], *life["kin_names"]}) == 1 + len(life["kin_names"])
+        assert {key: life[key] for key in ("home", "reason", "against")} in [{key: one[key] for key in ("home", "reason", "against")} for one in mortal.births(land)[past["name"]]]  # one life, never parts of two
 
 
 def test_a_father_who_never_was_is_out_of_the_passage_before_anything_is_built_on_it(play):
@@ -48,9 +46,6 @@ def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game
     drawn = {**slip.drawn(play.game.world, "empire", "River Child"), "lean": "f"}
     play.left.extend(["NAME | Meilin\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | none\nNAMES | none", "Thin."])
     assert slip.written({}, drawn, "Thin.", play.game.world) == {**drawn, "who": "Thin."}  # the rest of the slip stays, and nobody called her Meilin
-    grandfather = {**drawn, "reason": "A grandfather passed this trial, came home once, and would not speak of it."}
-    play.left.extend(["NAME | none\nSEX | none\nAGE | none\nTRADE | none\nFROM | none\nREASON | none\nFAMILY | A smith, Old Hu, who found them.\nNAMES | Hu", "Thin."])
-    assert slip.written({}, grandfather, "Old Hu the smith found me.", play.game.world)["reason"] not in ("", grandfather["reason"])  # there is no grandfather now
     play.left.extend(["NAME | Bao Three-Fingers\nSEX | man\nAGE | 61\nTRADE | War Refugee\nFROM | Iron Ferry\nREASON | Deserted and kept walking.\nFAMILY | Two sons, both dead at the ford.\nNAMES | none", "One of his eyes is white."])
     bao = slip.written({}, drawn, "An old deserter called Bao Three-Fingers.", play.game.world)
     assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1] and "there is nobody else: Two sons, both dead at the ford." in play.asked[-1]

@@ -1,568 +1,687 @@
-Where a life comes from, why it takes the trial and whom it has, for each background. A home or a reason that tells of kin brings them along after a "||".
-A background without homes, reasons or kin of its own takes those of Anybody. What keeps somebody from the trial who came for it and will not take it (against) is the same for all.
-
-## Anybody
-home | the White Ewes' winter camp under a cliff where the lambs sleep indoors with the shepherds
-home | the last tent of the Slow Camels, where everyone takes a turn digging wheels out of mud
-home | a house on wheels in Sixty Wheels where the neighbours pass hot bread through the window
-home | the Cranes' summer camp beside a lake that dries up just in time for the races
-home | the fuel carts behind the Milk Tents, where the cooks slip their favourites an extra dumpling
-home | a camp of the Flint where sweethearts carve each other arrowheads out of pink stone
-home | a stray cart on the border between two clans, welcome at both weddings and neither feast
-home | the soup cart that races the hungry ore drivers up Kettle Hill every evening
-home | a floating island of reeds with just enough grass for two very thin cows
-home | the hollow where the Late Ones meet each summer to find out who married whom
-reason | Lost the whole herd when sharp flakes of iron fell instead of snow. A rider's pay would buy enough ewes to start again.
-reason | Spotted a little brother lost three years ago in the dust behind the moving City. He hasn't grown an inch. Needs a rider who can follow a ghost. || Little brother, {boy}, alive, still wears his first boots. Mother, {woman}, alive, rides out each autumn with a bigger pair. Father, {man}, alive, makes them out of his own best leather. || Little brother, {boy}, alive, waves whenever the City passes. Father, {man}, alive, runs after him till his lungs give out. Mother, {woman}, dead, spent her last winter teaching the dogs to find him by smell.
-reason | Paid a year's wages for a mare that ran straight back to the seller. Wants a judge's blue sash before going back to meet his other customers.
-reason | Inherited a promise to marry a stranger in the City. Means to earn a place beside that rider and see how a year together goes before the wedding.
-reason | Uncle has promised a wedding to a man whose last three brides ran away. A rider can choose where to live. || Uncle, {man}, alive, has spent the bride price on racing camels. Mother, {woman}, alive, packed food for the escape and left the fastest camel saddled outside. || Uncle, {man}, alive, swears the groom has a kind heart. Older sister, {girl}, alive, works in the groom's tent. She sent a scrap of cloth with just one word sewn on it. "Run."
-reason | Bet a sheep on being the first in camp to pass the trial. By supper even the shepherd had put money on the other side.
-reason | Followed a runaway mare to the Last Hitching Post. She kneels there every morning for a rider who died last spring. Wants to learn to bring him back.
-reason | Slept through a raid in a stranger's tent. The host lost an arm defending a guest. Promised to come back trained enough to guard his whole camp.
-reason | Grew up singing the camp song about the riders who eat meat every day. Came to find out if the verse about hot baths is true too.
-reason | Hears a drum underground every night. Last time it stopped, a whole camp sank into the earth. Needs the City's drummers to listen before it stops again.
-reason | Promised Grandmother a ride through camp in a blue sash while she can still see well enough to wave. || Grandmother, {woman}, alive, sold her coral beads to pay for the journey. Father, {man}, alive, bought them back on credit. She wears them every day in case the rider comes home.
-reason | Saw a raider shoot a guest and blame the host. Only a judge from the City can get the two clans together before the killing starts.
-reason | The clan chief offered nine mares for news of what the City's judges say in private. A place among them would be worth keeping all by itself.
-reason | Has heard nothing from an older sister since she won her sash. Plans to join her patrol and see who's been sending her letters back unopened. || Older sister, {girl}, alive, rides with the northern guard. Father, {man}, alive, thinks she's ashamed of her old tent. Mother, {woman}, alive, still saves the crisp skin off the roast for her.
-reason | Lost a wrestling bout at a wedding to a rider half the size of the bride. Wants to learn that throw before the next family wedding.
-reason | A dying guest begged for his bow to go to the best archer in the City. Has spent six years practising in hopes of keeping it.
-kin | Father, {man}, alive, can pick out a lost ewe by her bleat. Mother, {woman}, alive, hires him out to the neighbours. Younger brother, {boy}, alive, does a fine impression of a ewe when business is slow.
-kin | Mother, {woman}, alive, teaches archery from horseback. Father, {man}, dead, fell trying to shoot backwards to impress her. She still shows pupils how far his arrow went.
-kin | Father, {man}, alive, lost his voice in a fever. Mother, {woman}, alive, learnt to read his hands. Little sister, {girl}, alive, can make him laugh by copying the signs he uses when the kettle boils over.
-kin | Mother, {woman}, dead, gave her last handful of oats to a newborn lamb during the famine. Father, {man}, alive, lets that old ram sleep by the stove.
-kin | Grandmother, {woman}, alive, raised the family alone on what she earned mending harness. She keeps the first copper from each job in a jar for the day she can afford her own team.
-kin | Father, {man}, alive, once wrestled for the khan. Mother, {woman}, alive, trained a goat to knock him over for the crowds. Older brother, {boy}, alive, takes bets on how long he can stay up.
-kin | Mother, {woman}, alive, won a husband in a horse race. Father, {man}, alive, insists his saddle slipped. She caught him loosening it just before the start.
-kin | Father, {man}, alive, keeps moving camp to escape his twin. Uncle, {boy}, alive, always picks the same spot. Mother, {woman}, dead, used to settle their quarrels by sending both out for water.
-kin | Adoptive fathers, {man}, alive, and {boy}, alive, took turns carrying a baby inside their coats on the long ride south. Each claims the first word was his name.
-kin | Mother, {woman}, alive, counts everyone twice before moving camp. Father, {man}, alive, once spent a whole day asleep in the grass before anyone noticed his horse had come along empty.
-kin | Father, {man}, dead, drowned trying to win a bet on the thawing river. Mother, {woman}, alive, spent the winter carving a boat. Sister, {girl}, alive, earns good money ferrying gamblers across.
-kin | Uncle, {man}, alive, expects thanks at every meal for taking in an orphan. Aunt, {woman}, alive, waits till he starts his speech to slip the best bits of meat across the table.
-kin | Mother, {woman}, alive, sings to sixty mares as she milks them. She once turned down a rich suitor because he laughed at the song she made up for the old blind one.
-kin | Father, {man}, alive, was driven out for breaking an oath. Mother, {woman}, alive, leaves hot stew outside for the dog every evening. The neighbours have stopped asking when she got a dog.
-kin | Father, {man}, alive, sold the wedding saddle. Mother, {woman}, alive, hasn't spoken to him since. Each sends messages through the family and wonders why the replies are getting so tender.
-kin | Aunt, {woman}, alive, raised an orphan on the road selling dumplings. She's saved enough for a tent of her own and is taking orders for the housewarming feast.
-against | Gets sick on moving carts and the City never stops rolling.
-against | Hid a broken oath and fears the judges will ask about the missing teeth.
-against | Recognises the guard whose wagon went missing during a brief career as a thief.
-against | Refuses to serve the rider who laughed at having to share a horse.
-against | Dreads another year of being called Sleepy by the guard who rang the alarm.
-against | Asked how many riders came back from the last patrol and watched the captain start counting twice.
-
 ## Abandoned Orphan
-home | the dusty trail behind the City where orphans race to claim whatever falls off the carts
-home | a manger in Rope Street where an old mare made room in the hay each night
-reason | Was found in a saddlebag on a riderless horse. The City keeps a record of every horse it loses. Might find a family in there too.
-reason | Wears a loop of horsehair round one ankle that grows with the leg. A rider recognised the knot and offered to lead the way home after the trial.
-reason | Has spent eighteen years moving on before the three days of free food for guests run out. Wants a bed to come back to.
-reason | Heard a woman in the City's third ring call out a name known only from a scrap of blanket. Has been chasing her wagon ever since.
-reason | Promised the girl who shared a blanket in the hay that whoever earned a sash first would come back for the other.
-kin | Foster mother, {woman}, alive, fed a foundling on mare's milk when the camp said she had enough mouths already. Foster brother, {boy}, alive, still divides every treat exactly in half.
-kin | Mother, {woman}, dead, left a baby hidden in tall grass and led the raiders away. The riders who found the baby still sing about how far she made them chase her.
-kin | Foster father, {man}, alive, found a baby while gathering dry dung for fuel. Every winter he tells the neighbours about the precious thing he nearly took home in a sack.
+home | the last cart behind Sixty Wheels, piled with things that bounce off the bigger wagons
+reason | Found the other half of a torn baby blanket across the knees of a couple offering winter work. They admitted leaving a baby behind the wagons years ago. Wants to earn enough to hire them instead and ask a few questions.
+against | The couple leave for the salt lakes tomorrow.
+kin | Foster mother, {woman}, alive, wants to come along and present them with a bill for sixteen winters of milk.
+
+home | a borrowed corner in whichever tent has a spare bowl at Black Kettles' Fires
+reason | Grew up passing from cook to cook and finally got a whole sheep for wages. Means to turn that sheep into a herd big enough to feed every stray who comes after the pots are washed.
+against | A hungry stranger can eat a pupil's whole allowance in one sitting.
+kin | Foster brother, {boy}, alive, has sewn two blankets together and wants help cutting a smoke hole for their first tent.
+
+home | a dog sled under a sealskin cover on the long winter road to Antler Camp
+reason | Shared every scrap with the dog that kept an abandoned baby warm through winter. A hunter offered six reindeer for the dog and nothing for the driver. Means to beat his team on foot.
+against | The dog howls whenever anybody tries to take the lead.
+kin | Foster father, {man}, alive, oils the sled runners and begs for one last season together before his knees give out.
 
 ## Cursed Bloodline
-home | a lone tent beyond bowshot of the camp where even wedding guests keep their horses saddled
-home | a camp where everyone sleeps face down for fear the sky will recognise the family
-reason | An ancestor pointed at the eye in the sky. Now every archer in the family loses the use of one finger at eighteen. Wants to learn to shoot again.
-reason | Gets a year with each horse before it starts to tremble at a touch. Has eleven days left to find a cure for a beloved mare.
-reason | Comes from a long line of people who die crossing doorways. Hopes to earn a lifelong place on a platform open to the sky.
-reason | Hears dead kin calling for their eldest every night. Wants to learn to turn them away before someone answers in their sleep.
-reason | Inherited an oath nobody remembers making. The braid that holds it tightens round the throat each night. Needs a judge who can read old knots.
-kin | Father, {man}, alive, hides a twisted hand in a glove. Mother, {woman}, alive, sews him a larger one each spring. Sister, {girl}, alive, practises eating with her left hand just in case.
-kin | Mother, {woman}, dead, stepped over a stick the neighbours had cursed. Father, {man}, alive, now sweeps the path all the way to the well before anyone gets up.
-kin | Great-uncle, {man}, alive, has spent seventy years in bed because a spirit told him he'd die on horseback. He pays a fiddler to come and play the sound of galloping.
+home | a thin felt tent downwind of the feast carts at Dun Meadow
+reason | Caught a second mouth opening in the palm at supper, just as Grandmother warned. Came to learn to feed it wind before it eats through another winter's meat.
+against | Grandmother says the mouth once told her where to dig for water.
+kin | Grandmother, {woman}, alive, wears a leather mitten even to bed and wants the two mouths to meet.
+
+home | two tents that always travel a bowshot apart with the White Ewes
+reason | Won a race the very hour a twin fell off a walking pony. Every bit of luck in the family comes out of the other twin's hide. Means to break the link before either twin wins again.
+against | Passing the trial might cost a sister more than a broken wrist.
+kin | Twin sister, {girl}, alive, has entered the same race and wants a dead heat.
+
+home | a red wool shelter that follows the hunters of Wolf's Side at a distance
+reason | Pricked a thumb mending a coat and brought half the valley's wolves to the needle. Needs a way to stop the family scent carrying so far before lambing time.
+against | A lone traveller with that blood can call help out of an empty valley.
+kin | Uncle, {man}, alive, feeds the oldest wolf by hand and wants her led safely past the spring traps.
 
 ## Dream-Touched
-home | a sleeping cart whose driver knows to wait till the screaming stops before waking anyone
-home | the quiet corner of the Drum House in Sixty Wheels where dreamers learn their names again
-reason | Dreams of a rider coming closer every night. Can see the rope in his hands now. Needs to learn how to wake up at will.
-reason | Walked to the City in a dream and woke with sore feet and a strand of blue silk. Wants the rest of that sash.
-reason | Shares the horses' dreams. Last night every mare in camp saw the same pasture burning. Needs a patrol fast enough to clear it by dusk.
-reason | Gets one hour of sleep each night since a drummer borrowed the rest to visit his dead wife. Came to the City to ask for it back.
-reason | Sits among ten old judges in dreams and helps them settle quarrels. Yesterday a stranger came to thank the youngest judge. Wants to meet the other nine awake.
-kin | Mother, {woman}, alive, ties a thread to the tent pole to catch a sleepwalker. Father, {man}, alive, follows it each morning to wake his wife wherever she's wandered this time.
-kin | Father, {man}, dead, visits in dreams to warn of sick horses. Mother, {woman}, alive, owes her fine herd to him and longs for one night when he'll talk about their wedding instead.
-kin | Twin brother, {boy}, alive, sleeps through every race and wins them all in dreams. Mother, {woman}, alive, has learnt to wake him gently so he can finish his lap of honour.
+home | a pillow seller's cart rocking along the marriage roads of the Long Reins
+reason | Spent ten years in one night's sleep tending a herd of white deer. Woke halfway through a hard birth and wants to get back before the doe gives up.
+against | Last night the first hoof came through the pillow.
+kin | Older sister, {woman}, alive, has been warming milk and wants to know what a newborn deer drinks.
+
+home | a crowded sleeping tent in the middle of the Late Ones' summer gathering
+reason | Dreamt of winning a wrestling match against the khan wearing only a hat. So did everyone within shouting distance. Needs to learn to keep tonight's dreams private.
+against | The khan has sent a hat and a very sporting invitation.
+kin | Brother, {boy}, alive, takes bets beside the wrestling felt and begs for a repeat performance.
+
+home | a night watch shelter that moves with the spare horses at Thousand Poles
+reason | Took silver to let a tired rider sleep inside a dream. Woke knowing the way past every guard on a rich man's horse line. Has until nightfall to catch the rider and save the herd.
+against | Keeping watch tonight would give the thief nowhere to sleep.
+kin | Aunt, {woman}, alive, counts the horses at dawn and wants the silver returned in front of witnesses.
 
 ## Forest Hermit
-home | a hollow larch in a wandering wood that sometimes wakes up knee deep in a lake
-home | a winter cave where great red beasts painted on the walls keep a lonely sleeper company
-reason | Woke to find the whole wood had walked away in the night. Needs the City's trackers to follow it before the first frost.
-reason | Found fresh tracks in the snow outside the cave. One of the painted beasts is missing from the wall. Wants the strength to catch it before it reaches camp.
-reason | Answered the first human voice in seven years with a bird call. The rider whistled back. Has come to join that patrol.
-reason | Promised a dying hermit to find his twin among the riders and tell him who really started the fire that drove them apart.
-reason | Woke with larch roots wrapped tight round both wrists. Needs a drummer to ask the wood why it won't let its keeper leave.
-kin | Teacher, {man}, dead, spent his last years teaching trees to walk so his pupil would have company. One little larch still follows the old man's grave wherever it goes.
-kin | Mother, {woman}, alive, left a child with a hermit for one quiet winter. The wood moved on. She still beats the same drum at dusk in hopes of an answer.
-kin | Father, {man}, alive, deserted the third fort and hides whenever strangers speak. Mother, {woman}, dead, used to sing all the way home from the well so he'd know it was safe to come out.
+home | a little bark tent carried from larch to larch along the northern woods
+reason | Tied a ribbon to the wrong tree to mark a good mushroom patch. Pilgrims came by the hundred to ask it for cures. Wants to find out why the cures work.
+against | The tree has begun asking for a day off.
+kin | Cousin, {man}, alive, sells ribbons from a pack pony and wants directions to another good tree.
+
+home | a one-person skin tent on the reindeer trails beyond Antler Camp
+reason | Dragged a huge curved tooth out of the thaw for company through winter. Something heavy has followed the sledge ever since. A good tracking lesson might put a face to those enormous footprints.
+against | The tracks always stop where the open grass begins.
+kin | Grandfather, {man}, alive, carves cups from old teeth and wants first pick of its other tusk.
+
+home | a hammock under oiled hide among the trees where Drum Ring hangs new drums to season
+reason | Heard a drum practising a funeral beat alone in the woods. Spent a year learning the beat by heart for the old drummer who went deaf. Now needs a drum big enough to shake the ground under her feet.
+against | A teacher might strike the drum before it finishes learning.
+kin | Mother, {woman}, alive, feels music through her elbows and wants the hammock hung low enough for two.
 
 ## Imperial Scholar
-home | the Stone House in Sixty Wheels, a great grey wagon where clerks sleep on bundles of petitions
-home | a school south of the wall where the last teacher stayed on to teach one stubborn pupil
-reason | Failed the Empire's exams twice for an unsteady hand. Heard the City tests its judges by asking them to settle a real quarrel.
-reason | Wrote nine guides to the Steppe and lost nine publishers when the camps moved. Wants to ride with the City and learn how the scouts find people.
-reason | Was sent to count the Late Ones. Their chief showed a list of everyone due to die by winter. Needs a rider's help to prove him wrong.
-reason | Found the envoy adding dead soldiers to the pay list. Needs a blue sash before taking the books back to the men who missed their wages.
-reason | Found three centuries of unpaid taxes against a travelling village. Wants a judge's authority to prove the whole village paid in horses long ago.
-kin | Father, {man}, alive, sends the same advice before every exam. Mother, {woman}, alive, writes inside the wrapping to say there's always a place at her noodle stall.
-kin | Mother, {woman}, alive, learnt to read from discarded petitions. Older brother, {boy}, alive, now brings her the ones his fellow clerks can't make out and claims the credit at work.
-kin | Tutor, {man}, dead, sold his winter coat to buy his pupil paper. His last lesson was how to wash the ink off a failed essay and use the sheet again.
+home | the interpreters' awning that goes up along the trading line at Tea Gate
+reason | Translated a governor's greeting word for word and started a fistfight over the word subjects. Means to learn enough about command to explain to him just who obeys a khan.
+against | Taking orders would spoil a fine chance to demonstrate the point.
+kin | Father, {man}, alive, translates every title as dear cousin and wants a public apology made to both sides.
+
+home | a book cart among the camel trains carrying paper north from the Empire
+reason | Wrote an essay on the perfect horse for an imperial examination. A painter drew it in the margin and it ran off the page. Wants to ride the thing back to the examiners.
+against | A horse made of ink may need catching before the next rain.
+kin | Tutor, {woman}, alive, follows the black hoofprints with blotting paper and demands the essay back for marking.
+
+home | a travelling copyist's tent with pages pegged to every rope to dry
+reason | Survived a blizzard by burning the only dictionary of the northern camps. Promised the herder who shared the fire a better one. Needs to visit every clan to get the words for snow right.
+against | The herder loses a little more speech with every stroke.
+kin | Foster father, {man}, alive, points to things from his saddle and waits for each word to be read back.
 
 ## Jambudvipan Mystic
-home | a shelter beside the Milk Tents where a little southern god wears a woolly hat
-home | a Salt Riders' caravan stranded north of the pass with a tent full of southern pilgrims
-reason | Brought a little god north in a box. He's too cold to answer prayers. Wants to learn how riders warm a tent with their breath.
-reason | Spent six years learning to sit perfectly still. A passing rider did it standing on a galloping horse. Followed at once.
-reason | Promised to guide nine pilgrims home through the pass. Snow has buried the path and only the City's scouts still cross.
-reason | Gave away the last meal as an act of faith. A rider brought supper and an invitation to feed strangers for a living.
-reason | Can leave the body at will. Last night somebody slipped in and spent all the travelling money. Needs a teacher who knows how to keep watch.
-kin | Teacher, {man}, alive, swore to walk barefoot to the northern sea. His favourite pupil made him felt boots and he carries them round his neck for luck.
-kin | Mother, {woman}, alive, runs a pilgrims' kitchen. Father, {man}, alive, preaches the virtues of fasting outside it until she gives him a bowl to go away.
-kin | Elder sister, {girl}, alive, gave up her place in a southern temple to guide strangers over the mountains. She sends pressed flowers from every valley where she finds a friend.
+home | a shelter beside the Milk Tents where a little god from Jambudvipa wears a woolly hat
+reason | Found frost inside the little god's mouth after a first winter on the grass. Came to learn the breath that keeps southern pilgrims warm in mountain snow.
+against | The god fits inside a coat and shivers when left alone.
+kin | Aunt, {woman}, alive, knits smaller and smaller socks and wants the god carried south if the frost spreads.
+
+home | a pilgrim tent weighted with salt sacks on the high road through Yak Stair
+reason | Rose a finger's breadth during a southern breathing lesson and blew halfway down the pass. Came looking for a wind teacher willing to try again with a sail.
+against | No teacher in the caravan would allow a second flight.
+kin | Older brother, {man}, alive, has cut up his best coat for the sail and wants a turn at the ropes.
+
+home | a circle of begging bowls outside a travelling tent of holy folk from Jambudvipa
+reason | Tried taking a sick drover's hunger into an empty belly during a fast. The drover hasn't eaten since and still feels full. Needs to give him his appetite back.
+against | The drover is already riding south with the last salt train.
+kin | Grandmother, {woman}, alive, cooks his favourite onions every morning and wants him brought to breakfast while they're hot.
 
 ## Merchant Clan Scion
 home | the Slow Camels' trading tent where nine layers of carpet swallow every coin a customer drops
-home | a shop cart in Sixty Wheels with a guard dog asleep on the strongbox
-reason | Sold the same valley to four imperial buyers. Needs a judge's training to settle the quarrel now that all four have turned up with fences.
-reason | Stood by while robbers took a winter's worth of wool. Wants to lead the next caravan with a bow in hand.
-reason | Discovered the family fortune comes from watering milk meant for the sick. Wants a wage clean enough to buy it all back.
-reason | Offered a fortune for a blue sash and got laughed out of the market. Intends to wear one there by next summer.
-reason | Fell for a caravan guard who spends ten nights a year at home. Applied for the other end of the same patrol.
-kin | Mother, {woman}, alive, bought her first camel with money won at dice. Father, {man}, alive, still insists she cheated. He'd like that camel back.
-kin | Father, {man}, dead, left a fortune in unpaid bills. Sister, {girl}, alive, collected the first in sheep and is learning how to shear them before calling on the next debtor.
-kin | Grandmother, {woman}, alive, makes every heir start out selling salt by the pinch. She still remembers the first customer who trusted her to weigh it fairly.
+reason | Bought a valley from an imperial merchant for one lame camel. Now four families say they sold him that valley and each wants a share. Means to find out what else the Empire will buy.
+against | The next buyers are due while the grass is still green.
+kin | Mother, {woman}, alive, has bought the camel back for a blanket and wants it sold again.
+
+home | a horse dealer's striped tent that goes up beneath the hill at Thousand Poles
+reason | Counted five taps inside a seller's sleeve and swore to buy a stallion for five sheep. Each tap meant ten sheep. Needs work that pays better than brushing horses.
+against | A free rider could put the stallions to work carrying mail today.
+kin | Uncle, {man}, alive, demonstrates the price at every meal and insists on being paid back in mares.
+
+home | a tea merchant's wagon with a kettle swinging from each corner
+reason | Inherited a wagonload of tea that tastes of fish and sold one brick to a delighted stranger. Means to follow that customer home and buy the whole family out of the trade.
+against | The stranger's trail is a line of wet scales drying fast in the sun.
+kin | Little sister, {girl}, alive, wraps samples in reeds and wants a share for inventing the fish tea soup.
 
 ## Military Brat
-home | the third fort on the wall where sand blows into the soup through the arrow slits
-home | the watch riders' camp outside town where babies learn to walk holding on to saddle straps
-reason | Grew up polishing boots for officers who fled at the first arrow. Wants to serve the rider who stayed to carry out the wounded.
-reason | Knows every bugle call on the wall. Heard the call for help from an empty fort and needs a patrol willing to go inside.
-reason | Was promised a place in the garrison until the captain sold it. The City lets even a penniless recruit try.
-reason | Beat the commander at archery and got a week cleaning stables. Hopes the City's masters can stand losing once in a while.
-reason | Saw two old soldiers freeze outside the fort after their years of service ran out. Wants a sash that earns shelter in any tent.
-kin | Father, {man}, alive, guards the north gate. Mother, {woman}, alive, sells hot pies outside the south gate. He walks the whole length of the fort at noon for a kiss.
-kin | Mother, {woman}, dead, held the wall through a winter siege. Brother, {boy}, alive, goes round correcting the singers who give her captain all the best lines.
-kin | Foster father, {man}, alive, taught a barracks orphan to salute before learning to walk. Now retired, he still stands up straight whenever the post rider brings a letter.
+home | the army soup carts that fly the Black Kettles' flag between the fighting lines
+reason | Carried soup across the lines and found the missing half of Father's troop eating with the enemy. One more trip with a big enough kettle might get both halves talking again.
+against | A captain might order a pupil to name the men who changed sides.
+kin | Father, {man}, alive, sets out bowls for the whole troop and wants his old second in command invited first.
+
+home | a bugler's tent that rides rolled inside the biggest war drum
+reason | Sounded retreat at the sight of a dust cloud and saved forty riders from a charge nobody else saw. Wants to learn why the hoofbeats still come closer every evening.
+against | Tonight the sound is coming from under the trial ground.
+kin | Mother, {woman}, alive, sleeps in her boots and begs for a warning before the riders arrive.
+
+home | the litter train behind a company of mounted archers from Crane Ground
+reason | Watched the archers leave a wounded rider behind because nobody could lift him at a gallop. Means to learn the trick and demand the same pay as the best shot.
+against | The wounded man offers lessons for free if somebody will hold his crutches.
+kin | Older brother, {man}, alive, has strapped a sack of sand to his saddle and wants help practising the rescue.
 
 ## Northern Steppe Rider
-home | the inner ring of the Dun Horses where the wedding guests race the bride to her tent
-home | a Long Reins camp nine days' ride from the next fire on a clear night
-reason | Won every race until a blue sash came past at a walk. Wants to know what that rider whispered to the horse.
-reason | Guided the herd into a hollow just before it flooded. Needs to learn how the City's scouts smell rain beyond the hills.
-reason | Caught a thief riding a stolen mare. The mare chose the thief over her cruel owner. Wants the authority to let them ride away together.
-reason | Dreams of riding straight off a hill into Heaven. Came because the City's masters let a good horse come too.
-reason | Swore to bring the lost Dun Horses home. Their tracks run straight up a cliff where only trained riders dare follow.
-kin | Mother, {woman}, alive, breeds ponies gentle enough for beginners. Father, {man}, alive, tests each one by falling off and seeing if it comes back for him.
-kin | Older brother, {boy}, alive, gave up a season of racing to nurse a lame mare. She still comes running when he whistles the tune they used to win by.
-kin | Grandfather, {man}, dead, rode for the Long Reins till his sight went. Grandmother, {woman}, alive, rode beside him for ten years calling out every dip in the ground.
+home | the inner ring of Dun Meadow where riders sort brown horses by the set of an ear
+reason | Raised a colt on milk from a spoon only to see him kneel for a younger brother at his first saddling. Came to be chosen by a horse nobody in the family knows.
+against | Another refusal in front of a crowd would be hard to bear.
+kin | Younger brother, {boy}, alive, still carries the spoon and wants help getting the colt to eat on the road.
+
+home | a relay tent that follows the fresh grass along the southern border
+reason | Carried a warning of war to a distant camp in a single night. Found a feast celebrating peace already under way. Wants to find the shorter road the peace rider took.
+against | The peace rider offers to race back at once for a saddle.
+kin | Aunt, {woman}, alive, runs the relay and wants the new route before her best customers hear of it.
+
+home | a low tent among the old warhorses that live on a share of their riders' pay
+reason | Cut the ropes when a meat buyer came for the old horses. Needs a rider's wages to keep the lot in oats until the veterans can gather their pay.
+against | The old horses have formed ranks and are waiting for somebody to lead them.
+kin | Grandfather, {man}, alive, buckles on his old sword each dawn and wants his grey brought back for one last patrol.
 
 ## Puppeteer's Child
 home | a puppet cart pulled by a camel that bows whenever the crowd starts clapping
-home | the narrow bed behind the little stage in the third Milk Tent
-reason | Made a puppet of a cruel judge and got the whole troupe banned from town. Wants a sash to put his real deeds on trial.
-reason | Woke to find the felt horse gone and tiny hoofprints leading towards the City. Needs to catch it before tonight's wedding show.
-reason | Has spent years making a wooden rider fly. Saw a real one clear a roof yesterday and wants a turn in the saddle.
-reason | Heard a puppet beg for help in a missing singer's voice. Only the City's drummers can get a soul out of wood.
-reason | Took the blame when a joke about the khan cost the troupe its winter wages. A guard's pay could keep everyone fed.
-kin | Father, {man}, alive, plays every handsome prince. Mother, {woman}, alive, plays the horse and gets twice the applause. He makes her take the first bow.
-kin | Mother, {woman}, dead, left a chest of puppets with a new play tucked inside each coat. Sister, {girl}, alive, saves them for nights when the tent feels too quiet.
-kin | Uncle, {man}, alive, carved a family of wooden dolls for an orphan. Every year he adds another cousin with some dreadful habit to make the others seem nicer.
+reason | Lost a whole audience to the camel during a difficult battle scene. Came to learn how to move four wooden horses as well as that beast moves one eyebrow.
+against | The camel has just earned a private performance at the Khan's Tents.
+kin | Mother, {woman}, alive, sews a silk coat for the camel and wants a new play written around him.
+
+home | a painted tent that follows the mourners from mound to mound
+reason | Carved a puppet of Mother to say goodbye at her funeral. Halfway through the speech it asked for a better ending. Wants to hear what really happened on her last ride.
+against | The puppet only speaks when the two of them are alone.
+kin | Mother, {woman}, dead, came back from the hunt tied to her saddle. Father, {man}, alive, wants the puppet burned before it learns his voice.
+
+home | a shadow theatre of white felt stretched between two carts at the evening halt
+reason | Made a shadow of the khan dance for a copper and saw the real man kick his soup over. Needs to cut the connection before the next performance.
+against | The khan's cooks have saved up enough for an entire wedding dance.
+kin | Sister, {girl}, alive, works the lamp and wants help getting her own shadow down off the felt.
 
 ## Shinobi Apprentice
-home | a spy's hiding place under the wool bales on the third camel from the back
-home | a bunk in the Milk Tents rented under three names by three different employers
-reason | Stole the patrol list for a spy and found a friend's name marked for death. Needs to join that patrol before it leaves.
-reason | Slipped past every sentry until a blind rider heard a held breath. Has come to learn the trick from her.
-reason | Was paid to follow a judge for a day. Saw him give his supper to a prisoner and decided to change sides.
-reason | Learnt to vanish so well that even old friends look straight through a familiar face. Wants a drummer to undo the lesson.
-reason | Delivered a sealed order and saw a village burn the next day. Wants the rank to open the next order before riding out.
-kin | Teacher, {woman}, alive, trained her pupil to open any lock in the dark. She keeps a little bell on the biscuit tin and has yet to lose a biscuit.
-kin | Father, {man}, alive, spies for the Empire. Mother, {woman}, alive, guides Steppe patrols. Each believes the other makes a living trading tea.
-kin | Twin sister, {girl}, alive, used to take the dangerous jobs in secret. A scar across her cheek has finally made it possible to tell the twins apart.
+home | a spy's bed under the wool bales on the third camel from the back
+reason | Cut a sleeping rider's braid to learn which clan would avenge him, as the spy from Yamato taught. Found Mother's wedding beads inside. Needs to hear the rider's side of the family story.
+against | The first lesson was to leave no witness who could recognise a face.
+kin | Mother, {woman}, alive, has unpicked the matching beads from her sleeve and wants them delivered to the rider.
+
+home | a lookout tent disguised as a haystack on the winter road to Tea Gate
+reason | Spent a year counting imperial wagons for a spy who never came back. Means to trade the count for lessons in following a man who leaves no tracks.
+against | Yesterday a second haystack pitched up on the opposite hill.
+kin | Foster brother, {boy}, alive, feeds the pony handfuls of the disguise and wants a proper trip to the fair.
+
+home | a travelling knife grinder's awning where spies from Yamato exchange news while the wheel turns
+reason | Slipped a cook out of a war camp in a barrel after finding another spy's poison in the captain's soup. Means to learn who else wanted the captain dead before taking another job.
+against | The cook can identify the poison seller by smell if escorted through the market today.
+kin | Uncle, {man}, alive, sharpens the captain's knives and begs for the cook's safe return to clear his own name.
 
 ## Temple Initiate
-home | a drum tent so far from camp that the neighbours can sleep through midnight prayers
-home | a tiny shrine on the pass where travellers leave strips of bright cloth for safe passage
-reason | Kept the shrine lamp burning through a blizzard. A lost patrol followed its light home and offered a place on their next ride.
-reason | Prayed for rain and got hail big enough to split a roof. Wants a teacher who can make a prayer more exact.
-reason | Rang the dawn bell and heard an answer under the grass. The old priest recognised his dead wife's bell and begged for a drummer.
-reason | Was thrown out for giving temple butter to hungry travellers. Heard the City feeds anyone who knocks and needs people to stir the pots.
-reason | Can recite every prayer for frightened horses. Wants to learn what riders say to a frightened person before a battle.
-kin | Grandmother, {woman}, alive, climbs the pass every spring to scrub the shrine floor. She says the gods deserve one visitor who comes without a favour to ask.
-kin | Father, {man}, alive, makes drums for the temple. Little sister, {girl}, alive, tries each one at dawn and has begun accepting sweets to wait till breakfast.
-kin | Mother, {woman}, dead, spent her last coins on a lamp for lost travellers. Uncle, {man}, alive, carries oil up the pass each week to keep it lit.
+home | a little prayer tent carried between the wells on a white ox
+reason | Poured the first milk into a dry well and heard two voices below quarrelling over it. Wants to know which one keeps the water sweet before the herd returns.
+against | Both voices have asked for a second cup and everybody knows what asking twice means.
+kin | Grandmother, {woman}, alive, lowers a bucket every dawn and wants a name to thank when it comes up wet.
+
+home | a drum tent pitched far enough from camp for the neighbours to sleep through midnight prayers
+reason | Taught a magpie the prayer that ends a fast. It flew down the line of tents at breakfast and ruined a month of devotion. Has until the next fast to learn a bird catcher's whistle.
+against | The hungry novices have offered a pony to let the bird go free.
+kin | Little brother, {boy}, alive, whistles from under a basket and wants help teaching the bird the right hour.
+
+home | a travelling shrine whose white rope marks the ground where fighting must stop
+reason | Threw the shrine rope round two men drawing knives and discovered neither could step across it again. Needs to free them before the camp moves to fresh grass.
+against | The men are finally talking about the quarrel that killed their fathers.
+kin | Aunt, {woman}, alive, brings them broth and wants a peace oath witnessed before the rope comes up.
 
 ## Beast Hunter
-home | a hunters' camp where forty hounds wait for one old eagle to finish her supper
-home | a low hide on the marmot plain with a white tail on the roof for luck
-reason | Tracked a man-eating wolf to its den and found a man putting on a wolfskin. Needs a judge willing to hunt a rich chief.
-reason | Lost the use of a bow hand saving a hunting partner. Heard a rider in the City can shoot with her feet.
-reason | Sold a white stag's antlers before catching it. The stag offered twice as much to spare its life. Needs a rider to witness the bargain.
-reason | Found every trap sprung and a live hare tucked into each bed in camp. Wants to study with the scout who left that warning.
-reason | Hunted for the same nine mouths all winter. A place guarding caravans would pay enough to give the hounds a rest.
-kin | Mother, {woman}, alive, hunts with an eagle she raised by hand. Father, {man}, alive, sleeps in his fur hat because the bird likes his bare scalp for a perch.
-kin | Brother, {boy}, alive, gave up hunting after a wounded wolf led him to her hungry cubs. He raises sheep now and counts them twice each evening.
-kin | Teacher, {man}, dead, asked to be buried beside his oldest hound. His widow, {woman}, alive, walks the new pups there to learn the scent of a good man.
+home | a hunters' tent at Sky Eagle with a padded perch above the bedrolls
+reason | Sent an eagle after a white fox and watched her bring it meat all winter. Now needs climbing lessons to find out what the pair are feeding high in the crags.
+against | The eagle has dropped a climbing rope at the tent flap this morning.
+kin | Older sister, {woman}, alive, makes hoods for hunting birds and wants a close look at the cubs.
+
+home | a skin buyer's lean shelter on the edge of the northern woods
+reason | Sold the same rare striped hide to two buyers before setting a single trap. Now the beast has shed its stripes for spring. Needs to track down the winter coat.
+against | Both buyers would settle for a live beast if it arrived by moonrise.
+kin | Father, {man}, alive, scrapes hides for a living and demands the advance back before anybody spends it.
+
+home | a camp of spear hunters that moves with the wild cattle
+reason | Broke a leg on a hunt and survived because a wild bull drove off the wolves. Swore to stand between it and the next spear. Came to learn how to survive keeping that oath.
+against | The hunters set out tonight and a promise made to a bull still counts.
+kin | Cousin, {girl}, alive, has painted a white spot on her practice target and wants the bull pointed out by that mark.
 
 ## Clan Heir
 home | the white tent where every hungry guest gets to tell the next chief how to rule
-home | the Hostage Tents in Sixty Wheels where young heirs share a tutor and a very spoilt goat
-reason | Woke to find half the clan had packed up and followed a kinder chief. Wants to learn how the City holds twelve clans together.
-reason | Was told to settle a quarrel over a well. Both sides drew bows. Needs a judge's training before the next dry summer.
-reason | Has spent a lifetime winning races against people afraid to win. Wants one honest try against strangers who don't care about a name.
-reason | Promised the clan a safe winter pasture. A beast now hunts there and nobody will follow a chief too scared to face it first.
-reason | Heard the elders planning to marry off the heir to end a feud. A rider who serves all twelve clans could make peace another way.
-kin | Mother, {woman}, alive, leads three thousand tents and remembers every new bride's name. Father, {man}, alive, rides ahead at weddings to learn them for her.
-kin | Younger sister, {girl}, alive, has been running the camp since the chief fell ill. She's good at it and has started asking why birth order matters so much.
-kin | Grandfather, {man}, alive, gave his farewell feast last winter. He came back in spring feeling much better and now has to borrow a bowl at his own table.
+reason | Gave away the last breeding ewe at a feast to show how generous a chief could be. Needs a way to feed the same guests when they return with their families.
+against | A dozen guests have offered to follow the empty pot wherever it goes.
+kin | Mother, {woman}, alive, serves boiled bones with a smile and expects a flock by the first snow.
+
+home | a captain's tent with a tall red flag among the Late Ones
+reason | Led the first spring move alone because every tent went after an old shepherd instead. Came looking for a scout who knows what lay beyond the ridge that morning.
+against | The shepherd offers a season at the back of the flock where the stragglers fall behind.
+kin | Father, {man}, alive, rides back every few miles and begs for the flag to be taken down before the other chiefs see.
+
+home | a divided tent at Red Threshold where the two halves eat at different hours
+reason | Inherited the duty to avenge an uncle and found a cousin waiting to collect for the man Uncle killed. Means to win a hearing for both claims together at Nine Cairns.
+against | A pupil's new allies could turn a family quarrel into a war between camps.
+kin | Cousin, {woman}, alive, practises her plea at a walk and wants somebody to time it around the stones.
 
 ## Exiled Noble
-home | a borrowed tent among the Cranes with its door facing the long road back south
-home | an imperial hunting lodge beyond the wall where the roof leaks over the only silk bed
-reason | Was stripped of rank for refusing to name a friend as a traitor. Wants a blue sash to walk into court and speak again.
-reason | Escaped with enough jewels to buy one winter of comfort. Spent them on horses for the servants. Now needs a paying post.
-reason | Heard the man who stole the family seal now judges disputes in the City. Plans to stand beside him until he recognises the face.
-reason | Misses giving orders so badly that even the cook has left. Came to see whether a lonely noble can learn to take them.
-reason | Swore to return home only when a hundred riders would follow willingly. Has come to earn the trust of the first one.
-kin | Father, {man}, alive, still dresses for court every morning. Mother, {woman}, alive, takes in mending and quietly lets out his robes as the padding wears thin.
-kin | Aunt, {woman}, alive, lost her title for sheltering a fugitive. She calls the little felt tent her summer palace and invites every passing exile to tea.
-kin | Older brother, {boy}, alive, kept the estate by signing the order of exile. He sends money for food each winter and begs for a letter in return.
+home | a borrowed tent among the Cranes with its flap facing the long road back south
+reason | Learnt to shoot by ear in exile and won a sheep on the first dark night. Now a pardon has come from the imperial court. A year in the saddle would put the court safely out of reach.
+against | A bow and one good ear already earn more sheep than a pupil can eat.
+kin | Older brother, {man}, alive, keeps the pardon dry inside his coat and wants a companion for the ride home.
+
+home | a faded silk pavilion pulled by the last two oxen of a banished prince
+reason | Gambled away the wages of the last loyal guards and woke to find them gone with the banners. Means to serve in the ranks until every guard gets paid.
+against | The guards have started hiring escorts themselves and need somebody to shovel dung.
+kin | Father, {man}, alive, polishes his crown with a sock and wants at least one banner back for feast days.
+
+home | a small blue tent among the hired mourners who follow the great clans
+reason | Mocked a chief and earned exile until the next time he laughed. He died that evening. Needs a way to tell a joke through six feet of frozen earth.
+against | The chief's widow is holding a wake tonight and has asked for the original joke.
+kin | Aunt, {woman}, alive, can imitate the dead chief perfectly and wants a witness willing to swear to the laugh.
 
 ## Furnace Laborer
-home | the oven carts on the Kettle Hill road where drivers thaw their boots before taking them off
-home | a charcoal camp on the bare plain where broken furniture fetches more than good tables
-reason | Pulled two men from a burning forge and had to leave a third. Wants to learn how the City's smiths walk through flames.
-reason | Has shovelled coal since growing tall enough to see into the furnace. Saw daylight on a rare day off and followed the riders east.
-reason | Smelt iron in the snow hours before it fell. The foreman laughed. Wants the authority to send workers home next time.
-reason | Found a wedding ring in a load of stolen silver meant for melting. Needs a judge's help to trace the missing caravan.
-reason | Won a wager by lifting the anvil. A passing guard offered double for lifting it onto a moving wagon during the trial.
-kin | Mother, {woman}, alive, tends the night furnace. Father, {man}, alive, takes the morning shift. They stretch their few minutes together by sharing one very hot bowl of tea.
-kin | Father, {man}, dead, wore out his lungs at Kettle Hill. Sister, {girl}, alive, has gathered enough signatures to make the owner hear the widows out.
-kin | Uncle, {man}, alive, lost two fingers to a hammer. He spent his savings on a long pair of tongs for the next apprentice and still checks for cracks every evening.
+home | a bellows cart among the travelling forges of Iron Hoof
+reason | Felt a sharp pain in one tooth just before a fresh horseshoe split. Now a whole jaw aches whenever the army rides past. Has until the next charge to pick out the faulty shoes.
+against | The troop leaves today and the smiths will pay for every bad shoe found.
+kin | Father, {man}, alive, has pulled two sound teeth already and wants his work tested first.
+
+home | a charcoal tent on the road between the northern woods and the ore carts
+reason | Burnt through the camp's winter fuel trying to melt a lump of sky iron. The lump is still cold. Means to learn where all that heat went and get it back.
+against | The lump has begun melting snow on the underside of the cart.
+kin | Mother, {woman}, alive, weighs out dung for each cooking fire and wants enough heat saved for lambing.
+
+home | a row of bedrolls beneath the furnace wagon at the South Mine gathering
+reason | Watched the foreman tip the crew's silver into the melt when they asked twice for their wages. Wants the strength to carry off the bronze bell he cast with it.
+against | The whole crew has agreed to roll the bell away together at dusk.
+kin | Older brother, {man}, alive, sleeps inside the bell and wants a warning before anybody tries ringing it.
 
 ## Herb-Gatherer
 home | a tent that follows a patch of blue flowers one valley north each spring
-home | the White Ewes' medicine cart where bunches of roots dry above the patients' pillows
-reason | Picked the last fever flower on the southern slope. Needs a rider's speed to reach the next valley before the sick run out of tea.
-reason | Sold sleeping herbs to a smiling stranger. Three guards slept through a robbery. Wants to join the hunt before the thief buys more.
-reason | Can hear roots crying under the knife. Came to learn how the City's healers ask a plant for leave to cut it.
-reason | Found a meadow where old scars fade by morning. Wants a guard's post to keep rich men from fencing it off.
-reason | Spent a summer gathering herbs for a healer who paid in lessons. The last was how to spot a teacher worth following to the City.
-kin | Grandmother, {woman}, alive, can tell a hundred roots apart by smell. She labels every bag with a little drawing for the apprentice who always has a cold.
-kin | Mother, {woman}, alive, grows rare herbs in bowls strapped to the cart. Brother, {boy}, alive, gave up his supper bowl last spring and expects the first profits.
-kin | Father, {man}, dead, taught the camp which berries were safe. Aunt, {woman}, alive, takes new arrivals out each summer and makes them repeat his little rhyme till they groan.
+reason | Walked south for a wedding and brought the entire medicine crop along in two muddy bootprints. Must lead the flowers back before the healers arrive to dig the roots.
+against | Every step onto the trial ground could cost another day's digging.
+kin | Sister, {girl}, alive, walks backwards in the spare boots and wants help turning the roots around.
+
+home | a drying cart hung with roots at the edge of Dun Meadow
+reason | Served bitter root tea for a sore throat and heard the camp's loudest rider admit how far his famous jump really went. Means to sell the tea to horse buyers.
+against | A buyer has offered a whole string of ponies for the location of the patch.
+kin | Uncle, {man}, alive, measures the jump afresh each morning and demands a tea that puts the old distance back.
+
+home | a gatherer's hide shelter above the summer road at Yak Stair
+reason | Dug up the last root that eases the cough on the high pass. Found a single seed caught in its hairs. Needs to learn how to grow a year's supply in ten weeks of summer.
+against | A passing yak driver remembers another slope where his beasts refuse to graze.
+kin | Grandmother, {woman}, alive, cuts the root into ever thinner slices and wants the seed planted where any traveller can reach it.
 
 ## Monastery Novice
-home | the Cranes' school on seven wagons where pupils pass notes under a rule of silence
-home | a felt monastery high on the pass where novices carry butter uphill for a hundred lamps
-reason | Broke a vow of silence to warn a rider of an ambush. The abbot demanded penance. The rider offered a job.
-reason | Copied the lives of saints for nine winters. Wants to meet the one who still rides with the City and ask what the scribes left out.
-reason | Fell asleep during prayer and woke floating above the lamps. Came to learn how to get down without waiting for a ladder.
-reason | Carried an old monk across the pass on a promise of lessons. He died at the summit after naming a teacher in the City.
-reason | Found the abbot selling grain set aside for winter guests. Needs the backing of a judge before opening the store to the hungry.
-kin | Mother, {woman}, alive, sends a parcel of sweets to the monastery each spring. She puts enough in for every novice so nobody has to confess to stealing.
-kin | Elder brother, {boy}, alive, took the vows first and now leads morning prayers. He still makes a face at the youngest novices whenever the abbot shuts his eyes.
-kin | Teacher, {man}, alive, gave up his cushion by the stove for a homesick pupil. He claims cold feet help him think and accepts thick socks with delight.
+home | the Cranes' school on seven wagons where novices pass notes under a rule of silence
+reason | Broke a year of silence to shout a warning as a wheel came loose. The elders heard only the swear word. Would dearly love to stop a moving wagon with bare hands.
+against | The drivers want a loud lookout and have offered a perfectly good bed.
+kin | Fellow novice raised as a sister, {girl}, alive, draws the loose wheel on every note and wants the elders shown the broken pin.
+
+home | a travelling order's winter tent where novices sleep on bare felt in the snow
+reason | Kept warm for years by sharing one long breath with twenty sleeping monks. Spent one night alone and nearly froze. Came in search of a breathing lesson for one.
+against | The other nineteen have been cold since the day of parting.
+kin | Foster father, {man}, alive, counts each breath on wooden beads and asks for one more winter in the circle.
+
+home | a scripture cart where the youngest novice runs beside the wheel turning a prayer roll
+reason | Found a much easier way to breathe while running and got laughed out of the monks' lesson. Means to prove the method by keeping pace with a horse all day.
+against | Winning on foot would make a better argument than riding.
+kin | Elder sister, {woman}, alive, hobbles behind the cart with a bad hip and wants the first lesson herself.
 
 ## River Child
-home | a houseboat on a river that leaves the neighbours on opposite banks after each flood
-home | the camel road ford where ferrymen learn to shout "stay seated" in four languages
-reason | Pulled a rider from the river in full armour. She promised to teach the trick of walking across once her boots dry out.
-reason | Lost the ferry to a gang charging silver for every crossing. A judge's sash would put the boat back in the village's hands.
-reason | Knows the summer ford by feel. Last night a hand caught hold under the water. Needs a drummer to hear what the drowned are asking for.
-reason | Grew tired of waving goodbye to friends riding north. Sold the boat for a pony and followed the last one.
-reason | Saw the river change course towards a sleeping camp. Wants to learn the stone walls the City's masters raise in a single night.
-kin | Father, {man}, alive, ferries newlyweds free of charge. Mother, {woman}, alive, insists on a wedding song instead and rows faster for couples who sing badly.
-kin | Sister, {girl}, alive, took over the ferry when the old rope snapped. She swam a new one across and now gets the first bowl at every village feast.
-kin | Grandfather, {man}, dead, carved a little boat for each grandchild. Grandmother, {woman}, alive, races them down the shallows whenever the family comes home.
+home | a hide boat turned upside down for shelter on the shifting banks below Reed Landing
+reason | Woke to find the river running down a different valley with a whole string of fishing boats. Needs to beat the flood to the old meeting place to warn the crews' families.
+against | A fresh channel cuts straight across the grass and a single boat could take it.
+kin | Father, {man}, missing, tied all the boats together before bed. Aunt, {woman}, alive, wants his drum beaten at every bend so he knows where to land.
+
+home | a swimming camp where pairs of horses tow the hide boats at Reed Landing
+reason | Taught a mare to duck under a floating log and watched her stay down to graze. Needs enough breath to visit her underwater meadow.
+against | The mare comes up for company only at the first spring flood.
+kin | Little brother, {boy}, alive, weaves a net for water grass and wants a bundle brought up for his toothless pony.
+
+home | a drifting island of reeds with just enough grass for two very thin cows
+reason | Cut the island loose to escape a grass fire and steered it straight into the rapids. Needs enough strong swimmers to tow the pieces together again.
+against | Downstream fishers will trade a day's towing for a share of the new reed beds.
+kin | Mother, {woman}, alive, paddles after the larger half and wants the cow on the smaller half milked before dark.
 
 ## Sect Servant
+home | a washer's tent that moves beside the practice wagons of a riding school
+reason | Scrubbed the same bloody knee on a hundred pairs of trousers and worked out where the pupils land wrong. Means to demonstrate a better fall before another wash day.
+against | The pupils have offered to pay in silver for a lesson behind the laundry tent.
+kin | Mother, {woman}, alive, keeps the worst pair soaking and wants it worn to the trial to make the point.
+
 home | a canvas bed slung between the axles under the City's third platform
-home | the warm fuel store behind the Kettle Wagons where cooks come to complain about their masters
-reason | Has washed blue sashes for seven years. Tried one on in secret and found it hard to take off again.
-reason | Learnt every move of the morning drill while sweeping the practice ground. Yesterday the master caught a mistake and offered to correct it after the trial.
-reason | Carries supper to a rider who gives half to a hungry servant. Wants to earn enough for both to eat a full meal.
-reason | Overheard a plot to cut a wagon loose on the next hill. Needs a sash to get past the guards and warn the driver.
-reason | Spent years cleaning the wheels everyone else rides on. Wants a voice in choosing who goes underneath when an axle cracks.
-kin | Mother, {woman}, alive, cooks for the guard. Father, {man}, alive, tastes every pot for poison and insists the danger is greatest when she makes sweet dumplings.
-kin | Older sister, {girl}, alive, sews the riders' coats. She has kept a strip of blue cloth in her pocket for years to trim the first one she makes for family.
-kin | Foster father, {man}, alive, sweeps the stables before dawn. He once took a week of extra shifts so a young servant could have time to learn to read.
+reason | Shook the wrong bedroll when a messenger came for a healer. A swordsman rode out to help with a difficult birth. Only a fast horse can get the medicine bag there before the baby comes.
+against | A servant knows a way off the platform faster than any rider's ramp.
+kin | Aunt, {woman}, alive, boils linen in the patient's tent and has sent a second rider begging for the healer.
+
+home | a servant's bedroll outside the guest tent where visiting masters leave their muddy boots
+reason | Lent a nameless master a name for one night so the guards would let him in. Now the pay clerk hands him both wages. A new name won in the saddle might finally earn a full purse.
+against | The guards still know the servant's face and would gladly throw the master out on request.
+kin | Younger sister, {girl}, alive, calls the name twice at supper and wants her share of the missing wages for new boots.
 
 ## Spirit Medium
-home | the sick tent where a drummer keeps an extra stool for whoever follows a patient in
-home | a black tent where people queue after dark to ask their dead sweethearts one last question
-reason | Lent a voice to a dead judge for one hearing. He keeps calling witnesses at breakfast. Needs the City's drummers to close the case.
-reason | Heard a murdered drover name his killer. Needs a judge's training to find proof the living will accept.
-reason | Earns a copper for every farewell carried across to the dead. Wants to learn how to bring a lost soul all the way home.
-reason | Agreed to let an old soldier borrow a body for one last dance. Woke in armour facing north. Needs help finding out who called him back.
-reason | Has heard only silence from the dead since the City passed. Came to find the sweet old voice that used to sing at bedtime.
-kin | Mother, {woman}, alive, sits through every meeting with the dead. She knows her child's voice well enough to tell when a spirit is pretending to leave.
-kin | Grandfather, {man}, dead, still comes to supper through whoever is willing to lend him a tongue. Grandmother, {woman}, alive, asks for a kiss before he starts complaining about the salt.
-kin | Brother, {boy}, alive, used to be frightened of the voices in the tent. Now he takes down messages for widows too upset to remember everything they hear.
+home | a coat minder's tent at Drum Ring where lost souls come looking for familiar smells
+reason | Put on a dead woman's coat to keep it smelling of smoke and milk. Now a ghost tucks the sleeves around the wearer's hands each night. Wants to find the daughter she mistakes for her own.
+against | The ghost weeps whenever anyone mentions sending the dead away.
+kin | Grandmother, {woman}, alive, mends the cuffs and wants the coat delivered before the daughter grows too big for it.
+
+home | a listening tent dragged along behind the moving burial mounds
+reason | Agreed to hear one complaint from a dead chief about the holes in the road. By dawn a hundred ancestors were waiting outside. Needs a way to hand the job to somebody older.
+against | The ancestors offer directions to a forgotten summer pasture in return for one more hearing.
+kin | Grandfather, {man}, dead, keeps pushing to the front. Mother, {woman}, alive, wants him asked where the good grazing starts.
+
+home | a tent on the salt road where travellers pay to hear the voices of the lost
+reason | Took money to speak for three lost salt cutters and got every detail right. All three walked into camp yesterday. Means to go back and dig up the bones that answered from the snow.
+against | The cutters will take a guide back up the pass while the weather holds.
+kin | Brother, {man}, alive, recognised his own laugh in one of the voices and begs to hear it again.
 
 ## Talisman Apprentice
-home | a wagon where fortune tellers read the cracks in sheep bones held over a flame
-home | a bead stall beside the Braid Bench where lovers pick colours for their wedding vows
-reason | Sold a lucky bead to a rider who vanished that night. The bead keeps turning up in the till. Wants to learn how to follow it back.
-reason | Made a charm to keep wolves out. Now the dogs won't come home either. Needs a master who can change one word without breaking the spell.
-reason | Watched a judge spot a false oath bead at twenty paces. Wants that eye before buying another bag of painted glass.
-reason | Carved a charm for courage and gave it to a timid friend. The friend entered the trial at once. Came along to keep a promise.
-reason | Read a warning in nine burnt bones in a row. Needs a rider to clear the pass before the rock face falls.
-kin | Father, {man}, alive, carves beads so small that shy couples can hide their promises. Mother, {woman}, alive, wears the biggest one he ever made.
-kin | Teacher, {woman}, alive, gives a refund for every charm that fails. She keeps the cracked ones over her bed to remind her which customers deserve a visit.
-kin | Little brother, {boy}, alive, paints eyes on scraps of wood to guard the tent. He leaves one eye shut on each so the little guards can take turns sleeping.
+home | a charm painter's cart under a spotless patch of sky among the White Ewes
+reason | Painted a charm to keep one tent dry and watched the clouds part over the whole flock for weeks. Needs to call down rain before the last grass turns brown.
+against | Riding alone into the salt flats might take the drought along.
+kin | Aunt, {woman}, alive, drives the flock farther each morning and wants the dry tent dropped at the next well.
+
+home | a bone carver's tent beside the rope that separates the living from a mound feast
+reason | Copied the marks on a guest's bone token to slip a dead friend into a wedding. Now the friend can't cross back. Needs to carve a pass the other way.
+against | The friend has asked for one more dance before leaving.
+kin | Foster brother, {man}, dead, still wears the wedding ribbons. His mother, {woman}, alive, wants him brought round for breakfast just once.
+
+home | a scrap seller's awning at Arrowstone where broken arrowheads become lucky pendants
+reason | Used both halves of a broken point for charms against bad aim. Now a hunter hits whatever a rival shoots at. Must untangle their luck before the archery contest.
+against | The two rivals have offered double to leave the charms alone for a private wager.
+kin | Father, {man}, alive, packs up the unsold halves and wants the matching pieces found before anyone buys another.
 
 ## Wandering Healer
-home | a camel litter with clean bandages under the seat and soup bubbling on the stops
-home | the steps of the City's Marrow Tents where patients wait for a healer to wave them in
-reason | Once had to choose which of two sick camps to reach before dark. Wants to ride fast enough to spare the next healer that choice.
-reason | Set a broken leg for a rider who walked away by dawn. Came to learn what she did while the splints were on.
-reason | Treated wounded men on both sides of a feud. Both chiefs now call it treason. The City's healers can enter any tent safely.
-reason | Lost a patient who stopped breathing in the night. Heard a master can lend a stranger breath long enough to say goodbye.
-reason | Has been paid in hens for the last twelve visits. Wants a steady wage before the camel refuses to carry another cage.
-kin | Mother, {woman}, alive, delivers babies all along the Salt Riders' road. Father, {man}, alive, keeps a string of beads for every safe birth and wears it twice round his waist.
-kin | Uncle, {man}, alive, gave his apprentice the only good knife in his kit. He sends a whetstone each winter as a gentle hint to bring it home for a visit.
-kin | Sister, {girl}, alive, caught a fever tending strangers. She's back on her feet and furious that the neighbours keep bringing her soup instead of patients.
+home | a camel litter with clean bandages under the seat on the long road between wells
+reason | Rubbed the pain out of a drover's knees and felt it settle in both elbows. Needs a better place to put tomorrow's aches before the wrestling camp sends for help.
+against | An old drover knows a hot spring a day's ride off the school road.
+kin | Mother, {woman}, alive, lifts the soup spoon to grown lips and wants a promise to turn away the wrestlers.
+
+home | a travelling medicine tent with a green flag visible above the camel packs
+reason | Found the family sleeping draught for sale to horse thieves by the bucket. Wants to learn a waking call that brings a whole herd to its feet at once.
+against | The thieves expect a delivery tonight and have yet to see the healer's face.
+kin | Older brother, {man}, alive, smashes empty bottles under his heel and wants the stolen recipe brought back.
+
+home | a bone setter's cart that takes the smoothest route behind the war bands
+reason | Set a rider's broken back well enough for sitting and promised to get her back on a horse by summer. Came to study how riders stay mounted without gripping with their knees.
+against | The rider has found a willing horse and asks to start today.
+kin | Sister, {woman}, alive, hauls herself onto a barrel each morning and wants the saddle straps fitted lower down.
 
 ## War Refugee
-home | a camp of nine scattered clans where the first sound of hooves sends everyone packing
-home | a ditch below the wall where families wait for the guards to change before lighting fires
-reason | Led twelve people out of a burning camp and lost their trail in the dark. Needs the City's scouts to help bring everyone together again.
-reason | Saw a single blue sash stop a raid by riding between the two lines. Wants to be that brave when the fighting comes back.
-reason | Has crossed the wall three times fleeing three different armies. Wants a home on wheels that can outrun the next one.
-reason | Recognised the captain who burnt the tents among the guests of honour. Needs a judge's right to question him in public.
-reason | Promised a hungry camp to return with winter stores. The City pays its caravan guards in flour before they ride out.
-kin | Mother, {woman}, alive, carried the tent door all the way from the ruins. Brother, {boy}, alive, built a frame for it so she could welcome guests again.
-kin | Father, {man}, alive, waits at the ford for the rest of the camp. He cooks enough for twenty each night and feeds whoever comes across.
-kin | Aunt, {woman}, alive, took in six strangers on the road north. She shares a tent with them now and gets six presents on her birthday.
+home | a patchwork camp of refugees who pitch wherever two armies have finished fighting
+reason | Sewed shelter from discarded battle flags and woke to soldiers saluting on both sides. Came to earn a braid strong enough to protect the camp when they notice the stitches.
+against | Flying one more colour could draw a third army.
+kin | Little sister, {girl}, alive, picks the badges off with a fishbone and begs for plain felt before the next move.
+
+home | a string of refugee carts following the autumn road in spring
+reason | Fled a raid last winter and came across the abandoned cooking pot yesterday still bubbling on the grass. Means to find the way back into that evening and get everybody out together.
+against | The steam shows a gap in the air just wide enough for one person now.
+kin | Father, {man}, missing, stayed to ladle out supper. Mother, {woman}, alive, keeps tasting the broth and wants his salt spoon fetched as proof.
+
+home | a refugee camp still decked in ribbons from a wedding nobody attended
+reason | Led a column of fugitives past armed riders by pretending to escort a bride to the Long Reins. Now the riders want to meet the happy couple. Needs two convincing volunteers.
+against | The fugitives have begun matchmaking and expect their guide to stay for the feast.
+kin | Uncle, {man}, alive, plays wedding tunes whenever scouts appear and begs for a new bow for his fiddle.
 
 ## Workshop Apprentice
-home | a shelf above the grease vat in the yard where the City's wheels come for repairs
-home | a bow maker's tent where everyone eats outside till the smell of hot glue fades
-reason | Built a bow so stiff nobody in the shop can bend it. Wants to be the first to draw it before a master buys it cheap.
-reason | Found saw cuts in three wagon axles. Needs a place on the night watch to catch whoever wants the City to crash.
-reason | Spent a year making a wheel that turns with a touch. The master put his own name on it. Wants a judge to hear the apprentices.
-reason | Fixed a rider's saddle on the move and loved every terrifying moment. Came to trade the workbench for a horse.
-reason | Learnt to mend every part of a wagon except the charm that holds it together. The City's builders teach that only to their own.
-kin | Father, {man}, alive, runs the Grease Yard. Mother, {woman}, alive, makes him wash in three buckets before coming inside and sells the first bucket back to the yard.
-kin | Master, {woman}, alive, took on a penniless pupil in return for a song each evening. She knows the words by now and joins in on the rude bits.
-kin | Older brother, {boy}, alive, lost his place when the workshop burnt down. He's building a new bench wide enough for two people to work side by side.
+home | a bunk above the axle grease on a repair cart in Sixty Wheels
+reason | Made a wheel that rolls uphill by itself and fitted it to the wrong cart. Needs to catch a rich man's runaway privy before it rolls into the Khan's Tents.
+against | Anybody following the smell can earn the reward while the trial lasts.
+kin | Father, {man}, alive, runs after it with a wedge and wants the other wheel built to match.
+
+home | a bridle maker's tent hung with polished bits along the horse market at Thousand Poles
+reason | Tried a new bit on a mare and felt the iron pulling at the corners of a human mouth. Wants to make a bridle a horse will ask to wear.
+against | The mare already turns at a touch of the fingers on her neck.
+kin | Mother, {woman}, alive, files every edge smooth and wants the bit tried on the buyer before the sale.
+
+home | a frame maker's camp that packs its willow poles on the backs of oxen
+reason | Built a tent that springs open at a tug and flattened a rival's best work in front of buyers. A lesson in catching spears might help with the flying poles.
+against | A storm is coming and fifty drovers need shelter before dark.
+kin | Cousin, {boy}, alive, hides behind an ox with the pull rope and wants another chance to get the timing right.
 
 ## Village Child
-home | the second oven cart of Barley Stop where warm loaves cool beneath the bakers' beds
-home | a village of thirteen carts along the wall where two tax collectors take turns at breakfast
-reason | Grew up running beside the village carts to warn of holes. Wants to ride ahead of four hundred wagons and see the hills first.
-reason | Promised the village a judge who knows how much a loaf costs. Every household gave a handful of oats for the journey.
-reason | Saw a winter wolf carry off the last breeding ram. Needs a hunter's training before the village buys another one.
-reason | Lost a sweetheart to the bright lights of Sixty Wheels. Means to ride through town in blue and see who comes running.
-reason | Has never spent a night beyond shouting distance of home. Took the trial dare because nobody believed the quiet one would go.
-kin | Mother, {woman}, alive, bakes for all thirteen carts. Father, {man}, alive, delivers the loaves and brings back gossip she uses to decide who needs an extra one.
-kin | Grandmother, {woman}, alive, taught every villager to count on the same ten buttons. She's saving the silver one for the first pupil to earn a sash.
-kin | Brother, {boy}, alive, stayed home to tend the flock alone. He wants a full account of every adventure and a present small enough to hide from the neighbours.
+home | a cluster of six baking tents that follows the grain wagons north from Tea Gate
+reason | Invited a hungry stranger to bring the family for bread and counted eighty carts coming over the ridge. Has one day to earn enough grain to keep the invitation good.
+against | Those eighty carts might carry flour if somebody could bear to ask.
+kin | Grandmother, {woman}, alive, rolls the dough thin enough to see through and wants every borrowed pan returned full.
+
+home | a little ring of milking tents where a shared churn passes round at dusk
+reason | Carried the churn to the next tent and found wheel tracks going six different ways after a quarrel. Means to gather the neighbours for one last batch of summer butter.
+against | The six trails are easy to follow until the next herd passes.
+kin | Foster sister, {girl}, alive, sends a spoon by every traveller and wants the first taste saved for her.
+
+home | a dozen shepherd tents that travel together with a single bag of letters
+reason | Read out a letter offering work down south and watched every grown face turn to hear the answer. Means to ride south before another winter of reading other people's news.
+against | For the first time a letter in the bag bears the reader's own name.
+kin | Grandfather, {man}, alive, practises letters in spilled flour and wants enough lessons to read alone before the next move.
 
 ## Criminal Runner
-home | a tea chest in Downwind with holes in the lid to watch for the law
-home | a sling above the gaming tables in the second Milk Tent where thieves count the stakes
-reason | Ran stolen wages across town and recognised the empty purses of old friends. Wants a patrol's help to get the silver back.
-reason | Outran every guard except one who waited at the finish with hot tea. Took her offer to try running for the City.
-reason | Knows the names of six crooked judges and the price of each. Needs a sash before saying them out loud.
-reason | Smuggled a sick prisoner out under a load of wool. The gang wants the prisoner back. A place among the riders would keep both fugitives safe.
-reason | Has enough stolen gold to live well for years and nowhere safe to sleep. Came because the City takes anyone who passes.
-kin | Mother, {woman}, alive, runs a tea stall beside the gaol. She keeps a second kettle hot for families waiting through the night for news.
-kin | Uncle, {man}, alive, hires runners for the dice tents. He pays family twice the going rate and expects them to take the blame when a purse goes missing.
-kin | Sister, {girl}, alive, took a guard's job to keep an eye on the family. She gives three sharp whistles before every raid and hopes nobody notices.
+home | a smuggler's bed inside a tea chest with air holes at Tea Gate
+reason | Swallowed a stolen pearl when the guards lifted the lid. Now every hiccup lights up the tent. Needs to get the pearl out before the buyer comes to collect.
+against | A guard offers to forget the theft in exchange for one night of light on patrol.
+kin | Older sister, {woman}, alive, strains every bowl of soup and wants the pearl back on its string before market day.
+
+home | a courier's tent pitched a safe sprint from the horse dealers at Dun Meadow
+reason | Ran a sealed message to a bounty hunter and saw a perfect likeness of the messenger inside. Plans to track down the painter and ask who put up the reward.
+against | A crowd of pupils makes an easy place to pick out a familiar face.
+kin | Uncle, {man}, alive, has shaved off his own matching whiskers and wants a warning sent to the other runners.
+
+home | a runner's blanket behind the dice tables that travel with the wrestlers
+reason | Carried hush money for a crooked match and got paid in worthless wooden counters. Wants to beat the winner in front of the same crowd and collect the purse.
+against | The winner has offered a private lesson in falling for money.
+kin | Brother, {boy}, alive, carves new counters from tent pegs and wants a seat close enough to see the trick.
 
 ## Artisan's Child
-home | a saddler's tent where customers try out their new seats on a very patient wooden pony
-home | a fiddle workshop where forty carved horses look down from the rafters at bedtime
-reason | Made a saddle for a dead rider and watched him come to collect it. Wants to learn how to follow him to collect the fee.
-reason | Carved a fiddle that plays by itself whenever its maker lies. Needs the City's musicians to quiet it before the next market day.
-reason | Fitted a stirrup for a rider with a twisted foot. She offered riding lessons in exchange and turned out to be a master in the City.
-reason | Discovered the family dye turns hands blue for life. Wants to earn a sash before anyone else jokes about being blue only up to the elbows.
-reason | Carved a stranger's face from memory. A grieving customer recognised her missing husband. Promised to join the search along the City's route.
-kin | Father, {man}, alive, carves a horse's head for each fiddle. Mother, {woman}, alive, has finally persuaded him to stop giving every mare her smile.
-kin | Mother, {woman}, alive, knows every customer by the way they sit. Brother, {boy}, alive, wins pocket money betting she can name passing riders with their backs turned.
-kin | Grandfather, {man}, alive, lost his sight and learnt to paint by touch. He lets his favourite grandchild choose the colours and asks for a description of every sunset.
+home | a saddler's tent where customers try new seats on a patient wooden pony
+reason | Spent a winter carving a wedding saddle for a sweetheart who announced plans to walk the world. Came to learn how to keep up on foot with a walker who outpaces most horses.
+against | The sweetheart has left room for two under a very small travelling blanket.
+kin | Mother, {woman}, alive, rubs oil into the flowers on the saddle and wants it carried to the wedding somehow.
+
+home | a portrait painter's awning among the envoys waiting at the Khan's Tents
+reason | Painted an envoy young at his request and watched the face on the silk age overnight. Dares not start on his wife until somebody can say where the extra years came from.
+against | The envoy looks younger each morning and will pay handsomely for another sitting.
+kin | Father, {man}, alive, studies his grey beard in a bowl and begs for a portrait of his own.
+
+home | a brass worker's cart jingling along at the back of the Slow Camels
+reason | Cast a silent bell from broken buckles and found six lost travellers following it through fog. Means to learn how far it carries and sell bells to winter guides.
+against | The first traveller to hear it again this morning knows exactly where the camp is.
+kin | Little brother, {boy}, alive, cups his ears and wants help finding out why the bell still calls him.
 
 ## Border Scout
-home | a winter lookout dug into the hillside where the sentries can see both sides of the wall
-home | a relay post where nine fresh horses wait for news from the border
-reason | Drew a map of the tracks behind the City. Each morning another camp disappears from the hide. Needs a patrol to check on the people there.
-reason | Spotted a line of riders on the horizon copying every move of the patrol. Wants to learn how to tell a spirit from a scout.
-reason | Guided two rival armies to the same well by mistake. Needs a judge who can make them share the water till the rains come.
-reason | Hid a camp of deserters by leaving it off the border maps. Wants the rank to grant them safe passage before the next survey.
-reason | Opened a message meant for the enemy and found orders to abandon the fort. Came to recruit riders willing to bring the garrison home.
-kin | Father, {man}, alive, can see a rider nine miles away. Mother, {woman}, alive, threads his needles. Brother, {boy}, alive, scouts for the enemy and waves from the far hills.
-kin | Mother, {woman}, alive, taught the Long Reins to cook without smoke. Father, {man}, alive, spent his first winter courting her trying to find her camp by smell.
-kin | Foster father, {man}, alive, found a baby at the relay post with a note asking for safe delivery. He waited years for an address before taking the note down.
+home | a scout's felt screen carried along the grass north of the imperial wall
+reason | Counted a day's ride between the wall and a well on the way out and seven steps on the way back. Means to map the missing ground before the herds cross.
+against | A rope tied to the well still stretches a full day's ride into empty air.
+kin | Aunt, {woman}, alive, guards the water bucket and wants somebody to follow the rope to its loose end.
+
+home | a two-pony patrol camp that follows the imperial sentries' smoke
+reason | Traded weather signs across the border with a lonely sentry all winter. Saw the signal for a raid rise behind his post. Needs a mount fast enough to warn him and get back unseen.
+against | A school braid would tell both sides exactly whom to blame.
+kin | Father, {man}, alive, counts the signal fires each dusk and wants the sentry asked which way the raiders went.
+
+home | a scout tent rolled behind the saddle on the long salt frontier
+reason | Followed suspicious hoofprints for two days and caught up with the back of the same patrol. Has a week to learn to steer by stars before the captain tells that story at muster.
+against | The Long Reins teach their best routes to anyone willing to go far away to marry.
+kin | Sister, {girl}, alive, cuts tiny marks into the patrol's horseshoes and wants them tested on hard ground.
 
 ## Ancestral Shrine Keeper
-home | a watch tent at the foot of a wandering grave mound that likes the sunny slopes
-home | a stone heap on the pass where each traveller leaves a pebble for the dead
-reason | Woke to find flat grass where the clan grave stood. Needs the City's trackers to find the ancestors before the mourners arrive.
-reason | Left milk for the dead and found a bowl of gold in return. Wants a drummer to ask what service the dead expect for that price.
-reason | Counted two graves for the same chief. Both widows claim the herd. Came to learn how judges take evidence from the dead.
-reason | Asked an ancestor for advice and heard a stranger answer from inside the grave. Needs help finding where the rightful body went.
-reason | Promised Grandfather to recover the forgotten word that opens the burial mound. Only the oldest singer in the City still knows the funeral song.
-kin | Grandfather, {man}, alive, has kept watch for sixty years. Mother, {woman}, alive, brings him tea at midnight so he has someone warm to talk to.
-kin | Father, {man}, alive, comes to the grave for advice on raising a family. Mother, {woman}, dead, still makes him sit through a long account of everything he's done wrong.
-kin | Great-aunt, {woman}, alive, scolds the ancestors by name every morning for leaving her so much work. Lately someone has been sweeping the shrine before she wakes.
+home | a watch tent at the foot of a wandering grave mound that likes sunny slopes
+reason | Waited all spring for the family mound to catch up with the herds. Found it stuck at a river afraid of deep water. Came to find a ferryman willing to talk a hill across.
+against | The mound took one small step when it heard the family milking song.
+kin | Grandmother, {woman}, alive, sings from the far bank and wants a second voice before hers gives out.
+
+home | a shrine cart lined with little painted faces on strips of hide
+reason | Scrubbed soot off the oldest ancestor and uncovered the face of a stranger beneath his beard. Needs to find out whose ancestor has been getting all those winter offerings.
+against | The stranger's descendants may be among the guests at tonight's feast.
+kin | Uncle, {man}, alive, mixes fresh brown paint and wants the beard put back before the elders come.
+
+home | a travelling shrine made from the old cooking pot of a band of hired riders
+reason | Counted out offerings for the dead and heard coins rattling under the pot in reply. The riders say their captain still owes them a summer's pay. Wants to collect from his heirs.
+against | The captain's heirs are hiring free riders for the very same journey.
+kin | Mother, {woman}, alive, knows which widows went hungry and wants the silver paid into living hands.
 
 ## Traveling Performer
-home | a troupe's cart with a flat roof for dancing and a feather bed underneath for bad landings
-home | the fourth Milk Tent where the fiddlers have to play louder than the wrestling fans
-reason | Fell between two galloping horses during a trick. A rider caught the falling acrobat with one hand. Wants to add that catch to the act.
-reason | Sang about a battle in front of a woman who fought there. Wants to ride with her and learn the names of everyone the song forgot.
-reason | Saw a thief slip under the City's wheels while hanging upside down from a rope. Needs a guard's badge to follow him below.
-reason | Won the part of the Great Khan in a feast play. Wants to study the City's best riders before getting on stage in front of twelve clans.
-reason | Tossed a silver plate into the air and watched it stay there. Came to learn how to do it again for a paying crowd.
-kin | Mother, {woman}, alive, stands on the shoulders of Father, {man}, alive, while he rides. Little brother, {boy}, alive, passes the hat and takes a bow as if he'd carried them both.
-kin | Father, {man}, alive, sings two notes at once. Mother, {woman}, alive, fell in love with the low one and begs him to leave the other at work.
-kin | Foster mother, {woman}, alive, leads the troupe that raised a foundling. She gives all eight musicians a say in family disputes and then does exactly as she likes.
+home | a singer's cart with a flat top for dancing and feather beds beneath for bad landings
+reason | Sang a comic verse about a coward and gave him a name picked for the rhyme. The real man came forward in tears. Swore to ride beside him until the two of them earn a better song.
+against | The man has asked for company on a wolf hunt today.
+kin | Sister, {woman}, alive, leads the chorus and wants a new verse before the old one reaches the man's camp.
+
+home | a tumblers' tent slung between the tall poles carried to summer fairs
+reason | Woke halfway along a washing line with the whole camp cheering below. Has never managed two steps awake. A rider's training might steady those shaking knees.
+against | A blindfold costs less than a day away from the paying crowd.
+kin | Father, {man}, alive, walks underneath with a blanket and begs for a performance low enough to catch.
+
+home | a travelling throat singer's tent where the kettles hum along at supper
+reason | Lost the low half of a singing voice in a contest with a stranger who now sings both parts alone. Means to challenge the thief to a rematch for double the stakes.
+against | The stranger's high notes crack and a duet could earn a fortune.
+kin | Younger brother, {boy}, alive, sings into an empty pot to fill the gap and wants his partner back on the road.
 
 ## Canal Hauler
-home | a tow crew stranded beyond the wall after hauling stones north for an unfinished fort
-home | a barge on wheels hauled across the grass by twenty oxen in search of a river
-reason | Hauled stone for a road the governor never built. Wants a judge's help to collect the wages he claims went into paving it.
-reason | Met a woman from a drowned village who swears the people still live below the canal. Needs to learn how riders hold their breath underwater.
-reason | Cut a towrope to save the crew in a flood. The owner wants the price of the barge. Came to earn it guarding caravans.
-reason | Heard the whole City travels on wheels. Wants to learn how its drivers get six thousand oxen to pull together without a single tow song.
-reason | Was listed as an ox on the payroll. The ox now draws a pension. Needs a judge willing to hear a case against livestock.
-kin | Father, {man}, alive, still leans forward when he walks after forty years on the rope. Mother, {woman}, alive, walks backwards in front of him for their evening dance.
-kin | Foster father, {man}, alive, shared his wages with every orphan on the towpath. Ten grown haulers now take turns pulling his share when his back gets stiff.
-kin | Mother, {woman}, alive, feeds the crews along the canal. Father, {man}, dead, drowned when a rope caught his leg. She keeps a sharp knife beside every place at her table.
+home | a tow crew's canvas tent carried north when the imperial canal ran dry
+reason | Dragged a loaded boat over dry grass to save a cargo of grain and got hired to keep going. Needs a way to slide a hull over hills without wearing through the bottom.
+against | The grain buys a share of the boat for every hand still pulling at journey's end.
+kin | Father, {man}, alive, patches the hull with his own boot leather and wants a pair of wheels by nightfall.
+
+home | a camp of former canal hands who now pull ore carts up Kettle Hill
+reason | Cut free of a sinking barge on the imperial canal months ago. Still wakes with fresh rope burns and the weight of it dragging south. Wants to bring the barge up for good.
+against | The pull gets weaker with every mile walked towards the canal.
+kin | Old tow partner, {woman}, alive, wraps her matching burns in wool and begs for a hand tracing the rope underwater.
+
+home | a sailcloth shelter among canal workers hired to tow reed boats through the summer cuts at Reed Landing
+reason | Rigged a kite to a towrope and emptied a boatful of fish over the market. Means to learn to read the high winds before trying again with passengers.
+against | The fish sellers have offered free passage out of camp on very short notice.
+kin | Little sister, {girl}, alive, lets out string a finger at a time and wants permission to fly the little boat herself.
 
 ## Registry Debtor
-home | the lower deck of the Stone House where debtors wake to the smell of oxen
-home | a tax cart travelling between forts with the unpaid balance painted on its side
-reason | Fled north to escape a debt. Spotted the collector buying a fast horse yesterday. Needs a faster one and a rider's wage.
-reason | Was offered a clean slate in exchange for settling behind the wall forever. Would rather pay every copper back from a moving city.
-reason | Found the same tax entered twice in the books. Needs a judge's seal to make the envoy turn back a page and admit it.
-reason | Pledged a braid to a lender who charges interest by the inch. Wants a steady wage before the next growth spurt.
-reason | A clerk offered to burn the debt papers for a drawing of the City's wheels. Came to warn the guards and ask what they pay informers.
-kin | Father, {man}, alive, is still paying for his grandfather's coffin. Mother, {woman}, alive, found the bill for the silver handles and is threatening to dig them up.
-kin | Mother, {woman}, alive, let a clerk list her as a horse to save on tax. Father, {man}, alive, now owes a fine for letting her graze in the market.
-kin | Brother, {boy}, alive, works off the family debt at the ninth fort. He'll be a hundred and four when he's free unless somebody else starts earning soon.
+home | a trader's felt tent carried back and forth across the chalk line at Tea Gate
+reason | Put a thumb on a clerk's paper to show where the flock had grazed. Now the Empire wants ten years of land tax. Came looking for a speaker who can make the clerk take the hill away.
+against | The clerk has agreed to come and collect whatever fits on his cart.
+kin | Mother, {woman}, alive, packs handfuls of turf into sacks and wants help loading them in front of witnesses.
+
+home | a borrowed bedroll among the counting carts that follow the southern trade trains
+reason | Paid two birth taxes for years because the imperial clerk insisted there had been twins. Yesterday the missing twin drew a soldier's pension. Means to follow the pay cart and meet a brother.
+against | Signing up under either name could give the pension clerk a third one to charge.
+kin | Twin brother, {man}, missing, went south as a baby with a wet nurse. Aunt, {woman}, alive, remembers his crooked thumb and wants him brought home to meet the family.
+
+home | a cattle clerk's tent at the tail of a herd bound for the imperial markets
+reason | Agreed to answer for every calf born on the drive and found the clerk had already listed every unborn calf as delivered. Needs enough money to buy the missing calves before inspection.
+against | A slower journey would give the cows time to settle the account themselves.
+kin | Older sister, {woman}, alive, sleeps beside the heaviest cow and wants the herd led the long way round.
 
 ## Executioner's Child
-home | a spotless tent a bowshot from camp where nobody comes to borrow a length of rope
-home | the third tent beside the Hostage Tents where the guards keep their silk cords locked away
-reason | Grew up watching the guards dread the day a clan breaks the peace. Wants a judge's voice in settling feuds before the guards get their orders.
-reason | Knows seven ways to kill a noble without spilling blood. Came to learn one way to stop an execution once the order is given.
-reason | Befriended a condemned prisoner who asked for company at supper. Has until the new moon to persuade a judge to hear the case again.
-reason | Unrolled the execution carpet and found the condemned man's clothes empty. Needs a tracker before the guards decide who helped him escape.
-reason | Has always been handed a separate bowl at feasts because of the family trade. Heard that new riders all drink from the same one.
-kin | Father, {man}, alive, weeps after every execution. Mother, {woman}, alive, washes the silk cord and sits with him till he feels able to come in for supper.
-kin | Mother, {woman}, alive, inherited the post of executioner. Father, {man}, alive, moved three camps away when she accepted. He still rides back to mend her roof before winter.
-kin | Uncle, {man}, alive, won a pardon by agreeing to take the executioner's post. He raised an orphan on those wages and has never said what his crime was.
+home | a spotless tent a bowshot from camp where nobody borrows a length of rope
+reason | Fainted halfway through sharpening the family axe for a first execution. Came to learn a healer's grip that puts a man to sleep before the blade falls.
+against | The condemned man's family will accept exile if somebody agrees to ride with him for life.
+kin | Father, {man}, alive, practises cutting reeds across a stream and wants a steady hand to take over before winter.
+
+home | a travelling headsman's tent where the condemned dictate their last words over tea
+reason | Carried a dead man's last words to his accuser and heard the accuser confess to the killing himself. Means to get that confession repeated before the families meet for revenge.
+against | The accuser will speak only to the person who brought the message.
+kin | Mother, {woman}, alive, washes the blade with sand and wants the man's innocence shouted across the next gathering.
+
+home | a rope maker's cart behind the riders who carry out the khan's sentences
+reason | Tied a hanging knot exactly as taught and saw it slip three times for the same horse thief. Means to find out whether the rope will show the next prisoner mercy too.
+against | The thief offers to teach the trick in return for a fast ride out of camp.
+kin | Grandfather, {man}, alive, tests the knot on sacks of stone and insists on seeing it slip once more.
 
 ## Corpse Carrier
-home | a tent facing away from the hill where the dead are laid out for the birds
-home | a felt funeral cart that gets through even the thickest market crowd without ringing a bell
-reason | Drove a corpse out to the hills and watched him climb onto the driver's seat. Needs a drummer to help him remember where he died.
-reason | Found the birds refusing every body brought to the hill. Wants the City's healers to check for sickness before the next funeral feast.
-reason | Carried a dead rider to the birds and saw the same man eating breakfast next morning. Needs a judge to decide who deserves the widow's pension.
-reason | Took charge of a dead man's horse. It keeps trying to lead the cart north. Wants a patrol to help find the rest of his party.
-reason | Has brought too many bodies home from the Last Hitching Post. Wants a place on the rescue patrol while there's still time to save someone.
-kin | Father, {man}, alive, tells the dead all the local news on the last ride. Mother, {woman}, alive, sends along messages for the friends she misses most.
-kin | Mother, {woman}, alive, sings behind the funeral cart. Father, {man}, alive, first met her when he sat up under the shroud to ask for a drink of water.
-kin | Teacher, {man}, dead, picked a sunny hillside for his last journey. He left his pupil the reins and enough money to hire a fiddler for the ride.
+home | a litter crew's tent that follows the birds from one burial ground to the next
+reason | Carried a dead hunter rubbed with sweet oil to the birds and acquired a flock of devoted followers. Needs a way to wash off the scent before meeting a sweetheart's family.
+against | A free carrier with birds always ready could charge twice the going rate.
+kin | Older sister, {woman}, alive, waves a blanket above the supper pot and demands the birds be led away before the wedding.
+
+home | a funeral sled under a fur awning on the ice roads near Antler Camp
+reason | Took a frozen stranger north for burial until a stiff arm swung round and pointed south. Wants to follow the finger and find somebody who knows the face.
+against | The thaw has reached the elbow already.
+kin | Foster father, {man}, alive, packs the arm in snow and wants the stranger's clan found before the ice road breaks.
+
+home | a hired cart among the tents of veterans whose last wish is a ride home
+reason | Hauled a veteran home for burial and met him walking back to the battlefield. Carried him home again for free. Wants to learn what keeps a dead soldier at his post.
+against | The veteran offers a month's guard pay for company on the next walk back.
+kin | Foster sister, {girl}, alive, keeps her father's boots by the fire and wants him home for good.
 
 ## Sumo Stable Novice
-home | the wrestlers' camp by the Flat Place where nine heavy sleepers share one groaning bed
-home | the cook cart behind the wrestlers where the smallest pot takes two people to lift
-reason | Beat every wrestler of the same age and still can't budge the old woman who trains the City's guards. Came for a lesson.
-reason | Big Monkh ended a bout with one finger. He offered to teach the loser how to stand firm even when the ground moves.
-reason | Took forty sheep to lose a bout and won by accident. Needs a guard's wage to pay the gamblers back.
-reason | Threw a chief out of the ring and got challenged by every cousin he has. Wants to learn how to beat them without breaking anything.
-reason | Eats enough for four people and the stable can barely feed two. Heard the City gives its wrestlers a whole roast each.
-kin | Father, {man}, alive, makes a living telling how Big Monkh threw him in a heartbeat. Mother, {woman}, alive, plays the part of Monkh whenever the crowd wants to see it.
-kin | Mother, {woman}, alive, wrestled under a man's name for years. Father, {man}, alive, has finally persuaded her to enter the summer games under her own and hear them cheer it.
-kin | Trainer, {man}, alive, took a skinny beginner into the stable for free. He pretends to regret it whenever he sees the size of the breakfast bill.
+home | a tent of sumo wrestlers from Yamato that moves with the summer fairs
+reason | Ate through six pots a day to make the wrestling coach proud and broke the back of the practice saddle. Came to learn how great fighters make themselves light on a horse.
+against | The coach offers a whole prize ox for staying heavy until the autumn match.
+kin | Brother, {boy}, alive, builds stronger saddles out of barrel hoops and begs for a test ride.
+
+home | a sumo cook's tent beside the travelling bouts on a sheet of felt held by forty people
+reason | Won every practice bout on hard ground and fell flat when forty laughing hands shook the felt. Means to learn a rider's balance and beat the local champion on a moving floor.
+against | The forty will let a free wrestler practise in exchange for cooking supper.
+kin | Aunt, {woman}, alive, stirs the wrestlers' stew with a paddle and wants a night off to see the rematch.
+
+home | a training camp of wrestlers from Yamato who earn their keep unloading the tea caravans
+reason | Missed breakfast unloading tea and threw the biggest wrestler in camp for the first time. Plans to try the same throw against a trained rider before trusting the new diet.
+against | The senior wrestlers have begun bidding for the unwanted breakfasts.
+kin | Father, {man}, alive, measures portions by the armful and demands a victory on a full stomach before changing the meals.
 
 ## Ronin's Child
-home | a wandering swordsman's tent with a row of faded banners from lords long dead
-home | a cart in Downwind with a priceless sword hanging over an empty flour bin
-reason | Inherited a promise to die for a lord already twelve years dead. Needs a judge to untie that oath before the funeral anniversary.
-reason | Found the name of a City rider cut into an old sword from Yamato. Wants to meet the woman who taught the family its finest stroke.
-reason | A dead lord still sends orders each autumn. This year he wants a new recruit from the family. Came to swear service elsewhere first.
-reason | Sold the scabbard to pay for the journey. Must earn a guard's wage before the buyer discovers the gold rubs off.
-reason | Learnt twenty ways to start a sword fight. Saw a rider end one by setting down a kettle and wants to learn that too.
-kin | Father, {man}, alive, crossed the ice in search of a lord worth serving. Mother, {woman}, alive, hired him to watch her sheep and has yet to hear a complaint.
-kin | Father, {man}, dead, fell in a duel over a slight nobody remembers. Mother, {woman}, alive, trades letters with the victor and is close to forgiving him.
-kin | Mother, {woman}, alive, earns a living with the sword. Father, {man}, alive, accepts challenges on her behalf and makes sure the challenger pays in advance.
+home | a wandering swordsman's tent with a row of faded banners from lost wars in Yamato
+reason | Opened a pay packet sent every winter by a lord long dead and found a fresh order to march. Means to follow the paymaster back to whoever gave that order.
+against | A second oath might bind the family to fight on opposite sides.
+kin | Father, {man}, alive, stitches the old badge to his coat and wants a companion for the march.
+
+home | a blade polisher's awning among the masterless soldiers who came north for escort work
+reason | Sold the guard off a family sword for flour and the grip for a winter coat. Means to earn enough to put it together before the annual salute to the fallen.
+against | A smith takes willing hands in payment and still has both pieces.
+kin | Mother, {woman}, alive, drills with the bare blade wrapped in rags and wants the grip bought back first.
+
+home | a pair of rolled sleeping mats carried beside a masterless guard's armour from Yamato
+reason | Promised a rich drover the family sword in exchange for regular meals. Father poured out his cup in refusal. Has until the spring drive to learn enough swordplay to fulfil the bargain alone.
+against | The drover needs a guard now and will settle for a good hand with a stick.
+kin | Father, {man}, alive, shares out the last rice and begs for the promise to be bought back with his armour.
 
 ## Tide Diver
-home | a sealers' camp on the frozen coast where whale ribs hold the roof above the snow
-home | the wet edge of a reed island where divers roll out of bed into the lake
-reason | Dived for a knife and surfaced a day's ride away. Wants to learn that underwater path well enough to guide travellers past the ice.
-reason | Can stay below for nine prayers. On the seventh a stranger always joins in. Needs a drummer to ask who is trapped down there.
-reason | Saw the seals flee something huge moving south under the ice. Wants a patrol fast enough to warn the fishers ahead of it.
-reason | Brought up a silver bridle from deep water. The City offered nine horses for it. Asked for riding lessons and a chance at the trial instead.
-reason | Heard the lake promise to leave before winter. Has spent a lifetime diving for supper and needs a trade that works on dry land.
-kin | Mother, {woman}, alive, dives even in winter. Father, {man}, alive, holds her rope and warms her boots inside his coat till he feels the tug to pull her up.
-kin | Father, {man}, alive, lives below the ice and tugs the old diving line on feast days. Mother, {woman}, alive, lowers a fresh shirt and always gets the old one back.
-kin | Foster father, {man}, alive, found an orphan asleep in his best fishing net. He hung it inside the tent as a cradle and learnt to fish with a spear.
+home | a sealers' skin tent carried along the icebound coast beyond the eastern grass
+reason | Dived for shellfish at low tide and waited two days for the water to return. Came inland to find a weather reader before the missing sea comes back all at once.
+against | A fast rider could warn the camps along the low river now.
+kin | Aunt, {woman}, alive, loads the seal sled high with food and wants the river families led uphill.
+
+home | a diver's tent packed on a reindeer sled for the journey inland from the coast
+reason | Surfaced through an ice hole with the sea roaring in one ear. Now the roar stops wherever fresh water lies under grass. A season riding with thirsty herds could buy diving gear for the whole family.
+against | A thirsty caravan will pay a mare for water before noon.
+kin | Little sister, {girl}, alive, taps a cup against each ear and wants the trick tried at the dry winter camp.
+
+home | a shell trader's camp that follows the tide out to the furthest rocks each summer
+reason | Dived after a seal and took a gold bracelet from its bed of shells. Now a woman wearing the matching bracelet follows the caravan barefoot. Wants to know what she will take in trade.
+against | The woman has pointed to the gold twice and is running out of patience.
+kin | Uncle, {man}, alive, hides the bracelet in his beard and wants it sold before the next crossing.
 
 ## Elephant Keeper
-home | the feed cart behind the City's oxen where keepers sleep under blankets of sweet hay
-home | a royal elephant pen where tailors come each winter to fit the great beast with felt trousers
-reason | Brought an elephant over the pass and watched her pine away for home. Wants the strength to lead the next royal gift back south.
-reason | Won old Blue's trust with a handful of hay. The City's drivers offered a place training the great oxen nobody else can approach.
-reason | Can hear a huge beast crying with toothache under the grass. Needs the City's healers before it comes up through the wagons.
-reason | Heard a whole team of oxen say "stop" together. Wants the authority to take them out of harness before they collapse.
-reason | Promised a dying elephant to take her bell home. Needs a place guarding the only caravan that still crosses the southern pass.
-kin | Father, {man}, alive, guides forty oxen with a sigh. Sister, {girl}, alive, copied him at supper once and brought the whole team through the washing.
-kin | Father, {man}, dead, was crushed when a sleeping ox rolled over. Mother, {woman}, alive, fought to spare the ox and now leads it out to grass each morning.
-kin | Foster mother, {woman}, dead, was an elephant who carried a foundling over the mountains. Her old keeper, {man}, alive, saved the basket she refused to put down.
+home | a southern envoy's feed tent beside the gift animals at the Khan's Tents
+reason | Brought an elephant from Jambudvipa to a khan whose cushion sits empty. She stands facing south through every meal. Needs to earn safe passage home for an unwanted gift.
+against | The elephant has started packing the feed tent herself.
+kin | Mother, {woman}, alive, sings the songs of the southern elephant yards and wants a place on the return journey.
+
+home | a keeper's blanket on the hay cart behind a merchant elephant from the jungle
+reason | Led a silk merchant's elephant onto frozen grass and spent half a day picking ice from her feet. Needs a smith willing to fit four shoes the size of shields.
+against | The felt makers will try wrapping her feet today if somebody holds the trunk still.
+kin | Brother, {boy}, alive, traces each footprint on felt and wants help lifting a foot to check the fit.
+
+home | a travelling animal show where a single old elephant kneels to carry the tent poles
+reason | Stood barefoot beside the elephant and felt an answer to her call through the ground. Plans to follow the distant steps to see what could be that big on the northern grass.
+against | The elephant has refused to take another step except towards the answer.
+kin | Grandfather, {man}, alive, puts his ear to the earth at dusk and wants a count of the approaching feet.
 
 ## Formation Mason
-home | a builders' camp where apprentices pack up the stone circles before the tents come down
-home | the foot of an imperial tower stuck at knee height for nineteen years
-reason | Saw from a hill that the City's wheel tracks nearly form a giant circle. Wants to learn what happens to the camps inside when it closes.
-reason | Followed wandering foundation stones all night and found them building a wall round a sleeping camp. Needs help opening a gate before the food runs out.
-reason | Set nine stones round a pen to keep the wind out. Now even sound can't escape. Needs a master to free the sheep.
-reason | Watched a master give up building after repairing a City wheel. Wants to take over the job and find out why his hands still shake.
-reason | Saved a tent from a blizzard by laying stones in a ring. Came to learn how to shelter a whole village next winter.
-kin | Father, {man}, alive, sets each tent by the stars. Mother, {woman}, alive, moves one peg after dark so the rain runs off his side of the bed.
-kin | Mother, {woman}, alive, built a stone ring to keep Father, {man}, alive, safe during a raid. She's still taking it apart and he passes her tools through the gaps.
-kin | Teacher, {man}, alive, sealed his worst memories behind a stone door. He forgot his wedding day too and now begs his pupil to help find the key.
+home | a builders' camp where apprentices pack up protective stone circles before the tents come down
+reason | Moved a ring of stones meant to keep wolves out and left its invisible entrance a day's ride behind. Needs to open a way through before the sheep eat all the grass inside.
+against | The old doorway might still let a shepherd walk straight into the flock.
+kin | Older sister, {woman}, alive, passes water over the stones in a ladle and wants the lambs let out first.
+
+home | a stone cutter's wagon loaded with carved weights for keeping tents steady in high winds
+reason | Cut a pattern too deep and fixed a tent so firmly to the earth that six oxen couldn't shift it. Has to loosen the spell before the camp moves at dawn.
+against | One good blow might split the costly stone and free the tent tonight.
+kin | Father, {man}, alive, has hitched up a seventh ox and wants the carving saved for the big autumn winds.
+
+home | a mason's hide shelter that travels with the keepers of a pasture folded between stones
+reason | Set two marked stones a thumb too close and opened a valley just big enough for a lamb. Means to learn how to make a summer pasture that fits on a cart.
+against | The lamb came out fat an hour later and the neighbours are lining up with sheep.
+kin | Little brother, {boy}, alive, crawls around measuring lambs and wants the gap widened enough to ride one through.
 
 ## Fire-Temple Tender
-home | the seventh Kettle Wagon where the sacred fire travels in a copper bowl on chains
-home | the Black Kettles' hearth tent where everyone says good morning to a flame called Grandfather
-reason | Carried the sacred flame through four days of iron snow. Now every breath smells of smoke. Needs a master to draw the fire out safely.
-reason | Let the sacred fire go out and lit it again in secret. A strange voice now answers prayers. Came to find out who moved in.
-reason | Sees tomorrow's guests in the coals. Tonight every seat stood empty and the camp was burning. Needs riders to help clear the valley.
-reason | Heard the fire ask for a bride. The elders have started discussing wedding gifts. Wants a drummer brave enough to tell the fire to court her properly.
-reason | Tends a flame carried from an old city long ago. It begs to go home each night. Needs a scout who knows where the journey began.
-kin | Mother, {woman}, alive, wakes every hour to feed the sacred flame. Father, {man}, alive, has learnt the prayers in secret so he can give her a whole night off.
-kin | Father, {man}, dead, took the blame for a grass fire he fought till the end. Mother, {woman}, alive, visits every passing camp looking for the person who saw it start.
-kin | Grandmother, {woman}, alive, feeds the fire before sitting down to eat. She still apologises to it for the winter she kept the last spoonful of fat for herself.
+home | the seventh kettle wagon where the sacred fire travels in a copper bowl on chains
+reason | Fed damp dung to the sacred fire and heard it sneeze sparks all over the prayer rugs. Wants to find a healer willing to take the pulse of a flame.
+against | The fire settles down when carried close against a warm chest.
+kin | Grandmother, {woman}, alive, brews a pot of ginger tea and wants somebody brave enough to tip it in.
+
+home | a travelling fire tent that visits both sides of a feud to light the winter hearths
+reason | Gave each camp half the sacred flame and found that water poured on either fire puts both out. Needs to separate them before the first camp puts out its fire for the night.
+against | Keeping the fires bound gives both sides a reason to guard each other's tents.
+kin | Uncle, {man}, alive, carries live coals between the camps and wants the two chiefs called to share a meal.
+
+home | a pilgrim cart piled with ash pots from fires tended across the grass for generations
+reason | Carried cold ashes nine hundred miles to renew a temple fire and found the other tenders had moved on. Came seeking the trick of waking a flame from its own ashes.
+against | A thin line of smoke on the horizon could be the missing procession.
+kin | Sister, {girl}, alive, keeps one pot warm under her coat and wants help chasing the smoke before dark.
 
 ## Blood-Debt Hostage
-home | the fourth Hostage Tent where three guards take turns keeping the goat off the best carpet
-home | a place by an enemy chief's fire where nine years of good meals made leaving hard
-reason | Returned from years as a hostage to find another heir in the family seat. Wants a place in the City nobody can inherit.
-reason | Spotted a loose knot in the braid that holds the peace between two clans. Needs a judge to renew the oath before the next raid.
-reason | Was exchanged for a prisoner who died on the ride home. Both clans still demand payment. Wants the authority to settle the debt for good.
-reason | Grew up under the eyes of three guards who long to retire. Promised to earn a sash and take the first watch in their place.
-reason | Grew fond of the enemy family during nine years in their tent. Wants to serve all twelve clans before being asked to choose a side.
-kin | Father, {man}, alive, gave up a child to keep two thousand tents at peace. Mother, {woman}, alive, still makes him explain the bargain every year on the empty birthday.
-kin | Foster father, {man}, alive, cried on the day his hostage went home. Foster mother, {woman}, alive, still sends woollen socks in the colours of the enemy clan.
-kin | Brother, {boy}, alive, got to stay home when the clan chose a hostage. He offers his best horse at every reunion and can barely look up when it's refused.
+home | a guest tent at Red Threshold where hostages eat beside the people owed a life
+reason | Spent seven winters as a pledge against revenge and wept when the last payment arrived. Wants a rider's freedom to visit both families without starting the count again.
+against | The two families might agree to travel together if somebody led the first move.
+kin | Mother, {woman}, alive, has brought a spare pony to fetch her child. Foster brother, {boy}, alive, clings to its tail and begs for another winter.
+
+home | a hostage tent near Dun Meadow with a fine view of the horses offered for peace
+reason | Watched the mare pledged for release win a race and heard both families claim her foals as well. Means to ask the judges at Nine Cairns how many horses one life costs.
+against | The mare will come to one whistle and the open grass is close.
+kin | Father, {man}, alive, stands guard over the pregnant mare and wants a witness at the birth to count the foals.
+
+home | a tent that moves between rival camps whenever they exchange pledges of peace
+reason | Escaped during a sandstorm and walked back on learning a younger cousin would take the empty place. Wants to offer service as a neutral guard instead of another hostage.
+against | A master's colours would give both camps cause to doubt a guard's loyalties.
+kin | Cousin, {girl}, alive, practises slipping knots with her teeth and wants the escape route shown to her in daylight.
 
 ## Storm-Struck
-home | a camp beside a circle of scorched grass where lightning strikes even in clear weather
-home | a tent with an iron pole on top where storm watchers gather at the first rumble
-reason | Gives off sparks at every touch since the storm. Wants to learn control before trying to hold a sweetheart's hand again.
-reason | The drummers claim anyone struck by lightning belongs to the sky. Came to ask the City's judges if the sky can spare one rider.
-reason | Got a message in the third lightning strike meant for a northern scout. Needs to join the patrol to deliver it before the fourth.
-reason | Loses an hour of memory with every thunderclap. Woke after the last one wearing a stranger's wedding ring. Wants a drummer to recover that hour.
-reason | Gets sent ahead of the herd to draw lightning away from the cattle. Wants to learn how to send it safely into the ground.
-kin | Father, {man}, alive, has heard only thunder since the storm. Mother, {woman}, alive, learnt to trace words on his palm and still makes him blush at feasts.
-kin | Mother, {woman}, dead, was standing beside the tree when lightning struck. Father, {man}, alive, cut it down and found her name burnt all the way to the heart.
-kin | Aunt, {woman}, alive, raised an orphan beside the dunes. She makes beads from sand turned to glass by lightning and gives one away for every storm the family survives.
+home | a camp of storm watchers who haul fallen iron spears away from the herds
+reason | Survived a bolt that split a spear and began hearing thunder a day before it struck. Needs to learn where the bolt will land before shouting another warning.
+against | The loudest rumble yet is coming from the horse line.
+kin | Older brother, {man}, alive, collects the fallen iron and wants tomorrow's strike marked with a flag from a safe distance.
+
+home | a low tent pegged to a heavy freight cart among the Slow Camels
+reason | Blew off a camel in a summer gale and landed so lightly that a sneeze now lifts both feet. Came for lessons in getting both boots back on the ground.
+against | A rope round the waist and a good crosswind could earn a living scouting from above.
+kin | Aunt, {woman}, alive, winds the rope round her saddle and asks for a look over the ridge for lost camels.
+
+home | a horse breaker's camp that moves away whenever clouds gather above the summer flats
+reason | Woke after a lightning strike remembering every rider who ever dug heels into a grey mare's ribs. Wants to find the mare and see how much of a human life she remembers.
+against | The thought of putting a bit in any mouth now turns the stomach.
+kin | Mother, {woman}, alive, lays out cups for two each dawn and wants the mare asked where the family hid its silver.

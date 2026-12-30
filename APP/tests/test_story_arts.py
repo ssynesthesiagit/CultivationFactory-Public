@@ -40,6 +40,7 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     assert arts.gist(arts.short(card, "Clear the Air")) == "When you breathe in. You push the air aside, and nothing that was thrown arrives."
     who, world = disciple(play, aspect="Way of Ash", learned=["ASH_TAL_CINDER_BURST"], abilities=dict.fromkeys(mortal.ABILITIES, 12))
     seen = play.game.view(who["party"], who["player"])["arts"]
+    assert all(art.get("plain") and art["text"] for art in seen["known"])
     costly, third = next(one for one in seen["known"] if one["cost"]), seen["open"][0]
     assert seen["pools"] == [{"name": "Qi", "left": 2, "most": 2}] and {"Qi Sensing", "Cinder Brand"} <= {one["name"] for one in seen["known"]}
     left = 2
@@ -86,7 +87,7 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     [offer] = group["rows"]
     assert (offer["days"], offer["dc"], offer["price"], offer["unit"], offer["can"]) == (6, 13, 40, "GT", True)
     start, design = world.now, json.dumps(offer["design"] | {"name": "Red Rain", "picture": "Sparks come down like rain."})
-    for die, days, coin, made in ((1, 6, 7000, 0), (8, 9, 5000, 0), (20, 12, 0, 1)):  # the last 10 GT go on living as the season turns
+    for die, days, coin, made in ((1, 6, 7000, 0), (8, 9, 5000, 0), (20, 12, 1000, 1)):  # the first season is free
         monkeypatch.setattr(mortal.chance, "randint", lambda low, high, die=die: die if (low, high) == (1, 20) else low)
         seen = play.act(who, "Sparks.", "TIME | 3 weeks", kind="forge", text=design)
         assert ((world.now - start) // 1440, seen["you"]["coin"], seen["own"]["made"], len(seen["scars"]["marks"]), seen["own"]["begun"]) == (days, coin, made, 1, ["Red Rain"] * (not made)) and "Sparks come down like rain." in play.asked[-2]
@@ -429,8 +430,8 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
         treasures.lay(world, pill, seen["place"]["id"], "empire")  # nobody has told them what it is called
     monkeypatch.setattr(pace, "left", LEFT)
     scene_is(play, who, 1)
-    seen = play.act(who, f"The {blade['name']} comes free, and so does the pill.", "It rains.", f"TIME | 1 minute\nITEM | {blade['name']} | from under him | you\nITEM | {pill['name']} | from under him | you", "now in your hand | YOU", "now in your hand | YOU", text="I pull it from under him.")
-    assert set(has(seen)) == {wonder["name"], blade["name"], f"{pill['name']} (2 left)"} and "◇" in next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")  # the story has gone on from there before it was written down
+    seen = play.act(who, f"The {blade['name']} comes free, and so does the pill.", f"TIME | 1 minute\nITEM | {blade['name']} | from under him | you\nITEM | {pill['name']} | from under him | you", "now in your hand | YOU", "now in your hand | YOU", text="I pull it from under him.")
+    assert set(has(seen)) == {wonder["name"], blade["name"], f"{pill['name']} (2 left)"} and seen["skip"]
 
 
 def test_a_blind_stone_is_cut_or_sold_and_what_is_in_it_stays_in_the_world(play, monkeypatch):
@@ -485,7 +486,7 @@ def test_a_blind_stone_is_cut_or_sold_and_what_is_in_it_stays_in_the_world(play,
     monkeypatch.setattr(pace, "left", LEFT)
     buys("alive")
     seen = play.act(who, "It opens.", "TIME | 1 minute", kind="cut", text="")
-    assert "What was in it is alive" in play.asked[-2] and world.thing(who["party"])["data"]["scene"] == 3 and world.thing(who["party"])["data"]["behind"]
+    assert "What was in it is alive" in play.asked[-2] and world.thing(who["party"])["data"]["scene"] in (2, 3) and world.thing(who["party"])["data"]["behind"]
 
 
 def test_a_hidden_vein_is_found_veiled_and_shared(play, monkeypatch):

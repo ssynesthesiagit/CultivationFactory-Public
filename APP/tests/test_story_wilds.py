@@ -53,7 +53,7 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     here = gm.Scene(world, who["party"], who["player"])
     living = sum(purse.bill(here.actor, treasures.among(here.items(who["player"])), False))
     seen = play.act(who, "Mud.", "TIME | 1 hour", text="I walk to Changping.")
-    assert (seen["place"]["name"], world.now // 1440, seen["you"]["coin"]) == ("Changping", start + walk["walk"], left - 2 * living) and walk["walk"] > 3 * walk["days"] and "to Changping, on foot: " in play.asked[-2]
+    assert (seen["place"]["name"], world.now // 1440, seen["you"]["coin"]) == ("Changping", start + walk["walk"], left - living) and walk["walk"] > 3 * walk["days"] and "to Changping, on foot: " in play.asked[-2]
     seen = play.act(who, "You wade in.", f"TIME | 1 minute\nGO | {far['title']} | mud and a door")  # a passage may take them to a far place by its own word, and from there it is a way home as well
     assert seen["place"]["name"] == far["title"] and named("I travel home.") == ["Baizha"]
     with world.saving():
@@ -157,8 +157,8 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     monkeypatch.setattr(wilds, "perils", lambda *_: [])  # nothing else stops them on this road
     monkeypatch.setattr(hidden, "falls", lambda chance: chance not in (folds.OFTEN, hidden.DEEP))
     monkeypatch.setattr(pace, "left", LEFT)
-    scene_is(play, who, 1)
-    seen = play.act(who, "It is done.", "A hole in the wall.", "TIME | 1 minute")
+    scene_is(play, who, 0)
+    seen = play.act(who, "A hole in the wall.", "TIME | 1 minute", kind="skip", text="")
     corner = every[seen["place"]["name"]]
     assert corner["about"] in play.asked[-2] and seen["place"]["in"] == mortal.region("empire")["sect"] and seen["standing"]["home"]  # around the corner from home is still at home
     assert (shown(seen)[corner["title"]]["level"], shown(seen)[corner["title"]]["days"]) == ("?", 0)
@@ -215,8 +215,8 @@ def test_a_deep_place_is_known_one_room_at_a_time(play, monkeypatch):
     monkeypatch.setattr(pace, "left", LEFT)
     unheard = world.fresh.unheard
     monkeypatch.setattr(world.fresh, "unheard", lambda pool: unheard([title for title in pool if title not in atlas.read("empire", "springs")]))
-    scene_is(play, who, 1)
-    seen = play.act(who, "It is done.", "A hole in the wall.", "TIME | 1 minute")
+    scene_is(play, who, 0)
+    seen = play.act(who, "A hole in the wall.", "TIME | 1 minute", kind="skip", text="")
     title = seen["place"]["name"]
     place = atlas.read("empire", "deep")[title]
     rooms, start = place["rooms"], world.now
@@ -258,8 +258,8 @@ def test_a_fold_opens_for_whoever_finds_out_how_and_has_a_law_and_a_clock_of_its
     who, world = disciple(play)
     monkeypatch.setattr(hidden, "falls", lambda chance: True)
     monkeypatch.setattr(pace, "left", LEFT)
-    scene_is(play, who, 1)
-    seen = play.act(who, "It is done.", "A seam in the air.", "TIME | 1 minute")
+    scene_is(play, who, 0)
+    seen = play.act(who, "A seam in the air.", "TIME | 1 minute", kind="skip", text="")
     monkeypatch.setattr(hidden, "falls", lambda chance: False)
     monkeypatch.setattr(pace, "left", lambda *_: 99)
     monkeypatch.setattr(roads, "harm", lambda *_: "")

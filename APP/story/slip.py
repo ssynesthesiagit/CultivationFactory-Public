@@ -15,7 +15,7 @@ SEX | woman or man, or none if the words do not tell
 AGE | one number from 16 on that fits the words, like 17 or 58, or none if they do not tell or only say young
 TRADE | the one that the words call for, or none if they do not tell: {trades}
 FROM | the place they come from, or what kind of place it is, or none if the words do not tell
-REASON | why they left home, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell
+REASON | why they left home, in one sentence that begins with a verb and has no name in it, like "{reason}", or none if the words do not tell. Words that give them a family and no reason get this same reason, told so that it fits that family
 FAMILY | every relative of theirs that the words tell of, called by their name where the words give one, a short sentence for each, and also if they have none; or none if the words tell of no family
 NAMES | the own name of each of these relatives, without title and without the places and houses they belong to, with commas between; or none
 PEOPLE | what they are, or none if the words do not tell: Human, Half-Spirit (a human with a spirit or a beast for a mother, a father or an ancestor), Yao (once an animal or a plant themselves, or born into a house where all are demons), Walking Spirit (a thing, a place, a sound or a custom that has become a person), People of the Cast Skin (who shed their whole skin once a year), The Unfallen (who live in the sky, and for whom weight is a matter of agreement)
@@ -61,10 +61,8 @@ def _filled(model: dict, life: dict, text: str, world) -> dict:
         life = {**drawn(world, life["sect"], said["TRADE"]), **{key: life[key] for key in ("name", "hanzi", "meaning", "lean", "age", "start", "keepsake", "signs", "born", "core") if key in life}}
     if (name := said.get("NAME", "")) and name.lower() in text.lower():  # a name of the model's own would only lose the one on the slip
         life = {**life, "name": name, "hanzi": "", "meaning": ""}
-    if "FAMILY" in said:  # a home or a reason that tells of a family of its own gives way to theirs
-        fits = mortal.births(life["sect"], life["background"])
-        life = {**life, "kin": said["FAMILY"], "kin_names": [name.strip() for name in said.get("NAMES", "").split(",") if name],
-                **{key: mortal.plain(fits[key]) for key in ("home", "reason") if any(told and one == life[key] for one, *told in fits[key])}}
+    if "FAMILY" in said:
+        life = {**life, "kin": said["FAMILY"], "kin_names": [name.strip() for name in said.get("NAMES", "").split(",") if name]}
     if "SHOWS" in said:
         said["SHOWS"] = said["SHOWS"][:1].lower() + said["SHOWS"][1:].rstrip(".")
     if (people := said.get("PEOPLE", life.get("born", {}).get("people"))) != life.get("born", {}).get("people"):

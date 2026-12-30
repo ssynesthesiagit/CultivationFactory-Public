@@ -117,6 +117,24 @@ def titled(name: str) -> str:
     return re.sub(r" \*?\(.*?\)\*?", "", name)
 
 
+@lru_cache(maxsize=1)
+def explanations():
+    """Each Way or path has its own names for what it teaches."""
+    text = (mortal.REGIONS / "calling_arts.md").read_text(encoding="utf-8")
+    owners = {"Way of " + row["name"]: key for key, row in dao.ACCESS.items()}
+    owners.update({name: way["record"] for name, way in dao.every().items()})
+    owners.update({path["name"]: key for key, path in dao.PATH_TABLE.items()})
+    out = {}
+    for block in re.split(r"^## ", text, flags=re.M)[1:]:
+        title, _, lines = block.partition("\n")
+        owner = owners[title.partition(" *")[0].strip()]
+        for name, words in re.findall(r"^(.+?): (.+)$", lines, re.M):
+            out[owner, name] = words
+            for part in re.split(r", | & | — | - | \+ ", name):
+                out.setdefault((owner, part), words)
+    return out
+
+
 @lru_cache(maxsize=None)
 def art(key: str, paths: tuple = (), insights: tuple = ()) -> dict:
     """One art: its name, its price and the pool ``of`` which alone it can be paid, what the player reads and what the game master is told. A Body Refiner's qi stays in the body, and the art works as their body has it."""
@@ -125,7 +143,13 @@ def art(key: str, paths: tuple = (), insights: tuple = ()) -> dict:
         return art(key.split("#")[0], paths, insights) | {"key": key}
     one, text, inward = mechanics[key], record_display(key)["text"], inward_line(key, paths, insights) or ""
     paid = [part for part in (one.get("cost") or [[]])[0] if part["resource"] in ("cp", *POOLS.values())]
-    return {"key": key, "name": titled(one["name"]), "cost": sum(part["amount"] or 2 for part in paid), "of": next((POOL_NAMES[CORE_IDS[part["resource"]]] for part in paid if part["resource"] != "cp"), ""), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
+    name = titled(one["name"])
+    owner = one.get("aspect_id") or one.get("path_id")
+    words = explanations().get((owner, name), "")
+    for parts, form in ((name.split(" & "), "{1}"), (re.findall(r"^- ([^:(]+?)(?: \([^)]*\))?: ", text, re.M), "{0}: {1}")):  # several under one name
+        if not words and all((owner, part) in explanations() for part in parts):
+            words = "\n".join(form.format(part, explanations()[owner, part]) for part in parts)
+    return {"key": key, "name": name, **({"plain": words} if words else {}), "cost": sum(part["amount"] or 2 for part in paid), "of": next((POOL_NAMES[CORE_IDS[part["resource"]]] for part in paid if part["resource"] != "cp"), ""), "aspect": one.get("aspect_id"), "text": f"{inward}\n{text}".strip(), "about": TOLD.get(key.rpartition(".feature.")[2]) or short(text, one["name"]), "inward": inward,
             "harms": any(part["type"] in ("attack", "save", "damage") for part in one.get("effects") or [])}
 
 
@@ -276,10 +300,26 @@ def taken(one: dict, before: list[dict]) -> str:
     return "".join(f" They now follow {row['name']} of the {row['group']}. Show how it feels different in them. {row['line']}" for row in one["body"]["versions"] if row not in before)
 
 
+def recovery(one: dict) -> str:
+    """How much of each pool an hour's rest can bring back."""
+    out = ["A night's rest with meditation restores it all. So do two hours of cultivation, once between nights."]
+    for path in one["body"]["paths"].values():
+        pool = path["pool"]
+        if pool in ("Stamina", "Chakra Points"):
+            out.append(f"An hour's rest restores {one['body']['pools'][pool] // 2} {pool}, twice a day.")
+        else:
+            out.append(f"The first hour's rest of the day restores {path['level']} {pool}.")
+    return " ".join(out)
+
+
+def pools(one: dict) -> str:
+    return " ".join(f"{pool} {now} of {one['body']['pools'][pool]}." + ("" if now or not one["body"]["pools"][pool] else " It is spent: nothing that costs any will come before they have rested.") for pool, now in left(one).items())
+
+
 def sheet(one: dict) -> list[str]:
     """What the game master has to know."""
     has = one["body"]
-    return [" ".join(f"{pool} {now} of {has['pools'][pool]}." + ("" if now or not has["pools"][pool] else " It is spent: nothing that costs any will come before they have rested.") for pool, now in left(one).items()),
+    return [pools(one),
             "Arts, which is all that they can do with qi, each in short (whoever offers the player one as a choice calls it by its name): " + " ".join(f"{each['name']}{f' (costs {price(one, each)})' if each['cost'] else ''}: {gist(does(each))}" for each in known(one)),
             *(f"They follow {row['name']} of the {row['group']}." for row in has["versions"]),
             *([f"Their Foundation, the {has['foundation']['name']}: {has['foundation']['about']} " + (f"It is strained, and none of its powers answers until this is mended: {silent}." if (silent := scars.strain(one)) else " ".join(f"{each['name']}: {each['about']}" for each in form(one)))] if has["foundation"] else []),
@@ -336,6 +376,6 @@ def view(one: dict, now: int) -> dict | None:
     has = one["body"]
     if not has["pools"]:
         return None
-    return {"pools": [{"name": pool, "left": has_left, "most": has["pools"][pool]} for pool, has_left in left(one).items()], "used": used(one, now), "method": {key: dao.method(one)[key] for key in ("name", "text", "holds", "rises", "does")}, "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"] and has["foundation"] | {"silent": scars.strain(one)},
+    return {"recovery": recovery(one), "pools": [{"name": pool, "left": has_left, "most": has["pools"][pool]} for pool, has_left in left(one).items()], "used": used(one, now), "method": {key: dao.method(one)[key] for key in ("name", "text", "holds", "rises", "does")}, "known": known(one), "versions": has["versions"], "open": open_to(one), "foundation": has["foundation"] and has["foundation"] | {"silent": scars.strain(one)},
             "insights": [{"name": name, "text": plain(text)} for name, text in has["insights"]],
             "lesson": one["data"].get("lesson"), "practice": spare(one)}
